@@ -4,10 +4,10 @@ const D = {
  "lang": "en",
  "canonical": "https://aniccaai.com/best-affirmation-apps",
  "title": "Best Affirmation Apps for iPhone (2026): 6 Compared Honestly",
- "desc": "The best affirmation apps in 2026 compared: I am, Innertune, Mantra, Selfpause, ThinkUp and Anicca. Who each app is for, what is free, and the trade-offs.",
+ "desc": "Affirmation apps for iPhone compared: I am, Innertune, Mantra, Selfpause, ThinkUp and Anicca. What’s free, who each app fits, and the honest trade-offs (2026).",
  "h1": "The best affirmation apps in 2026, compared honestly",
  "intro": [
-  "Most affirmation apps do the same core job: put a kind sentence in front of you often enough that it starts to stick. They differ in how that sentence reaches you (widget, audio, notification), whether you can use your own voice, and how much is locked behind a subscription.",
+  "Searching for affirmation apps? Most do the same job—put a kind sentence in front of you often enough that it sticks—but they differ in widget vs audio vs notification, your own voice, and what stays free.",
   "Short answer: for most iPhone users, I am is the safe default. If you would rather listen than read, pick Innertune. If you want your own voice, pick Selfpause or ThinkUp. If you keep installing apps and forgetting to open them, try Anicca, which sends one short line at the time you usually struggle."
  ],
  "apps": [
