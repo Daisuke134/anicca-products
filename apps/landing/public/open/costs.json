@@ -1,71 +1,85 @@
 {
- "updated_at": "2026-10-30 17:10 JST",
- "basis": "Verified against bank debit notices and receipts on 2026-10-30. Monthly run-rate from November, USD at 156.84 JPY",
+ "updated_at": "2026-10-30",
+ "basis": "Generated from SUBSCRIPTIONS.md; USD at 156.84 JPY. Active monthly commitments and last billed usage",
  "items": [
   {
-   "name": "Grok Bot + Cursor",
-   "use": "AI agent team",
+   "name": "X Subscription Super (Grok Bot+Cursor)",
    "monthly_usd": 113.49,
-   "status": "active"
+   "status": "active",
+   "use": "Monthly subscription"
   },
   {
-   "name": "ChatGPT Pro (Codex, Dots)",
-   "use": "AI agents: engineering, operations",
+   "name": "ChatGPT Pro",
    "monthly_usd": 191.28,
-   "status": "active"
+   "status": "active",
+   "use": "Monthly subscription"
   },
   {
-   "name": "ChatGPT extra charges (2, under review)",
-   "use": "Oct 22 + Oct 24 charges; plan being checked",
-   "monthly_usd": 107.47,
-   "status": "under review"
-  },
-  {
-   "name": "Postiz",
-   "use": "social posting (moving to self-host)",
+   "name": "Postiz Pro",
    "monthly_usd": 50.6,
-   "status": "active"
+   "status": "active",
+   "use": "Monthly subscription"
   },
   {
-   "name": "HeyGen",
-   "use": "monk videos",
+   "name": "Adobe KK",
+   "monthly_usd": 31.75,
+   "status": "active",
+   "use": "Monthly subscription"
+  },
+  {
+   "name": "HeyGen Creator Credit (Apple)",
    "monthly_usd": 28.69,
-   "status": "active"
+   "status": "active",
+   "use": "Monthly subscription"
   },
   {
    "name": "Railway",
-   "use": "hosting (usage)",
    "monthly_usd": 23.95,
-   "status": "active"
+   "status": "active",
+   "use": "Usage (last billed amount)"
   },
   {
    "name": "Replit",
-   "use": "dev tools - still billing, being cut",
    "monthly_usd": 20.93,
-   "status": "cutting"
+   "status": "active",
+   "use": "Monthly subscription"
   },
   {
    "name": "Telnyx",
-   "use": "phone (usage)",
    "monthly_usd": 20.84,
-   "status": "active"
+   "status": "active",
+   "use": "Usage (last billed amount)"
+  },
+  {
+   "name": "X Premium (basic)",
+   "monthly_usd": 5.85,
+   "status": "active",
+   "use": "Monthly subscription"
+  },
+  {
+   "name": "Hetzner",
+   "monthly_usd": 1.61,
+   "status": "active",
+   "use": "Monthly subscription"
   },
   {
    "name": "Cursor usage",
-   "use": "coding",
    "monthly_usd": 0.68,
-   "status": "active"
+   "status": "active",
+   "use": "Usage (last billed amount)"
   }
  ],
- "total_monthly_usd": 557.93,
+ "total_monthly_usd": 489.67,
  "revenue_last30d_usd": 203.86,
- "gross_profit_monthly_usd": -354.07,
- "unknown": "Google Cloud / Gemini API usage: October bill not received yet (leaked key removed, budget cap set). Hosting, domains and free-tier tools: no bills found",
+ "gross_profit_monthly_usd": -285.81,
+ "official_reference_monthly_usd": 597.14,
+ "official_reference_after_adobe_usd": 563.78,
+ "reconciliation": "CEO reference is $597.14 ($563.78 after Adobe). The reference includes $107.47 in cancelled duplicate ChatGPT charges; item total excludes them. These references require reconciliation and are not the item sum.",
+ "unknown": "October Gemini usage, unknown renewals and annual charges excluded. Cancellation plans remain active until confirmed",
  "one_off": [
   {
-   "name": "HeyGen API credits",
-   "use": "monk videos (one-off, paid 2026-10-30)",
-   "amount_usd": 10.0
+   "name": "HeyGen API one-off (mistake)",
+   "amount_usd": 10.39
   }
  ]
 }

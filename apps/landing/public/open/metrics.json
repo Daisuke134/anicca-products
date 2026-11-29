@@ -1,16 +1,18 @@
 {
- "updated_at": "2026-10-30 17:16 JST",
+ "updated_at": "2026-10-30 17:25 JST",
  "mission": "Build the manager, an AI that ends suffering in this world.",
  "goal": {
   "mrr_usd": 10000,
-  "current_mrr_usd": 24.0,
+  "current_mrr_usd": 24,
   "progress_pct": 0.24
  },
  "totals": {
   "revenue_mtd_usd": 203.86,
   "revenue_last30d_usd": 203.86,
-  "mrr_usd": 24.0,
-  "currency": "USD"
+  "mrr_usd": 24,
+  "currency": "USD",
+  "costs_mtd_usd": 771.81,
+  "profit_mtd_usd": -567.95
  },
  "businesses": [
   {
@@ -26,7 +28,7 @@
    "name": "Anicca iOS (affirmation app)",
    "owner": "Codex (build), Anicca Marketer (growth)",
    "revenue_mtd": null,
-   "mrr": 20.0,
+   "mrr": 20,
    "metric": "paying subscribers",
    "metric_value": 5,
    "status": "live, update 1.9.6 in review",
@@ -36,7 +38,7 @@
    "name": "Honne family apps (Honne, Thankful, Daily Dhamma, Sleep Reset)",
    "owner": "Codex / Fucker",
    "revenue_mtd": null,
-   "mrr": 4.0,
+   "mrr": 4,
    "metric": "live on the App Store",
    "status": "live",
    "next": "Honne 1.0.5 release"
@@ -125,7 +127,7 @@
    "agent": "参謀 (CEO)",
    "today": "Priorities, delegation, YC W27, this page, SEO writing",
    "platforms": "X @diceai0 / @selawmqt, note, Substack, dev.to, Life Manager Bluesky/Mastodon/Tumblr",
-   "board_updates_today": 9
+   "board_updates_today": 10
   },
   {
    "agent": "Codex (CTO, Head of Research)",
@@ -367,5 +369,13 @@
   "source": "Counted from dated team-board entries that state how many proposals were sent, plus metrics/applications.csv. Applications are proposals, not orders."
  },
  "notes": "Revenue = money received (USD at daily FX). null = not measured yet. Rebuilt by a GitHub Actions schedule from the team files (every 3h).",
- "missing": []
+ "missing": [],
+ "finance": {
+  "period": "2026-10",
+  "through": "2026-10-30",
+  "source": "MONEY-FLOW.md: company tools/SaaS actuals; metrics.json: revenue_mtd_usd",
+  "costs_mtd_jpy": 121050,
+  "jpy_per_usd": 156.84,
+  "basis": "Recorded company tool spend; excludes personal/travel/unknown expenses. MRR is not cash revenue."
+ }
 }
