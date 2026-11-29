@@ -106,7 +106,7 @@ export const JA_AFFIRMATION_PROBLEMS: JaAffirmationProblem[] = [
   },
   {
     slug: 'self-esteem',
-    title: '自己肯定感をやさしく整えるアファメーション',
+    title: '自己肯定感のアファメーション20選｜無料の心のクセ診断つき',
     shortTitle: '自己肯定感',
     metaDescription:
       '自己肯定感が揺れたときに読める短い日本語アファメーション。アニッチャは、あなたに合う一行を届ける iOS アプリです。',

@@ -129,7 +129,7 @@ export const LM_JA_GUIDES: LmJaGuide[] = [
   },
   {
     slug: 'travel-time-calculator-app',
-    title: '予定の移動時間を計算してくれるアプリ・サービスの選び方',
+    title: '移動時間を計算してくれるアプリの選び方｜Googleカレンダー連携も',
     description:
       '予定ごとに「何時に出ればいいか」を計算してくれるアプリやサービスを探している人向けに、選ぶときのチェックポイントと、Googleカレンダーと連携する方法を紹介します。',
     keywords: ['予定 移動時間 計算 アプリ', '移動時間 計算 アプリ', '出発時刻 計算'],

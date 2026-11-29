@@ -2,7 +2,7 @@ import AffirmationLanding from '@/components/affirmation/AffirmationLanding';
 import JsonLd from '@/components/JsonLd';
 
 export const metadata = {
-  title: "Free Daily Affirmations App for iPhone, No Streaks | Anicca",
+  title: "Anicca: Free Affirmations App for iPhone — Kind Daily Cards, No Streaks",
   description:
     "Anicca is a free daily affirmations app for iPhone: pick your topics (self-criticism, overthinking, anxiety) and get short, kind affirmation cards by notification. No streaks. Optional in-app subscription.",
   alternates: {
