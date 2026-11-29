@@ -1,6 +1,6 @@
 # ANICCA iOS 成長改善の実行計画
 
-> 実行担当者: 継続目標はこの計画を順に進め、ANICCA iOSの獲得・収益改善ループを実測で成立させる。現在cursorはTask 2aのprovider-isolated runtime event gate。source fixと全app/test targetの`build-for-testing`は最新main同期branch上でPASSしたが、アプリ/testは起動しておらずone-view/one-event runtime proofは未実施。Task 1は9件残り、Task 3はeffect fenceとstore/paid attribution未解決。各Taskの変更範囲とowner境界を守り、計画文書の更新を製品成果や$10K達成と扱わない。
+> 実行担当者: 継続目標はこの計画を順に進め、ANICCA iOSの獲得・初回価値・課金・継続を実測で改善する。現在cursorはTask 2aのMaestro E2E/source acceptance。Task 2aの全app/test target build-for-testingはPASSしたが、アプリ/testは未起動。ユーザー依頼によりTestFlight/Maestro evidenceをTask 2bとしてTask 1より前に実施する。source PR/main mergeは必要なsource acceptance・review・CI後に進め、$10K MRRや本番natural outcomeをmerge条件にしない。Task 1は9件残る。
 
 **Goal:** 公開済みANICCAで獲得・初回価値・課金・継続を測り、売上を改善する反復手順を作る。
 
@@ -213,7 +213,7 @@ Task 4 preliminary ASO readback: screenshot visual auditは2026-10-04のUS listi
 
 ## Task 2a: Paywall view event dedupe (priority atom before Task 1)
 
-**Status:** latest main `32370e730c7c021917f80d35454bc5545e189b05` has two event-send paths; the dedicated feature branch removes the redundant direct call and adds the Singular module import. `SingularManager.swift` isolated typecheck and full `build-for-testing` both pass. The simulator app/test have not run, so provider-isolated one-view/one-event runtime proof is still open. At 13:14 JST free space is 3.3 GiB and the installed iOS 26.5 simulator is Shutdown. The branch is pushed, with no PR or release.
+**Status:** latest main is `4ca1ab6c33cabca3471ce03938d41d26681f792b`; the dedicated feature branch `83000ab774d56c65f5b0dc82bc31bcab8fd030de` is synced and pushed. It removes one duplicate paywall event call and adds `import Singular`. Full `build-for-testing` passed on the prior code-identical app commit; Maestro E2E on the latest branch remains open. No PR/release yet. The provider-isolated one-view/one-event counter also remains open; do not use production credentials in the simulator test.
 
 **Files:** canonical `apps/mobile/anicca-ios/aniccaios/Onboarding/PaywallVariantBView.swift`; compile prerequisite `apps/mobile/anicca-ios/aniccaios/Services/SingularManager.swift` for the diagnosed missing module import; related `OnboardingV2Tests.swift` only if a meaningful test can observe the active path without provider traffic.
 
@@ -226,8 +226,20 @@ Task 4 preliminary ASO readback: screenshot visual auditは2026-10-04のUS listi
 - [x] Synced the dedicated feature branch to latest main `3f11ad0b8be553914215aa3263fe8d48cf0f763d` (merge `c1d67a0e6aa37e0316e51e60167b01895e7943f2`) and added the compiler prerequisite `import Singular` (commit `ee0d65143f51bd9aed5c66ddc48a8bf0be6877c3`). `verify-source-boundary.sh`, diff-check and Swift parse PASS; branch is pushed, no PR.
 - [x] 2026-10-05 12:43 JST: `xcrun swiftc -typecheck -target arm64-apple-ios15.0-simulator` passed for `SingularManager.swift` against the pinned simulator SDK/framework. This proves only that file typechecks; full target build remains open.
 - [x] 2026-10-05 13:14 JST: `xcodebuild -project apps/mobile/anicca-ios/aniccaios.xcodeproj -scheme aniccaios-staging -destination 'platform=iOS Simulator,id=2DD080F2-F9F3-45DA-99E3-BAF4F1C60C1C' -derivedDataPath /Users/anicca/Library/Developer/Xcode/DerivedData/AniccaGrowthTask2a -clonedSourcePackagesDirPath /Users/anicca/Library/Developer/Xcode/SourcePackages -jobs 1 CODE_SIGNING_ALLOWED=NO build-for-testing` exited 0 with `** TEST BUILD SUCCEEDED **`; both `aniccaios.app` and `aniccaiosTests.xctest` exist. This compiles the app and test target only. No test/app launch or provider event occurred.
-- [ ] Execute a provider-isolated one-view/one-event runtime check. The current app startup initializes Mixpanel and there is no test-only event sink; do not run the app/test against a real provider. The ignored local Staging/Production xcconfigs were materialized from checked-in examples, are mode 0600, and use placeholder/`.invalid` endpoints only. Establish a local sink or existing isolated test route before app launch; never send test events to production.
-- [x] Commit/push readback confirms branch `fix/anicca-paywall-view-dedupe-20261005` HEAD `8c2d9ec3a1fc17e08bb3c09c13c711c3c5e28e57` equals origin and includes latest main `32370e730c7c021917f80d35454bc5545e189b05`; worktree is clean, no PR. Fresh reviewer found no Critical/Important issue. `PlanSelectionStepView` has no active callsite; leave the unused view unchanged. Do not merge/release until runtime and full Growth outcome gates pass.
+- [ ] Run the existing `maestro/onboarding/04-onboarding-v3-full-flow.yaml` on the dedicated simulator, record video and screenshots, and fix real flow/app failures. Use Staging config only, `-UITESTING`, no purchase, and no production analytics credential.
+- [ ] Verify one `paywall_plan_selection_viewed` for one paywall appearance only if the same Maestro run can capture it without sending test events to production. Otherwise preserve this as an explicit measurement gap; do not install a test analytics backend solely to close the checkbox.
+- [x] Commit/push readback confirms branch `fix/anicca-paywall-view-dedupe-20261005` HEAD `83000ab774d56c65f5b0dc82bc31bcab8fd030de` equals origin and includes latest main `4ca1ab6c33cabca3471ce03938d41d26681f792b`; worktree is clean, no PR. Fresh reviewer found no Critical/Important issue on the prior source delta; re-review latest branch before PR. `PlanSelectionStepView` has no active callsite; leave it unchanged.
+
+## Task 2b: TestFlight beta and Maestro evidence
+
+**Order update (2026-10-05):** Old order was Task 2a → Task 1 → Task 2/3 → Task 4 → Task 5 → Task 6, with PR/main merge waiting for the full Growth outcome. New order is Task 2a local source/Maestro acceptance → Task 2b TestFlight/Telegram deliverable → Task 1 → Task 2/3 → Task 4 → Task 5 → Task 6. Reason: Dais explicitly requests a TestFlight link and recorded E2E now, and current global instructions permit source integration after source acceptance/review/CI without waiting for production-only revenue outcomes. Cursor is Task 2a Maestro run; no in-progress upload or tester notification exists.
+
+- [ ] Confirm TestFlight signing assets and production xcconfig source without printing or committing credential values. Build the beta from a main-derived immutable release after merge; keep Maestro simulator config non-production.
+- [ ] Set the release version/build to `1.9.6` / `391` (existing ASC max build is 390; `1.9.5` is rejected). Verify project settings and ASC next-build number before changing tracked project settings.
+- [ ] Create the code PR after Maestro/source review, wait for required CI, then merge using the current main integration policy. Re-check `main` and build from that exact commit.
+- [ ] Upload the signed IPA to ASC, wait for processing, add it to existing external `anicca-beta` group (public link already enabled), submit for TestFlight beta review, and wait until the build is testable.
+- [ ] Read back the active build/group/public link from ASC. Save Maestro video and screenshots under the evidence output directory.
+- [ ] Send the working TestFlight link, Maestro video, and screenshot evidence to Dais's direct Telegram chat via the existing MTProto user session; verify the sent message/media readback.
 
 #### 2026-10-05 12:56 JST mobile revenue and acquisition refresh
 
