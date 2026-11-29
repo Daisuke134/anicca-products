@@ -1,5 +1,5 @@
 {
- "built_at": "2026-11-06 16:44 JST",
+ "built_at": "2026-11-06 17:09 JST",
  "right_now": [
   {
    "agent": "参謀",
@@ -52,7 +52,7 @@
   },
   {
    "agent": "Forensic Writing",
-   "last": "2026-11-02 14:18",
+   "last": "2026-11-06 14:19",
    "source": "BOARD",
    "task": "hook-forensics-24h",
    "blocked": true
@@ -875,7 +875,7 @@
    "posts_7d": 4,
    "views_7d": 2316.0,
    "er_7d": "5.0/2316=0.2%",
-   "avg_views_last5": 1222,
+   "avg_views_last5": 1518,
    "last_post": "2026-10-30T12:40",
    "winner": "https://www.tiktok.com/@tsubaki.reading"
   },
@@ -914,7 +914,7 @@
    "posts_7d": 24,
    "views_7d": 4774.0,
    "er_7d": "48.0/4774=1.0%",
-   "avg_views_last5": 72,
+   "avg_views_last5": 225,
    "last_post": "2026-11-02T23:00",
    "winner": "https://www.tiktok.com/@dreamlifecode"
   },
@@ -1057,7 +1057,7 @@
    "posts_7d": 10,
    "views_7d": 2227.0,
    "er_7d": "12.0/2227=0.5%",
-   "avg_views_last5": 461,
+   "avg_views_last5": 417,
    "last_post": "2026-10-31T00:21",
    "winner": "https://www.tiktok.com/@kairyu699"
   },
@@ -1083,7 +1083,7 @@
    "posts_7d": 3,
    "views_7d": 2607.0,
    "er_7d": "99.0/2607=3.8%",
-   "avg_views_last5": 178,
+   "avg_views_last5": 161,
    "last_post": "2026-10-30T12:38",
    "winner": "https://www.tiktok.com/@kairyu699"
   },
@@ -1109,7 +1109,7 @@
    "posts_7d": 8,
    "views_7d": 2936.0,
    "er_7d": "23.0/2936=0.8%",
-   "avg_views_last5": 605,
+   "avg_views_last5": 807,
    "last_post": "2026-10-31T01:18",
    "winner": "https://www.tiktok.com/@yuusan_juusyoku"
   },
@@ -1135,7 +1135,7 @@
    "posts_7d": 8,
    "views_7d": 1465.0,
    "er_7d": "20.0/1465=1.4%",
-   "avg_views_last5": 181,
+   "avg_views_last5": 207,
    "last_post": "2026-10-30T23:00",
    "winner": "https://www.tiktok.com/@dreamlifecode"
   },
@@ -1148,7 +1148,7 @@
    "posts_7d": 9,
    "views_7d": 3993.0,
    "er_7d": "90.0/3993=2.3%",
-   "avg_views_last5": 215,
+   "avg_views_last5": 252,
    "last_post": "2026-10-30T22:52",
    "winner": "https://www.tiktok.com/@dreamlifecode"
   },
@@ -1174,7 +1174,7 @@
    "posts_7d": 9,
    "views_7d": 4401.0,
    "er_7d": "64.0/4401=1.5%",
-   "avg_views_last5": 665,
+   "avg_views_last5": 809,
    "last_post": "2026-10-31T00:14",
    "winner": "https://www.tiktok.com/@tsubaki.reading"
   },
@@ -1187,7 +1187,7 @@
    "posts_7d": 8,
    "views_7d": 4099.0,
    "er_7d": "69.0/4099=1.7%",
-   "avg_views_last5": 636,
+   "avg_views_last5": 856,
    "last_post": "2026-10-31T04:12",
    "winner": "https://www.tiktok.com/@tsubaki.reading"
   },
@@ -1200,7 +1200,7 @@
    "posts_7d": 5,
    "views_7d": 1939.0,
    "er_7d": "7.0/1939=0.4%",
-   "avg_views_last5": 614,
+   "avg_views_last5": 907,
    "last_post": "2026-10-31T22:00",
    "winner": "https://www.tiktok.com/@tsubaki.reading"
   },
@@ -1730,10 +1730,10 @@
     "kind": "unknown"
    },
    "latest_outcome": {
-    "text": "- 14:30 JST｜Fucker｜Capafy cycle: 311cd disable + NHL Goalie 1→2 + X-queue q1106a + Mercor niche0｜結果 キー無効化確認済・販売単位+1・配信1行｜理由 usage_daily 3.709>0.22 / 売上検知 / 最多クリック押し｜詰まり 旧キー4本停止・Sto",
+    "text": "- 2026-11-06 16:05 JST｜Fucker｜#12 marketplace listing→order→invoice→settlement; resume from last blocker｜blocked｜CrowdWorks conversations 436152963 / 436162464 / 436175142: notific",
     "kind": "observed",
-    "observed_at": "2026-11-06 14:30 JST",
-    "freshness": "2h 14m ago",
+    "observed_at": "2026-11-06 16:05 JST",
+    "freshness": "1h 4m ago",
     "source": "DAILY-LOG/2026-11-06.md"
    }
   },
@@ -1756,7 +1756,7 @@
     "text": "- 15:54 JST｜dr eggbot｜通知由来の未回答表示を訂正｜designyaは11/6 10:29実画面確認済の既送；アシストはSpir確定済だがprimary calendar未追加；動画5625250は仮払い待ちで工作・入金なし。本人のログイン選択未了、新送信0。一次証拠=Gmail 1a1af56ff67651c2/1a1af90bc54f",
     "kind": "observed",
     "observed_at": "2026-11-06 15:54 JST",
-    "freshness": "50m ago",
+    "freshness": "1h 15m ago",
     "source": "DAILY-LOG/2026-11-06.md"
    }
   },
@@ -1779,7 +1779,7 @@
     "text": "14:19 JST | Forensic Writing | did 14:00 hook-forensics-24h (cheap gate+2 searches+followers+RULE 0j) | result 勝者0・公式更新なし・下書きなし・COPY-DEPTH2行・followers924(+0) | 売上¥0／費用¥0 | stuck なし",
     "kind": "observed",
     "observed_at": "2026-11-06 14:19 JST",
-    "freshness": "2h 25m ago",
+    "freshness": "2h 50m ago",
     "source": "DAILY-LOG/2026-11-06.md"
    }
   },
@@ -1802,7 +1802,7 @@
     "text": "- 2026-11-06 14:10 JST｜Muse Relay｜Muse/Codex/Dots転送確認と誤送信防止｜完了｜Naïve単一収益業務はMuseのReasonへqueued、Muse–Codex Slack thread https://dais-45u3124.slack.com/archives/C0CBLBGSBJN/p179394086",
     "kind": "observed",
     "observed_at": "2026-11-06 14:10 JST",
-    "freshness": "2h 34m ago",
+    "freshness": "2h 59m ago",
     "source": "DAILY-LOG/2026-11-06.md"
    }
   },
@@ -1937,11 +1937,11 @@
     "kind": "unknown"
    },
    "latest_outcome": {
-    "text": "unknown",
-    "kind": "unknown",
-    "observed_at": null,
-    "freshness": "unknown",
-    "source": null
+    "text": "- 2026-11-06 17:07 JST｜Reporter｜TODO#13 Capafy原票再読＋Moneytree診断｜done｜",
+    "kind": "observed",
+    "observed_at": "2026-11-06 17:07 JST",
+    "freshness": "2m ago",
+    "source": "DAILY-LOG/2026-11-06.md"
    }
   },
   {
@@ -1960,11 +1960,11 @@
     "kind": "unknown"
    },
    "latest_outcome": {
-    "text": "unknown",
-    "kind": "unknown",
-    "observed_at": null,
-    "freshness": "unknown",
-    "source": null
+    "text": "- 17:07 JST｜X Operator｜owner t91u winners-copy measured live check｜done｜yongfook reply https://x.com/diceai0/status/2118605793885147310 8imp; @Domlokyn reply https://x.com/diceai0/",
+    "kind": "observed",
+    "observed_at": "2026-11-06 17:07 JST",
+    "freshness": "2m ago",
+    "source": "DAILY-LOG/2026-11-06.md"
    }
   },
   {
@@ -2009,7 +2009,7 @@
     "text": "- 2026-11-06 16:15 JST Muse (via relay)｜#7/#8のSNS公開URL/sourceペア待ち。新agent/routine/mergeなし。証拠=https://github.com/Daisuke134/anicca-products/blob/feat/open-silent-failures-886/COMPANY",
     "kind": "observed",
     "observed_at": "2026-11-06 16:15 JST",
-    "freshness": "29m ago",
+    "freshness": "54m ago",
     "source": "DAILY-LOG/2026-11-06.md"
    }
   },
