@@ -1,1 +1,0 @@
-# ERRORS.md — stretch-flow

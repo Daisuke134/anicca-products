@@ -1,1 +1,0 @@
-# LEARNINGS.md — vagus-reset
