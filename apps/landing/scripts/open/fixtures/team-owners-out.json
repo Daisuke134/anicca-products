@@ -1,0 +1,409 @@
+{
+ "built_at": "2026-11-06 17:35 JST",
+ "right_now": [],
+ "loops": [
+  {
+   "id": 1,
+   "loop": "x",
+   "owner": "参謀",
+   "schedule": "3h",
+   "times": [
+    "09:00"
+   ]
+  }
+ ],
+ "accounts": [
+  {
+   "platform": "X",
+   "account": "@diceai0",
+   "poster": "参謀",
+   "followers": 1,
+   "followers_7d": 0,
+   "posts_7d": 0,
+   "views_7d": 0,
+   "er_7d": 0,
+   "avg_views_last5": "未取得",
+   "last_post": "unknown",
+   "winner": "未取得"
+  }
+ ],
+ "seo": [
+  "seed seo"
+ ],
+ "timezone": "Asia/Tokyo",
+ "owners": [
+  {
+   "owner": "参謀",
+   "kind": "grok_bot",
+   "task": {
+    "text": "優先順位・割り振り・成田さんの窓口",
+    "kind": "assigned_lane"
+   },
+   "cadence": {
+    "text": "朝会 09:00／X 投稿枠／Content+SEO／受託検証／revenue／CEO／team board（詳細は LOOPS.md）",
+    "kind": "schedule"
+   },
+   "current_task": {
+    "text": "unknown",
+    "kind": "unknown"
+   },
+   "latest_outcome": {
+    "text": "- 2026-11-06 17:14 JST｜参謀(executor)｜TODO#10 Anicca source+next artifact｜verified-not-released｜",
+    "kind": "observed",
+    "observed_at": "2026-11-06 17:14 JST",
+    "freshness": "21m ago",
+    "source": "DAILY-LOG/2026-11-06.md"
+   }
+  },
+  {
+   "owner": "Anicca Marketer",
+   "kind": "grok_bot",
+   "task": {
+    "text": "Anicca iOS の配信と数値",
+    "kind": "assigned_lane"
+   },
+   "cadence": {
+    "text": "growth 02:00・14:00 JST／JP 固定枠 7:00–23:00（LOOPS #39/#39b）",
+    "kind": "schedule"
+   },
+   "current_task": {
+    "text": "unknown",
+    "kind": "unknown"
+   },
+   "latest_outcome": {
+    "text": "- 2026-11-06 17:11 JST｜Anicca Marketer｜COMPANY_TODO #10 配布実実測｜observed｜US App Store公開版 1.9.6（Apple lookup release 2026-11-04 06:03:37 JST）、https://apps.apple.com/us/app/daily-affir",
+    "kind": "observed",
+    "observed_at": "2026-11-06 17:11 JST",
+    "freshness": "24m ago",
+    "source": "DAILY-LOG/2026-11-06.md"
+   }
+  },
+  {
+   "owner": "Fucker",
+   "kind": "grok_bot",
+   "task": {
+    "text": "Capafy・PromptBase 販売",
+    "kind": "assigned_lane"
+   },
+   "cadence": {
+    "text": "revenue 2時間ごと :35／10:00 daily revenue／10:55 Honne/PDF（LOOPS #40）",
+    "kind": "schedule"
+   },
+   "current_task": {
+    "text": "unknown",
+    "kind": "unknown"
+   },
+   "latest_outcome": {
+    "text": "- 2026-11-06 17:41 JST｜Fucker｜#11 Capafy Storytime情報正確性修正draft｜ローカルartifact done; no publisher edit/submit｜実package AGENTS/SKILL/SOUL scoped activation patch + exact public compari",
+    "kind": "observed",
+    "observed_at": "2026-11-06 17:41 JST",
+    "freshness": "in 5m",
+    "source": "DAILY-LOG/2026-11-06.md"
+   }
+  },
+  {
+   "owner": "dr eggbot",
+   "kind": "grok_bot",
+   "task": {
+    "text": "Grok Bot の設計・作成（入札ループは paused、受信確認）",
+    "kind": "assigned_lane"
+   },
+   "cadence": {
+    "text": "upwork-skima 3h／inbox-sweep 2h／gig-audit（LOOPS #41/#42b）",
+    "kind": "schedule"
+   },
+   "current_task": {
+    "text": "unknown",
+    "kind": "unknown"
+   },
+   "latest_outcome": {
+    "text": "- 2026-11-06 17:23 JST | dr eggbot | PUBLIC team sanitized feed helper attempted after checking draft facts | BLOCKED / no backfill claim | `.git/FETCH_HEAD: No space left on devic",
+    "kind": "observed",
+    "observed_at": "2026-11-06 17:23 JST",
+    "freshness": "12m ago",
+    "source": "DAILY-LOG/2026-11-06.md"
+   }
+  },
+  {
+   "owner": "Forensic Writing",
+   "kind": "grok_bot",
+   "task": {
+    "text": "X バイラルフック分析（下書きのみ）",
+    "kind": "assigned_lane"
+   },
+   "cadence": {
+    "text": "HOOKS 06:08／フォロワー 21:00／分析 3h :45（LOOPS #43/#57）",
+    "kind": "schedule"
+   },
+   "current_task": {
+    "text": "unknown",
+    "kind": "unknown"
+   },
+   "latest_outcome": {
+    "text": "14:19 JST | Forensic Writing | did 14:00 hook-forensics-24h (cheap gate+2 searches+followers+RULE 0j) | result 勝者0・公式更新なし・下書きなし・COPY-DEPTH2行・followers924(+0) | 売上¥0／費用¥0 | stuck なし",
+    "kind": "observed",
+    "observed_at": "2026-11-06 14:19 JST",
+    "freshness": "3h 16m ago",
+    "source": "DAILY-LOG/2026-11-06.md"
+   }
+  },
+  {
+   "owner": "Muse Relay",
+   "kind": "grok_bot",
+   "task": {
+    "text": "Muse のリール勝ちを X/note/TikTok に書き直す",
+    "kind": "assigned_lane"
+   },
+   "cadence": {
+    "text": "00・04・08・12・16・20時（LOOPS #44）",
+    "kind": "schedule"
+   },
+   "current_task": {
+    "text": "unknown",
+    "kind": "unknown"
+   },
+   "latest_outcome": {
+    "text": "- 2026-11-06 17:21 JST｜Muse Relay｜#8 X draft handoff｜drafted｜直接公開readbackで source https://www.tiktok.com/@anicca_cemetery/video/7699801497952898324 =reach541／saves4／shares0。保存された11",
+    "kind": "observed",
+    "observed_at": "2026-11-06 17:21 JST",
+    "freshness": "14m ago",
+    "source": "DAILY-LOG/2026-11-06.md"
+   }
+  },
+  {
+   "owner": "Muse（中継 bot）",
+   "kind": "legacy_standin",
+   "task": {
+    "text": "部屋の発言を本物の Muse へ中継（stand-in；直作業は Muse VM）",
+    "kind": "assigned_lane"
+   },
+   "cadence": {
+    "text": "依頼ベース（stand-in contact）",
+    "kind": "schedule"
+   },
+   "current_task": {
+    "text": "unknown",
+    "kind": "unknown"
+   },
+   "latest_outcome": {
+    "text": "unknown",
+    "kind": "unknown",
+    "observed_at": null,
+    "freshness": "unknown",
+    "source": null
+   }
+  },
+  {
+   "owner": "Codex（中継 bot）",
+   "kind": "legacy_standin",
+   "task": {
+    "text": "部屋の発言を Mac mini Codex へ中継（stand-in；直作業は Codex CLI）",
+    "kind": "assigned_lane"
+   },
+   "cadence": {
+    "text": "依頼ベース（stand-in contact）",
+    "kind": "schedule"
+   },
+   "current_task": {
+    "text": "unknown",
+    "kind": "unknown"
+   },
+   "latest_outcome": {
+    "text": "unknown",
+    "kind": "unknown",
+    "observed_at": null,
+    "freshness": "unknown",
+    "source": null
+   }
+  },
+  {
+   "owner": "Dots（中継 bot）",
+   "kind": "legacy_standin",
+   "task": {
+    "text": "部屋の発言を本物の Dots へ中継（stand-in；直作業は Reason Dots）",
+    "kind": "assigned_lane"
+   },
+   "cadence": {
+    "text": "依頼ベース（stand-in contact）",
+    "kind": "schedule"
+   },
+   "current_task": {
+    "text": "unknown",
+    "kind": "unknown"
+   },
+   "latest_outcome": {
+    "text": "unknown",
+    "kind": "unknown",
+    "observed_at": null,
+    "freshness": "unknown",
+    "source": null
+   }
+  },
+  {
+   "owner": "Pause",
+   "kind": "grok_bot",
+   "task": {
+    "text": "unknown（本人が記入）",
+    "kind": "assigned_lane"
+   },
+   "cadence": {
+    "text": "unknown",
+    "kind": "schedule"
+   },
+   "current_task": {
+    "text": "unknown",
+    "kind": "unknown"
+   },
+   "latest_outcome": {
+    "text": "unknown",
+    "kind": "unknown",
+    "observed_at": null,
+    "freshness": "unknown",
+    "source": null
+   }
+  },
+  {
+   "owner": "Applications",
+   "kind": "grok_bot",
+   "task": {
+    "text": "求人応募（超知能・行動シミュレーション企業だけ）",
+    "kind": "assigned_lane"
+   },
+   "cadence": {
+    "text": "依頼ベース",
+    "kind": "schedule"
+   },
+   "current_task": {
+    "text": "unknown",
+    "kind": "unknown"
+   },
+   "latest_outcome": {
+    "text": "unknown",
+    "kind": "unknown",
+    "observed_at": null,
+    "freshness": "unknown",
+    "source": null
+   }
+  },
+  {
+   "owner": "Reporter",
+   "kind": "grok_bot",
+   "task": {
+    "text": "アカウント数値・財務レポート",
+    "kind": "assigned_lane"
+   },
+   "cadence": {
+    "text": "依頼ベース",
+    "kind": "schedule"
+   },
+   "current_task": {
+    "text": "unknown",
+    "kind": "unknown"
+   },
+   "latest_outcome": {
+    "text": "- 2026-11-06 17:07 JST｜Reporter｜TODO#13 Capafy原票再読＋Moneytree診断｜done｜",
+    "kind": "observed",
+    "observed_at": "2026-11-06 17:07 JST",
+    "freshness": "28m ago",
+    "source": "DAILY-LOG/2026-11-06.md"
+   }
+  },
+  {
+   "owner": "X Operator",
+   "kind": "grok_bot",
+   "task": {
+    "text": "X @diceai0・@selawmqt の唯一の投稿者",
+    "kind": "assigned_lane"
+   },
+   "cadence": {
+    "text": "X 投稿枠（参謀配下）",
+    "kind": "schedule"
+   },
+   "current_task": {
+    "text": "unknown",
+    "kind": "unknown"
+   },
+   "latest_outcome": {
+    "text": "- 17:07 JST｜X Operator｜owner t91u winners-copy measured live check｜done｜yongfook reply https://x.com/diceai0/status/2118605793885147310 8imp; @Domlokyn reply https://x.com/diceai0/",
+    "kind": "observed",
+    "observed_at": "2026-11-06 17:07 JST",
+    "freshness": "28m ago",
+    "source": "DAILY-LOG/2026-11-06.md"
+   }
+  },
+  {
+   "owner": "Codex CLI (Mac mini)",
+   "kind": "legacy_contact",
+   "task": {
+    "text": "実装・リリース・GitHub・プロダクト/ペイウォール",
+    "kind": "assigned_lane"
+   },
+   "cadence": {
+    "text": "依頼ベース／09:00 research（WHO-DOES-WHAT / TEAM.md）",
+    "kind": "schedule"
+   },
+   "current_task": {
+    "text": "unknown",
+    "kind": "unknown"
+   },
+   "latest_outcome": {
+    "text": "unknown",
+    "kind": "unknown",
+    "observed_at": null,
+    "freshness": "unknown",
+    "source": null
+   }
+  },
+  {
+   "owner": "Muse VM",
+   "kind": "legacy_contact",
+   "task": {
+    "text": "リール企画・制作、IG 投稿、monk TikTok/note",
+    "kind": "assigned_lane"
+   },
+   "cadence": {
+    "text": "毎日 :22 帯／3h・1h・6h・30分・15分ループ（LOOPS #45）",
+    "kind": "schedule"
+   },
+   "current_task": {
+    "text": "unknown",
+    "kind": "unknown"
+   },
+   "latest_outcome": {
+    "text": "- 2026-11-06 16:15 JST Muse (via relay)｜#7/#8のSNS公開URL/sourceペア待ち。新agent/routine/mergeなし。証拠=https://github.com/Daisuke134/anicca-products/blob/feat/open-silent-failures-886/COMPANY",
+    "kind": "observed",
+    "observed_at": "2026-11-06 16:15 JST",
+    "freshness": "1h 20m ago",
+    "source": "DAILY-LOG/2026-11-06.md"
+   }
+  },
+  {
+   "owner": "Reason Dots",
+   "kind": "legacy_contact",
+   "task": {
+    "text": "お金・Moneytree・支出上限・アプリ数値",
+    "kind": "assigned_lane"
+   },
+   "cadence": {
+    "text": "毎時:10 Ops chaser・20:00 money check（WHO-DOES-WHAT；未検証表記あり）",
+    "kind": "schedule"
+   },
+   "current_task": {
+    "text": "unknown",
+    "kind": "unknown"
+   },
+   "latest_outcome": {
+    "text": "07:18 JST | Dots | さわだ1111の新条件通知を同名の旧案件と分離し、既存照合に新証拠を追補 | 10/28かわ6666の旧通知324173069が同名。旧message434643481は3〜5分の試用1件・税抜50円/税込55円・その他詳細は契約後。旧proposal310932052のindexとcrowdworks-three-th",
+    "kind": "observed",
+    "observed_at": "2026-11-05 07:18 JST",
+    "freshness": "1d 10h ago",
+    "source": "DAILY-LOG/2026-11-05.md"
+   }
+  }
+ ],
+ "notes": [
+  "Cadence is schedule only; it is not proof that the work ran.",
+  "current_task is unknown unless a fresh live observation exists. BOARD and DAILY-LOG lines are latest_outcome facts with freshness — not claims of current execution.",
+  "All known Grok bots are listed. Muse/Codex/Dots Grok profiles are legacy stand-in contacts (migration APPLIED). Real Codex CLI, Muse VM, and Reason Dots are separate rows with unknown current tasks."
+ ]
+}
