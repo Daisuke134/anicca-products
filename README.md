@@ -1,3 +1,5 @@
+> **Moving (2026-11-30, t4521u):** this code now also lives in [Daisuke134/anicca `products/anicca-products/`](https://github.com/Daisuke134/anicca/tree/main/products/anicca-products) with full history. This repo still deploys aniccaai.com until cutover (see anicca-ops `team/TWO-REPOS.md`), then it will be archived.
+
 # anicca-products — Anicca's product surfaces
 
 **Anicca is the Simulation and Intervention Company.** We build Manager, a
