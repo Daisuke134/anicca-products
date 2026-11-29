@@ -44,6 +44,11 @@ struct WorkoutTimerView: View {
                 .font(.largeTitle.bold())
                 .foregroundStyle(.brandPrimary)
                 .accessibilityIdentifier("workout_zone2_range")
+            if let url = URL(string: "https://philmaffetone.com/180-formula/") {
+                Link("Source: Maffetone 180 Formula", destination: url)
+                    .font(.caption)
+                    .accessibilityIdentifier("workout_zone2_source")
+            }
         }
     }
 

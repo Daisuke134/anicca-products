@@ -50,32 +50,55 @@ struct SettingsView: View {
     }
 
     private var timerSection: some View {
-        Section("Timer") {
-            HStack {
-                Label("Interval", systemImage: "clock.fill")
-                Spacer()
-                Text("\(viewModel.timerIntervalMinutes)m")
-                    .foregroundStyle(AppColors.textSecondary)
-                if !viewModel.isPro {
-                    Image(systemName: "lock.fill")
-                        .foregroundStyle(AppColors.textTertiary)
-                        .font(.caption)
+        Section {
+            if viewModel.isPro {
+                Picker(selection: $viewModel.timerIntervalMinutes) {
+                    ForEach([10, 15, 20, 30, 45, 60], id: \.self) { Text("\($0)m").tag($0) }
+                } label: {
+                    Label("Interval", systemImage: "clock.fill")
                 }
-            }
-            .accessibilityIdentifier(AccessibilityID.settingsIntervalRow)
+                .accessibilityIdentifier(AccessibilityID.settingsIntervalRow)
 
-            HStack {
-                Label("Schedule", systemImage: "calendar")
-                Spacer()
-                Text(viewModel.scheduleEnabled ? "On" : "Off")
-                    .foregroundStyle(AppColors.textSecondary)
-                if !viewModel.isPro {
-                    Image(systemName: "lock.fill")
-                        .foregroundStyle(AppColors.textTertiary)
-                        .font(.caption)
+                Toggle(isOn: $viewModel.scheduleEnabled) {
+                    Label("Schedule", systemImage: "calendar")
                 }
+                .accessibilityIdentifier(AccessibilityID.settingsScheduleRow)
+                if viewModel.scheduleEnabled {
+                    Picker("Start", selection: $viewModel.scheduleStartHour) {
+                        ForEach(0..<24, id: \.self) { Text(String(format: "%02d:00", $0)).tag($0) }
+                    }
+                    Picker("End", selection: $viewModel.scheduleEndHour) {
+                        ForEach(0..<24, id: \.self) { Text(String(format: "%02d:00", $0)).tag($0) }
+                    }
+                }
+            } else {
+                lockedRow(title: "Interval", icon: "clock.fill", value: "\(viewModel.timerIntervalMinutes)m")
+                    .accessibilityIdentifier(AccessibilityID.settingsIntervalRow)
+                lockedRow(title: "Schedule", icon: "calendar", value: viewModel.scheduleEnabled ? "On" : "Off")
+                    .accessibilityIdentifier(AccessibilityID.settingsScheduleRow)
             }
-            .accessibilityIdentifier(AccessibilityID.settingsScheduleRow)
+        } header: {
+            Text("Timer")
+        } footer: {
+            if viewModel.isPro {
+                Text("Interval changes apply the next time you start a session. Schedule limits break reminders to the hours you choose.")
+            }
+        }
+    }
+
+    private func lockedRow(title: String, icon: String, value: String) -> some View {
+        Button {
+            viewModel.openPaywall()
+        } label: {
+            HStack {
+                Label(title, systemImage: icon)
+                Spacer()
+                Text(value)
+                    .foregroundStyle(AppColors.textSecondary)
+                Image(systemName: "lock.fill")
+                    .foregroundStyle(AppColors.textTertiary)
+                    .font(.caption)
+            }
         }
     }
 
@@ -123,6 +146,10 @@ struct SettingsView: View {
 
     private var aboutSection: some View {
         Section("About") {
+            if let url = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/") {
+                Link("Terms of Use (EULA)", destination: url)
+            }
+
             if let url = viewModel.privacyPolicyURL {
                 Link(destination: url) {
                     HStack {

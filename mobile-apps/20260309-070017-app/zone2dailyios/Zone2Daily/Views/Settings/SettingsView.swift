@@ -49,6 +49,10 @@ struct SettingsView: View {
                             .accessibilityIdentifier("btn_upgrade")
                     }
                 }
+                Section("Health Information") {
+                    NavigationLink("Sources & Medical Disclaimer") { SourcesView() }
+                        .accessibilityIdentifier("btn_sources")
+                }
                 Section {
                     if let privacyURL = URL(string: "https://aniccaai.com/privacy") {
                         Link("Privacy Policy", destination: privacyURL)
@@ -66,5 +70,35 @@ struct SettingsView: View {
             }
         }
         .accessibilityIdentifier("screen_settings")
+    }
+}
+
+struct SourcesView: View {
+    private let sources: [(String, String, String)] = [
+        ("Zone 2 heart rate (180 Formula)", "Maffetone, P. The MAF 180 Formula.", "https://philmaffetone.com/180-formula/"),
+        ("Weekly activity goal (150 min/week)", "WHO guidelines on physical activity and sedentary behaviour (2020).", "https://www.who.int/publications/i/item/9789240015128"),
+        ("Target heart rate zones", "American Heart Association. Target Heart Rates Chart.", "https://www.heart.org/en/healthy-living/fitness/fitness-basics/target-heart-rates")
+    ]
+    var body: some View {
+        List {
+            Section {
+                Text("Zone2Daily estimates your Zone 2 heart rate range from your age. These are general estimates, not medical advice. Talk to a doctor before starting a new exercise program, especially if you have a heart condition or take medication that affects heart rate.")
+                    .font(.footnote)
+            }
+            Section("Sources") {
+                ForEach(sources, id: \.0) { item in
+                    if let url = URL(string: item.2) {
+                        Link(destination: url) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(item.0).font(.subheadline.bold())
+                                Text(item.1).font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .navigationTitle("Sources")
+        .accessibilityIdentifier("screen_sources")
     }
 }

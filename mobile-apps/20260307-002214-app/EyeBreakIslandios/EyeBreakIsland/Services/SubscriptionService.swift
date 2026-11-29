@@ -33,6 +33,11 @@ final class SubscriptionService: ObservableObject, SubscriptionServiceProtocol {
         #endif
     }
 
+    /// Any active entitlement unlocks Pro (guards against an entitlement identifier mismatch).
+    static func hasPremium(_ info: CustomerInfo) -> Bool {
+        info.entitlements["premium"]?.isActive == true || !info.entitlements.active.isEmpty
+    }
+
     func loadOfferings() async throws -> [Package] {
         let offerings = try await Purchases.shared.offerings()
         return offerings.current?.availablePackages ?? []
@@ -52,24 +57,29 @@ final class SubscriptionService: ObservableObject, SubscriptionServiceProtocol {
         }
         #else
         let result = try await Purchases.shared.purchase(package: package)
-        if result.customerInfo.entitlements["premium"]?.isActive == true {
-            status = .pro
+        if result.userCancelled { return false }
+        if Self.hasPremium(result.customerInfo) {
+            await MainActor.run { status = .pro }
             return true
         }
-        return result.userCancelled ? false : true
+        // Receipt may still be syncing: re-fetch fresh customer info once.
+        let refreshed = await checkStatus()
+        return refreshed == .pro
         #endif
     }
 
     func restorePurchases() async throws -> SubscriptionStatus {
         let info = try await Purchases.shared.restorePurchases()
-        status = info.entitlements["premium"]?.isActive == true ? .pro : .free
+        let newStatus: SubscriptionStatus = Self.hasPremium(info) ? .pro : .free
+        await MainActor.run { status = newStatus }
         return status
     }
 
     func checkStatus() async -> SubscriptionStatus {
         do {
-            let info = try await Purchases.shared.customerInfo()
-            status = info.entitlements["premium"]?.isActive == true ? .pro : .free
+            let info = try await Purchases.shared.customerInfo(fetchPolicy: .fetchCurrent)
+            let newStatus: SubscriptionStatus = Self.hasPremium(info) ? .pro : .free
+            await MainActor.run { status = newStatus }
         } catch {
             // Use cached status on error
         }

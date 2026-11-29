@@ -29,6 +29,28 @@ HOME_ROOT="${HOME:?HOME must be set}"
 DATA_HOME="${LIFE_MANAGER_DATA_HOME:-$HOME_ROOT/.local/share/life-manager}"
 STATE_HOME="${LIFE_MANAGER_STATE_HOME:-$HOME_ROOT/.local/state/life-manager}"
 
+CANONICAL_HOME="$(/usr/bin/python3 -I -c 'import os,pwd; print(pwd.getpwuid(os.getuid()).pw_dir)')" \
+  || die "canonical OS home is unavailable"
+[[ "$CANONICAL_HOME" = /* && -d "$CANONICAL_HOME" ]] \
+  || die "canonical OS home is invalid"
+GUARD_PATH="$CANONICAL_HOME/gig/releases/life-manager/current/skills/earn/gig/scripts/gig_disk_guard.py"
+[[ -f "$GUARD_PATH" && ! -L "$GUARD_PATH" && -r "$GUARD_PATH" ]] \
+  || die "Life Manager disk guard is unavailable at $GUARD_PATH"
+GUARD_COMPILE_DIR="$(mktemp -d "${TMPDIR:-/tmp}/life-manager-disk-guard.XXXXXX")" \
+  || die "Life Manager disk guard compile staging failed"
+GUARD_COMPILE_PATH="$GUARD_COMPILE_DIR/gig_disk_guard.py"
+if ! cp "$GUARD_PATH" "$GUARD_COMPILE_PATH" \
+  || ! /usr/bin/python3 -I -m py_compile "$GUARD_COMPILE_PATH"; then
+  rm -rf "$GUARD_COMPILE_DIR"
+  die "Life Manager disk guard failed py_compile"
+fi
+rm -rf "$GUARD_COMPILE_DIR"
+GUARD_COMPILE_DIR=""
+GUARD_SHA256="$(/usr/bin/shasum -a 256 "$GUARD_PATH" | /usr/bin/awk '{print $1}')" \
+  || die "Life Manager disk guard sha256 failed"
+[[ "$GUARD_SHA256" =~ ^[[:xdigit:]]{64}$ ]] \
+  || die "Life Manager disk guard sha256 is invalid"
+
 AFFILIATE_DATA="$DATA_HOME/affiliate"
 RELEASES="$AFFILIATE_DATA/releases"
 RELEASE="$RELEASES/$HEAD_SHA"
@@ -97,12 +119,26 @@ fi
   '["legacy/SHA256SUMS","legacy/DEPENDENCIES.sha256"]' "$RECEIPT_STAGE"
 /usr/bin/plutil -insert missing_dependency_inventory -string \
   "publisher and commission reconciliation remain gated" "$RECEIPT_STAGE"
+/usr/bin/plutil -insert disk_guard_path -string "$GUARD_PATH" "$RECEIPT_STAGE"
+/usr/bin/plutil -insert disk_guard_sha256 -string "$GUARD_SHA256" "$RECEIPT_STAGE"
+/usr/bin/plutil -insert external_dependencies -array "$RECEIPT_STAGE"
+/usr/bin/plutil -insert external_dependencies.0 -dictionary "$RECEIPT_STAGE"
+/usr/bin/plutil -insert external_dependencies.0.name -string \
+  "life-manager-disk-guard" "$RECEIPT_STAGE"
+/usr/bin/plutil -insert external_dependencies.0.path -string \
+  "$GUARD_PATH" "$RECEIPT_STAGE"
+/usr/bin/plutil -insert external_dependencies.0.sha256 -string \
+  "$GUARD_SHA256" "$RECEIPT_STAGE"
 /usr/bin/plutil -insert excluded_mutable_paths -json '["state"]' "$RECEIPT_STAGE"
 if [[ "$INSTALL_LAUNCHD" == "1" ]]; then
   /usr/bin/plutil -insert launchd_owners -json \
-    '["ai.anicca.affiliate-browser","ai.anicca.affiliate-x-browser","ai.anicca.affiliate-loop"]' "$RECEIPT_STAGE"
+    '["ai.anicca.affiliate-browser","ai.anicca.affiliate-impact-browser","ai.anicca.affiliate-x-browser","ai.anicca.affiliate-loop"]' "$RECEIPT_STAGE"
+  /usr/bin/plutil -insert deferred_launchd_owners -json '[]' "$RECEIPT_STAGE"
 else
   /usr/bin/plutil -insert launchd_owners -array "$RECEIPT_STAGE"
+  /usr/bin/plutil -insert deferred_launchd_owners -json \
+    '["ai.anicca.affiliate-browser","ai.anicca.affiliate-impact-browser","ai.anicca.affiliate-x-browser"]' \
+    "$RECEIPT_STAGE"
 fi
 /usr/bin/plutil -convert json "$RECEIPT_STAGE"
 if [[ -e "$RECEIPT" ]]; then
@@ -119,7 +155,6 @@ if [[ "$INSTALL_LAUNCHD" != "1" ]]; then
   printf 'installed local affiliate release without launchd %s\n' "$HEAD_SHA"
   exit 0
 fi
-
 CLOAK_PYTHON="$HOME_ROOT/.openclaw/skills/_shared/venv-cloak/bin/python"
 [[ -x "$CLOAK_PYTHON" ]] || die "CloakBrowser Python is unavailable"
 PROFILE_ROOT="$HOME_ROOT/.cloak/profiles/affiliate"
@@ -130,6 +165,7 @@ LAUNCH_AGENTS="$HOME_ROOT/Library/LaunchAgents"
 LOG_DIR="$HOME_ROOT/.local/state/life-manager/affiliate/logs"
 mkdir -p "$LAUNCH_AGENTS" "$LOG_DIR"
 BROWSER_PLIST="$LAUNCH_AGENTS/ai.anicca.affiliate-browser.plist"
+IMPACT_BROWSER_PLIST="$LAUNCH_AGENTS/ai.anicca.affiliate-impact-browser.plist"
 X_BROWSER_PLIST="$LAUNCH_AGENTS/ai.anicca.affiliate-x-browser.plist"
 LOOP_PLIST="$LAUNCH_AGENTS/ai.anicca.affiliate-loop.plist"
 cat > "$BROWSER_PLIST" <<EOF
@@ -141,6 +177,17 @@ cat > "$BROWSER_PLIST" <<EOF
 <key>EnvironmentVariables</key><dict><key>HOME</key><string>$HOME_ROOT</string><key>AFFILIATE_BROWSER_PROFILE</key><string>$PROFILE_ROOT/en</string><key>AFFILIATE_CDP_PORT</key><string>9324</string></dict>
 <key>RunAtLoad</key><true/><key>KeepAlive</key><true/><key>ThrottleInterval</key><integer>30</integer>
 <key>StandardOutPath</key><string>$LOG_DIR/browser.out.log</string><key>StandardErrorPath</key><string>$LOG_DIR/browser.err.log</string>
+</dict></plist>
+EOF
+cat > "$IMPACT_BROWSER_PLIST" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>ai.anicca.affiliate-impact-browser</string>
+<key>ProgramArguments</key><array><string>$CLOAK_PYTHON</string><string>$CURRENT/scripts/local_browser.py</string></array>
+<key>EnvironmentVariables</key><dict><key>HOME</key><string>$HOME_ROOT</string><key>AFFILIATE_BROWSER_PROFILE</key><string>$PROFILE_ROOT/impact-en</string><key>AFFILIATE_CDP_PORT</key><string>9327</string><key>AFFILIATE_START_URL</key><string>https://app.impact.com/login.user</string></dict>
+<key>RunAtLoad</key><true/><key>KeepAlive</key><true/><key>ThrottleInterval</key><integer>30</integer>
+<key>StandardOutPath</key><string>$LOG_DIR/impact-browser.out.log</string><key>StandardErrorPath</key><string>$LOG_DIR/impact-browser.err.log</string>
 </dict></plist>
 EOF
 cat > "$X_BROWSER_PLIST" <<EOF
@@ -165,8 +212,8 @@ cat > "$LOOP_PLIST" <<EOF
 <key>StandardOutPath</key><string>$LOG_DIR/loop.out.log</string><key>StandardErrorPath</key><string>$LOG_DIR/loop.err.log</string>
 </dict></plist>
 EOF
-/usr/bin/plutil -lint "$BROWSER_PLIST" "$X_BROWSER_PLIST" "$LOOP_PLIST" >/dev/null
-for label in ai.anicca.affiliate-loop ai.anicca.affiliate-x-browser ai.anicca.affiliate-browser; do
+/usr/bin/plutil -lint "$BROWSER_PLIST" "$IMPACT_BROWSER_PLIST" "$X_BROWSER_PLIST" "$LOOP_PLIST" >/dev/null
+for label in ai.anicca.affiliate-loop ai.anicca.affiliate-x-browser ai.anicca.affiliate-impact-browser ai.anicca.affiliate-browser; do
   /bin/launchctl bootout "gui/$(id -u)/$label" >/dev/null 2>&1 || true
 done
 
@@ -188,6 +235,14 @@ for attempt in {1..30}; do
     break
   fi
   [[ "$attempt" != "30" ]] || die "affiliate browser CDP did not become ready"
+  sleep 1
+done
+bootstrap_agent "$IMPACT_BROWSER_PLIST"
+for attempt in {1..30}; do
+  if /usr/bin/curl -fsS --max-time 2 "http://127.0.0.1:9327/json/version" >/dev/null 2>&1; then
+    break
+  fi
+  [[ "$attempt" != "30" ]] || die "affiliate Impact browser CDP did not become ready"
   sleep 1
 done
 bootstrap_agent "$X_BROWSER_PLIST"

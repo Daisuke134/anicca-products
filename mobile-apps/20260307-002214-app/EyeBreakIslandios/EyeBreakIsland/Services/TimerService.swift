@@ -19,13 +19,31 @@ final class TimerService: ObservableObject, TimerServiceProtocol {
 
     private var timer: Timer?
     private var activity: Activity<EyeBreakAttributes>?
-    let workInterval: Int
+    private let fixedWorkInterval: Int?
     let breakInterval: Int
 
-    init(workInterval: Int = 20 * 60, breakInterval: Int = 20) {
-        self.workInterval = workInterval
+    /// Work interval in seconds. Uses the Pro "Interval" setting when one is saved.
+    var workInterval: Int {
+        if let fixedWorkInterval { return fixedWorkInterval }
+        let minutes = UserDefaults.standard.integer(forKey: Constants.timerIntervalMinutesKey)
+        return (minutes > 0 ? minutes : Constants.defaultWorkIntervalMinutes) * 60
+    }
+
+    init(workInterval: Int? = nil, breakInterval: Int = 20) {
+        self.fixedWorkInterval = workInterval
         self.breakInterval = breakInterval
-        self.remainingSeconds = workInterval
+        self.remainingSeconds = 0
+        self.remainingSeconds = self.workInterval
+    }
+
+    /// Pro "Schedule": when enabled, break reminders only fire inside the chosen hours.
+    private var isWithinSchedule: Bool {
+        let d = UserDefaults.standard
+        guard d.bool(forKey: Constants.scheduleEnabledKey) else { return true }
+        let start = d.object(forKey: Constants.scheduleStartHourKey) as? Int ?? 9
+        let end = d.object(forKey: Constants.scheduleEndHourKey) as? Int ?? 17
+        let hour = Calendar.current.component(.hour, from: Date())
+        return start <= end ? (hour >= start && hour < end) : (hour >= start || hour < end)
     }
 
     func startSession() {
@@ -83,7 +101,12 @@ final class TimerService: ObservableObject, TimerServiceProtocol {
                 self.timer?.invalidate()
                 switch self.timerState {
                 case .running:
-                    self.startBreak()
+                    if self.isWithinSchedule {
+                        self.startBreak()
+                    } else {
+                        self.remainingSeconds = self.workInterval
+                        self.startTimer()
+                    }
                 case .breaking:
                     self.completeBreak()
                 default:

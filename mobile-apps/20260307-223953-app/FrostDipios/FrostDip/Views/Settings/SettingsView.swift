@@ -83,6 +83,10 @@ struct SettingsView: View {
                 .accessibilityIdentifier(AccessibilityID.settingsPrivacy)
             }
 
+            if let url = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/") {
+                Link("Terms of Use (EULA)", destination: url)
+            }
+
             HStack {
                 Text("Version")
                 Spacer()
