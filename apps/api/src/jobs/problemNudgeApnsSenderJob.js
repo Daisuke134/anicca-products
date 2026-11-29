@@ -530,7 +530,7 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
           // Telemetry failure must never turn a successful APNs send into a retry.
           const acceptedEvent = notificationSentEvent({
             profileId, deliveryId, sendRowId: sendRow.id,
-            scheduledTime, lang, decision, apnsResult: out,
+            scheduledTime, lang, quoteId, decision, apnsResult: out,
           });
           if (acceptedEvent) await captureEvent(acceptedEvent).catch(() => false);
         } catch (e) {

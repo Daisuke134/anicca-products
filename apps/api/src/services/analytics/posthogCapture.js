@@ -10,7 +10,7 @@ function nonempty(value) {
 }
 
 export function notificationSentEvent({
-  profileId, deliveryId, sendRowId, scheduledTime, lang, decision, apnsResult,
+  profileId, deliveryId, sendRowId, scheduledTime, lang, quoteId, decision, apnsResult,
 } = {}) {
   if (apnsResult?.ok !== true ||
       !nonempty(profileId) || !nonempty(deliveryId) || !nonempty(sendRowId) ||
@@ -26,6 +26,7 @@ export function notificationSentEvent({
       delivery_id: deliveryId,
       send_row_id: sendRowId,
       variant: nonempty(decision?.chosen?.kind) ? decision.chosen.kind : null,
+      quote_id: nonempty(quoteId) ? quoteId : null,
       local_hour: Number(scheduledTime.slice(0, 2)),
       slot: scheduledTime,
       lang: nonempty(lang) ? lang : null,

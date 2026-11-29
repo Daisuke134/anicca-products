@@ -5,7 +5,7 @@ import { captureEvent, notificationSentEvent } from '../src/services/analytics/p
 
 const valid = {
   profileId: 'profile-test-1', deliveryId: 'delivery-test-1', sendRowId: 'send-test-1',
-  scheduledTime: '09:00', lang: 'en',
+  scheduledTime: '09:00', lang: 'en', quoteId: 'quote-en-007',
   decision: { backend: 'manager-v1', assigned_probability: 0.5, chosen: { kind: 'reflection' } },
   apnsResult: { ok: true, apnsId: 'apns-test-1' },
 };
@@ -18,6 +18,8 @@ test('APNs acceptance is not device delivery or notification open', () => {
   assert.equal(x.properties.delivery_id, valid.deliveryId);
   assert.equal(x.properties.send_row_id, valid.sendRowId);
   assert.equal(x.properties.variant, 'reflection');
+  assert.equal(x.properties.quote_id, 'quote-en-007');
+  assert.equal(x.properties.slot, '09:00');
   assert.equal(x.properties.local_hour, 9);
   assert.equal(x.properties.event_scope, 'APNS_PROVIDER_ACCEPTED');
   assert.equal(Object.hasOwn(x.properties, 'opened'), false);
@@ -44,6 +46,14 @@ test('unobserved variant/assigned probability are null, not inferred', () => {
   const x = notificationSentEvent({ ...valid, decision: { backend: 'manager-v1', chosen: {} } });
   assert.equal(x.properties.variant, null);
   assert.equal(x.properties.assigned_probability, null);
+});
+
+test('unobserved quoteId is null, not filled from slot or a stand-in', () => {
+  for (const quoteId of [undefined, null, '', '   ']) {
+    const x = notificationSentEvent({ ...valid, quoteId });
+    assert.equal(x.properties.quote_id, null);
+    assert.equal(x.properties.slot, valid.scheduledTime);
+  }
 });
 
 test('missing PostHog project token emits no network request', async () => {

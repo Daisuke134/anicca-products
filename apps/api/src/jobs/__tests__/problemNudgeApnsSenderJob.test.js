@@ -344,10 +344,36 @@ describe('runProblemNudgeApnsSender', () => {
     expect(captured.event).toBe('notification_sent');
     expect(captured.distinct_id).toBe(PROFILE_ID);
     expect(captured.properties.event_scope).toBe('APNS_PROVIDER_ACCEPTED');
+    expect(captured.properties.slot).toBe('08:00');
+    expect(captured.properties).toHaveProperty('quote_id', null);
     expect(captured.properties.$process_person_profile).toBe(false);
     expect(captured.properties.device_token).toBeUndefined();
     expect(captured.properties.opened).toBeUndefined();
     expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
+  });
+
+  it('accepted send is sent:1 failed:0, emits once, and the next run does not retry', async () => {
+    process.env.POSTHOG_API_KEY = 'phc_synthetic';
+    const { sends } = useDurableSendState();
+    let captures = 0;
+    posthogImpl = async (_href, options) => {
+      captures += 1;
+      JSON.parse(options.body);
+      return { ok: true, status: 200 };
+    };
+    const apnsClient = acceptedClient();
+    const nowUtc = new Date('2026-02-13T08:00:00.000Z');
+
+    const first = await runProblemNudgeApnsSender(nowUtc, { apnsClient });
+    expect(first).toMatchObject({ ok: true, sent: 1, failed: 0 });
+    expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
+    expect(captures).toBe(1);
+    expect([...sends.values()].every(row => row.status === 'sent')).toBe(true);
+
+    const second = await runProblemNudgeApnsSender(nowUtc, { apnsClient });
+    expect(second).toMatchObject({ ok: true, sent: 0, failed: 0 });
+    expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
+    expect(captures).toBe(1);
   });
 
   it('makes no PostHog HTTP request when POSTHOG_API_KEY is missing', async () => {
