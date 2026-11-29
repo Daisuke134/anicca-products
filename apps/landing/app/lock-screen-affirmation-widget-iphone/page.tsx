@@ -11,9 +11,11 @@ import ResearchPostPage, {
 const SLUG = "lock-screen-affirmation-widget-iphone";
 const CANONICAL = `https://aniccaai.com/${SLUG}`;
 const TITLE = "How to Put an Affirmation on Your iPhone Lock Screen";
-// The article's own meta description, verbatim (served on the page today).
+// OC-SEO1 (anicca-ops 2026-11-30): the article now follows the blog.theiam.app
+// how-to shape (what you need / numbered steps / troubleshooting / try it) and
+// links the App Store directly with ct=seo-lockscreen-howto.
 const DESCRIPTION =
-  "Learn how to easily add uplifting affirmations to your iPhone Lock Screen with the Anicca app, keeping positivity in sight throughout your day.";
+  "Put a short affirmation on your iPhone Lock Screen in about a minute (iOS 16+): number the steps, pick the widget size, and keep the clock from covering the words.";
 
 export const dynamic = "force-static";
 
@@ -59,11 +61,46 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+// OC-SEO1: FAQPage parity with the sibling /home-screen-affirmation-widget-iphone
+// page. Every answer is built ONLY from facts already stated in the article
+// itself (data/research/lock-screen-affirmation-widget-iphone.json).
+const FAQ_ITEMS: { question: string; answer: string }[] = [
+  {
+    question: "My Anicca widget is not showing up after I added it. What should I do?",
+    answer:
+      "Restart your iPhone, check that Anicca has the permissions it asks for, remove and re-add the widget, and make sure you have the latest version from the App Store.",
+  },
+  {
+    question: "How often do the affirmation words change?",
+    answer:
+      "The line changes on its own through the day. You do not need to do anything; the app refreshes the affirmation so the words stay fresh.",
+  },
+  {
+    question: "Does the Anicca app cost money?",
+    answer:
+      "Anicca is free to download and has a 3-day trial of the full set of affirmations and reminders. After the trial, continued access is a subscription; the plans and prices are shown on the purchase screen in the app.",
+  },
+];
+
+const FAQ_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+};
+
 export default async function LockScreenAffirmationWidgetHowToPage() {
   const content = await ResearchPostPage({ params: { slug: SLUG } });
   return (
     <>
       {content}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_JSON_LD) }}
+      />
       <footer style={{ padding: "2rem 1rem", textAlign: "center" }}>
         <Link href="/home-screen-affirmation-widget-iphone">
           How to add an affirmation widget to your iPhone Home Screen →
