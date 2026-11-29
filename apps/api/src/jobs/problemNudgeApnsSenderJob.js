@@ -7,6 +7,7 @@ import { toLocalDateString, toLocalTimeHHMM } from '../utils/timezone.js';
 import { normalizeCatalogLang } from '../modules/problem_nudges/catalogLoader.js';
 import { appName } from '../modules/affirmations/affirmationsLoader.js';
 import ApnsClient, { ApnsError } from '../services/apns/apnsClient.js';
+import { captureEvent } from '../services/analytics/posthogCapture.js';
 import { getEntitlementState } from '../services/subscriptionStore.js';
 import { getRawPushEnv, parsePushEnv } from '../utils/pushEnv.js';
 
@@ -24,6 +25,25 @@ const AFFIRMATION_PRO_SLOTS = ['08:00', '12:30', '17:30', '21:30'];
 function pushDecisionId(profileId, day, slot) {
   const hex = createHash('sha256').update(JSON.stringify([profileId, day, slot])).digest('hex');
   return `${hex.slice(0,8)}-${hex.slice(8,12)}-4${hex.slice(13,16)}-a${hex.slice(17,20)}-${hex.slice(20,32)}`;
+}
+
+// Duolingo KDD'20 logs every send/suppress: the bandit can only learn from
+// observed sends. Build one property bag shared by notification_sent and
+// notification_suppressed so both events are joinable on the same nudge_id.
+function nudgeEventProperties({ profileId, deliveryDayLocal, scheduledTime, variant, lang, decision }) {
+  return {
+    nudge_id: pushDecisionId(profileId, deliveryDayLocal, scheduledTime),
+    variant: Number.isInteger(variant) ? variant : null,
+    local_hour: Number(String(scheduledTime).slice(0, 2)),
+    slot: scheduledTime,
+    local_day: deliveryDayLocal,
+    lang,
+    decision_source: decision?.backend === 'manager-v1' ? 'manager' : 'fallback',
+    assigned_probability: Number.isFinite(decision?.assigned_probability)
+      ? decision.assigned_probability
+      : null,
+    policy_version: decision?.policy_version || null,
+  };
 }
 
 async function managerPushDecision({ profileId, deliveryDayLocal, scheduledTime, lang }) {
@@ -328,10 +348,28 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
             await managerPushDecision({ profileId, deliveryDayLocal, scheduledTime, lang });
         } catch {
           logger.warn('Manager unavailable; push suppressed (no catalogue fallback)');
+          await captureEvent({
+            event: 'notification_suppressed',
+            distinctId: profileId,
+            properties: {
+              ...nudgeEventProperties({ profileId, deliveryDayLocal, scheduledTime, variant: variantIndex, lang, decision: null }),
+              reason: 'manager_unavailable',
+            },
+          }).catch(() => {});
           return;
         }
         // Old catalogue rows must never be silently re-sent as model decisions.
-        if (decision.backend !== 'manager-v1' || !decision.send) return;
+        if (decision.backend !== 'manager-v1' || !decision.send) {
+          await captureEvent({
+            event: 'notification_suppressed',
+            distinctId: profileId,
+            properties: {
+              ...nudgeEventProperties({ profileId, deliveryDayLocal, scheduledTime, variant: variantIndex, lang, decision }),
+              reason: decision.backend !== 'manager-v1' ? 'not_manager_decision' : 'decision_hold',
+            },
+          }).catch(() => {});
+          return;
+        }
         const quoteId = null;
         const title = snapshot?.messageTitle || appName(lang);
         const hook = snapshot?.messageBody || decision.chosen.text;
@@ -515,6 +553,16 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
             payload,
             apnsIdempotencyKey: `${t.id}:${problemType}:${scheduledTime}:${deliveryDayLocal}`,
           });
+          await captureEvent({
+            event: 'notification_sent',
+            distinctId: profileId,
+            properties: {
+              ...nudgeEventProperties({ profileId, deliveryDayLocal, scheduledTime, variant: variantIndex, lang, decision }),
+              delivery_id: deliveryId,
+              push_token_id: t.id,
+              apns_status: 200,
+            },
+          }).catch(() => {});
           sent += 1;
           await prisma.nudgeDeliverySend.update({
             where: { id: sendRow.id },
