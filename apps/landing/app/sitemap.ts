@@ -144,7 +144,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...lmGuideEntries,
     ...blogEntries,
     ...businessHubEntries,
-    ...["/affirmation-app-faq/","/thankful-faq/","/honne-faq/","/guides/","/guides/best-free-affirmation-app-iphone/","/guides/affirmation-reminder-app/","/guides/simple-gratitude-journal-app/","/guides/gratitude-journal-prompts/","/guides/what-does-this-text-mean-app/","/guides/ai-reply-suggestions-text/","/guides/compare/affirmation-apps/","/guides/compare/gratitude-journal-apps/","/guides/compare/text-message-interpreter-apps/","/es/best-affirmation-apps","/compare/anicca-vs-i-am/","/compare/anicca-vs-thinkup/","/compare/anicca-vs-innertune/","/best-affirmation-apps-for-morning-anxiety/","/faq","/ai-monk-database","/open/","/open/faq/","/capafy"].map((p)=>({url:`${BASE_URL}${p}`, lastModified: "2026-11-29"})),
+    ...["/affirmation-app-faq/","/thankful-faq/","/honne-faq/","/guides/","/guides/best-free-affirmation-app-iphone/","/guides/affirmation-reminder-app/","/guides/simple-gratitude-journal-app/","/guides/gratitude-journal-prompts/","/guides/what-does-this-text-mean-app/","/guides/ai-reply-suggestions-text/","/guides/compare/affirmation-apps/","/guides/compare/gratitude-journal-apps/","/guides/compare/text-message-interpreter-apps/","/es/best-affirmation-apps","/compare/anicca-vs-i-am/","/compare/anicca-vs-thinkup/","/compare/anicca-vs-innertune/","/ja/compare/anicca-vs-i-am/","/ja/compare/anicca-vs-thinkup/","/ja/compare/anicca-vs-innertune/","/best-affirmation-apps-for-morning-anxiety/","/faq","/ai-monk-database","/open/","/open/faq/","/capafy"].map((p)=>({url:`${BASE_URL}${p}`, lastModified: "2026-11-29"})),
   ];
 
   // Deduplicate by URL (defensive).
