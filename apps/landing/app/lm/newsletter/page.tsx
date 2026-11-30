@@ -2,7 +2,7 @@ import LaunchFrame from '@/components/site/LaunchFrame';
 import JsonLd from '@/components/JsonLd';
 import NewsletterBody from './NewsletterBody';
 
-// /lm/newsletter — the Life Manager daily gig newsletter landing page and onboarding.
+// /lm/newsletter — the Anicca daily gig newsletter landing page and onboarding.
 // It sits beside the existing /lm product page (which is untouched) and shares the
 // launch shell, locale provider and design tokens. Static export: the form posts to
 // the Netlify function `lm-newsletter-signup`, since a static export has no API routes.
@@ -13,7 +13,7 @@ import NewsletterBody from './NewsletterBody';
 export const dynamic = 'force-static';
 
 export const metadata = {
-  title: 'Life Manager — the dollar gigs you can do on your phone, one email each morning',
+  title: 'Anicca — the dollar gigs you can do on your phone, one email each morning',
   description:
     'One email a day with real gigs you can finish on your phone in 5–20 minutes: USD pay, time needed, phone-OK status and a direct link. Japanese, English and Spanish, nearest deadline first. Free to join.',
   alternates: {
@@ -21,7 +21,7 @@ export const metadata = {
     types: { 'application/rss+xml': 'https://aniccaai.com/feed.xml' },
   },
   openGraph: {
-    title: 'Life Manager — daily dollar gigs for your phone, sorted by deadline',
+    title: 'Anicca — daily dollar gigs for your phone, sorted by deadline',
     description:
       'Stop doomscrolling X and Discord. One email every morning with real, phone-only gigs, USD pay, and the nearest deadline first.',
     url: 'https://aniccaai.com/lm/newsletter',
@@ -37,7 +37,7 @@ export default function Page() {
         data={{
           '@context': 'https://schema.org',
           '@type': 'WebApplication',
-          name: 'Life Manager Newsletter',
+          name: 'Anicca Newsletter',
           url: 'https://aniccaai.com/lm/newsletter',
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'Web',

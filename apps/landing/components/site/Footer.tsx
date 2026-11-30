@@ -25,7 +25,7 @@ export default function Footer({ locale }: FooterProps) {
               {/* The top nav only shows from md up, so the product link is repeated here --
                   otherwise a phone visitor has no path to /lm at all. */}
               <Link href="/lm" className={LINK_CLASS}>
-                Life Manager
+                Anicca
               </Link>
               <span aria-hidden="true">|</span>
               {/* spec31 §D/§E: surface /dais hub + cash-out guide (not in top nav) */}
