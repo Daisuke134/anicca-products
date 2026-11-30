@@ -114,7 +114,7 @@ const COPY: Record<Locale, Copy> = {
       },
       {
         q: 'What is the best app for low self-worth?',
-        a: 'If you want the largest, most-reviewed library, I am – Daily Affirmations is the safe default (740,938 ratings at 4.8, read 30 November 2026). If your problem is that you never open wellness apps, Anicca is built differently: it notifies you with one short line instead of waiting to be opened, with no streaks or score.',
+        a: 'If you want the largest, most-reviewed library, I am – Daily Affirmations is the safe default (741,077 ratings at 4.83, read 30 November 2026). If your problem is that you never open wellness apps, Anicca is built differently: it notifies you with one short line instead of waiting to be opened, with no streaks or score.',
       },
       {
         q: 'How do I stop overthinking at night?',
@@ -129,15 +129,15 @@ const COPY: Record<Locale, Copy> = {
     numbersEyebrow: 'The numbers, with sources',
     numbersHeading: <>Real figures, dated<br /><em className="text-mist">so you can check them.</em></>,
     numbersIntro:
-      'Every number on this page can be traced. App Store figures were read from Apple’s public iTunes Lookup API; Anicca’s own revenue is published live on our dashboard and is small and stated plainly.',
+      'Every number on this page can be traced. App Store figures were read from Apple’s public iTunes Lookup API; Anicca’s own MRR is the live total shown on our dashboard and is small and stated plainly.',
     numbers: [
-      { value: '740,938', label: 'App Store ratings for I am', sub: 'at 4.8, iTunes Lookup, 30 Nov 2026' },
+      { value: '741,077', label: 'App Store ratings for I am', sub: 'at 4.83, iTunes Lookup, 30 Nov 2026' },
       { value: '1', label: 'App Store rating for Anicca', sub: 'at 5.0, version 1.11.2, 30 Nov 2026' },
       { value: '$59.99', label: 'Anicca Premium, per year (US)', sub: '3-day free trial, price on the purchase screen' },
-      { value: '$24', label: 'Anicca MRR (7 paying subscribers)', sub: 'published live at aniccaai.com/open' },
+      { value: '$12.34', label: 'Anicca MRR, live total', sub: '$12.34 as of 30 Nov 2026, aniccaai.com/open' },
     ],
     numbersSource:
-      'Sources: iTunes Lookup API (I am id 874656917, Anicca id 6755129214) read 30 November 2026; Anicca revenue and MRR from team/PROOF-NUMBERS.md, the same ledger published at aniccaai.com/open. App Store counts change daily — treat them as a dated snapshot.',
+      'Sources: iTunes Lookup API (I am id 874656917, Anicca id 6755129214) read 30 November 2026; Anicca MRR is the total shown at aniccaai.com/open (data read 30 November 2026 05:37 JST). App Store counts and MRR change daily — treat them as a dated snapshot, and /open as the live source of truth.',
 
     storyEyebrow: 'I. The premise',
     storyHeading: (
@@ -332,7 +332,7 @@ const COPY: Record<Locale, Copy> = {
       },
       {
         q: '自己肯定感が低いとき、どのアプリがいい？',
-        a: '大きなライブラリと実績を重視するなら I am – Daily Affirmations が無難です（2026年11月30日時点で評価740,938件・4.8）。「アプリを入れても開かなくなる」のが悩みなら、Aniccaは開かれるのを待たず、短い一行を通知で届ける設計です。ストリークも点数もありません。',
+        a: '大きなライブラリと実績を重視するなら I am – Daily Affirmations が無難です（2026年11月30日時点で評価741,077件・4.83）。「アプリを入れても開かなくなる」のが悩みなら、Aniccaは開かれるのを待たず、短い一行を通知で届ける設計です。ストリークも点数もありません。',
       },
       {
         q: '夜、考えすぎを止めるには？',
@@ -349,13 +349,13 @@ const COPY: Record<Locale, Copy> = {
     numbersIntro:
       'このページの数字はすべて出典をたどれます。App Storeの数字はAppleの公開iTunes Lookup APIから、Anicca自身の売上は公開ダッシュボードから取得し、小さな数字もそのまま書いています。',
     numbers: [
-      { value: '740,938', label: 'I am のApp Store評価件数', sub: '4.8・iTunes Lookup・2026年11月30日' },
+      { value: '741,077', label: 'I am のApp Store評価件数', sub: '4.83・iTunes Lookup・2026年11月30日' },
       { value: '1', label: 'Anicca のApp Store評価件数', sub: '5.0・バージョン1.11.2・2026年11月30日' },
       { value: '$59.99', label: 'Anicca Premium 年額（米国）', sub: '3日間の無料トライアル・価格は購入画面で' },
-      { value: '$24', label: 'Anicca のMRR（有料7人）', sub: 'aniccaai.com/open でリアルタイム公開' },
+      { value: '$12.34', label: 'Anicca のMRR（ライブ合計）', sub: '2026年11月30日時点・aniccaai.com/open' },
     ],
     numbersSource:
-      '出典: iTunes Lookup API（I am id 874656917 / Anicca id 6755129214）を2026年11月30日に取得。Aniccaの売上・MRRは team/PROOF-NUMBERS.md（aniccaai.com/open で公開している台帳）によります。App Storeの件数は日々変わるため、その日のスナップショットとして読んでください。',
+      '出典: iTunes Lookup API（I am id 874656917 / Anicca id 6755129214）を2026年11月30日に取得。AniccaのMRRは aniccaai.com/open が表示する合計値（2026年11月30日 05:37 JST 取得）です。App Storeの件数とMRRは日々変わるため、その日のスナップショットとして読み、最新は /open を正としてください。',
 
     storyEyebrow: 'I. 前提',
     storyHeading: (

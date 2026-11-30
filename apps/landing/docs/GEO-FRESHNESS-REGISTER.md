@@ -12,8 +12,9 @@ Source of every number on these pages must be `team/PROOF-NUMBERS.md` (anicca-op
 | 4 | /ja/best-affirmation-apps | best-X roundup (JA) | 2026-11-29 | 2027-02-27 | Question-first JA roundup (commit 5c8af56) | article publish lane |
 | 5 | /es/best-affirmation-apps | best-X roundup (ES) | 2026-11-29 | 2027-02-27 | New ES translation (commit 5c8af56) | article publish lane |
 | 6 | /best-affirmation-apps-for-morning-anxiety | best-X (new) | 2026-11-30 | 2027-02-28 | New page: morning-anxiety best-X, 6 apps, dated iTunes numbers, Anicca last | GEO improvement loop |
-| 7 | /compare/anicca-vs-i-am | X vs Y | 2026-11-30 | 2027-02-28 | Added Related cross-links to new morning-anxiety + Innertune pages | GEO improvement loop |
-| 8 | /compare/anicca-vs-thinkup | X vs Y | 2026-11-30 | 2027-02-28 | Added Related cross-links to new morning-anxiety + Innertune pages | GEO improvement loop |
+| 6b | /ja/best-affirmation-apps-for-morning-anxiety | best-X (JA, new) | 2026-11-30 | 2027-02-28 | Tactic 7 JA-first parity of the morning-anxiety best-X, dated iTunes numbers, reciprocal hreflang | GEO improvement loop |
+| 7 | /compare/anicca-vs-i-am | X vs Y | 2026-11-29 | 2027-02-27 | 2026-11-29 substance: fresh iTunes Lookup read (I am 740,938 ratings) + /open snapshot. 2026-11-30: added Related cross-links only (date-only-adjacent, not counted as new substance) | GEO improvement loop |
+| 8 | /compare/anicca-vs-thinkup | X vs Y | 2026-11-29 | 2027-02-27 | 2026-11-29 substance: fresh iTunes Lookup read (ThinkUp 7,525 ratings) + /open snapshot. 2026-11-30: added Related cross-links only (date-only-adjacent, not counted as new substance) | GEO improvement loop |
 | 9 | /compare/anicca-vs-innertune | X vs Y (new) | 2026-11-30 | 2027-02-28 | New page: written-delivery vs audio-first comparison, dated iTunes numbers | GEO improvement loop |
 | 10 | /faq | FAQ hub | 2026-11-29 | 2027-02-27 | Expanded Q&As to 40-60 word sourced answers (commit 5c8af56) | GEO improvement loop |
 | 11 | /open/faq | dashboard FAQ (new) | 2026-11-29 | 2027-02-27 | New page (commit 5c8af56) | open/dashboard lane |
