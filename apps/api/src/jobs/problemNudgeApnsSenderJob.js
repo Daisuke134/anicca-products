@@ -9,6 +9,7 @@ import { appName } from '../modules/affirmations/affirmationsLoader.js';
 import ApnsClient, { ApnsError } from '../services/apns/apnsClient.js';
 import { getEntitlementState } from '../services/subscriptionStore.js';
 import { getRawPushEnv, parsePushEnv } from '../utils/pushEnv.js';
+import { withPoyoAttachment } from './poyoExpression.js';
 
 const logger = baseLogger.withContext('AffirmationApnsSenderJob');
 
@@ -468,7 +469,7 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
         if (sendRow.status === 'sent') return;
         if (sendRow.nextAttemptAt && sendRow.nextAttemptAt.getTime() > nowUtc.getTime()) return;
 
-        const payload = {
+        const payload = withPoyoAttachment({
           aps: {
             alert: { title, body: hook },
             category: 'AFFIRMATION',
@@ -479,7 +480,8 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
           quoteId,
           scheduledTime,
           deliveryDayLocal,
-        };
+          problemType,
+        }, { problemType, scheduledTime });
 
         try {
           // Claim this send atomically to avoid double-send across replicas.
