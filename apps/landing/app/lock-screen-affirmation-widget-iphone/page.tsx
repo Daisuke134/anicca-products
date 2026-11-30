@@ -85,6 +85,10 @@ export default async function LockScreenAffirmationWidgetHowToPage() {
           How to set an affirmation as your iPhone wallpaper →
         </Link>
         <br />
+        <Link href="/affirmation-practice-iphone">
+          How to practice affirmations on your iPhone →
+        </Link>
+        <br />
         <Link href="/about">About Anicca →</Link>
       </footer>
     </>

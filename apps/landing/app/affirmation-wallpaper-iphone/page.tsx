@@ -157,6 +157,10 @@ export default async function AffirmationWallpaperHowToPage() {
           Free affirmation wallpaper maker for iPhone →
         </Link>
         <br />
+        <Link href="/affirmation-practice-iphone">
+          How to practice affirmations on your iPhone →
+        </Link>
+        <br />
         <Link href="/about">About Anicca →</Link>
       </footer>
     </>
