@@ -169,7 +169,7 @@ export default function NewsletterBody() {
                 </div>
               </div>
               <aside className="border-l border-[hsl(var(--border))] pl-6 md:pl-8">
-                <p className={LABEL}>Life Manager</p>
+                <p className={LABEL}>Anicca</p>
                 <ul className="mt-5 space-y-3">
                   {t.heroPoints.map((point) => (
                     <li

@@ -12,8 +12,8 @@ const REPOSITORY_URL = 'https://github.com/Daisuke134/life-manager';
 const RUNS_ON = {
   en: {
     eyebrow: 'Works with any agent',
-    title: 'Prefer to run it yourself? Life Manager runs on the agent you already use.',
-    body: 'The open-source Life Manager is a GitHub repository with agent instructions (AGENTS.md). Run it locally with your ChatGPT subscription, or hand it to a hosted agent.',
+    title: 'Prefer to run it yourself? Anicca runs on the agent you already use.',
+    body: 'The open-source Anicca is a GitHub repository with agent instructions (AGENTS.md). Run it locally with your ChatGPT subscription, or hand it to a hosted agent.',
     prompt:
       'Clone https://github.com/Daisuke134/life-manager, read AGENTS.md and docs/getting-started.md, then set up the agents I pick and report results to me here.',
     promptLabel: 'Prompt for hosted agents',
@@ -28,8 +28,8 @@ const RUNS_ON = {
   },
   ja: {
     eyebrow: 'どのエージェントでも動きます',
-    title: '自分で動かしたい方へ。Life Managerは、いま使っているエージェントで動きます。',
-    body: 'オープンソース版のLife Managerは、エージェント向けの指示（AGENTS.md）付きのGitHubリポジトリです。ChatGPTのサブスクでローカルに動かすことも、クラウドのエージェントに任せることもできます。',
+    title: '自分で動かしたい方へ。Aniccaは、いま使っているエージェントで動きます。',
+    body: 'オープンソース版のAniccaは、エージェント向けの指示（AGENTS.md）付きのGitHubリポジトリです。ChatGPTのサブスクでローカルに動かすことも、クラウドのエージェントに任せることもできます。',
     prompt:
       'https://github.com/Daisuke134/life-manager をクローンして、AGENTS.md と docs/getting-started.md を読み、私が選んだエージェントを設定して、結果をここで報告して。',
     promptLabel: 'クラウドのエージェントに貼るプロンプト',
@@ -44,7 +44,7 @@ const RUNS_ON = {
   },
 } as const;
 
-// Life Manager Cloud ended 2026-11-28. The primary CTA goes to the live Anicca site.
+// The hosted calendar service ended 2026-11-28. The primary CTA goes to the live Anicca site.
 // Writer query identity still routes through the click-receipt redirect.
 export default function LmBody() {
   const { locale } = useLaunchLocale();
@@ -107,7 +107,7 @@ export default function LmBody() {
         </Reveal>
 
         <Reveal>
-          {/* 2026-11-27: the sibling surface — Life Manager's daily gig newsletter —
+          {/* 2026-11-27: the sibling surface — Anicca's daily gig newsletter —
               is linked from /lm only through this one band so the existing page
               keeps its single CTA and nothing else moves. */}
           <section className="mt-10 flex flex-col gap-4 rounded-card border border-[hsl(var(--border))] bg-[hsl(var(--surface))] p-6 md:flex-row md:items-center md:justify-between md:p-7">

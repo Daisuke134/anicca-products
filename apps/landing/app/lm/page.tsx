@@ -2,15 +2,15 @@ import LaunchFrame from '@/components/site/LaunchFrame';
 import LmBody from './LmBody';
 import JsonLd from '@/components/JsonLd';
 
-// /lm is the public Life Manager page. Life Manager Cloud ended 2026-11-28.
+// /lm is the public Anicca page. The hosted calendar service ended 2026-11-28.
 // The primary CTA goes to the live Anicca site. The open-source repo remains available.
 
 export const dynamic = 'force-static';
 
 export const metadata = {
-  title: 'Life Manager — travel time and departure reminders (cloud service ended)',
+  title: 'Anicca — travel time and departure reminders (service ended)',
   description:
-    'The hosted Life Manager Cloud service has ended. The open-source project remains on GitHub. See Anicca for the app we are building now.',
+    'The hosted travel-time service has ended. The open-source project remains on GitHub. See Anicca for the app we are building now.',
   alternates: { canonical: 'https://aniccaai.com/lm', types: { 'application/rss+xml': 'https://aniccaai.com/feed.xml' } },
   other: {
     'life-manager-context-version': '2026-10-08.1',
@@ -25,12 +25,12 @@ export default function Page() {
         data={{
           '@context': 'https://schema.org',
           '@type': 'WebApplication',
-          name: 'Life Manager',
+          name: 'Anicca',
           url: 'https://aniccaai.com/lm',
           applicationCategory: 'LifestyleApplication',
           operatingSystem: 'Web',
           description:
-            'Life Manager Cloud has ended. The open-source project remains available.',
+            'The hosted travel-time service has ended. The open-source project remains available.',
           isAccessibleForFree: true,
           author: { '@type': 'Organization', name: 'Anicca', url: 'https://aniccaai.com' },
           publisher: { '@type': 'Organization', name: 'Anicca', url: 'https://aniccaai.com' },

@@ -1,6 +1,6 @@
 // POST /api/newsletter (and /.netlify/functions/lm-newsletter-signup)
 //
-// Onboarding for the Life Manager daily gig newsletter. Accepts exactly what the
+// Onboarding for the Anicca daily gig newsletter. Accepts exactly what the
 // page asks for — email, language, interests, device — and stores it durably.
 //
 // Storage order (first one that works is enough to answer 200):
@@ -197,7 +197,7 @@ async function countStored(event, deps) {
 function welcomeHtml(lang, email) {
   const body = {
     ja: {
-      subject: "登録できました — Life Manager デイリーニュースレター",
+      subject: "登録できました — Anicca デイリーニュースレター",
       intro: "登録ありがとうございます。次の号から、選んだ言語と興味に合わせた案件が届きます。",
       points: [
         "毎号、報酬額（USD）・所要時間・スマホ可否・必要手順・直リンク付き",
@@ -205,10 +205,10 @@ function welcomeHtml(lang, email) {
         "解除はこのメール下部のリンク1つで完了します",
       ],
       note: "応募はあなたのアカウントで行います。私たちが代わりに応募したり、パスワードを預かったりすることはありません。",
-      sign: "— Anicca / Life Manager",
+      sign: "— Anicca",
     },
     en: {
-      subject: "You're in — Life Manager daily newsletter",
+      subject: "You're in — Anicca daily newsletter",
       intro: "Thanks for joining. From the next issue you get the gigs that match your language and interests.",
       points: [
         "USD pay, time needed, phone-OK status, exact steps and a direct link on every card",
@@ -216,10 +216,10 @@ function welcomeHtml(lang, email) {
         "One link at the bottom of any email unsubscribes you",
       ],
       note: "You apply with your own account. We never apply for you and never hold your password.",
-      sign: "— Anicca / Life Manager",
+      sign: "— Anicca",
     },
     es: {
-      subject: "Ya estás dentro — boletín diario de Life Manager",
+      subject: "Ya estás dentro — boletín diario de Anicca",
       intro: "Gracias por suscribirte. Desde el próximo número recibirás las ofertas que encajan con tu idioma e intereses.",
       points: [
         "Pago en USD, tiempo, si sirve el móvil, pasos y enlace directo en cada tarjeta",
@@ -227,7 +227,7 @@ function welcomeHtml(lang, email) {
         "Un enlace al pie de cualquier correo te da de baja",
       ],
       note: "Te postulas con tu propia cuenta. Nunca lo hacemos por ti ni guardamos tu contraseña.",
-      sign: "— Anicca / Life Manager",
+      sign: "— Anicca",
     },
   }[lang] || null;
   if (!body) return null;

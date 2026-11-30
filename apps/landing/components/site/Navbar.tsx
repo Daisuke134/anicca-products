@@ -34,7 +34,7 @@ export default function Navbar({ locale }: NavbarProps) {
             href="/lm"
             className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--gold))]"
           >
-            Life Manager
+            Anicca
           </Link>
         </div>
 
