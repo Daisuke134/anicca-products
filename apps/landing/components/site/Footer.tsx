@@ -28,9 +28,9 @@ export default function Footer({ locale }: FooterProps) {
                 Life Manager
               </Link>
               <span aria-hidden="true">|</span>
-              {/* spec31 §D/§E: surface /dais hub + cash-out guide (not in top nav) */}
-              <Link href="/dais" className={LINK_CLASS}>
-                {locale === 'ja' ? 'Dais のプロダクト' : "Dais's products"}
+              {/* spec31 §D/§E: surface /products hub + cash-out guide (not in top nav) */}
+              <Link href="/products" className={LINK_CLASS}>
+                {locale === 'ja' ? 'プロダクト' : 'Products'}
               </Link>
               <span aria-hidden="true">|</span>
               <Link href="/how-to-cash-out" className={LINK_CLASS}>

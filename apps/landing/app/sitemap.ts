@@ -37,7 +37,7 @@ const STATIC_PATHS = [
   "/honne",
   "/honne/ja",
   "/pdf-insight",
-  "/dais",
+  "/products",
   "/breath-calm",
   "/calmcortisol",
   "/thankful",

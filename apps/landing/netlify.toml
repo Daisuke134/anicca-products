@@ -34,6 +34,22 @@
   status = 301
   force = true
 
+# /products consolidation (T1130-0920): the old /dais products hub moved to
+# /products. 301 the old path (and any /dais/* subpath, e.g. /dais/ja) to the new
+# hub so existing links and SEO land there instead of 404ing. Keep this block
+# identical in the repository-root netlify.toml.
+[[redirects]]
+  from = "/dais"
+  to = "/products"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/dais/*"
+  to = "/products"
+  status = 301
+  force = true
+
 # Single gate (2026-11-07): Maritime = Life Manager Cloud, so the standalone
 # /maritime marketing page is retired. /lm is the only gate; its Start CTAs
 # hand off directly to the manager consent route.

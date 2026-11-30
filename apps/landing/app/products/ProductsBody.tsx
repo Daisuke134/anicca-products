@@ -4,10 +4,11 @@ import Link from 'next/link';
 import { Section, Reveal } from '@/components/site/taste';
 import { useLaunchLocale } from '@/lib/launchLocale';
 
-// /dais — Dais's products hub (spec31 §C2 / spec30 §13). Lists Dais's REAL revenue
-// products, GROUPED: Flagship · Anicca Web Apps · Mobile factory apps · (ideal) UBI.
-// Life Manager appears here (it's a Dais product, removed from anicca's nav per §2).
-// JP brand = アニッチャ. Real routes audited 2026-06-17.
+// /products — Anicca's products hub (spec31 §C2 / spec30 §13). Every real Anicca
+// product, GROUPED: Flagship · Anicca Web Apps · Mobile factory apps · (ideal) UBI.
+// JP brand = アニッチャ. The legacy /dais path 301-redirects here (netlify.toml).
+// Life Manager is intentionally absent: the hosted Life Manager Cloud ended
+// 2026-11-28 (see /lm), so its "$29/mo" flagship listing was stale.
 
 type Item = {
   name: string;
@@ -34,13 +35,6 @@ function groups(en: boolean): Group[] {
           name: 'Anicca iOS',
           tagline: en ? 'iOS · the first Anicca · App Store' : 'iOS · 最初のアニッチャ · App Store',
           href: '/affirmation-app',
-        },
-        {
-          name: 'Life Manager',
-          tagline: en
-            ? 'it calls you before every event so you’re never late · $29/mo · 7-day free trial'
-            : '全予定の前に電話して遅刻を防ぐ · 月 $29 · 7日間無料',
-          href: '/life-manager',
         },
       ],
     },
@@ -124,21 +118,16 @@ function groups(en: boolean): Group[] {
 }
 
 
-const DAIS_FAQS_EN = [
+const PRODUCTS_FAQS_EN = [
   {
     question: 'What apps and products does Anicca make?',
     answer:
-      "Anicca's flagship products are the Anicca iOS app for daily affirmations and Life Manager, which calls you before every event so you are never late. Its mobile apps also include Honne, which reveals chat intent with AI, BreathCalm, a 6-minute anxiety reset, CalmCortisol, a 60-second nervous-system reset, Thankful for daily gratitude and affirmations, and ImpulseLog, which logs an impulse in 30 seconds.",
+      "Anicca's flagship product is the Anicca iOS app for daily affirmations. Its mobile apps also include Honne, which reveals chat intent with AI, BreathCalm, a 6-minute anxiety reset, CalmCortisol, a 60-second nervous-system reset, Thankful for daily gratitude and affirmations, and ImpulseLog, which logs an impulse in 30 seconds.",
   },
   {
     question: 'What is the Anicca iOS app?',
     answer:
       'Anicca iOS is the flagship app: a daily affirmations app for iPhone, available on the App Store. It is the first Anicca product listed on this page.',
-  },
-  {
-    question: 'What is Life Manager, and what does it cost?',
-    answer:
-      'Life Manager calls you before every event so you are never late. As listed on this page, it costs $29 per month with a 7-day free trial.',
   },
   {
     question: 'Who runs Anicca?',
@@ -147,21 +136,16 @@ const DAIS_FAQS_EN = [
   },
 ];
 
-const DAIS_FAQS_JA = [
+const PRODUCTS_FAQS_JA = [
   {
     question: 'Anicca はどんなアプリやプロダクトを作っていますか？',
     answer:
-      '主力は、毎日のアファメーションのための iPhone アプリ「Anicca iOS」と、全予定の前に電話して遅刻を防ぐ「Life Manager」です。モバイルアプリには他に、AIがチャットの本音を読み解く Honne、6分で不安をリセットする BreathCalm、60秒で神経をリセットする CalmCortisol、毎日の感謝とアファメーションの Thankful、衝動を30秒で記録する ImpulseLog があります。',
+      '主力は、毎日のアファメーションのための iPhone アプリ「Anicca iOS」です。モバイルアプリには他に、AIがチャットの本音を読み解く Honne、6分で不安をリセットする BreathCalm、60秒で神経をリセットする CalmCortisol、毎日の感謝とアファメーションの Thankful、衝動を30秒で記録する ImpulseLog があります。',
   },
   {
     question: 'Anicca iOS とは何ですか？',
     answer:
       'Anicca iOS は主力アプリで、App Store で提供されている iPhone 向けの毎日のアファメーションアプリです。このページで最初に挙げられているプロダクトです。',
-  },
-  {
-    question: 'Life Manager とは何で、いくらですか？',
-    answer:
-      'Life Manager は、全予定の前に電話して遅刻を防ぐプロダクトです。このページの記載では月 $29 で、7日間の無料トライアルがあります。',
   },
   {
     question: 'Anicca を運営しているのは誰ですか？',
@@ -170,10 +154,10 @@ const DAIS_FAQS_JA = [
   },
 ];
 
-const daisFaqLd = {
+const productsFaqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: DAIS_FAQS_EN.map((f) => ({
+  mainEntity: PRODUCTS_FAQS_EN.map((f) => ({
     '@type': 'Question',
     name: f.question,
     acceptedAnswer: { '@type': 'Answer', text: f.answer },
@@ -217,24 +201,24 @@ function Card({ item, en }: { item: Item; en: boolean }) {
   );
 }
 
-export default function DaisBody() {
+export default function ProductsBody() {
   const { locale } = useLaunchLocale();
   const en = locale === 'en';
   const data = groups(en);
 
   return (
-    <Section id="dais-products" className="pt-24">
+    <Section id="products" className="pt-24">
       <Reveal>
         <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[hsl(var(--gold))]">
-          {en ? "Dais's products" : 'Dais のプロダクト'}
+          {en ? "Anicca's products" : 'アニッチャのプロダクト'}
         </p>
         <h1 className="mt-3 font-display text-[34px] leading-tight text-[hsl(var(--text-primary))] sm:text-[46px]">
-          {en ? 'Where the money comes from.' : 'お金が、どこから来ているか。'}
+          {en ? 'Every Anicca product, in one place.' : 'アニッチャのプロダクトを、ひとつの場所に。'}
         </h1>
         <p className="mt-4 max-w-[62ch] text-[15px] leading-relaxed text-[hsl(var(--text-secondary))]">
           {en
-            ? "Every product Dais makes money from: the flagship apps, the weekly web tools, the mobile factory, and the ideal one, an anicca that pays him basic income with no human in the loop."
-            : 'Dais が稼いでいるプロダクトすべて。主力アプリ、毎週の Web ツール、モバイル工場、そして理想は、アニッチャが no-human-in-loop で Dais にベーシックインカムを払うこと。'}
+            ? 'Every product Anicca makes: the flagship app, the weekly web tools, the mobile factory, and the ideal one, an anicca that pays out basic income with no human in the loop.'
+            : 'アニッチャが作るプロダクトすべて。主力アプリ、毎週の Web ツール、モバイル工場、そして理想は、アニッチャが no-human-in-loop でベーシックインカムを払い出すこと。'}
         </p>
       </Reveal>
 
@@ -269,14 +253,14 @@ export default function DaisBody() {
       ))}
 
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(daisFaqLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productsFaqLd) }} />
       <Reveal delay={0.07}>
         <div className="mt-14">
           <h2 className="font-display text-[22px] leading-tight text-[hsl(var(--text-primary))] sm:text-[26px]">
             {en ? "Questions about Anicca's apps" : 'Anicca のアプリについての質問'}
           </h2>
           <div className="mt-5 space-y-5">
-            {(en ? DAIS_FAQS_EN : DAIS_FAQS_JA).map((f) => (
+            {(en ? PRODUCTS_FAQS_EN : PRODUCTS_FAQS_JA).map((f) => (
               <div key={f.question}>
                 <h3 className="text-[15px] font-semibold text-[hsl(var(--text-primary))]">{f.question}</h3>
                 <p className="mt-1 max-w-[68ch] text-[14px] leading-relaxed text-[hsl(var(--text-secondary))]">{f.answer}</p>
@@ -291,14 +275,14 @@ export default function DaisBody() {
         </div>
       </Reveal>
 
-      {/* (ideal future) Anicca UBI → Dais's wallet (§13) */}
+      {/* (ideal future) Anicca UBI → the Anicca wallet (§13) */}
       <Reveal delay={0.08}>
         <div className="mt-14 rounded-card border border-[hsl(var(--gold))]/30 bg-[hsl(var(--surface-elevated))] p-6">
           <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[hsl(var(--gold))]">
             {en ? 'ideal future' : '理想の未来'}
           </p>
           <p className="mt-2 font-display text-[20px] leading-tight text-[hsl(var(--text-primary))] sm:text-[24px]">
-            {en ? 'Anicca UBI → Dais’s wallet' : 'アニッチャ UBI → Dais のウォレット'}
+            {en ? 'Anicca UBI → Anicca’s wallet' : 'アニッチャ UBI → アニッチャのウォレット'}
           </p>
           <p className="mt-2 max-w-[60ch] text-[14px] leading-relaxed text-[hsl(var(--text-secondary))]">
             {en
