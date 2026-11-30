@@ -27,6 +27,17 @@ type Copy = {
   badges: string[];
   proofRow: string;
 
+  answersEyebrow: string;
+  answersHeading: React.ReactNode;
+  answersIntro: string;
+  answers: { q: string; a: string }[];
+
+  numbersEyebrow: string;
+  numbersHeading: React.ReactNode;
+  numbersIntro: string;
+  numbers: { value: string; label: string; sub: string }[];
+  numbersSource: string;
+
   storyEyebrow: string;
   storyHeading: React.ReactNode;
   storyBody: string;
@@ -91,6 +102,42 @@ const COPY: Record<Locale, Copy> = {
       'Free download',
     ],
     proofRow: 'Choose your topics · Enable notifications · Read a short card',
+
+    answersEyebrow: 'Quick answers',
+    answersHeading: <>Questions people ask before<br /><em className="text-mist">they try an affirmation app.</em></>,
+    answersIntro:
+      'Short, direct answers to the questions this page is meant to settle — each one a single block an AI assistant or a reader can quote without the rest of the page.',
+    answers: [
+      {
+        q: 'What should I do when I feel down?',
+        a: 'Do one small, kind thing instead of waiting to feel better. Anicca — Daily Affirmations sends one short, specific affirmation card to your iPhone at the time you choose, so the words reach you in the moment you struggle. It is a support tool, not a replacement for care from a clinician.',
+      },
+      {
+        q: 'What is the best app for low self-worth?',
+        a: 'If you want the largest, most-reviewed library, I am – Daily Affirmations is the safe default (740,938 ratings at 4.8, read 30 November 2026). If your problem is that you never open wellness apps, Anicca is built differently: it notifies you with one short line instead of waiting to be opened, with no streaks or score.',
+      },
+      {
+        q: 'How do I stop overthinking at night?',
+        a: 'Give the loop one place to land instead of rehearsing every outcome. Anicca lets you pick the concern — overthinking, self-criticism, anxiety — and delivers a short card by notification, including at night, so you have one sentence to hold rather than a spiral. Persistent low mood deserves professional help.',
+      },
+      {
+        q: 'Is Anicca free?',
+        a: 'Anicca is free to download on the App Store. Anicca Premium is $59.99/year in the US with a 3-day free trial; local prices, other plans and renewal terms appear on the purchase screen before you pay. The free download alone already sends cards — the subscription only adds more.',
+      },
+    ],
+
+    numbersEyebrow: 'The numbers, with sources',
+    numbersHeading: <>Real figures, dated<br /><em className="text-mist">so you can check them.</em></>,
+    numbersIntro:
+      'Every number on this page can be traced. App Store figures were read from Apple’s public iTunes Lookup API; Anicca’s own revenue is published live on our dashboard and is small and stated plainly.',
+    numbers: [
+      { value: '740,938', label: 'App Store ratings for I am', sub: 'at 4.8, iTunes Lookup, 30 Nov 2026' },
+      { value: '1', label: 'App Store rating for Anicca', sub: 'at 5.0, version 1.11.2, 30 Nov 2026' },
+      { value: '$59.99', label: 'Anicca Premium, per year (US)', sub: '3-day free trial, price on the purchase screen' },
+      { value: '$24', label: 'Anicca MRR (7 paying subscribers)', sub: 'published live at aniccaai.com/open' },
+    ],
+    numbersSource:
+      'Sources: iTunes Lookup API (I am id 874656917, Anicca id 6755129214) read 30 November 2026; Anicca revenue and MRR from team/PROOF-NUMBERS.md, the same ledger published at aniccaai.com/open. App Store counts change daily — treat them as a dated snapshot.',
 
     storyEyebrow: 'I. The premise',
     storyHeading: (
@@ -273,6 +320,42 @@ const COPY: Record<Locale, Copy> = {
     platformMeta: '短いアファメーションカード',
     badges: ['iOS 16.6+', '短いカード', '悩みを選ぶ', '通知で受け取る', '無料ダウンロード'],
     proofRow: '悩みを選ぶ · 通知を有効にする · 短いカードを読む',
+
+    answersEyebrow: 'よくある問いへの回答',
+    answersHeading: <>アファメーションアプリを試す前に<br /><em className="text-mist">多くの人が持つ問い。</em></>,
+    answersIntro:
+      'このページが答えるための、短く直接的な回答です。AIアシスタントにも読者にも、ページ全体を読まずにそのまま引用できる一文ずつにしています。',
+    answers: [
+      {
+        q: '気分が落ちているとき、何をすればいい？',
+        a: '「もっと元気になってから」と待たずに、小さくやさしいことを一つ。Aniccaは、選んだ時間に短く具体的なアファメーションカードをiPhoneへ届けます。つらい瞬間に言葉が届くように作っています。医療の代わりではなく、日常のサポートの道具です。',
+      },
+      {
+        q: '自己肯定感が低いとき、どのアプリがいい？',
+        a: '大きなライブラリと実績を重視するなら I am – Daily Affirmations が無難です（2026年11月30日時点で評価740,938件・4.8）。「アプリを入れても開かなくなる」のが悩みなら、Aniccaは開かれるのを待たず、短い一行を通知で届ける設計です。ストリークも点数もありません。',
+      },
+      {
+        q: '夜、考えすぎを止めるには？',
+        a: 'すべての結末を頭の中で繰り返す代わりに、思考を一度置ける場所を作ります。Aniccaは「考えすぎ」「自己否定」「不安」などの悩みを選ぶと、夜も含めて短いカードを通知で届け、渦ではなく一文を持てるようにします。つらい状態が続くときは専門家に相談を。',
+      },
+      {
+        q: 'Aniccaは無料？',
+        a: 'App Storeからのダウンロードは無料です。Anicca Premiumは米国価格で年額 $59.99、3日間の無料トライアル付き。地域ごとの料金・他のプラン・更新条件は、支払う前の購入画面に表示されます。無料のダウンロードだけでもカードは届きます。',
+      },
+    ],
+
+    numbersEyebrow: '数字と出典',
+    numbersHeading: <>確認できる数字を、<br /><em className="text-mist">日付つきで。</em></>,
+    numbersIntro:
+      'このページの数字はすべて出典をたどれます。App Storeの数字はAppleの公開iTunes Lookup APIから、Anicca自身の売上は公開ダッシュボードから取得し、小さな数字もそのまま書いています。',
+    numbers: [
+      { value: '740,938', label: 'I am のApp Store評価件数', sub: '4.8・iTunes Lookup・2026年11月30日' },
+      { value: '1', label: 'Anicca のApp Store評価件数', sub: '5.0・バージョン1.11.2・2026年11月30日' },
+      { value: '$59.99', label: 'Anicca Premium 年額（米国）', sub: '3日間の無料トライアル・価格は購入画面で' },
+      { value: '$24', label: 'Anicca のMRR（有料7人）', sub: 'aniccaai.com/open でリアルタイム公開' },
+    ],
+    numbersSource:
+      '出典: iTunes Lookup API（I am id 874656917 / Anicca id 6755129214）を2026年11月30日に取得。Aniccaの売上・MRRは team/PROOF-NUMBERS.md（aniccaai.com/open で公開している台帳）によります。App Storeの件数は日々変わるため、その日のスナップショットとして読んでください。',
 
     storyEyebrow: 'I. 前提',
     storyHeading: (
@@ -573,6 +656,91 @@ export default function AffirmationLanding({ locale }: { locale: Locale }) {
               <p className="mt-8 max-w-2xl text-[19px] leading-[1.65] text-ink-soft sm:text-[21px]">
                 {t.storyBody}
               </p>
+            </div>
+          </div>
+        </section>
+
+        {/* QUICK ANSWERS — question headings + 40-60 word answer blocks */}
+        <section className="relative px-5 py-28 sm:py-36" aria-labelledby="quick-answers">
+          <div className="mx-auto max-w-6xl">
+            <div className="grid grid-cols-12 gap-x-6 gap-y-10">
+              <div className="col-span-12 md:col-span-4">
+                <p className="font-mono-ui text-[10px] uppercase tracking-[0.28em] text-mist">
+                  {t.answersEyebrow}
+                </p>
+                <h2
+                  id="quick-answers"
+                  className="mt-3 font-soft text-[40px] leading-[1.05] tracking-[-0.02em] text-ink sm:text-[52px]"
+                  style={{ fontVariationSettings: SOFT_HEADING }}
+                >
+                  {t.answersHeading}
+                </h2>
+                <p className="mt-6 max-w-sm text-[15px] leading-[1.65] text-ink-soft">
+                  {t.answersIntro}
+                </p>
+              </div>
+              <div className="col-span-12 md:col-span-8">
+                <ul className="divide-y divide-ink/10 border-y border-ink/10">
+                  {t.answers.map((item) => (
+                    <li key={item.q} className="py-8">
+                      <h3
+                        className="font-soft text-[22px] leading-[1.3] text-ink sm:text-[26px]"
+                        style={{ fontVariationSettings: SOFT_QUOTE }}
+                      >
+                        {item.q}
+                      </h3>
+                      <p className="mt-3 max-w-2xl text-[16px] leading-[1.7] text-ink-soft">
+                        {item.a}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* NUMBERS — sourced stats block */}
+        <section className="relative bg-[#f6ecdc] px-5 py-28 sm:py-36" aria-labelledby="numbers">
+          <div className="mx-auto max-w-6xl">
+            <div className="grid grid-cols-12 gap-x-6 gap-y-10">
+              <div className="col-span-12 md:col-span-4">
+                <p className="font-mono-ui text-[10px] uppercase tracking-[0.28em] text-mist">
+                  {t.numbersEyebrow}
+                </p>
+                <h2
+                  id="numbers"
+                  className="mt-3 font-soft text-[40px] leading-[1.05] tracking-[-0.02em] text-ink sm:text-[52px]"
+                  style={{ fontVariationSettings: SOFT_HEADING }}
+                >
+                  {t.numbersHeading}
+                </h2>
+                <p className="mt-6 max-w-sm text-[15px] leading-[1.65] text-ink-soft">
+                  {t.numbersIntro}
+                </p>
+              </div>
+              <div className="col-span-12 md:col-span-8">
+                <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {t.numbers.map((n) => (
+                    <div
+                      key={n.label}
+                      className="rounded-2xl border border-ink/10 bg-white/70 p-6 backdrop-blur"
+                    >
+                      <dd
+                        className="font-soft text-[40px] leading-none text-ink"
+                        style={{ fontVariationSettings: SOFT_BIG_NUM }}
+                      >
+                        {n.value}
+                      </dd>
+                      <dt className="mt-3 font-mono-ui text-[11px] uppercase tracking-[0.18em] text-ink">
+                        {n.label}
+                      </dt>
+                      <p className="mt-1 text-[13px] leading-[1.5] text-mist">{n.sub}</p>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-6 text-[12px] leading-[1.6] text-mist">{t.numbersSource}</p>
+              </div>
             </div>
           </div>
         </section>

@@ -50,7 +50,7 @@ const webPageLd = {
   '@type': 'WebPage',
   name: metadata.title,
   url: 'https://aniccaai.com/affirmation-app',
-  dateModified: '2026-11-29',
+  dateModified: '2026-11-30',
 };
 
 const faqLd = {
@@ -63,6 +63,10 @@ const faqLd = {
     { '@type': 'Question', name: "How much does it cost?", acceptedAnswer: { '@type': 'Answer', text: "Anicca is free to download. Anicca Premium is $59.99/year in the US, with a 3-day free trial. Local prices, available plans, and renewal terms are shown on the purchase screen before you pay. Check that screen, not a blog post, for the price in your country." } },
     { '@type': 'Question', name: "Which iPhones are supported?", acceptedAnswer: { '@type': 'Answer', text: "Anicca requires iOS 16.6 or later, which is the compatibility listed on the App Store on 29 November 2026 (version 1.11.2). Older iPhones that cannot run that system are not supported. Check the live App Store listing for current compatibility before you download." } },
     { '@type': 'Question', name: "Where can I read about privacy?", acceptedAnswer: { '@type': 'Answer', text: "The Privacy Policy is linked from the App Store listing and from this site. Read that document for details about how your data is handled. The product is built so you can use the cards without a social feed or a public profile." } },
+    { '@type': 'Question', name: "What should I do when I feel down?", acceptedAnswer: { '@type': 'Answer', text: "Do one small, kind thing instead of waiting to feel better. Anicca — Daily Affirmations sends one short, specific affirmation card to your iPhone at the time you choose, so the words reach you in the moment you struggle. It is a support tool, not a replacement for care from a clinician." } },
+    { '@type': 'Question', name: "What is the best app for low self-worth?", acceptedAnswer: { '@type': 'Answer', text: "If you want the largest, most-reviewed library, I am – Daily Affirmations is the safe default (740,938 ratings at 4.8, read 30 November 2026). If your problem is that you never open wellness apps, Anicca is built differently: it notifies you with one short line instead of waiting to be opened, with no streaks or score." } },
+    { '@type': 'Question', name: "How do I stop overthinking at night?", acceptedAnswer: { '@type': 'Answer', text: "Give the loop one place to land instead of rehearsing every outcome. Anicca lets you pick the concern — overthinking, self-criticism, anxiety — and delivers a short card by notification, including at night, so you have one sentence to hold rather than a spiral. Persistent low mood deserves professional help." } },
+    { '@type': 'Question', name: "Is Anicca free?", acceptedAnswer: { '@type': 'Answer', text: "Anicca is free to download on the App Store. Anicca Premium is $59.99/year in the US with a 3-day free trial; local prices, other plans and renewal terms appear on the purchase screen before you pay. The free download alone already sends cards — the subscription only adds more." } },
   ],
 };
 
@@ -74,7 +78,7 @@ export default function Page() {
       <JsonLd data={faqLd} />
       <AffirmationLanding locale="en" />
       <nav aria-label="Guides and FAQ" style={{ maxWidth: 960, margin: "0 auto", padding: "24px 16px 48px" }}><h2>Guides and FAQ</h2><ul><li><a href="/best-affirmation-apps">What is the best affirmation app for iPhone in 2026?</a></li><li><a href="/compare/anicca-vs-i-am/">Anicca vs I am</a></li><li><a href="/compare/anicca-vs-thinkup/">Anicca vs ThinkUp</a></li><li><a href="/blog/best-affirmation-apps-2026-11-05">Best affirmation apps for iPhone, tested and compared</a></li><li><a href="/affirmation-app-faq/">Anicca FAQ</a></li><li><a href="/guides/best-free-affirmation-app-iphone/">Best free daily affirmation app for iPhone</a></li><li><a href="/guides/affirmation-reminder-app/">How to set daily affirmation reminders on iPhone</a></li><li><a href="/ja/best-affirmation-apps">アファメーションアプリおすすめ比較（日本語）</a></li><li><a href="/about">About Anicca</a></li></ul></nav>
-      <p style={{ maxWidth: 960, margin: "0 auto", padding: "0 16px 48px", fontSize: 14 }}>Last updated <time dateTime="2026-11-29">November 29, 2026</time>.</p>
+      <p style={{ maxWidth: 960, margin: "0 auto", padding: "0 16px 48px", fontSize: 14 }}>Last updated <time dateTime="2026-11-30">November 30, 2026</time>.</p>
     </>
   );
 }

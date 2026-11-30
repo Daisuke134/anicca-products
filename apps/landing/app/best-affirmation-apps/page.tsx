@@ -151,6 +151,10 @@ export default function Page() {
         {" · "}
         <a href="/compare/anicca-vs-thinkup/">Anicca vs ThinkUp</a>
         {" · "}
+        <a href="/compare/anicca-vs-innertune/">Anicca vs Innertune</a>
+        {" · "}
+        <a href="/best-affirmation-apps-for-morning-anxiety/">Best apps for morning anxiety</a>
+        {" · "}
         <a href="/affirmation-app">Anicca product page</a>
       </p>
       <p style={s.small}>If your stress habits overlap with alcohol, pair any of the apps above with <a href="https://sobriety-calculator.com/" rel="noopener">Sobriety Calculator</a>, a free, no-signup browser tool that gives you your exact alcohol-free time in days, weeks, months and years at a glance.</p>

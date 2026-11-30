@@ -48,6 +48,10 @@ const faqLd = {
     { '@type': 'Question', name: "料金は？", acceptedAnswer: { '@type': 'Answer', text: "ダウンロードは無料です。Anicca Premiumは米国価格で年額 $59.99、3日間の無料トライアル付きです。利用できるプラン、地域ごとの料金、更新条件は、支払う前の購入画面で確認できます。国ごとの価格は、記事ではなく、その画面を見てください。" } },
     { '@type': 'Question', name: "対応するiPhoneは？", acceptedAnswer: { '@type': 'Answer', text: "iOS 16.6以降に対応しています。これは2026年11月29日時点のApp Store表示（バージョン1.11.2）です。そのOSを動かせない古いiPhoneには対応していません。ダウンロード前に、最新の対応条件を商品ページで確認してください。" } },
     { '@type': 'Question', name: "プライバシーについてはどこで確認できますか？", acceptedAnswer: { '@type': 'Answer', text: "App Storeの商品ページと、このサイトからプライバシーポリシーを開けます。データの取り扱いの詳細は、その文書を読んでください。このアプリは、ソーシャルフィードや公開プロフィールなしでカードを使えるように作っています。" } },
+    { '@type': 'Question', name: "気分が落ちているとき、何をすればいい？", acceptedAnswer: { '@type': 'Answer', text: "「もっと元気になってから」と待たずに、小さくやさしいことを一つ。Aniccaは、選んだ時間に短く具体的なアファメーションカードをiPhoneへ届けます。つらい瞬間に言葉が届くように作っています。医療の代わりではなく、日常のサポートの道具です。" } },
+    { '@type': 'Question', name: "自己肯定感が低いとき、どのアプリがいい？", acceptedAnswer: { '@type': 'Answer', text: "大きなライブラリと実績を重視するなら I am – Daily Affirmations が無難です（2026年11月30日時点で評価740,938件・4.8）。「アプリを入れても開かなくなる」のが悩みなら、Aniccaは開かれるのを待たず、短い一行を通知で届ける設計です。ストリークも点数もありません。" } },
+    { '@type': 'Question', name: "夜、考えすぎを止めるには？", acceptedAnswer: { '@type': 'Answer', text: "すべての結末を頭の中で繰り返す代わりに、思考を一度置ける場所を作ります。Aniccaは「考えすぎ」「自己否定」「不安」などの悩みを選ぶと、夜も含めて短いカードを通知で届け、渦ではなく一文を持てるようにします。つらい状態が続くときは専門家に相談を。" } },
+    { '@type': 'Question', name: "Aniccaは無料？", acceptedAnswer: { '@type': 'Answer', text: "App Storeからのダウンロードは無料です。Anicca Premiumは米国価格で年額 $59.99、3日間の無料トライアル付き。地域ごとの料金・他のプラン・更新条件は、支払う前の購入画面に表示されます。無料のダウンロードだけでもカードは届きます。" } },
   ],
 };
 
@@ -57,7 +61,8 @@ export default function Page() {
       <JsonLd data={jsonLd} />
       <JsonLd data={faqLd} />
       <AffirmationLanding locale="ja" />
-      <nav aria-label="ガイドと会社情報" style={{ maxWidth: 960, margin: "0 auto", padding: "24px 16px 48px" }}><h2>ガイドと会社情報</h2><ul><li><a href="/affirmation-app/ja/a">悩み別アファメーションガイド</a></li><li><a href="/about/ja">Aniccaについて</a></li></ul></nav>
+      <nav aria-label="ガイドと会社情報" style={{ maxWidth: 960, margin: "0 auto", padding: "24px 16px 48px" }}><h2>ガイドと会社情報</h2><ul><li><a href="/affirmation-app/ja/a">悩み別アファメーションガイド</a></li><li><a href="/best-affirmation-apps">アファメーションアプリおすすめ比較</a></li><li><a href="/ja/best-affirmation-apps">アファメーションアプリ比較（日本語）</a></li><li><a href="/compare/anicca-vs-i-am/">Anicca vs I am</a></li><li><a href="/compare/anicca-vs-thinkup/">Anicca vs ThinkUp</a></li><li><a href="/about/ja">Aniccaについて</a></li></ul></nav>
+      <p style={{ maxWidth: 960, margin: "0 auto", padding: "0 16px 48px", fontSize: 14 }}>最終更新 <time dateTime="2026-11-30">2026年11月30日</time>。</p>
     </>
   );
 }
