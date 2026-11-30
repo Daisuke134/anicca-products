@@ -148,6 +148,10 @@ export default async function LockScreenAffirmationsHowToPage() {
           How to set up affirmation notifications on your iPhone →
         </Link>
         <br />
+        <Link href="/affirmation-wallpaper-iphone">
+          How to set an affirmation as your iPhone wallpaper →
+        </Link>
+        <br />
         <Link href="/about">About Anicca →</Link>
       </footer>
     </>
