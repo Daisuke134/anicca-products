@@ -4,7 +4,7 @@ import type {BlogPostMeta} from '../../lib/blog-posts';
 import {BUSINESSES,businessOf} from '../../lib/blog-business.mjs';
 import {blogLangName} from '../../lib/blog-alternates.mjs';
 import './owned-media.css';
-export function MediaNav(){return <nav className="media-nav" aria-label="Articles navigation"><Link href="/en" className="media-brand">Anicca</Link><div><Link href="/blog">Articles</Link><Link href="/dais">Products</Link><Link href="/blog/c/research">Research</Link><Link href="/en#story">About</Link></div></nav>}
+export function MediaNav(){return <nav className="media-nav" aria-label="Articles navigation"><Link href="/en" className="media-brand">Anicca</Link><div><Link href="/blog">Articles</Link><Link href="/products">Products</Link><Link href="/blog/c/research">Research</Link><Link href="/en#story">About</Link></div></nav>}
 function ArticleListItems({posts}:{posts:BlogPostMeta[]}){return <ol className="article-list">{posts.map(p=><li key={p.slug}><time dateTime={p.date}>{p.date}</time><div><Link href={`/blog/${p.slug}`}>{p.title}</Link><span className="article-topic">{BUSINESSES[businessOf(p.slug,p.project)]?.label}</span></div></li>)}</ol>}
 // Mixed-language lists read as one undifferentiated stream (reader feedback, 2026-11-07), so when a
 // list contains more than one language it is split into one block per language. Post URLs and

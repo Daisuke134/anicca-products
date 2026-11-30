@@ -81,7 +81,7 @@ const content={
     ],
     [
       "All products",
-      "/dais"
+      "/products"
     ],
     [
       "Privacy",

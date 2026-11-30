@@ -345,7 +345,7 @@ export default function Page() {
               What is verified
             </Link>
             {' · '}
-            <Link href="/dais" className="underline hover:text-[hsl(var(--text-primary))]">
+            <Link href="/products" className="underline hover:text-[hsl(var(--text-primary))]">
               All products
             </Link>
             {' · '}

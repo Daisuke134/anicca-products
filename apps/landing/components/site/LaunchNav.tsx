@@ -16,7 +16,7 @@ import { launchStrings } from '@/lib/launchStrings';
 // <LaunchFrame>).
 
 // spec31 §G / spec30 §10: no anicca web app, no /install, no /me login. The launch
-// surfaces (/lm /life-manager /dais /how-to-cash-out) share only the brand + locale
+// surfaces (/lm /life-manager /products /how-to-cash-out) share only the brand + locale
 // toggle; "getting started" lives on the home (#start → GitHub).
 const ROUTE_KEYS: ReadonlyArray<{ href: string; key: 'install' | 'me' | 'dashboard' | 'lifeManager' }> = [];
 
