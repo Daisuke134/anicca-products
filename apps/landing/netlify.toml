@@ -256,5 +256,9 @@
 [functions.x402-affirm]
   node_bundler = "esbuild"
 
+# Zyla API Hub gateway: X-Anicca-Key auth, reuses ./x402-affirm content.
+[functions.zyla-affirm]
+  node_bundler = "esbuild"
+
 [functions.x402-capafy-skill]
   node_bundler = "esbuild"
