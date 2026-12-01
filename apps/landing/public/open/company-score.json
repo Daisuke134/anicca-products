@@ -1,6 +1,6 @@
 {
   "schema": "anicca-company-score/v3",
-  "generated_at": "2026-12-01T16:44:35+09:00",
+  "generated_at": "2026-12-01T16:50:30+09:00",
   "overall": 30.5,
   "weights": {
     "money_balance": 18,
@@ -77,8 +77,15 @@
       "tasks_autonomous": 139,
       "tasks_human_required": 0,
       "human_required_ids": [],
+      "clearance": 0.167,
+      "agent_run_share": 0.678,
+      "activity_done_share": 0.554,
+      "runs_today": 258,
+      "runs_exit0": 175,
+      "done_today": 143,
+      "blocked_today": 115,
       "target": "100 = every task completed today was done by an agent with proof and no human step",
-      "formula": "100 x autonomous tasks / tasks DONE in ACTIVITY.md today; autonomous = DONE line + team/*/out/<TASK_ID>*.md deliverable + Proof line + no non-negated human-required statement",
+      "formula": "100 x autonomous tasks / tasks DONE in ACTIVITY.md today; autonomous = DONE line + team/*/out/<TASK_ID>*.md deliverable + Proof line + no non-negated human-required statement. Components published for compatibility with the 2026-12-01 13:22 card: clearance (human-dependencies.csv), agent_run_share (agent-runs.jsonl), activity_done_share (ACTIVITY DONE/(DONE+BLOCKED)); those three are reported, the task-attribution share is the headline.",
       "benchmark": "OECD action-autonomy levels (human-out-of-the-loop) applied to the whole task ledger; HAS-Bench Human Intervention Rate, team level",
       "source": [
         "team/ACTIVITY.md",
@@ -449,7 +456,7 @@
     }
   },
   "growth_momentum": {
-    "as_of": "2026-12-01T16:44:35+09:00",
+    "as_of": "2026-12-01T16:50:30+09:00",
     "mrr_as_of": "2026-11-29 10:1x JST",
     "mrr_usd_portfolio": 16.47,
     "arr_usd_implied": 197.64,
@@ -815,7 +822,7 @@
     }
   ],
   "agent_efficiency": {
-    "generated_at": "2026-12-01T16:44:38+09:00",
+    "generated_at": "2026-12-01T16:50:33+09:00",
     "schema": "anicca-agent-efficiency/v1",
     "window_days": 7,
     "agents": [
@@ -823,7 +830,7 @@
         "agent": "Gemini",
         "group": "gemini",
         "window_days": 7,
-        "commits": 1432,
+        "commits": 1433,
         "substantive_commits": 181,
         "accepted_outputs": 203,
         "churn_ratio": 7.1,
@@ -928,7 +935,7 @@
         "agent": "Muse",
         "group": "muse",
         "window_days": 7,
-        "commits": 1107,
+        "commits": 1105,
         "substantive_commits": 282,
         "accepted_outputs": 437,
         "churn_ratio": 2.5,
@@ -970,8 +977,8 @@
         "agent": "参謀",
         "group": "grok",
         "window_days": 7,
-        "commits": 1503,
-        "substantive_commits": 1009,
+        "commits": 1507,
+        "substantive_commits": 1010,
         "accepted_outputs": 5167,
         "churn_ratio": 0.3,
         "inbox_tasks_done": 4,
