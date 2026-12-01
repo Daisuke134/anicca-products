@@ -1,6 +1,6 @@
 {
   "schema": "anicca-company-score/v3",
-  "generated_at": "2026-12-01T21:13:36+09:00",
+  "generated_at": "2026-12-01T21:14:48+09:00",
   "overall": 33.1,
   "weights": {
     "money_balance": 18,
@@ -49,10 +49,10 @@
       "family": "Anicca-added (Linear started+delegate + 30-min stale; Factory/Anthropic/Cursor artifact+heartbeat)"
     },
     "iteration_speed": {
-      "value": "accepted commits 971 in 24h (2.3799/worker-hour across 17 workers); ACTIVITY DONE 417 (1.0221/worker-hour); median inbox→claim 22.7 min (n=478, 0.4163 within 10 min); median claim→DONE 8.0 min (n=317, 0.8549 within 60 min)",
+      "value": "accepted commits 970 in 24h (2.3775/worker-hour across 17 workers); ACTIVITY DONE 415 (1.0172/worker-hour); median inbox→claim 22.7 min (n=478, 0.4163 within 10 min); median claim→DONE 8.0 min (n=317, 0.8549 within 60 min)",
       "score": 63.6,
-      "accepted_commits_per_worker_hour": 2.3799,
-      "activity_done_per_worker_hour": 1.0221,
+      "accepted_commits_per_worker_hour": 2.3775,
+      "activity_done_per_worker_hour": 1.0172,
       "median_min_inbox_to_first_claim": 22.7,
       "median_min_claim_to_first_done": 8.0,
       "claim_samples": 478,
@@ -451,7 +451,7 @@
     }
   },
   "growth_momentum": {
-    "as_of": "2026-12-01T21:13:36+09:00",
+    "as_of": "2026-12-01T21:14:48+09:00",
     "mrr_as_of": "2026-11-29 10:1x JST",
     "mrr_usd_portfolio": 16.47,
     "arr_usd_implied": 197.64,
@@ -817,7 +817,7 @@
     }
   ],
   "agent_efficiency": {
-    "generated_at": "2026-12-01T21:13:39+09:00",
+    "generated_at": "2026-12-01T21:14:51+09:00",
     "schema": "anicca-agent-efficiency/v1",
     "window_days": 7,
     "agents": [
