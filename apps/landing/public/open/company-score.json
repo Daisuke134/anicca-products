@@ -1,6 +1,6 @@
 {
   "schema": "anicca-company-score/v3",
-  "generated_at": "2026-12-01T21:06:10+09:00",
+  "generated_at": "2026-12-01T21:13:36+09:00",
   "overall": 33.1,
   "weights": {
     "money_balance": 18,
@@ -28,13 +28,13 @@
   ],
   "metrics": {
     "delegation_coverage": {
-      "value": "2/418 open tasks have a claimed owner and proof within 30 min; stale_claimed=1 queued=385 unowned=30",
-      "score": 0.4,
-      "coverage": 0.0048,
+      "value": "3/418 open tasks have a claimed owner and proof within 30 min; stale_claimed=1 queued=384 unowned=30",
+      "score": 0.6,
+      "coverage": 0.0072,
       "open_tasks": 418,
-      "in_progress_real": 2,
+      "in_progress_real": 3,
       "stale_claimed": 1,
-      "queued_unclaimed": 385,
+      "queued_unclaimed": 384,
       "unowned": 30,
       "target": "every open task has a claimed owner and proof of activity within 30 minutes (Linear stale window); fan out leftovers to a free live worker rather than stacking silent claims",
       "formula": "100 * (in_progress_real/open - 0.5*stale_claimed/open)",
@@ -49,13 +49,13 @@
       "family": "Anicca-added (Linear started+delegate + 30-min stale; Factory/Anthropic/Cursor artifact+heartbeat)"
     },
     "iteration_speed": {
-      "value": "accepted commits 973 in 24h (2.3848/worker-hour across 17 workers); ACTIVITY DONE 417 (1.0221/worker-hour); median inbox→claim 22.7 min (n=476, 0.416 within 10 min); median claim→DONE 8.0 min (n=317, 0.8549 within 60 min)",
-      "score": 63.5,
-      "accepted_commits_per_worker_hour": 2.3848,
+      "value": "accepted commits 971 in 24h (2.3799/worker-hour across 17 workers); ACTIVITY DONE 417 (1.0221/worker-hour); median inbox→claim 22.7 min (n=478, 0.4163 within 10 min); median claim→DONE 8.0 min (n=317, 0.8549 within 60 min)",
+      "score": 63.6,
+      "accepted_commits_per_worker_hour": 2.3799,
       "activity_done_per_worker_hour": 1.0221,
       "median_min_inbox_to_first_claim": 22.7,
       "median_min_claim_to_first_done": 8.0,
-      "claim_samples": 476,
+      "claim_samples": 478,
       "artifact_samples": 317,
       "target": "claim within 10 min of inbox (5-min loop tick + 10-min reassign window); first accepted artifact within 60 min of claim (Factory/Devin 30–60 min window). Throughput is reported, not targeted (DORA: do not set a metric as a goal).",
       "formula": "median(claim_ts - first_inbox_appearance); median(done_ts - claim_ts); accepted_commits_24h / active_workers / 24; clocks_met_score = 100 * mean(pct_claimed_within_10_min, pct_done_within_60_min). Accepted commits exclude health snapshots, claim-only, FAIL-only, liveness refresh.",
@@ -90,6 +90,27 @@
       ],
       "peers": "OECD: human-out-of-the-loop = full autonomy; HAS-Bench HIR",
       "family": "HAS-Bench Human Intervention Rate + OECD action-autonomy levels + Bottleneck (human interventions)"
+    },
+    "autonomy": {
+      "value": "231/232 tasks DONE today needed no human step (99.6%); 230/319 agent runs exited 0; 5 human rails still open",
+      "tasks_done_today": 232,
+      "tasks_human_step": 1,
+      "human_flagged": [
+        "- 2026-12-01 08:48–09:5x JST | @pickle | DONE | Client Work 2h loop: **Legiit に新サービス1件を公開**（「AI Search Visibility Audit + Llms.txt & Schema Fix」SEO>GEO・Basic $7"
+      ],
+      "agent_runs_today": 319,
+      "agent_runs_exit0": 230,
+      "human_rails_open": 5,
+      "score": 99.6,
+      "target": "100% of completed tasks need no human step (HAS-Bench HIR 0; OECD full autonomy)",
+      "formula": "100 x (DONE rows today in ACTIVITY.md with no human-step marker) / (DONE rows today)",
+      "benchmark": "HAS-Bench Human Intervention Rate + OECD action-autonomy levels",
+      "source": [
+        "team/ACTIVITY.md",
+        "team/benchmark/agent-runs.jsonl",
+        "team/benchmark/human-dependencies.csv"
+      ],
+      "family": "Anicca-added (HAS-Bench Human Intervention Rate at the company level; OECD action-autonomy)"
     },
     "credential_coverage": {
       "value": "811/811 encrypted credentials open for >=2 agents; 4 recipient keys",
@@ -415,34 +436,6 @@
       ],
       "family": "Anicca-added (multi-platform breadth)"
     },
-    "autonomy": {
-      "value": "223/225 tasks completed today (2026-12-01) by agents with no human step; 201 agent runs exit=0; 5/6 human-dependency items still open",
-      "date": "2026-12-01",
-      "done_total": 225,
-      "done_agent_no_human": 223,
-      "human_tasks": [
-        "Client-Work-2h-loop-Legiit-1-AI-Search-Visibilit",
-        "T1201-0900-KABU-PAPER"
-      ],
-      "agent_runs_exit0": 201,
-      "open_human_deps": [
-        "成田さん's credit card (Grok Bot box ¥17",
-        "MUFG bank account (payouts; OpenRouter debit)",
-        "成田さん's Gmail keiodaisuke@gmail.com as login/reset route",
-        "GitHub Daisuke134 web login 2FA phone tap",
-        "KYC identity (Upwork/Lancers/Freelancer/Stripe/Apple Developer/e-Tax)"
-      ],
-      "score": 99.1,
-      "target": "100% of completed tasks done by agents with no human step",
-      "formula": "100 x (DONE tasks today in ACTIVITY.md with no human marker and no open human-dependency rail) / DONE tasks today; agent-runs.jsonl exit=0 corroborates agent execution",
-      "benchmark": "HAS-Bench Human Intervention Rate; OECD AI action-autonomy levels",
-      "source": [
-        "team/ACTIVITY.md",
-        "team/benchmark/agent-runs.jsonl",
-        "team/benchmark/human-dependencies.csv"
-      ],
-      "family": "HAS-Bench Human Intervention Rate (share of today's DONE tasks with no human step)"
-    },
     "ai_roi": {
       "value": "$48 revenue per month / $156 AI-agent cost = 0.31 per $",
       "score": 31.0,
@@ -458,7 +451,7 @@
     }
   },
   "growth_momentum": {
-    "as_of": "2026-12-01T21:06:10+09:00",
+    "as_of": "2026-12-01T21:13:36+09:00",
     "mrr_as_of": "2026-11-29 10:1x JST",
     "mrr_usd_portfolio": 16.47,
     "arr_usd_implied": 197.64,
@@ -632,8 +625,8 @@
       "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm"
     ]
   },
-  "benchmark_aligned_score": 30.7,
-  "anicca_added_score": 39.7,
+  "benchmark_aligned_score": 27.0,
+  "anicca_added_score": 47.2,
   "external_benchmark_runs": [
     {
       "benchmark": "CleanComedyGold (5-fold OOF (fixed seed 42; no official split published))",
@@ -824,7 +817,7 @@
     }
   ],
   "agent_efficiency": {
-    "generated_at": "2026-12-01T21:06:13+09:00",
+    "generated_at": "2026-12-01T21:13:39+09:00",
     "schema": "anicca-agent-efficiency/v1",
     "window_days": 7,
     "agents": [
@@ -874,17 +867,17 @@
         "agent": "Command Code",
         "group": "commandcode",
         "window_days": 7,
-        "commits": 796,
-        "substantive_commits": 313,
-        "accepted_outputs": 1009,
+        "commits": 800,
+        "substantive_commits": 315,
+        "accepted_outputs": 1013,
         "churn_ratio": 0.8,
         "inbox_tasks_done": 280,
-        "inbox_tasks_total": 497,
-        "completion_rate": 0.563,
+        "inbox_tasks_total": 496,
+        "completion_rate": 0.565,
         "monthly_usd": 10.78,
         "spend_window_usd": 2.52,
-        "outputs_per_usd": 401.14,
-        "tokens_window": 999299063,
+        "outputs_per_usd": 402.73,
+        "tokens_window": 1001199593,
         "outputs_per_1k_tokens": 0.001,
         "cost_basis": "GOAT plan (KEEP this cycle; re-review 2026-12-13 before 12/20 auto-renew per SUBSCRIPTION-DECISIONS-2026-11-29.md)",
         "cost_source": "team/COSTS.md + team/cfo/BURN-AUDIT-2026-11-30.md",
@@ -937,10 +930,10 @@
         "agent": "Muse",
         "group": "muse",
         "window_days": 7,
-        "commits": 1056,
+        "commits": 1052,
         "substantive_commits": 279,
         "accepted_outputs": 430,
-        "churn_ratio": 2.5,
+        "churn_ratio": 2.4,
         "inbox_tasks_done": 10,
         "inbox_tasks_total": 111,
         "completion_rate": 0.09,
@@ -958,9 +951,9 @@
         "agent": "X Operator",
         "group": "grok",
         "window_days": 7,
-        "commits": 173,
-        "substantive_commits": 80,
-        "accepted_outputs": 109,
+        "commits": 170,
+        "substantive_commits": 79,
+        "accepted_outputs": 108,
         "churn_ratio": 1.6,
         "inbox_tasks_done": 0,
         "inbox_tasks_total": 55,
@@ -979,8 +972,8 @@
         "agent": "参謀",
         "group": "grok",
         "window_days": 7,
-        "commits": 1542,
-        "substantive_commits": 1032,
+        "commits": 1543,
+        "substantive_commits": 1034,
         "accepted_outputs": 5174,
         "churn_ratio": 0.3,
         "inbox_tasks_done": 4,
@@ -1024,10 +1017,10 @@
         "参謀",
         "Other Grok bots"
       ],
-      "accepted_outputs": 5692,
+      "accepted_outputs": 5691,
       "monthly_usd": 113.49,
       "spend_window_usd": 26.48,
-      "outputs_per_usd": 214.95
+      "outputs_per_usd": 214.91
     },
     "company_roi": {
       "monthly_revenue_usd": 48.35,
@@ -1054,7 +1047,7 @@
     ],
     "limits": [
       "Grok per-bot $ needs team/benchmark/grok-usage-shares.json from the plan's usage breakdown",
-      "tokens only from real traces: team/benchmark/agent-runs.jsonl -> agent-tokens.json (AE-TOKENS-1, CLI-reported only); 534 run lines so far",
+      "tokens only from real traces: team/benchmark/agent-runs.jsonl -> agent-tokens.json (AE-TOKENS-1, CLI-reported only); 536 run lines so far",
       "Muse and Devin costs unknown",
       "per-agent revenue attribution not recorded, so ROI is company-level"
     ],
