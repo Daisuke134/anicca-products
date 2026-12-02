@@ -122,7 +122,8 @@ async function postSim(personId, profile, opts) {
       body: JSON.stringify({ message: 'onboarding complete', sim: { person_id: personId, profile } }),
     });
     if (!r || r.ok !== true) return null;
-    return decisionFromChat(await r.json());
+    const decision = decisionFromChat(await r.json());
+    return decision || { _noDecision: true };
   } catch { return null; }
 }
 
@@ -146,6 +147,8 @@ async function run(event, opts = {}) {
   const personId = `ios_${crypto.createHash('sha256').update(body.uid).digest('hex').slice(0, 32)}`;
   const decision = await postSim(personId, mapped.profile, opts);
   if (!decision) return reply(200, { ok: false, error: 'sim_unavailable' });
+  // Maritime accepted the /chat call (end-user recorded) but the agent returned no simulation decision yet.
+  if (decision._noDecision) return reply(200, { ok: false, error: 'sim_no_decision', maritime_called: true, approximated: mapped.approximated });
   return reply(200, { ok: true, decision, approximated: mapped.approximated });
 }
 

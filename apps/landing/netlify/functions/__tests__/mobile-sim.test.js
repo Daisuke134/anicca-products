@@ -34,3 +34,11 @@ test('rejects bad method, bad uid, missing key', async () => {
   const r = await _test.run(ev({ ...answers, uid: 'user_noKey123' }), { env: {} });
   assert.equal(JSON.parse(r.body).error, 'sim_unavailable');
 });
+
+test('Maritime reachable but no decision in response', async () => {
+  const fetchImpl = async () => ({ ok: true, json: async () => ({ response: 'hi' }) });
+  const r = await _test.run(ev({ ...answers, uid: 'user_nodec1234' }), { env: { MARITIME_API_KEY: 'mk_testkey1234' }, fetchImpl });
+  const b = JSON.parse(r.body);
+  assert.equal(b.error, 'sim_no_decision');
+  assert.equal(b.maritime_called, true);
+});
