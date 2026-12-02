@@ -23,7 +23,7 @@ const hits = new Map();
 // The site's function env is at the 4KB Lambda limit, so a new env var cannot be added. The Maritime key
 // ships AES-256-GCM encrypted (iv|tag|ct, base64); the decryption key derives from the existing LM_UID_SECRET.
 // If that secret is rotated this falls back to sim_unavailable. Prefer MARITIME_API_KEY once env space exists.
-const SEALED_KEY = '1laUeXSeq55pxfx1uXhTG3pYziUfxWdwOUKMeVhobvRer3ZegTjEZOdQGjtCIGbq8aJ7Oz6ImnQxBmKBDf1g0MUwYXVL+/qW4AQ=';
+const SEALED_KEY = 'ERBilPnaVqFNIJNGm81srUzJO3DCNXs32n1VWxPGx3T7f+GElyDqcyUSXHkrVfOeJXvr+asTmEeZz5JwgYcjDooDPKBpustT+/c=';
 function unsealKey(env) {
   try {
     const sec = String(env.LM_UID_SECRET || '');
