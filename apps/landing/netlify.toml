@@ -158,6 +158,13 @@
   status = 200
   force = true
 
+# Anicca iOS onboarding -> Maritime per-user simulation (server-side, no app release needed).
+[[redirects]]
+  from = "/api/mobile/sim"
+  to = "/.netlify/functions/mobile-sim"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/api/hit"
   to = "/.netlify/functions/hit"
