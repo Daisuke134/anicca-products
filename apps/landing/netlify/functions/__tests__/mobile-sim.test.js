@@ -66,3 +66,10 @@ test('rejects bad method and bad uid', async () => {
   assert.equal((await _test.run({ httpMethod: 'GET', headers: {} })).statusCode, 405);
   assert.equal(JSON.parse((await _test.run(ev({ ...answers, uid: 'x' }))).body).error, 'uid_invalid');
 });
+
+test('maps iOS app values (self_loathing, several_times_week)', async () => {
+  const { fetchImpl } = router(() => ({ ok: false, status: 500 }), () => ({ ok: false, status: 500 }));
+  const b = JSON.parse((await _test.run(ev({ ...answers, uid: 'user_iosvals01', painPointIds: ['self_loathing'], struggleFrequency: 'several_times_week' }), { env, fetchImpl })).body);
+  assert.equal(b.ok, true);
+  assert.ok(b.approximated.some((a) => a.field === 'struggle_frequency'));
+});

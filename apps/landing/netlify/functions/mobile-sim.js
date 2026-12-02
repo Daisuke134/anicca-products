@@ -16,7 +16,12 @@ const SIM_FREQS = ['rarely', 'weekly', 'daily', 'many_times_daily'];
 const WINDOWS = new Set(['morning', 'midday', 'evening', 'late']);
 // Provisional approximation of iOS-only onboarding values onto engine values (revisit when sim-v11 lands).
 const DESIRED_APPROX = { self_love: 'confidence', letting_go: 'calm' };
-const PAIN_APPROX = { procrastination: 'self_doubt' };
+const PAIN_APPROX = {
+  procrastination: 'self_doubt', self_loathing: 'self_doubt', rumination: 'stress', anger: 'stress',
+  staying_up_late: 'sleep', cant_wake_up: 'sleep',
+};
+// The iOS app's frequency answers differ from the engine's.
+const FREQ_APPROX = { several_times_week: 'weekly', occasionally: 'rarely' };
 const RATE_WINDOW_MS = 60000;
 const RATE_MAX = 30;
 const hits = new Map();
@@ -97,7 +102,11 @@ function mapProfile(body, now) {
   if (!pains || pains.length < 1 || pains.length > 8 || pains.some((p) => typeof p !== 'string' || p.length < 1 || p.length > 40)) return { error: 'pain_point_invalid' };
   const pain = pains.find((p) => SIM_PAINS.includes(p));
   if (!pain) return { error: 'answers_unmapped' };
-  const frequency = str(body, ['struggle_frequency', 'struggleFrequency']);
+  let frequency = str(body, ['struggle_frequency', 'struggleFrequency']);
+  if (FREQ_APPROX[frequency]) {
+    approximated.push({ field: 'struggle_frequency', from: frequency, to: FREQ_APPROX[frequency] });
+    frequency = FREQ_APPROX[frequency];
+  }
   if (!SIM_FREQS.includes(frequency)) return { error: 'struggle_frequency_invalid' };
   const hour = localHour(body.timezone, now);
   if (hour === null) return { error: 'timezone_invalid' };
