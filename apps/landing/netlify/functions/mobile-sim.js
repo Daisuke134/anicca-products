@@ -20,6 +20,21 @@ const PAIN_APPROX = { procrastination: 'self_doubt' };
 const RATE_WINDOW_MS = 60000;
 const RATE_MAX = 30;
 const hits = new Map();
+// The site's function env is at the 4KB Lambda limit, so a new env var cannot be added. The Maritime key
+// ships AES-256-GCM encrypted (iv|tag|ct, base64); the decryption key derives from the existing LM_UID_SECRET.
+// If that secret is rotated this falls back to sim_unavailable. Prefer MARITIME_API_KEY once env space exists.
+const SEALED_KEY = '1laUeXSeq55pxfx1uXhTG3pYziUfxWdwOUKMeVhobvRer3ZegTjEZOdQGjtCIGbq8aJ7Oz6ImnQxBmKBDf1g0MUwYXVL+/qW4AQ=';
+function unsealKey(env) {
+  try {
+    const sec = String(env.LM_UID_SECRET || '');
+    if (!sec) return '';
+    const raw = Buffer.from(SEALED_KEY, 'base64');
+    const k = crypto.createHash('sha256').update('mobile-sim:v1:' + sec).digest();
+    const d = crypto.createDecipheriv('aes-256-gcm', k, raw.subarray(0, 12));
+    d.setAuthTag(raw.subarray(12, 28));
+    return Buffer.concat([d.update(raw.subarray(28)), d.final()]).toString('utf8');
+  } catch { return ''; }
+}
 
 const HEADERS = {
   'content-type': 'application/json; charset=utf-8',
@@ -109,7 +124,7 @@ function decisionFromChat(body) {
 
 async function postSim(personId, profile, opts) {
   const env = opts.env || process.env;
-  const apiKey = String(env.MARITIME_API_KEY || env.MK || '');
+  const apiKey = String(env.MARITIME_API_KEY || env.MK || unsealKey(env));
   const agentId = String(env.LM_MARITIME_SIM_AGENT_ID || DEPLOYED_SIM_AGENT_ID);
   if (!API_KEY_RE.test(apiKey) || !AGENT_ID_RE.test(agentId)) return null;
   const fetchImpl = opts.fetchImpl || globalThis.fetch;
