@@ -578,7 +578,7 @@
  "revenuecat_charts": {
   "source": "RevenueCat Charts API v2",
   "source_docs": "https://www.revenuecat.com/docs/api-v2/charts-and-metrics",
-  "observed_at": "2026-12-02T09:55:18Z",
+  "observed_at": "2026-12-02T10:44:26Z",
   "window": {
    "start_date": "2026-11-03",
    "end_date": "2026-12-02",
@@ -632,7 +632,7 @@
       "value_format": "points",
       "display_name": "Active Subscriptions",
       "category": "actives",
-      "description": "Active Subscriptions shows the number of paid subscriptions granting access at the end of each period charted. Billing-retry periods remain active while access continues.\n\nFamily Sharing access and promotional store subscriptions are excluded because the customer did not make a payment.\n\nSubscriptions that have auto-renew disabled are still counted in Active Subscriptions. Refunded subscriptions remain active until paid access ends, which is usually when the refund is processed but can differ if access continues for the rest of the billing period.\n\nWhen filtering or segmenting by Renewal Cycle, Active Subscriptions uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, it moves to Cycle 2 on the renewal date; before that it counts in Cycle 1.\n\nActive subscriptions is important as a measure of the number of individual, recurring relationships you are currently serving and is a proxy for the size of the business.",
+      "description": "Active Subscriptions shows the number of paid subscriptions granting access at the end of each period charted. Billing-retry periods remain active while access continues.\n\nFamily Sharing access and Granted Entitlements are excluded because the customer did not make a payment.\n\nSubscriptions that have auto-renew disabled are still counted in Active Subscriptions. Refunded subscriptions remain active until paid access ends, which is usually when the refund is processed but can differ if access continues for the rest of the billing period.\n\nWhen filtering or segmenting by Renewal Cycle, Active Subscriptions uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, it moves to Cycle 2 on the renewal date; before that it counts in Cycle 1.\n\nActive subscriptions is important as a measure of the number of individual, recurring relationships you are currently serving and is a proxy for the size of the business.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -1098,7 +1098,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:47:03Z"
+      "observed_at": "2026-12-02T10:36:10Z"
      },
      "actives_movement": {
       "id": "actives_movement",
@@ -2273,7 +2273,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:47:08Z"
+      "observed_at": "2026-12-02T10:36:15Z"
      },
      "actives_new": {
       "id": "actives_new",
@@ -4915,7 +4915,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:47:11Z"
+      "observed_at": "2026-12-02T10:36:17Z"
      },
      "arr": {
       "id": "arr",
@@ -4923,7 +4923,7 @@
       "value_format": "points",
       "display_name": "ARR",
       "category": "revenue",
-      "description": "Annual Recurring Revenue, or ARR, is an annualized estimation of your recurring revenue. It is computed by multiplying MRR by 12. Non-recurring subscriptions, consumable, or one-time purchases are not computed in ARR. Also, a subscription contributes to ARR until it expires, the auto-renew status has no effect.\n\nFamily Sharing access and promotional store subscriptions are excluded. Auto-renew status does not affect ARR while paid access remains active.\n\nWhen filtering or segmenting by Renewal Cycle, ARR uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, its ARR moves to Cycle 2 on the renewal date; its earlier ARR remains in Cycle 1.\n\nARR is an important metric to track as it is a common benchmark for subscription companies and is a good way to assess scale of your existing business.",
+      "description": "Annual Recurring Revenue, or ARR, is an annualized estimation of your recurring revenue. It is computed by multiplying MRR by 12. Non-recurring subscriptions, consumable, or one-time purchases are not computed in ARR. Also, a subscription contributes to ARR until it expires, the auto-renew status has no effect.\n\nEach value is a snapshot at the end of the period. For example, a daily value shows ARR at the end of that calendar day, and a monthly value shows ARR at the end of that calendar month.\n\nFamily Sharing access and Granted Entitlements are excluded. Auto-renew status does not affect ARR while paid access remains active.\n\nWhen filtering or segmenting by Renewal Cycle, ARR uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, its ARR moves to Cycle 2 on the renewal date; its earlier ARR remains in Cycle 1.\n\nARR is an important metric to track as it is a common benchmark for subscription companies and is a good way to assess scale of your existing business.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -5391,7 +5391,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:47:14Z"
+      "observed_at": "2026-12-02T10:36:20Z"
      },
      "churn": {
       "id": "churn",
@@ -8445,7 +8445,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:47:16Z"
+      "observed_at": "2026-12-02T10:36:22Z"
      },
      "cohort_explorer": {
       "id": "cohort_explorer",
@@ -8795,7 +8795,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:47:23Z"
+      "observed_at": "2026-12-02T10:36:29Z"
      },
      "conversion_to_paying": {
       "id": "conversion_to_paying",
@@ -9398,7 +9398,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:47:27Z"
+      "observed_at": "2026-12-02T10:36:33Z"
      },
      "customers_new": {
       "id": "customers_new",
@@ -9617,7 +9617,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:47:31Z"
+      "observed_at": "2026-12-02T10:36:37Z"
      },
      "initial_conversion": {
       "id": "initial_conversion",
@@ -9645,7 +9645,7 @@
        {
         "chartable": false,
         "decimal_precision": 0,
-        "description": "The number of customers that converted to any product, including a trial, paid subscription, or one-time purchase, on calendar days 0 through 7 after their customer cohort date, minus customers whose initial conversion purchase was refunded during the same window.",
+        "description": "The number of customers that converted to any product, including a trial, paid subscription, or one-time purchase, on calendar days 0 through 7 after their customer cohort date, minus customers whose direct paid start or first one-time purchase was refunded during the same window. A trial start remains included if its later payment is refunded.",
         "display_name": "Initial Conversions (7 days)",
         "tabulable": true,
         "timeframe": "7 days",
@@ -9654,7 +9654,7 @@
        {
         "chartable": true,
         "decimal_precision": 1,
-        "description": "The percentage of customers that converted to any product on calendar days 0 through 7 after their customer cohort date, net of refunded initial conversion purchases during the same window.",
+        "description": "The percentage of customers that converted to any product on calendar days 0 through 7 after their customer cohort date, after subtracting direct paid starts and first one-time purchases refunded during the same window. A trial start remains included if its later payment is refunded.",
         "display_name": "Conversion Rate (7 days)",
         "tabulable": true,
         "timeframe": "7 days",
@@ -10220,7 +10220,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:47:37Z"
+      "observed_at": "2026-12-02T10:36:43Z"
      },
      "ltv_per_customer": {
       "id": "ltv_per_customer",
@@ -10248,7 +10248,7 @@
        {
         "chartable": false,
         "decimal_precision": 2,
-        "description": "The total revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The total purchase revenue and ad revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV (30 days)",
         "scale": "30 days",
         "tabulable": true,
@@ -10266,7 +10266,7 @@
        {
         "chartable": true,
         "decimal_precision": 2,
-        "description": "The average revenue per customer on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The average purchase revenue and ad revenue per customer on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV (30 days) / Customer",
         "scale": "30 days",
         "tabulable": true,
@@ -11014,7 +11014,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:47:42Z"
+      "observed_at": "2026-12-02T10:36:49Z"
      },
      "ltv_per_paying_customer": {
       "id": "ltv_per_paying_customer",
@@ -11043,7 +11043,7 @@
        {
         "chartable": false,
         "decimal_precision": 2,
-        "description": "The total revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The total purchase revenue and ad revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV (30 days)",
         "scale": "30 days",
         "tabulable": true,
@@ -11052,7 +11052,7 @@
        {
         "chartable": true,
         "decimal_precision": 2,
-        "description": "The average revenue per paying customer on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The average purchase revenue and ad revenue per paying customer on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV / Paying Customer (30 days)",
         "scale": "30 days",
         "tabulable": true,
@@ -11618,7 +11618,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:47:48Z"
+      "observed_at": "2026-12-02T10:36:55Z"
      },
      "mrr": {
       "id": "mrr",
@@ -11626,7 +11626,7 @@
       "value_format": "points",
       "display_name": "MRR",
       "category": "revenue",
-      "description": "Monthly Recurring Revenue, or MRR, is a way of normalizing the scale of your business to better understand your velocity or size. It doesn't map directly to revenue, but it is a useful standardization.\n\nMRR is computed by \"normalizing\" subscriptions to a 1-month period. For example, a subscription that is $8 per month, will contribute $8 to MRR while it is active. An annual subscription that costs $120 per year will contribute $10 dollars per month to MRR for 12 months. This normalizing of all durations to a 1 month period makes it easier to compare different subscriptions of different durations together.\n\nFamily Sharing access and promotional store subscriptions are excluded. Auto-renew status does not affect MRR while paid access remains active.\n\nWhen filtering or segmenting by Renewal Cycle, MRR uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, its MRR moves to Cycle 2 on the renewal date; its earlier MRR remains in Cycle 1.\n\nMRR is an important measure because it not only captures the size of your subscriber base, but translates that into a real velocity metric for your business. MRR and ARR are considered the standard velocity metrics for subscription software companies.",
+      "description": "Monthly Recurring Revenue, or MRR, is a way of normalizing the scale of your business to better understand your velocity or size. It doesn't map directly to revenue, but it is a useful standardization.\n\nMRR is computed by \"normalizing\" subscriptions to a 1-month period. For example, a subscription that is $8 per month, will contribute $8 to MRR while it is active. An annual subscription that costs $120 per year will contribute $10 dollars per month to MRR for 12 months. This normalizing of all durations to a 1 month period makes it easier to compare different subscriptions of different durations together.\n\nEach value is a snapshot at the end of the period. For example, a daily value shows MRR at the end of that calendar day, and a monthly value shows MRR at the end of that calendar month.\n\nFamily Sharing access and Granted Entitlements are excluded. Auto-renew status does not affect MRR while paid access remains active.\n\nWhen filtering or segmenting by Renewal Cycle, MRR uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, its MRR moves to Cycle 2 on the renewal date; its earlier MRR remains in Cycle 1.\n\nMRR is an important measure because it not only captures the size of your subscriber base, but translates that into a real velocity metric for your business. MRR and ARR are considered the standard velocity metrics for subscription software companies.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -12094,7 +12094,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:47:48Z"
+      "observed_at": "2026-12-02T10:36:55Z"
      },
      "mrr_movement": {
       "id": "mrr_movement",
@@ -13271,7 +13271,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:47:54Z"
+      "observed_at": "2026-12-02T10:37:01Z"
      },
      "prediction_explorer": {
       "id": "prediction_explorer",
@@ -17514,7 +17514,7 @@
        ]
       ],
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:48:00Z"
+      "observed_at": "2026-12-02T10:37:07Z"
      },
      "refund_rate": {
       "id": "refund_rate",
@@ -17561,7 +17561,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:48:02Z"
+      "observed_at": "2026-12-02T10:37:09Z"
      },
      "refund_request": {
       "id": "refund_request",
@@ -19773,7 +19773,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:48:05Z"
+      "observed_at": "2026-12-02T10:37:12Z"
      },
      "refunds": {
       "id": "refunds",
@@ -20689,7 +20689,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:48:06Z"
+      "observed_at": "2026-12-02T10:37:13Z"
      },
      "revenue": {
       "id": "revenue",
@@ -21605,7 +21605,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:48:08Z"
+      "observed_at": "2026-12-02T10:37:15Z"
      },
      "subscription_retention": {
       "id": "subscription_retention",
@@ -21627,7 +21627,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:48:12Z"
+      "observed_at": "2026-12-02T10:37:18Z"
      },
      "subscription_status": {
       "id": "subscription_status",
@@ -21635,7 +21635,7 @@
       "value_format": "points",
       "display_name": "Subscription Status",
       "category": "actives",
-      "description": "The Subscription Status chart breaks down Active Subscriptions, Active Trials, MRR, ARR, or Subscription Revenue by the current status of the underlying subscription that currently grants access and contributes to that measure.\n\nA subscription will have a status of Billing Issue if it's currently in a grace period or a billing retry where access remains active. Billing retries where access has ended are not included in the chart. Set to Cancel includes subscriptions that will not renew, will pause, or require price-increase consent. Set to Renew includes subscriptions that will renew, change products, or have already renewed. Other states are shown as Unknown.\n\nActive Trials counts trials. Trials do not contribute to Active Subscriptions, MRR, or ARR.\n\nEach measure can then be filtered or segmented by values like Product Duration, Expiration Month, and more to understand how the portion Set to Cancel or in a Billing Issue state is affected by these dimensions.\n\nWhen filtering or segmenting by Renewal Cycle, the chart uses the cycle from each subscription's latest current event.",
+      "description": "The Subscription Status chart breaks down Active Subscriptions, Active Trials, MRR, ARR, or Subscription Revenue by the current status of the underlying subscription that currently grants access and contributes to that measure.\n\nA subscription will have a status of Billing Issue if it's currently in a grace period or a billing retry where access remains active. Billing retries where access has ended are not included in the chart. Set to Cancel includes subscriptions that will not renew, will pause, or require price-increase consent. Set to Renew includes subscriptions that will renew, change products, or have already renewed. Other states are shown as Unknown.\n\nActive Trials counts trials. Trials do not contribute to Active Subscriptions, MRR, or ARR.\n\nFamily Sharing access and Granted Entitlements are excluded from every measure. Only regular paid subscriptions and trials are included.\n\nEach measure can then be filtered or segmented by values like Product Duration, Expiration Month, and more to understand how the portion Set to Cancel or in a Billing Issue state is affected by these dimensions.\n\nWhen filtering or segmenting by Renewal Cycle, the chart uses the cycle from each subscription's latest current event.",
       "start_date": null,
       "end_date": null,
       "last_computed_at": null,
@@ -21664,7 +21664,7 @@
        {
         "chartable": true,
         "decimal_precision": 0,
-        "description": "The number of currently active subscriptions that are set to cancel at the end of their current period.",
+        "description": "The number of currently active subscriptions that will not renew, will pause, or require price-increase consent.",
         "display_name": "Active Subscriptions Set to Cancel",
         "scale": "absolute",
         "tabulable": true,
@@ -21691,7 +21691,7 @@
        {
         "chartable": true,
         "decimal_precision": 1,
-        "description": "The portion of currently active subscriptions that are set to cancel at the end of their current period.",
+        "description": "The portion of currently active subscriptions that will not renew, will pause, or require price-increase consent.",
         "display_name": "Active Subscriptions Set to Cancel Percentage",
         "scale": "relative",
         "tabulable": true,
@@ -21757,7 +21757,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:48:14Z"
+      "observed_at": "2026-12-02T10:37:21Z"
      },
      "trials": {
       "id": "trials",
@@ -21765,7 +21765,7 @@
       "value_format": "points",
       "display_name": "Active Trials",
       "category": "trials",
-      "description": "Active Trials shows the number of active trials at the end of the period. This includes all trials, regardless of whether they are set to auto-convert on completion.\n\nThe volume of Active Trials is a good leading indicator to growth of Active Subscriptions and therefore MRR. If the volume of active trials is increasing or decreasing it indicates that your business may be accelerating or decelerating respectively. The Active Trials Movement chart can help you understand these movements.",
+      "description": "Active Trials shows the number of free trials granting access at the end of the period. Auto-renew status does not affect whether a trial is active while it still grants access. A trial whose access is revoked before its scheduled end is not counted.\n\nThe volume of Active Trials is a good leading indicator to growth of Active Subscriptions and therefore MRR. If the volume of active trials is increasing or decreasing it indicates that your business may be accelerating or decelerating respectively. The Active Trials Movement chart can help you understand these movements.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -22231,7 +22231,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:48:16Z"
+      "observed_at": "2026-12-02T10:37:23Z"
      },
      "trials_movement": {
       "id": "trials_movement",
@@ -22833,7 +22833,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:48:21Z"
+      "observed_at": "2026-12-02T10:37:28Z"
      },
      "trials_new": {
       "id": "trials_new",
@@ -23315,7 +23315,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:48:23Z"
+      "observed_at": "2026-12-02T10:37:30Z"
      },
      "customers_active": {
       "id": "customers_active",
@@ -23531,7 +23531,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:48:28Z"
+      "observed_at": "2026-12-02T10:37:35Z"
      },
      "trial_conversion": {
       "id": "trial_conversion",
@@ -26011,7 +26011,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:48:34Z"
+      "observed_at": "2026-12-02T10:37:41Z"
      },
      "trial_conversion_rate": {
       "id": "trial_conversion_rate",
@@ -27182,7 +27182,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:48:39Z"
+      "observed_at": "2026-12-02T10:37:46Z"
      },
      "trial_cancellation": {
       "id": "trial_cancellation",
@@ -27190,7 +27190,7 @@
       "value_format": "points",
       "display_name": "Trial Cancellation Rate",
       "category": "conversion",
-      "description": "The Trial Cancellation chart measures the portion of trials that started in a given period and were canceled within a specified period of time since their start date. Each trial is counted separately.\n\nA \"canceled\" trial is one that expired without converting to paid, where the customer turned off auto-renewal at some point during the trial (while it still granted access). Cancellations are timed by the customer's last in-trial opt-out, so a trial that is cancelled, re-enabled, and cancelled again is measured by that final cancellation. A trial whose customer opts out but which then converts is not counted as a cancellation.\n\nCancellation is one of the reasons a trial can expire without converting. The others are shown in the breakdown — billing failures (the payment was in a retry or grace period at expiry) and lapsed trials (expired with no opt-out and no billing signal).\n\nThe Cancellation Timeframe selector measures whether the last in-trial opt-out occurred within 1, 2, 5, or 7 days of each trial's start, with each day measured as 24 hours. Unbounded includes an opt-out at any point during the trial.",
+      "description": "The Trial Cancellation chart measures the portion of trials that started in a given period and were canceled within a specified period of time since their start date. Each trial is counted separately, including repeat trials on the same subscription.\n\nA \"canceled\" trial is one that expired without converting to paid, where the customer turned off auto-renewal at some point during the trial (while it still granted access). Cancellations are timed by the customer's last in-trial opt-out, so a trial that is cancelled, re-enabled, and cancelled again is measured by that final cancellation. A trial whose customer opts out but which then converts is not counted as a cancellation.\n\nCancellation is one of the reasons a trial can expire without converting. The others are shown in the breakdown — billing failures (the payment was in a retry or grace period at expiry) and lapsed trials (expired with no opt-out and no billing signal).\n\nThe Cancellation Timeframe selector measures whether the last in-trial opt-out occurred within 1, 2, 5, or 7 days of each trial's start, with each day measured as 24 hours. Unbounded includes an opt-out at any point during the trial.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -27202,7 +27202,7 @@
        {
         "chartable": false,
         "decimal_precision": 0,
-        "description": "The number of trials that started in the period.",
+        "description": "The number of trials that started in the period. Each trial start is counted separately, including repeat trials on the same subscription.",
         "display_name": "Trial Starts",
         "tabulable": true,
         "unit": "#"
@@ -28165,7 +28165,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:48:44Z"
+      "observed_at": "2026-12-02T10:37:51Z"
      },
      "non-subscription_purchases": {
       "id": "non-subscription_purchases",
@@ -28196,7 +28196,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:48:46Z"
+      "observed_at": "2026-12-02T10:37:53Z"
      },
      "ad_revenue": {
       "id": "ad_revenue",
@@ -28243,7 +28243,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:48:48Z"
+      "observed_at": "2026-12-02T10:37:55Z"
      },
      "ad_impressions": {
       "id": "ad_impressions",
@@ -28274,7 +28274,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:48:51Z"
+      "observed_at": "2026-12-02T10:37:58Z"
      },
      "ad_clicks": {
       "id": "ad_clicks",
@@ -28305,7 +28305,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:48:53Z"
+      "observed_at": "2026-12-02T10:38:01Z"
      },
      "ad_monetized_customers": {
       "id": "ad_monetized_customers",
@@ -28336,7 +28336,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:48:56Z"
+      "observed_at": "2026-12-02T10:38:03Z"
      },
      "paywall_abandonment": {
       "id": "paywall_abandonment",
@@ -28344,7 +28344,7 @@
       "value_format": "points",
       "display_name": "Paywall Abandonment",
       "category": "conversion",
-      "description": "Paywall Abandonment measures the proportion of customer-paywall pairs that did not result in an initial conversion on calendar days 0 through 3. It breaks abandonment into purchase cancellations and bounces.\n\nThis chart is cohorted by the first paywall impression date for each customer-paywall pair. A pair is abandoned if no initial conversion occurs on calendar days 0 through 3. Total abandonment combines bounced and cancelled pairs.\n\nThis chart only tracks impressions and conversions from RevenueCat Paywalls. Paywalls implemented with custom code are not tracked.\n\nAn eligible purchase completed through a RevenueCat Paywall's web checkout can prevent abandonment even when it does not include a paywall identifier. It qualifies when it uses the same Offering as the paywall's first impression, occurs on or after that impression, and falls on calendar days 0 through 3. If multiple paywalls using that Offering qualify, the purchase is attributed to the last one the customer saw.\n\nTracking paywall abandonment helps identify friction points in your monetization flow. High bounce rates may indicate pricing or value proposition issues, while high cancellation rates might suggest payment flow problems or buyer's remorse at the final step.",
+      "description": "Paywall Abandonment measures the proportion of customer-paywall pairs that did not result in an initial conversion on calendar days 0 through 3. It breaks abandonment into purchase cancellations and bounces.\n\nThis chart is cohorted by the first paywall impression date for each customer-paywall pair. A pair is abandoned if no initial conversion occurs on calendar days 0 through 3. Total abandonment combines bounced and cancelled pairs.\n\nThis chart only tracks impressions from RevenueCat Paywalls. Paywalls implemented with custom code are not tracked.\n\nAn eligible purchase completed through a RevenueCat Paywall's web checkout can prevent abandonment even when it does not include a paywall identifier. It qualifies when it uses the same Offering as the paywall's first impression, occurs on or after that impression, and falls on calendar days 0 through 3. If multiple paywalls using that Offering qualify, the purchase is attributed to the last one the customer saw.\n\nTracking paywall abandonment helps identify friction points in your monetization flow. High bounce rates may indicate pricing or value proposition issues, while high cancellation rates might suggest payment flow problems or buyer's remorse at the final step.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -29684,7 +29684,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:49:02Z"
+      "observed_at": "2026-12-02T10:38:10Z"
      },
      "app_store_save_outcomes": {
       "id": "app_store_save_outcomes",
@@ -29692,7 +29692,7 @@
       "value_format": "points",
       "display_name": "App Store Save Outcomes",
       "category": "actives",
-      "description": "App Store Save Outcomes is used with Apple's Retention Message API feature. This chart measures the total number of saved retention messages in each period, broken down by outcome: redeemed promotional offer, redeemed alternate plan, or no purchase.\n",
+      "description": "App Store Save Outcomes is used with Apple's Retention Message API feature. This chart measures retention messages currently classified as saved from events observed within 24 hours, broken down by outcome: redeemed promotional offer, redeemed alternate plan, or no purchase. Messages are counted once per subscription per calendar day, using the last exposure unless an earlier exposure resulted in an accepted promotional offer or successful plan switch.\n",
       "start_date": null,
       "end_date": null,
       "last_computed_at": null,
@@ -29715,7 +29715,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:49:07Z"
+      "observed_at": "2026-12-02T10:38:15Z"
      }
     },
     "unavailable_charts": 0
@@ -29738,7 +29738,7 @@
       "value_format": "points",
       "display_name": "Active Subscriptions",
       "category": "actives",
-      "description": "Active Subscriptions shows the number of paid subscriptions granting access at the end of each period charted. Billing-retry periods remain active while access continues.\n\nFamily Sharing access and promotional store subscriptions are excluded because the customer did not make a payment.\n\nSubscriptions that have auto-renew disabled are still counted in Active Subscriptions. Refunded subscriptions remain active until paid access ends, which is usually when the refund is processed but can differ if access continues for the rest of the billing period.\n\nWhen filtering or segmenting by Renewal Cycle, Active Subscriptions uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, it moves to Cycle 2 on the renewal date; before that it counts in Cycle 1.\n\nActive subscriptions is important as a measure of the number of individual, recurring relationships you are currently serving and is a proxy for the size of the business.",
+      "description": "Active Subscriptions shows the number of paid subscriptions granting access at the end of each period charted. Billing-retry periods remain active while access continues.\n\nFamily Sharing access and Granted Entitlements are excluded because the customer did not make a payment.\n\nSubscriptions that have auto-renew disabled are still counted in Active Subscriptions. Refunded subscriptions remain active until paid access ends, which is usually when the refund is processed but can differ if access continues for the rest of the billing period.\n\nWhen filtering or segmenting by Renewal Cycle, Active Subscriptions uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, it moves to Cycle 2 on the renewal date; before that it counts in Cycle 1.\n\nActive subscriptions is important as a measure of the number of individual, recurring relationships you are currently serving and is a proxy for the size of the business.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -30204,7 +30204,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:49:07Z"
+      "observed_at": "2026-12-02T10:38:15Z"
      },
      "actives_movement": {
       "id": "actives_movement",
@@ -31379,7 +31379,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:49:12Z"
+      "observed_at": "2026-12-02T10:38:20Z"
      },
      "actives_new": {
       "id": "actives_new",
@@ -34021,7 +34021,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:49:15Z"
+      "observed_at": "2026-12-02T10:38:23Z"
      },
      "arr": {
       "id": "arr",
@@ -34029,7 +34029,7 @@
       "value_format": "points",
       "display_name": "ARR",
       "category": "revenue",
-      "description": "Annual Recurring Revenue, or ARR, is an annualized estimation of your recurring revenue. It is computed by multiplying MRR by 12. Non-recurring subscriptions, consumable, or one-time purchases are not computed in ARR. Also, a subscription contributes to ARR until it expires, the auto-renew status has no effect.\n\nFamily Sharing access and promotional store subscriptions are excluded. Auto-renew status does not affect ARR while paid access remains active.\n\nWhen filtering or segmenting by Renewal Cycle, ARR uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, its ARR moves to Cycle 2 on the renewal date; its earlier ARR remains in Cycle 1.\n\nARR is an important metric to track as it is a common benchmark for subscription companies and is a good way to assess scale of your existing business.",
+      "description": "Annual Recurring Revenue, or ARR, is an annualized estimation of your recurring revenue. It is computed by multiplying MRR by 12. Non-recurring subscriptions, consumable, or one-time purchases are not computed in ARR. Also, a subscription contributes to ARR until it expires, the auto-renew status has no effect.\n\nEach value is a snapshot at the end of the period. For example, a daily value shows ARR at the end of that calendar day, and a monthly value shows ARR at the end of that calendar month.\n\nFamily Sharing access and Granted Entitlements are excluded. Auto-renew status does not affect ARR while paid access remains active.\n\nWhen filtering or segmenting by Renewal Cycle, ARR uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, its ARR moves to Cycle 2 on the renewal date; its earlier ARR remains in Cycle 1.\n\nARR is an important metric to track as it is a common benchmark for subscription companies and is a good way to assess scale of your existing business.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -34497,7 +34497,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:49:17Z"
+      "observed_at": "2026-12-02T10:38:25Z"
      },
      "churn": {
       "id": "churn",
@@ -37551,7 +37551,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:49:20Z"
+      "observed_at": "2026-12-02T10:38:28Z"
      },
      "cohort_explorer": {
       "id": "cohort_explorer",
@@ -37836,7 +37836,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:49:26Z"
+      "observed_at": "2026-12-02T10:38:34Z"
      },
      "conversion_to_paying": {
       "id": "conversion_to_paying",
@@ -38439,7 +38439,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:49:31Z"
+      "observed_at": "2026-12-02T10:38:39Z"
      },
      "customers_new": {
       "id": "customers_new",
@@ -38658,7 +38658,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:49:34Z"
+      "observed_at": "2026-12-02T10:38:42Z"
      },
      "initial_conversion": {
       "id": "initial_conversion",
@@ -38686,7 +38686,7 @@
        {
         "chartable": false,
         "decimal_precision": 0,
-        "description": "The number of customers that converted to any product, including a trial, paid subscription, or one-time purchase, on calendar days 0 through 7 after their customer cohort date, minus customers whose initial conversion purchase was refunded during the same window.",
+        "description": "The number of customers that converted to any product, including a trial, paid subscription, or one-time purchase, on calendar days 0 through 7 after their customer cohort date, minus customers whose direct paid start or first one-time purchase was refunded during the same window. A trial start remains included if its later payment is refunded.",
         "display_name": "Initial Conversions (7 days)",
         "tabulable": true,
         "timeframe": "7 days",
@@ -38695,7 +38695,7 @@
        {
         "chartable": true,
         "decimal_precision": 1,
-        "description": "The percentage of customers that converted to any product on calendar days 0 through 7 after their customer cohort date, net of refunded initial conversion purchases during the same window.",
+        "description": "The percentage of customers that converted to any product on calendar days 0 through 7 after their customer cohort date, after subtracting direct paid starts and first one-time purchases refunded during the same window. A trial start remains included if its later payment is refunded.",
         "display_name": "Conversion Rate (7 days)",
         "tabulable": true,
         "timeframe": "7 days",
@@ -39261,7 +39261,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:49:40Z"
+      "observed_at": "2026-12-02T10:38:49Z"
      },
      "ltv_per_customer": {
       "id": "ltv_per_customer",
@@ -39289,7 +39289,7 @@
        {
         "chartable": false,
         "decimal_precision": 2,
-        "description": "The total revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The total purchase revenue and ad revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV (30 days)",
         "scale": "30 days",
         "tabulable": true,
@@ -39307,7 +39307,7 @@
        {
         "chartable": true,
         "decimal_precision": 2,
-        "description": "The average revenue per customer on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The average purchase revenue and ad revenue per customer on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV (30 days) / Customer",
         "scale": "30 days",
         "tabulable": true,
@@ -40055,7 +40055,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:49:46Z"
+      "observed_at": "2026-12-02T10:38:54Z"
      },
      "ltv_per_paying_customer": {
       "id": "ltv_per_paying_customer",
@@ -40084,7 +40084,7 @@
        {
         "chartable": false,
         "decimal_precision": 2,
-        "description": "The total revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The total purchase revenue and ad revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV (30 days)",
         "scale": "30 days",
         "tabulable": true,
@@ -40093,7 +40093,7 @@
        {
         "chartable": true,
         "decimal_precision": 2,
-        "description": "The average revenue per paying customer on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The average purchase revenue and ad revenue per paying customer on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV / Paying Customer (30 days)",
         "scale": "30 days",
         "tabulable": true,
@@ -40659,7 +40659,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:49:51Z"
+      "observed_at": "2026-12-02T10:39:00Z"
      },
      "mrr": {
       "id": "mrr",
@@ -40667,7 +40667,7 @@
       "value_format": "points",
       "display_name": "MRR",
       "category": "revenue",
-      "description": "Monthly Recurring Revenue, or MRR, is a way of normalizing the scale of your business to better understand your velocity or size. It doesn't map directly to revenue, but it is a useful standardization.\n\nMRR is computed by \"normalizing\" subscriptions to a 1-month period. For example, a subscription that is $8 per month, will contribute $8 to MRR while it is active. An annual subscription that costs $120 per year will contribute $10 dollars per month to MRR for 12 months. This normalizing of all durations to a 1 month period makes it easier to compare different subscriptions of different durations together.\n\nFamily Sharing access and promotional store subscriptions are excluded. Auto-renew status does not affect MRR while paid access remains active.\n\nWhen filtering or segmenting by Renewal Cycle, MRR uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, its MRR moves to Cycle 2 on the renewal date; its earlier MRR remains in Cycle 1.\n\nMRR is an important measure because it not only captures the size of your subscriber base, but translates that into a real velocity metric for your business. MRR and ARR are considered the standard velocity metrics for subscription software companies.",
+      "description": "Monthly Recurring Revenue, or MRR, is a way of normalizing the scale of your business to better understand your velocity or size. It doesn't map directly to revenue, but it is a useful standardization.\n\nMRR is computed by \"normalizing\" subscriptions to a 1-month period. For example, a subscription that is $8 per month, will contribute $8 to MRR while it is active. An annual subscription that costs $120 per year will contribute $10 dollars per month to MRR for 12 months. This normalizing of all durations to a 1 month period makes it easier to compare different subscriptions of different durations together.\n\nEach value is a snapshot at the end of the period. For example, a daily value shows MRR at the end of that calendar day, and a monthly value shows MRR at the end of that calendar month.\n\nFamily Sharing access and Granted Entitlements are excluded. Auto-renew status does not affect MRR while paid access remains active.\n\nWhen filtering or segmenting by Renewal Cycle, MRR uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, its MRR moves to Cycle 2 on the renewal date; its earlier MRR remains in Cycle 1.\n\nMRR is an important measure because it not only captures the size of your subscriber base, but translates that into a real velocity metric for your business. MRR and ARR are considered the standard velocity metrics for subscription software companies.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -41135,7 +41135,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:49:52Z"
+      "observed_at": "2026-12-02T10:39:00Z"
      },
      "mrr_movement": {
       "id": "mrr_movement",
@@ -42312,7 +42312,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:49:58Z"
+      "observed_at": "2026-12-02T10:39:06Z"
      },
      "prediction_explorer": {
       "id": "prediction_explorer",
@@ -46555,7 +46555,7 @@
        ]
       ],
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:50:04Z"
+      "observed_at": "2026-12-02T10:39:11Z"
      },
      "refund_rate": {
       "id": "refund_rate",
@@ -46602,7 +46602,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:50:06Z"
+      "observed_at": "2026-12-02T10:39:14Z"
      },
      "refund_request": {
       "id": "refund_request",
@@ -48814,7 +48814,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:50:09Z"
+      "observed_at": "2026-12-02T10:39:17Z"
      },
      "refunds": {
       "id": "refunds",
@@ -49730,7 +49730,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:50:10Z"
+      "observed_at": "2026-12-02T10:39:18Z"
      },
      "revenue": {
       "id": "revenue",
@@ -50646,7 +50646,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:50:12Z"
+      "observed_at": "2026-12-02T10:39:20Z"
      },
      "subscription_retention": {
       "id": "subscription_retention",
@@ -50668,7 +50668,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:50:15Z"
+      "observed_at": "2026-12-02T10:39:24Z"
      },
      "subscription_status": {
       "id": "subscription_status",
@@ -50676,7 +50676,7 @@
       "value_format": "points",
       "display_name": "Subscription Status",
       "category": "actives",
-      "description": "The Subscription Status chart breaks down Active Subscriptions, Active Trials, MRR, ARR, or Subscription Revenue by the current status of the underlying subscription that currently grants access and contributes to that measure.\n\nA subscription will have a status of Billing Issue if it's currently in a grace period or a billing retry where access remains active. Billing retries where access has ended are not included in the chart. Set to Cancel includes subscriptions that will not renew, will pause, or require price-increase consent. Set to Renew includes subscriptions that will renew, change products, or have already renewed. Other states are shown as Unknown.\n\nActive Trials counts trials. Trials do not contribute to Active Subscriptions, MRR, or ARR.\n\nEach measure can then be filtered or segmented by values like Product Duration, Expiration Month, and more to understand how the portion Set to Cancel or in a Billing Issue state is affected by these dimensions.\n\nWhen filtering or segmenting by Renewal Cycle, the chart uses the cycle from each subscription's latest current event.",
+      "description": "The Subscription Status chart breaks down Active Subscriptions, Active Trials, MRR, ARR, or Subscription Revenue by the current status of the underlying subscription that currently grants access and contributes to that measure.\n\nA subscription will have a status of Billing Issue if it's currently in a grace period or a billing retry where access remains active. Billing retries where access has ended are not included in the chart. Set to Cancel includes subscriptions that will not renew, will pause, or require price-increase consent. Set to Renew includes subscriptions that will renew, change products, or have already renewed. Other states are shown as Unknown.\n\nActive Trials counts trials. Trials do not contribute to Active Subscriptions, MRR, or ARR.\n\nFamily Sharing access and Granted Entitlements are excluded from every measure. Only regular paid subscriptions and trials are included.\n\nEach measure can then be filtered or segmented by values like Product Duration, Expiration Month, and more to understand how the portion Set to Cancel or in a Billing Issue state is affected by these dimensions.\n\nWhen filtering or segmenting by Renewal Cycle, the chart uses the cycle from each subscription's latest current event.",
       "start_date": null,
       "end_date": null,
       "last_computed_at": null,
@@ -50705,7 +50705,7 @@
        {
         "chartable": true,
         "decimal_precision": 0,
-        "description": "The number of currently active subscriptions that are set to cancel at the end of their current period.",
+        "description": "The number of currently active subscriptions that will not renew, will pause, or require price-increase consent.",
         "display_name": "Active Subscriptions Set to Cancel",
         "scale": "absolute",
         "tabulable": true,
@@ -50732,7 +50732,7 @@
        {
         "chartable": true,
         "decimal_precision": 1,
-        "description": "The portion of currently active subscriptions that are set to cancel at the end of their current period.",
+        "description": "The portion of currently active subscriptions that will not renew, will pause, or require price-increase consent.",
         "display_name": "Active Subscriptions Set to Cancel Percentage",
         "scale": "relative",
         "tabulable": true,
@@ -50755,7 +50755,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:50:19Z"
+      "observed_at": "2026-12-02T10:39:27Z"
      },
      "trials": {
       "id": "trials",
@@ -50763,7 +50763,7 @@
       "value_format": "points",
       "display_name": "Active Trials",
       "category": "trials",
-      "description": "Active Trials shows the number of active trials at the end of the period. This includes all trials, regardless of whether they are set to auto-convert on completion.\n\nThe volume of Active Trials is a good leading indicator to growth of Active Subscriptions and therefore MRR. If the volume of active trials is increasing or decreasing it indicates that your business may be accelerating or decelerating respectively. The Active Trials Movement chart can help you understand these movements.",
+      "description": "Active Trials shows the number of free trials granting access at the end of the period. Auto-renew status does not affect whether a trial is active while it still grants access. A trial whose access is revoked before its scheduled end is not counted.\n\nThe volume of Active Trials is a good leading indicator to growth of Active Subscriptions and therefore MRR. If the volume of active trials is increasing or decreasing it indicates that your business may be accelerating or decelerating respectively. The Active Trials Movement chart can help you understand these movements.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -51229,7 +51229,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:50:20Z"
+      "observed_at": "2026-12-02T10:39:28Z"
      },
      "trials_movement": {
       "id": "trials_movement",
@@ -51831,7 +51831,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:50:25Z"
+      "observed_at": "2026-12-02T10:39:33Z"
      },
      "trials_new": {
       "id": "trials_new",
@@ -52313,7 +52313,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:50:27Z"
+      "observed_at": "2026-12-02T10:39:35Z"
      },
      "customers_active": {
       "id": "customers_active",
@@ -52529,7 +52529,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:50:32Z"
+      "observed_at": "2026-12-02T10:39:40Z"
      },
      "trial_conversion": {
       "id": "trial_conversion",
@@ -55009,7 +55009,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:50:38Z"
+      "observed_at": "2026-12-02T10:39:46Z"
      },
      "trial_conversion_rate": {
       "id": "trial_conversion_rate",
@@ -56180,7 +56180,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:50:43Z"
+      "observed_at": "2026-12-02T10:39:51Z"
      },
      "trial_cancellation": {
       "id": "trial_cancellation",
@@ -56188,7 +56188,7 @@
       "value_format": "points",
       "display_name": "Trial Cancellation Rate",
       "category": "conversion",
-      "description": "The Trial Cancellation chart measures the portion of trials that started in a given period and were canceled within a specified period of time since their start date. Each trial is counted separately.\n\nA \"canceled\" trial is one that expired without converting to paid, where the customer turned off auto-renewal at some point during the trial (while it still granted access). Cancellations are timed by the customer's last in-trial opt-out, so a trial that is cancelled, re-enabled, and cancelled again is measured by that final cancellation. A trial whose customer opts out but which then converts is not counted as a cancellation.\n\nCancellation is one of the reasons a trial can expire without converting. The others are shown in the breakdown — billing failures (the payment was in a retry or grace period at expiry) and lapsed trials (expired with no opt-out and no billing signal).\n\nThe Cancellation Timeframe selector measures whether the last in-trial opt-out occurred within 1, 2, 5, or 7 days of each trial's start, with each day measured as 24 hours. Unbounded includes an opt-out at any point during the trial.",
+      "description": "The Trial Cancellation chart measures the portion of trials that started in a given period and were canceled within a specified period of time since their start date. Each trial is counted separately, including repeat trials on the same subscription.\n\nA \"canceled\" trial is one that expired without converting to paid, where the customer turned off auto-renewal at some point during the trial (while it still granted access). Cancellations are timed by the customer's last in-trial opt-out, so a trial that is cancelled, re-enabled, and cancelled again is measured by that final cancellation. A trial whose customer opts out but which then converts is not counted as a cancellation.\n\nCancellation is one of the reasons a trial can expire without converting. The others are shown in the breakdown — billing failures (the payment was in a retry or grace period at expiry) and lapsed trials (expired with no opt-out and no billing signal).\n\nThe Cancellation Timeframe selector measures whether the last in-trial opt-out occurred within 1, 2, 5, or 7 days of each trial's start, with each day measured as 24 hours. Unbounded includes an opt-out at any point during the trial.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -56200,7 +56200,7 @@
        {
         "chartable": false,
         "decimal_precision": 0,
-        "description": "The number of trials that started in the period.",
+        "description": "The number of trials that started in the period. Each trial start is counted separately, including repeat trials on the same subscription.",
         "display_name": "Trial Starts",
         "tabulable": true,
         "unit": "#"
@@ -57163,7 +57163,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:50:48Z"
+      "observed_at": "2026-12-02T10:39:56Z"
      },
      "non-subscription_purchases": {
       "id": "non-subscription_purchases",
@@ -57194,7 +57194,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:50:50Z"
+      "observed_at": "2026-12-02T10:39:58Z"
      },
      "ad_revenue": {
       "id": "ad_revenue",
@@ -57241,7 +57241,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:50:52Z"
+      "observed_at": "2026-12-02T10:40:00Z"
      },
      "ad_impressions": {
       "id": "ad_impressions",
@@ -57272,7 +57272,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:50:54Z"
+      "observed_at": "2026-12-02T10:40:02Z"
      },
      "ad_clicks": {
       "id": "ad_clicks",
@@ -57303,7 +57303,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:50:57Z"
+      "observed_at": "2026-12-02T10:40:06Z"
      },
      "ad_monetized_customers": {
       "id": "ad_monetized_customers",
@@ -57334,7 +57334,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:50:59Z"
+      "observed_at": "2026-12-02T10:40:07Z"
      },
      "paywall_abandonment": {
       "id": "paywall_abandonment",
@@ -57342,7 +57342,7 @@
       "value_format": "points",
       "display_name": "Paywall Abandonment",
       "category": "conversion",
-      "description": "Paywall Abandonment measures the proportion of customer-paywall pairs that did not result in an initial conversion on calendar days 0 through 3. It breaks abandonment into purchase cancellations and bounces.\n\nThis chart is cohorted by the first paywall impression date for each customer-paywall pair. A pair is abandoned if no initial conversion occurs on calendar days 0 through 3. Total abandonment combines bounced and cancelled pairs.\n\nThis chart only tracks impressions and conversions from RevenueCat Paywalls. Paywalls implemented with custom code are not tracked.\n\nAn eligible purchase completed through a RevenueCat Paywall's web checkout can prevent abandonment even when it does not include a paywall identifier. It qualifies when it uses the same Offering as the paywall's first impression, occurs on or after that impression, and falls on calendar days 0 through 3. If multiple paywalls using that Offering qualify, the purchase is attributed to the last one the customer saw.\n\nTracking paywall abandonment helps identify friction points in your monetization flow. High bounce rates may indicate pricing or value proposition issues, while high cancellation rates might suggest payment flow problems or buyer's remorse at the final step.",
+      "description": "Paywall Abandonment measures the proportion of customer-paywall pairs that did not result in an initial conversion on calendar days 0 through 3. It breaks abandonment into purchase cancellations and bounces.\n\nThis chart is cohorted by the first paywall impression date for each customer-paywall pair. A pair is abandoned if no initial conversion occurs on calendar days 0 through 3. Total abandonment combines bounced and cancelled pairs.\n\nThis chart only tracks impressions from RevenueCat Paywalls. Paywalls implemented with custom code are not tracked.\n\nAn eligible purchase completed through a RevenueCat Paywall's web checkout can prevent abandonment even when it does not include a paywall identifier. It qualifies when it uses the same Offering as the paywall's first impression, occurs on or after that impression, and falls on calendar days 0 through 3. If multiple paywalls using that Offering qualify, the purchase is attributed to the last one the customer saw.\n\nTracking paywall abandonment helps identify friction points in your monetization flow. High bounce rates may indicate pricing or value proposition issues, while high cancellation rates might suggest payment flow problems or buyer's remorse at the final step.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -58682,7 +58682,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:51:06Z"
+      "observed_at": "2026-12-02T10:40:14Z"
      },
      "app_store_save_outcomes": {
       "id": "app_store_save_outcomes",
@@ -58690,7 +58690,7 @@
       "value_format": "points",
       "display_name": "App Store Save Outcomes",
       "category": "actives",
-      "description": "App Store Save Outcomes is used with Apple's Retention Message API feature. This chart measures the total number of saved retention messages in each period, broken down by outcome: redeemed promotional offer, redeemed alternate plan, or no purchase.\n",
+      "description": "App Store Save Outcomes is used with Apple's Retention Message API feature. This chart measures retention messages currently classified as saved from events observed within 24 hours, broken down by outcome: redeemed promotional offer, redeemed alternate plan, or no purchase. Messages are counted once per subscription per calendar day, using the last exposure unless an earlier exposure resulted in an accepted promotional offer or successful plan switch.\n",
       "start_date": null,
       "end_date": null,
       "last_computed_at": null,
@@ -58713,7 +58713,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:51:10Z"
+      "observed_at": "2026-12-02T10:40:19Z"
      }
     },
     "unavailable_charts": 0
@@ -58729,7 +58729,7 @@
       "value_format": "points",
       "display_name": "Active Subscriptions",
       "category": "actives",
-      "description": "Active Subscriptions shows the number of paid subscriptions granting access at the end of each period charted. Billing-retry periods remain active while access continues.\n\nFamily Sharing access and promotional store subscriptions are excluded because the customer did not make a payment.\n\nSubscriptions that have auto-renew disabled are still counted in Active Subscriptions. Refunded subscriptions remain active until paid access ends, which is usually when the refund is processed but can differ if access continues for the rest of the billing period.\n\nWhen filtering or segmenting by Renewal Cycle, Active Subscriptions uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, it moves to Cycle 2 on the renewal date; before that it counts in Cycle 1.\n\nActive subscriptions is important as a measure of the number of individual, recurring relationships you are currently serving and is a proxy for the size of the business.",
+      "description": "Active Subscriptions shows the number of paid subscriptions granting access at the end of each period charted. Billing-retry periods remain active while access continues.\n\nFamily Sharing access and Granted Entitlements are excluded because the customer did not make a payment.\n\nSubscriptions that have auto-renew disabled are still counted in Active Subscriptions. Refunded subscriptions remain active until paid access ends, which is usually when the refund is processed but can differ if access continues for the rest of the billing period.\n\nWhen filtering or segmenting by Renewal Cycle, Active Subscriptions uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, it moves to Cycle 2 on the renewal date; before that it counts in Cycle 1.\n\nActive subscriptions is important as a measure of the number of individual, recurring relationships you are currently serving and is a proxy for the size of the business.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -59195,7 +59195,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:51:11Z"
+      "observed_at": "2026-12-02T10:40:19Z"
      },
      "actives_movement": {
       "id": "actives_movement",
@@ -60370,7 +60370,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:51:16Z"
+      "observed_at": "2026-12-02T10:40:24Z"
      },
      "actives_new": {
       "id": "actives_new",
@@ -63012,7 +63012,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:51:18Z"
+      "observed_at": "2026-12-02T10:40:27Z"
      },
      "arr": {
       "id": "arr",
@@ -63020,7 +63020,7 @@
       "value_format": "points",
       "display_name": "ARR",
       "category": "revenue",
-      "description": "Annual Recurring Revenue, or ARR, is an annualized estimation of your recurring revenue. It is computed by multiplying MRR by 12. Non-recurring subscriptions, consumable, or one-time purchases are not computed in ARR. Also, a subscription contributes to ARR until it expires, the auto-renew status has no effect.\n\nFamily Sharing access and promotional store subscriptions are excluded. Auto-renew status does not affect ARR while paid access remains active.\n\nWhen filtering or segmenting by Renewal Cycle, ARR uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, its ARR moves to Cycle 2 on the renewal date; its earlier ARR remains in Cycle 1.\n\nARR is an important metric to track as it is a common benchmark for subscription companies and is a good way to assess scale of your existing business.",
+      "description": "Annual Recurring Revenue, or ARR, is an annualized estimation of your recurring revenue. It is computed by multiplying MRR by 12. Non-recurring subscriptions, consumable, or one-time purchases are not computed in ARR. Also, a subscription contributes to ARR until it expires, the auto-renew status has no effect.\n\nEach value is a snapshot at the end of the period. For example, a daily value shows ARR at the end of that calendar day, and a monthly value shows ARR at the end of that calendar month.\n\nFamily Sharing access and Granted Entitlements are excluded. Auto-renew status does not affect ARR while paid access remains active.\n\nWhen filtering or segmenting by Renewal Cycle, ARR uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, its ARR moves to Cycle 2 on the renewal date; its earlier ARR remains in Cycle 1.\n\nARR is an important metric to track as it is a common benchmark for subscription companies and is a good way to assess scale of your existing business.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -63488,7 +63488,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:51:21Z"
+      "observed_at": "2026-12-02T10:40:29Z"
      },
      "churn": {
       "id": "churn",
@@ -66542,7 +66542,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:51:24Z"
+      "observed_at": "2026-12-02T10:40:32Z"
      },
      "cohort_explorer": {
       "id": "cohort_explorer",
@@ -66658,7 +66658,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:51:30Z"
+      "observed_at": "2026-12-02T10:40:38Z"
      },
      "conversion_to_paying": {
       "id": "conversion_to_paying",
@@ -67261,7 +67261,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:51:34Z"
+      "observed_at": "2026-12-02T10:40:42Z"
      },
      "customers_new": {
       "id": "customers_new",
@@ -67480,7 +67480,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:51:39Z"
+      "observed_at": "2026-12-02T10:40:46Z"
      },
      "initial_conversion": {
       "id": "initial_conversion",
@@ -67508,7 +67508,7 @@
        {
         "chartable": false,
         "decimal_precision": 0,
-        "description": "The number of customers that converted to any product, including a trial, paid subscription, or one-time purchase, on calendar days 0 through 7 after their customer cohort date, minus customers whose initial conversion purchase was refunded during the same window.",
+        "description": "The number of customers that converted to any product, including a trial, paid subscription, or one-time purchase, on calendar days 0 through 7 after their customer cohort date, minus customers whose direct paid start or first one-time purchase was refunded during the same window. A trial start remains included if its later payment is refunded.",
         "display_name": "Initial Conversions (7 days)",
         "tabulable": true,
         "timeframe": "7 days",
@@ -67517,7 +67517,7 @@
        {
         "chartable": true,
         "decimal_precision": 1,
-        "description": "The percentage of customers that converted to any product on calendar days 0 through 7 after their customer cohort date, net of refunded initial conversion purchases during the same window.",
+        "description": "The percentage of customers that converted to any product on calendar days 0 through 7 after their customer cohort date, after subtracting direct paid starts and first one-time purchases refunded during the same window. A trial start remains included if its later payment is refunded.",
         "display_name": "Conversion Rate (7 days)",
         "tabulable": true,
         "timeframe": "7 days",
@@ -68083,7 +68083,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:51:44Z"
+      "observed_at": "2026-12-02T10:40:52Z"
      },
      "ltv_per_customer": {
       "id": "ltv_per_customer",
@@ -68111,7 +68111,7 @@
        {
         "chartable": false,
         "decimal_precision": 2,
-        "description": "The total revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The total purchase revenue and ad revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV (30 days)",
         "scale": "30 days",
         "tabulable": true,
@@ -68129,7 +68129,7 @@
        {
         "chartable": true,
         "decimal_precision": 2,
-        "description": "The average revenue per customer on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The average purchase revenue and ad revenue per customer on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV (30 days) / Customer",
         "scale": "30 days",
         "tabulable": true,
@@ -68877,7 +68877,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:51:49Z"
+      "observed_at": "2026-12-02T10:40:58Z"
      },
      "ltv_per_paying_customer": {
       "id": "ltv_per_paying_customer",
@@ -68906,7 +68906,7 @@
        {
         "chartable": false,
         "decimal_precision": 2,
-        "description": "The total revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The total purchase revenue and ad revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV (30 days)",
         "scale": "30 days",
         "tabulable": true,
@@ -68915,7 +68915,7 @@
        {
         "chartable": true,
         "decimal_precision": 2,
-        "description": "The average revenue per paying customer on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The average purchase revenue and ad revenue per paying customer on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV / Paying Customer (30 days)",
         "scale": "30 days",
         "tabulable": true,
@@ -69481,7 +69481,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:51:55Z"
+      "observed_at": "2026-12-02T10:41:04Z"
      },
      "mrr": {
       "id": "mrr",
@@ -69489,7 +69489,7 @@
       "value_format": "points",
       "display_name": "MRR",
       "category": "revenue",
-      "description": "Monthly Recurring Revenue, or MRR, is a way of normalizing the scale of your business to better understand your velocity or size. It doesn't map directly to revenue, but it is a useful standardization.\n\nMRR is computed by \"normalizing\" subscriptions to a 1-month period. For example, a subscription that is $8 per month, will contribute $8 to MRR while it is active. An annual subscription that costs $120 per year will contribute $10 dollars per month to MRR for 12 months. This normalizing of all durations to a 1 month period makes it easier to compare different subscriptions of different durations together.\n\nFamily Sharing access and promotional store subscriptions are excluded. Auto-renew status does not affect MRR while paid access remains active.\n\nWhen filtering or segmenting by Renewal Cycle, MRR uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, its MRR moves to Cycle 2 on the renewal date; its earlier MRR remains in Cycle 1.\n\nMRR is an important measure because it not only captures the size of your subscriber base, but translates that into a real velocity metric for your business. MRR and ARR are considered the standard velocity metrics for subscription software companies.",
+      "description": "Monthly Recurring Revenue, or MRR, is a way of normalizing the scale of your business to better understand your velocity or size. It doesn't map directly to revenue, but it is a useful standardization.\n\nMRR is computed by \"normalizing\" subscriptions to a 1-month period. For example, a subscription that is $8 per month, will contribute $8 to MRR while it is active. An annual subscription that costs $120 per year will contribute $10 dollars per month to MRR for 12 months. This normalizing of all durations to a 1 month period makes it easier to compare different subscriptions of different durations together.\n\nEach value is a snapshot at the end of the period. For example, a daily value shows MRR at the end of that calendar day, and a monthly value shows MRR at the end of that calendar month.\n\nFamily Sharing access and Granted Entitlements are excluded. Auto-renew status does not affect MRR while paid access remains active.\n\nWhen filtering or segmenting by Renewal Cycle, MRR uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, its MRR moves to Cycle 2 on the renewal date; its earlier MRR remains in Cycle 1.\n\nMRR is an important measure because it not only captures the size of your subscriber base, but translates that into a real velocity metric for your business. MRR and ARR are considered the standard velocity metrics for subscription software companies.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -69957,7 +69957,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:51:56Z"
+      "observed_at": "2026-12-02T10:41:04Z"
      },
      "mrr_movement": {
       "id": "mrr_movement",
@@ -71134,7 +71134,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:52:02Z"
+      "observed_at": "2026-12-02T10:41:10Z"
      },
      "prediction_explorer": {
       "id": "prediction_explorer",
@@ -75377,7 +75377,7 @@
        ]
       ],
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:52:07Z"
+      "observed_at": "2026-12-02T10:41:15Z"
      },
      "refund_rate": {
       "id": "refund_rate",
@@ -75424,7 +75424,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:52:09Z"
+      "observed_at": "2026-12-02T10:41:17Z"
      },
      "refund_request": {
       "id": "refund_request",
@@ -77636,7 +77636,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:52:12Z"
+      "observed_at": "2026-12-02T10:41:21Z"
      },
      "refunds": {
       "id": "refunds",
@@ -78552,7 +78552,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:52:13Z"
+      "observed_at": "2026-12-02T10:41:22Z"
      },
      "revenue": {
       "id": "revenue",
@@ -79468,7 +79468,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:52:16Z"
+      "observed_at": "2026-12-02T10:41:24Z"
      },
      "subscription_retention": {
       "id": "subscription_retention",
@@ -79490,7 +79490,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:52:19Z"
+      "observed_at": "2026-12-02T10:41:27Z"
      },
      "subscription_status": {
       "id": "subscription_status",
@@ -79498,7 +79498,7 @@
       "value_format": "points",
       "display_name": "Subscription Status",
       "category": "actives",
-      "description": "The Subscription Status chart breaks down Active Subscriptions, Active Trials, MRR, ARR, or Subscription Revenue by the current status of the underlying subscription that currently grants access and contributes to that measure.\n\nA subscription will have a status of Billing Issue if it's currently in a grace period or a billing retry where access remains active. Billing retries where access has ended are not included in the chart. Set to Cancel includes subscriptions that will not renew, will pause, or require price-increase consent. Set to Renew includes subscriptions that will renew, change products, or have already renewed. Other states are shown as Unknown.\n\nActive Trials counts trials. Trials do not contribute to Active Subscriptions, MRR, or ARR.\n\nEach measure can then be filtered or segmented by values like Product Duration, Expiration Month, and more to understand how the portion Set to Cancel or in a Billing Issue state is affected by these dimensions.\n\nWhen filtering or segmenting by Renewal Cycle, the chart uses the cycle from each subscription's latest current event.",
+      "description": "The Subscription Status chart breaks down Active Subscriptions, Active Trials, MRR, ARR, or Subscription Revenue by the current status of the underlying subscription that currently grants access and contributes to that measure.\n\nA subscription will have a status of Billing Issue if it's currently in a grace period or a billing retry where access remains active. Billing retries where access has ended are not included in the chart. Set to Cancel includes subscriptions that will not renew, will pause, or require price-increase consent. Set to Renew includes subscriptions that will renew, change products, or have already renewed. Other states are shown as Unknown.\n\nActive Trials counts trials. Trials do not contribute to Active Subscriptions, MRR, or ARR.\n\nFamily Sharing access and Granted Entitlements are excluded from every measure. Only regular paid subscriptions and trials are included.\n\nEach measure can then be filtered or segmented by values like Product Duration, Expiration Month, and more to understand how the portion Set to Cancel or in a Billing Issue state is affected by these dimensions.\n\nWhen filtering or segmenting by Renewal Cycle, the chart uses the cycle from each subscription's latest current event.",
       "start_date": null,
       "end_date": null,
       "last_computed_at": null,
@@ -79527,7 +79527,7 @@
        {
         "chartable": true,
         "decimal_precision": 0,
-        "description": "The number of currently active subscriptions that are set to cancel at the end of their current period.",
+        "description": "The number of currently active subscriptions that will not renew, will pause, or require price-increase consent.",
         "display_name": "Active Subscriptions Set to Cancel",
         "scale": "absolute",
         "tabulable": true,
@@ -79554,7 +79554,7 @@
        {
         "chartable": true,
         "decimal_precision": 1,
-        "description": "The portion of currently active subscriptions that are set to cancel at the end of their current period.",
+        "description": "The portion of currently active subscriptions that will not renew, will pause, or require price-increase consent.",
         "display_name": "Active Subscriptions Set to Cancel Percentage",
         "scale": "relative",
         "tabulable": true,
@@ -79577,7 +79577,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:52:24Z"
+      "observed_at": "2026-12-02T10:41:31Z"
      },
      "trials": {
       "id": "trials",
@@ -79585,7 +79585,7 @@
       "value_format": "points",
       "display_name": "Active Trials",
       "category": "trials",
-      "description": "Active Trials shows the number of active trials at the end of the period. This includes all trials, regardless of whether they are set to auto-convert on completion.\n\nThe volume of Active Trials is a good leading indicator to growth of Active Subscriptions and therefore MRR. If the volume of active trials is increasing or decreasing it indicates that your business may be accelerating or decelerating respectively. The Active Trials Movement chart can help you understand these movements.",
+      "description": "Active Trials shows the number of free trials granting access at the end of the period. Auto-renew status does not affect whether a trial is active while it still grants access. A trial whose access is revoked before its scheduled end is not counted.\n\nThe volume of Active Trials is a good leading indicator to growth of Active Subscriptions and therefore MRR. If the volume of active trials is increasing or decreasing it indicates that your business may be accelerating or decelerating respectively. The Active Trials Movement chart can help you understand these movements.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -80051,7 +80051,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:52:24Z"
+      "observed_at": "2026-12-02T10:41:32Z"
      },
      "trials_movement": {
       "id": "trials_movement",
@@ -80653,7 +80653,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:52:29Z"
+      "observed_at": "2026-12-02T10:41:36Z"
      },
      "trials_new": {
       "id": "trials_new",
@@ -81135,7 +81135,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:52:31Z"
+      "observed_at": "2026-12-02T10:41:39Z"
      },
      "customers_active": {
       "id": "customers_active",
@@ -81351,7 +81351,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:52:36Z"
+      "observed_at": "2026-12-02T10:41:44Z"
      },
      "trial_conversion": {
       "id": "trial_conversion",
@@ -83831,7 +83831,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:52:42Z"
+      "observed_at": "2026-12-02T10:41:50Z"
      },
      "trial_conversion_rate": {
       "id": "trial_conversion_rate",
@@ -85002,7 +85002,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:52:47Z"
+      "observed_at": "2026-12-02T10:41:55Z"
      },
      "trial_cancellation": {
       "id": "trial_cancellation",
@@ -85010,7 +85010,7 @@
       "value_format": "points",
       "display_name": "Trial Cancellation Rate",
       "category": "conversion",
-      "description": "The Trial Cancellation chart measures the portion of trials that started in a given period and were canceled within a specified period of time since their start date. Each trial is counted separately.\n\nA \"canceled\" trial is one that expired without converting to paid, where the customer turned off auto-renewal at some point during the trial (while it still granted access). Cancellations are timed by the customer's last in-trial opt-out, so a trial that is cancelled, re-enabled, and cancelled again is measured by that final cancellation. A trial whose customer opts out but which then converts is not counted as a cancellation.\n\nCancellation is one of the reasons a trial can expire without converting. The others are shown in the breakdown — billing failures (the payment was in a retry or grace period at expiry) and lapsed trials (expired with no opt-out and no billing signal).\n\nThe Cancellation Timeframe selector measures whether the last in-trial opt-out occurred within 1, 2, 5, or 7 days of each trial's start, with each day measured as 24 hours. Unbounded includes an opt-out at any point during the trial.",
+      "description": "The Trial Cancellation chart measures the portion of trials that started in a given period and were canceled within a specified period of time since their start date. Each trial is counted separately, including repeat trials on the same subscription.\n\nA \"canceled\" trial is one that expired without converting to paid, where the customer turned off auto-renewal at some point during the trial (while it still granted access). Cancellations are timed by the customer's last in-trial opt-out, so a trial that is cancelled, re-enabled, and cancelled again is measured by that final cancellation. A trial whose customer opts out but which then converts is not counted as a cancellation.\n\nCancellation is one of the reasons a trial can expire without converting. The others are shown in the breakdown — billing failures (the payment was in a retry or grace period at expiry) and lapsed trials (expired with no opt-out and no billing signal).\n\nThe Cancellation Timeframe selector measures whether the last in-trial opt-out occurred within 1, 2, 5, or 7 days of each trial's start, with each day measured as 24 hours. Unbounded includes an opt-out at any point during the trial.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -85022,7 +85022,7 @@
        {
         "chartable": false,
         "decimal_precision": 0,
-        "description": "The number of trials that started in the period.",
+        "description": "The number of trials that started in the period. Each trial start is counted separately, including repeat trials on the same subscription.",
         "display_name": "Trial Starts",
         "tabulable": true,
         "unit": "#"
@@ -85985,7 +85985,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:52:52Z"
+      "observed_at": "2026-12-02T10:42:00Z"
      },
      "non-subscription_purchases": {
       "id": "non-subscription_purchases",
@@ -86016,7 +86016,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:52:54Z"
+      "observed_at": "2026-12-02T10:42:02Z"
      },
      "ad_revenue": {
       "id": "ad_revenue",
@@ -86063,7 +86063,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:52:56Z"
+      "observed_at": "2026-12-02T10:42:04Z"
      },
      "ad_impressions": {
       "id": "ad_impressions",
@@ -86094,7 +86094,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:52:59Z"
+      "observed_at": "2026-12-02T10:42:06Z"
      },
      "ad_clicks": {
       "id": "ad_clicks",
@@ -86125,7 +86125,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:53:01Z"
+      "observed_at": "2026-12-02T10:42:09Z"
      },
      "ad_monetized_customers": {
       "id": "ad_monetized_customers",
@@ -86156,7 +86156,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:53:04Z"
+      "observed_at": "2026-12-02T10:42:11Z"
      },
      "paywall_abandonment": {
       "id": "paywall_abandonment",
@@ -86164,7 +86164,7 @@
       "value_format": "points",
       "display_name": "Paywall Abandonment",
       "category": "conversion",
-      "description": "Paywall Abandonment measures the proportion of customer-paywall pairs that did not result in an initial conversion on calendar days 0 through 3. It breaks abandonment into purchase cancellations and bounces.\n\nThis chart is cohorted by the first paywall impression date for each customer-paywall pair. A pair is abandoned if no initial conversion occurs on calendar days 0 through 3. Total abandonment combines bounced and cancelled pairs.\n\nThis chart only tracks impressions and conversions from RevenueCat Paywalls. Paywalls implemented with custom code are not tracked.\n\nAn eligible purchase completed through a RevenueCat Paywall's web checkout can prevent abandonment even when it does not include a paywall identifier. It qualifies when it uses the same Offering as the paywall's first impression, occurs on or after that impression, and falls on calendar days 0 through 3. If multiple paywalls using that Offering qualify, the purchase is attributed to the last one the customer saw.\n\nTracking paywall abandonment helps identify friction points in your monetization flow. High bounce rates may indicate pricing or value proposition issues, while high cancellation rates might suggest payment flow problems or buyer's remorse at the final step.",
+      "description": "Paywall Abandonment measures the proportion of customer-paywall pairs that did not result in an initial conversion on calendar days 0 through 3. It breaks abandonment into purchase cancellations and bounces.\n\nThis chart is cohorted by the first paywall impression date for each customer-paywall pair. A pair is abandoned if no initial conversion occurs on calendar days 0 through 3. Total abandonment combines bounced and cancelled pairs.\n\nThis chart only tracks impressions from RevenueCat Paywalls. Paywalls implemented with custom code are not tracked.\n\nAn eligible purchase completed through a RevenueCat Paywall's web checkout can prevent abandonment even when it does not include a paywall identifier. It qualifies when it uses the same Offering as the paywall's first impression, occurs on or after that impression, and falls on calendar days 0 through 3. If multiple paywalls using that Offering qualify, the purchase is attributed to the last one the customer saw.\n\nTracking paywall abandonment helps identify friction points in your monetization flow. High bounce rates may indicate pricing or value proposition issues, while high cancellation rates might suggest payment flow problems or buyer's remorse at the final step.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -87504,7 +87504,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:53:10Z"
+      "observed_at": "2026-12-02T10:42:18Z"
      },
      "app_store_save_outcomes": {
       "id": "app_store_save_outcomes",
@@ -87512,7 +87512,7 @@
       "value_format": "points",
       "display_name": "App Store Save Outcomes",
       "category": "actives",
-      "description": "App Store Save Outcomes is used with Apple's Retention Message API feature. This chart measures the total number of saved retention messages in each period, broken down by outcome: redeemed promotional offer, redeemed alternate plan, or no purchase.\n",
+      "description": "App Store Save Outcomes is used with Apple's Retention Message API feature. This chart measures retention messages currently classified as saved from events observed within 24 hours, broken down by outcome: redeemed promotional offer, redeemed alternate plan, or no purchase. Messages are counted once per subscription per calendar day, using the last exposure unless an earlier exposure resulted in an accepted promotional offer or successful plan switch.\n",
       "start_date": null,
       "end_date": null,
       "last_computed_at": null,
@@ -87535,7 +87535,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:53:14Z"
+      "observed_at": "2026-12-02T10:42:22Z"
      }
     },
     "unavailable_charts": 0
@@ -87551,7 +87551,7 @@
       "value_format": "points",
       "display_name": "Active Subscriptions",
       "category": "actives",
-      "description": "Active Subscriptions shows the number of paid subscriptions granting access at the end of each period charted. Billing-retry periods remain active while access continues.\n\nFamily Sharing access and promotional store subscriptions are excluded because the customer did not make a payment.\n\nSubscriptions that have auto-renew disabled are still counted in Active Subscriptions. Refunded subscriptions remain active until paid access ends, which is usually when the refund is processed but can differ if access continues for the rest of the billing period.\n\nWhen filtering or segmenting by Renewal Cycle, Active Subscriptions uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, it moves to Cycle 2 on the renewal date; before that it counts in Cycle 1.\n\nActive subscriptions is important as a measure of the number of individual, recurring relationships you are currently serving and is a proxy for the size of the business.",
+      "description": "Active Subscriptions shows the number of paid subscriptions granting access at the end of each period charted. Billing-retry periods remain active while access continues.\n\nFamily Sharing access and Granted Entitlements are excluded because the customer did not make a payment.\n\nSubscriptions that have auto-renew disabled are still counted in Active Subscriptions. Refunded subscriptions remain active until paid access ends, which is usually when the refund is processed but can differ if access continues for the rest of the billing period.\n\nWhen filtering or segmenting by Renewal Cycle, Active Subscriptions uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, it moves to Cycle 2 on the renewal date; before that it counts in Cycle 1.\n\nActive subscriptions is important as a measure of the number of individual, recurring relationships you are currently serving and is a proxy for the size of the business.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -88017,7 +88017,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:53:15Z"
+      "observed_at": "2026-12-02T10:42:23Z"
      },
      "actives_movement": {
       "id": "actives_movement",
@@ -89192,7 +89192,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:53:20Z"
+      "observed_at": "2026-12-02T10:42:28Z"
      },
      "actives_new": {
       "id": "actives_new",
@@ -91834,7 +91834,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:53:22Z"
+      "observed_at": "2026-12-02T10:42:30Z"
      },
      "arr": {
       "id": "arr",
@@ -91842,7 +91842,7 @@
       "value_format": "points",
       "display_name": "ARR",
       "category": "revenue",
-      "description": "Annual Recurring Revenue, or ARR, is an annualized estimation of your recurring revenue. It is computed by multiplying MRR by 12. Non-recurring subscriptions, consumable, or one-time purchases are not computed in ARR. Also, a subscription contributes to ARR until it expires, the auto-renew status has no effect.\n\nFamily Sharing access and promotional store subscriptions are excluded. Auto-renew status does not affect ARR while paid access remains active.\n\nWhen filtering or segmenting by Renewal Cycle, ARR uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, its ARR moves to Cycle 2 on the renewal date; its earlier ARR remains in Cycle 1.\n\nARR is an important metric to track as it is a common benchmark for subscription companies and is a good way to assess scale of your existing business.",
+      "description": "Annual Recurring Revenue, or ARR, is an annualized estimation of your recurring revenue. It is computed by multiplying MRR by 12. Non-recurring subscriptions, consumable, or one-time purchases are not computed in ARR. Also, a subscription contributes to ARR until it expires, the auto-renew status has no effect.\n\nEach value is a snapshot at the end of the period. For example, a daily value shows ARR at the end of that calendar day, and a monthly value shows ARR at the end of that calendar month.\n\nFamily Sharing access and Granted Entitlements are excluded. Auto-renew status does not affect ARR while paid access remains active.\n\nWhen filtering or segmenting by Renewal Cycle, ARR uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, its ARR moves to Cycle 2 on the renewal date; its earlier ARR remains in Cycle 1.\n\nARR is an important metric to track as it is a common benchmark for subscription companies and is a good way to assess scale of your existing business.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -92310,7 +92310,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:53:25Z"
+      "observed_at": "2026-12-02T10:42:33Z"
      },
      "churn": {
       "id": "churn",
@@ -95364,7 +95364,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:53:27Z"
+      "observed_at": "2026-12-02T10:42:35Z"
      },
      "cohort_explorer": {
       "id": "cohort_explorer",
@@ -95519,7 +95519,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:53:34Z"
+      "observed_at": "2026-12-02T10:42:42Z"
      },
      "conversion_to_paying": {
       "id": "conversion_to_paying",
@@ -96122,7 +96122,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:53:38Z"
+      "observed_at": "2026-12-02T10:42:46Z"
      },
      "customers_new": {
       "id": "customers_new",
@@ -96341,7 +96341,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:53:42Z"
+      "observed_at": "2026-12-02T10:42:50Z"
      },
      "initial_conversion": {
       "id": "initial_conversion",
@@ -96369,7 +96369,7 @@
        {
         "chartable": false,
         "decimal_precision": 0,
-        "description": "The number of customers that converted to any product, including a trial, paid subscription, or one-time purchase, on calendar days 0 through 7 after their customer cohort date, minus customers whose initial conversion purchase was refunded during the same window.",
+        "description": "The number of customers that converted to any product, including a trial, paid subscription, or one-time purchase, on calendar days 0 through 7 after their customer cohort date, minus customers whose direct paid start or first one-time purchase was refunded during the same window. A trial start remains included if its later payment is refunded.",
         "display_name": "Initial Conversions (7 days)",
         "tabulable": true,
         "timeframe": "7 days",
@@ -96378,7 +96378,7 @@
        {
         "chartable": true,
         "decimal_precision": 1,
-        "description": "The percentage of customers that converted to any product on calendar days 0 through 7 after their customer cohort date, net of refunded initial conversion purchases during the same window.",
+        "description": "The percentage of customers that converted to any product on calendar days 0 through 7 after their customer cohort date, after subtracting direct paid starts and first one-time purchases refunded during the same window. A trial start remains included if its later payment is refunded.",
         "display_name": "Conversion Rate (7 days)",
         "tabulable": true,
         "timeframe": "7 days",
@@ -96944,7 +96944,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:53:48Z"
+      "observed_at": "2026-12-02T10:42:56Z"
      },
      "ltv_per_customer": {
       "id": "ltv_per_customer",
@@ -96972,7 +96972,7 @@
        {
         "chartable": false,
         "decimal_precision": 2,
-        "description": "The total revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The total purchase revenue and ad revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV (30 days)",
         "scale": "30 days",
         "tabulable": true,
@@ -96990,7 +96990,7 @@
        {
         "chartable": true,
         "decimal_precision": 2,
-        "description": "The average revenue per customer on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The average purchase revenue and ad revenue per customer on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV (30 days) / Customer",
         "scale": "30 days",
         "tabulable": true,
@@ -97738,7 +97738,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:53:53Z"
+      "observed_at": "2026-12-02T10:43:01Z"
      },
      "ltv_per_paying_customer": {
       "id": "ltv_per_paying_customer",
@@ -97767,7 +97767,7 @@
        {
         "chartable": false,
         "decimal_precision": 2,
-        "description": "The total revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The total purchase revenue and ad revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV (30 days)",
         "scale": "30 days",
         "tabulable": true,
@@ -97776,7 +97776,7 @@
        {
         "chartable": true,
         "decimal_precision": 2,
-        "description": "The average revenue per paying customer on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The average purchase revenue and ad revenue per paying customer on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV / Paying Customer (30 days)",
         "scale": "30 days",
         "tabulable": true,
@@ -98342,7 +98342,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:53:59Z"
+      "observed_at": "2026-12-02T10:43:07Z"
      },
      "mrr": {
       "id": "mrr",
@@ -98350,7 +98350,7 @@
       "value_format": "points",
       "display_name": "MRR",
       "category": "revenue",
-      "description": "Monthly Recurring Revenue, or MRR, is a way of normalizing the scale of your business to better understand your velocity or size. It doesn't map directly to revenue, but it is a useful standardization.\n\nMRR is computed by \"normalizing\" subscriptions to a 1-month period. For example, a subscription that is $8 per month, will contribute $8 to MRR while it is active. An annual subscription that costs $120 per year will contribute $10 dollars per month to MRR for 12 months. This normalizing of all durations to a 1 month period makes it easier to compare different subscriptions of different durations together.\n\nFamily Sharing access and promotional store subscriptions are excluded. Auto-renew status does not affect MRR while paid access remains active.\n\nWhen filtering or segmenting by Renewal Cycle, MRR uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, its MRR moves to Cycle 2 on the renewal date; its earlier MRR remains in Cycle 1.\n\nMRR is an important measure because it not only captures the size of your subscriber base, but translates that into a real velocity metric for your business. MRR and ARR are considered the standard velocity metrics for subscription software companies.",
+      "description": "Monthly Recurring Revenue, or MRR, is a way of normalizing the scale of your business to better understand your velocity or size. It doesn't map directly to revenue, but it is a useful standardization.\n\nMRR is computed by \"normalizing\" subscriptions to a 1-month period. For example, a subscription that is $8 per month, will contribute $8 to MRR while it is active. An annual subscription that costs $120 per year will contribute $10 dollars per month to MRR for 12 months. This normalizing of all durations to a 1 month period makes it easier to compare different subscriptions of different durations together.\n\nEach value is a snapshot at the end of the period. For example, a daily value shows MRR at the end of that calendar day, and a monthly value shows MRR at the end of that calendar month.\n\nFamily Sharing access and Granted Entitlements are excluded. Auto-renew status does not affect MRR while paid access remains active.\n\nWhen filtering or segmenting by Renewal Cycle, MRR uses the cycle each subscription was in on that date. For example, when a subscription renews from Cycle 1 into Cycle 2, its MRR moves to Cycle 2 on the renewal date; its earlier MRR remains in Cycle 1.\n\nMRR is an important measure because it not only captures the size of your subscriber base, but translates that into a real velocity metric for your business. MRR and ARR are considered the standard velocity metrics for subscription software companies.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -98818,7 +98818,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:54:00Z"
+      "observed_at": "2026-12-02T10:43:08Z"
      },
      "mrr_movement": {
       "id": "mrr_movement",
@@ -99995,7 +99995,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:54:06Z"
+      "observed_at": "2026-12-02T10:43:14Z"
      },
      "prediction_explorer": {
       "id": "prediction_explorer",
@@ -104238,7 +104238,7 @@
        ]
       ],
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:54:11Z"
+      "observed_at": "2026-12-02T10:43:19Z"
      },
      "refund_rate": {
       "id": "refund_rate",
@@ -104285,7 +104285,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:54:13Z"
+      "observed_at": "2026-12-02T10:43:21Z"
      },
      "refund_request": {
       "id": "refund_request",
@@ -106497,7 +106497,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:54:16Z"
+      "observed_at": "2026-12-02T10:43:24Z"
      },
      "refunds": {
       "id": "refunds",
@@ -107413,7 +107413,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:54:17Z"
+      "observed_at": "2026-12-02T10:43:25Z"
      },
      "revenue": {
       "id": "revenue",
@@ -108329,7 +108329,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:54:20Z"
+      "observed_at": "2026-12-02T10:43:28Z"
      },
      "subscription_retention": {
       "id": "subscription_retention",
@@ -108351,7 +108351,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:54:23Z"
+      "observed_at": "2026-12-02T10:43:31Z"
      },
      "subscription_status": {
       "id": "subscription_status",
@@ -108359,7 +108359,7 @@
       "value_format": "points",
       "display_name": "Subscription Status",
       "category": "actives",
-      "description": "The Subscription Status chart breaks down Active Subscriptions, Active Trials, MRR, ARR, or Subscription Revenue by the current status of the underlying subscription that currently grants access and contributes to that measure.\n\nA subscription will have a status of Billing Issue if it's currently in a grace period or a billing retry where access remains active. Billing retries where access has ended are not included in the chart. Set to Cancel includes subscriptions that will not renew, will pause, or require price-increase consent. Set to Renew includes subscriptions that will renew, change products, or have already renewed. Other states are shown as Unknown.\n\nActive Trials counts trials. Trials do not contribute to Active Subscriptions, MRR, or ARR.\n\nEach measure can then be filtered or segmented by values like Product Duration, Expiration Month, and more to understand how the portion Set to Cancel or in a Billing Issue state is affected by these dimensions.\n\nWhen filtering or segmenting by Renewal Cycle, the chart uses the cycle from each subscription's latest current event.",
+      "description": "The Subscription Status chart breaks down Active Subscriptions, Active Trials, MRR, ARR, or Subscription Revenue by the current status of the underlying subscription that currently grants access and contributes to that measure.\n\nA subscription will have a status of Billing Issue if it's currently in a grace period or a billing retry where access remains active. Billing retries where access has ended are not included in the chart. Set to Cancel includes subscriptions that will not renew, will pause, or require price-increase consent. Set to Renew includes subscriptions that will renew, change products, or have already renewed. Other states are shown as Unknown.\n\nActive Trials counts trials. Trials do not contribute to Active Subscriptions, MRR, or ARR.\n\nFamily Sharing access and Granted Entitlements are excluded from every measure. Only regular paid subscriptions and trials are included.\n\nEach measure can then be filtered or segmented by values like Product Duration, Expiration Month, and more to understand how the portion Set to Cancel or in a Billing Issue state is affected by these dimensions.\n\nWhen filtering or segmenting by Renewal Cycle, the chart uses the cycle from each subscription's latest current event.",
       "start_date": null,
       "end_date": null,
       "last_computed_at": null,
@@ -108388,7 +108388,7 @@
        {
         "chartable": true,
         "decimal_precision": 0,
-        "description": "The number of currently active subscriptions that are set to cancel at the end of their current period.",
+        "description": "The number of currently active subscriptions that will not renew, will pause, or require price-increase consent.",
         "display_name": "Active Subscriptions Set to Cancel",
         "scale": "absolute",
         "tabulable": true,
@@ -108415,7 +108415,7 @@
        {
         "chartable": true,
         "decimal_precision": 1,
-        "description": "The portion of currently active subscriptions that are set to cancel at the end of their current period.",
+        "description": "The portion of currently active subscriptions that will not renew, will pause, or require price-increase consent.",
         "display_name": "Active Subscriptions Set to Cancel Percentage",
         "scale": "relative",
         "tabulable": true,
@@ -108438,7 +108438,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:54:27Z"
+      "observed_at": "2026-12-02T10:43:35Z"
      },
      "trials": {
       "id": "trials",
@@ -108446,7 +108446,7 @@
       "value_format": "points",
       "display_name": "Active Trials",
       "category": "trials",
-      "description": "Active Trials shows the number of active trials at the end of the period. This includes all trials, regardless of whether they are set to auto-convert on completion.\n\nThe volume of Active Trials is a good leading indicator to growth of Active Subscriptions and therefore MRR. If the volume of active trials is increasing or decreasing it indicates that your business may be accelerating or decelerating respectively. The Active Trials Movement chart can help you understand these movements.",
+      "description": "Active Trials shows the number of free trials granting access at the end of the period. Auto-renew status does not affect whether a trial is active while it still grants access. A trial whose access is revoked before its scheduled end is not counted.\n\nThe volume of Active Trials is a good leading indicator to growth of Active Subscriptions and therefore MRR. If the volume of active trials is increasing or decreasing it indicates that your business may be accelerating or decelerating respectively. The Active Trials Movement chart can help you understand these movements.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -108912,7 +108912,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:54:27Z"
+      "observed_at": "2026-12-02T10:43:35Z"
      },
      "trials_movement": {
       "id": "trials_movement",
@@ -109514,7 +109514,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:54:32Z"
+      "observed_at": "2026-12-02T10:43:40Z"
      },
      "trials_new": {
       "id": "trials_new",
@@ -109996,7 +109996,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:54:35Z"
+      "observed_at": "2026-12-02T10:43:43Z"
      },
      "customers_active": {
       "id": "customers_active",
@@ -110212,7 +110212,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:54:40Z"
+      "observed_at": "2026-12-02T10:43:48Z"
      },
      "trial_conversion": {
       "id": "trial_conversion",
@@ -112692,7 +112692,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:54:46Z"
+      "observed_at": "2026-12-02T10:43:53Z"
      },
      "trial_conversion_rate": {
       "id": "trial_conversion_rate",
@@ -113863,7 +113863,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:54:50Z"
+      "observed_at": "2026-12-02T10:43:58Z"
      },
      "trial_cancellation": {
       "id": "trial_cancellation",
@@ -113871,7 +113871,7 @@
       "value_format": "points",
       "display_name": "Trial Cancellation Rate",
       "category": "conversion",
-      "description": "The Trial Cancellation chart measures the portion of trials that started in a given period and were canceled within a specified period of time since their start date. Each trial is counted separately.\n\nA \"canceled\" trial is one that expired without converting to paid, where the customer turned off auto-renewal at some point during the trial (while it still granted access). Cancellations are timed by the customer's last in-trial opt-out, so a trial that is cancelled, re-enabled, and cancelled again is measured by that final cancellation. A trial whose customer opts out but which then converts is not counted as a cancellation.\n\nCancellation is one of the reasons a trial can expire without converting. The others are shown in the breakdown — billing failures (the payment was in a retry or grace period at expiry) and lapsed trials (expired with no opt-out and no billing signal).\n\nThe Cancellation Timeframe selector measures whether the last in-trial opt-out occurred within 1, 2, 5, or 7 days of each trial's start, with each day measured as 24 hours. Unbounded includes an opt-out at any point during the trial.",
+      "description": "The Trial Cancellation chart measures the portion of trials that started in a given period and were canceled within a specified period of time since their start date. Each trial is counted separately, including repeat trials on the same subscription.\n\nA \"canceled\" trial is one that expired without converting to paid, where the customer turned off auto-renewal at some point during the trial (while it still granted access). Cancellations are timed by the customer's last in-trial opt-out, so a trial that is cancelled, re-enabled, and cancelled again is measured by that final cancellation. A trial whose customer opts out but which then converts is not counted as a cancellation.\n\nCancellation is one of the reasons a trial can expire without converting. The others are shown in the breakdown — billing failures (the payment was in a retry or grace period at expiry) and lapsed trials (expired with no opt-out and no billing signal).\n\nThe Cancellation Timeframe selector measures whether the last in-trial opt-out occurred within 1, 2, 5, or 7 days of each trial's start, with each day measured as 24 hours. Unbounded includes an opt-out at any point during the trial.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -113883,7 +113883,7 @@
        {
         "chartable": false,
         "decimal_precision": 0,
-        "description": "The number of trials that started in the period.",
+        "description": "The number of trials that started in the period. Each trial start is counted separately, including repeat trials on the same subscription.",
         "display_name": "Trial Starts",
         "tabulable": true,
         "unit": "#"
@@ -114846,7 +114846,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-02T09:54:55Z"
+      "observed_at": "2026-12-02T10:44:03Z"
      },
      "non-subscription_purchases": {
       "id": "non-subscription_purchases",
@@ -114877,7 +114877,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:54:57Z"
+      "observed_at": "2026-12-02T10:44:05Z"
      },
      "ad_revenue": {
       "id": "ad_revenue",
@@ -114924,7 +114924,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:55:00Z"
+      "observed_at": "2026-12-02T10:44:08Z"
      },
      "ad_impressions": {
       "id": "ad_impressions",
@@ -114955,7 +114955,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:55:02Z"
+      "observed_at": "2026-12-02T10:44:10Z"
      },
      "ad_clicks": {
       "id": "ad_clicks",
@@ -114986,7 +114986,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:55:05Z"
+      "observed_at": "2026-12-02T10:44:13Z"
      },
      "ad_monetized_customers": {
       "id": "ad_monetized_customers",
@@ -115017,7 +115017,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:55:07Z"
+      "observed_at": "2026-12-02T10:44:15Z"
      },
      "paywall_abandonment": {
       "id": "paywall_abandonment",
@@ -115025,7 +115025,7 @@
       "value_format": "points",
       "display_name": "Paywall Abandonment",
       "category": "conversion",
-      "description": "Paywall Abandonment measures the proportion of customer-paywall pairs that did not result in an initial conversion on calendar days 0 through 3. It breaks abandonment into purchase cancellations and bounces.\n\nThis chart is cohorted by the first paywall impression date for each customer-paywall pair. A pair is abandoned if no initial conversion occurs on calendar days 0 through 3. Total abandonment combines bounced and cancelled pairs.\n\nThis chart only tracks impressions and conversions from RevenueCat Paywalls. Paywalls implemented with custom code are not tracked.\n\nAn eligible purchase completed through a RevenueCat Paywall's web checkout can prevent abandonment even when it does not include a paywall identifier. It qualifies when it uses the same Offering as the paywall's first impression, occurs on or after that impression, and falls on calendar days 0 through 3. If multiple paywalls using that Offering qualify, the purchase is attributed to the last one the customer saw.\n\nTracking paywall abandonment helps identify friction points in your monetization flow. High bounce rates may indicate pricing or value proposition issues, while high cancellation rates might suggest payment flow problems or buyer's remorse at the final step.",
+      "description": "Paywall Abandonment measures the proportion of customer-paywall pairs that did not result in an initial conversion on calendar days 0 through 3. It breaks abandonment into purchase cancellations and bounces.\n\nThis chart is cohorted by the first paywall impression date for each customer-paywall pair. A pair is abandoned if no initial conversion occurs on calendar days 0 through 3. Total abandonment combines bounced and cancelled pairs.\n\nThis chart only tracks impressions from RevenueCat Paywalls. Paywalls implemented with custom code are not tracked.\n\nAn eligible purchase completed through a RevenueCat Paywall's web checkout can prevent abandonment even when it does not include a paywall identifier. It qualifies when it uses the same Offering as the paywall's first impression, occurs on or after that impression, and falls on calendar days 0 through 3. If multiple paywalls using that Offering qualify, the purchase is attributed to the last one the customer saw.\n\nTracking paywall abandonment helps identify friction points in your monetization flow. High bounce rates may indicate pricing or value proposition issues, while high cancellation rates might suggest payment flow problems or buyer's remorse at the final step.",
       "start_date": 1793664000,
       "end_date": 1796169600,
       "last_computed_at": null,
@@ -116365,7 +116365,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:55:14Z"
+      "observed_at": "2026-12-02T10:44:22Z"
      },
      "app_store_save_outcomes": {
       "id": "app_store_save_outcomes",
@@ -116373,7 +116373,7 @@
       "value_format": "points",
       "display_name": "App Store Save Outcomes",
       "category": "actives",
-      "description": "App Store Save Outcomes is used with Apple's Retention Message API feature. This chart measures the total number of saved retention messages in each period, broken down by outcome: redeemed promotional offer, redeemed alternate plan, or no purchase.\n",
+      "description": "App Store Save Outcomes is used with Apple's Retention Message API feature. This chart measures retention messages currently classified as saved from events observed within 24 hours, broken down by outcome: redeemed promotional offer, redeemed alternate plan, or no purchase. Messages are counted once per subscription per calendar day, using the last exposure unless an earlier exposure resulted in an accepted promotional offer or successful plan switch.\n",
       "start_date": null,
       "end_date": null,
       "last_computed_at": null,
@@ -116396,7 +116396,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-02T09:55:18Z"
+      "observed_at": "2026-12-02T10:44:26Z"
      }
     },
     "unavailable_charts": 0
@@ -116768,7 +116768,7 @@
    "file": "gaps/GAP-upwork-daisukenarita.md"
   }
  ],
- "updated_at": "2026-12-02 18:55 JST",
+ "updated_at": "2026-12-02 19:44 JST",
  "source_updated_at": "2026-11-28 21:14 JST",
  "mission": "Build the manager, an AI that ends suffering in this world.",
  "goal": {
@@ -117242,10 +117242,10 @@
  "post_metrics": {
   "source": "Postiz /analytics/post",
   "status": "partial",
-  "observed_at": "2026-12-02T18:45:59.027692+09:00",
+  "observed_at": "2026-12-02T19:34:54.533520+09:00",
   "query_window": {
-   "from": "2026-11-22T09:45:59Z",
-   "to": "2026-12-01T09:45:59Z"
+   "from": "2026-11-22T10:34:54Z",
+   "to": "2026-12-01T10:34:54Z"
   },
   "scope": "Sample of published posts from the Postiz query window, capped at the 5 most recent posts per connected account and excluding posts newer than 24 hours. Sample sums are not account-wide totals.",
   "coverage": {
@@ -117253,8 +117253,8 @@
    "sampled_accounts": 12
   },
   "observed_at_range": {
-   "from": "2026-12-02T18:45:59.027692+09:00",
-   "to": "2026-12-02T18:45:59.027692+09:00"
+   "from": "2026-12-02T19:34:54.533520+09:00",
+   "to": "2026-12-02T19:34:54.533520+09:00"
   },
   "platforms": [
    {
@@ -117265,12 +117265,12 @@
      "to": "2026-11-30T03:30:00.000Z"
     },
     "observed_at": {
-     "from": "2026-12-02T18:45:59.027692+09:00",
-     "to": "2026-12-02T18:45:59.027692+09:00"
+     "from": "2026-12-02T19:34:54.533520+09:00",
+     "to": "2026-12-02T19:34:54.533520+09:00"
     },
     "metrics": {
      "views": {
-      "sample_sum": 7973,
+      "sample_sum": 7975,
       "posts_with_value": 40,
       "posts_missing_value": 0,
       "period_from": "2026-12-02",
@@ -117304,7 +117304,7 @@
       "eligible_posts": 40,
       "metrics": {
        "views": {
-        "sample_sum": 7973,
+        "sample_sum": 7975,
         "posts_with_value": 40,
         "posts_missing_value": 0
        },
@@ -117335,8 +117335,8 @@
      "to": "2026-11-25T08:58:00.000Z"
     },
     "observed_at": {
-     "from": "2026-12-02T18:45:59.027692+09:00",
-     "to": "2026-12-02T18:45:59.027692+09:00"
+     "from": "2026-12-02T19:34:54.533520+09:00",
+     "to": "2026-12-02T19:34:54.533520+09:00"
     },
     "metrics": {
      "views": {
@@ -117405,8 +117405,8 @@
      "to": "2026-12-01T03:45:00.000Z"
     },
     "observed_at": {
-     "from": "2026-12-02T18:45:59.027692+09:00",
-     "to": "2026-12-02T18:45:59.027692+09:00"
+     "from": "2026-12-02T19:34:54.533520+09:00",
+     "to": "2026-12-02T19:34:54.533520+09:00"
     },
     "metrics": {
      "views": {
@@ -117475,8 +117475,8 @@
      "to": "2026-12-01T03:30:00.000Z"
     },
     "observed_at": {
-     "from": "2026-12-02T18:45:59.027692+09:00",
-     "to": "2026-12-02T18:45:59.027692+09:00"
+     "from": "2026-12-02T19:34:54.533520+09:00",
+     "to": "2026-12-02T19:34:54.533520+09:00"
     },
     "metrics": {
      "views": {
@@ -117516,7 +117516,7 @@
   "source": "Stripe API",
   "status": "unavailable",
   "reason": "restricted_read_key_missing",
-  "observed_at": "2026-12-02T09:55:19Z",
+  "observed_at": "2026-12-02T10:44:26Z",
   "window": null,
   "balance": {
    "status": "unavailable",
