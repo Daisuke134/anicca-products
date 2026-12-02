@@ -126,7 +126,7 @@ async function postSim(personId, profile, opts) {
   const env = opts.env || process.env;
   const apiKey = String(env.MARITIME_API_KEY || env.MK || unsealKey(env));
   const agentId = String(env.LM_MARITIME_SIM_AGENT_ID || DEPLOYED_SIM_AGENT_ID);
-  if (!API_KEY_RE.test(apiKey) || !AGENT_ID_RE.test(agentId)) return null;
+  if (!API_KEY_RE.test(apiKey) || !AGENT_ID_RE.test(agentId)) { opts.why = 'no_key'; return null; }
   const fetchImpl = opts.fetchImpl || globalThis.fetch;
   try {
     const r = await fetchImpl(`https://api.maritime.sh/api/agents/${agentId}/chat`, {
@@ -136,10 +136,10 @@ async function postSim(personId, profile, opts) {
       headers: { Authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
       body: JSON.stringify({ message: 'onboarding complete', sim: { person_id: personId, profile } }),
     });
-    if (!r || r.ok !== true) return null;
+    if (!r || r.ok !== true) { opts.why = 'maritime_http_' + (r && r.status); return null; }
     const decision = decisionFromChat(await r.json());
     return decision || { _noDecision: true };
-  } catch { return null; }
+  } catch (e) { opts.why = 'fetch_error_' + String(e && e.name).slice(0, 30); return null; }
 }
 
 async function run(event, opts = {}) {
@@ -161,7 +161,7 @@ async function run(event, opts = {}) {
   // The server derives the person id; the raw app uid is not forwarded.
   const personId = `ios_${crypto.createHash('sha256').update(body.uid).digest('hex').slice(0, 32)}`;
   const decision = await postSim(personId, mapped.profile, opts);
-  if (!decision) return reply(200, { ok: false, error: 'sim_unavailable' });
+  if (!decision) return reply(200, { ok: false, error: 'sim_unavailable', reason: opts.why || 'unknown' });
   // Maritime accepted the /chat call (end-user recorded) but the agent returned no simulation decision yet.
   if (decision._noDecision) return reply(200, { ok: false, error: 'sim_no_decision', maritime_called: true, approximated: mapped.approximated });
   return reply(200, { ok: true, decision, approximated: mapped.approximated });
