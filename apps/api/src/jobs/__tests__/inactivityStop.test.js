@@ -3,6 +3,7 @@ import {
   FINAL_NOTICE_BODY,
   INACTIVITY_STOP_FLAG,
   INACTIVITY_THRESHOLD_MS,
+  appOpenMsForToken,
   daysSinceAppOpen,
   decideInactivityReminder,
   inactivityStopEnabled,
@@ -83,6 +84,25 @@ describe('decideInactivityReminder', () => {
 });
 
 describe('latestPushActivityMs', () => {
+  it('does not treat a legacy APNs-failure updatedAt as an app open', () => {
+    const created = NOW - 30 * DAY;
+    const failedAt = NOW - DAY;
+    const open = appOpenMsForToken(
+      { updatedAt: new Date(failedAt), createdAt: new Date(created) },
+      [new Date(failedAt + 5 * 1000)],
+    );
+    expect(open).toBe(created);
+    expect(decideInactivityReminder({
+      enabled: true, lastAppOpenMs: open, nowMs: NOW, finalNoticeAlreadySent: false,
+    })).toBe('final_notice');
+
+    const realOpen = appOpenMsForToken(
+      { updatedAt: new Date(NOW - DAY), createdAt: new Date(created) },
+      [new Date(NOW - 3 * DAY)],
+    );
+    expect(realOpen).toBe(NOW - DAY);
+  });
+
   it('uses the newest token registration and ignores tokens with no stamp', () => {
     const older = NOW - 10 * DAY;
     const newer = NOW - 2 * DAY;

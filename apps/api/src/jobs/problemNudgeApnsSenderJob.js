@@ -13,6 +13,7 @@ import { getRawPushEnv, parsePushEnv } from '../utils/pushEnv.js';
 import {
   FINAL_NOTICE_BODY,
   FINAL_NOTICE_SCHEDULED_TIME,
+  FINAL_NOTICE_SENDING_LEASE_MS,
   INACTIVITY_FINAL_PROBLEM_TYPE,
   INACTIVITY_THRESHOLD_MS,
   daysSinceAppOpen,
@@ -316,7 +317,24 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
     // Affirmations are universal: every user with a token receives them, regardless
     // of selected struggles. Slots are fixed (free=3/day, pro=4/day).
     const affirmationSlots = plan === 'free' ? AFFIRMATION_FREE_SLOTS : AFFIRMATION_PRO_SLOTS;
-    const lastAppOpenMs = latestPushActivityMs(profileTokens);
+    const failureAttemptsByTokenId = new Map();
+    if (inactivityStopEnabled()) {
+      const tokenIds = profileTokens.map(token => token.id).filter(Boolean);
+      if (tokenIds.length) {
+        const failures = await prisma.nudgeDeliverySend.findMany({
+          where: { pushTokenId: { in: tokenIds }, status: 'failed', lastAttemptAt: { not: null } },
+          select: { pushTokenId: true, lastAttemptAt: true },
+          orderBy: { lastAttemptAt: 'desc' },
+          take: 30,
+        });
+        for (const row of failures || []) {
+          const attempts = failureAttemptsByTokenId.get(row.pushTokenId) || [];
+          attempts.push(row.lastAttemptAt);
+          failureAttemptsByTokenId.set(row.pushTokenId, attempts);
+        }
+      }
+    }
+    const lastAppOpenMs = latestPushActivityMs(profileTokens, failureAttemptsByTokenId);
     const daysSince = daysSinceAppOpen(lastAppOpenMs, nowUtc.getTime());
     let finalNoticeAlreadySent = false;
     if (inactivityStopEnabled() && lastAppOpenMs != null && nowUtc.getTime() - lastAppOpenMs >= INACTIVITY_THRESHOLD_MS) {
@@ -524,19 +542,25 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
 
         try {
           // Claim this send atomically to avoid double-send across replicas.
-          const staleCutoff = new Date(nowUtc.getTime() - 5 * 60 * 1000);
+          const staleCutoff = new Date(nowUtc.getTime() - FINAL_NOTICE_SENDING_LEASE_MS);
           const claimable = [
             {
               status: 'queued',
               OR: [{ nextAttemptAt: null }, { nextAttemptAt: { lte: nowUtc } }],
             },
           ];
-          // A failed final notice is retried on a later due slot. Affirmation
-          // claims stay queued-only so the existing backoff behavior holds.
+          // A failed final notice is retried on a later due slot. A crashed
+          // sender leaves `sending`; reclaim it only after the lease. A fresh
+          // `sending` row belongs to the replica that claimed it.
+          // Affirmation claims stay queued-only so the existing backoff holds.
           if (finalNotice) {
             claimable.push({
               status: 'failed',
               OR: [{ nextAttemptAt: null }, { nextAttemptAt: { lte: nowUtc } }],
+            });
+            claimable.push({
+              status: 'sending',
+              OR: [{ lastAttemptAt: null }, { lastAttemptAt: { lt: staleCutoff } }],
             });
           }
           const claimed = await prisma.nudgeDeliverySend.updateMany({
@@ -551,12 +575,26 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
           });
           if ((claimed?.count || 0) !== 1) return;
 
+          // Final-notice parent claim is exclusive: queued/failed, or a sending
+          // row whose lease expired. Accepting a fresh `sending` parent would let
+          // a second device send the one-time notice.
           const parentClaim = await prisma.nudgeDelivery.updateMany({
-            where: {
-              id: deliveryId,
-              status: finalNotice ? { in: ['queued', 'sending', 'failed'] } : 'queued',
-            },
-            data: { status: 'sending' },
+            where: finalNotice
+              ? {
+                  id: deliveryId,
+                  OR: [
+                    { status: 'queued' },
+                    { status: 'failed' },
+                    {
+                      status: 'sending',
+                      OR: [{ lastAttemptAt: null }, { lastAttemptAt: { lt: staleCutoff } }],
+                    },
+                  ],
+                }
+              : { id: deliveryId, status: 'queued' },
+            data: finalNotice
+              ? { status: 'sending', lastAttemptAt: nowUtc }
+              : { status: 'sending' },
           });
           if (parentClaim.count !== 1) return;
 
@@ -613,6 +651,16 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
               nextAttemptAt,
             },
           });
+          if (finalNotice && deliveryId) {
+            await prisma.nudgeDelivery.update({
+              where: { id: deliveryId },
+              data: {
+                status: 'failed',
+                error: reason ? `${reason}` : String(e?.message || e),
+                lastAttemptAt: nowUtc,
+              },
+            });
+          }
 
           // Do not touch updatedAt. It is the last token registration (app-open
           // proxy). Stamping it here would make a failed send look like an open
