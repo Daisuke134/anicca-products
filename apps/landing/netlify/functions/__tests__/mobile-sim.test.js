@@ -3,42 +3,66 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { _test } = require('../mobile-sim.js');
 
-const ev = (body, extra = {}) => ({ httpMethod: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': '1.2.3.4' }, body: JSON.stringify(body), ...extra });
+const ev = (body) => ({ httpMethod: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': '1.2.3.4' }, body: JSON.stringify(body) });
 const answers = { uid: 'user_12345678', desiredState: 'calm', painPointIds: ['stress'], struggleFrequency: 'daily', timezone: 'Asia/Tokyo' };
-const decision = { category: 'calm', first_line: 'Take one slow breath.', delivery_window: 'evening', delivery_at_local: '20:30', nudges_per_day: 2, predicted_daily_response_probability: 0.31 };
+const good = { category: 'calm', first_line: 'Take one slow breath.', delivery_window: 'evening', delivery_at_local: '20:30', nudges_per_day: 2, predicted_daily_response_probability: 0.31 };
+const env = { OPENROUTER_API_KEY: 'sk-or-test', MARITIME_API_KEY: 'mk_testkey1234' };
 
-test('maps answers, calls Maritime /chat with a hashed person id, returns the decision', async () => {
-  let seen;
-  const fetchImpl = async (url, init) => { seen = { url, init }; return { ok: true, json: async () => ({ simulation: { decision } }) }; };
-  const r = await _test.run(ev(answers), { env: { MARITIME_API_KEY: 'mk_testkey1234' }, fetchImpl });
-  assert.equal(r.statusCode, 200);
-  assert.deepEqual(JSON.parse(r.body).decision, decision);
-  assert.match(seen.url, /api\.maritime\.sh\/api\/agents\/0ed049f0-.*\/chat$/);
-  const sent = JSON.parse(seen.init.body);
+function router(llm, maritime) {
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    calls.push(url);
+    if (url.includes('openrouter')) return llm(init);
+    return maritime(init);
+  };
+  return { fetchImpl, calls };
+}
+
+test('model decision is returned and Maritime is called as a side call with a hashed id', async () => {
+  let sent;
+  const { fetchImpl, calls } = router(
+    () => ({ ok: true, json: async () => ({ choices: [{ message: { content: JSON.stringify(good) } }] }) }),
+    (init) => { sent = JSON.parse(init.body); return { ok: true, json: async () => ({ response: 'hi' }) }; },
+  );
+  const r = await _test.run(ev(answers), { env, fetchImpl });
+  const b = JSON.parse(r.body);
+  assert.equal(b.ok, true);
+  assert.equal(b.source, 'model');
+  assert.deepEqual(b.decision, good);
+  assert.equal(calls.length, 2);
   assert.match(sent.sim.person_id, /^ios_[0-9a-f]{32}$/);
-  assert.ok(!seen.init.body.includes('user_12345678'));
-  assert.equal(sent.sim.profile.pain_point, 'stress');
+  assert.ok(!JSON.stringify(sent).includes('user_12345678'));
+});
+
+test('fallback decision when the model fails, Maritime down too: still ok:true', async () => {
+  const { fetchImpl } = router(() => ({ ok: false, status: 500 }), () => { throw new Error('down'); });
+  const b = JSON.parse((await _test.run(ev({ ...answers, uid: 'user_fallback1' }), { env, fetchImpl })).body);
+  assert.equal(b.ok, true);
+  assert.equal(b.source, 'fallback');
+  assert.equal(b.fallback_reason, 'llm_http_500');
+  assert.deepEqual(_test.sanitizeDecision(b.decision), b.decision);
+});
+
+test('invalid model output (bad time) falls back', async () => {
+  const bad = { ...good, delivery_at_local: '25:99' };
+  const { fetchImpl } = router(() => ({ ok: true, json: async () => ({ choices: [{ message: { content: JSON.stringify(bad) } }] }) }), () => ({ ok: true, json: async () => ({}) }));
+  const b = JSON.parse((await _test.run(ev({ ...answers, uid: 'user_badtime01' }), { env, fetchImpl })).body);
+  assert.equal(b.source, 'fallback');
+});
+
+test('sanitize clamps values', () => {
+  const d = _test.sanitizeDecision({ ...good, nudges_per_day: 9, predicted_daily_response_probability: 7 });
+  assert.equal(d.nudges_per_day, 3);
+  assert.equal(d.predicted_daily_response_probability, 1);
 });
 
 test('approximates iOS-only values and reports it', async () => {
-  const fetchImpl = async () => ({ ok: true, json: async () => ({ simulation: { decision } }) });
-  const r = await _test.run(ev({ ...answers, uid: 'user_abcdefgh', desiredState: 'self_love', painPointIds: ['procrastination'] }), { env: { MARITIME_API_KEY: 'mk_testkey1234' }, fetchImpl });
-  const b = JSON.parse(r.body);
-  assert.equal(b.ok, true);
+  const { fetchImpl } = router(() => ({ ok: false, status: 500 }), () => ({ ok: false, status: 500 }));
+  const b = JSON.parse((await _test.run(ev({ ...answers, uid: 'user_abcdefgh', desiredState: 'self_love', painPointIds: ['procrastination'] }), { env, fetchImpl })).body);
   assert.equal(b.approximated.length, 2);
 });
 
-test('rejects bad method, bad uid, missing key', async () => {
+test('rejects bad method and bad uid', async () => {
   assert.equal((await _test.run({ httpMethod: 'GET', headers: {} })).statusCode, 405);
   assert.equal(JSON.parse((await _test.run(ev({ ...answers, uid: 'x' }))).body).error, 'uid_invalid');
-  const r = await _test.run(ev({ ...answers, uid: 'user_noKey123' }), { env: {} });
-  assert.equal(JSON.parse(r.body).error, 'sim_unavailable');
-});
-
-test('Maritime reachable but no decision in response', async () => {
-  const fetchImpl = async () => ({ ok: true, json: async () => ({ response: 'hi' }) });
-  const r = await _test.run(ev({ ...answers, uid: 'user_nodec1234' }), { env: { MARITIME_API_KEY: 'mk_testkey1234' }, fetchImpl });
-  const b = JSON.parse(r.body);
-  assert.equal(b.error, 'sim_no_decision');
-  assert.equal(b.maritime_called, true);
 });

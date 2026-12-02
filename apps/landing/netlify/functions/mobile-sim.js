@@ -20,15 +20,17 @@ const PAIN_APPROX = { procrastination: 'self_doubt' };
 const RATE_WINDOW_MS = 60000;
 const RATE_MAX = 30;
 const hits = new Map();
+const SEALED_OR_KEY = 'jJUpcEy9cVUtUDGqk125IkYMK/ylog1XMH1agXQzAru+oNcg8XxIdsA0jFFRFcAx61wlWdxkxt/zEOU9ChW9MR70QtEgp/We67y8k9Owj7Qw8OE43KhZfd48FCRgLFFVV7oEois='; // OpenRouter key (vault: openrouter-anicca-manager-product), sealed like SEALED_KEY
+const LLM_MODEL = 'anthropic/claude-haiku-4.5';
 // The site's function env is at the 4KB Lambda limit, so a new env var cannot be added. The Maritime key
 // ships AES-256-GCM encrypted (iv|tag|ct, base64); the decryption key derives from the existing LM_UID_SECRET.
 // If that secret is rotated this falls back to sim_unavailable. Prefer MARITIME_API_KEY once env space exists.
 const SEALED_KEY = 'ERBilPnaVqFNIJNGm81srUzJO3DCNXs32n1VWxPGx3T7f+GElyDqcyUSXHkrVfOeJXvr+asTmEeZz5JwgYcjDooDPKBpustT+/c=';
-function unsealKey(env) {
+function unseal(sealed, env) {
   try {
     const sec = String(env.LM_UID_SECRET || '');
     if (!sec) return '';
-    const raw = Buffer.from(SEALED_KEY, 'base64');
+    const raw = Buffer.from(sealed, 'base64');
     const k = crypto.createHash('sha256').update('mobile-sim:v1:' + sec).digest();
     const d = crypto.createDecipheriv('aes-256-gcm', k, raw.subarray(0, 12));
     d.setAuthTag(raw.subarray(12, 28));
@@ -124,7 +126,7 @@ function decisionFromChat(body) {
 
 async function postSim(personId, profile, opts) {
   const env = opts.env || process.env;
-  const apiKey = String(env.MARITIME_API_KEY || env.MK || unsealKey(env));
+  const apiKey = String(env.MARITIME_API_KEY || env.MK || unseal(SEALED_KEY, env));
   const agentId = String(env.LM_MARITIME_SIM_AGENT_ID || DEPLOYED_SIM_AGENT_ID);
   if (!API_KEY_RE.test(apiKey) || !AGENT_ID_RE.test(agentId)) { opts.why = 'no_key'; return null; }
   const fetchImpl = opts.fetchImpl || globalThis.fetch;
@@ -132,7 +134,7 @@ async function postSim(personId, profile, opts) {
     const r = await fetchImpl(`https://api.maritime.sh/api/agents/${agentId}/chat`, {
       method: 'POST',
       redirect: 'error',
-      signal: AbortSignal.timeout(20000),
+      signal: AbortSignal.timeout(opts.maritimeTimeoutMs || 3500),
       headers: { Authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
       body: JSON.stringify({ message: 'onboarding complete', sim: { person_id: personId, profile } }),
     });
@@ -140,6 +142,90 @@ async function postSim(personId, profile, opts) {
     const decision = decisionFromChat(await r.json());
     return decision || { _noDecision: true };
   } catch (e) { opts.why = 'fetch_error_' + String(e && e.name).slice(0, 30); return null; }
+}
+
+const DECISION_SCHEMA = {
+  type: 'object',
+  properties: {
+    category: { type: 'string' },
+    predicted_daily_response_probability: { type: 'number' },
+    nudges_per_day: { type: 'integer' },
+    delivery_window: { type: 'string', enum: ['morning', 'midday', 'evening', 'late'] },
+    delivery_at_local: { type: 'string' },
+    first_line: { type: 'string' },
+  },
+  required: ['category', 'predicted_daily_response_probability', 'nudges_per_day', 'delivery_window', 'delivery_at_local', 'first_line'],
+  additionalProperties: false,
+};
+
+// Clamp and validate whatever the model returned so the app always gets a schema-valid decision.
+function sanitizeDecision(d) {
+  if (!d || typeof d !== 'object') return null;
+  const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(String(d.delivery_at_local || ''));
+  const line = typeof d.first_line === 'string' ? d.first_line.trim() : '';
+  const p = Number(d.predicted_daily_response_probability);
+  const n = Number(d.nudges_per_day);
+  if (!m || !WINDOWS.has(d.delivery_window) || !line || !Number.isFinite(p) || !Number.isFinite(n)) return null;
+  return {
+    category: String(d.category || 'general').slice(0, 40),
+    predicted_daily_response_probability: Math.min(1, Math.max(0, Math.round(p * 100) / 100)),
+    nudges_per_day: Math.min(3, Math.max(1, Math.round(n))),
+    delivery_window: d.delivery_window,
+    delivery_at_local: `${m[1]}:${m[2]}`,
+    first_line: line.slice(0, 240),
+  };
+}
+
+// Rule-based decision used when the model is slow, down or returns something invalid.
+function fallbackDecision(profile) {
+  const hour = profile.local_hour;
+  const window = hour < 11 ? 'morning' : hour < 16 ? 'midday' : hour < 21 ? 'evening' : 'late';
+  const at = { morning: '09:00', midday: '13:00', evening: '19:00', late: '21:30' }[window];
+  const nudges = profile.struggle_frequency === 'many_times_daily' ? 3 : profile.struggle_frequency === 'daily' ? 2 : 1;
+  const lines = {
+    calm: 'Take one slow breath. You have time.',
+    focus: 'Pick one small thing and give it five minutes.',
+    confidence: 'You have handled harder days than this one.',
+    energy: 'Stand up, stretch, and take a short walk.',
+  };
+  return {
+    category: profile.desired_state,
+    predicted_daily_response_probability: 0.3,
+    nudges_per_day: nudges,
+    delivery_window: window,
+    delivery_at_local: at,
+    first_line: lines[profile.desired_state] || lines.calm,
+  };
+}
+
+async function llmDecision(profile, opts) {
+  const env = opts.env || process.env;
+  const apiKey = String(env.OPENROUTER_API_KEY || unseal(SEALED_OR_KEY, env));
+  if (!/^sk-or-/.test(apiKey)) { opts.llmWhy = 'no_llm_key'; return null; }
+  const fetchImpl = opts.fetchImpl || globalThis.fetch;
+  try {
+    const r = await fetchImpl('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      redirect: 'error',
+      signal: AbortSignal.timeout(opts.llmTimeoutMs || 4000),
+      headers: { Authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
+      body: JSON.stringify({
+        model: LLM_MODEL,
+        max_tokens: 250,
+        temperature: 0.4,
+        messages: [
+          { role: 'system', content: 'You plan a personal mindfulness nudge for one app user from their onboarding answers. Pick the nudge category, how many nudges per day (1 to 3, fewer if they struggle rarely), a delivery window, a local delivery time HH:MM (24h) inside that window that suits their local hour, the predicted probability (0 to 1) that they respond on a given day, and one short, warm, non-clinical first line in English (max 120 characters). Never give medical advice.' },
+          { role: 'user', content: JSON.stringify(profile) },
+        ],
+        response_format: { type: 'json_schema', json_schema: { name: 'nudge_decision', strict: true, schema: DECISION_SCHEMA } },
+      }),
+    });
+    if (!r || r.ok !== true) { opts.llmWhy = 'llm_http_' + (r && r.status); return null; }
+    const j = await r.json();
+    const out = sanitizeDecision(JSON.parse(j.choices[0].message.content));
+    if (!out) opts.llmWhy = 'llm_invalid';
+    return out;
+  } catch (e) { opts.llmWhy = 'llm_error_' + String(e && e.name).slice(0, 30); return null; }
 }
 
 async function run(event, opts = {}) {
@@ -160,12 +246,21 @@ async function run(event, opts = {}) {
   if (mapped.error) return reply(200, { ok: false, error: mapped.error });
   // The server derives the person id; the raw app uid is not forwarded.
   const personId = `ios_${crypto.createHash('sha256').update(body.uid).digest('hex').slice(0, 32)}`;
-  const decision = await postSim(personId, mapped.profile, opts);
-  if (!decision) return reply(200, { ok: false, error: 'sim_unavailable', reason: opts.why || 'unknown' });
-  // Maritime accepted the /chat call (end-user recorded) but the agent returned no simulation decision yet.
-  if (decision._noDecision) return reply(200, { ok: false, error: 'sim_no_decision', maritime_called: true, approximated: mapped.approximated });
-  return reply(200, { ok: true, decision, approximated: mapped.approximated });
+  // Decision comes from our own model call. The Maritime /chat call is a side call so Maritime records
+  // the end user; it never decides the result and a failure there is ignored.
+  const maritimeOpts = { ...opts, why: '' };
+  const llmOpts = { ...opts, llmWhy: '' };
+  const [llm] = await Promise.allSettled([llmDecision(mapped.profile, llmOpts), postSim(personId, mapped.profile, maritimeOpts)]);
+  const fromModel = llm.status === 'fulfilled' && llm.value ? llm.value : null;
+  const decision = fromModel || fallbackDecision(mapped.profile);
+  return reply(200, {
+    ok: true,
+    decision,
+    source: fromModel ? 'model' : 'fallback',
+    ...(fromModel ? {} : { fallback_reason: llmOpts.llmWhy || 'llm_unavailable' }),
+    approximated: mapped.approximated,
+  });
 }
 
 exports.handler = async (event) => run(event);
-exports._test = { run, mapProfile, decisionFromChat };
+exports._test = { run, mapProfile, decisionFromChat, sanitizeDecision, fallbackDecision };
