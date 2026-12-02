@@ -109,7 +109,7 @@ function decisionFromChat(body) {
 
 async function postSim(personId, profile, opts) {
   const env = opts.env || process.env;
-  const apiKey = String(env.MARITIME_API_KEY || '');
+  const apiKey = String(env.MARITIME_API_KEY || env.MK || '');
   const agentId = String(env.LM_MARITIME_SIM_AGENT_ID || DEPLOYED_SIM_AGENT_ID);
   if (!API_KEY_RE.test(apiKey) || !AGENT_ID_RE.test(agentId)) return null;
   const fetchImpl = opts.fetchImpl || globalThis.fetch;
