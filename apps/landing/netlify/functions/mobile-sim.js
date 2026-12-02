@@ -30,7 +30,7 @@ const PAIN_APPROX = {
 // The iOS app's frequency answers differ from the engine's.
 const FREQ_APPROX = { several_times_week: 'weekly', occasionally: 'rarely' };
 const RATE_WINDOW_MS = 60000;
-const RATE_MAX = 30;
+const RATE_MAX = 120;
 const hits = new Map();
 const SEALED_OR_KEY = 'jJUpcEy9cVUtUDGqk125IkYMK/ylog1XMH1agXQzAru+oNcg8XxIdsA0jFFRFcAx61wlWdxkxt/zEOU9ChW9MR70QtEgp/We67y8k9Owj7Qw8OE43KhZfd48FCRgLFFVV7oEois='; // OpenRouter key (vault: openrouter-anicca-manager-product), sealed like SEALED_KEY
 const LLM_MODEL = 'anthropic/claude-haiku-4.5';
@@ -356,4 +356,4 @@ async function run(event, opts = {}) {
 }
 
 exports.handler = async (event) => run(event);
-exports._test = { run, mapProfile, decisionFromChat, sanitizeDecision, fallbackDecision, assignArm };
+exports._test = { unseal, SEALED_OR_KEY, run, mapProfile, decisionFromChat, sanitizeDecision, fallbackDecision, assignArm };
