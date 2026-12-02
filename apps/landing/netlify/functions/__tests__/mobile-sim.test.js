@@ -24,7 +24,7 @@ test('model decision is returned and Maritime is called as a side call with a ha
     () => ({ ok: true, json: async () => ({ choices: [{ message: { content: JSON.stringify(good) } }] }) }),
     (init) => { sent = JSON.parse(init.body); return { ok: true, json: async () => ({ response: 'hi' }) }; },
   );
-  const r = await _test.run(ev(answers), { env, fetchImpl });
+  const r = await _test.run(ev(answers), { env, fetchImpl, random: () => 0.9 });
   const b = JSON.parse(r.body);
   assert.equal(b.ok, true);
   assert.equal(b.source, 'model');
