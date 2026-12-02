@@ -73,3 +73,34 @@ test('maps iOS app values (self_loathing, several_times_week)', async () => {
   assert.equal(b.ok, true);
   assert.ok(b.approximated.some((a) => a.field === 'struggle_frequency'));
 });
+
+test('assignArm: probabilities are exact and sum to 1 over the action space', () => {
+  const d = { ...good, delivery_window: 'evening', nudges_per_day: 2 };
+  assert.equal(_test.assignArm(d, () => 0.5).arm, 'policy');
+  assert.equal(_test.assignArm(d, () => 0.5).probability, 0.8167);
+  const ex = _test.assignArm(d, (() => { let i = 0; return () => [0.1, 0.0][i++ % 2]; })());
+  assert.equal(ex.arm, 'explore');
+  assert.equal(ex.decision.delivery_window, 'morning');
+  assert.equal(ex.decision.nudges_per_day, 1);
+  assert.equal(ex.probability, 0.0167);
+});
+
+test('decision and outcome rows are written to Supabase', async () => {
+  const rows = [];
+  const fetchImpl = async (url, init) => {
+    if (url.includes('supabase')) { rows.push({ url, row: JSON.parse(init.body) }); return { ok: true }; }
+    if (url.includes('openrouter')) return { ok: true, json: async () => ({ choices: [{ message: { content: JSON.stringify(good) } }] }) };
+    return { ok: true, json: async () => ({}) };
+  };
+  const e = { ...env, SUPABASE_URL: 'https://abc.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'k' };
+  const b = JSON.parse((await _test.run(ev({ ...answers, uid: 'verify_log00001' }), { env: e, fetchImpl, random: () => 0.9 })).body);
+  assert.equal(b.logged, true);
+  assert.equal(b.arm, 'policy');
+  assert.equal(rows[0].row.is_test, true);
+  assert.equal(rows[0].row.id, b.decision_id);
+  assert.ok(rows[0].url.endsWith('/rest/v1/sim_decisions'));
+  const o = JSON.parse((await _test.run({ ...ev({ uid: 'verify_log00001', decision_id: b.decision_id, event: 'opened' }), path: '/api/mobile/sim/outcome' }, { env: e, fetchImpl })).body);
+  assert.equal(o.logged, true);
+  assert.ok(rows[1].url.endsWith('/rest/v1/sim_outcomes'));
+  assert.equal(rows[1].row.event, 'opened');
+});

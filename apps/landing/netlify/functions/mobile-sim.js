@@ -237,6 +237,61 @@ async function llmDecision(profile, opts) {
   } catch (e) { opts.llmWhy = 'llm_error_' + String(e && e.name).slice(0, 30); return null; }
 }
 
+// ---- Logging (durable: Supabase tables sim_decisions / sim_outcomes, service role, RLS on) ----
+const EPSILON = 0.2; // share of requests that get a uniformly random (window, nudges) action
+const WINDOW_LIST = ['morning', 'midday', 'evening', 'late'];
+const WINDOW_TIME = { morning: '09:00', midday: '13:00', evening: '19:00', late: '21:30' };
+const ACTION_COUNT = WINDOW_LIST.length * 3;
+
+// Assign the arm: with prob 1-EPSILON follow the model's action, else pick one of the 12
+// (window, nudges_per_day) actions uniformly. Returns the chosen action's exact assignment probability.
+function assignArm(modelDecision, rand) {
+  const modelAction = { delivery_window: modelDecision.delivery_window, nudges_per_day: modelDecision.nudges_per_day };
+  const explore = rand() < EPSILON;
+  let action = modelAction;
+  if (explore) {
+    const idx = Math.min(ACTION_COUNT - 1, Math.floor(rand() * ACTION_COUNT));
+    action = { delivery_window: WINDOW_LIST[Math.floor(idx / 3)], nudges_per_day: (idx % 3) + 1 };
+  }
+  const same = action.delivery_window === modelAction.delivery_window && action.nudges_per_day === modelAction.nudges_per_day;
+  const probability = (same ? 1 - EPSILON : 0) + EPSILON / ACTION_COUNT;
+  const decision = { ...modelDecision, ...action };
+  if (action.delivery_window !== modelAction.delivery_window) decision.delivery_at_local = WINDOW_TIME[action.delivery_window];
+  return { decision, modelAction, arm: explore ? 'explore' : 'policy', probability: Math.round(probability * 10000) / 10000 };
+}
+
+async function sbInsert(table, row, opts) {
+  const env = opts.env || process.env;
+  const base = String(env.SUPABASE_URL || '').replace(/\/+$/, '');
+  const key = String(env.SUPABASE_SERVICE_ROLE_KEY || '');
+  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(base) || !key) return false;
+  const fetchImpl = opts.fetchImpl || globalThis.fetch;
+  try {
+    const r = await fetchImpl(`${base}/rest/v1/${table}`, {
+      method: 'POST',
+      redirect: 'error',
+      signal: AbortSignal.timeout(opts.logTimeoutMs || 2500),
+      headers: { apikey: key, Authorization: `Bearer ${key}`, 'content-type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify(row),
+    });
+    return !!(r && r.ok);
+  } catch { return false; }
+}
+
+const OUTCOME_EVENTS = new Set(['opened', 'acted', 'feedback']);
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+async function handleOutcome(body, opts) {
+  if (typeof body.uid !== 'string' || !MOBILE_UID_RE.test(body.uid)) return reply(400, { ok: false, error: 'uid_invalid' });
+  if (typeof body.decision_id !== 'string' || !UUID_RE.test(body.decision_id)) return reply(400, { ok: false, error: 'decision_id_invalid' });
+  if (!OUTCOME_EVENTS.has(body.event)) return reply(400, { ok: false, error: 'event_invalid' });
+  let value = body.value === undefined ? null : body.value;
+  if (value !== null && JSON.stringify(value).length > 1000) return reply(400, { ok: false, error: 'value_too_large' });
+  const personId = `ios_${crypto.createHash('sha256').update(body.uid).digest('hex').slice(0, 32)}`;
+  const saved = await sbInsert('sim_outcomes', { decision_id: body.decision_id, person_id: personId, event: body.event, value }, opts);
+  return reply(200, { ok: true, logged: saved });
+}
+
 async function run(event, opts = {}) {
   if (event.httpMethod !== 'POST') return reply(405, { ok: false, error: 'method_not_allowed' }, { allow: 'POST' });
   const now = opts.now ? opts.now() : new Date();
@@ -250,6 +305,7 @@ async function run(event, opts = {}) {
   let body;
   try { body = JSON.parse(raw); } catch { return reply(400, { ok: false, error: 'invalid_body' }); }
   if (!body || typeof body !== 'object' || Array.isArray(body)) return reply(400, { ok: false, error: 'invalid_body' });
+  if (/\/outcome\/?$/.test(String(event.path || '')) || (event.queryStringParameters && event.queryStringParameters.kind === 'outcome')) return handleOutcome(body, opts);
   if (typeof body.uid !== 'string' || !MOBILE_UID_RE.test(body.uid)) return reply(400, { ok: false, error: 'uid_invalid' });
   const mapped = mapProfile(body, now);
   if (mapped.error) return reply(200, { ok: false, error: mapped.error });
@@ -261,15 +317,36 @@ async function run(event, opts = {}) {
   const llmOpts = { ...opts, llmWhy: '' };
   const [llm] = await Promise.allSettled([llmDecision(mapped.profile, llmOpts), postSim(personId, mapped.profile, maritimeOpts)]);
   const fromModel = llm.status === 'fulfilled' && llm.value ? llm.value : null;
-  const decision = fromModel || fallbackDecision(mapped.profile);
+  const base = fromModel || fallbackDecision(mapped.profile);
+  const rand = opts.random || Math.random;
+  const assigned = assignArm(base, rand);
+  const decisionId = crypto.randomUUID();
+  const logged = await sbInsert('sim_decisions', {
+    id: decisionId,
+    person_id: personId,
+    is_test: /^(verify|test)_/.test(body.uid),
+    profile: mapped.profile,
+    decision: assigned.decision,
+    source: fromModel ? 'model' : 'fallback',
+    model_action: assigned.modelAction,
+    arm: assigned.arm,
+    assignment_probability: assigned.probability,
+    epsilon: EPSILON,
+    action_space_size: ACTION_COUNT,
+    approximated: mapped.approximated,
+  }, opts);
   return reply(200, {
     ok: true,
-    decision,
+    decision_id: decisionId,
+    decision: assigned.decision,
     source: fromModel ? 'model' : 'fallback',
+    arm: assigned.arm,
+    assignment_probability: assigned.probability,
+    logged,
     ...(fromModel ? {} : { fallback_reason: llmOpts.llmWhy || 'llm_unavailable' }),
     approximated: mapped.approximated,
   });
 }
 
 exports.handler = async (event) => run(event);
-exports._test = { run, mapProfile, decisionFromChat, sanitizeDecision, fallbackDecision };
+exports._test = { run, mapProfile, decisionFromChat, sanitizeDecision, fallbackDecision, assignArm };
