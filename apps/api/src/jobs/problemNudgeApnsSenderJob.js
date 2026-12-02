@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import baseLogger from '../utils/logger.js';
 import { prisma } from '../lib/prisma.js';
 import { SCHEDULE_MAP } from '../agents/scheduleMap.js';
@@ -10,6 +10,16 @@ import ApnsClient, { ApnsError } from '../services/apns/apnsClient.js';
 import { captureEvent, notificationSentEvent } from '../services/analytics/posthogCapture.js';
 import { getEntitlementState } from '../services/subscriptionStore.js';
 import { getRawPushEnv, parsePushEnv } from '../utils/pushEnv.js';
+import {
+  FINAL_NOTICE_BODY,
+  FINAL_NOTICE_SCHEDULED_TIME,
+  INACTIVITY_FINAL_PROBLEM_TYPE,
+  INACTIVITY_THRESHOLD_MS,
+  daysSinceAppOpen,
+  decideInactivityReminder,
+  inactivityStopEnabled,
+  latestPushActivityMs,
+} from './inactivityStop.js';
 
 const logger = baseLogger.withContext('AffirmationApnsSenderJob');
 
@@ -266,7 +276,7 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
 
   const tokens = await prisma.pushToken.findMany({
     where: { env, disabledAt: null },
-    select: { id: true, profileId: true, deviceId: true, token: true },
+    select: { id: true, profileId: true, deviceId: true, token: true, updatedAt: true, createdAt: true },
   });
 
   let sent = 0;
@@ -306,17 +316,36 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
     // Affirmations are universal: every user with a token receives them, regardless
     // of selected struggles. Slots are fixed (free=3/day, pro=4/day).
     const affirmationSlots = plan === 'free' ? AFFIRMATION_FREE_SLOTS : AFFIRMATION_PRO_SLOTS;
+    const lastAppOpenMs = latestPushActivityMs(profileTokens);
+    const daysSince = daysSinceAppOpen(lastAppOpenMs, nowUtc.getTime());
+    let finalNoticeAlreadySent = false;
+    if (inactivityStopEnabled() && lastAppOpenMs != null && nowUtc.getTime() - lastAppOpenMs >= INACTIVITY_THRESHOLD_MS) {
+      const priorFinal = await prisma.nudgeDelivery.findFirst({
+        where: { profileId, problemType: INACTIVITY_FINAL_PROBLEM_TYPE, status: 'sent' },
+        select: { id: true },
+      });
+      finalNoticeAlreadySent = Boolean(priorFinal?.id);
+    }
+    const inactivityAction = decideInactivityReminder({
+      enabled: inactivityStopEnabled(),
+      lastAppOpenMs,
+      nowMs: nowUtc.getTime(),
+      finalNoticeAlreadySent,
+    });
+    if (inactivityAction === 'suppress') continue;
 
     for (const t of profileTokens) {
-      const sendOne = async ({ scheduledTime, slotIndex, slotsPerDay }) => {
-        if (!isSlotDue({ nowUtc, timezone, scheduledTime })) return;
+      const sendOne = async ({ scheduledTime: dueSlot, slotIndex, slotsPerDay, finalNotice = false }) => {
+        if (!finalNotice && !isSlotDue({ nowUtc, timezone, scheduledTime: dueSlot })) return;
 
         // Affirmation delivery: brand title + affirmation body + quoteId deep-link.
         // problemType is a fixed sentinel so the (profileId, problemType, scheduledTime,
         // deliveryDayLocal) uniqueness yields one affirmation per slot per day.
-        const problemType = AFFIRMATION_SENTINEL;
-        const deliveryDayLocal = toLocalDateString(nowUtc, timezone);
-        const variantIndex = slotIndex;
+        // The final notice uses a fixed key so a profile can receive it only once.
+        const problemType = finalNotice ? INACTIVITY_FINAL_PROBLEM_TYPE : AFFIRMATION_SENTINEL;
+        const scheduledTime = finalNotice ? FINAL_NOTICE_SCHEDULED_TIME : dueSlot;
+        const deliveryDayLocal = finalNotice ? '1970-01-01' : toLocalDateString(nowUtc, timezone);
+        const variantIndex = finalNotice ? 0 : slotIndex;
 
         // Reuse the persisted assignment before reading mutable user state.
         const snapshot = await prisma.nudgeDelivery.findFirst({ where: {
@@ -324,18 +353,29 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
           deliveryDayLocal: new Date(`${deliveryDayLocal}T00:00:00.000Z`),
         } });
         let decision;
-        try {
-          decision = snapshot ? JSON.parse(snapshot.messageDetail || '{}') :
-            await managerPushDecision({ profileId, deliveryDayLocal, scheduledTime, lang });
-        } catch {
-          logger.warn('Manager unavailable; push suppressed (no catalogue fallback)');
-          return;
+        if (finalNotice) {
+          decision = {
+            backend: 'manager-v1',
+            policy_version: 'inactivity-final-notice-v1',
+            send: true,
+            assigned_probability: 1,
+            delivery_id: snapshot?.id || randomUUID(),
+            chosen: { kind: 'inactivity_final_notice', text: FINAL_NOTICE_BODY },
+          };
+        } else {
+          try {
+            decision = snapshot ? JSON.parse(snapshot.messageDetail || '{}') :
+              await managerPushDecision({ profileId, deliveryDayLocal, scheduledTime, lang });
+          } catch {
+            logger.warn('Manager unavailable; push suppressed (no catalogue fallback)');
+            return;
+          }
+          // Old catalogue rows must never be silently re-sent as model decisions.
+          if (decision.backend !== 'manager-v1' || !decision.send) return;
         }
-        // Old catalogue rows must never be silently re-sent as model decisions.
-        if (decision.backend !== 'manager-v1' || !decision.send) return;
         const quoteId = null;
-        const title = snapshot?.messageTitle || appName(lang);
-        const hook = snapshot?.messageBody || decision.chosen.text;
+        const title = finalNotice ? appName(lang) : (snapshot?.messageTitle || appName(lang));
+        const hook = finalNotice ? FINAL_NOTICE_BODY : (snapshot?.messageBody || decision.chosen.text);
         const detail = JSON.stringify(decision);
 
         const deliveryDayDate = new Date(`${deliveryDayLocal}T00:00:00.000Z`);
@@ -349,7 +389,7 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
         });
         deliveryId = existing?.id || null;
         if (!deliveryId) {
-          if (plan === 'free') {
+          if (plan === 'free' && !finalNotice) {
             // Hard cap (atomic): max 3 deliveries per profileId per deliveryDayLocal.
             // We must guard against concurrent workers; use a per-(profileId, deliveryDayLocal) advisory lock.
             const lockKey = `free_problem:${profileId}:${deliveryDayLocal}`;
@@ -478,24 +518,29 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
           messageId: deliveryId,
           deliveryId,
           quoteId,
-          scheduledTime,
-          deliveryDayLocal,
+          scheduledTime: dueSlot,
+          deliveryDayLocal: finalNotice ? toLocalDateString(nowUtc, timezone) : deliveryDayLocal,
         };
 
         try {
           // Claim this send atomically to avoid double-send across replicas.
           const staleCutoff = new Date(nowUtc.getTime() - 5 * 60 * 1000);
-          const claimed = await prisma.nudgeDeliverySend.updateMany({
-            where: {
-              id: sendRow.id,
-              OR: [
-                {
-                  status: 'queued',
-                  OR: [{ nextAttemptAt: null }, { nextAttemptAt: { lte: nowUtc } }],
-                },
-
-              ],
+          const claimable = [
+            {
+              status: 'queued',
+              OR: [{ nextAttemptAt: null }, { nextAttemptAt: { lte: nowUtc } }],
             },
+          ];
+          // A failed final notice is retried on a later due slot. Affirmation
+          // claims stay queued-only so the existing backoff behavior holds.
+          if (finalNotice) {
+            claimable.push({
+              status: 'failed',
+              OR: [{ nextAttemptAt: null }, { nextAttemptAt: { lte: nowUtc } }],
+            });
+          }
+          const claimed = await prisma.nudgeDeliverySend.updateMany({
+            where: { id: sendRow.id, OR: claimable },
             data: {
               status: 'sending',
               attemptCount: { increment: 1 },
@@ -507,7 +552,11 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
           if ((claimed?.count || 0) !== 1) return;
 
           const parentClaim = await prisma.nudgeDelivery.updateMany({
-            where: { id: deliveryId, status: 'queued' }, data: { status: 'sending' },
+            where: {
+              id: deliveryId,
+              status: finalNotice ? { in: ['queued', 'sending', 'failed'] } : 'queued',
+            },
+            data: { status: 'sending' },
           });
           if (parentClaim.count !== 1) return;
 
@@ -530,7 +579,8 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
           // Telemetry failure must never turn a successful APNs send into a retry.
           const acceptedEvent = notificationSentEvent({
             profileId, deliveryId, sendRowId: sendRow.id,
-            scheduledTime, lang, quoteId, decision, apnsResult: out,
+            scheduledTime: dueSlot, lang, quoteId, decision, apnsResult: out,
+            finalNotice, daysSinceAppOpen: daysSince,
           });
           if (acceptedEvent) await captureEvent(acceptedEvent).catch(() => false);
         } catch (e) {
@@ -564,16 +614,18 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
             },
           });
 
-          // Disable token only on truly permanent, user-specific errors.
+          // Do not touch updatedAt. It is the last token registration (app-open
+          // proxy). Stamping it here would make a failed send look like an open
+          // and restart the 7-day clock.
           if (isPermanentTokenError) {
             await prisma.pushToken.update({
               where: { id: t.id },
-              data: { disabledAt: new Date(), lastError: reason, updatedAt: new Date() },
+              data: { disabledAt: new Date(), lastError: reason },
             });
           } else {
             await prisma.pushToken.update({
               where: { id: t.id },
-              data: { lastError: reason ? `${reason}` : (status ? `http_${status}` : 'unknown'), updatedAt: new Date() },
+              data: { lastError: reason ? `${reason}` : (status ? `http_${status}` : 'unknown') },
             });
           }
 
@@ -587,12 +639,24 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
       };
 
       try {
-        for (let slotIndex = 0; slotIndex < affirmationSlots.length; slotIndex += 1) {
-          await sendOne({
-            scheduledTime: affirmationSlots[slotIndex],
-            slotIndex,
-            slotsPerDay: affirmationSlots.length,
-          });
+        if (inactivityAction === 'final_notice') {
+          const dueIndex = affirmationSlots.findIndex(slot => isSlotDue({ nowUtc, timezone, scheduledTime: slot }));
+          if (dueIndex >= 0) {
+            await sendOne({
+              scheduledTime: affirmationSlots[dueIndex],
+              slotIndex: dueIndex,
+              slotsPerDay: affirmationSlots.length,
+              finalNotice: true,
+            });
+          }
+        } else {
+          for (let slotIndex = 0; slotIndex < affirmationSlots.length; slotIndex += 1) {
+            await sendOne({
+              scheduledTime: affirmationSlots[slotIndex],
+              slotIndex,
+              slotsPerDay: affirmationSlots.length,
+            });
+          }
         }
       } catch (e) {
         // Global config/auth errors should stop this run early.
@@ -607,6 +671,7 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
           if (isGlobalConfigOrAuthError) break mainLoop;
         }
       }
+      if (inactivityAction === 'final_notice') break;
     }
   }
 

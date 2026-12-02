@@ -42,6 +42,17 @@ test('missing source identifiers are NOT_EVALUABLE, not zero evidence', () => {
   assert.equal(notificationSentEvent({ ...valid, scheduledTime: '9:00' }), null);
 });
 
+test('final notice is explicit true and is otherwise omitted', () => {
+  const flagged = notificationSentEvent({ ...valid, finalNotice: true, daysSinceAppOpen: 9 });
+  assert.equal(flagged.properties.final_notice, true);
+  assert.equal(flagged.properties.days_since_app_open, 9);
+  const normal = notificationSentEvent(valid);
+  assert.equal(Object.hasOwn(normal.properties, 'final_notice'), false);
+  assert.equal(Object.hasOwn(normal.properties, 'days_since_app_open'), false);
+  const today = notificationSentEvent({ ...valid, daysSinceAppOpen: 0 });
+  assert.equal(today.properties.days_since_app_open, 0);
+});
+
 test('unobserved variant/assigned probability are null, not inferred', () => {
   const x = notificationSentEvent({ ...valid, decision: { backend: 'manager-v1', chosen: {} } });
   assert.equal(x.properties.variant, null);

@@ -21,6 +21,7 @@ const ENV_KEYS = [
   'MANAGER_SENDER_TOKEN',
   'POSTHOG_API_KEY',
   'POSTHOG_HOST',
+  'NUDGE_STOP_AFTER_7D_INACTIVE',
 ];
 const ORIGINAL_ENV = Object.fromEntries(ENV_KEYS.map(key => [key, process.env[key]]));
 
@@ -429,6 +430,123 @@ describe('runProblemNudgeApnsSender', () => {
     expect(apnsClient.sendAlert).not.toHaveBeenCalled();
     expect(fetchUrls).toEqual([]);
     expect(posthogUrls()).toEqual([]);
+  });
+
+  const FINAL_NOTICE = "These reminders don't seem to be working, so we'll stop for now";
+
+  function tokenAt(updatedAt) {
+    return {
+      id: 'ptok-1', profileId: PROFILE_ID, deviceId: 'device-1', token: 'a'.repeat(64),
+      updatedAt, createdAt: updatedAt,
+    };
+  }
+
+  it('still sends the usual nudge to someone who opened the app within 7 days', async () => {
+    process.env.NUDGE_STOP_AFTER_7D_INACTIVE = '1';
+    process.env.POSTHOG_API_KEY = 'phc_synthetic';
+    const captured = [];
+    posthogImpl = async (_href, options) => {
+      captured.push(JSON.parse(options.body));
+      return { ok: true, status: 200 };
+    };
+    prismaMock.pushToken.findMany.mockResolvedValue([
+      tokenAt(new Date('2026-02-12T08:00:00.000Z')),
+    ]);
+    const apnsClient = acceptedClient();
+
+    const morning = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00.000Z'), { apnsClient });
+    const midday = await runProblemNudgeApnsSender(new Date('2026-02-13T12:30:00.000Z'), { apnsClient });
+
+    expect(morning).toMatchObject({ ok: true, sent: 1 });
+    expect(midday).toMatchObject({ ok: true, sent: 1 });
+    expect(apnsClient.sendAlert).toHaveBeenCalledTimes(2);
+    for (const call of apnsClient.sendAlert.mock.calls) {
+      expect(call[0].payload.aps.alert.body).toBe('A short line.');
+    }
+    expect(captured).toHaveLength(2);
+    for (const event of captured) {
+      expect(event.event).toBe('notification_sent');
+      expect(event.properties.final_notice).toBeUndefined();
+      expect(event.properties.days_since_app_open).toBe(1);
+    }
+  });
+
+  it('sends a 7-day-inactive user one final notice and then nothing', async () => {
+    process.env.NUDGE_STOP_AFTER_7D_INACTIVE = '1';
+    process.env.POSTHOG_API_KEY = 'phc_synthetic';
+    const captured = [];
+    posthogImpl = async (_href, options) => {
+      captured.push(JSON.parse(options.body));
+      return { ok: true, status: 200 };
+    };
+    const stale = new Date('2026-02-05T08:00:00.000Z');
+    prismaMock.pushToken.findMany.mockResolvedValue([
+      tokenAt(stale),
+      { id: 'ptok-2', profileId: PROFILE_ID, deviceId: 'device-2', token: 'b'.repeat(64), updatedAt: stale, createdAt: stale },
+    ]);
+    let noticeSent = false;
+    prismaMock.nudgeDelivery.findFirst.mockImplementation(async ({ where }) => {
+      if (where?.problemType === 'inactivity_final_notice' && where?.status === 'sent') {
+        return noticeSent ? { id: 'final-1' } : null;
+      }
+      return null;
+    });
+    prismaMock.nudgeDelivery.update.mockImplementation(async ({ data }) => {
+      if (data?.status === 'sent') noticeSent = true;
+      return {};
+    });
+    const apnsClient = acceptedClient();
+
+    const first = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00.000Z'), { apnsClient });
+    expect(first).toMatchObject({ ok: true, sent: 1, failed: 0 });
+    expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
+    const sent = apnsClient.sendAlert.mock.calls[0][0];
+    expect(sent.payload.aps.alert.body).toBe(FINAL_NOTICE);
+    expect(sent.payload.aps.alert.title).toBeTruthy();
+    expect(fetchUrls.filter(href => href.includes('/manager/push-decisions'))).toEqual([]);
+    expect(captured).toHaveLength(1);
+    expect(captured[0].properties.final_notice).toBe(true);
+    expect(captured[0].properties.days_since_app_open).toBeGreaterThanOrEqual(7);
+    expect(prismaMock.nudgeDelivery.create).toHaveBeenCalledWith(expect.objectContaining({
+      data: expect.objectContaining({
+        problemType: 'inactivity_final_notice',
+        messageBody: FINAL_NOTICE,
+      }),
+    }));
+
+    const again = await runProblemNudgeApnsSender(new Date('2026-02-13T12:30:00.000Z'), { apnsClient });
+    const nextDay = await runProblemNudgeApnsSender(new Date('2026-02-14T08:00:00.000Z'), { apnsClient });
+    expect(again).toMatchObject({ ok: true, sent: 0 });
+    expect(nextDay).toMatchObject({ ok: true, sent: 0 });
+    expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
+    expect(captured).toHaveLength(1);
+  });
+
+  it('keeps the old sender when the 7-day stop flag is off', async () => {
+    process.env.NUDGE_STOP_AFTER_7D_INACTIVE = '0';
+    process.env.POSTHOG_API_KEY = 'phc_synthetic';
+    const captured = [];
+    posthogImpl = async (_href, options) => {
+      captured.push(JSON.parse(options.body));
+      return { ok: true, status: 200 };
+    };
+    prismaMock.pushToken.findMany.mockResolvedValue([
+      tokenAt(new Date('2026-02-01T08:00:00.000Z')),
+    ]);
+    const apnsClient = acceptedClient();
+
+    const first = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00.000Z'), { apnsClient });
+    const nextDay = await runProblemNudgeApnsSender(new Date('2026-02-14T08:00:00.000Z'), { apnsClient });
+
+    expect(first).toMatchObject({ ok: true, sent: 1 });
+    expect(nextDay).toMatchObject({ ok: true, sent: 1 });
+    expect(apnsClient.sendAlert).toHaveBeenCalledTimes(2);
+    for (const call of apnsClient.sendAlert.mock.calls) {
+      expect(call[0].payload.aps.alert.body).toBe('A short line.');
+    }
+    expect(fetchUrls.filter(href => href.includes('/manager/push-decisions'))).toHaveLength(2);
+    expect(captured.every(event => event.properties.final_notice === undefined)).toBe(true);
+    expect(captured.every(event => event.properties.days_since_app_open >= 7)).toBe(true);
   });
 
   function useDurableSendState() {
