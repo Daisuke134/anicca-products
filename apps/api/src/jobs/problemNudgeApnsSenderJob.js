@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import baseLogger from '../utils/logger.js';
 import { prisma } from '../lib/prisma.js';
 import { SCHEDULE_MAP } from '../agents/scheduleMap.js';
@@ -13,13 +13,13 @@ import { getRawPushEnv, parsePushEnv } from '../utils/pushEnv.js';
 import {
   FINAL_NOTICE_BODY,
   FINAL_NOTICE_SCHEDULED_TIME,
-  FINAL_NOTICE_SENDING_LEASE_MS,
+  FINAL_NOTICE_DAY_YMD,
   INACTIVITY_FINAL_PROBLEM_TYPE,
   INACTIVITY_THRESHOLD_MS,
   daysSinceAppOpen,
   decideInactivityReminder,
   inactivityStopEnabled,
-  latestPushActivityMs,
+  lastAppOpenTimestamp,
 } from './inactivityStop.js';
 
 const logger = baseLogger.withContext('AffirmationApnsSenderJob');
@@ -273,11 +273,12 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
   // IMPORTANT: Do not use session-level advisory locks here.
   // In a pooled-connection environment, lock/unlock can occur on different sessions,
   // causing a stuck lock and a complete delivery outage.
-  // Idempotency is guaranteed by DB uniqueness + per-send atomic claiming.
+  // The unique delivery row and its atomic dispatch claim protect each profile/slot.
 
   const tokens = await prisma.pushToken.findMany({
     where: { env, disabledAt: null },
-    select: { id: true, profileId: true, deviceId: true, token: true, updatedAt: true, createdAt: true },
+    select: { id: true, profileId: true, token: true },
+    orderBy: { id: 'asc' },
   });
 
   let sent = 0;
@@ -317,29 +318,15 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
     // Affirmations are universal: every user with a token receives them, regardless
     // of selected struggles. Slots are fixed (free=3/day, pro=4/day).
     const affirmationSlots = plan === 'free' ? AFFIRMATION_FREE_SLOTS : AFFIRMATION_PRO_SLOTS;
-    const failureAttemptsByTokenId = new Map();
-    if (inactivityStopEnabled()) {
-      const tokenIds = profileTokens.map(token => token.id).filter(Boolean);
-      if (tokenIds.length) {
-        const failures = await prisma.nudgeDeliverySend.findMany({
-          where: { pushTokenId: { in: tokenIds }, status: 'failed', lastAttemptAt: { not: null } },
-          select: { pushTokenId: true, lastAttemptAt: true },
-          orderBy: { lastAttemptAt: 'desc' },
-          take: 30,
-        });
-        for (const row of failures || []) {
-          const attempts = failureAttemptsByTokenId.get(row.pushTokenId) || [];
-          attempts.push(row.lastAttemptAt);
-          failureAttemptsByTokenId.set(row.pushTokenId, attempts);
-        }
-      }
-    }
-    const lastAppOpenMs = latestPushActivityMs(profileTokens, failureAttemptsByTokenId);
+    const activity = await prisma.profile.findUnique({
+      where: { id: profileId }, select: { lastActiveAt: true },
+    });
+    const lastAppOpenMs = lastAppOpenTimestamp(activity?.lastActiveAt);
     const daysSince = daysSinceAppOpen(lastAppOpenMs, nowUtc.getTime());
     let finalNoticeAlreadySent = false;
     if (inactivityStopEnabled() && lastAppOpenMs != null && nowUtc.getTime() - lastAppOpenMs >= INACTIVITY_THRESHOLD_MS) {
       const priorFinal = await prisma.nudgeDelivery.findFirst({
-        where: { profileId, problemType: INACTIVITY_FINAL_PROBLEM_TYPE, status: 'sent' },
+        where: { profileId, problemType: INACTIVITY_FINAL_PROBLEM_TYPE, status: { in: ['sending', 'sent'] } },
         select: { id: true },
       });
       finalNoticeAlreadySent = Boolean(priorFinal?.id);
@@ -362,7 +349,7 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
         // The final notice uses a fixed key so a profile can receive it only once.
         const problemType = finalNotice ? INACTIVITY_FINAL_PROBLEM_TYPE : AFFIRMATION_SENTINEL;
         const scheduledTime = finalNotice ? FINAL_NOTICE_SCHEDULED_TIME : dueSlot;
-        const deliveryDayLocal = finalNotice ? '1970-01-01' : toLocalDateString(nowUtc, timezone);
+        const deliveryDayLocal = finalNotice ? FINAL_NOTICE_DAY_YMD : toLocalDateString(nowUtc, timezone);
         const variantIndex = finalNotice ? 0 : slotIndex;
 
         // Reuse the persisted assignment before reading mutable user state.
@@ -370,6 +357,7 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
           profileId, problemType, scheduledTime,
           deliveryDayLocal: new Date(`${deliveryDayLocal}T00:00:00.000Z`),
         } });
+        if (snapshot?.status === 'sending' || snapshot?.status === 'sent') return;
         let decision;
         if (finalNotice) {
           decision = {
@@ -377,7 +365,7 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
             policy_version: 'inactivity-final-notice-v1',
             send: true,
             assigned_probability: 1,
-            delivery_id: snapshot?.id || randomUUID(),
+            delivery_id: snapshot?.id || pushDecisionId(profileId, deliveryDayLocal, scheduledTime),
             chosen: { kind: 'inactivity_final_notice', text: FINAL_NOTICE_BODY },
           };
         } else {
@@ -540,73 +528,29 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
           deliveryDayLocal: finalNotice ? toLocalDateString(nowUtc, timezone) : deliveryDayLocal,
         };
 
+        let providerAccepted = false;
+        let dispatchClaimed = false;
         try {
-          // Claim this send atomically to avoid double-send across replicas.
-          const staleCutoff = new Date(nowUtc.getTime() - FINAL_NOTICE_SENDING_LEASE_MS);
-          const claimable = [
-            {
-              status: 'queued',
-              OR: [{ nextAttemptAt: null }, { nextAttemptAt: { lte: nowUtc } }],
-            },
-          ];
-          // A failed final notice is retried on a later due slot. A crashed
-          // sender leaves `sending`; reclaim it only after the lease. A fresh
-          // `sending` row belongs to the replica that claimed it.
-          // Affirmation claims stay queued-only so the existing backoff holds.
-          if (finalNotice) {
-            claimable.push({
-              status: 'failed',
-              OR: [{ nextAttemptAt: null }, { nextAttemptAt: { lte: nowUtc } }],
-            });
-            claimable.push({
-              status: 'sending',
-              OR: [{ lastAttemptAt: null }, { lastAttemptAt: { lt: staleCutoff } }],
-            });
-          }
-          const claimed = await prisma.nudgeDeliverySend.updateMany({
-            where: { id: sendRow.id, OR: claimable },
-            data: {
-              status: 'sending',
-              attemptCount: { increment: 1 },
-              lastAttemptAt: nowUtc,
-              nextAttemptAt: null,
-              error: null,
-            },
-          });
-          if ((claimed?.count || 0) !== 1) return;
-
-          // Final-notice parent claim is exclusive: queued/failed, or a sending
-          // row whose lease expired. Accepting a fresh `sending` parent would let
-          // a second device send the one-time notice.
+          // The parent row is the durable profile/slot dispatch key. A sending
+          // row may already have reached APNs, so it is never reclaimed by age.
           const parentClaim = await prisma.nudgeDelivery.updateMany({
-            where: finalNotice
-              ? {
-                  id: deliveryId,
-                  OR: [
-                    { status: 'queued' },
-                    { status: 'failed' },
-                    {
-                      status: 'sending',
-                      OR: [{ lastAttemptAt: null }, { lastAttemptAt: { lt: staleCutoff } }],
-                    },
-                  ],
-                }
-              : { id: deliveryId, status: 'queued' },
-            data: finalNotice
-              ? { status: 'sending', lastAttemptAt: nowUtc }
-              : { status: 'sending' },
+            where: { id: deliveryId, status: { in: ['queued', 'failed'] } },
+            data: { status: 'sending', lastAttemptAt: nowUtc },
           });
           if (parentClaim.count !== 1) return;
+          dispatchClaimed = true;
 
           const out = await client.sendAlert({
             deviceToken: t.token,
             payload,
-            apnsIdempotencyKey: `${t.id}:${problemType}:${scheduledTime}:${deliveryDayLocal}`,
+            apnsIdempotencyKey: deliveryId,
           });
+          providerAccepted = true;
           sent += 1;
           await prisma.nudgeDeliverySend.update({
             where: { id: sendRow.id },
-            data: { status: 'sent', apnsId: out.apnsId || null, sentAt: new Date() },
+            data: { status: 'sent', attemptCount: { increment: 1 }, lastAttemptAt: nowUtc,
+              apnsId: out.apnsId || null, sentAt: new Date() },
           });
           // Update parent delivery for operator visibility (sends table remains the SSOT).
           await prisma.nudgeDelivery.update({
@@ -621,6 +565,7 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
             finalNotice, daysSinceAppOpen: daysSince,
           });
           if (acceptedEvent) await captureEvent(acceptedEvent).catch(() => false);
+          return true;
         } catch (e) {
           failed += 1;
           let reason = null;
@@ -628,6 +573,13 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
           if (e instanceof ApnsError) {
             reason = e.reason;
             status = e.status;
+          }
+
+          // Release the slot only on an explicit APNs rejection. Transport
+          // failures and journal errors leave the dispatch reservation intact.
+          if (!dispatchClaimed || providerAccepted || !(status >= 400 && status < 600)) {
+            logger.warn('APNs dispatch or journal outcome unknown; retaining reservation');
+            return true;
           }
 
           const attemptCount = Math.max(1, Number(sendRow.attemptCount ?? 1));
@@ -647,24 +599,17 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
             where: { id: sendRow.id },
             data: {
               status: 'failed',
+              attemptCount: { increment: 1 },
+              lastAttemptAt: nowUtc,
               error: reason ? `${reason}` : String(e?.message || e),
               nextAttemptAt,
             },
           });
-          if (finalNotice && deliveryId) {
-            await prisma.nudgeDelivery.update({
-              where: { id: deliveryId },
-              data: {
-                status: 'failed',
-                error: reason ? `${reason}` : String(e?.message || e),
-                lastAttemptAt: nowUtc,
-              },
-            });
-          }
+          await prisma.nudgeDelivery.update({
+            where: { id: deliveryId },
+            data: { status: 'failed', error: reason, lastAttemptAt: nowUtc },
+          });
 
-          // Do not touch updatedAt. It is the last token registration (app-open
-          // proxy). Stamping it here would make a failed send look like an open
-          // and restart the 7-day clock.
           if (isPermanentTokenError) {
             await prisma.pushToken.update({
               where: { id: t.id },
@@ -690,12 +635,13 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
         if (inactivityAction === 'final_notice') {
           const dueIndex = affirmationSlots.findIndex(slot => isSlotDue({ nowUtc, timezone, scheduledTime: slot }));
           if (dueIndex >= 0) {
-            await sendOne({
+            const dispatched = await sendOne({
               scheduledTime: affirmationSlots[dueIndex],
               slotIndex: dueIndex,
               slotsPerDay: affirmationSlots.length,
               finalNotice: true,
             });
+            if (dispatched) break;
           }
         } else {
           for (let slotIndex = 0; slotIndex < affirmationSlots.length; slotIndex += 1) {
@@ -719,7 +665,6 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
           if (isGlobalConfigOrAuthError) break mainLoop;
         }
       }
-      if (inactivityAction === 'final_notice') break;
     }
   }
 

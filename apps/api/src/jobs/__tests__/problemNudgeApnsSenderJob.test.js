@@ -193,8 +193,8 @@ describe('runProblemNudgeApnsSender', () => {
     expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
   });
 
-  it('does not call the provider when the per-device claim loses', async () => {
-    prismaMock.nudgeDeliverySend.updateMany.mockResolvedValue({ count: 0 });
+  it('does not call the provider when the profile slot claim loses', async () => {
+    prismaMock.nudgeDelivery.updateMany.mockResolvedValue({ count: 0 });
     const apnsClient = acceptedClient();
     const out = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00.000Z'), { apnsClient });
     expect(out).toMatchObject({ ok: true, sent: 0, failed: 0 });
@@ -449,9 +449,11 @@ describe('runProblemNudgeApnsSender', () => {
       captured.push(JSON.parse(options.body));
       return { ok: true, status: 200 };
     };
+    // Defect 1: activity comes from profile.lastActiveAt, not push-token refresh time.
     prismaMock.pushToken.findMany.mockResolvedValue([
-      tokenAt(new Date('2026-02-12T08:00:00.000Z')),
+      tokenAt(new Date('2026-01-01T08:00:00.000Z')),
     ]);
+    prismaMock.profile.findUnique.mockResolvedValue({ lastActiveAt: new Date('2026-02-12T08:00:00.000Z') });
     const apnsClient = acceptedClient();
 
     const morning = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00.000Z'), { apnsClient });
@@ -484,9 +486,10 @@ describe('runProblemNudgeApnsSender', () => {
       tokenAt(stale),
       { id: 'ptok-2', profileId: PROFILE_ID, deviceId: 'device-2', token: 'b'.repeat(64), updatedAt: stale, createdAt: stale },
     ]);
+    prismaMock.profile.findUnique.mockResolvedValue({ lastActiveAt: stale });
     let noticeSent = false;
     prismaMock.nudgeDelivery.findFirst.mockImplementation(async ({ where }) => {
-      if (where?.problemType === 'inactivity_final_notice' && where?.status === 'sent') {
+      if (where?.problemType === 'inactivity_final_notice' && where?.status?.in?.includes('sent')) {
         return noticeSent ? { id: 'final-1' } : null;
       }
       return null;
@@ -533,6 +536,7 @@ describe('runProblemNudgeApnsSender', () => {
     prismaMock.pushToken.findMany.mockResolvedValue([
       tokenAt(new Date('2026-02-01T08:00:00.000Z')),
     ]);
+    prismaMock.profile.findUnique.mockResolvedValue({ lastActiveAt: new Date('2026-02-01T08:00:00.000Z') });
     const apnsClient = acceptedClient();
 
     const first = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00.000Z'), { apnsClient });
@@ -549,51 +553,45 @@ describe('runProblemNudgeApnsSender', () => {
     expect(captured.every(event => event.properties.days_since_app_open >= 7)).toBe(true);
   });
 
-  it('treats a recent updatedAt that matches a failed send as not an app open', async () => {
+  // Defect 2: APNs accept + crash before journal must not double-send on lease reclaim.
+  it('never retries the final notice after acceptance followed by journal failure', async () => {
     process.env.NUDGE_STOP_AFTER_7D_INACTIVE = '1';
-    const failureAt = new Date('2026-02-12T08:00:00.000Z');
-    prismaMock.pushToken.findMany.mockResolvedValue([{
-      id: 'ptok-1', profileId: PROFILE_ID, deviceId: 'device-1', token: 'a'.repeat(64),
-      updatedAt: failureAt, createdAt: new Date('2026-01-01T08:00:00.000Z'),
-    }]);
-    prismaMock.nudgeDeliverySend.findMany.mockResolvedValue([
-      { pushTokenId: 'ptok-1', lastAttemptAt: new Date(failureAt.getTime() + 5000) },
-    ]);
+    prismaMock.profile.findUnique.mockResolvedValue({ lastActiveAt: new Date('2026-02-01T08:00:00Z') });
+    const { deliveries } = useDurableSendState();
+    prismaMock.nudgeDeliverySend.update.mockRejectedValueOnce(new Error('journal unavailable'));
     const apnsClient = acceptedClient();
-    const out = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00.000Z'), { apnsClient });
-    expect(out).toMatchObject({ ok: true, sent: 1 });
-    expect(apnsClient.sendAlert.mock.calls[0][0].payload.aps.alert.body).toBe(FINAL_NOTICE);
+    apnsClient.sendAlert.mockImplementation(async ({ apnsIdempotencyKey }) => {
+      const reservation = [...deliveries.values()][0];
+      expect(reservation.status).toBe('sending');
+      expect(apnsIdempotencyKey).toBe(reservation.id);
+      return { ok: true, apnsId: 'apns-1' };
+    });
+
+    const first = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    expect(first).toMatchObject({ sent: 1, failed: 1 });
+    const later = await runProblemNudgeApnsSender(new Date('2026-02-13T12:30:00Z'), { apnsClient });
+    expect(later.sent).toBe(0);
+    expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
+    expect([...deliveries.values()][0].status).toBe('sending');
   });
 
-  it('reclaims a final notice left in sending after the lease and does not send while the lease is fresh', async () => {
+  // Defect 3: first-device APNs rejection must continue to the next device.
+  it('tries the next device after a definite APNs rejection with the same slot key', async () => {
     process.env.NUDGE_STOP_AFTER_7D_INACTIVE = '1';
-    const now = new Date('2026-02-13T08:00:00.000Z');
-    prismaMock.pushToken.findMany.mockResolvedValue([
-      tokenAt(new Date('2026-02-01T08:00:00.000Z')),
-    ]);
-    prismaMock.nudgeDeliverySend.findUnique.mockResolvedValue({
-      id: 'send-stuck', status: 'sending', nextAttemptAt: null, attemptCount: 1,
-      lastAttemptAt: new Date(now.getTime() - 10 * 60 * 1000),
-    });
+    const stale = new Date('2026-02-01T08:00:00Z');
+    prismaMock.profile.findUnique.mockResolvedValue({ lastActiveAt: stale });
+    const first = tokenAt(stale);
+    const second = { ...first, id: 'ptok-2', token: 'b'.repeat(64) };
+    prismaMock.pushToken.findMany.mockResolvedValue([first, second]);
+    useDurableSendState();
     const apnsClient = acceptedClient();
-    const reclaimed = await runProblemNudgeApnsSender(now, { apnsClient });
-    expect(reclaimed).toMatchObject({ ok: true, sent: 1 });
-    const sendClaim = prismaMock.nudgeDeliverySend.updateMany.mock.calls[0][0];
-    expect(sendClaim.where.OR).toEqual(expect.arrayContaining([
-      expect.objectContaining({ status: 'sending' }),
-    ]));
-    const parentClaim = prismaMock.nudgeDelivery.updateMany.mock.calls[0][0];
-    const sendingClause = parentClaim.where.OR.find(clause => clause.status === 'sending');
-    expect(sendingClause.OR).toEqual(expect.arrayContaining([
-      expect.objectContaining({ lastAttemptAt: { lt: expect.any(Date) } }),
-    ]));
-    expect(parentClaim.data.lastAttemptAt).toEqual(now);
+    apnsClient.sendAlert.mockRejectedValueOnce(new ApnsError({ status: 410, reason: 'Unregistered' }));
 
-    apnsClient.sendAlert.mockClear();
-    prismaMock.nudgeDelivery.updateMany.mockResolvedValue({ count: 0 });
-    const blocked = await runProblemNudgeApnsSender(now, { apnsClient });
-    expect(blocked).toMatchObject({ ok: true, sent: 0 });
-    expect(apnsClient.sendAlert).not.toHaveBeenCalled();
+    const out = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    expect(out).toMatchObject({ sent: 1, failed: 1 });
+    const attempts = apnsClient.sendAlert.mock.calls.map(([input]) => input);
+    expect(attempts.map(input => input.deviceToken)).toEqual([first.token, second.token]);
+    expect(attempts[0].apnsIdempotencyKey).toBe(attempts[1].apnsIdempotencyKey);
   });
 
   function useDurableSendState() {
@@ -602,6 +600,10 @@ describe('runProblemNudgeApnsSender', () => {
     let sendSeq = 0;
 
     prismaMock.nudgeDelivery.findFirst.mockImplementation(async ({ where }) => {
+      if (where.status) {
+        return [...deliveries.values()].find(row => row.profileId === where.profileId
+          && row.problemType === where.problemType && where.status.in.includes(row.status)) || null;
+      }
       const key = deliveryKey(where);
       const row = deliveries.get(key);
       return row ? { ...row } : null;
@@ -620,7 +622,7 @@ describe('runProblemNudgeApnsSender', () => {
       return count;
     });
     prismaMock.nudgeDelivery.updateMany.mockImplementation(async ({ where, data }) => {
-      const row = [...deliveries.values()].find(item => item.id === where.id && item.status === where.status);
+      const row = [...deliveries.values()].find(item => item.id === where.id && where.status.in.includes(item.status));
       if (!row) return { count: 0 };
       Object.assign(row, data);
       return { count: 1 };

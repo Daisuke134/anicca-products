@@ -12,6 +12,7 @@ import SwiftUI
 struct aniccaiosApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var appState = AppState.shared
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
@@ -23,6 +24,10 @@ struct aniccaiosApp: App {
                     #if DEBUG
                     ScreenshotDebugManager.shared.configure()
                     #endif
+                }
+                .task(id: scenePhase) {
+                    guard scenePhase == .active else { return }
+                    await PushTokenService.shared.recordAppOpen()
                 }
                 .onOpenURL { url in
                     AttributionPersonProperties.recordCampaign(from: url)

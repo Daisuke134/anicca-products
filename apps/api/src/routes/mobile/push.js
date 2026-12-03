@@ -117,6 +117,25 @@ async function computeRemoteDeliveryEnabled() {
   }
 }
 
+// POST /api/mobile/push/app-open — authenticated foreground activity stamp
+router.post('/app-open', pushTokenLimiterByIp, pushTokenLimiterByDevice, async (req, res) => {
+  const auth = await requireAuth(req, res);
+  if (!auth) return;
+  try {
+    const profileId = await resolveProfileId(auth.sub);
+    if (!profileId) return res.sendStatus(401);
+    const now = new Date();
+    await prisma.profile.updateMany({
+      where: { id: profileId, OR: [{ lastActiveAt: null }, { lastActiveAt: { lt: now } }] },
+      data: { lastActiveAt: now },
+    });
+    return res.sendStatus(204);
+  } catch (e) {
+    logger.error('Failed to record foreground activity', e);
+    return res.sendStatus(500);
+  }
+});
+
 // POST /api/mobile/push/token
 router.post('/token', pushTokenLimiterByIp, pushTokenLimiterByDevice, async (req, res) => {
   const deviceId = (req.get('device-id') || '').toString().trim();

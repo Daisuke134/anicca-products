@@ -23,6 +23,22 @@ final class PushTokenService {
         defaults.set(false, forKey: registeredKey)
     }
 
+    func recordAppOpen() async {
+        var request = URLRequest(url: AppConfig.proxyBaseURL.appendingPathComponent("mobile/push/app-open"))
+        request.httpMethod = "POST"
+        let network = NetworkSessionManager.shared
+        do {
+            try await network.setAuthHeaders(for: &request)
+            guard request.value(forHTTPHeaderField: "Authorization") != nil else { return }
+            let (_, response) = try await network.session.data(for: request)
+            if (response as? HTTPURLResponse)?.statusCode != 204 {
+                logger.debug("Foreground activity was not recorded")
+            }
+        } catch {
+            logger.debug("Foreground activity request unavailable")
+        }
+    }
+
     func register(deviceToken: Data) async {
         let hex = deviceToken.map { String(format: "%02x", $0) }.joined()
         guard hex.count == 64 else {
