@@ -75,6 +75,31 @@ struct OnboardingFlowView: View {
         }
     }
 
+    // MARK: - Behavior simulation
+
+    /// Fire-and-forget: send the onboarding answers to the simulation endpoint once the questions are done.
+    /// Fail-silent by design (no UI, no retry, no logging of answers). The server hashes the id; the decision is not used yet.
+    private func submitOnboardingSimulation() {
+        let profile = appState.userProfile
+        guard let desired = profile.ideals.first, !profile.struggles.isEmpty, let frequency = profile.struggleFrequency else { return }
+        let payload: [String: Any] = [
+            "uid": appState.resolveDeviceId(),
+            "desiredState": desired,
+            "painPointIds": profile.struggles,
+            "struggleFrequency": frequency,
+            "timezone": TimeZone.current.identifier
+        ]
+        guard let body = try? JSONSerialization.data(withJSONObject: payload) else { return }
+        var request = URLRequest(url: AppConfig.mobileSimURL)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = body
+        request.timeoutInterval = 10
+        Task.detached(priority: .utility) {
+            _ = try? await URLSession.shared.data(for: request)
+        }
+    }
+
     // MARK: - Navigation
 
     private func advance() {
@@ -83,6 +108,7 @@ struct OnboardingFlowView: View {
         if step == .notifications {
             appState.markOnboardingQuestionsCompleted()
             AnalyticsManager.shared.track(.onboardingCompleted)
+            submitOnboardingSimulation()
             AnalyticsManager.shared.updateSKANConversionValue(1)
 
             if appState.subscriptionInfo.isEntitled {

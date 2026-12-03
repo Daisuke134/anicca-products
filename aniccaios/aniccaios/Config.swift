@@ -65,6 +65,11 @@ enum AppConfig {
         proxyBaseURL.appendingPathComponent("mobile/nudge/feedback")
     }
 
+    // Behavior simulation (Maritime pipeline): Netlify function on the landing site, not the app proxy.
+    static var mobileSimURL: URL {
+        URL(string: "https://aniccaai.com/api/mobile/sim")!
+    }
+
     // v1.6.2: Worker-sent nudges inbox (poll + ack)
     static var nudgePendingURL: URL {
         proxyBaseURL.appendingPathComponent("mobile/nudge/pending")
