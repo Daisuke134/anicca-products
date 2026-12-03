@@ -1,6 +1,6 @@
 {
   "schema": "anicca-company-score/v3",
-  "generated_at": "2026-12-03T06:15:29+09:00",
+  "generated_at": "2026-12-04T03:48:31+09:00",
   "overall": 30.6,
   "weights": {
     "money_balance": 18,
@@ -27,13 +27,13 @@
   ],
   "metrics": {
     "delegation_coverage": {
-      "value": "0/223 open tasks have a claimed owner and proof within 30 min; stale_claimed=1 queued=213 unowned=9",
+      "value": "0/274 open tasks have a claimed owner and proof within 30 min; stale_claimed=1 queued=264 unowned=9",
       "score": 0.0,
       "coverage": 0.0,
-      "open_tasks": 223,
+      "open_tasks": 274,
       "in_progress_real": 0,
       "stale_claimed": 1,
-      "queued_unclaimed": 213,
+      "queued_unclaimed": 264,
       "unowned": 9,
       "target": "every open task has a claimed owner and proof of activity within 30 minutes (Linear stale window); fan out leftovers to a free live worker rather than stacking silent claims",
       "formula": "100 * (in_progress_real/open - 0.5*stale_claimed/open)",
@@ -48,14 +48,14 @@
       "family": "Anicca-added (Linear started+delegate + 30-min stale; Factory/Anthropic/Cursor artifact+heartbeat)"
     },
     "iteration_speed": {
-      "value": "accepted commits 837 in 24h (1.5852/worker-hour across 22 workers); ACTIVITY DONE 295 (0.5587/worker-hour); median inbox→claim 27.2 min (n=696, 0.3736 within 10 min); median claim→DONE 8.0 min (n=499, 0.8517 within 60 min)",
-      "score": 61.3,
-      "accepted_commits_per_worker_hour": 1.5852,
-      "activity_done_per_worker_hour": 0.5587,
-      "median_min_inbox_to_first_claim": 27.2,
-      "median_min_claim_to_first_done": 8.0,
-      "claim_samples": 696,
-      "artifact_samples": 499,
+      "value": "accepted commits 496 in 24h (1.3778/worker-hour across 15 workers); ACTIVITY DONE 0 (0.0/worker-hour); median inbox→claim 35.5 min (n=683, 0.3265 within 10 min); median claim→DONE n/a min (n=0, None within 60 min)",
+      "score": 32.7,
+      "accepted_commits_per_worker_hour": 1.3778,
+      "activity_done_per_worker_hour": 0.0,
+      "median_min_inbox_to_first_claim": 35.5,
+      "median_min_claim_to_first_done": null,
+      "claim_samples": 683,
+      "artifact_samples": 0,
       "target": "claim within 10 min of inbox (5-min loop tick + 10-min reassign window); first accepted artifact within 60 min of claim (Factory/Devin 30–60 min window). Throughput is reported, not targeted (DORA: do not set a metric as a goal).",
       "formula": "median(claim_ts - first_inbox_appearance); median(done_ts - claim_ts); accepted_commits_24h / active_workers / 24; clocks_met_score = 100 * mean(pct_claimed_within_10_min, pct_done_within_60_min). Accepted commits exclude health snapshots, claim-only, FAIL-only, liveness refresh.",
       "benchmark": "DORA throughput (deployment frequency analog) + request/artifact lead time; clocks from DELEGATION-BEST-PRACTICE (10 min) and Factory/Devin (60 min)",
@@ -186,37 +186,37 @@
       "family": "Bottleneck Labs report card (revenue)"
     },
     "distribution": {
-      "value": "260 posts / 107,413 views in 7 days across 18 platforms",
+      "value": "252 posts / 109,945 views in 7 days across 18 platforms",
       "by_platform": {
         "TikTok": {
           "accounts": 12,
-          "posts_7d": 106,
-          "views_7d": 75193
+          "posts_7d": 90,
+          "views_7d": 74284
         },
         "X": {
           "accounts": 3,
-          "posts_7d": 113,
-          "views_7d": 32049
+          "posts_7d": 127,
+          "views_7d": 35496
         },
         "Instagram": {
           "accounts": 9,
           "posts_7d": 0,
-          "views_7d": 166
+          "views_7d": 160
+        },
+        "tiktok-business": {
+          "accounts": 1,
+          "posts_7d": 0,
+          "views_7d": 0
         },
         "linkedin": {
           "accounts": 1,
-          "posts_7d": 27,
+          "posts_7d": 21,
           "views_7d": 0
         },
         "YouTube": {
           "accounts": 3,
           "posts_7d": 7,
           "views_7d": 5
-        },
-        "tiktok-business": {
-          "accounts": 1,
-          "posts_7d": 0,
-          "views_7d": 0
         },
         "linkedin-page": {
           "accounts": 1,
@@ -279,9 +279,9 @@
           "views_7d": 0
         }
       },
-      "taken_at": "2026-12-02T09:40:13.714547+09:00",
-      "snapshot": "accounts-snapshot-2026-12-02.json",
-      "score": 67.7,
+      "taken_at": "2026-12-03T09:30:31.349431+09:00",
+      "snapshot": "accounts-snapshot-2026-12-03.json",
+      "score": 68.0,
       "target": "1,000,000 views per 7 days = 100",
       "formula": "log10(views_7d/1000) / log10(1e6/1000) x 100 (views from latest accounts snapshot)",
       "source": [
@@ -302,8 +302,8 @@
       "family": "Anicca-added"
     },
     "outreach": {
-      "value": "190 applications and 0 cold mails sent in last 30 days",
-      "applications_30d": 190,
+      "value": "199 applications and 0 cold mails sent in last 30 days",
+      "applications_30d": 199,
       "cold_mails_30d": 0,
       "score": 50.0,
       "target": "120 applications + 300 cold mails per 30 days",
@@ -366,10 +366,10 @@
       "family": "Remote Labor Index (dollars earned)"
     },
     "audience": {
-      "value": "6,184 followers across all accounts; 413 views/post (7d)",
-      "followers": 6184,
-      "views_per_post_7d": 413.1,
-      "snapshot": "accounts-snapshot-2026-12-02.json",
+      "value": "6,205 followers across all accounts; 436 views/post (7d)",
+      "followers": 6205,
+      "views_per_post_7d": 436.3,
+      "snapshot": "accounts-snapshot-2026-12-03.json",
       "score": 44.8,
       "target": "1,000,000 followers",
       "formula": "log10(followers/100)/log10(1e6/100) x 100",
@@ -429,7 +429,7 @@
     }
   },
   "growth_momentum": {
-    "as_of": "2026-12-03T06:15:29+09:00",
+    "as_of": "2026-12-04T03:48:31+09:00",
     "mrr_as_of": "2026-11-29 10:1x JST",
     "mrr_usd_portfolio": 16.47,
     "arr_usd_implied": 197.64,
@@ -603,7 +603,7 @@
       "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm"
     ]
   },
-  "benchmark_aligned_score": 27.2,
+  "benchmark_aligned_score": 27.3,
   "anicca_added_score": 39.7,
   "external_benchmark_runs": [
     {
@@ -839,7 +839,7 @@
     }
   ],
   "agent_efficiency": {
-    "generated_at": "2026-12-03T06:15:33+09:00",
+    "generated_at": "2026-12-04T03:48:34+09:00",
     "schema": "anicca-agent-efficiency/v1",
     "window_days": 7,
     "agents": [
@@ -868,34 +868,34 @@
         "agent": "Gemini",
         "group": "gemini",
         "window_days": 7,
-        "commits": 1658,
-        "substantive_commits": 192,
-        "accepted_outputs": 359,
-        "churn_ratio": 4.6,
-        "inbox_tasks_done": 200,
-        "inbox_tasks_total": 209,
-        "completion_rate": 0.957,
+        "commits": 1698,
+        "substantive_commits": 191,
+        "accepted_outputs": 358,
+        "churn_ratio": 4.7,
+        "inbox_tasks_done": 201,
+        "inbox_tasks_total": 214,
+        "completion_rate": 0.939,
         "monthly_usd": 9.09,
         "spend_window_usd": 2.12,
-        "outputs_per_usd": 169.26,
+        "outputs_per_usd": 168.79,
         "tokens_window": 10886964,
-        "outputs_per_1k_tokens": 0.033,
+        "outputs_per_1k_tokens": 0.0329,
         "cost_basis": "Google AI Pro (5 TB) promo ¥1,450/mo ($9.09 @ ECB 159.54, 2026-11-27) through 2027-01-25 then ¥2,900/mo ($18.18); Play order SOP.3305-4093-7136-28871 (2026-11-25); Antigravity agy seat live 2026-11-29 19:07 JST (review 2026-12-20). AI Studio free-tier keys remain $0 fallback.",
         "cost_source": "team/cfo/SUBSCRIPTION-DECISIONS-2026-11-29.md #4 + team/cfo/BURN-AUDIT-2026-11-30.md",
-        "proactive_self_picked": 4,
-        "proactive_done": 4
+        "proactive_self_picked": 0,
+        "proactive_done": 0
       },
       {
         "agent": "OpenCode",
         "group": "opencode",
         "window_days": 7,
-        "commits": 191,
+        "commits": 229,
         "substantive_commits": 14,
         "accepted_outputs": 25,
-        "churn_ratio": 7.6,
-        "inbox_tasks_done": 62,
-        "inbox_tasks_total": 90,
-        "completion_rate": 0.689,
+        "churn_ratio": 9.2,
+        "inbox_tasks_done": 65,
+        "inbox_tasks_total": 131,
+        "completion_rate": 0.496,
         "monthly_usd": 0.0,
         "spend_window_usd": 0.0,
         "outputs_per_usd": "free",
@@ -910,13 +910,13 @@
         "agent": "Command Code",
         "group": "commandcode",
         "window_days": 7,
-        "commits": 1154,
+        "commits": 1195,
         "substantive_commits": 327,
         "accepted_outputs": 1369,
-        "churn_ratio": 0.8,
+        "churn_ratio": 0.9,
         "inbox_tasks_done": 383,
-        "inbox_tasks_total": 511,
-        "completion_rate": 0.75,
+        "inbox_tasks_total": 519,
+        "completion_rate": 0.738,
         "monthly_usd": 10.78,
         "spend_window_usd": 2.52,
         "outputs_per_usd": 544.26,
@@ -924,23 +924,23 @@
         "outputs_per_1k_tokens": 0.0009,
         "cost_basis": "GOAT plan (KEEP this cycle; re-review 2026-12-13 before 12/20 auto-renew per SUBSCRIPTION-DECISIONS-2026-11-29.md)",
         "cost_source": "team/COSTS.md + team/cfo/BURN-AUDIT-2026-11-30.md",
-        "proactive_self_picked": 5,
-        "proactive_done": 5
+        "proactive_self_picked": 0,
+        "proactive_done": 0
       },
       {
         "agent": "ChatGPT Plus",
         "group": "chatgpt",
         "window_days": 7,
-        "commits": 3,
-        "substantive_commits": 2,
-        "accepted_outputs": 3,
+        "commits": 2,
+        "substantive_commits": 1,
+        "accepted_outputs": 2,
         "churn_ratio": 1.0,
         "inbox_tasks_done": 0,
         "inbox_tasks_total": 11,
         "completion_rate": 0.0,
         "monthly_usd": 22.7,
         "spend_window_usd": 5.3,
-        "outputs_per_usd": 0.57,
+        "outputs_per_usd": 0.38,
         "tokens_window": null,
         "outputs_per_1k_tokens": null,
         "cost_basis": "ChatGPT Plus; MUFG ¥3,617 on 2026-11-25 09:06 JST (OPENAI *CHATGPT SUBSCR). USD $22.70 at ECB reference rate 159.32 (2026-11-25, Frankfurter). No Pro ¥30,000 debit in November. Owner confirmed Plus 2026-11-29 22:18 JST (t4489u). Codex is not kept as an active agent: DEAD in WORKER-LIVENESS since 2026-11-24 and not shown to run on Plus.",
@@ -952,13 +952,13 @@
         "agent": "Devin",
         "group": "devin",
         "window_days": 7,
-        "commits": 65,
+        "commits": 80,
         "substantive_commits": 15,
         "accepted_outputs": 23,
-        "churn_ratio": 2.8,
-        "inbox_tasks_done": 118,
-        "inbox_tasks_total": 174,
-        "completion_rate": 0.678,
+        "churn_ratio": 3.5,
+        "inbox_tasks_done": 126,
+        "inbox_tasks_total": 181,
+        "completion_rate": 0.696,
         "monthly_usd": null,
         "spend_window_usd": null,
         "outputs_per_usd": null,
@@ -973,13 +973,13 @@
         "agent": "Muse",
         "group": "muse",
         "window_days": 7,
-        "commits": 634,
-        "substantive_commits": 193,
-        "accepted_outputs": 261,
-        "churn_ratio": 2.4,
-        "inbox_tasks_done": 26,
-        "inbox_tasks_total": 42,
-        "completion_rate": 0.619,
+        "commits": 506,
+        "substantive_commits": 128,
+        "accepted_outputs": 159,
+        "churn_ratio": 3.2,
+        "inbox_tasks_done": 27,
+        "inbox_tasks_total": 51,
+        "completion_rate": 0.529,
         "monthly_usd": null,
         "spend_window_usd": null,
         "outputs_per_usd": null,
@@ -994,12 +994,12 @@
         "agent": "X Operator",
         "group": "grok",
         "window_days": 7,
-        "commits": 243,
-        "substantive_commits": 106,
-        "accepted_outputs": 128,
-        "churn_ratio": 1.9,
+        "commits": 290,
+        "substantive_commits": 129,
+        "accepted_outputs": 145,
+        "churn_ratio": 2.0,
         "inbox_tasks_done": 0,
-        "inbox_tasks_total": 69,
+        "inbox_tasks_total": 71,
         "completion_rate": 0.0,
         "monthly_usd": null,
         "spend_window_usd": null,
@@ -1015,10 +1015,10 @@
         "agent": "参謀",
         "group": "grok",
         "window_days": 7,
-        "commits": 1914,
-        "substantive_commits": 1251,
-        "accepted_outputs": 5305,
-        "churn_ratio": 0.4,
+        "commits": 2143,
+        "substantive_commits": 1384,
+        "accepted_outputs": 19901,
+        "churn_ratio": 0.1,
         "inbox_tasks_done": 4,
         "inbox_tasks_total": 18,
         "completion_rate": 0.222,
@@ -1036,9 +1036,9 @@
         "agent": "Other Grok bots",
         "group": "grok",
         "window_days": 7,
-        "commits": 345,
-        "substantive_commits": 281,
-        "accepted_outputs": 354,
+        "commits": 312,
+        "substantive_commits": 254,
+        "accepted_outputs": 327,
         "churn_ratio": 1.0,
         "inbox_tasks_done": 0,
         "inbox_tasks_total": 0,
@@ -1060,10 +1060,10 @@
         "参謀",
         "Other Grok bots"
       ],
-      "accepted_outputs": 5787,
+      "accepted_outputs": 20373,
       "monthly_usd": 113.49,
       "spend_window_usd": 26.48,
-      "outputs_per_usd": 218.53
+      "outputs_per_usd": 769.34
     },
     "company_roi": {
       "monthly_revenue_usd": 48.35,
