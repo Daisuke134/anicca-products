@@ -21,6 +21,7 @@ struct ChatView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     bubble(L10n.t("はじめまして、\(state.name)! わたしがアニッチャだよ。ここがホーム。話したいときは、いつでもここに来てね",
                                   "Hi \(state.name)! I am Anicca. This is home. Come talk here anytime"))
+                        .accessibilityIdentifier("v13-chat-first-message")
 
                     VStack(alignment: .leading, spacing: 4) {
                         Text(L10n.t("今日のひとこと", "Word of the day")).font(.caption).opacity(0.8)
@@ -57,6 +58,7 @@ struct ChatView: View {
                     .background(Theme.card)
                     .clipShape(RoundedRectangle(cornerRadius: 20))
                     .shadow(color: .black.opacity(0.06), radius: 4, y: 2)
+                    .accessibilityIdentifier("v13-chat-input")
                 Button { draft = "" } label: {
                     Image(systemName: "arrow.up")
                         .font(.body.bold())
