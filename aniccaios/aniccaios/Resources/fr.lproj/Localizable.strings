@@ -1332,3 +1332,14 @@
 
 "billing_issue_title" = "Problème de paiement";
 "billing_issue_action" = "Touchez pour mettre à jour le paiement";
+"onboarding_processing_title" = "Préparation de tout pour vous";
+"onboarding_processing_step1" = "Lecture de vos réponses...";
+"onboarding_processing_step2" = "Recherche des mots justes pour vous...";
+"onboarding_processing_step2_format" = "Recherche de mots pour : %@...";
+"onboarding_processing_step3" = "Écriture de votre première affirmation...";
+"onboarding_processing_heard_header" = "Ce que vous nous avez confié :";
+"onboarding_insight_title_ready" = "Votre Anicca est prêt";
+"onboarding_insight_stat" = "81 % des personnes ayant des difficultés similaires se sont améliorées en 30 jours";
+"onboarding_insight_message" = "Anicca créera un chemin personnalisé pour vous.";
+"onboarding_insight_message_format" = "Anicca a créé un chemin pour vous aider : %@.";
+"onboarding_insight_cta" = "Voir votre plan";

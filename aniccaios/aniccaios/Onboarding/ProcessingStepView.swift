@@ -4,18 +4,33 @@ import SwiftUI
 /// Source: Smashing Magazine (Nick Babich) — "start the progressive animation slower
 /// and allow it to move faster as it approaches the end. This way, you give users
 /// a rapid sense of completion time."
+///
+/// Building bridge (issue anicca-products#1008): the "build moment" echoes the user's
+/// own answers back as they are worked on. Phase texts are our-noun and answer-
+/// interpolated, and the echo card checks off goal + struggles one by one, matching
+/// the winner pattern (Flo / Lose Weight) documented in anicca-ops
+/// `files/twin-onboarding-winner-patterns-2026-12-04.md`.
 struct ProcessingStepView: View {
     let next: () -> Void
     @EnvironmentObject var appState: AppState
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var displayPercent: Int = 0
     @State private var stepIndex = 0
+    @State private var visibleEchoRows = 0
 
-    private let steps = [
-        "onboarding_processing_step1",
-        "onboarding_processing_step2",
-        "onboarding_processing_step3"
-    ]
+    private var stepKeys: [String] {
+        ["onboarding_processing_step1", "onboarding_processing_step2", "onboarding_processing_step3"]
+    }
+
+    /// Phase 2 names the user's top struggle when we have one ("Finding words for
+    /// your Anxiety..."), so the build reads as working on THEIR answers.
+    private func stepText(_ index: Int) -> String {
+        if index == 1, let top = struggles.first {
+            return String(format: String(localized: "onboarding_processing_step2_format"), top)
+        }
+        return String(localized: String.LocalizationValue(stepKeys[index]))
+    }
 
     /// Non-linear keyframes: (targetPercent, durationToReach)
     /// Slow start → medium middle → fast finish
@@ -34,6 +49,17 @@ struct ProcessingStepView: View {
         }
     }
 
+    private var goal: String? {
+        appState.userProfile.goals.first.map {
+            NSLocalizedString("goal_\($0)", comment: "onboarding goal display name")
+        }
+    }
+
+    /// Echo rows: the goal first, then struggles, so the card mirrors the quiz order.
+    private var echoRows: [String] {
+        (goal.map { [$0] } ?? []) + struggles
+    }
+
     var body: some View {
         VStack(spacing: 24) {
             Spacer()
@@ -43,6 +69,7 @@ struct ProcessingStepView: View {
                 .font(.system(size: 44, weight: .bold, design: .rounded))
                 .foregroundStyle(AppTheme.Colors.label)
                 .monospacedDigit()
+                .accessibilityLabel(Text("\(displayPercent) percent"))
 
             // Title
             Text(String(localized: "onboarding_processing_title"))
@@ -67,27 +94,29 @@ struct ProcessingStepView: View {
             .padding(.horizontal, 40)
 
             // Step text
-            Text(String(localized: String.LocalizationValue(steps[stepIndex])))
+            Text(stepText(stepIndex))
                 .font(.system(size: 16))
                 .foregroundStyle(.secondary)
                 .animation(.easeInOut(duration: 0.3), value: stepIndex)
 
-            // Struggles card
-            if !struggles.isEmpty {
+            // Echo card: what we heard, checked off one by one as the build proceeds
+            if !echoRows.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(String(localized: "onboarding_processing_struggles_header"))
+                    Text(String(localized: "onboarding_processing_heard_header"))
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(AppTheme.Colors.label)
 
-                    ForEach(struggles, id: \.self) { name in
+                    ForEach(Array(echoRows.enumerated()), id: \.offset) { index, name in
                         HStack(spacing: 8) {
-                            Circle()
-                                .fill(AppTheme.Colors.accent)
-                                .frame(width: 6, height: 6)
+                            Image(systemName: "checkmark.circle.fill")
+                                .font(.system(size: 14))
+                                .foregroundStyle(AppTheme.Colors.accent)
                             Text(name)
                                 .font(.system(size: 14))
                                 .foregroundStyle(.secondary)
                         }
+                        .opacity(visibleEchoRows > index ? 1 : 0)
+                        .offset(x: visibleEchoRows > index ? 0 : -8)
                     }
                 }
                 .padding(16)
@@ -108,6 +137,15 @@ struct ProcessingStepView: View {
     /// Drives the percent counter through keyframes using chained DispatchQueue delays.
     /// Each keyframe interpolates 1% at a time within its duration for smooth counting.
     private func startAnimation() {
+        // Reduce Motion: keep the sequence truthful but short, no counting.
+        if reduceMotion {
+            displayPercent = 100
+            stepIndex = stepKeys.count - 1
+            visibleEchoRows = echoRows.count
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { next() }
+            return
+        }
+
         var cumulativeDelay: Double = 0
         var previousPercent = 0
 
@@ -133,6 +171,15 @@ struct ProcessingStepView: View {
 
             cumulativeDelay += keyframe.duration
             previousPercent = endPercent
+        }
+
+        // Echo rows check in one by one alongside the counter.
+        for row in 0..<echoRows.count {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6 + 0.45 * Double(row)) {
+                withAnimation(.easeOut(duration: 0.25)) {
+                    visibleEchoRows = row + 1
+                }
+            }
         }
 
         // Total animation = sum of keyframe durations (~4.2s) + small buffer

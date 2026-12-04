@@ -1373,7 +1373,8 @@
 "onboarding_depth_weekly" = "週に1回";
 "onboarding_depth_occasionally" = "たまに";
 "onboarding_insight_title" = "あなたの回答に基づいて";
-"onboarding_insight_stat" = "同じ悩みを持つ81%の人が\n30日以内に改善しました";
+"onboarding_insight_stat" = "同じ悩みを持つ81%の人が
+30日以内に改善しました";
 "onboarding_insight_message" = "アニッチャがあなた専用の道を作ります。";
 "onboarding_insight_cta" = "あなたのプランを見る";
 "onboarding_valueprop_title" = "あなたの7日間の旅";
@@ -1442,10 +1443,11 @@
 "paywall_b_retry" = "プランを再読み込み";
 
 // MARK: - Onboarding New 3 Screens (1.8.3)
-"onboarding_processing_title" = "あなた専用のプランを\n準備しています";
-"onboarding_processing_step1" = "悩みを分析中...";
-"onboarding_processing_step2" = "プランを構築中...";
-"onboarding_processing_step3" = "最終調整中...";
+"onboarding_processing_title" = "あなた専用のプランを
+準備しています";
+"onboarding_processing_step1" = "あなたの回答を読み取っています...";
+"onboarding_processing_step2" = "あなたに合う言葉を探しています...";
+"onboarding_processing_step3" = "はじめてのアファメーションを書いています...";
 "onboarding_processing_struggles_header" = "あなたの悩み:";
 "onboarding_demo_title" = "最初の声かけを体験しましょう";
 "onboarding_demo_footer" = "これが毎日届くあなただけの言葉です。";
@@ -2714,3 +2716,7 @@
 
 "billing_issue_title" = "お支払いに問題があります";
 "billing_issue_action" = "タップしてお支払い方法を更新";
+"onboarding_processing_step2_format" = "「%@」に寄り添う言葉を探しています...";
+"onboarding_processing_heard_header" = "聞かせてくれたこと:";
+"onboarding_insight_title_ready" = "あなたのアニッチャができました";
+"onboarding_insight_message_format" = "「%@」を叶える道ができました。";
