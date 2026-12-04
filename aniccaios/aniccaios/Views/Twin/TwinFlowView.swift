@@ -213,5 +213,5 @@ struct TwinFlowView: View {
 
 #Preview {
     TwinFlowView(onFinish: {})
-        .environmentObject(AppState())
+        .environmentObject(AppState.shared)
 }
