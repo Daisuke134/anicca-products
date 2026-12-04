@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-04 12:40 JST",
+ "built_at": "2026-12-04 12:42 JST",
  "right_now": [
   {
    "agent": "参謀",
@@ -16,7 +16,7 @@
    "source": "health",
    "task": "FAILURE",
    "blocked": true,
-   "age_hours": 657.3,
+   "age_hours": 657.4,
    "stale": true
   },
   {
@@ -25,7 +25,7 @@
    "source": "LOOPS.md",
    "task": "loop #7 毎日の支出・入金チェック（全口座・全カード・全サブスク）",
    "blocked": true,
-   "age_hours": 835.2,
+   "age_hours": 835.3,
    "stale": true
   },
   {
@@ -891,7 +891,7 @@
    "er_7d": "51.0/4828=1.1%",
    "avg_views_last5": 4366,
    "last_post": "2026-11-29T12:00",
-   "winner": "未取得"
+   "winner": "https://www.tiktok.com/@kairyu699"
   },
   {
    "platform": "TikTok",
@@ -904,7 +904,7 @@
    "er_7d": "71.0/3173=2.2%",
    "avg_views_last5": 214,
    "last_post": "未取得",
-   "winner": "未取得"
+   "winner": "https://www.tiktok.com/@dreamlifecode"
   },
   {
    "platform": "X",
@@ -917,7 +917,7 @@
    "er_7d": "0/38340=0.0%",
    "avg_views_last5": 138,
    "last_post": "2026-12-04 09:32",
-   "winner": "未取得"
+   "winner": "https://x.com/marclou"
   },
   {
    "platform": "Instagram",
@@ -943,7 +943,7 @@
    "er_7d": "48.0/3163=1.5%",
    "avg_views_last5": 613,
    "last_post": "2026-12-02T13:45",
-   "winner": "未取得"
+   "winner": "https://www.tiktok.com/@tsubaki.reading"
   },
   {
    "platform": "Instagram",
@@ -956,7 +956,7 @@
    "er_7d": "0/2=0.0%",
    "avg_views_last5": "未取得",
    "last_post": "未取得",
-   "winner": "未取得"
+   "winner": "https://www.instagram.com/frequency_mastery/"
   },
   {
    "platform": "TikTok",
@@ -969,7 +969,7 @@
    "er_7d": "124.0/7515=1.7%",
    "avg_views_last5": 1117,
    "last_post": "未取得",
-   "winner": "未取得"
+   "winner": "https://www.tiktok.com/@tsubaki.reading"
   },
   {
    "platform": "TikTok",
@@ -982,7 +982,7 @@
    "er_7d": "77.0/7138=1.1%",
    "avg_views_last5": 202,
    "last_post": "2026-12-03T04:00",
-   "winner": "未取得"
+   "winner": "https://www.tiktok.com/@yuusan_juusyoku"
   },
   {
    "platform": "linkedin",
@@ -1008,7 +1008,7 @@
    "er_7d": "未取得",
    "avg_views_last5": "未取得",
    "last_post": "未取得",
-   "winner": "未取得"
+   "winner": "https://www.tiktok.com/@yuusan_juusyoku"
   },
   {
    "platform": "Instagram",
@@ -1021,7 +1021,7 @@
    "er_7d": "0/51=0.0%",
    "avg_views_last5": "未取得",
    "last_post": "未取得",
-   "winner": "未取得"
+   "winner": "https://www.instagram.com/selflovejp/"
   },
   {
    "platform": "Instagram",
@@ -1034,7 +1034,7 @@
    "er_7d": "未取得",
    "avg_views_last5": "未取得",
    "last_post": "未取得",
-   "winner": "未取得"
+   "winner": "https://www.instagram.com/selflovejp/"
   },
   {
    "platform": "Instagram",
@@ -1047,7 +1047,7 @@
    "er_7d": "未取得",
    "avg_views_last5": 1,
    "last_post": "未取得",
-   "winner": "未取得"
+   "winner": "https://www.tiktok.com/@yuusan_juusyoku"
   },
   {
    "platform": "Instagram",
@@ -1060,7 +1060,7 @@
    "er_7d": "0/77=0.0%",
    "avg_views_last5": 10,
    "last_post": "未取得",
-   "winner": "未取得"
+   "winner": "https://www.instagram.com/mingsanhealing/"
   },
   {
    "platform": "Instagram",
@@ -1073,7 +1073,7 @@
    "er_7d": "未取得",
    "avg_views_last5": "未取得",
    "last_post": "未取得",
-   "winner": "未取得"
+   "winner": "https://www.instagram.com/selflovejp/"
   },
   {
    "platform": "Instagram",
@@ -1086,7 +1086,7 @@
    "er_7d": "0/2=0.0%",
    "avg_views_last5": "未取得",
    "last_post": "未取得",
-   "winner": "未取得"
+   "winner": "https://www.instagram.com/frequency_mastery/"
   },
   {
    "platform": "Instagram",
@@ -1099,7 +1099,7 @@
    "er_7d": "未取得",
    "avg_views_last5": "未取得",
    "last_post": "未取得",
-   "winner": "未取得"
+   "winner": "https://www.instagram.com/selflovejp/"
   },
   {
    "platform": "X",
@@ -1112,7 +1112,7 @@
    "er_7d": "未取得",
    "avg_views_last5": 5,
    "last_post": "2026-11-17 18:07",
-   "winner": "未取得"
+   "winner": "https://x.com/godofprompt"
   },
   {
    "platform": "linkedin-page",
@@ -1138,7 +1138,7 @@
    "er_7d": "0/9=0.0%",
    "avg_views_last5": "未取得",
    "last_post": "2026-12-02T03:45",
-   "winner": "未取得"
+   "winner": "https://www.tiktok.com/@yuusan_juusyoku"
   },
   {
    "platform": "TikTok",
@@ -1151,7 +1151,7 @@
    "er_7d": "436.0/3083=14.1%",
    "avg_views_last5": 192,
    "last_post": "未取得",
-   "winner": "未取得"
+   "winner": "https://www.tiktok.com/@buddhamotivation1mu"
   },
   {
    "platform": "tiktok-business",
@@ -1190,7 +1190,7 @@
    "er_7d": "194.0/4303=4.5%",
    "avg_views_last5": 282,
    "last_post": "2026-11-30T03:30",
-   "winner": "未取得"
+   "winner": "https://www.tiktok.com/@dreamlifecode"
   },
   {
    "platform": "TikTok",
@@ -1203,7 +1203,7 @@
    "er_7d": "35.0/1947=1.8%",
    "avg_views_last5": 181,
    "last_post": "2026-12-02T03:30",
-   "winner": "未取得"
+   "winner": "https://www.tiktok.com/@kairyu699"
   },
   {
    "platform": "TikTok",
@@ -1216,7 +1216,7 @@
    "er_7d": "71.0/9212=0.8%",
    "avg_views_last5": 0,
    "last_post": "未取得",
-   "winner": "未取得"
+   "winner": "https://www.tiktok.com/@yuusan_juusyoku"
   },
   {
    "platform": "TikTok",
@@ -1229,7 +1229,7 @@
    "er_7d": "428.0/14553=2.9%",
    "avg_views_last5": 949,
    "last_post": "未取得",
-   "winner": "未取得"
+   "winner": "https://www.tiktok.com/@tsubaki.reading"
   },
   {
    "platform": "TikTok",
@@ -1242,7 +1242,7 @@
    "er_7d": "260.0/7494=3.5%",
    "avg_views_last5": 214,
    "last_post": "2026-12-01T21:29",
-   "winner": "未取得"
+   "winner": "https://www.tiktok.com/@dreamlifecode"
   },
   {
    "platform": "TikTok",
@@ -1255,7 +1255,7 @@
    "er_7d": "102.0/7732=1.3%",
    "avg_views_last5": 964,
    "last_post": "2026-11-30T03:30",
-   "winner": "未取得"
+   "winner": "https://www.tiktok.com/@tsubaki.reading"
   },
   {
    "platform": "X",
@@ -1281,7 +1281,7 @@
    "er_7d": "未取得",
    "avg_views_last5": "未取得",
    "last_post": "2026-11-11T15:13",
-   "winner": "未取得"
+   "winner": "https://bsky.app/profile/luigiaffirmations.bsky.social"
   },
   {
    "platform": "Bluesky",
@@ -1294,7 +1294,7 @@
    "er_7d": "未取得",
    "avg_views_last5": "未取得",
    "last_post": "2026-11-11T23:00",
-   "winner": "未取得"
+   "winner": "https://bsky.app/profile/luigiaffirmations.bsky.social"
   },
   {
    "platform": "Bluesky",
@@ -1307,7 +1307,7 @@
    "er_7d": "未取得",
    "avg_views_last5": "未取得",
    "last_post": "2026-10-31T16:01",
-   "winner": "未取得"
+   "winner": "https://bsky.app/profile/daikore.bsky.social"
   },
   {
    "platform": "Bluesky",
@@ -1320,7 +1320,7 @@
    "er_7d": "未取得",
    "avg_views_last5": "未取得",
    "last_post": "2026-11-10T21:24",
-   "winner": "未取得"
+   "winner": "https://bsky.app/profile/productivitydir.bsky.social"
   },
   {
    "platform": "Mastodon",
@@ -1385,7 +1385,7 @@
    "er_7d": "未取得",
    "avg_views_last5": "未取得",
    "last_post": "未取得",
-   "winner": "未取得"
+   "winner": "https://www.tiktok.com/@yuusan_juusyoku"
   },
   {
    "platform": "Substack",
@@ -1476,7 +1476,7 @@
    "er_7d": "未取得",
    "avg_views_last5": "未取得",
    "last_post": "2026-11-06T18:30",
-   "winner": "未取得"
+   "winner": "https://bsky.app/profile/luigiaffirmations.bsky.social"
   },
   {
    "platform": "Threads",
@@ -1489,7 +1489,7 @@
    "er_7d": "未取得",
    "avg_views_last5": "未取得",
    "last_post": "未取得",
-   "winner": "未取得"
+   "winner": "https://www.instagram.com/frequency_mastery/"
   },
   {
    "platform": "Threads",
@@ -1513,8 +1513,1152 @@
    "posts_7d": 0,
    "views_7d": "未取得",
    "er_7d": "未取得",
-   "avg_views_last5": "未取得",
+   "avg_views_last5": 0,
    "last_post": "2026-10-27 08:2x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "nostr",
+   "account": "anicca npub1jtay",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-10-26 17:3x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "telegraph",
+   "account": "Daisuke Narita",
+   "poster": "Muse（本物、自分のサブスク）",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": 0,
+   "last_post": "2026-10-26 15:3x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "bluesky",
+   "account": "bluesky_lm",
+   "poster": "参謀",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-01 01:01",
+   "winner": "未取得"
+  },
+  {
+   "platform": "bluesky",
+   "account": "bluesky_anicca",
+   "poster": "Anicca Marketer",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-11 23:00",
+   "winner": "未取得"
+  },
+  {
+   "platform": "devto",
+   "account": "aniccaapp",
+   "poster": "Anicca Marketer",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-01 00:3x",
+   "winner": "https://bsky.app/profile/luigiaffirmations.bsky.social"
+  },
+  {
+   "platform": "mastodon",
+   "account": "mastodon_anicca",
+   "poster": "Anicca Marketer",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-30 07:00",
+   "winner": "未取得"
+  },
+  {
+   "platform": "bluesky",
+   "account": "bluesky_anicca_en",
+   "poster": "Anicca Marketer",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-01 01:01",
+   "winner": "未取得"
+  },
+  {
+   "platform": "mastodon",
+   "account": "mastodon_anicca_en",
+   "poster": "Anicca Marketer",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-01 03:54",
+   "winner": "未取得"
+  },
+  {
+   "platform": "bluesky",
+   "account": "bluesky_lm_en",
+   "poster": "参謀",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-07 03:22",
+   "winner": "未取得"
+  },
+  {
+   "platform": "bluesky",
+   "account": "lifemanager-jp",
+   "poster": "参謀",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-10-26 16:2x",
+   "winner": "https://bsky.app/profile/daikore.bsky.social"
+  },
+  {
+   "platform": "bluesky",
+   "account": "anicca-affirm",
+   "poster": "参謀（[num]:36 JST t4385u。Codex D",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-10-26 16:2x",
+   "winner": "https://bsky.app/profile/luigiaffirmations.bsky.social"
+  },
+  {
+   "platform": "mastodon",
+   "account": "mastodon_lm",
+   "poster": "参謀",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-01 01:01",
+   "winner": "未取得"
+  },
+  {
+   "platform": "nostr",
+   "account": "npub1jtay3qxp",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-10-27 03:3x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "tiktok",
+   "account": "@aniccaaffirmation (Postiz Affirmation G",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": 219,
+   "last_post": "2026-10-27 12:30",
+   "winner": "未取得"
+  },
+  {
+   "platform": "bluesky",
+   "account": "bluesky_lm (lifemanager-jp)",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-10-27 08:24",
+   "winner": "未取得"
+  },
+  {
+   "platform": "bluesky",
+   "account": "bluesky_anicca_en (aniccaapp)",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-10-27 08:26",
+   "winner": "未取得"
+  },
+  {
+   "platform": "nostr",
+   "account": "anicca",
+   "poster": "OpenCode（[num]:20 JST t4384u。M",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-11 09:3x",
+   "winner": "https://bsky.app/profile/luigiaffirmations.bsky.social"
+  },
+  {
+   "platform": "note",
+   "account": "saqwd",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-07 02:48",
+   "winner": "未取得"
+  },
+  {
+   "platform": "linkedin",
+   "account": "Daisuke Narita",
+   "poster": "Muse（本物、自分のサブスク）",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-07 03:28",
+   "winner": "未取得"
+  },
+  {
+   "platform": "directory",
+   "account": "junkstartups",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-07 03:3x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "tiktok+ig",
+   "account": "obou_anicca/obou.anicca",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-09 15:05",
+   "winner": "未取得"
+  },
+  {
+   "platform": "bluesky",
+   "account": "lm_en",
+   "poster": "参謀",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-11 06:24",
+   "winner": "未取得"
+  },
+  {
+   "platform": "nostr",
+   "account": "anicca_npub",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-11 12:3x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "diceai0",
+   "account": "x",
+   "poster": "参謀（[num]:36 JST t4385u。Codex D",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-14 00:37",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "anicca",
+   "account": "tumblr",
+   "poster": "Anicca Marketer",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-12 02:20",
+   "winner": "https://www.ignipotent.com/tagged/affirmations"
+  },
+  {
+   "platform": "dailyanicca",
+   "account": "tumblr",
+   "poster": "Anicca Marketer",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-14 02:14",
+   "winner": "https://www.ignipotent.com/tagged/affirmations"
+  },
+  {
+   "platform": "@diceai0",
+   "account": "reply-back",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-16 00:43",
+   "winner": "未取得"
+  },
+  {
+   "platform": "2122104566015488013",
+   "account": "https://x.com/diceai0/status/[num]",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-16",
+   "winner": "未取得"
+  },
+  {
+   "platform": "2122135333156298850",
+   "account": "https://x.com/diceai0/status/[num]",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-16",
+   "winner": "未取得"
+  },
+  {
+   "platform": "2122183572454883736",
+   "account": "https://x.com/diceai0/status/[num]",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-16",
+   "winner": "未取得"
+  },
+  {
+   "platform": "diceai0",
+   "account": "quote-en",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-27 23:06",
+   "winner": "未取得"
+  },
+  {
+   "platform": "diceai0",
+   "account": "reply-en",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-27 23:06",
+   "winner": "未取得"
+  },
+  {
+   "platform": "diceai0",
+   "account": "day-series-en",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-28 01:10",
+   "winner": "未取得"
+  },
+  {
+   "platform": "08:13",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-28",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "12:16",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-28",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "17:15",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-28",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "17:14",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-28",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "17:17",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-28",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "18:16",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-28",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "18:15",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-28",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "@diceai0",
+   "account": "reply",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-28 20:17",
+   "winner": "未取得"
+  },
+  {
+   "platform": "@diceai0",
+   "account": "quote",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-29 11:19",
+   "winner": "未取得"
+  },
+  {
+   "platform": "@diceai0",
+   "account": "connect_ja",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-29 08:13",
+   "winner": "未取得"
+  },
+  {
+   "platform": "@diceai0",
+   "account": "self_reply_link",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-28 19:15",
+   "winner": "未取得"
+  },
+  {
+   "platform": "@diceai0",
+   "account": "reply_back",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-28 20:17",
+   "winner": "未取得"
+  },
+  {
+   "platform": "@diceai0",
+   "account": "original_ja",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-28 20:17",
+   "winner": "未取得"
+  },
+  {
+   "platform": "@diceai0",
+   "account": "connect_en",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-29 01:13",
+   "winner": "未取得"
+  },
+  {
+   "platform": "@diceai0",
+   "account": "day-series",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-29 09:15",
+   "winner": "未取得"
+  },
+  {
+   "platform": "@diceai0",
+   "account": "original-ja",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-29 11:20",
+   "winner": "未取得"
+  },
+  {
+   "platform": "12:17",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-29",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "13:08",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-29",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "14:13",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-29",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "14:12",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-29",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "15:12",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-29",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "16:08",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-29",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "16:10",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-29",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "17:10",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-29",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "17:12",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-29",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "11:08",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-11-30",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "original",
+   "account": "JA connect AM 1842 followers",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-01 08:2x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "original",
+   "account": "Day 21 EN managerbench shipped block",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-01 09:1x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "quote",
+   "account": "JA subtitle gap quote",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-01 10:1x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "quote",
+   "account": "EN taps vs views quote",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-01 10:1x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "original",
+   "account": "SHIP-LOG EN #1 simulator v0.2",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-01 11:1x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "original",
+   "account": "Q-P1 JA J-StarX selected + $2",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-01 12:2x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "quote",
+   "account": "JA failure-in-public quote (simulator v0",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-01 12:1x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "quote",
+   "account": "JA honest 30-day revenue quote",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-01 13:1x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "quote",
+   "account": "EN small-numbers quote",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-01 13:1x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "quote",
+   "account": "JA store page 4731/18/0 quote",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-01 14:2x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "quote",
+   "account": "EN dead tap counter quote",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-01 14:2x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "original",
+   "account": "JA connect PM 303 users 4 paid",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-01 19:16",
+   "winner": "未取得"
+  },
+  {
+   "platform": "original",
+   "account": "EN connect 1875 followers 155 to 3",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-01 20:2x",
+   "winner": "未取得"
+  },
+  {
+   "platform": "@diceai0",
+   "account": "x",
+   "poster": "参謀（[num]:36 JST t4385u。Codex D",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-01 23:25",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "11:10",
+   "account": "diceai0",
+   "poster": "X Operator だけ（[num]:5x。ほかのボットは",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-02",
+   "winner": "https://x.com/marclou"
+  },
+  {
+   "platform": "original",
+   "account": "JA connect PM Day 22 1897 followers",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-02 19:22",
+   "winner": "未取得"
+  },
+  {
+   "platform": "quote",
+   "account": "QT ssssstaro2 pre-registration 4731/18/0",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-02 19:21",
+   "winner": "未取得"
+  },
+  {
+   "platform": "original",
+   "account": "EN connect Day 22 1897 followers 6 apps",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-02 20:33",
+   "winner": "未取得"
+  },
+  {
+   "platform": "quote",
+   "account": "QT StefMichalak ads 0 sales 4731/18/0",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-02 20:26",
+   "winner": "未取得"
+  },
+  {
+   "platform": "original",
+   "account": "JA connect AM 1886 followers",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-02 08:22",
+   "winner": "未取得"
+  },
+  {
+   "platform": "original",
+   "account": "Day 22 EN 1887 followers",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-02 09:22",
+   "winner": "未取得"
+  },
+  {
+   "platform": "quote",
+   "account": "QT masaakiotadev 155 views 3 installs",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-02 10:29",
+   "winner": "未取得"
+  },
+  {
+   "platform": "original",
+   "account": "JA useful dead dashboard 18 for 90",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-02 12:17",
+   "winner": "未取得"
+  },
+  {
+   "platform": "quote",
+   "account": "QT LoganTGott language split 472 vs 177",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-02 14:23",
+   "winner": "未取得"
+  },
+  {
+   "platform": "quote",
+   "account": "QT TTrimoreau no waitlist 12 downloads",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-02 15:24",
+   "winner": "未取得"
+  },
+  {
+   "platform": "original",
+   "account": "JA demo video 7s screen poyo",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-02 17:13",
+   "winner": "未取得"
+  },
+  {
+   "platform": "quote",
+   "account": "QT DanielSmidstrup 384 search 10 taps",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-02 21:29",
+   "winner": "未取得"
+  },
+  {
+   "platform": "original",
+   "account": "EN solo dev dead dashboard 18 for 90",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-02 22:42",
+   "winner": "未取得"
+  },
+  {
+   "platform": "quote",
+   "account": "QT TheMaran stop posting 2.5d -11 follow",
+   "poster": "未取得",
+   "followers": "未取得",
+   "followers_7d": "未取得",
+   "posts_7d": "未取得",
+   "views_7d": "未取得",
+   "er_7d": "未取得",
+   "avg_views_last5": "未取得",
+   "last_post": "2026-12-02 23:35",
    "winner": "未取得"
   }
  ],
