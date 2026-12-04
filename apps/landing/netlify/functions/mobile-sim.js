@@ -15,7 +15,16 @@ const SIM_PAINS = ['stress', 'anxiety', 'sleep', 'self_doubt'];
 const SIM_FREQS = ['rarely', 'weekly', 'daily', 'many_times_daily'];
 const WINDOWS = new Set(['morning', 'midday', 'evening', 'late']);
 // Provisional approximation of iOS-only onboarding values onto engine values (revisit when sim-v11 lands).
-const DESIRED_APPROX = { self_love: 'confidence', letting_go: 'calm' };
+const DESIRED_APPROX = {
+  self_love: 'confidence', letting_go: 'calm',
+  // iOS onboarding goals (GoalStepView). Provisional mapping, confirm with the founder.
+  break_habit: 'focus', build_discipline: 'focus', reduce_anxiety: 'calm', sleep_better: 'calm', focus_more: 'focus', feel_peace: 'calm',
+  // iOS onboarding "ideals" (who do you want to become) mapped to the nearest engine state. Provisional.
+  kind: 'calm', mindful: 'calm', grateful: 'calm', patient: 'calm', altruistic: 'calm', open: 'calm', optimistic: 'calm',
+  confident: 'confidence', courageous: 'confidence', brave: 'confidence', resilient: 'confidence', honest: 'confidence',
+  disciplined: 'focus', organized: 'focus', focused: 'focus', creative: 'focus',
+  early_riser: 'energy', runner: 'energy', healthy: 'energy',
+};
 const PAIN_APPROX = {
   procrastination: 'self_doubt', self_loathing: 'self_doubt', rumination: 'stress', anger: 'stress',
   staying_up_late: 'sleep', cant_wake_up: 'sleep',

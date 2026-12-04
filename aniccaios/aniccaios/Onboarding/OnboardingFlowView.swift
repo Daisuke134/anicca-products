@@ -81,7 +81,8 @@ struct OnboardingFlowView: View {
     /// Fail-silent by design (no UI, no retry, no logging of answers). The server hashes the id; the decision is not used yet.
     private func submitOnboardingSimulation() {
         let profile = appState.userProfile
-        guard let desired = profile.ideals.first, !profile.struggles.isEmpty, let frequency = profile.struggleFrequency else { return }
+        // Current onboarding sets goals (GoalStepView), not ideals; ideals stays as fallback for synced profiles.
+        guard let desired = profile.goals.first ?? profile.ideals.first, !profile.struggles.isEmpty, let frequency = profile.struggleFrequency else { return }
         let payload: [String: Any] = [
             "uid": appState.resolveDeviceId(),
             "desiredState": desired,
