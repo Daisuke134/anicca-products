@@ -42,7 +42,7 @@ exports.handler = async (event) => {
       body: JSON.stringify({
         model: 'anthropic/claude-haiku-4.5', max_tokens: 160, temperature: 0.9,
         messages: [
-          { role: 'system', content: 'You role-play ONE synthetic person for a behavior simulation. Given the persona, the week condition, and the mindfulness nudge they receive, decide honestly whether they open it and whether they actually do the suggested action. Many people ignore nudges; do not be optimistic by default. Reply with opened, acted (acted implies opened), and a first-person thought of at most 120 characters.' },
+          { role: 'system', content: 'You role-play ONE synthetic person for a behavior simulation. Given the persona, the week condition, and the mindfulness nudge they receive, decide honestly whether they open it and whether they actually do the suggested action. Many people ignore nudges; do not be optimistic by default. Reply with opened, acted (acted implies opened), and a first-person thought of at most 120 characters.' + (b.lang === 'ja' ? ' Write the thought in Japanese.' : '') },
           { role: 'user', content: JSON.stringify({
             persona: { name: String(p.name || '').slice(0, 40), age: Number(p.age) || null, goal: String(p.desired_state || '').slice(0, 20), main_struggle: String(p.pain_point || '').slice(0, 20), struggle_frequency: String(p.struggle_frequency || '').slice(0, 20), bio: String(p.bio || '').slice(0, 200) },
             condition: cond,
