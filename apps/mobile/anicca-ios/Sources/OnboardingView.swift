@@ -4,6 +4,8 @@ struct OnboardingView: View {
     @Environment(OnboardingState.self) private var state
 
     private var step: OnboardingStep { OnboardingConfig.steps[state.step] }
+    /// Maestro 用の安定した id。見た目は変えない。形式: v13-s<2桁の画面番号>-<役割>
+    private func axId(_ role: String) -> String { String(format: "v13-s%02d-%@", state.step, role) }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -60,9 +62,9 @@ struct OnboardingView: View {
                 .foregroundStyle(Theme.grey)
         case .account:
             VStack(spacing: 10) {
-                accountButton(L10n.t("Appleで続ける", "Continue with Apple"), primary: true)
-                accountButton(L10n.t("Googleで続ける", "Continue with Google"), primary: false)
-                accountButton(L10n.t("メールで続ける", "Continue with email"), primary: false)
+                accountButton(L10n.t("Appleで続ける", "Continue with Apple"), primary: true).accessibilityIdentifier(axId("account-apple"))
+                accountButton(L10n.t("Googleで続ける", "Continue with Google"), primary: false).accessibilityIdentifier(axId("account-google"))
+                accountButton(L10n.t("メールで続ける", "Continue with email"), primary: false).accessibilityIdentifier(axId("account-email"))
             }
             .padding(.horizontal, 24)
         case .input(let key, let placeholder, _):
@@ -74,6 +76,7 @@ struct OnboardingView: View {
                 .background(Theme.card)
                 .clipShape(RoundedRectangle(cornerRadius: 12))
                 .shadow(color: .black.opacity(0.06), radius: 4, y: 2)
+                .accessibilityIdentifier(axId("input"))
                 .padding(.horizontal, 24)
         case .choice(let key, let multi, _, let options):
             ChoiceChips(options: options,
@@ -121,10 +124,12 @@ struct OnboardingView: View {
                 nextButton(L10n.t("はじめる", "Get started"))
                 Button(L10n.t("ログイン", "I already have an account")) { state.advance() }
                     .font(.subheadline).foregroundStyle(Theme.grey)
+                    .accessibilityIdentifier(axId("skip"))
             }
         case .account:
             Button(L10n.t("あとで", "Skip for now")) { state.advance() }
                 .font(.subheadline).foregroundStyle(Theme.grey)
+                .accessibilityIdentifier(axId("skip"))
                 .padding(.bottom, 24)
         case .input(let key, _, let optional):
             nextButton(L10n.t("つぎへ", "Next"))
@@ -139,6 +144,7 @@ struct OnboardingView: View {
                 }
                 Button(L10n.t("あとで", "Maybe later")) { state.advance() }
                     .font(.subheadline).foregroundStyle(Theme.grey)
+                    .accessibilityIdentifier(axId("skip"))
             }
         case .paywall(let index):
             VStack(spacing: 10) {
@@ -149,6 +155,7 @@ struct OnboardingView: View {
                 }
                 Button(L10n.t("いまはスキップ", "Skip")) { state.advance() }
                     .font(.subheadline).foregroundStyle(Theme.grey)
+                    .accessibilityIdentifier(axId("skip"))
             }
         }
     }
@@ -163,6 +170,7 @@ struct OnboardingView: View {
                 .foregroundStyle(.white)
                 .clipShape(RoundedRectangle(cornerRadius: 28))
         }
+        .accessibilityIdentifier(axId("continue"))
         .padding(.horizontal, 20)
         .padding(.bottom, 24)
     }
