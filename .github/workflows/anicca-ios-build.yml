@@ -38,6 +38,7 @@ jobs:
 
       - name: Build (simulator, unsigned)
         run: |
+          set -o pipefail
           xcodebuild -project Anicca.xcodeproj -scheme Anicca \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
-            build CODE_SIGNING_ALLOWED=NO | tail -30
+            -destination 'generic/platform=iOS Simulator' \
+            build CODE_SIGNING_ALLOWED=NO 2>&1 | tail -40
