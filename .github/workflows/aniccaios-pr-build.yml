@@ -37,5 +37,5 @@ jobs:
             -project aniccaios.xcodeproj \
             -scheme aniccaios \
             -configuration Debug \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination 'platform=iOS Simulator,name=iPhone 17' \
             CODE_SIGNING_ALLOWED=NO
