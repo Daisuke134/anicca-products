@@ -2702,3 +2702,17 @@
 "onboarding_processing_heard_header" = "What we heard:";
 "onboarding_insight_title_ready" = "Your Anicca is ready";
 "onboarding_insight_message_format" = "Anicca created a path to help you %@.";
+
+// MARK: - Digital twin flow
+"twin_intro_title" = "Anicca is building your twin";
+"twin_intro_subtitle" = "Your twin tries interventions first. Only the one that works best reaches you.";
+"twin_intro_cta" = "Build my twin";
+"twin_working_title" = "Your twin is trying interventions";
+"twin_result_title" = "Your intervention is ready";
+"twin_result_arrives" = "Arrives around %@";
+"twin_result_nudges" = "%d nudge(s) a day";
+"twin_result_simnote" = "Picked by simulating how your twin responds.";
+"twin_result_cta" = "Got it";
+"twin_error_title" = "Your twin could not be reached";
+"twin_error_retry" = "Try again";
+"twin_error_skip" = "Skip";
