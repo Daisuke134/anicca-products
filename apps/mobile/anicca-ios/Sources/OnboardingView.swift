@@ -1,0 +1,225 @@
+import SwiftUI
+
+struct OnboardingView: View {
+    @Environment(OnboardingState.self) private var state
+
+    private var step: OnboardingStep { OnboardingConfig.steps[state.step] }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            header
+            Spacer()
+            mascot
+            Text(step.title)
+                .font(.title2.bold())
+                .multilineTextAlignment(.center)
+                .foregroundStyle(Theme.ink)
+                .padding(.horizontal, 24)
+            if !step.subtitle.isEmpty {
+                Text(step.subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.grey)
+                    .padding(.top, 6)
+            }
+            content
+                .padding(.top, 24)
+            Spacer()
+            footer
+        }
+    }
+
+    private var header: some View {
+        HStack {
+            ProgressView(value: Double(state.step), total: Double(OnboardingConfig.steps.count))
+                .tint(Theme.green)
+            Text("★ \(state.points)")
+                .font(.subheadline.bold())
+                .foregroundStyle(.orange)
+                .padding(.leading, 8)
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+    }
+
+    private var mascot: some View {
+        ZStack {
+            Circle().fill(Theme.green.opacity(0.15)).frame(width: 140, height: 140)
+            Image(step.mascot)
+                .resizable().scaledToFit().frame(height: 112)
+        }
+        .padding(.bottom, 16)
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch step.kind {
+        case .welcome:
+            Text(L10n.t("★★★★★\n「朝が楽になった」— 利用者の声", "★★★★★\n\"Mornings got easier\" - a user"))
+                .font(.footnote)
+                .multilineTextAlignment(.center)
+                .foregroundStyle(Theme.grey)
+        case .account:
+            VStack(spacing: 10) {
+                accountButton(L10n.t("Appleで続ける", "Continue with Apple"), primary: true)
+                accountButton(L10n.t("Googleで続ける", "Continue with Google"), primary: false)
+                accountButton(L10n.t("メールで続ける", "Continue with email"), primary: false)
+            }
+            .padding(.horizontal, 24)
+        case .input(let key, let placeholder, _):
+            TextField(placeholder, text: Binding(
+                get: { state.texts[key] ?? "" },
+                set: { state.texts[key] = $0 }))
+                .font(.body)
+                .padding(14)
+                .background(Theme.card)
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .shadow(color: .black.opacity(0.06), radius: 4, y: 2)
+                .padding(.horizontal, 24)
+        case .choice(let key, let multi, _, let options):
+            ChoiceChips(options: options,
+                        selected: Binding(
+                            get: { state.answers[key] ?? [] },
+                            set: { state.answers[key] = $0 }),
+                        multi: multi)
+        case .notification:
+            HStack(spacing: 10) {
+                Image("happy").resizable().scaledToFit().frame(width: 36, height: 36)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L10n.t("アニッチャ · いま", "Anicca · now")).font(.caption.bold())
+                    Text(L10n.t("今夜は、ちょっと話さない?", "How about a short chat tonight?")).font(.caption)
+                }
+                Spacer()
+            }
+            .padding(12)
+            .background(Theme.card)
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .shadow(color: .black.opacity(0.08), radius: 6, y: 3)
+            .padding(.horizontal, 24)
+        case .paywall(let index):
+            PaywallBody(index: index)
+        }
+    }
+
+    private func accountButton(_ title: String, primary: Bool) -> some View {
+        Button { state.advance() } label: {
+            Text(title)
+                .font(.body.bold())
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+                .background(primary ? Theme.ink : Theme.card)
+                .foregroundStyle(primary ? .white : Theme.ink)
+                .clipShape(RoundedRectangle(cornerRadius: 26))
+                .overlay(RoundedRectangle(cornerRadius: 26).stroke(Theme.grey.opacity(0.4), lineWidth: primary ? 0 : 1))
+        }
+    }
+
+    @ViewBuilder
+    private var footer: some View {
+        switch step.kind {
+        case .welcome:
+            VStack(spacing: 10) {
+                nextButton(L10n.t("はじめる", "Get started"))
+                Button(L10n.t("ログイン", "I already have an account")) { state.advance() }
+                    .font(.subheadline).foregroundStyle(Theme.grey)
+            }
+        case .account:
+            Button(L10n.t("あとで", "Skip for now")) { state.advance() }
+                .font(.subheadline).foregroundStyle(Theme.grey)
+                .padding(.bottom, 24)
+        case .input(let key, _, let optional):
+            nextButton(L10n.t("つぎへ", "Next"))
+                .disabled(!optional && (state.texts[key] ?? "").trimmingCharacters(in: .whitespaces).isEmpty)
+        case .choice(let key, _, let optional, _):
+            nextButton(L10n.t("つぎへ", "Next"))
+                .disabled(!optional && (state.answers[key] ?? []).isEmpty)
+        case .notification:
+            VStack(spacing: 10) {
+                nextButton(L10n.t("通知をオンにする", "Turn on notifications")) {
+                    state.requestNotificationPermission()
+                }
+                Button(L10n.t("あとで", "Maybe later")) { state.advance() }
+                    .font(.subheadline).foregroundStyle(Theme.grey)
+            }
+        case .paywall(let index):
+            VStack(spacing: 10) {
+                if index == 3 {
+                    nextButton(L10n.t("無料トライアルを開始", "Start my free trial now"))
+                } else {
+                    nextButton(L10n.t("無料オファーを見る", "See my FREE offer"))
+                }
+                Button(L10n.t("いまはスキップ", "Skip")) { state.advance() }
+                    .font(.subheadline).foregroundStyle(Theme.grey)
+            }
+        }
+    }
+
+    private func nextButton(_ title: String, action: (() -> Void)? = nil) -> some View {
+        Button { action?() ?? state.advance() } label: {
+            Text(title)
+                .font(.body.bold())
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 16)
+                .background(Theme.ink)
+                .foregroundStyle(.white)
+                .clipShape(RoundedRectangle(cornerRadius: 28))
+        }
+        .padding(.horizontal, 20)
+        .padding(.bottom, 24)
+    }
+}
+
+struct ChoiceChips: View {
+    let options: [ChoiceOption]
+    @Binding var selected: [String]
+    let multi: Bool
+
+    var body: some View {
+        FlowLayout(spacing: 10) {
+            ForEach(options) { opt in
+                let on = selected.contains(opt.id)
+                Text(opt.title)
+                    .font(.body)
+                    .padding(.horizontal, 18).padding(.vertical, 10)
+                    .background(on ? Theme.green.opacity(0.15) : Theme.card)
+                    .foregroundStyle(on ? Theme.green : Theme.ink)
+                    .clipShape(Capsule())
+                    .overlay(Capsule().stroke(on ? Theme.green : Theme.grey.opacity(0.4), lineWidth: 1.5))
+                    .onTapGesture {
+                        if multi {
+                            selected = on ? selected.filter { $0 != opt.id } : selected + [opt.id]
+                        } else {
+                            selected = [opt.id]
+                        }
+                    }
+            }
+        }
+        .padding(.horizontal, 24)
+    }
+}
+
+extension ChoiceOption: Identifiable {}
+
+struct FlowLayout: Layout {
+    var spacing: CGFloat = 8
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 0
+        var x: CGFloat = 0, y: CGFloat = 0, rowH: CGFloat = 0
+        for v in subviews {
+            let s = v.sizeThatFits(.unspecified)
+            if x + s.width > width { x = 0; y += rowH + spacing; rowH = 0 }
+            x += s.width + spacing
+            rowH = max(rowH, s.height)
+        }
+        return CGSize(width: width, height: y + rowH)
+    }
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var x = bounds.minX, y = bounds.minY, rowH: CGFloat = 0
+        for v in subviews {
+            let s = v.sizeThatFits(.unspecified)
+            if x + s.width > bounds.maxX { x = bounds.minX; y += rowH + spacing; rowH = 0 }
+            v.place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(s))
+            x += s.width + spacing
+            rowH = max(rowH, s.height)
+        }
+    }
+}
