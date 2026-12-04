@@ -12,6 +12,7 @@ struct OnboardingFlowView: View {
     @State private var step: OnboardingStep = .welcome
     @State private var showPaywall: Bool = false
     @State private var didPurchaseOnPaywall = false
+    @State private var showTwinFlow = false
 
     var body: some View {
         ZStack {
@@ -55,6 +56,11 @@ struct OnboardingFlowView: View {
             )
             .interactiveDismissDisabled(true)
         }
+        .fullScreenCover(isPresented: $showTwinFlow) {
+            TwinFlowView(onFinish: continueAfterTwin)
+                .environmentObject(appState)
+                .interactiveDismissDisabled(true)
+        }
     }
 
     // MARK: - Onboarding Steps
@@ -85,12 +91,9 @@ struct OnboardingFlowView: View {
             AnalyticsManager.shared.track(.onboardingCompleted)
             AnalyticsManager.shared.updateSKANConversionValue(1)
 
-            if appState.subscriptionInfo.isEntitled {
-                completeOnboardingForExistingPro()
-                return
-            }
-
-            showPaywall = true
+            // Digital twin: run the per-user simulation and show the chosen
+            // intervention before the paywall.
+            showTwinFlow = true
             return
         }
 
@@ -98,6 +101,17 @@ struct OnboardingFlowView: View {
             step = next
             appState.setOnboardingStep(step)
         }
+    }
+
+    /// Twin flow finished (decision shown, or skipped after an error): resume the
+    /// previous post-questions path — paywall for free users, straight to the app for Pro.
+    private func continueAfterTwin() {
+        showTwinFlow = false
+        if appState.subscriptionInfo.isEntitled {
+            completeOnboardingForExistingPro()
+            return
+        }
+        showPaywall = true
     }
 
     private func completeOnboardingForExistingPro() {

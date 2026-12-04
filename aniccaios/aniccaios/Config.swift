@@ -74,6 +74,13 @@ enum AppConfig {
         proxyBaseURL.appendingPathComponent("mobile/nudge/ack")
     }
 
+    // MARK: - Digital twin simulation
+    // POST /api/mobile/sim (netlify mobile-sim): onboarding answers in, one intervention
+    // decision out. The server runs the per-user simulation; the app only renders the result.
+    static var mobileSimURL: URL {
+        proxyBaseURL.appendingPathComponent("mobile/sim")
+    }
+
     static var feelingStartURL: URL {
         proxyBaseURL.appendingPathComponent("mobile/feeling/start")
     }

@@ -144,6 +144,9 @@ enum AnalyticsEvent: String {
     case onboardingValuePropCompleted = "onboarding_valueprop_completed"
     case onboardingNotificationsCompleted = "onboarding_notifications_completed"
     case onboardingCompleted = "onboarding_completed"
+
+    // Digital twin
+    case twinDecisionShown = "twin_decision_shown"
     case onboardingStepAdvanced = "onboarding_step_advanced"
     case onboardingStepBack = "onboarding_step_back"
     case tinderPainCardAgreed = "tinder_pain_card_agreed"

@@ -2720,3 +2720,17 @@
 "onboarding_processing_heard_header" = "聞かせてくれたこと:";
 "onboarding_insight_title_ready" = "あなたのアニッチャができました";
 "onboarding_insight_message_format" = "「%@」を叶える道ができました。";
+
+// MARK: - Digital twin flow
+"twin_intro_title" = "アニッチャがあなたのツインをつくります";
+"twin_intro_subtitle" = "ツインが先に介入をためします。いちばん良かったものだけが、あなたに届きます。";
+"twin_intro_cta" = "ツインをつくる";
+"twin_working_title" = "ツインが介入をためしています";
+"twin_result_title" = "あなたへの介入ができました";
+"twin_result_arrives" = "%@ ごろに届きます";
+"twin_result_nudges" = "1日%d回のナッジ";
+"twin_result_simnote" = "ツインの反応をシミュレーションして選びました。";
+"twin_result_cta" = "はい";
+"twin_error_title" = "ツインに接続できませんでした";
+"twin_error_retry" = "もう一度ためす";
+"twin_error_skip" = "スキップ";
