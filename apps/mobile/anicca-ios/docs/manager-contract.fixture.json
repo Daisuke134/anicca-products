@@ -1,0 +1,1 @@
+{"delivery_id":"d-0001","candidates":[{"id":"c1","kind":"text","text":"今日もここにいるよ","p_pred":0.41},{"id":"c0","kind":"none","p_pred":0.0}],"chosen_id":"c1","assigned_probability":0.9,"policy_version":"manager-v1","backend":"external-base","generated_at":"2026-12-05T00:50:00+09:00"}
