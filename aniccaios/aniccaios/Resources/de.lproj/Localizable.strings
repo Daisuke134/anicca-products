@@ -1332,3 +1332,14 @@
 
 "billing_issue_title" = "Zahlungsproblem";
 "billing_issue_action" = "Tippe, um die Zahlungsmethode zu aktualisieren";
+"onboarding_processing_title" = "Alles wird für dich vorbereitet";
+"onboarding_processing_step1" = "Deine Antworten werden gelesen...";
+"onboarding_processing_step2" = "Die richtigen Worte für dich werden gesucht...";
+"onboarding_processing_step2_format" = "Worte für dein Thema %@...";
+"onboarding_processing_step3" = "Deine erste Affirmation wird geschrieben...";
+"onboarding_processing_heard_header" = "Was wir gehört haben:";
+"onboarding_insight_title_ready" = "Dein Anicca ist bereit";
+"onboarding_insight_stat" = "81 % der Menschen mit ähnlichen Problemen verbesserten sich innerhalb von 30 Tagen";
+"onboarding_insight_message" = "Anicca erstellt einen persönlichen Weg für dich.";
+"onboarding_insight_message_format" = "Anicca hat einen Weg erstellt, der dir hilft: %@.";
+"onboarding_insight_cta" = "Deinen Plan ansehen";

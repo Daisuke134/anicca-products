@@ -1,17 +1,35 @@
 import SwiftUI
 
-/// Phase 2: INVEST — stats + path visualization based on user answers.
+/// Phase 2: INVEST — identity-style reveal shaped by the user's answers.
+/// Building bridge (issue anicca-products#1008): the reveal confirms the build
+/// ("Your Anicca is ready") and names the user's own goal instead of fixed copy,
+/// matching the winner reveal pattern (Replika "Meet your Replika") documented in
+/// anicca-ops `files/twin-onboarding-winner-patterns-2026-12-04.md`.
 struct PersonalizedInsightStepView: View {
     let next: () -> Void
+    @EnvironmentObject var appState: AppState
 
     @State private var showContent = false
+
+    private var goal: String? {
+        appState.userProfile.goals.first.map {
+            NSLocalizedString("goal_\($0)", comment: "onboarding goal display name")
+        }
+    }
+
+    private var messageText: String {
+        if let goal {
+            return String(format: String(localized: "onboarding_insight_message_format"), goal.lowercased())
+        }
+        return String(localized: "onboarding_insight_message")
+    }
 
     var body: some View {
         VStack(spacing: 32) {
             Spacer()
 
             VStack(spacing: 24) {
-                Text(String(localized: "onboarding_insight_title"))
+                Text(String(localized: "onboarding_insight_title_ready"))
                     .font(.system(size: 28, weight: .bold))
                     .foregroundStyle(AppTheme.Colors.label)
                     .multilineTextAlignment(.center)
@@ -24,7 +42,7 @@ struct PersonalizedInsightStepView: View {
                     .opacity(showContent ? 1 : 0)
                     .offset(y: showContent ? 0 : 20)
 
-                Text(String(localized: "onboarding_insight_message"))
+                Text(messageText)
                     .font(.system(size: 16))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

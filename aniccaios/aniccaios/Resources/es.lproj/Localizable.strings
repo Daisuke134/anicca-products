@@ -1346,9 +1346,9 @@
 
 // MARK: - Onboarding New 3 Screens (1.8.3)
 "onboarding_processing_title" = "Preparando todo para ti";
-"onboarding_processing_step1" = "Analizando tus dificultades...";
-"onboarding_processing_step2" = "Construyendo tu plan...";
-"onboarding_processing_step3" = "Ajustes finales...";
+"onboarding_processing_step1" = "Leyendo tus respuestas...";
+"onboarding_processing_step2" = "Buscando las palabras adecuadas para ti...";
+"onboarding_processing_step3" = "Escribiendo tu primera afirmación...";
 "onboarding_processing_struggles_header" = "Tus dificultades:";
 "onboarding_demo_title" = "Experimenta tu primer recordatorio";
 "onboarding_demo_footer" = "Esto es lo que Anicca te envía cada día.";
@@ -2616,3 +2616,7 @@
 
 "billing_issue_title" = "Problema de pago";
 "billing_issue_action" = "Toca para actualizar tu método de pago";
+"onboarding_processing_step2_format" = "Buscando palabras para tu %@...";
+"onboarding_processing_heard_header" = "Lo que nos contaste:";
+"onboarding_insight_title_ready" = "Tu Anicca está listo";
+"onboarding_insight_message_format" = "Anicca creó un camino para ayudarte: %@.";
