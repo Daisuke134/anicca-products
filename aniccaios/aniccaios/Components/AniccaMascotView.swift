@@ -15,13 +15,24 @@ enum AniccaMascotExpression: String, CaseIterable {
 struct AniccaMascotView: View {
     let expression: AniccaMascotExpression
     var height: CGFloat = 180
+    /// The white mascot needs a saturated stage to stay visible on the
+    /// app's cream background. A green disc is the default stage.
+    var stage: Bool = true
+
+    private static let stageGreen = Color(red: 46 / 255, green: 160 / 255, blue: 90 / 255)
 
     var body: some View {
-        Image(expression.rawValue)
-            .resizable()
-            .scaledToFit()
-            .frame(height: height)
-            .accessibilityLabel(Text("Anicca"))
+        ZStack {
+            if stage {
+                Circle().fill(Self.stageGreen)
+            }
+            Image(expression.rawValue)
+                .resizable()
+                .scaledToFit()
+                .padding(stage ? height * 0.12 : 0)
+                .accessibilityLabel(Text("Anicca"))
+        }
+        .frame(width: stage ? height : nil, height: height)
     }
 }
 
