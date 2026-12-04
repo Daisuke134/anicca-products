@@ -1,0 +1,43 @@
+name: Anicca iOS Build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "apps/mobile/anicca-ios/**"
+      - ".github/workflows/anicca-ios-build.yml"
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: apps/mobile/anicca-ios
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            apps/mobile/anicca-ios
+            .github/workflows
+          sparse-checkout-cone-mode: true
+
+      - name: Select Xcode 26
+        run: |
+          XCODE_APP=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -z "$XCODE_APP" ]; then XCODE_APP=/Applications/Xcode.app; fi
+          echo "Selecting $XCODE_APP"
+          sudo xcode-select -s "$XCODE_APP"
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen
+
+      - name: Build (simulator, unsigned)
+        run: |
+          xcodebuild -project Anicca.xcodeproj -scheme Anicca \
+            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            build CODE_SIGNING_ALLOWED=NO | tail -30
