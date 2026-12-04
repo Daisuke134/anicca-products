@@ -42,3 +42,13 @@ jobs:
           xcodebuild -project Anicca.xcodeproj -scheme Anicca \
             -destination 'generic/platform=iOS Simulator' \
             build CODE_SIGNING_ALLOWED=NO 2>&1 | tail -40
+
+      - name: Unit tests (simulator)
+        run: |
+          set -o pipefail
+          SIM=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9A-Za-z ]+' | sed 's/ *$//')
+          echo "Using simulator: $SIM"
+          xcodebuild -project Anicca.xcodeproj -scheme Anicca \
+            -destination "platform=iOS Simulator,name=$SIM" \
+            test CODE_SIGNING_ALLOWED=NO 2>&1 | tee /tmp/test.log | tail -60
+          grep -E "Executed [0-9]+ tests, with 0 failures" /tmp/test.log
