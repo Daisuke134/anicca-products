@@ -1,0 +1,56 @@
+# DRAFT SKELETON (Maestro agent, anicca-ops#1435 comment 7414983708). NOT RUNNABLE YET:
+# (1) ids v13-* are placeholders; the SwiftUI app has no accessibilityIdentifier yet. (2) appId below is the OLD app; v13 uses ai.anicca.twin until #1450 is decided.
+# (3) flows 02 persistence / 03 back-navigation are described in the comment but not written. Content below is unchanged from the comment.
+# apps/mobile/anicca-ios/maestro/v13/01-onboarding-full.yaml  (tags: v13, e2e)
+appId: ai.anicca.app.ios
+---
+- clearState
+- launchApp:
+    arguments:
+      uiTesting: "true"
+- repeat: { times: 5, commands: [ { tapOn: { text: "Cancel", optional: true } }, { waitForAnimationToEnd: { timeout: 1500 } } ] }
+# 1 start
+- extendedWaitUntil: { visible: { id: "v13-start-cta" }, timeout: 30000 }
+- takeScreenshot: v13-01-start
+- tapOn: { id: "v13-start-cta" }
+# 2 account (sign-in method; use the non-Apple path or the simulator-safe option)
+- extendedWaitUntil: { visible: { id: "v13-account-continue" }, timeout: 15000 }
+- takeScreenshot: v13-02-account
+- tapOn: { id: "v13-account-continue" }
+# 3 name (Japanese input)
+- extendedWaitUntil: { visible: { id: "v13-name-field" }, timeout: 15000 }
+- tapOn: { id: "v13-name-field" }
+- inputText: "テスト"
+- takeScreenshot: v13-03-name
+- tapOn: { id: "v13-name-continue" }
+# 4 basics (age / gender / etc. as defined on the screen)
+- extendedWaitUntil: { visible: { id: "v13-basics-continue" }, timeout: 15000 }
+- takeScreenshot: v13-04-basics
+- tapOn: { id: "v13-basics-option-1" }
+- tapOn: { id: "v13-basics-continue" }
+# 5 mood
+- extendedWaitUntil: { visible: { id: "v13-mood-continue" }, timeout: 15000 }
+- takeScreenshot: v13-05-mood
+- tapOn: { id: "v13-mood-option-1" }
+- tapOn: { id: "v13-mood-continue" }
+# 6 goal
+- extendedWaitUntil: { visible: { id: "v13-goal-continue" }, timeout: 15000 }
+- takeScreenshot: v13-06-goal
+- tapOn: { id: "v13-goal-option-1" }
+- tapOn: { id: "v13-goal-continue" }
+# 7..N: remaining screens up to 17 follow the same pattern: wait for the screen's
+# continue id, assert one Japanese text from the definition, screenshot, answer, continue.
+# notification: pre-permission screen, then the system dialog
+- extendedWaitUntil: { visible: { id: "v13-notification-allow" }, timeout: 15000 }
+- takeScreenshot: v13-notification
+- tapOn: { id: "v13-notification-allow" }
+- tapOn: { text: "許可", optional: true }
+# paywall: assert plans, close (never purchase)
+- extendedWaitUntil: { visible: { id: "v13-paywall-plans" }, timeout: 20000 }
+- takeScreenshot: v13-paywall
+- assertVisible: { id: "v13-paywall-close" }
+- tapOn: { id: "v13-paywall-close" }
+# chat landing: the single chat screen
+- extendedWaitUntil: { visible: { id: "v13-chat-input" }, timeout: 20000 }
+- takeScreenshot: v13-chat
+- assertVisible: { id: "v13-chat-first-message" }
