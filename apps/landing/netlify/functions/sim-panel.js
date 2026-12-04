@@ -37,7 +37,7 @@ exports.handler = async (event) => {
   try {
     if (b.mode === 'personas') {
       const n = Math.max(2, Math.min(12, Number(b.n) || 8));
-      const o = await llm(key, 'Create diverse SYNTHETIC people (fictional, not real individuals) for a consumer simulation. Spread ages, jobs, incomes and attitudes realistically within the audience, including skeptics and indifferent people. segment is a 2-3 word label. bio is one sentence about habits and values, max 160 characters. Use common Japanese or international first names matching the audience.', JSON.stringify({ audience, count: n }), PERSONAS, { max: 1400, ms: 12000, t: 1 });
+      const o = await llm(key, 'Create diverse SYNTHETIC people (fictional, not real individuals) for a consumer simulation. Spread ages, jobs, incomes and attitudes realistically within the audience, including skeptics and indifferent people. segment is a 2-3 word label. bio is one sentence about habits and values, max 160 characters. Use common Japanese or international first names matching the audience.' + (b.lang === 'ja' ? ' Write name, job, segment and bio entirely in Japanese (name in kanji or kana, bio max 80 characters).' : ''), JSON.stringify({ audience, count: n }), PERSONAS, { max: 1400, ms: 12000, t: 1 });
       return reply(200, { ok: true, personas: (o.personas || []).slice(0, n).map((p) => ({ name: cut(p.name, 30), age: Number(p.age) || null, job: cut(p.job, 40), segment: cut(p.segment, 30), bio: cut(p.bio, 200) })) });
     }
     if (b.mode === 'respond') {
