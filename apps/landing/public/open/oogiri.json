@@ -1,7 +1,7 @@
 {
   "schema": "oogiri-snapshot/v1",
   "read_at": "2026-11-27T10:52:00+09:00",
-  "built_at": "2026-12-04T17:42:13+09:00",
+  "built_at": "2026-12-05T02:27:53+09:00",
   "source": "Oogiri measurement snapshot oogiri-2026-11-27.json (team metrics tree); public result pages and operator decisions only",
   "note": "Measured values only. Unknown fields are omitted, never zero-filled.",
   "sites": [
