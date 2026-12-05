@@ -128,12 +128,12 @@ const DAIS_FAQS_EN = [
   {
     question: 'What apps and products does Anicca make?',
     answer:
-      "Anicca's flagship products are the Anicca iOS app for daily affirmations and Life Manager, which calls you before every event so you are never late. Its mobile apps also include Honne, which reveals chat intent with AI, BreathCalm, a 6-minute anxiety reset, CalmCortisol, a 60-second nervous-system reset, Thankful for daily gratitude and affirmations, and ImpulseLog, which logs an impulse in 30 seconds.",
+      "Anicca's flagship products are the Anicca iOS app, which aims at simulation-based intervention, and Life Manager, which calls you before every event so you are never late. Its mobile apps also include Honne, which reveals chat intent with AI, BreathCalm, a 6-minute anxiety reset, CalmCortisol, a 60-second nervous-system reset, Thankful for daily gratitude and affirmations, and ImpulseLog, which logs an impulse in 30 seconds.",
   },
   {
     question: 'What is the Anicca iOS app?',
     answer:
-      'Anicca iOS is the flagship app: a daily affirmations app for iPhone, available on the App Store. It is the first Anicca product listed on this page.',
+      'Anicca iOS is the flagship app: an iPhone app aiming at simulation-based intervention, available on the App Store. As of version 1.11.3 it picks the day's words from your onboarding answers and decides notification timing itself. It is the first Anicca product listed on this page.',
   },
   {
     question: 'What is Life Manager, and what does it cost?',
