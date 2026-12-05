@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-06 04:43 JST",
+ "built_at": "2026-12-06 04:45 JST",
  "right_now": [
   {
    "agent": "参謀",
@@ -7,7 +7,7 @@
    "source": "LIVE-STATE.md",
    "task": "team-revenue-loop",
    "blocked": true,
-   "age_hours": 688.1,
+   "age_hours": 688.2,
    "stale": true
   },
   {
@@ -16,7 +16,7 @@
    "source": "BOARD",
    "task": "maritime-demo",
    "blocked": true,
-   "age_hours": 872.7,
+   "age_hours": 872.8,
    "stale": true
   },
   {
@@ -52,7 +52,7 @@
    "source": "LOOPS.md",
    "task": "loop #39b Anicca JP 固定枠投稿（RULE 0i）",
    "blocked": true,
-   "age_hours": 849.7,
+   "age_hours": 849.8,
    "stale": true
   },
   {
@@ -70,7 +70,7 @@
    "source": "BOARD",
    "task": "hook-forensics-24h",
    "blocked": true,
-   "age_hours": 686.3,
+   "age_hours": 686.4,
    "stale": true
   },
   {
