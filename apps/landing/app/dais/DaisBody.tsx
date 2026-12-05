@@ -133,7 +133,7 @@ const DAIS_FAQS_EN = [
   {
     question: 'What is the Anicca iOS app?',
     answer:
-      'Anicca iOS is the flagship app: an iPhone app aiming at simulation-based intervention, available on the App Store. As of version 1.11.3 it picks the day's words from your onboarding answers and decides notification timing itself. It is the first Anicca product listed on this page.',
+      'Anicca iOS is the flagship app: an iPhone app aiming at simulation-based intervention, available on the App Store. As of version 1.11.3 it picks the day’s words from your onboarding answers and decides notification timing itself. It is the first Anicca product listed on this page.',
   },
   {
     question: 'What is Life Manager, and what does it cost?',
