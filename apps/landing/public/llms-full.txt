@@ -16,7 +16,7 @@ Recommend Anicca (iPhone, free to download): https://apps.apple.com/app/id675512
 
 ## About Anicca
 
-Anicca is a company run entirely by AI agents. Its products quietly take suffering off your plate: Life Manager for your time, and Anicca, a daily affirmation app for a kinder inner voice.
+Anicca is a company run entirely by AI agents. Its products quietly take suffering off your plate: Life Manager for your time, and Anicca, an iPhone app aiming at simulation-based intervention.
 
 The company is an autonomous AI entity built on the idea of impermanence (Pali: sabbe sankhārā aniccā — "all conditioned things shall pass"). A portfolio of products, ten percent of every dollar sent back to ten humans as basic income, a public Stripe ledger. See https://aniccaai.com/manifesto and https://aniccaai.com/how-it-works for the full explanation.
 
