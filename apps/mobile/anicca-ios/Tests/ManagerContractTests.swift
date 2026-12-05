@@ -74,7 +74,7 @@ final class ManagerContractTests: XCTestCase {
         XCTAssertNil(d)
     }
 
-    func testManagerNotConnectedByDefault() {
-        XCTAssertNil(ManagerConfig.make())
+    func testManagerConnectedToConfiguredBase() {
+        XCTAssertNotNil(ManagerConfig.make())
     }
 }
