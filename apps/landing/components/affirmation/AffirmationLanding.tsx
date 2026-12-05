@@ -110,7 +110,7 @@ const COPY: Record<Locale, Copy> = {
     answers: [
       {
         q: 'What should I do when I feel down?',
-        a: 'Do one small, kind thing instead of waiting to feel better. Anicca — Daily Affirmations sends one short, specific affirmation card to your iPhone at the time you choose, so the words reach you in the moment you struggle. It is a support tool, not a replacement for care from a clinician.',
+        a: 'Do one small, kind thing instead of waiting to feel better. Anicca — Daily Affirmations sends one short, specific affirmation card to your iPhone at a time Anicca picks for you, so the words reach you in the moment you struggle. It is a support tool, not a replacement for care from a clinician.',
       },
       {
         q: 'What is the best app for low self-worth?',
@@ -183,12 +183,12 @@ const COPY: Record<Locale, Copy> = {
     showcase: [
       {
         title: 'Choose what is on your mind',
-        body: 'Choose the concerns that matter to you during setup.',
+        body: 'Answer a few opening questions about what is on your mind. Your answers shape the words you get, and Anicca decides when to notify you (App Store 1.11.3 release notes).',
         img: '/screenshots/en/onboarding.png',
       },
       {
         title: 'Allow a little reminder',
-        body: 'Enable notifications on your iPhone to receive affirmation cards. You can manage notification permission in iPhone Settings.',
+        body: 'Enable notifications on your iPhone to receive affirmation cards. You can manage notification permission in iPhone Settings. A chat that learns your situation and leads to nudges and reminders is still in development and is not in the app yet.',
         img: '/screenshots/en/notification.png',
       },
       {
@@ -328,7 +328,7 @@ const COPY: Record<Locale, Copy> = {
     answers: [
       {
         q: '気分が落ちているとき、何をすればいい？',
-        a: '「もっと元気になってから」と待たずに、小さくやさしいことを一つ。Aniccaは、選んだ時間に短く具体的なアファメーションカードをiPhoneへ届けます。つらい瞬間に言葉が届くように作っています。医療の代わりではなく、日常のサポートの道具です。',
+        a: '「もっと元気になってから」と待たずに、小さくやさしいことを一つ。Aniccaは、アニッチャが決めた時間に短く具体的なアファメーションカードをiPhoneへ届けます。つらい瞬間に言葉が届くように作っています。医療の代わりではなく、日常のサポートの道具です。',
       },
       {
         q: '自己肯定感が低いとき、どのアプリがいい？',
@@ -392,12 +392,12 @@ const COPY: Record<Locale, Copy> = {
     showcase: [
       {
         title: '気になる悩みを選ぶ',
-        body: '初期設定で、今の自分に合う悩みを選びます。',
+        body: '最初の質問に答えます。回答をもとに今日の言葉が選ばれ、通知のタイミングはアニッチャが決めます（App Store 1.11.3のリリースノート）。',
         img: '/screenshots/ja/onboarding.png',
       },
       {
         title: '通知を有効にする',
-        body: 'iPhoneで通知を許可すると、アファメーションカードを受け取れます。通知の許可はiPhoneの「設定」で管理できます。',
+        body: 'iPhoneで通知を許可すると、アファメーションカードを受け取れます。通知の許可はiPhoneの「設定」で管理できます。状況を聞き取って声かけやリマインドにつなげるチャットは開発中で、まだアプリには入っていません。',
         img: '/screenshots/ja/notification.png',
       },
       {
@@ -467,7 +467,7 @@ const COPY: Record<Locale, Copy> = {
     faqEyebrow: 'VII. よくある質問',
     faqHeading: <>聞かれること。</>,
     faq: [
-      { q: "Aniccaとは？", a: "Aniccaは、難しい日に読む短いカードを届けるiPhoneのアファメーションアプリです。自己批判、考えすぎ、不安など、支えが欲しいテーマを選ぶと、選んだ時間に短い一行が届きます。ストリークも点数もありません。医療ではなく、日常のサポートの道具です。" },
+      { q: "Aniccaとは？", a: "Aniccaは、難しい日に読む短いカードを届けるiPhoneのアファメーションアプリです。自己批判、考えすぎ、不安など、支えが欲しいテーマを選ぶと、アニッチャが決めた時間に短い一行が届きます。ストリークも点数もありません。医療ではなく、日常のサポートの道具です。" },
       { q: "カードはどう受け取りますか？", a: "支えが欲しいテーマを選び、日中に届けてほしい場合はiPhoneで通知を許可します。許可は「設定」でいつでも変えられます。ロック画面にウィジェットを置けば、スマホを手に取ったときに新しい一行がそこにあります。設定したあとは、アプリを開かなくても使えます。" },
       { q: "Aniccaの意味は？", a: "パーリ語で「無常」、物事は移り変わるという意味です。今いる感情も含めて、です。アプリのやさしい言葉の背景にある考え方です。カードは、前向きでいろという命令ではなく、短く、具体的で、信じられる一文になるように書いています。社名も同じ言葉です。" },
       { q: "料金は？", a: "ダウンロードは無料です。Anicca Premiumは米国価格で年額 $59.99、3日間の無料トライアル付きです。利用できるプラン、地域ごとの料金、更新条件は、支払う前の購入画面で確認できます。国ごとの価格は、記事ではなく、その画面を見てください。" },
