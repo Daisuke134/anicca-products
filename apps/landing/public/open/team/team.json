@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-06 03:02 JST",
+ "built_at": "2026-12-06 04:16 JST",
  "right_now": [
   {
    "agent": "参謀",
@@ -7,43 +7,43 @@
    "source": "LIVE-STATE.md",
    "task": "team-revenue-loop",
    "blocked": true,
-   "age_hours": 686.4,
+   "age_hours": 687.7,
    "stale": true
   },
   {
    "agent": "Muse",
-   "last": "2026-10-30 20:00",
-   "source": "BOARD",
-   "task": "maritime-demo",
-   "blocked": true,
-   "age_hours": 871.0,
+   "last": "未取得",
+   "source": "未取得",
+   "task": "未取得",
+   "blocked": false,
+   "age_hours": null,
    "stale": true
   },
   {
    "agent": "Dots",
-   "last": "2026-11-05 01:07",
-   "source": "BOARD",
-   "task": "paid-gigs-to-revenue",
-   "blocked": true,
-   "age_hours": 745.9,
+   "last": "2026-10-30 17:26",
+   "source": "LOOPS.md",
+   "task": "loop #7 毎日の支出・入金チェック（全口座・全カード・全サブスク）",
+   "blocked": false,
+   "age_hours": 874.8,
    "stale": true
   },
   {
    "agent": "Codex",
-   "last": "2026-11-07 03:21",
-   "source": "BOARD",
-   "task": "x402-price-0005-deploy",
+   "last": "2026-11-01 09:24",
+   "source": "LIVE-STATE.md",
+   "task": "manager-research-loop",
    "blocked": true,
-   "age_hours": 695.7,
+   "age_hours": 834.9,
    "stale": true
   },
   {
    "agent": "Fucker",
-   "last": "2026-11-07 06:22",
-   "source": "BOARD",
-   "task": "naive-n2",
-   "blocked": true,
-   "age_hours": 692.7,
+   "last": "未取得",
+   "source": "未取得",
+   "task": "未取得",
+   "blocked": false,
+   "age_hours": null,
    "stale": true
   },
   {
@@ -51,35 +51,35 @@
    "last": "2026-10-31 19:00",
    "source": "LOOPS.md",
    "task": "loop #39b Anicca JP 固定枠投稿（RULE 0i）",
-   "blocked": true,
-   "age_hours": 848.0,
+   "blocked": false,
+   "age_hours": 849.3,
    "stale": true
   },
   {
    "agent": "dr eggbot",
-   "last": "2026-11-07 09:45",
-   "source": "BOARD",
-   "task": "life-manager-8745",
-   "blocked": true,
-   "age_hours": 689.3,
+   "last": "2026-10-30 17:28",
+   "source": "LOOPS.md",
+   "task": "loop #42b inbox-sweep",
+   "blocked": false,
+   "age_hours": 874.8,
    "stale": true
   },
   {
    "agent": "Forensic Writing",
-   "last": "2026-11-07 14:24",
-   "source": "BOARD",
+   "last": "2026-11-06 14:19",
+   "source": "LIVE-STATE.md",
    "task": "hook-forensics-24h",
-   "blocked": true,
-   "age_hours": 684.6,
+   "blocked": false,
+   "age_hours": 710.0,
    "stale": true
   },
   {
    "agent": "Muse Relay",
-   "last": "2026-11-07 03:31",
-   "source": "BOARD",
-   "task": "linkedin-posting",
-   "blocked": true,
-   "age_hours": 695.5,
+   "last": "2026-11-03 01:58",
+   "source": "LIVE-STATE.md",
+   "task": "relay pass",
+   "blocked": false,
+   "age_hours": 794.3,
    "stale": true
   }
  ],
@@ -1736,7 +1736,7 @@
    "er_7d": "未取得",
    "avg_views_last5": "未取得",
    "last_post": "2026-11-11 09:3x",
-   "winner": "https://www.tiktok.com/@yuusan_juusyoku"
+   "winner": "https://bsky.app/profile/luigiaffirmations.bsky.social"
   },
   {
    "platform": "note",
@@ -2464,7 +2464,7 @@
    "er_7d": "未取得",
    "avg_views_last5": "未取得",
    "last_post": "2026-12-01 23:25",
-   "winner": "未取得"
+   "winner": "https://x.com/marclou"
   },
   {
    "platform": "2026-12-02 08:22",
@@ -2636,12 +2636,7 @@
    "winner": "https://x.com/marclou"
   }
  ],
- "seo": [
-  "- Sitemap /sitemap.xml: success, 678 pages discovered, read 10/26 (resubmitted 10/27).",
-  "- 28d (data 10/17–10/24): 1 click, 34 impressions, CTR 2.9%, avg position 13.",
-  "- Index: 5 indexed / 522 not indexed (518 Discovered-not-indexed, 2 Crawled-not-indexed, 1 duplicate, 1 alternate).",
-  "- Pages: /en pos 5.5; / pos 16.7 (22 imp, 0 clicks); /blog/elevenlabs-voice-cloning... pos 7.8; /privacy 2.5; /dailydharma/support 4.0; /manifesto 3.4."
- ],
+ "seo": [],
  "timezone": "Asia/Tokyo",
  "owners": [
   {
@@ -2683,11 +2678,11 @@
     "kind": "unknown"
    },
    "latest_outcome": {
-    "text": "- 2026-12-03 02:10 JST | Anicca Marketer | measured human clicks MTD 60; Tumblr Thursday post BLOCKED (tumblr api secret + sops store missing on box); x-operator handed connect-ja-",
-    "kind": "observed",
-    "observed_at": "2026-12-03 02:10 JST",
-    "freshness": "3d 0h ago",
-    "source": "DAILY-LOG/2026-12-03.md"
+    "text": "unknown",
+    "kind": "unknown",
+    "observed_at": null,
+    "freshness": "unknown",
+    "source": null
    }
   },
   {
@@ -2706,11 +2701,11 @@
     "kind": "unknown"
    },
    "latest_outcome": {
-    "text": "02:36 JST｜Fucker｜夜間パス: go-stats読取のみ｜total 160変化なし、新規売上なし｜低コスト維持｜なし｜次=朝のCapafy cycle",
-    "kind": "observed",
-    "observed_at": "2026-12-03 02:36 JST",
-    "freshness": "3d 0h ago",
-    "source": "DAILY-LOG/2026-12-03.md"
+    "text": "unknown",
+    "kind": "unknown",
+    "observed_at": null,
+    "freshness": "unknown",
+    "source": null
    }
   },
   {
