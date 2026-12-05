@@ -102,6 +102,10 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         let alertBody = content.body
 
         Task { @MainActor in
+            // PostHog notification_opened: same property keys as the server-side
+            // notification_sent (delivery_id, slot, lang …) so sent→opened joins.
+            // Fire-and-forget: never blocks the deep link or the completion handler.
+            NotificationOpenedTracker.capture(response)
             QuoteNavigationCoordinator.shared.request(quoteID: quoteID, alertBody: alertBody)
             completionHandler()
         }
