@@ -11,6 +11,7 @@ function nonempty(value) {
 
 export function notificationSentEvent({
   profileId, deliveryId, sendRowId, scheduledTime, lang, quoteId, decision, apnsResult,
+  finalNotice = false, daysSinceAppOpen = null,
 } = {}) {
   if (apnsResult?.ok !== true ||
       !nonempty(profileId) || !nonempty(deliveryId) || !nonempty(sendRowId) ||
@@ -35,6 +36,10 @@ export function notificationSentEvent({
       event_scope: 'APNS_PROVIDER_ACCEPTED',
       // This event does not create an identifiable PostHog person profile.
       $process_person_profile: false,
+      ...(finalNotice === true ? { final_notice: true } : {}),
+      ...(Number.isInteger(daysSinceAppOpen) && daysSinceAppOpen >= 0
+        ? { days_since_app_open: daysSinceAppOpen }
+        : {}),
     },
   };
 }

@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'vitest';
+import {
+  FINAL_NOTICE_BODY,
+  INACTIVITY_STOP_FLAG,
+  INACTIVITY_THRESHOLD_MS,
+  daysSinceAppOpen,
+  decideInactivityReminder,
+  inactivityStopEnabled,
+  lastAppOpenTimestamp,
+} from '../inactivityStop.js';
+
+const DAY = 24 * 60 * 60 * 1000;
+const NOW = Date.parse('2026-02-13T08:00:00.000Z');
+
+describe('inactivityStopEnabled', () => {
+  it('defaults ON when the flag is unset or empty', () => {
+    expect(inactivityStopEnabled({})).toBe(true);
+    expect(inactivityStopEnabled({ [INACTIVITY_STOP_FLAG]: '' })).toBe(true);
+    expect(inactivityStopEnabled({ [INACTIVITY_STOP_FLAG]: '  ' })).toBe(true);
+  });
+
+  it('treats 0 / false / off / no as OFF and other values as ON', () => {
+    for (const off of ['0', 'false', 'OFF', 'no', ' False ']) {
+      expect(inactivityStopEnabled({ [INACTIVITY_STOP_FLAG]: off })).toBe(false);
+    }
+    for (const on of ['1', 'true', 'on', 'yes']) {
+      expect(inactivityStopEnabled({ [INACTIVITY_STOP_FLAG]: on })).toBe(true);
+    }
+  });
+});
+
+describe('decideInactivityReminder', () => {
+  it('keeps sending to someone active inside 7 days', () => {
+    expect(decideInactivityReminder({
+      enabled: true,
+      lastAppOpenMs: NOW - 6 * DAY,
+      nowMs: NOW,
+      finalNoticeAlreadySent: false,
+    })).toBe('send_normal');
+    expect(decideInactivityReminder({
+      enabled: true,
+      lastAppOpenMs: NOW - INACTIVITY_THRESHOLD_MS + 1,
+      nowMs: NOW,
+      finalNoticeAlreadySent: false,
+    })).toBe('send_normal');
+  });
+
+  it('sends one final notice at 7 days, then suppresses', () => {
+    expect(decideInactivityReminder({
+      enabled: true,
+      lastAppOpenMs: NOW - INACTIVITY_THRESHOLD_MS,
+      nowMs: NOW,
+      finalNoticeAlreadySent: false,
+    })).toBe('final_notice');
+    expect(decideInactivityReminder({
+      enabled: true,
+      lastAppOpenMs: NOW - 8 * DAY,
+      nowMs: NOW,
+      finalNoticeAlreadySent: false,
+    })).toBe('final_notice');
+    expect(decideInactivityReminder({
+      enabled: true,
+      lastAppOpenMs: NOW - 8 * DAY,
+      nowMs: NOW,
+      finalNoticeAlreadySent: true,
+    })).toBe('suppress');
+  });
+
+  it('keeps the previous sender when the flag is off or the open time is unknown', () => {
+    expect(decideInactivityReminder({
+      enabled: false,
+      lastAppOpenMs: NOW - 30 * DAY,
+      nowMs: NOW,
+      finalNoticeAlreadySent: false,
+    })).toBe('send_normal');
+    expect(decideInactivityReminder({
+      enabled: true,
+      lastAppOpenMs: null,
+      nowMs: NOW,
+      finalNoticeAlreadySent: false,
+    })).toBe('send_normal');
+  });
+});
+
+describe('lastAppOpenTimestamp', () => {
+  it('uses the verified foreground timestamp and leaves missing history unknown', () => {
+    expect(daysSinceAppOpen(lastAppOpenTimestamp(new Date(NOW - 2 * DAY)), NOW)).toBe(2);
+    expect(lastAppOpenTimestamp(null)).toBeNull();
+    expect(lastAppOpenTimestamp(new Date('invalid'))).toBeNull();
+    expect(FINAL_NOTICE_BODY).toBe("These reminders don't seem to be working, so we'll stop for now");
+  });
+});
