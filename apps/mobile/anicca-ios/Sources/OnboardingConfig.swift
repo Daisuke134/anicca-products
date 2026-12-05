@@ -133,7 +133,7 @@ enum OnboardingConfig {
         if showPaywall {
             for i in 0..<4 {
                 list.append(.init(kind: .paywall(index: i), title: "", subtitle: "",
-                                  mascot: i == 2 ? "excited" : "happy",
+                                  mascot: i == 1 ? "canonical" : (i == 2 ? "excited" : "happy"),  // モックv13.html準拠: pw2=canonical, pw3=excited
                                   source: "Finch s\(34 + i)"))
             }
         }
