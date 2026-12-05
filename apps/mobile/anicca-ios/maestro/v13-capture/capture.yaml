@@ -4,7 +4,9 @@ appId: ai.anicca.twin
 - launchApp:
     clearState: true
     # シミュレータ全体の言語設定が効かないため、アプリプロセスに直接 ja を渡す
-    arguments: ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
+    arguments:
+      AppleLanguages: "(ja)"
+      AppleLocale: ja_JP
 - extendedWaitUntil: { visible: { id: "v13-s00-continue" }, timeout: 60000 }
 - assertVisible: { text: "毎日30秒" }
 - takeScreenshot: 01-welcome
