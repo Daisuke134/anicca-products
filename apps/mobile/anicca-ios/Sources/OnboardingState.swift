@@ -3,10 +3,36 @@ import UserNotifications
 
 @Observable
 final class OnboardingState {
-    var step = 0
-    var points = 0
-    var answers: [String: [String]] = [:]   // choice(multi対応)
-    var texts: [String: String] = [:]       // input
+    // オンボーディングは一度きり。進行と回答を UserDefaults に保存し、再起動で最初に戻らないようにする
+    private static let storeKey = "anicca.onboarding.v1"
+
+    var step = 0 { didSet { save() } }
+    var points = 0 { didSet { save() } }
+    var answers: [String: [String]] = [:] { didSet { save() } }   // choice(multi対応)
+    var texts: [String: String] = [:] { didSet { save() } }       // input
+
+    private struct Snapshot: Codable {
+        var step: Int
+        var points: Int
+        var answers: [String: [String]]
+        var texts: [String: String]
+    }
+
+    init() {
+        guard let data = UserDefaults.standard.data(forKey: Self.storeKey),
+              let s = try? JSONDecoder().decode(Snapshot.self, from: data) else { return }
+        step = max(0, s.step)
+        points = s.points
+        answers = s.answers
+        texts = s.texts
+    }
+
+    private func save() {
+        let s = Snapshot(step: step, points: points, answers: answers, texts: texts)
+        if let data = try? JSONEncoder().encode(s) {
+            UserDefaults.standard.set(data, forKey: Self.storeKey)
+        }
+    }
 
     var name: String { texts["name"] ?? "" }
     var goal: String { texts["goal"] ?? "" }

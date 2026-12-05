@@ -3,7 +3,10 @@ appId: ai.anicca.twin
 ---
 - launchApp:
     clearState: true
+    # シミュレータ全体の言語設定が効かないため、アプリプロセスに直接 ja を渡す
+    arguments: ["-AppleLanguages", "(ja)", "-AppleLocale", "ja_JP"]
 - extendedWaitUntil: { visible: { id: "v13-s00-continue" }, timeout: 60000 }
+- assertVisible: { text: "毎日30秒" }
 - takeScreenshot: 01-welcome
 - tapOn: { id: "v13-s00-continue" }
 - extendedWaitUntil: { visible: { id: "v13-s01-skip" }, timeout: 15000 }
@@ -68,3 +71,9 @@ appId: ai.anicca.twin
 - extendedWaitUntil: { visible: { id: "v13-chat-input" }, timeout: 20000 }
 - takeScreenshot: 17-chat
 - assertVisible: { id: "v13-chat-first-message" }
+# 永続化確認(G5): 状態を消さずに再起動し、ウェルカムに戻らずチャットが出ること
+- stopApp
+- launchApp
+- extendedWaitUntil: { visible: { id: "v13-chat-input" }, timeout: 20000 }
+- assertNotVisible: { id: "v13-s00-continue" }
+- takeScreenshot: 18-relaunch-chat

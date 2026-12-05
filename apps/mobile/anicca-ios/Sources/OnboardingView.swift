@@ -154,10 +154,14 @@ struct OnboardingView: View {
             VStack(spacing: 10) {
                 if index == 3 {
                     nextButton(L10n.t("無料トライアルを開始", "Start my free trial now"))
+                } else if index == 2 {
+                    nextButton(L10n.t("オファー詳細を見る", "See FREE offer details"))
                 } else {
                     nextButton(L10n.t("無料オファーを見る", "See my FREE offer"))
                 }
-                Button(L10n.t("いまはスキップ", "Skip")) { state.advance() }
+                Button(index == 3
+                       ? L10n.t("この1回限りのオファーをスキップ", "Skip this one-time offer")
+                       : L10n.t("いまはスキップ", "Skip")) { state.advance() }
                     .font(.subheadline).foregroundStyle(Theme.grey)
                     .accessibilityIdentifier(axId("skip"))
             }
