@@ -3,7 +3,11 @@ import SwiftUI
 struct OnboardingView: View {
     @Environment(OnboardingState.self) private var state
 
-    private var step: OnboardingStep { OnboardingConfig.steps[state.step] }
+    private var step: OnboardingStep {
+        // Clamp: after the last step state.step briefly equals steps.count before RootView swaps to ChatView.
+        let all = OnboardingConfig.steps
+        return all[min(state.step, all.count - 1)]
+    }
     /// Maestro 用の安定した id。見た目は変えない。形式: v13-s<2桁の画面番号>-<役割>
     private func axId(_ role: String) -> String { String(format: "v13-s%02d-%@", state.step, role) }
 
