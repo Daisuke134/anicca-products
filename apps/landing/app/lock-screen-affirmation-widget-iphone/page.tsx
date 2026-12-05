@@ -64,6 +64,9 @@ export default async function LockScreenAffirmationWidgetHowToPage() {
   return (
     <>
       {content}
+      <p style={{ maxWidth: "42rem", margin: "0 auto", padding: "0 1rem", textAlign: "center" }}>
+        Published <time dateTime="2026-11-24">November 24, 2026</time>.
+      </p>
       <footer style={{ padding: "2rem 1rem", textAlign: "center" }}>
         <Link href="/home-screen-affirmation-widget-iphone">
           How to add an affirmation widget to your iPhone Home Screen →
