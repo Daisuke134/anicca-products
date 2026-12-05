@@ -1,0 +1,67 @@
+name: Anicca v13 capture
+
+on:
+  workflow_dispatch:
+
+jobs:
+  capture:
+    runs-on: macos-26
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: apps/mobile/anicca-ios
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            apps/mobile/anicca-ios
+            .github/workflows
+          sparse-checkout-cone-mode: true
+      - name: Select Xcode 26
+        run: |
+          XCODE_APP=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -z "$XCODE_APP" ]; then XCODE_APP=/Applications/Xcode.app; fi
+          sudo xcode-select -s "$XCODE_APP"
+      - name: Install XcodeGen and Maestro
+        run: |
+          brew install xcodegen
+          curl -Ls "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Generate project and build for simulator
+        run: |
+          xcodegen
+          xcodebuild -project Anicca.xcodeproj -scheme Anicca -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            build CODE_SIGNING_ALLOWED=NO 2>&1 | tail -30
+      - name: Boot simulator in Japanese
+        run: |
+          SIM=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9A-Za-z ]+' | sed 's/ *$//')
+          echo "Using $SIM"
+          UDID=$(xcrun simctl list devices available | grep -m1 "$SIM" | grep -oE '[0-9A-F-]{36}')
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array ja
+          xcrun simctl spawn "$UDID" defaults write -g AppleLocale -string ja_JP
+          xcrun simctl shutdown "$UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/Anicca.app
+      - name: Record and run Maestro flow
+        continue-on-error: true
+        run: |
+          mkdir -p out
+          xcrun simctl io "$UDID" recordVideo --codec h264 out/v13.mp4 &
+          REC=$!
+          sleep 3
+          (cd out && maestro --device "$UDID" test ../maestro/v13-capture/capture.yaml --test-output-dir . 2>&1 | tee maestro.log)
+          echo "maestro exit: ${PIPESTATUS[0]}" >> out/maestro.log
+          sleep 2
+          kill -INT $REC || true
+          sleep 3
+          xcrun simctl io "$UDID" screenshot out/final.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v13-capture
+          path: apps/mobile/anicca-ios/out
