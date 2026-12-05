@@ -1,0 +1,69 @@
+# v13 キャプチャ用フロー(Daisuke依頼 12/5)。実id: maestro/v13/README.md。購入はしない。
+appId: ai.anicca.twin
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil: { visible: { id: "v13-s00-continue" }, timeout: 60000 }
+- takeScreenshot: 01-welcome
+- tapOn: { id: "v13-s00-continue" }
+- extendedWaitUntil: { visible: { id: "v13-s01-skip" }, timeout: 15000 }
+- takeScreenshot: 02-account
+- tapOn: { id: "v13-s01-skip" }
+- extendedWaitUntil: { visible: { id: "v13-s02-input" }, timeout: 15000 }
+- tapOn: { id: "v13-s02-input" }
+- inputText: "テスト"
+- takeScreenshot: 03-name
+- tapOn: { id: "v13-s02-continue" }
+- extendedWaitUntil: { visible: { id: "v13-choice-10" }, timeout: 15000 }
+- takeScreenshot: 04-daily-goal
+- tapOn: { id: "v13-choice-10" }
+- tapOn: { id: "v13-s03-continue" }
+- extendedWaitUntil: { visible: { id: "v13-choice-25-34" }, timeout: 15000 }
+- takeScreenshot: 05-age
+- tapOn: { id: "v13-choice-25-34" }
+- tapOn: { id: "v13-s04-continue" }
+- extendedWaitUntil: { visible: { id: "v13-choice-x" }, timeout: 15000 }
+- takeScreenshot: 06-gender
+- tapOn: { id: "v13-choice-x" }
+- tapOn: { id: "v13-s05-continue" }
+- extendedWaitUntil: { visible: { id: "v13-choice-57" }, timeout: 15000 }
+- takeScreenshot: 07-sleep
+- tapOn: { id: "v13-choice-57" }
+- tapOn: { id: "v13-s06-continue" }
+- extendedWaitUntil: { visible: { id: "v13-choice-m" }, timeout: 15000 }
+- takeScreenshot: 08-morning
+- tapOn: { id: "v13-choice-m" }
+- tapOn: { id: "v13-s07-continue" }
+- extendedWaitUntil: { visible: { id: "v13-choice-m1" }, timeout: 15000 }
+- takeScreenshot: 09-mood
+- tapOn: { id: "v13-choice-m1" }
+- tapOn: { id: "v13-s08-continue" }
+- extendedWaitUntil: { visible: { id: "v13-choice-sle" }, timeout: 15000 }
+- takeScreenshot: 10-mood-reason
+- tapOn: { id: "v13-choice-sle" }
+- tapOn: { id: "v13-s09-continue" }
+- extendedWaitUntil: { visible: { id: "v13-s10-input" }, timeout: 15000 }
+- tapOn: { id: "v13-s10-input" }
+- inputText: "朝ちゃんと起きたい"
+- takeScreenshot: 11-goal
+- tapOn: { id: "v13-s10-continue" }
+- extendedWaitUntil: { visible: { id: "v13-s11-continue" }, timeout: 15000 }
+- takeScreenshot: 12-notification
+- tapOn: { id: "v13-s11-continue" }
+- tapOn: { text: "許可", optional: true }
+- tapOn: { text: "Allow", optional: true }
+- extendedWaitUntil: { visible: { id: "v13-paywall-s0" }, timeout: 20000 }
+- takeScreenshot: 13-paywall-1
+- tapOn: { id: "v13-s12-continue" }
+- extendedWaitUntil: { visible: { id: "v13-paywall-s1" }, timeout: 15000 }
+- takeScreenshot: 14-paywall-2
+- tapOn: { id: "v13-s13-continue" }
+- extendedWaitUntil: { visible: { id: "v13-paywall-s2" }, timeout: 15000 }
+- takeScreenshot: 15-paywall-3
+- tapOn: { id: "v13-s14-continue" }
+- extendedWaitUntil: { visible: { id: "v13-paywall-s3" }, timeout: 15000 }
+- takeScreenshot: 16-paywall-4
+- tapOn: { id: "v13-s15-skip" }
+- extendedWaitUntil: { visible: { id: "v13-chat-input" }, timeout: 20000 }
+- takeScreenshot: 17-chat
+- assertVisible: { id: "v13-chat-first-message" }
