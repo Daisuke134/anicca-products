@@ -578,7 +578,7 @@
  "revenuecat_charts": {
   "source": "RevenueCat Charts API v2",
   "source_docs": "https://www.revenuecat.com/docs/api-v2/charts-and-metrics",
-  "observed_at": "2026-12-05T01:15:34Z",
+  "observed_at": "2026-12-05T01:49:36Z",
   "window": {
    "start_date": "2026-11-06",
    "end_date": "2026-12-05",
@@ -1098,7 +1098,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:07:19Z"
+      "observed_at": "2026-12-05T01:41:20Z"
      },
      "actives_movement": {
       "id": "actives_movement",
@@ -2273,7 +2273,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:07:23Z"
+      "observed_at": "2026-12-05T01:41:25Z"
      },
      "actives_new": {
       "id": "actives_new",
@@ -4915,7 +4915,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:07:26Z"
+      "observed_at": "2026-12-05T01:41:27Z"
      },
      "arr": {
       "id": "arr",
@@ -5391,7 +5391,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:07:28Z"
+      "observed_at": "2026-12-05T01:41:30Z"
      },
      "churn": {
       "id": "churn",
@@ -8445,7 +8445,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:07:31Z"
+      "observed_at": "2026-12-05T01:41:32Z"
      },
      "cohort_explorer": {
       "id": "cohort_explorer",
@@ -8821,7 +8821,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:07:37Z"
+      "observed_at": "2026-12-05T01:41:39Z"
      },
      "conversion_to_paying": {
       "id": "conversion_to_paying",
@@ -9424,7 +9424,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:07:42Z"
+      "observed_at": "2026-12-05T01:41:44Z"
      },
      "customers_new": {
       "id": "customers_new",
@@ -9643,7 +9643,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:07:45Z"
+      "observed_at": "2026-12-05T01:41:47Z"
      },
      "initial_conversion": {
       "id": "initial_conversion",
@@ -10246,7 +10246,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:07:52Z"
+      "observed_at": "2026-12-05T01:41:54Z"
      },
      "ltv_per_customer": {
       "id": "ltv_per_customer",
@@ -11040,7 +11040,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:07:57Z"
+      "observed_at": "2026-12-05T01:41:58Z"
      },
      "ltv_per_paying_customer": {
       "id": "ltv_per_paying_customer",
@@ -11644,7 +11644,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:08:03Z"
+      "observed_at": "2026-12-05T01:42:05Z"
      },
      "mrr": {
       "id": "mrr",
@@ -12120,7 +12120,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:08:03Z"
+      "observed_at": "2026-12-05T01:42:05Z"
      },
      "mrr_movement": {
       "id": "mrr_movement",
@@ -13297,7 +13297,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:08:09Z"
+      "observed_at": "2026-12-05T01:42:11Z"
      },
      "prediction_explorer": {
       "id": "prediction_explorer",
@@ -17540,7 +17540,7 @@
        ]
       ],
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:08:14Z"
+      "observed_at": "2026-12-05T01:42:16Z"
      },
      "refund_rate": {
       "id": "refund_rate",
@@ -17587,7 +17587,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:08:17Z"
+      "observed_at": "2026-12-05T01:42:18Z"
      },
      "refund_request": {
       "id": "refund_request",
@@ -19799,7 +19799,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:08:20Z"
+      "observed_at": "2026-12-05T01:42:21Z"
      },
      "refunds": {
       "id": "refunds",
@@ -20715,7 +20715,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:08:21Z"
+      "observed_at": "2026-12-05T01:42:23Z"
      },
      "revenue": {
       "id": "revenue",
@@ -21631,7 +21631,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:08:23Z"
+      "observed_at": "2026-12-05T01:42:25Z"
      },
      "subscription_retention": {
       "id": "subscription_retention",
@@ -21653,7 +21653,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:08:27Z"
+      "observed_at": "2026-12-05T01:42:29Z"
      },
      "subscription_status": {
       "id": "subscription_status",
@@ -21783,7 +21783,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:08:29Z"
+      "observed_at": "2026-12-05T01:42:31Z"
      },
      "trials": {
       "id": "trials",
@@ -22257,7 +22257,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:08:31Z"
+      "observed_at": "2026-12-05T01:42:33Z"
      },
      "trials_movement": {
       "id": "trials_movement",
@@ -22859,7 +22859,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:08:36Z"
+      "observed_at": "2026-12-05T01:42:38Z"
      },
      "trials_new": {
       "id": "trials_new",
@@ -23341,7 +23341,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:08:38Z"
+      "observed_at": "2026-12-05T01:42:40Z"
      },
      "customers_active": {
       "id": "customers_active",
@@ -23557,7 +23557,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:08:43Z"
+      "observed_at": "2026-12-05T01:42:45Z"
      },
      "trial_conversion": {
       "id": "trial_conversion",
@@ -26037,7 +26037,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:08:49Z"
+      "observed_at": "2026-12-05T01:42:51Z"
      },
      "trial_conversion_rate": {
       "id": "trial_conversion_rate",
@@ -27208,7 +27208,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:08:54Z"
+      "observed_at": "2026-12-05T01:42:56Z"
      },
      "trial_cancellation": {
       "id": "trial_cancellation",
@@ -28191,7 +28191,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:08:59Z"
+      "observed_at": "2026-12-05T01:43:01Z"
      },
      "non-subscription_purchases": {
       "id": "non-subscription_purchases",
@@ -28222,7 +28222,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:09:01Z"
+      "observed_at": "2026-12-05T01:43:03Z"
      },
      "ad_revenue": {
       "id": "ad_revenue",
@@ -28269,7 +28269,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:09:03Z"
+      "observed_at": "2026-12-05T01:43:05Z"
      },
      "ad_impressions": {
       "id": "ad_impressions",
@@ -28300,7 +28300,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:09:06Z"
+      "observed_at": "2026-12-05T01:43:07Z"
      },
      "ad_clicks": {
       "id": "ad_clicks",
@@ -28331,7 +28331,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:09:08Z"
+      "observed_at": "2026-12-05T01:43:10Z"
      },
      "ad_monetized_customers": {
       "id": "ad_monetized_customers",
@@ -28362,7 +28362,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:09:11Z"
+      "observed_at": "2026-12-05T01:43:12Z"
      },
      "paywall_abandonment": {
       "id": "paywall_abandonment",
@@ -29710,7 +29710,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:09:17Z"
+      "observed_at": "2026-12-05T01:43:19Z"
      },
      "app_store_save_outcomes": {
       "id": "app_store_save_outcomes",
@@ -29741,7 +29741,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:09:22Z"
+      "observed_at": "2026-12-05T01:43:23Z"
      }
     },
     "unavailable_charts": 0
@@ -30230,7 +30230,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:09:22Z"
+      "observed_at": "2026-12-05T01:43:24Z"
      },
      "actives_movement": {
       "id": "actives_movement",
@@ -31405,7 +31405,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:09:27Z"
+      "observed_at": "2026-12-05T01:43:29Z"
      },
      "actives_new": {
       "id": "actives_new",
@@ -34047,7 +34047,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:09:29Z"
+      "observed_at": "2026-12-05T01:43:31Z"
      },
      "arr": {
       "id": "arr",
@@ -34523,7 +34523,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:09:32Z"
+      "observed_at": "2026-12-05T01:43:34Z"
      },
      "churn": {
       "id": "churn",
@@ -37577,7 +37577,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:09:35Z"
+      "observed_at": "2026-12-05T01:43:36Z"
      },
      "cohort_explorer": {
       "id": "cohort_explorer",
@@ -37849,7 +37849,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:09:41Z"
+      "observed_at": "2026-12-05T01:43:43Z"
      },
      "conversion_to_paying": {
       "id": "conversion_to_paying",
@@ -38452,7 +38452,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:09:46Z"
+      "observed_at": "2026-12-05T01:43:47Z"
      },
      "customers_new": {
       "id": "customers_new",
@@ -38671,7 +38671,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:09:49Z"
+      "observed_at": "2026-12-05T01:43:51Z"
      },
      "initial_conversion": {
       "id": "initial_conversion",
@@ -39274,7 +39274,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:09:56Z"
+      "observed_at": "2026-12-05T01:43:58Z"
      },
      "ltv_per_customer": {
       "id": "ltv_per_customer",
@@ -40068,7 +40068,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:10:01Z"
+      "observed_at": "2026-12-05T01:44:02Z"
      },
      "ltv_per_paying_customer": {
       "id": "ltv_per_paying_customer",
@@ -40672,7 +40672,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:10:07Z"
+      "observed_at": "2026-12-05T01:44:09Z"
      },
      "mrr": {
       "id": "mrr",
@@ -41148,7 +41148,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:10:08Z"
+      "observed_at": "2026-12-05T01:44:09Z"
      },
      "mrr_movement": {
       "id": "mrr_movement",
@@ -42325,7 +42325,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:10:13Z"
+      "observed_at": "2026-12-05T01:44:15Z"
      },
      "prediction_explorer": {
       "id": "prediction_explorer",
@@ -46568,7 +46568,7 @@
        ]
       ],
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:10:19Z"
+      "observed_at": "2026-12-05T01:44:20Z"
      },
      "refund_rate": {
       "id": "refund_rate",
@@ -46615,7 +46615,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:10:21Z"
+      "observed_at": "2026-12-05T01:44:22Z"
      },
      "refund_request": {
       "id": "refund_request",
@@ -48827,7 +48827,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:10:24Z"
+      "observed_at": "2026-12-05T01:44:25Z"
      },
      "refunds": {
       "id": "refunds",
@@ -49743,7 +49743,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:10:25Z"
+      "observed_at": "2026-12-05T01:44:27Z"
      },
      "revenue": {
       "id": "revenue",
@@ -50659,7 +50659,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:10:28Z"
+      "observed_at": "2026-12-05T01:44:29Z"
      },
      "subscription_retention": {
       "id": "subscription_retention",
@@ -50681,7 +50681,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:10:31Z"
+      "observed_at": "2026-12-05T01:44:32Z"
      },
      "subscription_status": {
       "id": "subscription_status",
@@ -50768,7 +50768,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:10:34Z"
+      "observed_at": "2026-12-05T01:44:36Z"
      },
      "trials": {
       "id": "trials",
@@ -51242,7 +51242,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:10:35Z"
+      "observed_at": "2026-12-05T01:44:36Z"
      },
      "trials_movement": {
       "id": "trials_movement",
@@ -51844,7 +51844,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:10:40Z"
+      "observed_at": "2026-12-05T01:44:41Z"
      },
      "trials_new": {
       "id": "trials_new",
@@ -52326,7 +52326,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:10:42Z"
+      "observed_at": "2026-12-05T01:44:44Z"
      },
      "customers_active": {
       "id": "customers_active",
@@ -52542,7 +52542,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:10:47Z"
+      "observed_at": "2026-12-05T01:44:49Z"
      },
      "trial_conversion": {
       "id": "trial_conversion",
@@ -55022,7 +55022,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:10:54Z"
+      "observed_at": "2026-12-05T01:44:55Z"
      },
      "trial_conversion_rate": {
       "id": "trial_conversion_rate",
@@ -56193,7 +56193,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:10:58Z"
+      "observed_at": "2026-12-05T01:44:59Z"
      },
      "trial_cancellation": {
       "id": "trial_cancellation",
@@ -57176,7 +57176,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:11:03Z"
+      "observed_at": "2026-12-05T01:45:05Z"
      },
      "non-subscription_purchases": {
       "id": "non-subscription_purchases",
@@ -57207,7 +57207,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:11:05Z"
+      "observed_at": "2026-12-05T01:45:07Z"
      },
      "ad_revenue": {
       "id": "ad_revenue",
@@ -57254,7 +57254,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:11:07Z"
+      "observed_at": "2026-12-05T01:45:09Z"
      },
      "ad_impressions": {
       "id": "ad_impressions",
@@ -57285,7 +57285,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:11:10Z"
+      "observed_at": "2026-12-05T01:45:11Z"
      },
      "ad_clicks": {
       "id": "ad_clicks",
@@ -57316,7 +57316,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:11:12Z"
+      "observed_at": "2026-12-05T01:45:14Z"
      },
      "ad_monetized_customers": {
       "id": "ad_monetized_customers",
@@ -57347,7 +57347,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:11:15Z"
+      "observed_at": "2026-12-05T01:45:16Z"
      },
      "paywall_abandonment": {
       "id": "paywall_abandonment",
@@ -58695,7 +58695,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:11:21Z"
+      "observed_at": "2026-12-05T01:45:23Z"
      },
      "app_store_save_outcomes": {
       "id": "app_store_save_outcomes",
@@ -58726,7 +58726,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:11:25Z"
+      "observed_at": "2026-12-05T01:45:27Z"
      }
     },
     "unavailable_charts": 0
@@ -59208,7 +59208,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:11:26Z"
+      "observed_at": "2026-12-05T01:45:27Z"
      },
      "actives_movement": {
       "id": "actives_movement",
@@ -60383,7 +60383,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:11:31Z"
+      "observed_at": "2026-12-05T01:45:32Z"
      },
      "actives_new": {
       "id": "actives_new",
@@ -63025,7 +63025,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:11:33Z"
+      "observed_at": "2026-12-05T01:45:35Z"
      },
      "arr": {
       "id": "arr",
@@ -63501,7 +63501,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:11:36Z"
+      "observed_at": "2026-12-05T01:45:38Z"
      },
      "churn": {
       "id": "churn",
@@ -66555,7 +66555,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:11:38Z"
+      "observed_at": "2026-12-05T01:45:40Z"
      },
      "cohort_explorer": {
       "id": "cohort_explorer",
@@ -66671,7 +66671,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:11:45Z"
+      "observed_at": "2026-12-05T01:45:46Z"
      },
      "conversion_to_paying": {
       "id": "conversion_to_paying",
@@ -67274,7 +67274,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:11:49Z"
+      "observed_at": "2026-12-05T01:45:51Z"
      },
      "customers_new": {
       "id": "customers_new",
@@ -67493,7 +67493,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:11:53Z"
+      "observed_at": "2026-12-05T01:45:55Z"
      },
      "initial_conversion": {
       "id": "initial_conversion",
@@ -68096,7 +68096,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:12:00Z"
+      "observed_at": "2026-12-05T01:46:01Z"
      },
      "ltv_per_customer": {
       "id": "ltv_per_customer",
@@ -68890,7 +68890,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:12:04Z"
+      "observed_at": "2026-12-05T01:46:06Z"
      },
      "ltv_per_paying_customer": {
       "id": "ltv_per_paying_customer",
@@ -69494,7 +69494,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:12:11Z"
+      "observed_at": "2026-12-05T01:46:14Z"
      },
      "mrr": {
       "id": "mrr",
@@ -69970,7 +69970,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:12:11Z"
+      "observed_at": "2026-12-05T01:46:14Z"
      },
      "mrr_movement": {
       "id": "mrr_movement",
@@ -71147,7 +71147,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:12:17Z"
+      "observed_at": "2026-12-05T01:46:20Z"
      },
      "prediction_explorer": {
       "id": "prediction_explorer",
@@ -75390,7 +75390,7 @@
        ]
       ],
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:12:22Z"
+      "observed_at": "2026-12-05T01:46:25Z"
      },
      "refund_rate": {
       "id": "refund_rate",
@@ -75437,7 +75437,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:12:24Z"
+      "observed_at": "2026-12-05T01:46:27Z"
      },
      "refund_request": {
       "id": "refund_request",
@@ -77649,7 +77649,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:12:27Z"
+      "observed_at": "2026-12-05T01:46:30Z"
      },
      "refunds": {
       "id": "refunds",
@@ -78565,7 +78565,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:12:29Z"
+      "observed_at": "2026-12-05T01:46:32Z"
      },
      "revenue": {
       "id": "revenue",
@@ -79481,7 +79481,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:12:31Z"
+      "observed_at": "2026-12-05T01:46:34Z"
      },
      "subscription_retention": {
       "id": "subscription_retention",
@@ -79503,7 +79503,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:12:34Z"
+      "observed_at": "2026-12-05T01:46:37Z"
      },
      "subscription_status": {
       "id": "subscription_status",
@@ -79590,7 +79590,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:12:38Z"
+      "observed_at": "2026-12-05T01:46:41Z"
      },
      "trials": {
       "id": "trials",
@@ -80064,7 +80064,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:12:39Z"
+      "observed_at": "2026-12-05T01:46:42Z"
      },
      "trials_movement": {
       "id": "trials_movement",
@@ -80666,7 +80666,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:12:43Z"
+      "observed_at": "2026-12-05T01:46:46Z"
      },
      "trials_new": {
       "id": "trials_new",
@@ -81148,7 +81148,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:12:46Z"
+      "observed_at": "2026-12-05T01:46:49Z"
      },
      "customers_active": {
       "id": "customers_active",
@@ -81364,7 +81364,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:12:51Z"
+      "observed_at": "2026-12-05T01:46:54Z"
      },
      "trial_conversion": {
       "id": "trial_conversion",
@@ -83844,7 +83844,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:12:57Z"
+      "observed_at": "2026-12-05T01:47:00Z"
      },
      "trial_conversion_rate": {
       "id": "trial_conversion_rate",
@@ -85015,7 +85015,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:13:02Z"
+      "observed_at": "2026-12-05T01:47:05Z"
      },
      "trial_cancellation": {
       "id": "trial_cancellation",
@@ -85998,7 +85998,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:13:07Z"
+      "observed_at": "2026-12-05T01:47:10Z"
      },
      "non-subscription_purchases": {
       "id": "non-subscription_purchases",
@@ -86029,7 +86029,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:13:09Z"
+      "observed_at": "2026-12-05T01:47:12Z"
      },
      "ad_revenue": {
       "id": "ad_revenue",
@@ -86076,7 +86076,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:13:11Z"
+      "observed_at": "2026-12-05T01:47:14Z"
      },
      "ad_impressions": {
       "id": "ad_impressions",
@@ -86107,7 +86107,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:13:13Z"
+      "observed_at": "2026-12-05T01:47:16Z"
      },
      "ad_clicks": {
       "id": "ad_clicks",
@@ -86138,7 +86138,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:13:16Z"
+      "observed_at": "2026-12-05T01:47:19Z"
      },
      "ad_monetized_customers": {
       "id": "ad_monetized_customers",
@@ -86169,7 +86169,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:13:18Z"
+      "observed_at": "2026-12-05T01:47:21Z"
      },
      "paywall_abandonment": {
       "id": "paywall_abandonment",
@@ -87517,7 +87517,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:13:25Z"
+      "observed_at": "2026-12-05T01:47:28Z"
      },
      "app_store_save_outcomes": {
       "id": "app_store_save_outcomes",
@@ -87548,7 +87548,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:13:29Z"
+      "observed_at": "2026-12-05T01:47:32Z"
      }
     },
     "unavailable_charts": 0
@@ -88030,7 +88030,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:13:30Z"
+      "observed_at": "2026-12-05T01:47:33Z"
      },
      "actives_movement": {
       "id": "actives_movement",
@@ -89205,7 +89205,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:13:35Z"
+      "observed_at": "2026-12-05T01:47:38Z"
      },
      "actives_new": {
       "id": "actives_new",
@@ -91847,7 +91847,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:13:37Z"
+      "observed_at": "2026-12-05T01:47:40Z"
      },
      "arr": {
       "id": "arr",
@@ -92323,7 +92323,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:13:40Z"
+      "observed_at": "2026-12-05T01:47:43Z"
      },
      "churn": {
       "id": "churn",
@@ -95377,7 +95377,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:13:42Z"
+      "observed_at": "2026-12-05T01:47:45Z"
      },
      "cohort_explorer": {
       "id": "cohort_explorer",
@@ -95532,7 +95532,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:13:49Z"
+      "observed_at": "2026-12-05T01:47:52Z"
      },
      "conversion_to_paying": {
       "id": "conversion_to_paying",
@@ -96135,7 +96135,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:13:53Z"
+      "observed_at": "2026-12-05T01:47:56Z"
      },
      "customers_new": {
       "id": "customers_new",
@@ -96354,7 +96354,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:13:57Z"
+      "observed_at": "2026-12-05T01:48:00Z"
      },
      "initial_conversion": {
       "id": "initial_conversion",
@@ -96957,7 +96957,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:14:04Z"
+      "observed_at": "2026-12-05T01:48:07Z"
      },
      "ltv_per_customer": {
       "id": "ltv_per_customer",
@@ -97751,7 +97751,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:14:08Z"
+      "observed_at": "2026-12-05T01:48:12Z"
      },
      "ltv_per_paying_customer": {
       "id": "ltv_per_paying_customer",
@@ -98355,7 +98355,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:14:14Z"
+      "observed_at": "2026-12-05T01:48:18Z"
      },
      "mrr": {
       "id": "mrr",
@@ -98831,7 +98831,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:14:15Z"
+      "observed_at": "2026-12-05T01:48:18Z"
      },
      "mrr_movement": {
       "id": "mrr_movement",
@@ -100008,7 +100008,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:14:21Z"
+      "observed_at": "2026-12-05T01:48:24Z"
      },
      "prediction_explorer": {
       "id": "prediction_explorer",
@@ -104251,7 +104251,7 @@
        ]
       ],
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:14:26Z"
+      "observed_at": "2026-12-05T01:48:29Z"
      },
      "refund_rate": {
       "id": "refund_rate",
@@ -104298,7 +104298,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:14:28Z"
+      "observed_at": "2026-12-05T01:48:31Z"
      },
      "refund_request": {
       "id": "refund_request",
@@ -106510,7 +106510,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:14:31Z"
+      "observed_at": "2026-12-05T01:48:34Z"
      },
      "refunds": {
       "id": "refunds",
@@ -107426,7 +107426,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:14:32Z"
+      "observed_at": "2026-12-05T01:48:35Z"
      },
      "revenue": {
       "id": "revenue",
@@ -108342,7 +108342,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:14:35Z"
+      "observed_at": "2026-12-05T01:48:38Z"
      },
      "subscription_retention": {
       "id": "subscription_retention",
@@ -108364,7 +108364,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:14:38Z"
+      "observed_at": "2026-12-05T01:48:41Z"
      },
      "subscription_status": {
       "id": "subscription_status",
@@ -108451,7 +108451,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:14:42Z"
+      "observed_at": "2026-12-05T01:48:45Z"
      },
      "trials": {
       "id": "trials",
@@ -108925,7 +108925,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:14:42Z"
+      "observed_at": "2026-12-05T01:48:46Z"
      },
      "trials_movement": {
       "id": "trials_movement",
@@ -109527,7 +109527,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:14:47Z"
+      "observed_at": "2026-12-05T01:48:50Z"
      },
      "trials_new": {
       "id": "trials_new",
@@ -110009,7 +110009,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:14:50Z"
+      "observed_at": "2026-12-05T01:48:53Z"
      },
      "customers_active": {
       "id": "customers_active",
@@ -110225,7 +110225,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:14:55Z"
+      "observed_at": "2026-12-05T01:48:58Z"
      },
      "trial_conversion": {
       "id": "trial_conversion",
@@ -112705,7 +112705,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:15:01Z"
+      "observed_at": "2026-12-05T01:49:04Z"
      },
      "trial_conversion_rate": {
       "id": "trial_conversion_rate",
@@ -113876,7 +113876,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:15:06Z"
+      "observed_at": "2026-12-05T01:49:08Z"
      },
      "trial_cancellation": {
       "id": "trial_cancellation",
@@ -114859,7 +114859,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-05T01:15:11Z"
+      "observed_at": "2026-12-05T01:49:13Z"
      },
      "non-subscription_purchases": {
       "id": "non-subscription_purchases",
@@ -114890,7 +114890,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:15:13Z"
+      "observed_at": "2026-12-05T01:49:16Z"
      },
      "ad_revenue": {
       "id": "ad_revenue",
@@ -114937,7 +114937,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:15:15Z"
+      "observed_at": "2026-12-05T01:49:18Z"
      },
      "ad_impressions": {
       "id": "ad_impressions",
@@ -114968,7 +114968,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:15:17Z"
+      "observed_at": "2026-12-05T01:49:20Z"
      },
      "ad_clicks": {
       "id": "ad_clicks",
@@ -114999,7 +114999,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:15:20Z"
+      "observed_at": "2026-12-05T01:49:23Z"
      },
      "ad_monetized_customers": {
       "id": "ad_monetized_customers",
@@ -115030,7 +115030,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:15:22Z"
+      "observed_at": "2026-12-05T01:49:25Z"
      },
      "paywall_abandonment": {
       "id": "paywall_abandonment",
@@ -116378,7 +116378,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:15:29Z"
+      "observed_at": "2026-12-05T01:49:32Z"
      },
      "app_store_save_outcomes": {
       "id": "app_store_save_outcomes",
@@ -116409,7 +116409,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-05T01:15:34Z"
+      "observed_at": "2026-12-05T01:49:36Z"
      }
     },
     "unavailable_charts": 0
@@ -116797,7 +116797,7 @@
    "file": "gaps/GAP-upwork-daisukenarita.md"
   }
  ],
- "updated_at": "2026-12-05 10:15 JST",
+ "updated_at": "2026-12-05 10:49 JST",
  "source_updated_at": "2026-11-28 21:14 JST",
  "mission": "Build the manager, an AI that ends suffering in this world.",
  "goal": {
@@ -116985,7 +116985,7 @@
    "agent": "参謀 (CEO)",
    "today": "Priorities, delegation, YC W27, this page, SEO writing",
    "platforms": "X @diceai0 / @selawmqt, note, Substack, dev.to, Life Manager Bluesky/Mastodon/Tumblr",
-   "board_updates_today": 5
+   "board_updates_today": 6
   },
   {
    "agent": "Codex (CTO, Head of Research)",
@@ -117009,7 +117009,7 @@
    "agent": "dr eggbot",
    "today": "Proposals and client work; designs new agents",
    "platforms": "Coconala, Lancers, Upwork, SKIMA",
-   "board_updates_today": 0
+   "board_updates_today": 1
   },
   {
    "agent": "Fucker",
@@ -117264,10 +117264,10 @@
  "post_metrics": {
   "source": "Postiz /analytics/post",
   "status": "partial",
-  "observed_at": "2026-12-05T10:06:12.459665+09:00",
+  "observed_at": "2026-12-05T10:40:28.866487+09:00",
   "query_window": {
-   "from": "2026-11-25T01:06:12Z",
-   "to": "2026-12-04T01:06:12Z"
+   "from": "2026-11-25T01:40:28Z",
+   "to": "2026-12-04T01:40:28Z"
   },
   "scope": "Sample of published posts from the Postiz query window, capped at the 5 most recent posts per connected account and excluding posts newer than 24 hours. Sample sums are not account-wide totals.",
   "coverage": {
@@ -117275,8 +117275,8 @@
    "sampled_accounts": 11
   },
   "observed_at_range": {
-   "from": "2026-12-05T10:06:12.459665+09:00",
-   "to": "2026-12-05T10:06:12.459665+09:00"
+   "from": "2026-12-05T10:40:28.866487+09:00",
+   "to": "2026-12-05T10:40:28.866487+09:00"
   },
   "platforms": [
    {
@@ -117287,8 +117287,8 @@
      "to": "2026-12-03T04:00:00.000Z"
     },
     "observed_at": {
-     "from": "2026-12-05T10:06:12.459665+09:00",
-     "to": "2026-12-05T10:06:12.459665+09:00"
+     "from": "2026-12-05T10:40:28.866487+09:00",
+     "to": "2026-12-05T10:40:28.866487+09:00"
     },
     "metrics": {
      "views": {
@@ -117357,8 +117357,8 @@
      "to": "2026-11-25T08:58:00.000Z"
     },
     "observed_at": {
-     "from": "2026-12-05T10:06:12.459665+09:00",
-     "to": "2026-12-05T10:06:12.459665+09:00"
+     "from": "2026-12-05T10:40:28.866487+09:00",
+     "to": "2026-12-05T10:40:28.866487+09:00"
     },
     "metrics": {
      "views": {
@@ -117427,8 +117427,8 @@
      "to": "2026-12-02T03:45:00.000Z"
     },
     "observed_at": {
-     "from": "2026-12-05T10:06:12.459665+09:00",
-     "to": "2026-12-05T10:06:12.459665+09:00"
+     "from": "2026-12-05T10:40:28.866487+09:00",
+     "to": "2026-12-05T10:40:28.866487+09:00"
     },
     "metrics": {
      "views": {
@@ -117497,8 +117497,8 @@
      "to": "2026-12-01T11:48:00.000Z"
     },
     "observed_at": {
-     "from": "2026-12-05T10:06:12.459665+09:00",
-     "to": "2026-12-05T10:06:12.459665+09:00"
+     "from": "2026-12-05T10:40:28.866487+09:00",
+     "to": "2026-12-05T10:40:28.866487+09:00"
     },
     "metrics": {
      "views": {
@@ -117538,7 +117538,7 @@
   "source": "Stripe API",
   "status": "unavailable",
   "reason": "restricted_read_key_missing",
-  "observed_at": "2026-12-05T01:15:34Z",
+  "observed_at": "2026-12-05T01:49:36Z",
   "window": null,
   "balance": {
    "status": "unavailable",
