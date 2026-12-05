@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-06 04:29 JST",
+ "built_at": "2026-12-06 04:43 JST",
  "right_now": [
   {
    "agent": "参謀",
@@ -7,7 +7,7 @@
    "source": "LIVE-STATE.md",
    "task": "team-revenue-loop",
    "blocked": true,
-   "age_hours": 687.9,
+   "age_hours": 688.1,
    "stale": true
   },
   {
@@ -16,7 +16,7 @@
    "source": "BOARD",
    "task": "maritime-demo",
    "blocked": true,
-   "age_hours": 872.5,
+   "age_hours": 872.7,
    "stale": true
   },
   {
@@ -25,7 +25,7 @@
    "source": "BOARD",
    "task": "paid-gigs-to-revenue",
    "blocked": true,
-   "age_hours": 747.4,
+   "age_hours": 747.6,
    "stale": true
   },
   {
@@ -34,7 +34,7 @@
    "source": "BOARD",
    "task": "x402-price-0005-deploy",
    "blocked": true,
-   "age_hours": 697.1,
+   "age_hours": 697.4,
    "stale": true
   },
   {
@@ -43,7 +43,7 @@
    "source": "BOARD",
    "task": "naive-n2",
    "blocked": true,
-   "age_hours": 694.1,
+   "age_hours": 694.4,
    "stale": true
   },
   {
@@ -52,7 +52,7 @@
    "source": "LOOPS.md",
    "task": "loop #39b Anicca JP 固定枠投稿（RULE 0i）",
    "blocked": true,
-   "age_hours": 849.5,
+   "age_hours": 849.7,
    "stale": true
   },
   {
@@ -61,7 +61,7 @@
    "source": "BOARD",
    "task": "life-manager-8745",
    "blocked": true,
-   "age_hours": 690.7,
+   "age_hours": 691.0,
    "stale": true
   },
   {
@@ -70,7 +70,7 @@
    "source": "BOARD",
    "task": "hook-forensics-24h",
    "blocked": true,
-   "age_hours": 686.1,
+   "age_hours": 686.3,
    "stale": true
   },
   {
@@ -79,7 +79,7 @@
    "source": "BOARD",
    "task": "linkedin-posting",
    "blocked": true,
-   "age_hours": 697.0,
+   "age_hours": 697.2,
    "stale": true
   }
  ],
@@ -2709,7 +2709,7 @@
     "text": "02:36 JST｜Fucker｜夜間パス: go-stats読取のみ｜total 160変化なし、新規売上なし｜低コスト維持｜なし｜次=朝のCapafy cycle",
     "kind": "observed",
     "observed_at": "2026-12-03 02:36 JST",
-    "freshness": "3d 1h ago",
+    "freshness": "3d 2h ago",
     "source": "DAILY-LOG/2026-12-03.md"
    }
   },
