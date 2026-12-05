@@ -552,7 +552,7 @@ export default function AffirmationLanding({ locale }: { locale: Locale }) {
               </p>
 
               <h1
-                className="mt-7 font-soft text-[64px] leading-[0.92] tracking-[-0.04em] text-ink sm:text-[88px] md:text-[112px]"
+                className={`mt-7 font-soft tracking-[-0.04em] text-ink ${locale === 'ja' ? 'text-[32px] leading-[1.2] sm:text-[44px] md:text-[48px]' : 'text-[64px] leading-[0.92] sm:text-[88px] md:text-[112px]'}`}
                 style={{ fontVariationSettings: SOFT_HEADING }}
               >
                 {t.heroLine1}{' '}
