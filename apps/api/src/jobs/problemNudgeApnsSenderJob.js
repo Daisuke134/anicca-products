@@ -515,6 +515,15 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
         if (sendRow.status === 'sent') return;
         if (sendRow.nextAttemptAt && sendRow.nextAttemptAt.getTime() > nowUtc.getTime()) return;
 
+        // Arm identity for the send→open bandit reward. Must equal the
+        // `variant` value on the server `notification_sent` event
+        // (posthogCapture.notificationSentEvent uses decision.chosen.kind), so
+        // the app's `notification_opened` event carries the same arm and the
+        // two events join per arm in PostHog. Not the day-cycling variantIndex.
+        const variantKind = typeof decision?.chosen?.kind === 'string' && decision.chosen.kind.trim()
+          ? decision.chosen.kind.trim()
+          : null;
+
         const payload = {
           aps: {
             alert: { title, body: hook },
@@ -526,6 +535,7 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
           quoteId,
           scheduledTime: dueSlot,
           deliveryDayLocal: finalNotice ? toLocalDateString(nowUtc, timezone) : deliveryDayLocal,
+          ...(variantKind ? { variant: variantKind } : {}),
         };
 
         let providerAccepted = false;
