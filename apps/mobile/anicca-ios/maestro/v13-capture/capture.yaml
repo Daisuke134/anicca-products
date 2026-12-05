@@ -52,16 +52,17 @@ appId: ai.anicca.twin
 - tapOn: { id: "v13-s11-continue" }
 - tapOn: { text: "許可", optional: true }
 - tapOn: { text: "Allow", optional: true }
-- extendedWaitUntil: { visible: { id: "v13-paywall-s0" }, timeout: 20000 }
+- tapOn: { id: "v13-s11-skip", optional: true }
+- extendedWaitUntil: { visible: { id: "v13-s12-continue" }, timeout: 20000 }
 - takeScreenshot: 13-paywall-1
 - tapOn: { id: "v13-s12-continue" }
-- extendedWaitUntil: { visible: { id: "v13-paywall-s1" }, timeout: 15000 }
+- extendedWaitUntil: { visible: { id: "v13-s13-continue" }, timeout: 15000 }
 - takeScreenshot: 14-paywall-2
 - tapOn: { id: "v13-s13-continue" }
-- extendedWaitUntil: { visible: { id: "v13-paywall-s2" }, timeout: 15000 }
+- extendedWaitUntil: { visible: { id: "v13-s14-continue" }, timeout: 15000 }
 - takeScreenshot: 15-paywall-3
 - tapOn: { id: "v13-s14-continue" }
-- extendedWaitUntil: { visible: { id: "v13-paywall-s3" }, timeout: 15000 }
+- extendedWaitUntil: { visible: { id: "v13-s15-continue" }, timeout: 15000 }
 - takeScreenshot: 16-paywall-4
 - tapOn: { id: "v13-s15-skip" }
 - extendedWaitUntil: { visible: { id: "v13-chat-input" }, timeout: 20000 }

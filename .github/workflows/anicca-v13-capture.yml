@@ -32,7 +32,12 @@ jobs:
           xcodegen
           xcodebuild -project Anicca.xcodeproj -scheme Anicca -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
-            build CODE_SIGNING_ALLOWED=NO 2>&1 | tail -30
+            build CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | tail -30
+          mkdir -p out
+          cp build.log out/build.log
+          find build/Build/Products -maxdepth 3 | head -40 > out/app-listing.txt
+          ls -la build/Build/Products/Debug-iphonesimulator/Anicca.app >> out/app-listing.txt
+          grep -i 'actool\|xcassets\|assetcatalog' build.log | head -20 > out/actool.txt || true
       - name: Boot simulator in Japanese
         run: |
           SIM=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9A-Za-z ]+' | sed 's/ *$//')
@@ -60,6 +65,8 @@ jobs:
           kill -INT $REC || true
           sleep 3
           xcrun simctl io "$UDID" screenshot out/final.png
+          cp ~/Library/Logs/DiagnosticReports/Anicca* out/ 2>/dev/null || true
+          ls ~/Library/Logs/DiagnosticReports > out/reports.txt 2>&1 || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

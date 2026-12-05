@@ -9,16 +9,13 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - Sources
-    resources:
-      - Resources/img/canonical.png
-      - Resources/img/excited.png
-      - Resources/img/happy.png
-      - Resources/img/laughing.png
-      - Resources/img/sad.png
-      - Resources/img/sleepy.png
+      - path: Resources
+        excludes:
+          - img/**
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ai.anicca.twin
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         GENERATE_INFOPLIST_FILE: YES
