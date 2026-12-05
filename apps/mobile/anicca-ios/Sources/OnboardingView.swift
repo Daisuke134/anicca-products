@@ -199,6 +199,8 @@ struct ChoiceChips: View {
                             selected = [opt.id]
                         }
                     }
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityIdentifier("v13-choice-\(opt.id)")
             }
         }
         .padding(.horizontal, 24)
