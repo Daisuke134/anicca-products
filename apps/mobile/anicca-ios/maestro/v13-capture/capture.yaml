@@ -7,7 +7,7 @@ appId: ai.anicca.twin
     arguments:
       ANICCA_LANG: ja
 - extendedWaitUntil: { visible: { id: "v13-s00-continue" }, timeout: 60000 }
-- assertVisible: { text: "毎日30秒" }
+- assertVisible: { text: "(?s)毎日30秒.*" } # 要素全体は「毎日30秒。\nあなたの分身が育つ」: maestro は全体一致のため正規表現で前方一致させる
 - takeScreenshot: 01-welcome
 - tapOn: { id: "v13-s00-continue" }
 - extendedWaitUntil: { visible: { id: "v13-s01-skip" }, timeout: 15000 }
