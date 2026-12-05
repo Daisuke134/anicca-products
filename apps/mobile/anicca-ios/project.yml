@@ -9,8 +9,9 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - Sources
-    resources:
-      - Resources/Assets.xcassets
+      - path: Resources
+        excludes:
+          - img/**
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ai.anicca.twin
