@@ -206,7 +206,7 @@ const COPY: Record<Locale, Copy> = {
       </>
     ),
     voicesBody:
-      'Example lines for a kinder inner voice.',
+      'Example lines Anicca might send.',
     voices: [
       {
         line: 'You are allowed to disappoint people who never asked how you were.',
