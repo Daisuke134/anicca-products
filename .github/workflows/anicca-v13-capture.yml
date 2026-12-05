@@ -54,7 +54,7 @@ jobs:
           xcrun simctl io "$UDID" recordVideo --codec h264 out/v13.mp4 &
           REC=$!
           sleep 3
-          (cd out && maestro --device "$UDID" test ../maestro/v13-capture/capture.yaml --test-output-dir . 2>&1 | tee maestro.log)
+          (cd out && MAESTRO_DRIVER_STARTUP_TIMEOUT=300000 maestro --device "$UDID" test ../maestro/v13-capture/capture.yaml --test-output-dir . 2>&1 | tee maestro.log)
           echo "maestro exit: ${PIPESTATUS[0]}" >> out/maestro.log
           sleep 2
           kill -INT $REC || true
