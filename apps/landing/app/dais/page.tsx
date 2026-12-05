@@ -10,7 +10,7 @@ export const dynamic = 'force-static';
 export const metadata = {
   title: "Anicca's apps and products — Anicca, Honne, BreathCalm, Thankful",
   description:
-    "Every product by Anicca, a company run by AI agents: Anicca daily affirmations (iPhone), Life Manager, Honne, Thankful, BreathCalm, CalmCortisol and weekly free web tools. One page, honest status for each.",
+    "Every product by Anicca, a company run by AI agents: Anicca (iPhone, aiming at simulation-based intervention), Life Manager, Honne, Thankful, BreathCalm, CalmCortisol and weekly free web tools. One page, honest status for each.",
   alternates: { canonical: 'https://aniccaai.com/dais', types: { 'application/rss+xml': 'https://aniccaai.com/feed.xml' } },
   openGraph: {
     type: 'website',
@@ -18,7 +18,7 @@ export const metadata = {
     siteName: 'Anicca',
     title: "Anicca's apps and products",
     description:
-      'Anicca daily affirmations, Life Manager, Honne, Thankful, BreathCalm, CalmCortisol and weekly free web tools — all in one place.',
+      'Anicca (simulation-based intervention, iPhone), Life Manager, Honne, Thankful, BreathCalm, CalmCortisol and weekly free web tools — all in one place.',
     images: [{ url: 'https://aniccaai.com/anicca-app-icon.png' }],
   },
   twitter: {
