@@ -112,6 +112,9 @@ export default async function AffirmationPracticeHowToPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_JSON_LD) }}
       />
+      <p style={{ maxWidth: "42rem", margin: "0 auto", padding: "0 1rem", textAlign: "center" }}>
+        Published <time dateTime="2026-11-30">November 30, 2026</time>.
+      </p>
       <section
         style={{ maxWidth: "42rem", margin: "0 auto", padding: "2rem 1rem" }}
       >
