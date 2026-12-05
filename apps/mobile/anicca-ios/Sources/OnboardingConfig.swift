@@ -4,7 +4,13 @@ import Foundation
 // 出所: files/design/onboarding-v13/screens.md(デザイン承認済み 2026-12-04)
 
 enum L10n {
-    static var lang: String = Locale.current.language.languageCode?.identifier == "ja" ? "ja" : "en"
+    // テスト用の上書き(起動引数 -ANICCA_LANG ja / en)。未指定なら端末の言語に従う
+    static var lang: String = {
+        if let forced = UserDefaults.standard.string(forKey: "ANICCA_LANG"), !forced.isEmpty {
+            return forced
+        }
+        return Locale.current.language.languageCode?.identifier == "ja" ? "ja" : "en"
+    }()
     static func t(_ ja: String, _ en: String) -> String { lang == "ja" ? ja : en }
 }
 

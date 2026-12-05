@@ -40,17 +40,19 @@ jobs:
           grep -i 'actool\|xcassets\|assetcatalog' build.log | head -20 > out/actool.txt || true
       - name: Boot simulator in Japanese
         run: |
-          SIM=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9A-Za-z ]+' | sed 's/ *$//')
-          echo "Using $SIM"
-          UDID=$(xcrun simctl list devices available | grep -m1 "$SIM" | grep -oE '[0-9A-F-]{36}')
+          # 公式のロケール経路(maestro test にはロケール指定がないため start-device で日本語のシミュレータを起動する)
+          export PATH="$HOME/.maestro/bin:$PATH"
+          maestro start-device --platform ios --device-locale ja_JP 2>&1 | tee start-device.txt || true
+          UDID=$(grep -oE '[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}' start-device.txt | head -1)
+          if [ -z "$UDID" ]; then
+            SIM=$(xcrun simctl list devices available | grep -m1 -oE 'iPhone [0-9A-Za-z ]+' | sed 's/ *$//')
+            UDID=$(xcrun simctl list devices available | grep -m1 "$SIM" | grep -oE '[0-9A-F-]{36}')
+            xcrun simctl boot "$UDID" || true
+          fi
           echo "UDID=$UDID" >> "$GITHUB_ENV"
-          xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl spawn "$UDID" defaults write -g AppleLanguages -array ja
           xcrun simctl spawn "$UDID" defaults write -g AppleLocale -string ja_JP
-          xcrun simctl shutdown "$UDID"
-          xcrun simctl boot "$UDID"
-          xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" build/Build/Products/Debug-iphonesimulator/Anicca.app
       - name: Record and run Maestro flow
         continue-on-error: true
