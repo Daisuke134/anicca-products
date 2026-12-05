@@ -114,6 +114,9 @@ export default async function StandByAffirmationsHowToPage() {
   return (
     <>
       {content}
+      <p style={{ maxWidth: "42rem", margin: "0 auto", padding: "0 1rem", textAlign: "center" }}>
+        Published <time dateTime="2026-11-28">November 28, 2026</time>.
+      </p>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_JSON_LD) }}
