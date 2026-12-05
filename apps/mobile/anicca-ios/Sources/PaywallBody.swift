@@ -5,6 +5,13 @@ struct PaywallBody: View {
     let index: Int
 
     var body: some View {
+        content
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("v13-paywall-s\(index)")
+    }
+
+    @ViewBuilder
+    private var content: some View {
         VStack(spacing: 14) {
             switch index {
             case 0:
