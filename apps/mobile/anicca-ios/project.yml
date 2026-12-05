@@ -10,12 +10,7 @@ targets:
     sources:
       - Sources
     resources:
-      - Resources/img/canonical.png
-      - Resources/img/excited.png
-      - Resources/img/happy.png
-      - Resources/img/laughing.png
-      - Resources/img/sad.png
-      - Resources/img/sleepy.png
+      - Resources/Assets.xcassets
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ai.anicca.twin
