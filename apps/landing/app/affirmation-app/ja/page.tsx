@@ -2,9 +2,9 @@ import AffirmationLanding from '@/components/affirmation/AffirmationLanding';
 import JsonLd from '@/components/JsonLd';
 
 export const metadata = {
-  title: "自分にやさしい言葉を。毎日のアファメーション | Anicca",
+  title: "Anicca｜シミュレーションで介入する。まずは無料のiPhoneアプリから",
   description:
-    "Aniccaは、自己否定や考えすぎ、難しい日に読む短いカードを届けるiPhoneのアファメーションアプリです。悩みを選び、通知を有効にして受け取ります。無料ダウンロード、任意のアプリ内サブスクリプション。",
+    "Aniccaは、シミュレーションで適切な人に適切なタイミング・手段で介入することをめざします。いまの無料iPhoneアプリ（App Store 1.11.3）は、回答をもとに言葉を選び、アニッチャが決めたタイミングで通知します。シミュレーションで選ぶ部分はこれからです。",
   alternates: {
     canonical: 'https://aniccaai.com/affirmation-app/ja',
     languages: {

@@ -82,15 +82,15 @@ const COPY: Record<Locale, Copy> = {
   en: {
     navBack: '← anicca.ai',
     navLang: 'JA',
-    eyebrow: 'Anicca · Daily affirmations for iPhone',
+    eyebrow: 'Anicca · Simulation-based intervention, iPhone app',
     heroLine1: (
       <>
-        Daily<br />affirmations
+        Not an<br />affirmation app.
       </>
     ),
-    heroLine2: <em className="not-italic text-gold/90">for a kinder<br />inner voice.</em>,
+    heroLine2: <em className="not-italic text-gold/90">Intervention,<br />by simulation.</em>,
     heroSub:
-      'When self-criticism gets loud, make room for a kinder thought. Anicca is an iPhone affirmation app: choose what you are struggling with, enable notifications, and receive short cards to read.',
+      'Anicca aims to reach the right person, at the right time, by the right means, using simulation. The iPhone app today (App Store 1.11.3) picks words from your answers to a few opening questions and notifies you at a time Anicca decides. Choosing who, when and by what means with simulation is what comes next.',
     ctaPrimary: 'Download on the App Store',
     platform: 'iPhone',
     platformMeta: 'Daily affirmation cards',
@@ -306,15 +306,15 @@ const COPY: Record<Locale, Copy> = {
   ja: {
     navBack: '← anicca.ai',
     navLang: 'EN',
-    eyebrow: 'Anicca · iPhoneのアファメーションアプリ',
+    eyebrow: 'Anicca · シミュレーションにもとづく介入 · iPhoneアプリ',
     heroLine1: (
       <>
-        自分に<br />やさしい<br />言葉を。
+        アファメーション<br />アプリではない。
       </>
     ),
-    heroLine2: <em className="not-italic text-gold/90">毎日の<br />アファメーション。</em>,
+    heroLine2: <em className="not-italic text-gold/90">シミュレーションで、<br />介入する。</em>,
     heroSub:
-      '自分を責めてしまう日に、少しやさしい言葉を。Aniccaは、短いカードが届くiPhoneのアファメーションアプリです。気になる悩みを選び、通知を有効にして受け取ります。',
+      'Aniccaがめざすのは、シミュレーションで、適切な人に、適切なタイミングと手段で介入することです。いまのiPhoneアプリ（App Store 1.11.3）は、最初の質問への回答をもとに言葉を選び、アニッチャが決めたタイミングで通知します。シミュレーションで「誰に・いつ・どの手段で」を選ぶ部分は、これからです。',
     ctaPrimary: 'App Store で入手',
     platform: 'iPhone',
     platformMeta: '短いアファメーションカード',
