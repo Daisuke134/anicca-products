@@ -74,7 +74,10 @@ appId: ai.anicca.twin
 - assertVisible: { id: "v13-chat-first-message" }
 # 永続化確認(G5): 状態を消さずに再起動し、ウェルカムに戻らずチャットが出ること
 - stopApp
-- launchApp
+- launchApp:
+    # 言語オーバーライドは起動引数(UserDefaults 引数ドメイン)のため再起動時にも渡す
+    arguments:
+      ANICCA_LANG: ja
 - extendedWaitUntil: { visible: { id: "v13-chat-input" }, timeout: 20000 }
 - assertNotVisible: { id: "v13-s00-continue" }
 - takeScreenshot: 18-relaunch-chat
