@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-06 02:36 JST",
+ "built_at": "2026-12-06 03:02 JST",
  "right_now": [
   {
    "agent": "参謀",
@@ -7,7 +7,7 @@
    "source": "LIVE-STATE.md",
    "task": "team-revenue-loop",
    "blocked": true,
-   "age_hours": 686.0,
+   "age_hours": 686.4,
    "stale": true
   },
   {
@@ -16,7 +16,7 @@
    "source": "BOARD",
    "task": "maritime-demo",
    "blocked": true,
-   "age_hours": 870.6,
+   "age_hours": 871.0,
    "stale": true
   },
   {
@@ -25,7 +25,7 @@
    "source": "BOARD",
    "task": "paid-gigs-to-revenue",
    "blocked": true,
-   "age_hours": 745.5,
+   "age_hours": 745.9,
    "stale": true
   },
   {
@@ -34,7 +34,7 @@
    "source": "BOARD",
    "task": "x402-price-0005-deploy",
    "blocked": true,
-   "age_hours": 695.3,
+   "age_hours": 695.7,
    "stale": true
   },
   {
@@ -43,7 +43,7 @@
    "source": "BOARD",
    "task": "naive-n2",
    "blocked": true,
-   "age_hours": 692.2,
+   "age_hours": 692.7,
    "stale": true
   },
   {
@@ -52,7 +52,7 @@
    "source": "LOOPS.md",
    "task": "loop #39b Anicca JP 固定枠投稿（RULE 0i）",
    "blocked": true,
-   "age_hours": 847.6,
+   "age_hours": 848.0,
    "stale": true
   },
   {
@@ -61,7 +61,7 @@
    "source": "BOARD",
    "task": "life-manager-8745",
    "blocked": true,
-   "age_hours": 688.9,
+   "age_hours": 689.3,
    "stale": true
   },
   {
@@ -70,7 +70,7 @@
    "source": "BOARD",
    "task": "hook-forensics-24h",
    "blocked": true,
-   "age_hours": 684.2,
+   "age_hours": 684.6,
    "stale": true
   },
   {
@@ -79,7 +79,7 @@
    "source": "BOARD",
    "task": "linkedin-posting",
    "blocked": true,
-   "age_hours": 695.1,
+   "age_hours": 695.5,
    "stale": true
   }
  ],
