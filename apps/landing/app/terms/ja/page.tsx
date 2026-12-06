@@ -49,7 +49,12 @@ export default function TermsJA() {
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">2. サービス概要</h2>
       <p className="mt-3 text-muted-foreground">
-        本サービスは、通知およびアプリ内コンテンツを通じて行動変容を支援するものです。医療・心理・法律その他の専門的助言を提供するものではありません。
+        本サービスはツイン（分身）型の伴走アプリです。オンボーディングの回答とチャットのメッセージをもとに、返信や睡眠・朝・習慣のサポートをパーソナライズするためのプライベートなプロフィール（「ツイン」）を作成します。本サービスは医療機器ではなく、医療・心理・法律その他の専門的助言を提供するものではなく、緊急時の相談窓口でもありません。
+      </p>
+
+      <h2 className="mt-10 text-xl font-semibold text-foreground">2a. AIチャットと第三者モデル</h2>
+      <p className="mt-3 text-muted-foreground">
+        チャットの返信は、当方のサーバーが呼び出す第三者の大規模言語モデルによって生成されます。メッセージを送信すると、メッセージ・直近の会話・ツインデータが返信生成のために当該事業者へ送信されます。AIの出力は誤りや不足を含むことがあり、医療・法律・財務・安全に関わる判断の根拠にしないでください。危険を感じる場合や自分を傷つけたい気持ちがある場合は、地域の緊急連絡先または相談窓口に連絡してください。送信する情報と送信しない情報はプライバシーポリシーに記載しています。
       </p>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">3. アカウント</h2>
@@ -103,7 +108,7 @@ export default function TermsJA() {
         <a href="/about/ja" className="underline">Aniccaについて →</a>
       </p>
 
-      <p className="mt-12 text-right text-sm text-muted-foreground">最終更新日: 2026年1月26日</p>
+      <p className="mt-12 text-right text-sm text-muted-foreground">最終更新日: 2026年12月6日</p>
     </main>
   );
 }
