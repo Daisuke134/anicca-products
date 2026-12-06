@@ -253,6 +253,34 @@ Pay per call with x402: no account or API key. An unpaid GET returns HTTP 402 wi
 - [ショート動画 台本 テンプレート：白紙から30秒を組み立てる36の型](https://aniccaai.com/blog/short-video-script-template-ja?utm_source=llms_txt&utm_medium=referral&utm_campaign=aeo)
 - [TikTok 広告 台本：撮影前の白紙を36本の話し方に変える例](https://aniccaai.com/blog/tiktok-ad-script-ja?utm_source=llms_txt&utm_medium=referral&utm_campaign=aeo)
 
+## More product and FAQ pages
+- [Affirmation App FAQ](https://aniccaai.com/affirmation-app-faq/)
+- [AI Cafe Tokyo](https://aniccaai.com/ai-cafe-tokyo/)
+- [AI Grave](https://aniccaai.com/ai-grave/)
+- [AI Monk Factory](https://aniccaai.com/ai-monk-factory)
+- [Best Affirmation Apps](https://aniccaai.com/best-affirmation-apps)
+- [Anicca (English home)](https://aniccaai.com/en)
+- [Honne FAQ](https://aniccaai.com/honne-faq/)
+- [Honne (Japanese)](https://aniccaai.com/honne/ja)
+- [Anicca (Japanese home)](https://aniccaai.com/ja)
+- [Best Affirmation Apps (Japanese)](https://aniccaai.com/ja/best-affirmation-apps)
+- [Life Manager](https://aniccaai.com/lm)
+- [Life Manager — the dollar gigs you can do on your phone, one email each morning](https://aniccaai.com/lm/newsletter)
+- [Lock Screen Affirmation Widget for iPhone](https://aniccaai.com/lock-screen-affirmation-widget-iphone)
+- [PDF Insight](https://aniccaai.com/pdf-insight)
+- [Tegami — The Daily Anicca Letter (Japanese)](https://aniccaai.com/tegami)
+- [Thankful FAQ](https://aniccaai.com/thankful-faq/)
+
+## Affirmation quizzes (English)
+- [Burnout](https://aniccaai.com/affirmation-app/en/quiz/burnout)
+- [Comparison](https://aniccaai.com/affirmation-app/en/quiz/comparison)
+- [Heartbreak](https://aniccaai.com/affirmation-app/en/quiz/heartbreak)
+- [Money Worry](https://aniccaai.com/affirmation-app/en/quiz/money-worry)
+- [Morning](https://aniccaai.com/affirmation-app/en/quiz/morning)
+- [Night Anxiety](https://aniccaai.com/affirmation-app/en/quiz/night-anxiety)
+- [Self Blame](https://aniccaai.com/affirmation-app/en/quiz/self-blame)
+- [Self Esteem](https://aniccaai.com/affirmation-app/en/quiz/self-esteem)
+
 ## Optional
 
 - [Sitemap](https://aniccaai.com/sitemap.xml)
