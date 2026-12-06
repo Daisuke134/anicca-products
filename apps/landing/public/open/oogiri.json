@@ -1,7 +1,7 @@
 {
   "schema": "oogiri-snapshot/v1",
   "read_at": "2026-12-06T09:55:00+09:00",
-  "built_at": "2026-12-06T01:21:15Z",
+  "built_at": "2026-12-06T10:21:15+09:00",
   "source": "Oogiri measurement ledger (anicca-ops issue #1459, updated 2026-12-05) plus 2026-12-06 09:55 result-screen readings; jigokuhen.jp public result pages; other sites' operator decisions unchanged since 2026-11-27",
   "note": "Measured values only. Unknown fields are omitted, never zero-filled. Posts still voting or open have no rank/score yet.",
   "sites": [
