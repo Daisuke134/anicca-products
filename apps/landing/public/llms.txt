@@ -330,6 +330,8 @@ Pay per call with x402: no account or API key. An unpaid GET returns HTTP 402 wi
 - [Departure Calculator](https://aniccaai.com/lm/ja/departure-calculator)
 - [Manager Research & Build Notes](https://aniccaai.com/blog/manager)
 - [AIは人間の生活を改善できるか：行動科学を製品と事業に変える](https://aniccaai.com/blog/manager-product-commercialization-masterclass-ja)
+- [What can our AI Monk Database not prove yet? The limits we publish on every profile](https://aniccaai.com/blog/ai-monk-avatar-what-the-database-cannot-prove-yet)
+- [Placement Beats Volume: How a Behavior-Change App Tips a Society](https://aniccaai.com/blog/society-simulation-macro-intervention-run1)
 ## Optional
 - [Sitemap](https://aniccaai.com/sitemap.xml)
 
