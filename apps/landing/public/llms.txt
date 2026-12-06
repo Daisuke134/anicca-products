@@ -199,6 +199,7 @@ Pay per call with x402: no account or API key. An unpaid GET returns HTTP 402 wi
 - [Anicca (Japanese home)](https://aniccaai.com/ja)
 - [Best Affirmation Apps (Japanese)](https://aniccaai.com/ja/best-affirmation-apps)
 - [Life Manager](https://aniccaai.com/lm)
+- [Life Manager — the dollar gigs you can do on your phone, one email each morning](https://aniccaai.com/lm/newsletter)
 - [Lock Screen Affirmation Widget for iPhone](https://aniccaai.com/lock-screen-affirmation-widget-iphone)
 - [PDF Insight](https://aniccaai.com/pdf-insight)
 - [Tegami — The Daily Anicca Letter (Japanese)](https://aniccaai.com/tegami)
@@ -327,6 +328,8 @@ Pay per call with x402: no account or API key. An unpaid GET returns HTTP 402 wi
 - [Travel Time Calculator App](https://aniccaai.com/lm/guide/travel-time-calculator-app)
 - [Ja](https://aniccaai.com/lm/ja)
 - [Departure Calculator](https://aniccaai.com/lm/ja/departure-calculator)
+- [Manager Research & Build Notes](https://aniccaai.com/blog/manager)
+- [AIは人間の生活を改善できるか：行動科学を製品と事業に変える](https://aniccaai.com/blog/manager-product-commercialization-masterclass-ja)
 ## Optional
 - [Sitemap](https://aniccaai.com/sitemap.xml)
 
