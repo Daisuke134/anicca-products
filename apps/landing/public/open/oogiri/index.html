@@ -98,7 +98,7 @@ function postRow(p){
   return '<tr><td>'+esc(p.site)+'</td><td>'+rd+(p.theme?' · '+esc(p.theme):'')+'</td><td>'+esc(p.posted)+'</td><td>'+esc(p.answer)+'</td>'
     +'<td class="r">'+show(p.good)+'</td><td class="r">'+show(p.bad)+'</td>'
     +'<td class="r">'+show(p.rank,'#')+'</td><td class="r">'+show(p.rank_of)+'</td>'
-    +'<td>'+(p.result_published?esc(p.result_published):'<span class="m">pending</span>')+'</td></tr>';
+    +'<td>'+(p.result_published?esc(p.result_published):(p.status==='result-published'?'published':'<span class="m">pending</span>'))+'</td></tr>';
 }
 function renderFeed(d){
   $('upd').textContent='Feed read '+fmtT(d.read_at)+'.';
