@@ -90,7 +90,7 @@ const COPY: Record<Locale, Copy> = {
     ),
     heroLine2: <em className="not-italic text-gold/90">Right person.<br />Right time.</em>,
     heroSub:
-      'Anicca aims to reach the right person, at the right time, by the right means, using simulation. The iPhone app today (App Store 1.11.3) picks words from your answers to a few opening questions and notifies you at a time Anicca decides. Choosing who, when and by what means with simulation is what comes next.',
+      'Anicca aims to reach the right person, at the right time, by the right means, using simulation. The iPhone app today (current App Store release) picks words from your answers to a few opening questions and notifies you at a time Anicca decides. Choosing who, when and by what means with simulation is what comes next.',
     ctaPrimary: 'Download on the App Store',
     platform: 'iPhone',
     platformMeta: 'Words picked from your answers',
@@ -183,7 +183,7 @@ const COPY: Record<Locale, Copy> = {
     showcase: [
       {
         title: 'Choose what is on your mind',
-        body: 'Answer a few opening questions about what is on your mind. Your answers shape the words you get, and Anicca decides when to notify you (App Store 1.11.3 release notes).',
+        body: 'Answer a few opening questions about what is on your mind. Your answers shape the words you get, and Anicca decides when to notify you (App Store release notes).',
         img: '/screenshots/en/onboarding.png',
       },
       {
@@ -281,7 +281,7 @@ const COPY: Record<Locale, Copy> = {
     faqEyebrow: 'VII. Questions',
     faqHeading: <>Things people ask.</>,
     faq: [
-      { q: "What is Anicca?", a: "Anicca aims at simulation-based intervention: reaching the right person, at the right time, by the right means. The iPhone app today (App Store 1.11.3) picks a short line for you from your answers to a few opening questions and notifies you at a time Anicca decides. Choosing who, when and by what means with simulation is what comes next. It is a support tool, not a medical treatment." },
+      { q: "What is Anicca?", a: "Anicca aims at simulation-based intervention: reaching the right person, at the right time, by the right means. The iPhone app today (current App Store release) picks a short line for you from your answers to a few opening questions and notifies you at a time Anicca decides. Choosing who, when and by what means with simulation is what comes next. It is a support tool, not a medical treatment." },
       { q: "How do I receive cards?", a: "Choose the topics you want support with, then allow notifications on your iPhone if you want the line to arrive during the day. You can manage that permission in iPhone Settings at any time. You can also add a Lock Screen widget so a new line is there when you pick up the phone. Opening the app is optional once that is set." },
       { q: "What does Anicca mean?", a: "Anicca is a Pāli word for impermanence: things change, including the feeling you are in right now. That idea sits behind the app's gentle tone. The cards are written to be short, specific and believable, not as a command to stay positive. The name is also the name of the company that makes the app." },
       { q: "How much does it cost?", a: "Anicca is free to download. Anicca Premium is $59.99/year in the US, with a 3-day free trial. Local prices, available plans, and renewal terms are shown on the purchase screen before you pay. Check that screen, not a blog post, for the price in your country." },
@@ -314,7 +314,7 @@ const COPY: Record<Locale, Copy> = {
     ),
     heroLine2: <em className="not-italic text-gold/90">適切な人に、<br />適切なタイミングで。</em>,
     heroSub:
-      'Aniccaがめざすのは、シミュレーションで、適切な人に、適切なタイミングと手段で介入することです。いまのiPhoneアプリ（App Store 1.11.3）は、最初の質問への回答をもとに言葉を選び、アニッチャが決めたタイミングで通知します。シミュレーションで「誰に・いつ・どの手段で」を選ぶ部分は、これからです。',
+      'Aniccaがめざすのは、シミュレーションで、適切な人に、適切なタイミングと手段で介入することです。いまのiPhoneアプリ（現在のApp Store版）は、最初の質問への回答をもとに言葉を選び、アニッチャが決めたタイミングで通知します。シミュレーションで「誰に・いつ・どの手段で」を選ぶ部分は、これからです。',
     ctaPrimary: 'App Store で入手',
     platform: 'iPhone',
     platformMeta: '回答をもとに選ばれる言葉',
@@ -392,7 +392,7 @@ const COPY: Record<Locale, Copy> = {
     showcase: [
       {
         title: '気になる悩みを選ぶ',
-        body: '最初の質問に答えます。回答をもとに今日の言葉が選ばれ、通知のタイミングはアニッチャが決めます（App Store 1.11.3のリリースノート）。',
+        body: '最初の質問に答えます。回答をもとに今日の言葉が選ばれ、通知のタイミングはアニッチャが決めます（App Storeのリリースノート）。',
         img: '/screenshots/ja/onboarding.png',
       },
       {
@@ -467,7 +467,7 @@ const COPY: Record<Locale, Copy> = {
     faqEyebrow: 'VII. よくある質問',
     faqHeading: <>聞かれること。</>,
     faq: [
-      { q: "Aniccaとは？", a: "Aniccaは、シミュレーションにもとづいて、適切な人に、適切なタイミングと手段で介入することをめざしています。いまのiPhoneアプリ（App Store 1.11.3）は、最初の質問への回答をもとに短い言葉を選び、アニッチャが決めたタイミングで通知します。シミュレーションで「誰に・いつ・どの手段で」を選ぶ部分は、これからです。医療ではなく、日常のサポートの道具です。" },
+      { q: "Aniccaとは？", a: "Aniccaは、シミュレーションにもとづいて、適切な人に、適切なタイミングと手段で介入することをめざしています。いまのiPhoneアプリ（現在のApp Store版）は、最初の質問への回答をもとに短い言葉を選び、アニッチャが決めたタイミングで通知します。シミュレーションで「誰に・いつ・どの手段で」を選ぶ部分は、これからです。医療ではなく、日常のサポートの道具です。" },
       { q: "カードはどう受け取りますか？", a: "支えが欲しいテーマを選び、日中に届けてほしい場合はiPhoneで通知を許可します。許可は「設定」でいつでも変えられます。ロック画面にウィジェットを置けば、スマホを手に取ったときに新しい一行がそこにあります。設定したあとは、アプリを開かなくても使えます。" },
       { q: "Aniccaの意味は？", a: "パーリ語で「無常」、物事は移り変わるという意味です。今いる感情も含めて、です。アプリのやさしい言葉の背景にある考え方です。カードは、前向きでいろという命令ではなく、短く、具体的で、信じられる一文になるように書いています。社名も同じ言葉です。" },
       { q: "料金は？", a: "ダウンロードは無料です。Anicca Premiumは米国価格で年額 $59.99、3日間の無料トライアル付きです。利用できるプラン、地域ごとの料金、更新条件は、支払う前の購入画面で確認できます。国ごとの価格は、記事ではなく、その画面を見てください。" },

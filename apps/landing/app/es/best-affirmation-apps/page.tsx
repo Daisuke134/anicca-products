@@ -49,7 +49,7 @@ const D = {
       name: "Anicca — Daily Affirmations",
       url: "https://apps.apple.com/app/id6755129214?pt=93486075&ct=seo_best_affirm_es&mt=8",
       best: "La mejor si olvidas abrir las apps",
-      why: "Anicca no es una biblioteca que se hojea: busca la intervención basada en simulación (la persona adecuada, en el momento y por el medio adecuados). Según las notas de la versión 1.11.3 en App Store, el modelo elige las palabras del día a partir de tus respuestas de incorporación y Anicca decide cuándo enviar la notificación. Sin rachas ni feed. El 29 de noviembre de 2026: versión 1.11.2, iOS 16.6 o posterior, 1 valoración en App Store con un 5,0. Es mucho más pequeña que I am o Innertune; está en esta lista porque resuelve otro problema, no porque sea la más grande.",
+      why: "Anicca no es una biblioteca que se hojea: busca la intervención basada en simulación (la persona adecuada, en el momento y por el medio adecuados). Según las notas de la versión actual en App Store, el modelo elige las palabras del día a partir de tus respuestas de incorporación y Anicca decide cuándo enviar la notificación. Sin rachas ni feed. El 29 de noviembre de 2026: versión 1.11.2, iOS 16.6 o posterior, 1 valoración en App Store con un 5,0. Es mucho más pequeña que I am o Innertune; está en esta lista porque resuelve otro problema, no porque sea la más grande.",
       note: "Descarga gratuita. Anicca Premium cuesta 59,99 USD al año en EE. UU., con 3 días de prueba. Los precios locales, otros planes y las condiciones de renovación aparecen en la pantalla de compra. Solo iPhone. Divulgación: la hacemos nosotros.",
     },
   ],
