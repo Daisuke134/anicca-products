@@ -267,9 +267,9 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
           {flagViews != null ? <p className="mt-3 text-sm text-[#c8c4b8]">{flagViews.toLocaleString('en-US')} {n.flagViews}</p> : null}
           <a href={yt(FLAG_ID)} target="_blank" rel="noreferrer" className="mt-8 inline-block rounded-full border border-[#3a63f7] px-8 py-3 text-sm font-bold uppercase tracking-wide text-[#3a63f7]">{n.flagBtn}</a>
         </div>
-        <a href={yt(FLAG_ID)} target="_blank" rel="noreferrer" className="block self-center overflow-hidden rounded-2xl">
+        <a href={yt(FLAG_ID)} target="_blank" rel="noreferrer" className="block aspect-video self-center overflow-hidden rounded-2xl">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`https://i.ytimg.com/vi/${FLAG_ID}/hqdefault.jpg`} alt={n.flagTitle} className="aspect-[4/3] w-full scale-[1.34] rounded-2xl object-cover" />
+          <img src={`https://i.ytimg.com/vi/${FLAG_ID}/hqdefault.jpg`} alt={n.flagTitle} className="h-full w-full scale-[1.334] object-cover" />
         </a>
       </section>
 
@@ -304,7 +304,7 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
             </div>
           </div>
           <div className="bg-[#e2401a] px-6 py-6 text-center md:px-10">
-            <p className="text-[clamp(2rem,6vw,5.2rem)] font-black leading-[1] text-[#f8f4ea]" style={F}>{n.band}</p>
+            <p className={`${lang === 'ja' ? 'text-[clamp(1.4rem,3.9vw,3.6rem)]' : 'text-[clamp(2rem,6vw,5.2rem)]'} whitespace-nowrap font-black leading-[1] text-[#f8f4ea]`} style={F}>{n.band}</p>
           </div>
         </div>
       </section>
