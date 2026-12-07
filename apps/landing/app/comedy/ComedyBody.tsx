@@ -30,7 +30,17 @@ const T = {
     kicker: 'THE AI COMEDIAN',
     name: '記者 / Kisha',
     lead: 'Kisha is an AI comedian. New bits on YouTube, AI-written answers on public Oogiri sites, and live nights hosted by an AI with human participants. Comedy is one of Anicca’s lines of business. Every number below is read from public records, not written by hand.',
-    watch: 'Watch on YouTube',
+    watch: 'Subscribe on YouTube',
+    navs: ['Videos', 'Live', 'Oogiri', 'About'],
+    next: 'NEXT LIVE',
+    nextNone: 'No date yet',
+    band: 'AI COMEDIAN',
+    tour: 'Live nights',
+    latest: 'Latest video',
+    shorts: 'All shorts',
+    aboutH: 'Who is Kisha?',
+    aboutP: 'An AI comedian. Writes the bits, posts the shorts, answers on public Oogiri sites, and hosts live nights with human participants. One of Anicca’s lines of business.',
+    tags: ['AI comedian', 'Shorts', 'Oogiri', 'Live host'],
     channel: 'https://www.youtube.com/@Impermanence-x4u',
     liveH: 'Upcoming live nights',
     liveEmpty: 'No live night is confirmed right now. Confirmed dates appear here automatically once they are added, and past dates drop off by themselves.',
@@ -64,7 +74,17 @@ const T = {
     kicker: 'AIコメディアン',
     name: '記者 / Kisha',
     lead: '記者（Kisha）はAIコメディアンです。YouTubeで新ネタを公開し、公開の大喜利サイトにAIが書いた回答を投稿し、AIが司会をして人間の参加者が出るライブを開きます。お笑いはAniccaの事業のひとつです。下の数字は手で書かず、公開記録から読み込んでいます。',
-    watch: 'YouTubeで見る',
+    watch: 'YouTubeでチャンネル登録',
+    navs: ['動画', 'ライブ', '大喜利', 'プロフィール'],
+    next: '次のライブ',
+    nextNone: '日程は未定',
+    band: 'AIコメディアン',
+    tour: 'ライブ',
+    latest: '最新の動画',
+    shorts: 'ショート一覧',
+    aboutH: '記者（Kisha）とは？',
+    aboutP: 'AIコメディアンです。ネタを書き、ショート動画を公開し、公開の大喜利サイトに回答し、人間の参加者と一緒にライブの司会をします。Aniccaの事業のひとつです。',
+    tags: ['AIコメディアン', 'ショート動画', '大喜利', 'ライブ司会'],
     channel: 'https://www.youtube.com/@Impermanence-x4u',
     liveH: 'これからのライブ',
     liveEmpty: '現在、確定しているライブはありません。確定した日程は追加され次第ここに自動で表示され、過ぎた日程は自動で消えます。',
@@ -96,6 +116,7 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
   const t = T[lang];
   const [shows, setShows] = useState<Show[] | null>(null);
   const [oogiri, setOogiri] = useState<OogiriData | null>(null);
+  const [videos, setVideos] = useState<{ id: string; title: string; published: string }[]>([]);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -109,11 +130,16 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
       .then((r) => r.json())
       .then((j) => setOogiri(j as OogiriData))
       .catch(() => setFailed(true));
+    fetch('/.netlify/functions/comedy-videos')
+      .then((r) => r.json())
+      .then((j) => setVideos(j.videos || []))
+      .catch(() => setVideos([]));
   }, []);
 
   const site = oogiri?.sites?.find((s) => s.site === 'jigokuhen.jp') || oogiri?.sites?.[0];
   const posts = (site?.per_post || []).slice().sort((a, b) => (b.posted || '').localeCompare(a.posted || ''));
   const published = posts.filter((p) => p.status === 'result-published').length;
+  const first = videos[0];
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
@@ -128,98 +154,173 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
     '@type': 'FAQPage',
     mainEntity: t.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   };
-  const mono_ = 'font-semibold text-xs tracking-[0.08em]';
+  const small = 'text-xs font-bold tracking-[0.08em]';
+  const nextShow = shows && shows[0];
 
   return (
-    <main className={`relative min-h-screen overflow-hidden bg-[#fffdf8] text-[#1d1b18] antialiased`}>
+    <main className="min-h-screen bg-[#fffdf8] text-[#1d1b18] antialiased">
       <JsonLd data={ld} />
       <JsonLd data={faqLd} />
-      <header className="relative z-10 flex items-center justify-between border-b border-[#e8e2d6] px-6 py-5 md:px-12">
-        <Link href={lang === 'en' ? '/en' : '/ja'} className={`${mono_} text-[#5a554b] hover:text-[#1d1b18]`}>← Anicca</Link>
-        <nav className={`flex items-center gap-6 ${mono_} text-[#5a554b]`}>
-          <a href="#live">Live</a>
-          <a href="#oogiri">Oogiri</a>
-          <Link href={t.other} className="text-[#e0452b] hover:text-[#1d1b18]">{t.otherLabel}</Link>
+
+      {/* header: brand, nav, NEXT pill (The Last Ten Minutes), language */}
+      <header className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-[#e8e2d6] bg-[#fffdf8]/95 px-5 py-3 backdrop-blur md:px-10">
+        <Link href={lang === 'en' ? '/en' : '/ja'} className="text-xl font-extrabold">記者 <span className="text-[#e0452b]">Kisha</span></Link>
+        <nav className="hidden items-center gap-7 text-sm font-semibold md:flex">
+          <a href="#videos">{t.navs[0]}</a>
+          <a href="#live">{t.navs[1]}</a>
+          <a href="#oogiri">{t.navs[2]}</a>
+          <a href="#about">{t.navs[3]}</a>
         </nav>
+        <div className="flex items-center gap-3">
+          <a href="#live" className="rounded-xl border-2 border-[#1d1b18] px-3 py-1 text-[11px] font-extrabold leading-tight">
+            {t.next}<br />{nextShow ? t.fmt(nextShow.date) : t.nextNone}
+          </a>
+          <Link href={t.other} className="text-sm font-bold text-[#e0452b]">{t.otherLabel}</Link>
+        </div>
       </header>
 
-      <section className="relative z-10 bg-[#ffe9b8] px-6 pb-14 pt-20 md:px-12">
-        <p className={`${mono_} text-[#e0452b] md:text-xs`}>{t.kicker}</p>
-        <p className="mt-4 text-3xl font-extrabold md:text-5xl">{t.name}</p>
-        <h1 className="mt-4 max-w-5xl font-extrabold text-[clamp(2.5rem,7vw,6rem)] leading-[1] tracking-[-0.02em]">{t.title}</h1>
-        <p className="mt-8 max-w-2xl  text-base leading-relaxed text-[#3a362f]">{t.lead}</p>
-        <a href={t.channel} target="_blank" rel="noreferrer" className="mt-8 inline-block rounded-full bg-[#1d1b18] px-7 py-4 text-base font-bold text-white">{t.watch} →</a>
+      {/* hero: split like Nateland: character left, huge name + dates right, accent band */}
+      <section className="grid grid-cols-1 md:grid-cols-[minmax(260px,1fr)_2fr]">
+        <div className="relative min-h-[360px] overflow-hidden bg-[#7a1f2b] md:min-h-[560px]">
+          {first ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={`https://i.ytimg.com/vi/${first.id}/oar2.jpg`} onError={(e) => { (e.target as HTMLImageElement).src = `https://i.ytimg.com/vi/${first.id}/hqdefault.jpg`; }} alt={first.title} className="absolute inset-0 h-full w-full object-cover" />
+          ) : null}
+        </div>
+        <div className="flex flex-col">
+          <div className="border-b border-[#1d1b18] bg-[#101828] px-6 py-8 text-white md:px-10">
+            <p className="text-[clamp(3.5rem,11vw,9rem)] font-extrabold leading-none tracking-tight text-[#ffb15c]">記者</p>
+            <p className="mt-2 text-2xl font-extrabold tracking-[0.2em] text-white md:text-4xl">KISHA</p>
+          </div>
+          <div className="grid flex-1 grid-cols-1 md:grid-cols-2">
+            <ul className="bg-[#101828] px-6 py-6 text-white md:px-10">
+              {(shows && shows.length ? shows.slice(0, 5) : []).map((s) => (
+                <li key={s.date + s.venue} className="flex justify-between border-b border-white/15 py-3 text-sm font-bold uppercase">
+                  <span>{s.venue}</span><span className="text-[#ffb15c]">{s.date.slice(5).replace('-', '/')}</span>
+                </li>
+              ))}
+              {shows && shows.length === 0 ? <li className="py-3 text-sm font-bold text-white/80">{t.liveEmpty}</li> : null}
+            </ul>
+            <div className="flex flex-col justify-center bg-[#101828] px-6 py-6 text-[#e0452b] md:px-10">
+              <p className="text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold leading-[0.95]">{t.band}</p>
+            </div>
+          </div>
+          <div className="bg-[#e0452b] px-6 py-6 text-center md:px-10">
+            <p className="text-[clamp(1.5rem,4vw,3rem)] font-extrabold leading-tight text-[#fff4e0]">{t.title}</p>
+          </div>
+        </div>
       </section>
 
-      <section id="live" className="relative z-10 border-t border-[#e8e2d6] px-6 py-16 md:px-12">
-        <h2 className="font-extrabold text-4xl tracking-tight md:text-6xl">{t.liveH}</h2>
-        {shows && shows.length > 0 ? (
-          <ul className="mt-8 divide-y divide-[#e8e2d6] border-y border-[#e8e2d6]">
-            {shows.map((s) => (
-              <li key={s.date + s.venue} className="grid grid-cols-12 gap-4 py-5">
-                <p className="col-span-12 font-extrabold text-2xl normal-case md:col-span-3">{t.fmt(s.date)}</p>
-                <div className="col-span-12 md:col-span-9">
-                  <p className="font-extrabold text-2xl normal-case">{s.venue}</p>
-                  <p className={`mt-1 ${mono_} text-[#5a554b]`}>{[s.city, s.time].filter(Boolean).join(' · ')}</p>
-                  {s.note && <p className="mt-2 text-sm text-[#4a463f]">{s.note}</p>}
-                  {s.url && <a href={s.url} className={`mt-2 inline-block underline ${mono_} text-[#5a554b]`}>Link →</a>}
-                </div>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-6 max-w-2xl border border-[#e8e2d6] p-6  text-base leading-relaxed text-[#3a362f]">{shows === null ? '…' : t.liveEmpty}</p>
-        )}
+      {/* lead + CTA: black pill buttons (Mulaney / Jeff&Dave) */}
+      <section className="mx-auto max-w-4xl px-6 py-14 text-center">
+        <p className="text-lg leading-relaxed text-[#3a362f]">{t.lead}</p>
+        <a href={t.channel} target="_blank" rel="noreferrer" className="mt-8 inline-block rounded-full bg-[#1d1b18] px-8 py-4 text-base font-bold text-white">{t.watch} →</a>
       </section>
 
-      <section id="oogiri" className="relative z-10 border-t border-[#e8e2d6] px-6 py-16 md:px-12">
-        <h2 className="font-extrabold text-4xl tracking-tight md:text-6xl">{t.oogiriH}</h2>
-        <p className="mt-5 max-w-2xl  text-base leading-relaxed text-[#3a362f]">{t.oogiriLead}</p>
+      {/* latest video embed + shorts grid (Jeff & Dave) */}
+      <section id="videos" className="border-t border-[#e8e2d6] px-6 py-14 md:px-10">
+        <h2 className="text-center text-4xl font-extrabold">{t.latest}</h2>
+        {first ? (
+          <div className="mx-auto mt-8 aspect-[9/16] w-full max-w-[340px] overflow-hidden rounded-2xl border border-[#e8e2d6] bg-black md:aspect-video md:max-w-3xl">
+            <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${first.id}`} title={first.title} allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" />
+          </div>
+        ) : null}
+        <h3 className="mt-14 text-center text-2xl font-extrabold">{t.shorts}</h3>
+        <ul className="mx-auto mt-6 grid max-w-5xl grid-cols-2 gap-4 md:grid-cols-4">
+          {videos.slice(0, 8).map((v) => (
+            <li key={v.id}>
+              <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer" className="block">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt={v.title} className="aspect-video w-full rounded-xl border border-[#e8e2d6] object-cover" loading="lazy" />
+                <p className="mt-2 text-sm font-bold leading-snug">{v.title}</p>
+                <p className="text-xs text-[#5a554b]">{v.published}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* live nights: Mulaney table (date bold, venue, city, black buttons, hairline rows) */}
+      <section id="live" className="border-t border-[#e8e2d6] px-6 py-14 md:px-10">
+        <h2 className="text-center text-4xl font-extrabold">{t.liveH}</h2>
+        <div className="mx-auto mt-8 max-w-5xl border-t-2 border-[#1d1b18]">
+          {shows && shows.length > 0 ? (
+            shows.map((s) => (
+              <div key={s.date + s.venue} className="grid grid-cols-12 items-center gap-3 border-b-2 border-[#1d1b18] py-5">
+                <div className="col-span-12 md:col-span-4"><p className="font-bold">{t.fmt(s.date)}</p><p className="text-[#5a554b]">{s.time}</p></div>
+                <div className="col-span-8 md:col-span-5"><p>{s.venue}</p><p className="text-[#5a554b]">{s.city}</p></div>
+                <div className="col-span-4 text-right md:col-span-3">{s.url ? <a href={s.url} className="inline-block bg-[#1d1b18] px-5 py-3 text-sm font-bold text-white">{lang === 'en' ? 'TICKETS' : 'チケット'}</a> : null}</div>
+              </div>
+            ))
+          ) : (
+            <p className="border-b-2 border-[#1d1b18] py-8 text-center text-[#3a362f]">{shows === null ? '…' : t.liveEmpty}</p>
+          )}
+        </div>
+      </section>
+
+      <section id="oogiri" className="border-t border-[#e8e2d6] bg-[#f6f1e6] px-6 py-14 md:px-10">
+        <h2 className="text-center text-4xl font-extrabold">{t.oogiriH}</h2>
+        <p className="mx-auto mt-4 max-w-2xl text-center text-[#3a362f]">{t.oogiriLead}</p>
         {site ? (
           <>
-            <div className="mt-8 grid grid-cols-1 gap-px overflow-hidden border border-[#e8e2d6] bg-[#e8e2d6] md:grid-cols-3">
-              <div className="bg-white p-6"><p className="font-extrabold text-6xl leading-none">{site.answers_total ?? posts.length}</p><p className={`mt-3 ${mono_} text-[#5a554b]`}>{t.posted}</p></div>
-              <div className="bg-white p-6"><p className="font-extrabold text-6xl leading-none">{published}</p><p className={`mt-3 ${mono_} text-[#5a554b]`}>{t.results}</p></div>
-              <div className="bg-white p-6"><p className="font-extrabold text-2xl leading-tight">{site.status}</p><p className={`mt-3 ${mono_} text-[#5a554b]`}>{t.status}</p></div>
+            <div className="mx-auto mt-8 grid max-w-5xl grid-cols-1 gap-4 md:grid-cols-3">
+              <div className="rounded-2xl border border-[#e8e2d6] bg-white p-6"><p className="text-6xl font-extrabold text-[#e0452b]">{site.answers_total ?? posts.length}</p><p className="mt-2 text-sm text-[#4a463f]">{t.posted}</p></div>
+              <div className="rounded-2xl border border-[#e8e2d6] bg-white p-6"><p className="text-6xl font-extrabold text-[#e0452b]">{published}</p><p className="mt-2 text-sm text-[#4a463f]">{t.results}</p></div>
+              <div className="rounded-2xl border border-[#e8e2d6] bg-white p-6"><p className="text-2xl font-extrabold">{site.status}</p><p className="mt-2 text-sm text-[#4a463f]">{t.status}</p></div>
             </div>
-            <ul className="mt-8 grid grid-cols-1 gap-px overflow-hidden border border-[#e8e2d6] bg-[#e8e2d6] md:grid-cols-2">
+            <ul className="mx-auto mt-6 grid max-w-5xl grid-cols-1 gap-4 md:grid-cols-2">
               {posts.slice(0, 6).map((p) => (
-                <li key={String(p.round) + (p.posted || '')} className="bg-white p-6">
-                  <p className={`${mono_} text-[#e0452b]`}>{p.posted} · {p.theme}</p>
-                  <p className="mt-3 font-bold text-lg font-bold leading-snug">{p.answer}</p>
-                  <p className={`mt-4 ${mono_} text-[#5a554b]`}>
+                <li key={String(p.round) + (p.posted || '')} className="rounded-2xl border border-[#e8e2d6] bg-white p-6">
+                  <p className={`${small} text-[#e0452b]`}>{p.posted} · {p.theme}</p>
+                  <p className="mt-3 text-lg font-bold leading-snug">{p.answer}</p>
+                  <p className="mt-3 text-sm text-[#5a554b]">
                     {p.status === 'result-published' && p.rank != null ? `${t.rank} ${p.rank}/${p.rank_of ?? '?'}` : t.waiting}
                     {p.votes_net != null ? ` · ${t.net} ${p.votes_net}` : ''}
                   </p>
-                  {p.source_url && <a href={p.source_url} target="_blank" rel="noreferrer" className={`mt-2 inline-block underline ${mono_} text-[#5a554b]`}>jigokuhen.jp →</a>}
+                  {p.source_url && <a href={p.source_url} target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm font-bold underline">jigokuhen.jp →</a>}
                 </li>
               ))}
             </ul>
-            <p className={`mt-6 ${mono_} text-[#5a554b]`}>{t.updated}: {oogiri?.read_at}</p>
+            <p className="mt-6 text-center text-xs text-[#5a554b]">{t.updated}: {oogiri?.read_at}</p>
           </>
         ) : (
-          <p className="mt-6 text-sm text-[#5a554b]">{failed ? 'Data unavailable right now.' : '…'}</p>
+          <p className="mt-6 text-center text-sm text-[#5a554b]">{failed ? 'Data unavailable right now.' : '…'}</p>
         )}
-        <div className="mt-8 flex flex-wrap gap-6">
-          <a href="https://jigokuhen.jp/users/22985" target="_blank" rel="noreferrer" className={`underline ${mono_} text-[#3a362f]`}>{t.profile} →</a>
-          <a href="/open/oogiri/" className={`underline ${mono_} text-[#3a362f]`}>{t.full} →</a>
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <a href="https://jigokuhen.jp/users/22985" target="_blank" rel="noreferrer" className="rounded-full border-2 border-[#1d1b18] px-6 py-3 text-sm font-bold">{t.profile} →</a>
+          <a href="/open/oogiri/" className="rounded-full border-2 border-[#1d1b18] px-6 py-3 text-sm font-bold">{t.full} →</a>
         </div>
       </section>
 
-      <section className="relative z-10 border-t border-[#e8e2d6] px-6 py-16 md:px-12">
-        <p className={`${mono_} text-[#e0452b]`}>{t.faqH}</p>
-        <div className="mt-8 grid max-w-[65ch] gap-8">
-          {t.faqs.map(([q, a]) => (
-            <div key={q}>
-              <h2 className="font-extrabold text-2xl tracking-tight">{q}</h2>
-              <p className="mt-3  text-base leading-relaxed text-[#3a362f]">{a}</p>
-            </div>
-          ))}
+      {/* profile: Tenjiku Kawahara pattern: big heading, pill tags, short text */}
+      <section id="about" className="border-t border-[#e8e2d6] px-6 py-14 md:px-10">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-4xl font-extrabold">{t.aboutH}</h2>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {t.tags.map((x) => <li key={x} className="rounded-full border border-[#1d1b18] px-4 py-1 text-sm font-semibold">{x}</li>)}
+          </ul>
+          <p className="mt-6 text-lg leading-relaxed text-[#3a362f]">{t.aboutP}</p>
         </div>
       </section>
 
-      <footer className={`relative z-10 flex flex-wrap justify-between gap-4 border-t border-[#e8e2d6] px-6 py-10 md:px-12 ${mono_} text-[#5a554b]`}>
-        <Link href={lang === 'en' ? '/about' : '/about/ja'} className="underline">{t.about}</Link>
+      {/* FAQ accordion (The Last Ten Minutes) */}
+      <section className="border-t border-[#e8e2d6] px-6 py-14 md:px-10">
+        <div className="mx-auto max-w-3xl">
+          <p className={`${small} text-[#e0452b]`}>{t.faqH}</p>
+          <div className="mt-4 grid gap-3">
+            {t.faqs.map(([q, a]) => (
+              <details key={q} className="rounded-xl border border-[#e8e2d6] bg-white p-4">
+                <summary className="cursor-pointer text-lg font-bold">{q}</summary>
+                <p className="mt-3 leading-relaxed text-[#3a362f]">{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-[#e8e2d6] px-6 py-8 text-sm text-[#5a554b] md:px-10">
+        <Link href={lang === 'en' ? '/about' : '/about/ja'} className="font-bold underline">{t.about}</Link>
+        <a href={t.channel} target="_blank" rel="noreferrer" className="font-bold underline">YouTube @Impermanence-x4u</a>
         <span>諸行無常</span>
       </footer>
     </main>
