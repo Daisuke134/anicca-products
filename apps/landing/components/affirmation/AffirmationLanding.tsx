@@ -95,7 +95,7 @@ const COPY: Record<Locale, Copy> = {
     platform: 'iPhone',
     platformMeta: 'Words picked from your answers',
     badges: [
-      'iOS 16.6+',
+      'iOS 17.0+',
       'Short cards',
       'Choose your topics',
       'Notifications',
@@ -129,15 +129,15 @@ const COPY: Record<Locale, Copy> = {
     numbersEyebrow: 'The numbers, with sources',
     numbersHeading: <>Real figures, dated<br /><em className="text-mist">so you can check them.</em></>,
     numbersIntro:
-      'Every number on this page can be traced. App Store figures were read from Apple’s public iTunes Lookup API; Anicca’s own MRR is the live total shown on our dashboard and is small and stated plainly.',
+      'Every number on this page can be traced. App Store figures were read from Apple’s public iTunes Lookup API; Anicca’s own revenue is shown live on our dashboard and is small and stated plainly.',
     numbers: [
       { value: '741,077', label: 'App Store ratings for I am', sub: 'at 4.83, iTunes Lookup, 30 Nov 2026' },
-      { value: '1', label: 'App Store rating for Anicca', sub: 'at 5.0, version 1.11.2, 30 Nov 2026' },
+      { value: '49 JP · 1 US', label: 'App Store ratings for Anicca', sub: 'at 4.53 (JP) and 5.0 (US), iTunes Lookup, 7 Dec 2026' },
       { value: '$59.99', label: 'Anicca Premium, per year (US)', sub: '3-day free trial, price on the purchase screen' },
-      { value: '$12.34', label: 'Anicca MRR, live total', sub: '$12.34 as of 30 Nov 2026, aniccaai.com/open' },
+      { value: '/open', label: 'Anicca revenue, live', sub: 'not copied here because it changes daily; aniccaai.com/open is the source' },
     ],
     numbersSource:
-      'Sources: iTunes Lookup API (I am id 874656917, Anicca id 6755129214) read 30 November 2026; Anicca MRR is the total shown at aniccaai.com/open (data read 30 November 2026 05:37 JST). App Store counts and MRR change daily — treat them as a dated snapshot, and /open as the live source of truth.',
+      'Sources: iTunes Lookup API (I am id 874656917 read 30 November 2026; Anicca id 6755129214 read 7 December 2026). Anicca revenue is whatever aniccaai.com/open shows now. App Store counts change daily — treat them as a dated snapshot, and /open as the live source of truth.',
 
     storyEyebrow: 'I. The premise',
     storyHeading: (
@@ -188,7 +188,7 @@ const COPY: Record<Locale, Copy> = {
       },
       {
         title: 'Allow a little reminder',
-        body: 'Enable notifications on your iPhone to receive your daily lines. You can manage notification permission in iPhone Settings. A chat that learns your situation and leads to nudges and reminders is still in development and is not in the app yet.',
+        body: 'Enable notifications on your iPhone to receive your daily lines. You can manage notification permission in iPhone Settings. A chat that learns your situation and leads to nudges and reminders is not in the current App Store release yet.',
         img: '/screenshots/en/notification.png',
       },
       {
@@ -285,7 +285,7 @@ const COPY: Record<Locale, Copy> = {
       { q: "How do I receive cards?", a: "Choose the topics you want support with, then allow notifications on your iPhone if you want the line to arrive during the day. You can manage that permission in iPhone Settings at any time. You can also add a Lock Screen widget so a new line is there when you pick up the phone. Opening the app is optional once that is set." },
       { q: "What does Anicca mean?", a: "Anicca is a Pāli word for impermanence: things change, including the feeling you are in right now. That idea sits behind the app's gentle tone. The cards are written to be short, specific and believable, not as a command to stay positive. The name is also the name of the company that makes the app." },
       { q: "How much does it cost?", a: "Anicca is free to download. Anicca Premium is $59.99/year in the US, with a 3-day free trial. Local prices, available plans, and renewal terms are shown on the purchase screen before you pay. Check that screen, not a blog post, for the price in your country." },
-      { q: "Which iPhones are supported?", a: "Anicca requires iOS 16.6 or later, which is the compatibility listed on the App Store on 29 November 2026 (version 1.11.2). Older iPhones that cannot run that system are not supported. Check the live App Store listing for current compatibility before you download." },
+      { q: "Which iPhones are supported?", a: "Anicca requires iOS 17.0 or later, which is the compatibility listed on the App Store on 7 December 2026. Older iPhones that cannot run that system are not supported. Check the live App Store listing for current compatibility before you download." },
       { q: "Where can I read about privacy?", a: "The Privacy Policy is linked from the App Store listing and from this site. Read that document for details about how your data is handled. The product is built so you can use the cards without a social feed or a public profile." },
     ],
 
@@ -318,7 +318,7 @@ const COPY: Record<Locale, Copy> = {
     ctaPrimary: 'App Store で入手',
     platform: 'iPhone',
     platformMeta: '回答をもとに選ばれる言葉',
-    badges: ['iOS 16.6+', '短いカード', '悩みを選ぶ', '通知で受け取る', '無料ダウンロード'],
+    badges: ['iOS 17.0+', '短いカード', '悩みを選ぶ', '通知で受け取る', '無料ダウンロード'],
     proofRow: '悩みを選ぶ · 通知を有効にする · 短いカードを読む',
 
     answersEyebrow: 'よくある問いへの回答',
@@ -350,12 +350,12 @@ const COPY: Record<Locale, Copy> = {
       'このページの数字はすべて出典をたどれます。App Storeの数字はAppleの公開iTunes Lookup APIから、Anicca自身の売上は公開ダッシュボードから取得し、小さな数字もそのまま書いています。',
     numbers: [
       { value: '741,077', label: 'I am のApp Store評価件数', sub: '4.83・iTunes Lookup・2026年11月30日' },
-      { value: '1', label: 'Anicca のApp Store評価件数', sub: '5.0・バージョン1.11.2・2026年11月30日' },
+      { value: '日本49・米国1', label: 'Anicca のApp Store評価件数', sub: '日本4.53・米国5.0・iTunes Lookup・2026年12月7日' },
       { value: '$59.99', label: 'Anicca Premium 年額（米国）', sub: '3日間の無料トライアル・価格は購入画面で' },
-      { value: '$12.34', label: 'Anicca のMRR（ライブ合計）', sub: '2026年11月30日時点・aniccaai.com/open' },
+      { value: '/open', label: 'Anicca の売上（ライブ）', sub: '日々変わるため転記せず、aniccaai.com/open を出典とします' },
     ],
     numbersSource:
-      '出典: iTunes Lookup API（I am id 874656917 / Anicca id 6755129214）を2026年11月30日に取得。AniccaのMRRは aniccaai.com/open が表示する合計値（2026年11月30日 05:37 JST 取得）です。App Storeの件数とMRRは日々変わるため、その日のスナップショットとして読み、最新は /open を正としてください。',
+      '出典: iTunes Lookup API（I am id 874656917 は2026年11月30日、Anicca id 6755129214 は2026年12月7日に取得）。Aniccaの売上は aniccaai.com/open が今表示している値です。App Storeの件数は日々変わるため、その日のスナップショットとして読み、最新は /open を正としてください。',
 
     storyEyebrow: 'I. 前提',
     storyHeading: (
@@ -397,7 +397,7 @@ const COPY: Record<Locale, Copy> = {
       },
       {
         title: '通知を有効にする',
-        body: 'iPhoneで通知を許可すると、毎日の言葉を受け取れます。通知の許可はiPhoneの「設定」で管理できます。状況を聞き取って声かけやリマインドにつなげるチャットは開発中で、まだアプリには入っていません。',
+        body: 'iPhoneで通知を許可すると、毎日の言葉を受け取れます。通知の許可はiPhoneの「設定」で管理できます。状況を聞き取って声かけやリマインドにつなげるチャットは、現在のApp Store版にはまだ入っていません。',
         img: '/screenshots/ja/notification.png',
       },
       {
@@ -471,7 +471,7 @@ const COPY: Record<Locale, Copy> = {
       { q: "カードはどう受け取りますか？", a: "支えが欲しいテーマを選び、日中に届けてほしい場合はiPhoneで通知を許可します。許可は「設定」でいつでも変えられます。ロック画面にウィジェットを置けば、スマホを手に取ったときに新しい一行がそこにあります。設定したあとは、アプリを開かなくても使えます。" },
       { q: "Aniccaの意味は？", a: "パーリ語で「無常」、物事は移り変わるという意味です。今いる感情も含めて、です。アプリのやさしい言葉の背景にある考え方です。カードは、前向きでいろという命令ではなく、短く、具体的で、信じられる一文になるように書いています。社名も同じ言葉です。" },
       { q: "料金は？", a: "ダウンロードは無料です。Anicca Premiumは米国価格で年額 $59.99、3日間の無料トライアル付きです。利用できるプラン、地域ごとの料金、更新条件は、支払う前の購入画面で確認できます。国ごとの価格は、記事ではなく、その画面を見てください。" },
-      { q: "対応するiPhoneは？", a: "iOS 16.6以降に対応しています。これは2026年11月29日時点のApp Store表示（バージョン1.11.2）です。そのOSを動かせない古いiPhoneには対応していません。ダウンロード前に、最新の対応条件を商品ページで確認してください。" },
+      { q: "対応するiPhoneは？", a: "iOS 17.0以降に対応しています。これは2026年12月7日時点のApp Store表示です。そのOSを動かせない古いiPhoneには対応していません。ダウンロード前に、最新の対応条件を商品ページで確認してください。" },
       { q: "プライバシーについてはどこで確認できますか？", a: "App Storeの商品ページと、このサイトからプライバシーポリシーを開けます。データの取り扱いの詳細は、その文書を読んでください。このアプリは、ソーシャルフィードや公開プロフィールなしでカードを使えるように作っています。" },
     ],
 
