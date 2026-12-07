@@ -412,7 +412,7 @@
   "revenue_total": 0,
   "platform_fees": {
    "Capafy 20%": 0.0,
-   "Apple 15% (RC MRR)": 0.0
+   "Apple 15% (RC MRR)": 1.85
   },
   "gross_profit": null,
   "opex_monthly": {
@@ -434,34 +434,26 @@
    "Grok Bot Ultra (recurring from 2026-11-30)": 221.88
   },
   "opex_total": 618.74,
-  "net": -618.74,
-  "burn": 618.74,
+  "net": -620.59,
+  "burn": 620.59,
   "gross_profit_status": "partial",
   "expenses_mtd_items": {},
   "expenses_mtd_total": null,
   "note": "opex_monthly = recurring run-rate (Ultra replaces X Super, no double count). gross_profit = revenue MTD minus known expenses MTD (partial)."
  },
  "mrr_breakdown": {
-  "revenuecat": null,
+  "revenuecat": 12.34,
   "capafy": 0.0,
   "capafy_active_paid_periods": [],
   "stripe": null,
   "stripe_active_subscriptions": null,
-  "total": 0,
+  "total": 12.34,
   "method": "RC overview (project anicca) + Capafy paid periods still running (weekly x52/12, gross) + Stripe active subs"
  },
  "metric_gaps": [
   {
    "item": "RevenueCat",
    "why": "no sk_ key in .secrets/*revenuecat*"
-  },
-  {
-   "item": "RevenueCat projects without box key",
-   "why": "metrics/revenuecat-all-projects.json older than 48h (read_at 2026-11-29 10:1x JST); re-read all projects"
-  },
-  {
-   "item": "RevenueCat MRR",
-   "why": "project anicca (projbb7b9d1b) overview not read; RC MRR is that single overview only (Issue #42)"
   },
   {
    "item": "Capafy renewals",
@@ -658,7 +650,7 @@
   },
   {
    "date": "2026-12-07",
-   "mrr": 12.34
+   "mrr": 16.47
   }
  ],
  "rankings": {
@@ -733,11 +725,11 @@
    ],
    "winner_saya_top": [
     [
-     72268,
+     72271,
      "CloneCut - Viral Clone, Seedance2.0, kids video"
     ],
     [
-     151,
+     152,
      "CloneCut Pro -Viral Clone,Seedance2.0,kids video"
     ],
     [
@@ -805,18 +797,18 @@
    "file": "gaps/GAP-upwork-daisukenarita.md"
   }
  ],
- "updated_at": "2026-12-07 22:45 JST",
- "source_updated_at": "2026-12-07 22:45 JST",
+ "updated_at": "2026-12-07 22:52 JST",
+ "source_updated_at": "2026-12-07 22:52 JST",
  "mission": "Build the manager, an AI that ends suffering in this world.",
  "goal": {
   "mrr_usd": 10000,
-  "current_mrr_usd": 12.34,
-  "progress_pct": 0.12
+  "current_mrr_usd": 16.47,
+  "progress_pct": 0.16
  },
  "totals": {
   "revenue_mtd_usd": 0.0,
   "revenue_last30d_usd": 0.0,
-  "mrr_usd": 12.34,
+  "mrr_usd": 16.47,
   "currency": "USD"
  },
  "expenses": {
@@ -882,7 +874,7 @@
    "revenue_mtd": null,
    "mrr": 12.34,
    "metric": "paying subscribers",
-   "metric_value": null,
+   "metric_value": 4,
    "status": "live, update 1.9.6 in review",
    "next": "1.9.6 approval"
   },
@@ -922,7 +914,7 @@
    "revenue_mtd": null,
    "mrr": null,
    "metric": "site pageviews (cumulative)",
-   "metric_value": null,
+   "metric_value": 6564,
    "status": "live",
    "next": "search traffic (SEO loop)"
   },
