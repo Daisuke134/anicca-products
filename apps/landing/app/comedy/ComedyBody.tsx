@@ -269,7 +269,7 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
         </div>
         <a href={yt(FLAG_ID)} target="_blank" rel="noreferrer" className="block aspect-video self-center overflow-hidden rounded-2xl">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`https://i.ytimg.com/vi/${FLAG_ID}/hqdefault.jpg`} alt={n.flagTitle} className="h-full w-full scale-[1.334] object-cover" />
+          <img src={`https://i.ytimg.com/vi/${FLAG_ID}/hqdefault.jpg`} alt={n.flagTitle} className="h-full w-full object-cover" />
         </a>
       </section>
 
