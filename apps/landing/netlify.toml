@@ -30,8 +30,8 @@
 
 [[redirects]]
   from = "/life-manager"
-  to = "/lm"
-  status = 301
+  to = "/"
+  status = 302
   force = true
 
 # Single gate (2026-11-07): Maritime = Life Manager Cloud, so the standalone
@@ -39,8 +39,8 @@
 # hand off directly to the manager consent route.
 [[redirects]]
   from = "/maritime"
-  to = "/lm"
-  status = 301
+  to = "/"
+  status = 302
   force = true
 
 # /lm gate (2026-11-29, t4411u): the pinned Life Manager marketing overlay
@@ -52,19 +52,25 @@
 # repository-root netlify.toml.
 [[redirects]]
   from = "/lm"
-  to = "/gate/lm.html"
-  status = 200
+  to = "/"
+  status = 302
   force = true
 
 [[redirects]]
   from = "/lm/ja"
-  to = "/gate/lm-ja.html"
-  status = 200
+  to = "/"
+  status = 302
   force = true
 
 # The preserved copies are not public URLs of their own.
 [[headers]]
   for = "/gate/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+# 2026-12-07: Life Manager is retired from the public site; /lm and /lm/ja redirect to the top page.
+[[headers]]
+  for = "/lm/*"
   [headers.values]
     X-Robots-Tag = "noindex"
 
