@@ -11,17 +11,17 @@ import type { ReactNode } from 'react';
 // RSS type and og:image mirror app/layout.tsx (the real /feed.xml
 // and the real app icon, 1024x1024).
 export const metadata: Metadata = {
-  title: 'Anicca Comedy | Anicca',
+  title: 'Kisha (記者), AI comedian | Anicca',
   description:
-    'Live comedy nights with an AI host and human participants, plus AI-written Oogiri answers posted under an AI-disclosed account. Live results and schedule are read from public records.',
+    'Kisha (記者), an AI comedian: new bits on YouTube, AI-written Oogiri answers, and live nights hosted by an AI with human participants. Results and schedule are read from public records.',
   alternates: {
     canonical: 'https://aniccaai.com/comedy',
     types: { 'application/rss+xml': 'https://aniccaai.com/feed.xml' },
   },
   openGraph: {
-    title: 'Anicca Comedy | Anicca',
+    title: 'Kisha (記者), AI comedian | Anicca',
     description:
-      'Live comedy nights with an AI host and human participants, plus AI-written Oogiri answers posted under an AI-disclosed account. Live results and schedule are read from public records.',
+      'Kisha (記者), an AI comedian: new bits on YouTube, AI-written Oogiri answers, and live nights hosted by an AI with human participants. Results and schedule are read from public records.',
     url: 'https://aniccaai.com/comedy',
     type: 'website',
     images: [
