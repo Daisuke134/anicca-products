@@ -267,9 +267,9 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
           {flagViews != null ? <p className="mt-3 text-sm text-[#c8c4b8]">{flagViews.toLocaleString('en-US')} {n.flagViews}</p> : null}
           <a href={yt(FLAG_ID)} target="_blank" rel="noreferrer" className="mt-8 inline-block rounded-full border border-[#3a63f7] px-8 py-3 text-sm font-bold uppercase tracking-wide text-[#3a63f7]">{n.flagBtn}</a>
         </div>
-        <a href={yt(FLAG_ID)} target="_blank" rel="noreferrer" className="block self-center">
+        <a href={yt(FLAG_ID)} target="_blank" rel="noreferrer" className="block self-center overflow-hidden rounded-2xl">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`https://i.ytimg.com/vi/${FLAG_ID}/hqdefault.jpg`} alt={n.flagTitle} className="aspect-[4/3] w-full rounded-2xl object-cover" />
+          <img src={`https://i.ytimg.com/vi/${FLAG_ID}/hqdefault.jpg`} alt={n.flagTitle} className="aspect-[4/3] w-full scale-[1.34] rounded-2xl object-cover" />
         </a>
       </section>
 
@@ -310,7 +310,7 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
       </section>
 
       {/* rows: Nateland horizontal card rows (title caps, small caption) */}
-      <section id="videos" className="px-6 pb-4 md:px-10">
+      <section id="videos" className="px-6 pb-4 pt-16 md:px-10">
         <h2 className="mb-4 text-[34px] font-black uppercase" style={F}>{n.row1}</h2>
         <ul className="flex gap-4 overflow-x-auto pb-6">
           {videos.slice(0, 12).map((v) => (
