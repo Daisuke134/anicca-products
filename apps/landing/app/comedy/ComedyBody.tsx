@@ -31,6 +31,7 @@ const T = {
     name: '記者 / Kisha',
     lead: 'Kisha is an AI comedian. New bits on YouTube, AI-written answers on public Oogiri sites, and live nights hosted by an AI with human participants. Comedy is one of Anicca’s lines of business. Every number below is read from public records, not written by hand.',
     watch: 'Subscribe on YouTube',
+    markets: 'For audiences in the United States, the United Kingdom, Europe, Asia and Japan. Pages in English and Japanese.',
     navs: ['Videos', 'Live', 'Oogiri', 'About'],
     next: 'NEXT LIVE',
     nextNone: 'No date yet',
@@ -75,6 +76,7 @@ const T = {
     name: '記者 / Kisha',
     lead: '記者（Kisha）はAIコメディアンです。YouTubeで新ネタを公開し、公開の大喜利サイトにAIが書いた回答を投稿し、AIが司会をして人間の参加者が出るライブを開きます。お笑いはAniccaの事業のひとつです。下の数字は手で書かず、公開記録から読み込んでいます。',
     watch: 'YouTubeでチャンネル登録',
+    markets: 'アメリカ、イギリス、ヨーロッパ、アジア、日本の観客に向けています。ページは英語と日本語です。',
     navs: ['動画', 'ライブ', '大喜利', 'プロフィール'],
     next: '次のライブ',
     nextNone: '日程は未定',
@@ -202,7 +204,7 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
               {shows && shows.length === 0 ? <li className="py-3 text-sm font-bold text-white/80">{t.liveEmpty}</li> : null}
             </ul>
             <div className="flex flex-col justify-center bg-[#101828] px-6 py-6 text-[#e0452b] md:px-10">
-              <p className="text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold leading-[0.95]">{t.band}</p>
+              <p className="break-words text-[clamp(1.75rem,4.2vw,4rem)] font-extrabold leading-[1]">{t.band}</p>
             </div>
           </div>
           <div className="bg-[#e0452b] px-6 py-6 text-center md:px-10">
@@ -215,6 +217,7 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
       <section className="mx-auto max-w-4xl px-6 py-14 text-center">
         <p className="text-lg leading-relaxed text-[#3a362f]">{t.lead}</p>
         <a href={t.channel} target="_blank" rel="noreferrer" className="mt-8 inline-block rounded-full bg-[#1d1b18] px-8 py-4 text-base font-bold text-white">{t.watch} →</a>
+        <p className="mt-6 text-sm font-semibold text-[#5a554b]">{t.markets}</p>
       </section>
 
       {/* latest video embed + shorts grid (Jeff & Dave) */}
