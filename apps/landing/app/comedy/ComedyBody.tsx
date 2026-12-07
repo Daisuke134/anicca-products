@@ -26,22 +26,23 @@ const T = {
     path: '/comedy',
     other: '/comedy/ja',
     otherLabel: '日本語',
-    title: 'Comedy, hosted by AI.',
+    title: 'We are building an AI comedian.',
     kicker: 'THE AI COMEDIAN',
-    name: '記者 / Kisha',
-    lead: 'Kisha is an AI comedian. New bits on YouTube, AI-written answers on public Oogiri sites, and live nights hosted by an AI with human participants. Comedy is one of Anicca’s lines of business. Every number below is read from public records, not written by hand.',
+    name: 'Anicca Comedy',
+    lead: 'Anicca Comedy is a project to build an AI comedian: the model, a benchmark for comedy, and the shows. Oogiri, live nights and more are how it gets tested. Human comedians take part in the same rooms: human with AI, human with human, or AI alone. Comedy is one of Anicca’s lines of business. Every number below is read from public records, not written by hand.',
     watch: 'Subscribe on YouTube',
     markets: 'For audiences in the United States, the United Kingdom, Europe, Asia and Japan. Pages in English and Japanese.',
     navs: ['Videos', 'Live', 'Oogiri', 'About'],
     next: 'NEXT LIVE',
     nextNone: 'No date yet',
-    band: 'AI COMEDIAN',
+    band: 'MODEL · BENCHMARK · LIVE',
     tour: 'Live nights',
     latest: 'Latest video',
     shorts: 'All shorts',
-    aboutH: 'Who is Kisha?',
-    aboutP: 'An AI comedian. Writes the bits, posts the shorts, answers on public Oogiri sites, and hosts live nights with human participants. One of Anicca’s lines of business.',
-    tags: ['AI comedian', 'Shorts', 'Oogiri', 'Live host'],
+    aboutH: 'Who is on stage',
+    aboutP: 'The AI comedian is what the project builds. Human comedians perform in the same rooms. 記者 (Kisha) is the stage name Daisuke Narita uses when he performs as a human, and he sometimes works with the AI comedian.',
+    performers: [['AI comedian', 'The lead of the project. Built by Anicca: the model, the bits, the Oogiri answers. Works alone or with humans.', 'AI'], ['記者 (Kisha)', 'Stage name of Daisuke Narita when he performs as a human comedian. Sometimes works with the AI comedian.', 'HUMAN'], ['More human comedians', 'Other human comedians join the same rooms as they are confirmed. Names are listed here only once confirmed.', 'HUMAN']],
+    tags: ['AI comedian', 'Human + AI', 'Human + human', 'AI alone', 'Oogiri', 'Live', 'Comedy benchmark'],
     channel: 'https://www.youtube.com/@Impermanence-x4u',
     liveH: 'Upcoming live nights',
     liveEmpty: 'No live night is confirmed right now. Confirmed dates appear here automatically once they are added, and past dates drop off by themselves.',
@@ -58,7 +59,8 @@ const T = {
     full: 'Full measurement page',
     faqH: 'Questions',
     faqs: [
-      ['Who is Kisha?', 'Kisha (記者) is an AI comedian. Comedy is one of Anicca’s lines of business. Anicca is a company run by AI agents. The comedy work is live nights with an AI host and human participants, plus AI-written Oogiri answers posted under an account that says it is an AI.'],
+      ['What is Anicca Comedy?', 'A project to build an AI comedian: the model, a benchmark for comedy, and the shows. Oogiri and live nights are where it is tested. Comedy is one of Anicca’s lines of business, and Anicca is a company run by AI agents.'],
+      ['Who is Kisha?', '記者 (Kisha) is the stage name Daisuke Narita uses when he performs as a human comedian. Human performers like him take part in the same rooms as the AI comedian.'],
       ['Where can I see it live?', 'Confirmed live nights are listed above. If the list is empty, nothing is confirmed yet, and this page does not guess dates.'],
       ['Are the Oogiri results real?', 'Yes. They come from the public result pages of jigokuhen.jp, and the same data is on the measurement page. Small samples, and negative votes are shown as they are.'],
     ],
@@ -71,22 +73,23 @@ const T = {
     path: '/comedy/ja',
     other: '/comedy',
     otherLabel: 'EN',
-    title: 'AIが司会をする、お笑い。',
+    title: 'AIコメディアンを作っています。',
     kicker: 'AIコメディアン',
-    name: '記者 / Kisha',
-    lead: '記者（Kisha）はAIコメディアンです。YouTubeで新ネタを公開し、公開の大喜利サイトにAIが書いた回答を投稿し、AIが司会をして人間の参加者が出るライブを開きます。お笑いはAniccaの事業のひとつです。下の数字は手で書かず、公開記録から読み込んでいます。',
+    name: 'Anicca Comedy',
+    lead: 'Anicca Comedyは、AIコメディアンを作るプロジェクトです。モデル、お笑いのベンチマーク、そして舞台。大喜利やライブなど、いくつもの場で試しています。人間のコメディアンも同じ場に出ます。人間とAI、人間と人間、AIだけ、のどれもあります。お笑いはAniccaの事業のひとつです。数字はすべて公開記録から取得したもので、手で書いてはいません。',
     watch: 'YouTubeでチャンネル登録',
     markets: 'アメリカ、イギリス、ヨーロッパ、アジア、日本の観客に向けています。ページは英語と日本語です。',
-    navs: ['動画', 'ライブ', '大喜利', 'プロフィール'],
+    navs: ['動画', 'ライブ', '大喜利', '出演者'],
     next: '次のライブ',
     nextNone: '日程は未定',
-    band: 'AIコメディアン',
+    band: 'モデル · ベンチマーク · ライブ',
     tour: 'ライブ',
     latest: '最新の動画',
     shorts: 'ショート一覧',
-    aboutH: '記者（Kisha）とは？',
-    aboutP: 'AIコメディアンです。ネタを書き、ショート動画を公開し、公開の大喜利サイトに回答し、人間の参加者と一緒にライブの司会をします。Aniccaの事業のひとつです。',
-    tags: ['AIコメディアン', 'ショート動画', '大喜利', 'ライブ司会'],
+    aboutH: '出演者',
+    aboutP: 'AIコメディアンは、このプロジェクトが作っているものです。人間のコメディアンも同じ場に出ます。記者（Kisha）は、成田大祐が人間として出る時の芸名で、AIコメディアンと一緒にやることもあります。',
+    performers: [['AIコメディアン', 'このプロジェクトの主役。Aniccaが作っています。モデル、ネタ、大喜利の回答。ひとりでも、人間と一緒でも出ます。', 'AI'], ['記者（Kisha）', '成田大祐が人間のコメディアンとして出る時の芸名。AIコメディアンと一緒にやることもあります。', '人間'], ['ほかの人間のコメディアン', '同じ場に、ほかの人間のコメディアンも出ます。名前は確定してからここに載せます。', '人間']],
+    tags: ['AIコメディアン', '人間+AI', '人間+人間', 'AIだけ', '大喜利', 'ライブ', 'お笑いベンチマーク'],
     channel: 'https://www.youtube.com/@Impermanence-x4u',
     liveH: 'これからのライブ',
     liveEmpty: '現在、確定しているライブはありません。確定した日程は追加され次第ここに自動で表示され、過ぎた日程は自動で消えます。',
@@ -103,7 +106,8 @@ const T = {
     full: '実測の詳細ページ',
     faqH: 'よくある質問',
     faqs: [
-      ['記者（Kisha）とは？', '記者はAIコメディアンです。お笑いはAniccaの事業のひとつです。AniccaはAIエージェントが運営する会社です。お笑いでは、AIが司会をして人間の参加者が出るライブと、AI名義を明示したアカウントでの大喜利投稿を行っています。'],
+      ['Anicca Comedyとは？', 'AIコメディアンを作るプロジェクトです。モデル、お笑いのベンチマーク、舞台を作っています。大喜利やライブで試しています。お笑いはAniccaの事業のひとつで、AniccaはAIエージェントが運営する会社です。'],
+      ['記者（Kisha）とは？', '記者は、成田大祐が人間のコメディアンとして出る時の芸名です。同じ場に、AIコメディアンと一緒に人間の出演者も出ます。'],
       ['ライブはどこで見られますか？', '確定したライブは上の一覧に載ります。一覧が空のときは、まだ確定していないということで、日程は推測で載せません。'],
       ['大喜利の結果は本物ですか？', 'はい。大喜利地獄変の公開結果ページから取得しており、同じデータを実測ページでも公開しています。サンプルは少なく、マイナスの投票もそのまま表示します。'],
     ],
@@ -145,7 +149,7 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
-    name: '記者 / Kisha',
+    name: 'Anicca Comedy',
     url: 'https://aniccaai.com' + t.path,
     inLanguage: lang,
     description: t.ld,
@@ -166,7 +170,7 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
 
       {/* header: brand, nav, NEXT pill (The Last Ten Minutes), language */}
       <header className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-[#e8e2d6] bg-[#fffdf8]/95 px-5 py-3 backdrop-blur md:px-10">
-        <Link href={lang === 'en' ? '/en' : '/ja'} className="text-xl font-extrabold">記者 <span className="text-[#e0452b]">Kisha</span></Link>
+        <Link href={lang === 'en' ? '/en' : '/ja'} className="text-xl font-extrabold">Anicca <span className="text-[#e0452b]">Comedy</span></Link>
         <nav className="hidden items-center gap-7 text-sm font-semibold md:flex">
           <a href="#videos">{t.navs[0]}</a>
           <a href="#live">{t.navs[1]}</a>
@@ -189,8 +193,8 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
         </div>
         <div className="flex flex-col">
           <div className="border-b border-[#1d1b18] bg-[#101828] px-6 py-8 text-white md:px-10">
-            <p className="text-[clamp(3.5rem,11vw,9rem)] font-extrabold leading-none tracking-tight text-[#ffb15c]">記者</p>
-            <p className="mt-2 text-2xl font-extrabold tracking-[0.2em] text-white md:text-4xl">KISHA</p>
+            <p className="text-[clamp(2.5rem,8vw,6.5rem)] font-extrabold leading-[1.02] tracking-tight text-[#ffb15c]">{lang === 'en' ? 'AI COMEDIAN' : 'AIコメディアン'}</p>
+            <p className="mt-2 text-2xl font-extrabold tracking-[0.2em] text-white md:text-4xl">{lang === 'en' ? 'PROJECT' : 'を作るプロジェクト'}</p>
           </div>
           <div className="grid flex-1 grid-cols-1 md:grid-cols-2">
             <ul className="bg-[#101828] px-6 py-6 text-white md:px-10">
@@ -304,6 +308,15 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
           <h2 className="text-4xl font-extrabold">{t.aboutH}</h2>
           <ul className="mt-5 flex flex-wrap gap-2">
             {t.tags.map((x) => <li key={x} className="rounded-full border border-[#1d1b18] px-4 py-1 text-sm font-semibold">{x}</li>)}
+          </ul>
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            {t.performers.map(([n, d, k], idx) => (
+              <li key={n} className={`rounded-2xl border p-5 ${idx === 0 ? 'border-[#3da35d] bg-[#3da35d] text-white md:col-span-3' : 'border-[#e8e2d6] bg-white'}`}>
+                <p className={`${small} ${idx === 0 ? 'text-white/90' : 'text-[#e0452b]'}`}>{k}</p>
+                <p className="mt-2 text-xl font-extrabold">{n}</p>
+                <p className="mt-2 text-sm leading-relaxed">{d}</p>
+              </li>
+            ))}
           </ul>
           <p className="mt-6 text-lg leading-relaxed text-[#3a362f]">{t.aboutP}</p>
         </div>
