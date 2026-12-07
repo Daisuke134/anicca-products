@@ -183,11 +183,9 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
 
       {/* hero: split like Nateland: character left, huge name + dates right, accent band */}
       <section className="grid grid-cols-1 md:grid-cols-[minmax(260px,1fr)_2fr]">
-        <div className="relative min-h-[360px] overflow-hidden bg-[#7a1f2b] md:min-h-[560px]">
-          {first ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={`https://i.ytimg.com/vi/${first.id}/oar2.jpg`} onError={(e) => { (e.target as HTMLImageElement).src = `https://i.ytimg.com/vi/${first.id}/hqdefault.jpg`; }} alt={first.title} className="absolute inset-0 h-full w-full object-cover" />
-          ) : null}
+        <div className="relative flex min-h-[360px] items-end justify-center overflow-hidden bg-[#3da35d] md:min-h-[560px]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/comedy/mascot-laughing.png" alt="Anicca mascot" className="h-auto w-[80%] max-w-[420px]" />
         </div>
         <div className="flex flex-col">
           <div className="border-b border-[#1d1b18] bg-[#101828] px-6 py-8 text-white md:px-10">
@@ -224,17 +222,22 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
       <section id="videos" className="border-t border-[#e8e2d6] px-6 py-14 md:px-10">
         <h2 className="text-center text-4xl font-extrabold">{t.latest}</h2>
         {first ? (
-          <div className="mx-auto mt-8 aspect-[9/16] w-full max-w-[340px] overflow-hidden rounded-2xl border border-[#e8e2d6] bg-black md:aspect-video md:max-w-3xl">
-            <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${first.id}`} title={first.title} allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowFullScreen loading="lazy" />
-          </div>
+          <a href={`https://www.youtube.com/watch?v=${first.id}`} target="_blank" rel="noreferrer" className="mx-auto mt-8 flex max-w-3xl flex-col items-center rounded-2xl border border-[#e8e2d6] bg-[#3da35d] px-6 py-8 text-center text-white">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/comedy/mascot-excited.png" alt="Anicca mascot" className="h-40 w-40" />
+            <span className="mt-4 text-xl font-extrabold">{first.title}</span>
+            <span className="mt-1 text-sm">{first.published} · YouTube →</span>
+          </a>
         ) : null}
         <h3 className="mt-14 text-center text-2xl font-extrabold">{t.shorts}</h3>
         <ul className="mx-auto mt-6 grid max-w-5xl grid-cols-2 gap-4 md:grid-cols-4">
           {videos.slice(0, 8).map((v) => (
             <li key={v.id}>
               <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noreferrer" className="block">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt={v.title} className="aspect-video w-full rounded-xl border border-[#e8e2d6] object-cover" loading="lazy" />
+                <div className="flex aspect-video w-full items-center justify-center rounded-xl border border-[#e8e2d6] bg-[#3da35d]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/comedy/mascot-laughing.png" alt="Anicca mascot" className="h-[80%] w-auto" loading="lazy" />
+                </div>
                 <p className="mt-2 text-sm font-bold leading-snug">{v.title}</p>
                 <p className="text-xs text-[#5a554b]">{v.published}</p>
               </a>
