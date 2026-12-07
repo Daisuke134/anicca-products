@@ -62,6 +62,29 @@
   status = 302
   force = true
 
+# /simulate (2026-12-07, user via Main): the simulation product runs on Render
+# (anicca-gate.onrender.com) and is served from this domain through a Netlify proxy
+# rewrite (status 200 keeps aniccaai.com/simulate in the address bar). The app keeps its
+# own Basic auth; the Authorization header passes through the proxy. Keep this block
+# identical in apps/landing/netlify.toml.
+[[redirects]]
+  from = "/simulate"
+  to = "/simulate/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/simulate/*"
+  to = "https://anicca-gate.onrender.com/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/simulate/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
 # The preserved copies are not public URLs of their own.
 [[headers]]
   for = "/gate/*"
