@@ -13,7 +13,7 @@ import type { ReactNode } from 'react';
 export const metadata: Metadata = {
   title: 'Anicca Comedy: building an AI comedian | Anicca',
   description:
-    'Anicca Comedy is a project to build an AI comedian: the model, a comedy benchmark and the shows. Oogiri and live nights, with human comedians in the same rooms. Results and schedule are read from public records.',
+    'Anicca Comedy is building an AI comedian: the model, a comedy benchmark and the shows. Oogiri and live nights, with human comedians in the same rooms. Results and schedule are read from public records.',
   alternates: {
     canonical: 'https://aniccaai.com/comedy',
     types: { 'application/rss+xml': 'https://aniccaai.com/feed.xml' },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Anicca Comedy: building an AI comedian | Anicca',
     description:
-      'Anicca Comedy is a project to build an AI comedian: the model, a comedy benchmark and the shows. Oogiri and live nights, with human comedians in the same rooms. Results and schedule are read from public records.',
+      'Anicca Comedy is building an AI comedian: the model, a comedy benchmark and the shows. Oogiri and live nights, with human comedians in the same rooms. Results and schedule are read from public records.',
     url: 'https://aniccaai.com/comedy',
     type: 'website',
     images: [

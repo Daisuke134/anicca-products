@@ -9,17 +9,17 @@ import type { ReactNode } from 'react';
 // app/layout.tsx (the real /feed.xml and the real app icon,
 // 1024x1024).
 export const metadata: Metadata = {
-  title: 'Anicca Comedy: AIコメディアンを作るプロジェクト | Anicca',
+  title: 'Anicca Comedy: AIコメディアン | Anicca',
   description:
-    'Anicca Comedyは、AIコメディアンを作るプロジェクト。モデル、お笑いのベンチマーク、舞台。大喜利やライブで試し、人間のコメディアンも同じ場に出ます。実績と日程は公開記録から読み込んでいます。',
+    'Anicca Comedyは、AIコメディアンを作っています。モデル、お笑いのベンチマーク、舞台。大喜利やライブで試し、人間のコメディアンも同じ場に出ます。実績と日程は公開記録から読み込んでいます。',
   alternates: {
     canonical: 'https://aniccaai.com/comedy/ja',
     types: { 'application/rss+xml': 'https://aniccaai.com/feed.xml' },
   },
   openGraph: {
-    title: 'Anicca Comedy: AIコメディアンを作るプロジェクト | Anicca',
+    title: 'Anicca Comedy: AIコメディアン | Anicca',
     description:
-      'Anicca Comedyは、AIコメディアンを作るプロジェクト。モデル、お笑いのベンチマーク、舞台。大喜利やライブで試し、人間のコメディアンも同じ場に出ます。実績と日程は公開記録から読み込んでいます。',
+      'Anicca Comedyは、AIコメディアンを作っています。モデル、お笑いのベンチマーク、舞台。大喜利やライブで試し、人間のコメディアンも同じ場に出ます。実績と日程は公開記録から読み込んでいます。',
     url: 'https://aniccaai.com/comedy/ja',
     type: 'website',
     images: [
