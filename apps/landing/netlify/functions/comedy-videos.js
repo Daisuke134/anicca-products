@@ -15,10 +15,16 @@ export const handler = async (event) => {
         title: m[2].replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>'),
         published: m[3].slice(0, 10),
       }));
+    let flagship_views = null;
+    try {
+      const w = await fetch('https://www.youtube.com/watch?v=DUs8cyg9I7k', { headers: { 'user-agent': 'Mozilla/5.0', 'accept-language': 'en' } });
+      const m = (await w.text()).match(/"viewCount":"(\d+)"/);
+      if (m) flagship_views = Number(m[1]);
+    } catch (e) { flagship_views = null; }
     return {
       statusCode: 200,
       headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=300' },
-      body: JSON.stringify({ channel: 'https://www.youtube.com/@Impermanence-x4u', videos }),
+      body: JSON.stringify({ channel: 'https://www.youtube.com/@Impermanence-x4u', videos, flagship_views }),
     };
   } catch (e) {
     return { statusCode: 502, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ error: String(e.message || e), videos: [] }) };
