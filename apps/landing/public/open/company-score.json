@@ -1,8 +1,8 @@
 {
   "schema": "anicca-company-score/v3",
   "label": "診断用・公開ベンチではない (internal diagnostic, NOT a public benchmark; RULE EXTERNAL-EVAL-ONLY)",
-  "generated_at": "2026-12-07T06:15:34+09:00",
-  "overall": 32.0,
+  "generated_at": "2026-12-08T03:49:34+09:00",
+  "overall": 26.8,
   "weights": {
     "money_balance": 18,
     "human_dependency": 14,
@@ -22,19 +22,19 @@
     "delegation_coverage": 3
   },
   "lowest3": [
-    "delegation_coverage",
     "youtube_live",
-    "money_balance"
+    "paid_project_earnings",
+    "delegation_coverage"
   ],
   "metrics": {
     "delegation_coverage": {
-      "value": "1/258 open tasks have a claimed owner and proof within 30 min; stale_claimed=2 queued=241 unowned=14",
-      "score": 0.0,
-      "coverage": 0.0039,
-      "open_tasks": 258,
-      "in_progress_real": 1,
+      "value": "2/310 open tasks have a claimed owner and proof within 30 min; stale_claimed=2 queued=292 unowned=14",
+      "score": 0.3,
+      "coverage": 0.0065,
+      "open_tasks": 310,
+      "in_progress_real": 2,
       "stale_claimed": 2,
-      "queued_unclaimed": 241,
+      "queued_unclaimed": 292,
       "unowned": 14,
       "target": "every open task has a claimed owner and proof of activity within 30 minutes (Linear stale window); fan out leftovers to a free live worker rather than stacking silent claims",
       "formula": "100 * (in_progress_real/open - 0.5*stale_claimed/open)",
@@ -49,14 +49,14 @@
       "family": "Anicca-added (Linear started+delegate + 30-min stale; Factory/Anthropic/Cursor artifact+heartbeat)"
     },
     "iteration_speed": {
-      "value": "accepted commits 1054 in 24h (2.4398/worker-hour across 18 workers); ACTIVITY DONE 102 (0.2361/worker-hour); median inbox→claim 30.5 min (n=766, 0.3251 within 10 min); median claim→DONE 15.0 min (n=115, 0.7826 within 60 min)",
-      "score": 55.4,
-      "accepted_commits_per_worker_hour": 2.4398,
-      "activity_done_per_worker_hour": 0.2361,
-      "median_min_inbox_to_first_claim": 30.5,
-      "median_min_claim_to_first_done": 15.0,
-      "claim_samples": 766,
-      "artifact_samples": 115,
+      "value": "accepted commits 843 in 24h (1.351/worker-hour across 26 workers); ACTIVITY DONE 99 (0.1587/worker-hour); median inbox→claim 36.5 min (n=620, 0.3403 within 10 min); median claim→DONE 9.0 min (n=345, 0.8638 within 60 min)",
+      "score": 60.2,
+      "accepted_commits_per_worker_hour": 1.351,
+      "activity_done_per_worker_hour": 0.1587,
+      "median_min_inbox_to_first_claim": 36.5,
+      "median_min_claim_to_first_done": 9.0,
+      "claim_samples": 620,
+      "artifact_samples": 345,
       "target": "claim within 10 min of inbox (5-min loop tick + 10-min reassign window); first accepted artifact within 60 min of claim (Factory/Devin 30–60 min window). Throughput is reported, not targeted (DORA: do not set a metric as a goal).",
       "formula": "median(claim_ts - first_inbox_appearance); median(done_ts - claim_ts); accepted_commits_24h / active_workers / 24; clocks_met_score = 100 * mean(pct_claimed_within_10_min, pct_done_within_60_min). Accepted commits exclude health snapshots, claim-only, FAIL-only, liveness refresh.",
       "benchmark": "DORA throughput (deployment frequency analog) + request/artifact lead time; clocks from DELEGATION-BEST-PRACTICE (10 min) and Factory/Devin (60 min)",
@@ -171,11 +171,11 @@
       "family": "Anicca-added (TheAgentCompany web-UI failure mode)"
     },
     "revenue": {
-      "value": "MRR $16.47 (RevenueCat portfolio); month-to-date ¥5,001",
+      "value": "MRR $16.47 (RevenueCat portfolio); month-to-date ¥0",
       "mrr_usd": 16.47,
-      "mtd_jpy": 5000.78,
-      "as_of": "2026-11-29 10:1x JST",
-      "score": 22.8,
+      "mtd_jpy": 0.0,
+      "as_of": "2026-12-07 21:1x JST",
+      "score": 7.2,
       "target": "$10,000/month external revenue = 100 (then re-base x10)",
       "formula": "log10((MRR_usd + MTD_jpy/fx)/10) / log10(10000/10) x 100 (0 at <=$10)",
       "source": [
@@ -184,22 +184,22 @@
       "family": "Bottleneck Labs report card (revenue)"
     },
     "distribution": {
-      "value": "2041 posts / 115,957 views in 7 days across 18 platforms",
+      "value": "1992 posts / 107,515 views in 7 days across 18 platforms",
       "by_platform": {
-        "TikTok": {
-          "accounts": 12,
-          "posts_7d": 14,
-          "views_7d": 75240
-        },
         "X": {
           "accounts": 3,
-          "posts_7d": 2011,
-          "views_7d": 40647
+          "posts_7d": 1957,
+          "views_7d": 36175
         },
         "Instagram": {
           "accounts": 9,
           "posts_7d": 0,
-          "views_7d": 64
+          "views_7d": 79
+        },
+        "TikTok": {
+          "accounts": 12,
+          "posts_7d": 23,
+          "views_7d": 71255
         },
         "YouTube": {
           "accounts": 3,
@@ -208,7 +208,7 @@
         },
         "linkedin": {
           "accounts": 1,
-          "posts_7d": 9,
+          "posts_7d": 6,
           "views_7d": 0
         },
         "linkedin-page": {
@@ -228,7 +228,7 @@
         },
         "Mastodon": {
           "accounts": 4,
-          "posts_7d": 1,
+          "posts_7d": 0,
           "views_7d": 0
         },
         "note": {
@@ -277,9 +277,9 @@
           "views_7d": 0
         }
       },
-      "taken_at": "2026-12-06T20:14:41.949891+09:00",
-      "snapshot": "accounts-snapshot-2026-12-06.json",
-      "score": 68.8,
+      "taken_at": "2026-12-07T09:37:42.672615+09:00",
+      "snapshot": "accounts-snapshot-2026-12-07.json",
+      "score": 67.7,
       "target": "1,000,000 views per 7 days = 100",
       "formula": "log10(views_7d/1000) / log10(1e6/1000) x 100 (views from latest accounts snapshot)",
       "source": [
@@ -300,8 +300,8 @@
       "family": "Anicca-added"
     },
     "outreach": {
-      "value": "191 applications and 0 cold mails sent in last 30 days",
-      "applications_30d": 191,
+      "value": "189 applications and 0 cold mails sent in last 30 days",
+      "applications_30d": 189,
       "cold_mails_30d": 0,
       "score": 50.0,
       "target": "120 applications + 300 cold mails per 30 days",
@@ -313,11 +313,11 @@
       "family": "Bottleneck Labs report card (emails sent) + RLI (projects attempted)"
     },
     "money_balance": {
-      "value": "revenue $48/mo vs burn $309/mo = 15.6% self-funded",
-      "monthly_revenue_usd": 48.35,
+      "value": "revenue $16/mo vs burn $309/mo = 5.3% self-funded",
+      "monthly_revenue_usd": 16.47,
       "monthly_burn_usd": 309.46,
       "burn_as_of": "2026-11-30 (burn re-measured from COSTS.md, expenses.json, agent-costs.csv & SUBSCRIPTION-DECISIONS-2026-11-29.md)",
-      "score": 15.6,
+      "score": 5.3,
       "target": "revenue >= burn (100% self-funded); then net-worth growth like Vending-Bench's ending balance",
       "formula": "100 x min((MRR + MTD revenue) / monthly burn, 1)",
       "benchmark": "Vending-Bench 2 (Andon Labs) money balance; YC-Bench / CEO-Bench final funds",
@@ -341,8 +341,8 @@
       "family": "Bottleneck Labs report card (customers)"
     },
     "paid_project_earnings": {
-      "value": "$32 earned this month on paid client projects (all-time $1,729); 1/14 platforms measured; RLI automation rate 65.3% (32/49, 13 unknown)",
-      "mtd_usd": 31.88,
+      "value": "$0 earned this month on paid client projects (all-time $1,729); 1/14 platforms measured; RLI automation rate 65.3% (32/49, 13 unknown)",
+      "mtd_usd": 0.0,
       "alltime_usd": 1728.73,
       "platforms_measured": [
         "Coconala"
@@ -352,7 +352,7 @@
       "projects_rejected": 4,
       "projects_unknown": 13,
       "projects_attempted": 49,
-      "score": 16.8,
+      "score": 0.0,
       "target": "$10,000/month earned on delivered client projects",
       "formula": "log10(MTD contract-platform earnings USD/10)/log10(1000) x 100; automation_rate = accepted / attempted (client-projects.csv)",
       "benchmark": "Remote Labor Index (Scale AI + CAIS): dollars earned and automation rate (accepted / attempted) on real paid client projects",
@@ -364,10 +364,10 @@
       "family": "Remote Labor Index (dollars earned)"
     },
     "audience": {
-      "value": "6,300 followers across all accounts; 57 views/post (7d)",
-      "followers": 6300,
-      "views_per_post_7d": 56.8,
-      "snapshot": "accounts-snapshot-2026-12-06.json",
+      "value": "6,297 followers across all accounts; 54 views/post (7d)",
+      "followers": 6297,
+      "views_per_post_7d": 54.0,
+      "snapshot": "accounts-snapshot-2026-12-07.json",
       "score": 45.0,
       "target": "1,000,000 followers",
       "formula": "log10(followers/100)/log10(1e6/100) x 100",
@@ -379,7 +379,7 @@
       "family": "Social Arena (followers, views per post)"
     },
     "platform_coverage": {
-      "value": "posted in last 7d on 4/10 major platforms (x, tiktok, youtube, linkedin); 7 platforms total",
+      "value": "posted in last 7d on 4/10 major platforms (x, tiktok, youtube, linkedin); 6 platforms total",
       "major_live": [
         "x",
         "tiktok",
@@ -396,7 +396,6 @@
       ],
       "all_live": [
         "linkedin",
-        "mastodon",
         "substack",
         "tiktok",
         "tumblr",
@@ -413,8 +412,8 @@
       "family": "Anicca-added (multi-platform breadth)"
     },
     "ai_roi": {
-      "value": "$48 revenue per month / $156 AI-agent cost = 0.31 per $",
-      "score": 31.0,
+      "value": "$16 revenue per month / $156 AI-agent cost = 0.11 per $",
+      "score": 10.6,
       "target": "every AI dollar returns >= $1 of revenue",
       "formula": "100 x min(monthly revenue / monthly AI-agent plan cost, 1)",
       "benchmark": "Anicca-added",
@@ -427,8 +426,8 @@
     }
   },
   "growth_momentum": {
-    "as_of": "2026-12-07T06:15:34+09:00",
-    "mrr_as_of": "2026-11-29 10:1x JST",
+    "as_of": "2026-12-08T03:49:34+09:00",
+    "mrr_as_of": "2026-12-07 21:1x JST",
     "mrr_usd_portfolio": 16.47,
     "arr_usd_implied": 197.64,
     "paying_subscribers": 4,
@@ -452,7 +451,7 @@
     "mom_mrr_portfolio": {
       "current": 16.47,
       "prior": 24,
-      "prior_date": "2026-10-26",
+      "prior_date": "2026-11-07",
       "rate": -0.31375,
       "label": "constructed_from_project_mrrs"
     },
@@ -601,8 +600,8 @@
       "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm"
     ]
   },
-  "benchmark_aligned_score": 28.9,
-  "anicca_added_score": 40.3,
+  "benchmark_aligned_score": 22.5,
+  "anicca_added_score": 38.1,
   "external_benchmark_runs": [
     {
       "benchmark": "CleanComedyGold (5-fold OOF (fixed seed 42; no official split published))",
@@ -837,7 +836,7 @@
     }
   ],
   "agent_efficiency": {
-    "generated_at": "2026-12-07T06:15:39+09:00",
+    "generated_at": "2026-12-08T03:49:39+09:00",
     "schema": "anicca-agent-efficiency/v1",
     "window_days": 7,
     "agents": [
@@ -866,39 +865,39 @@
         "agent": "Gemini",
         "group": "gemini",
         "window_days": 7,
-        "commits": 654,
-        "substantive_commits": 93,
-        "accepted_outputs": 307,
-        "churn_ratio": 2.1,
+        "commits": 474,
+        "substantive_commits": 54,
+        "accepted_outputs": 168,
+        "churn_ratio": 2.8,
         "inbox_tasks_done": 217,
-        "inbox_tasks_total": 217,
-        "completion_rate": 1.0,
+        "inbox_tasks_total": 221,
+        "completion_rate": 0.982,
         "monthly_usd": 9.09,
         "spend_window_usd": 2.12,
-        "outputs_per_usd": 144.74,
+        "outputs_per_usd": 79.21,
         "tokens_window": 10886964,
-        "outputs_per_1k_tokens": 0.0282,
+        "outputs_per_1k_tokens": 0.0154,
         "cost_basis": "Google AI Pro (5 TB) promo ¥1,450/mo ($9.09 @ ECB 159.54, 2026-11-27) through 2027-01-25 then ¥2,900/mo ($18.18); Play order SOP.3305-4093-7136-28871 (2026-11-25); Antigravity agy seat live 2026-11-29 19:07 JST (review 2026-12-20). AI Studio free-tier keys remain $0 fallback.",
         "cost_source": "team/cfo/SUBSCRIPTION-DECISIONS-2026-11-29.md #4 + team/cfo/BURN-AUDIT-2026-11-30.md",
-        "proactive_self_picked": 0,
-        "proactive_done": 0
+        "proactive_self_picked": 1,
+        "proactive_done": 1
       },
       {
         "agent": "OpenCode",
         "group": "opencode",
         "window_days": 7,
-        "commits": 233,
-        "substantive_commits": 1,
-        "accepted_outputs": 2,
-        "churn_ratio": 116.5,
-        "inbox_tasks_done": 76,
-        "inbox_tasks_total": 149,
-        "completion_rate": 0.51,
+        "commits": 257,
+        "substantive_commits": 4,
+        "accepted_outputs": 34,
+        "churn_ratio": 7.6,
+        "inbox_tasks_done": 77,
+        "inbox_tasks_total": 155,
+        "completion_rate": 0.497,
         "monthly_usd": 0.0,
         "spend_window_usd": 0.0,
         "outputs_per_usd": "free",
         "tokens_window": 188210,
-        "outputs_per_1k_tokens": 0.0106,
+        "outputs_per_1k_tokens": 0.1806,
         "cost_basis": "free models only (deepseek-v4.1-flash-free); OpenCode Go not signed up",
         "cost_source": "team/COSTS.md \"OpenCode Go $0（未契約）\" + team/CAPACITY.md",
         "proactive_self_picked": 0,
@@ -908,18 +907,18 @@
         "agent": "Command Code",
         "group": "commandcode",
         "window_days": 7,
-        "commits": 1537,
-        "substantive_commits": 441,
-        "accepted_outputs": 1981,
-        "churn_ratio": 0.8,
-        "inbox_tasks_done": 591,
-        "inbox_tasks_total": 607,
-        "completion_rate": 0.974,
+        "commits": 1242,
+        "substantive_commits": 353,
+        "accepted_outputs": 1661,
+        "churn_ratio": 0.7,
+        "inbox_tasks_done": 688,
+        "inbox_tasks_total": 726,
+        "completion_rate": 0.948,
         "monthly_usd": 10.78,
         "spend_window_usd": 2.52,
-        "outputs_per_usd": 787.57,
-        "tokens_window": 2266805986,
-        "outputs_per_1k_tokens": 0.0009,
+        "outputs_per_usd": 660.35,
+        "tokens_window": 2117720449,
+        "outputs_per_1k_tokens": 0.0008,
         "cost_basis": "GOAT plan (KEEP this cycle; re-review 2026-12-13 before 12/20 auto-renew per SUBSCRIPTION-DECISIONS-2026-11-29.md)",
         "cost_source": "team/COSTS.md + team/cfo/BURN-AUDIT-2026-11-30.md",
         "proactive_self_picked": 6,
@@ -950,10 +949,10 @@
         "agent": "Devin",
         "group": "devin",
         "window_days": 7,
-        "commits": 48,
+        "commits": 45,
         "substantive_commits": 12,
         "accepted_outputs": 16,
-        "churn_ratio": 3.0,
+        "churn_ratio": 2.8,
         "inbox_tasks_done": 145,
         "inbox_tasks_total": 192,
         "completion_rate": 0.755,
@@ -971,13 +970,13 @@
         "agent": "Muse",
         "group": "muse",
         "window_days": 7,
-        "commits": 362,
-        "substantive_commits": 46,
-        "accepted_outputs": 54,
-        "churn_ratio": 6.7,
-        "inbox_tasks_done": 37,
-        "inbox_tasks_total": 65,
-        "completion_rate": 0.569,
+        "commits": 466,
+        "substantive_commits": 73,
+        "accepted_outputs": 84,
+        "churn_ratio": 5.5,
+        "inbox_tasks_done": 38,
+        "inbox_tasks_total": 81,
+        "completion_rate": 0.469,
         "monthly_usd": null,
         "spend_window_usd": null,
         "outputs_per_usd": null,
@@ -992,13 +991,13 @@
         "agent": "X Operator",
         "group": "grok",
         "window_days": 7,
-        "commits": 264,
-        "substantive_commits": 124,
-        "accepted_outputs": 125,
-        "churn_ratio": 2.1,
+        "commits": 276,
+        "substantive_commits": 127,
+        "accepted_outputs": 136,
+        "churn_ratio": 2.0,
         "inbox_tasks_done": 14,
-        "inbox_tasks_total": 108,
-        "completion_rate": 0.13,
+        "inbox_tasks_total": 114,
+        "completion_rate": 0.123,
         "monthly_usd": null,
         "spend_window_usd": null,
         "outputs_per_usd": null,
@@ -1013,13 +1012,13 @@
         "agent": "参謀",
         "group": "grok",
         "window_days": 7,
-        "commits": 2066,
-        "substantive_commits": 1272,
-        "accepted_outputs": 19270,
+        "commits": 1947,
+        "substantive_commits": 1171,
+        "accepted_outputs": 15570,
         "churn_ratio": 0.1,
         "inbox_tasks_done": 6,
-        "inbox_tasks_total": 26,
-        "completion_rate": 0.231,
+        "inbox_tasks_total": 29,
+        "completion_rate": 0.207,
         "monthly_usd": null,
         "spend_window_usd": null,
         "outputs_per_usd": null,
@@ -1034,10 +1033,10 @@
         "agent": "Other Grok bots",
         "group": "grok",
         "window_days": 7,
-        "commits": 321,
-        "substantive_commits": 255,
-        "accepted_outputs": 312,
-        "churn_ratio": 1.0,
+        "commits": 305,
+        "substantive_commits": 254,
+        "accepted_outputs": 333,
+        "churn_ratio": 0.9,
         "inbox_tasks_done": 0,
         "inbox_tasks_total": 0,
         "completion_rate": null,
@@ -1058,15 +1057,15 @@
         "参謀",
         "Other Grok bots"
       ],
-      "accepted_outputs": 19707,
+      "accepted_outputs": 16039,
       "monthly_usd": 113.49,
       "spend_window_usd": 26.48,
-      "outputs_per_usd": 744.19
+      "outputs_per_usd": 605.68
     },
     "company_roi": {
-      "monthly_revenue_usd": 48.35,
+      "monthly_revenue_usd": 16.47,
       "monthly_ai_agent_cost_usd": 156.06,
-      "revenue_per_ai_dollar": 0.31
+      "revenue_per_ai_dollar": 0.106
     },
     "discontinued_agents": [
       {
@@ -1088,7 +1087,7 @@
     ],
     "limits": [
       "Grok per-bot $ needs team/benchmark/grok-usage-shares.json from the plan's usage breakdown",
-      "tokens only from real traces: team/benchmark/agent-runs.jsonl -> agent-tokens.json (AE-TOKENS-1, CLI-reported only); 962 run lines so far",
+      "tokens only from real traces: team/benchmark/agent-runs.jsonl -> agent-tokens.json (AE-TOKENS-1, CLI-reported only); 1008 run lines so far",
       "Muse and Devin costs unknown",
       "per-agent revenue attribution not recorded, so ROI is company-level"
     ],
