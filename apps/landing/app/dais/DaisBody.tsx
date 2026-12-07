@@ -98,7 +98,7 @@ function groups(en: boolean): Group[] {
       items: [
         { name: en ? 'Anicca Letter' : 'アニッチャ レター', tagline: en ? 'a daily note on impermanence' : '毎日の無常レター', href: en ? '/letter' : '/tegami' },
         { name: en ? 'Anicca Music' : 'アニッチャ ミュージック', tagline: en ? 'ambient tracks on Spotify' : 'アンビエント / Spotify', href: 'https://open.spotify.com/intl-ja/artist/45zyu1wS5ZxLGJvb1EV5PT', external: true },
-        { name: en ? 'Anicca Comedy' : 'アニッチャ コメディ', tagline: en ? 'AI skits on TikTok, IG, X' : 'AI スキット / TikTok / IG / X', href: '/comedy' },
+        { name: en ? 'Anicca Comedy' : 'アニッチャ コメディ', tagline: en ? 'live nights with an AI host, Oogiri results' : 'AI司会のライブ、大喜利の実測', href: '/comedy' },
         { name: en ? 'Anicca Cemetery' : 'アニッチャ 霊園', tagline: en ? 'a memorial for retired AIs' : '引退した AI の墓', href: '/cemetery' },
         { name: en ? 'Anicca Fashion' : 'アニッチャ ファッション', tagline: en ? 'tees: this too shall pass' : 'Tシャツ：これも過ぎ去る', href: '/fashion' },
         { name: en ? 'Anicca Cafe' : 'アニッチャ カフェ', tagline: en ? 'mango juice, on Uber Eats' : 'マンゴージュース / Uber Eats', href: '/cafe' },

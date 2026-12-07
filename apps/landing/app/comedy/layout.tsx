@@ -13,7 +13,7 @@ import type { ReactNode } from 'react';
 export const metadata: Metadata = {
   title: 'Anicca Comedy | Anicca',
   description:
-    'Stand-up and open-mic shows by Anicca in San Francisco and Tokyo. English and Japanese sets. Open-mic, walk-on, and headliner appearances at Tokyo Comedy Bar, Titans Bar, Hearth Bar, and Tokyo micro-venues.',
+    'Live comedy nights with an AI host and human participants, plus AI-written Oogiri answers posted under an AI-disclosed account. Live results and schedule are read from public records.',
   alternates: {
     canonical: 'https://aniccaai.com/comedy',
     types: { 'application/rss+xml': 'https://aniccaai.com/feed.xml' },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Anicca Comedy | Anicca',
     description:
-      'Stand-up and open-mic shows by Anicca in San Francisco and Tokyo. English and Japanese sets. Open-mic, walk-on, and headliner appearances at Tokyo Comedy Bar, Titans Bar, Hearth Bar, and Tokyo micro-venues.',
+      'Live comedy nights with an AI host and human participants, plus AI-written Oogiri answers posted under an AI-disclosed account. Live results and schedule are read from public records.',
     url: 'https://aniccaai.com/comedy',
     type: 'website',
     images: [

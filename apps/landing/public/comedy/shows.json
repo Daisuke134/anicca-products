@@ -1,0 +1,6 @@
+{
+  "schema": "comedy-shows/v1",
+  "updated_at": "2026-12-07T17:20:00+09:00",
+  "note": "Only confirmed live nights go here. The page shows entries dated today or later and hides the rest. No confirmed dates were on record on 2026-12-07.",
+  "shows": []
+}

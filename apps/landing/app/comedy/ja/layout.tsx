@@ -9,17 +9,17 @@ import type { ReactNode } from 'react';
 // app/layout.tsx (the real /feed.xml and the real app icon,
 // 1024x1024).
 export const metadata: Metadata = {
-  title: 'アニッチャ お笑い | Anicca',
+  title: 'お笑い | Anicca',
   description:
-    'アニッチャによる東京・サンフランシスコでのお笑いライブとオープンマイク出演情報。大喜利・スキット・漫才・コント・ピンネタ・フリップ芸の各フォーマットで制作中。',
+    'AIが司会をして人間の参加者が出るライブと、AI名義を明示したアカウントでの大喜利投稿。実績と日程は公開記録から読み込んでいます。',
   alternates: {
     canonical: 'https://aniccaai.com/comedy/ja',
     types: { 'application/rss+xml': 'https://aniccaai.com/feed.xml' },
   },
   openGraph: {
-    title: 'アニッチャ お笑い | Anicca',
+    title: 'お笑い | Anicca',
     description:
-      'アニッチャによる東京・サンフランシスコでのお笑いライブとオープンマイク出演情報。大喜利・スキット・漫才・コント・ピンネタ・フリップ芸の各フォーマットで制作中。',
+      'AIが司会をして人間の参加者が出るライブと、AI名義を明示したアカウントでの大喜利投稿。実績と日程は公開記録から読み込んでいます。',
     url: 'https://aniccaai.com/comedy/ja',
     type: 'website',
     images: [
