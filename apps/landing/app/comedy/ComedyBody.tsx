@@ -188,6 +188,7 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
   const [videos, setVideos] = useState<{ id: string; title: string; published: string }[]>([]);
   const [failed, setFailed] = useState(false);
   const [flagViews, setFlagViews] = useState<number | null>(null);
+  const [menu, setMenu] = useState(false);
 
   useEffect(() => {
     const today = new Date();
@@ -249,13 +250,19 @@ export default function ComedyBody({ lang }: { lang: Lang }) {
           <nav className="hidden gap-10 text-[15px] md:flex">
             {n.nav.slice(0, 3).map(([l, h]) => <a key={l} href={href(h)}>{l}</a>)}
           </nav>
-          <Link href={lang === 'en' ? '/en' : '/ja'} className="col-start-2 text-center text-[34px] font-black leading-none text-[#f23208]" style={F}>ANICCA COMEDY</Link>
+          <Link href={lang === 'en' ? '/en' : '/ja'} className="col-start-2 text-center text-[28px] md:text-[34px] font-black leading-none text-[#f23208]" style={F}>ANICCA COMEDY</Link>
           <nav className="hidden items-center justify-end gap-10 text-[15px] md:flex">
             {n.nav.slice(3).map(([l, h]) => <a key={l} href={href(h)}>{l}</a>)}
             <Link href={t.other} className="font-bold text-[#ff9b3d]">{t.otherLabel}</Link>
           </nav>
-          <Link href={t.other} className="col-start-3 justify-self-end font-bold text-[#ff9b3d] md:hidden">{t.otherLabel}</Link>
+          <button type="button" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)} className="col-start-3 justify-self-end text-2xl md:hidden">{menu ? '×' : '☰'}</button>
         </div>
+        {menu ? (
+          <nav className="grid gap-4 border-t border-white/15 px-5 py-5 text-lg md:hidden">
+            {n.nav.map(([l, h]) => <a key={l} href={href(h)} onClick={() => setMenu(false)}>{l}</a>)}
+            <Link href={t.other} className="font-bold text-[#ff9b3d]">{t.otherLabel}</Link>
+          </nav>
+        ) : null}
       </header>
 
       {/* flagship: Nateland book block (blue pill, huge title, paragraph, outline button, cover right) */}
