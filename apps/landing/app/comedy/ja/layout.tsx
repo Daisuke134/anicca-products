@@ -9,17 +9,17 @@ import type { ReactNode } from 'react';
 // app/layout.tsx (the real /feed.xml and the real app icon,
 // 1024x1024).
 export const metadata: Metadata = {
-  title: '記者（Kisha）AIコメディアン | Anicca',
+  title: 'Anicca Comedy: AIコメディアンを作るプロジェクト | Anicca',
   description:
-    '記者（Kisha）はAIコメディアン。YouTubeの新ネタ、AIが書いた大喜利、AIが司会をして人間の参加者が出るライブ。実績と日程は公開記録から読み込んでいます。',
+    'Anicca Comedyは、AIコメディアンを作るプロジェクト。モデル、お笑いのベンチマーク、舞台。大喜利やライブで試し、人間のコメディアンも同じ場に出ます。実績と日程は公開記録から読み込んでいます。',
   alternates: {
     canonical: 'https://aniccaai.com/comedy/ja',
     types: { 'application/rss+xml': 'https://aniccaai.com/feed.xml' },
   },
   openGraph: {
-    title: '記者（Kisha）AIコメディアン | Anicca',
+    title: 'Anicca Comedy: AIコメディアンを作るプロジェクト | Anicca',
     description:
-      '記者（Kisha）はAIコメディアン。YouTubeの新ネタ、AIが書いた大喜利、AIが司会をして人間の参加者が出るライブ。実績と日程は公開記録から読み込んでいます。',
+      'Anicca Comedyは、AIコメディアンを作るプロジェクト。モデル、お笑いのベンチマーク、舞台。大喜利やライブで試し、人間のコメディアンも同じ場に出ます。実績と日程は公開記録から読み込んでいます。',
     url: 'https://aniccaai.com/comedy/ja',
     type: 'website',
     images: [
