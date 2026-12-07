@@ -88,8 +88,8 @@
 # identical in apps/landing/netlify.toml.
 [[redirects]]
   from = "/simulate"
-  to = "/simulate/"
-  status = 301
+  to = "https://anicca-gate.onrender.com/"
+  status = 200
   force = true
 
 [[redirects]]
