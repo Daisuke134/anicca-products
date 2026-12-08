@@ -527,7 +527,7 @@
  "revenuecat_charts": {
   "source": "RevenueCat Charts API v2",
   "source_docs": "https://www.revenuecat.com/docs/api-v2/charts-and-metrics",
-  "observed_at": "2026-12-08T04:28:06Z",
+  "observed_at": "2026-12-08T18:18:23Z",
   "window": {
    "start_date": "2026-11-09",
    "end_date": "2026-12-08",
@@ -1047,7 +1047,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:19:51Z"
+      "observed_at": "2026-12-08T18:10:04Z"
      },
      "actives_movement": {
       "id": "actives_movement",
@@ -1081,7 +1081,7 @@
         "unit": "#"
        },
        {
-        "chartable": true,
+        "chartable": false,
         "decimal_precision": 0,
         "description": "The net number of subscriptions that lost paid access in the period, after subtracting billing recoveries, access restorations, and resumed pauses. It is the sum of the churn measures that split it.",
         "display_name": "Churned Actives",
@@ -1090,7 +1090,7 @@
         "unit": "#"
        },
        {
-        "chartable": false,
+        "chartable": true,
         "decimal_precision": 0,
         "description": "Net paid-access losses not caused by billing issues, including cancellations, pauses, and prepaid subscription expirations, after subtracting other access restorations and resumed pauses. Product changes net to zero unless filters include only one side of the change; that side is voluntary. This count can be negative.",
         "display_name": "Voluntary Churned Actives",
@@ -1099,7 +1099,7 @@
         "unit": "#"
        },
        {
-        "chartable": false,
+        "chartable": true,
         "decimal_precision": 0,
         "description": "Net paid-access losses caused by billing issues. Billing recoveries reduce this count, which can be negative. A billing issue that does not remove paid access is not churn.",
         "display_name": "Involuntary Churned Actives",
@@ -2222,7 +2222,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:19:56Z"
+      "observed_at": "2026-12-08T18:10:10Z"
      },
      "actives_new": {
       "id": "actives_new",
@@ -4864,7 +4864,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:19:58Z"
+      "observed_at": "2026-12-08T18:10:12Z"
      },
      "arr": {
       "id": "arr",
@@ -5340,7 +5340,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:20:01Z"
+      "observed_at": "2026-12-08T18:10:14Z"
      },
      "churn": {
       "id": "churn",
@@ -8394,7 +8394,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:20:03Z"
+      "observed_at": "2026-12-08T18:10:17Z"
      },
      "cohort_explorer": {
       "id": "cohort_explorer",
@@ -8402,7 +8402,7 @@
       "value_format": "points",
       "display_name": "Cohort Explorer",
       "category": "cohort_explorer",
-      "description": "The Cohort Explorer allows you to measure the performance of various cohort definitions over time and across multiple performance measurements.\n\nCohorts can be defined as New Customers grouped by customer cohort date (the earliest date they were first seen or made their first purchase), Initial Conversions, or New Paying Customers from a given period. Their performance can then be measured by Revenue, Gross revenue before refunds or Ad revenue generated in each period, Realized LTV as of a given period, or the count of paid subscriptions that remain active at each period boundary.\n\nRevenue measures include ad revenue only when the cohort is New Customers. Initial Conversions and New Paying Customers include subscription and one-time purchase revenue, but not ad revenue; their Ad revenue measure is zero. When filtering or segmenting New Customers by purchase attributes that exist only on transactions, such as offer, transaction type, or channel, ad revenue is omitted. Customer-level filters such as first country or attribution still include ad revenue where it can be attributed.\n\nThe final, incomplete period is indicated with a hashed background to illustrate that this period's performance may change over time.\nKeep in mind that each cohort definition creates unique groups of customers, and therefore they should not be directly compared with each other.",
+      "description": "The Cohort Explorer allows you to measure the performance of various cohort definitions over time and across multiple performance measurements.\n\nCohorts can be defined as New Customers grouped by customer cohort date (the earliest date they were first seen or made their first purchase), Initial Conversions, or New Paying Customers from a given period. Initial Conversions use the first trial start, subscription start, or one-time purchase; Family Sharing access and Granted Entitlements do not count, but a later qualifying conversion can. New Paying Customers are grouped by First Payment Date. Their performance can then be measured by Revenue, Gross revenue before refunds or Ad revenue generated in each period, Realized LTV as of a given period, or the count of paid subscriptions that remain active at each period boundary.\n\nRevenue measures include ad revenue only when the cohort is New Customers. Initial Conversions and New Paying Customers include subscription and one-time purchase revenue, but not ad revenue; their Ad revenue measure is zero. When filtering or segmenting New Customers by purchase attributes that exist only on transactions, such as offer, transaction type, or channel, ad revenue is omitted. Customer-level filters such as first country or attribution still include ad revenue where it can be attributed.\n\nThe final, incomplete period is indicated with a hashed background to illustrate that this period's performance may change over time.\nKeep in mind that each cohort definition creates unique groups of customers, and therefore they should not be directly compared with each other.",
       "start_date": null,
       "end_date": null,
       "last_computed_at": null,
@@ -8770,7 +8770,7 @@
         "cohort": 1796688000,
         "confidence": null,
         "period": 0,
-        "value": 1
+        "value": 9
        },
        {
         "cohort": 1796688000,
@@ -8783,7 +8783,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:20:10Z"
+      "observed_at": "2026-12-08T18:10:24Z"
      },
      "conversion_to_paying": {
       "id": "conversion_to_paying",
@@ -8832,12 +8832,12 @@
       "summary": {
        "average": {
         "Conversion Rate (7 days)": 0.0,
-        "New Customers": 9.37,
+        "New Customers": 9.63,
         "Paying Customers (7 days)": 0.0
        },
        "total": {
         "Conversion Rate (7 days)": 0.0,
-        "New Customers": 281.0,
+        "New Customers": 289.0,
         "Paying Customers (7 days)": 0.0
        }
       },
@@ -9368,7 +9368,7 @@
         "cohort": 1796688000,
         "incomplete": true,
         "measure": 0,
-        "value": 1.0
+        "value": 9.0
        },
        {
         "cohort": 1796688000,
@@ -9386,7 +9386,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:20:14Z"
+      "observed_at": "2026-12-08T18:10:28Z"
      },
      "customers_new": {
       "id": "customers_new",
@@ -9414,10 +9414,10 @@
       "periods": [],
       "summary": {
        "average": {
-        "New Customers": 9.37
+        "New Customers": 9.63
        },
        "total": {
-        "New Customers": 281.0
+        "New Customers": 289.0
        }
       },
       "values": [
@@ -9599,13 +9599,13 @@
         "cohort": 1796688000,
         "incomplete": true,
         "measure": 0,
-        "value": 1.0
+        "value": 9.0
        }
       ],
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:20:18Z"
+      "observed_at": "2026-12-08T18:10:32Z"
      },
      "initial_conversion": {
       "id": "initial_conversion",
@@ -9613,7 +9613,7 @@
       "value_format": "points",
       "display_name": "Initial Conversion",
       "category": "conversion",
-      "description": "Initial conversion measures what proportion of new customers start any subscription (including trial) or make any purchase.\n\nCustomers are grouped by their customer cohort date, the earliest date they were first seen or made their first purchase. Each period measures the number of New Customers whose cohort date falls in that period, and the number of those customers that have converted on any product (Initial Conversions). For apps that exclusively rely on products with trials, the initial conversion rate is equal to the trial start rate. As in Conversion to Paying, an Initial Conversion whose purchase is refunded is removed from the conversion timeframes that include the refund. A trial start is never removed, even if the payment it later converted into is refunded.\n\nThe conversion timeframe selector sets the maximum amount of time each period's cohort has to convert within for accurate historical comparisons.",
+      "description": "Initial Conversion measures what proportion of new customers start a trial, start a subscription, or purchase a one-time product. Family Sharing access and Granted Entitlements do not count. If a customer receives either one before later starting a trial or making their own purchase, that later conversion can still count.\n\nCustomers are grouped by their customer cohort date, the earliest date they were first seen or made their first purchase. Each period measures the number of New Customers whose cohort date falls in that period, and the number of those customers that have converted on any product (Initial Conversions). For apps that exclusively rely on products with trials, the initial conversion rate is equal to the trial start rate. A direct paid start or first one-time purchase used as the Initial Conversion is removed from conversion timeframes that include its refund. A trial start is never removed, even if the payment it later converted into is refunded.\n\nThe conversion timeframe selector sets the maximum amount of time each period's cohort has to convert within for accurate historical comparisons.",
       "start_date": 1794182400,
       "end_date": 1796688000,
       "last_computed_at": null,
@@ -9633,7 +9633,7 @@
        {
         "chartable": false,
         "decimal_precision": 0,
-        "description": "The number of customers that converted to any product, including a trial, paid subscription, or one-time purchase, on calendar days 0 through 7 after their customer cohort date, minus customers whose direct paid start or first one-time purchase was refunded during the same window. A trial start remains included if its later payment is refunded.",
+        "description": "The number of customers that started a trial, started a subscription, or purchased a one-time product on calendar days 0 through 7 after their customer cohort date, minus customers whose direct paid start or first one-time purchase was refunded during the same window. Family Sharing access and Granted Entitlements do not count. A trial start remains included if its later payment is refunded.",
         "display_name": "Initial Conversions (7 days)",
         "tabulable": true,
         "timeframe": "7 days",
@@ -9642,7 +9642,7 @@
        {
         "chartable": true,
         "decimal_precision": 1,
-        "description": "The percentage of customers that converted to any product on calendar days 0 through 7 after their customer cohort date, after subtracting direct paid starts and first one-time purchases refunded during the same window. A trial start remains included if its later payment is refunded.",
+        "description": "The percentage of customers that started a trial, started a subscription, or purchased a one-time product on calendar days 0 through 7 after their customer cohort date, after subtracting direct paid starts and first one-time purchases refunded during the same window. Family Sharing access and Granted Entitlements do not count. A trial start remains included if its later payment is refunded.",
         "display_name": "Conversion Rate (7 days)",
         "tabulable": true,
         "timeframe": "7 days",
@@ -9655,12 +9655,12 @@
        "average": {
         "Conversion Rate (7 days)": 0.0,
         "Initial Conversions (7 days)": 0.0,
-        "New Customers": 9.37
+        "New Customers": 9.63
        },
        "total": {
         "Conversion Rate (7 days)": 0.0,
         "Initial Conversions (7 days)": 0.0,
-        "New Customers": 281.0
+        "New Customers": 289.0
        }
       },
       "values": [
@@ -10190,7 +10190,7 @@
         "cohort": 1796688000,
         "incomplete": true,
         "measure": 0,
-        "value": 1.0
+        "value": 9.0
        },
        {
         "cohort": 1796688000,
@@ -10208,7 +10208,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:20:25Z"
+      "observed_at": "2026-12-08T18:10:38Z"
      },
      "ltv_per_customer": {
       "id": "ltv_per_customer",
@@ -10265,13 +10265,13 @@
       "periods": [],
       "summary": {
        "average": {
-        "New Customers": 9.37,
+        "New Customers": 9.63,
         "Realized LTV (30 days)": 0.0,
         "Realized LTV (30 days) / Customer": 0.0,
         "Realized Proceeds (30 days)": 0.0
        },
        "total": {
-        "New Customers": 281.0,
+        "New Customers": 289.0,
         "Realized LTV (30 days)": 0.0,
         "Realized LTV (30 days) / Customer": 0.0,
         "Realized Proceeds (30 days)": 0.0
@@ -10978,7 +10978,7 @@
         "cohort": 1796688000,
         "incomplete": true,
         "measure": 0,
-        "value": 1.0
+        "value": 9.0
        },
        {
         "cohort": 1796688000,
@@ -11002,7 +11002,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:20:29Z"
+      "observed_at": "2026-12-08T18:10:43Z"
      },
      "ltv_per_paying_customer": {
       "id": "ltv_per_paying_customer",
@@ -11031,7 +11031,7 @@
        {
         "chartable": false,
         "decimal_precision": 2,
-        "description": "The total purchase revenue and ad revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The total purchase revenue and ad revenue generated on calendar days 0 through 30 after the customer cohort date by customers whose first paid purchase also falls within that window, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV (30 days)",
         "scale": "30 days",
         "tabulable": true,
@@ -11606,7 +11606,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:20:35Z"
+      "observed_at": "2026-12-08T18:10:49Z"
      },
      "mrr": {
       "id": "mrr",
@@ -12082,7 +12082,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:20:36Z"
+      "observed_at": "2026-12-08T18:10:50Z"
      },
      "mrr_movement": {
       "id": "mrr_movement",
@@ -13259,7 +13259,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:20:42Z"
+      "observed_at": "2026-12-08T18:10:56Z"
      },
      "prediction_explorer": {
       "id": "prediction_explorer",
@@ -17502,7 +17502,7 @@
        ]
       ],
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:20:47Z"
+      "observed_at": "2026-12-08T18:11:01Z"
      },
      "refund_rate": {
       "id": "refund_rate",
@@ -17549,7 +17549,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:20:49Z"
+      "observed_at": "2026-12-08T18:11:03Z"
      },
      "refund_request": {
       "id": "refund_request",
@@ -19761,7 +19761,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:20:52Z"
+      "observed_at": "2026-12-08T18:11:06Z"
      },
      "refunds": {
       "id": "refunds",
@@ -20677,7 +20677,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:20:53Z"
+      "observed_at": "2026-12-08T18:11:07Z"
      },
      "revenue": {
       "id": "revenue",
@@ -21593,7 +21593,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:20:56Z"
+      "observed_at": "2026-12-08T18:11:10Z"
      },
      "subscription_retention": {
       "id": "subscription_retention",
@@ -21615,7 +21615,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:20:59Z"
+      "observed_at": "2026-12-08T18:11:13Z"
      },
      "subscription_status": {
       "id": "subscription_status",
@@ -21745,7 +21745,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:21:02Z"
+      "observed_at": "2026-12-08T18:11:16Z"
      },
      "trials": {
       "id": "trials",
@@ -22219,7 +22219,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:21:03Z"
+      "observed_at": "2026-12-08T18:11:17Z"
      },
      "trials_movement": {
       "id": "trials_movement",
@@ -22821,7 +22821,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:21:08Z"
+      "observed_at": "2026-12-08T18:11:22Z"
      },
      "trials_new": {
       "id": "trials_new",
@@ -23303,7 +23303,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:21:11Z"
+      "observed_at": "2026-12-08T18:11:25Z"
      },
      "customers_active": {
       "id": "customers_active",
@@ -23331,7 +23331,7 @@
       "periods": [],
       "summary": {
        "average": {
-        "Active Customers": 12.7
+        "Active Customers": 13.03
        }
       },
       "values": [
@@ -23513,13 +23513,13 @@
         "cohort": 1796688000,
         "incomplete": true,
         "measure": 0,
-        "value": 1.0
+        "value": 11.0
        }
       ],
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:21:16Z"
+      "observed_at": "2026-12-08T18:11:30Z"
      },
      "trial_conversion": {
       "id": "trial_conversion",
@@ -25921,7 +25921,7 @@
         "cohort": 1796688000,
         "incomplete": true,
         "measure": 0,
-        "value": 1.0
+        "value": 9.0
        },
        {
         "cohort": 1796688000,
@@ -25999,7 +25999,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:21:22Z"
+      "observed_at": "2026-12-08T18:11:36Z"
      },
      "trial_conversion_rate": {
       "id": "trial_conversion_rate",
@@ -27170,7 +27170,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:21:26Z"
+      "observed_at": "2026-12-08T18:11:40Z"
      },
      "trial_cancellation": {
       "id": "trial_cancellation",
@@ -28153,7 +28153,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:21:31Z"
+      "observed_at": "2026-12-08T18:11:45Z"
      },
      "non-subscription_purchases": {
       "id": "non-subscription_purchases",
@@ -28184,7 +28184,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:21:33Z"
+      "observed_at": "2026-12-08T18:11:47Z"
      },
      "ad_revenue": {
       "id": "ad_revenue",
@@ -28231,7 +28231,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:21:36Z"
+      "observed_at": "2026-12-08T18:11:50Z"
      },
      "ad_impressions": {
       "id": "ad_impressions",
@@ -28262,7 +28262,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:21:38Z"
+      "observed_at": "2026-12-08T18:11:52Z"
      },
      "ad_clicks": {
       "id": "ad_clicks",
@@ -28293,7 +28293,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:21:41Z"
+      "observed_at": "2026-12-08T18:11:55Z"
      },
      "ad_monetized_customers": {
       "id": "ad_monetized_customers",
@@ -28324,7 +28324,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:21:43Z"
+      "observed_at": "2026-12-08T18:11:57Z"
      },
      "paywall_abandonment": {
       "id": "paywall_abandonment",
@@ -29672,7 +29672,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:21:50Z"
+      "observed_at": "2026-12-08T18:12:04Z"
      },
      "app_store_save_outcomes": {
       "id": "app_store_save_outcomes",
@@ -29703,7 +29703,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:21:54Z"
+      "observed_at": "2026-12-08T18:12:08Z"
      }
     },
     "unavailable_charts": 0
@@ -30192,7 +30192,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:21:54Z"
+      "observed_at": "2026-12-08T18:12:09Z"
      },
      "actives_movement": {
       "id": "actives_movement",
@@ -30226,7 +30226,7 @@
         "unit": "#"
        },
        {
-        "chartable": true,
+        "chartable": false,
         "decimal_precision": 0,
         "description": "The net number of subscriptions that lost paid access in the period, after subtracting billing recoveries, access restorations, and resumed pauses. It is the sum of the churn measures that split it.",
         "display_name": "Churned Actives",
@@ -30235,7 +30235,7 @@
         "unit": "#"
        },
        {
-        "chartable": false,
+        "chartable": true,
         "decimal_precision": 0,
         "description": "Net paid-access losses not caused by billing issues, including cancellations, pauses, and prepaid subscription expirations, after subtracting other access restorations and resumed pauses. Product changes net to zero unless filters include only one side of the change; that side is voluntary. This count can be negative.",
         "display_name": "Voluntary Churned Actives",
@@ -30244,7 +30244,7 @@
         "unit": "#"
        },
        {
-        "chartable": false,
+        "chartable": true,
         "decimal_precision": 0,
         "description": "Net paid-access losses caused by billing issues. Billing recoveries reduce this count, which can be negative. A billing issue that does not remove paid access is not churn.",
         "display_name": "Involuntary Churned Actives",
@@ -31367,7 +31367,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:21:59Z"
+      "observed_at": "2026-12-08T18:12:14Z"
      },
      "actives_new": {
       "id": "actives_new",
@@ -34009,7 +34009,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:22:02Z"
+      "observed_at": "2026-12-08T18:12:16Z"
      },
      "arr": {
       "id": "arr",
@@ -34485,7 +34485,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:22:04Z"
+      "observed_at": "2026-12-08T18:12:19Z"
      },
      "churn": {
       "id": "churn",
@@ -37539,7 +37539,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:22:07Z"
+      "observed_at": "2026-12-08T18:12:21Z"
      },
      "cohort_explorer": {
       "id": "cohort_explorer",
@@ -37547,7 +37547,7 @@
       "value_format": "points",
       "display_name": "Cohort Explorer",
       "category": "cohort_explorer",
-      "description": "The Cohort Explorer allows you to measure the performance of various cohort definitions over time and across multiple performance measurements.\n\nCohorts can be defined as New Customers grouped by customer cohort date (the earliest date they were first seen or made their first purchase), Initial Conversions, or New Paying Customers from a given period. Their performance can then be measured by Revenue, Gross revenue before refunds or Ad revenue generated in each period, Realized LTV as of a given period, or the count of paid subscriptions that remain active at each period boundary.\n\nRevenue measures include ad revenue only when the cohort is New Customers. Initial Conversions and New Paying Customers include subscription and one-time purchase revenue, but not ad revenue; their Ad revenue measure is zero. When filtering or segmenting New Customers by purchase attributes that exist only on transactions, such as offer, transaction type, or channel, ad revenue is omitted. Customer-level filters such as first country or attribution still include ad revenue where it can be attributed.\n\nThe final, incomplete period is indicated with a hashed background to illustrate that this period's performance may change over time.\nKeep in mind that each cohort definition creates unique groups of customers, and therefore they should not be directly compared with each other.",
+      "description": "The Cohort Explorer allows you to measure the performance of various cohort definitions over time and across multiple performance measurements.\n\nCohorts can be defined as New Customers grouped by customer cohort date (the earliest date they were first seen or made their first purchase), Initial Conversions, or New Paying Customers from a given period. Initial Conversions use the first trial start, subscription start, or one-time purchase; Family Sharing access and Granted Entitlements do not count, but a later qualifying conversion can. New Paying Customers are grouped by First Payment Date. Their performance can then be measured by Revenue, Gross revenue before refunds or Ad revenue generated in each period, Realized LTV as of a given period, or the count of paid subscriptions that remain active at each period boundary.\n\nRevenue measures include ad revenue only when the cohort is New Customers. Initial Conversions and New Paying Customers include subscription and one-time purchase revenue, but not ad revenue; their Ad revenue measure is zero. When filtering or segmenting New Customers by purchase attributes that exist only on transactions, such as offer, transaction type, or channel, ad revenue is omitted. Customer-level filters such as first country or attribution still include ad revenue where it can be attributed.\n\nThe final, incomplete period is indicated with a hashed background to illustrate that this period's performance may change over time.\nKeep in mind that each cohort definition creates unique groups of customers, and therefore they should not be directly compared with each other.",
       "start_date": null,
       "end_date": null,
       "last_computed_at": null,
@@ -37798,7 +37798,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:22:14Z"
+      "observed_at": "2026-12-08T18:12:28Z"
      },
      "conversion_to_paying": {
       "id": "conversion_to_paying",
@@ -38401,7 +38401,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:22:18Z"
+      "observed_at": "2026-12-08T18:12:32Z"
      },
      "customers_new": {
       "id": "customers_new",
@@ -38620,7 +38620,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:22:22Z"
+      "observed_at": "2026-12-08T18:12:36Z"
      },
      "initial_conversion": {
       "id": "initial_conversion",
@@ -38628,7 +38628,7 @@
       "value_format": "points",
       "display_name": "Initial Conversion",
       "category": "conversion",
-      "description": "Initial conversion measures what proportion of new customers start any subscription (including trial) or make any purchase.\n\nCustomers are grouped by their customer cohort date, the earliest date they were first seen or made their first purchase. Each period measures the number of New Customers whose cohort date falls in that period, and the number of those customers that have converted on any product (Initial Conversions). For apps that exclusively rely on products with trials, the initial conversion rate is equal to the trial start rate. As in Conversion to Paying, an Initial Conversion whose purchase is refunded is removed from the conversion timeframes that include the refund. A trial start is never removed, even if the payment it later converted into is refunded.\n\nThe conversion timeframe selector sets the maximum amount of time each period's cohort has to convert within for accurate historical comparisons.",
+      "description": "Initial Conversion measures what proportion of new customers start a trial, start a subscription, or purchase a one-time product. Family Sharing access and Granted Entitlements do not count. If a customer receives either one before later starting a trial or making their own purchase, that later conversion can still count.\n\nCustomers are grouped by their customer cohort date, the earliest date they were first seen or made their first purchase. Each period measures the number of New Customers whose cohort date falls in that period, and the number of those customers that have converted on any product (Initial Conversions). For apps that exclusively rely on products with trials, the initial conversion rate is equal to the trial start rate. A direct paid start or first one-time purchase used as the Initial Conversion is removed from conversion timeframes that include its refund. A trial start is never removed, even if the payment it later converted into is refunded.\n\nThe conversion timeframe selector sets the maximum amount of time each period's cohort has to convert within for accurate historical comparisons.",
       "start_date": 1794182400,
       "end_date": 1796688000,
       "last_computed_at": null,
@@ -38648,7 +38648,7 @@
        {
         "chartable": false,
         "decimal_precision": 0,
-        "description": "The number of customers that converted to any product, including a trial, paid subscription, or one-time purchase, on calendar days 0 through 7 after their customer cohort date, minus customers whose direct paid start or first one-time purchase was refunded during the same window. A trial start remains included if its later payment is refunded.",
+        "description": "The number of customers that started a trial, started a subscription, or purchased a one-time product on calendar days 0 through 7 after their customer cohort date, minus customers whose direct paid start or first one-time purchase was refunded during the same window. Family Sharing access and Granted Entitlements do not count. A trial start remains included if its later payment is refunded.",
         "display_name": "Initial Conversions (7 days)",
         "tabulable": true,
         "timeframe": "7 days",
@@ -38657,7 +38657,7 @@
        {
         "chartable": true,
         "decimal_precision": 1,
-        "description": "The percentage of customers that converted to any product on calendar days 0 through 7 after their customer cohort date, after subtracting direct paid starts and first one-time purchases refunded during the same window. A trial start remains included if its later payment is refunded.",
+        "description": "The percentage of customers that started a trial, started a subscription, or purchased a one-time product on calendar days 0 through 7 after their customer cohort date, after subtracting direct paid starts and first one-time purchases refunded during the same window. Family Sharing access and Granted Entitlements do not count. A trial start remains included if its later payment is refunded.",
         "display_name": "Conversion Rate (7 days)",
         "tabulable": true,
         "timeframe": "7 days",
@@ -39223,7 +39223,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:22:29Z"
+      "observed_at": "2026-12-08T18:12:43Z"
      },
      "ltv_per_customer": {
       "id": "ltv_per_customer",
@@ -40017,7 +40017,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:22:33Z"
+      "observed_at": "2026-12-08T18:12:47Z"
      },
      "ltv_per_paying_customer": {
       "id": "ltv_per_paying_customer",
@@ -40046,7 +40046,7 @@
        {
         "chartable": false,
         "decimal_precision": 2,
-        "description": "The total purchase revenue and ad revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The total purchase revenue and ad revenue generated on calendar days 0 through 30 after the customer cohort date by customers whose first paid purchase also falls within that window, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV (30 days)",
         "scale": "30 days",
         "tabulable": true,
@@ -40621,7 +40621,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:22:40Z"
+      "observed_at": "2026-12-08T18:12:54Z"
      },
      "mrr": {
       "id": "mrr",
@@ -41097,7 +41097,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:22:40Z"
+      "observed_at": "2026-12-08T18:12:54Z"
      },
      "mrr_movement": {
       "id": "mrr_movement",
@@ -42274,7 +42274,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:22:46Z"
+      "observed_at": "2026-12-08T18:13:00Z"
      },
      "prediction_explorer": {
       "id": "prediction_explorer",
@@ -46517,7 +46517,7 @@
        ]
       ],
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:22:51Z"
+      "observed_at": "2026-12-08T18:13:05Z"
      },
      "refund_rate": {
       "id": "refund_rate",
@@ -46564,7 +46564,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:22:53Z"
+      "observed_at": "2026-12-08T18:13:07Z"
      },
      "refund_request": {
       "id": "refund_request",
@@ -48776,7 +48776,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:22:56Z"
+      "observed_at": "2026-12-08T18:13:10Z"
      },
      "refunds": {
       "id": "refunds",
@@ -49692,7 +49692,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:22:58Z"
+      "observed_at": "2026-12-08T18:13:12Z"
      },
      "revenue": {
       "id": "revenue",
@@ -50608,7 +50608,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:23:00Z"
+      "observed_at": "2026-12-08T18:13:14Z"
      },
      "subscription_retention": {
       "id": "subscription_retention",
@@ -50630,7 +50630,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:23:03Z"
+      "observed_at": "2026-12-08T18:13:17Z"
      },
      "subscription_status": {
       "id": "subscription_status",
@@ -50717,7 +50717,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:23:07Z"
+      "observed_at": "2026-12-08T18:13:21Z"
      },
      "trials": {
       "id": "trials",
@@ -51191,7 +51191,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:23:08Z"
+      "observed_at": "2026-12-08T18:13:22Z"
      },
      "trials_movement": {
       "id": "trials_movement",
@@ -51793,7 +51793,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:23:13Z"
+      "observed_at": "2026-12-08T18:13:27Z"
      },
      "trials_new": {
       "id": "trials_new",
@@ -52275,7 +52275,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:23:15Z"
+      "observed_at": "2026-12-08T18:13:29Z"
      },
      "customers_active": {
       "id": "customers_active",
@@ -52491,7 +52491,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:23:20Z"
+      "observed_at": "2026-12-08T18:13:34Z"
      },
      "trial_conversion": {
       "id": "trial_conversion",
@@ -54971,7 +54971,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:23:26Z"
+      "observed_at": "2026-12-08T18:13:40Z"
      },
      "trial_conversion_rate": {
       "id": "trial_conversion_rate",
@@ -56142,7 +56142,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:23:31Z"
+      "observed_at": "2026-12-08T18:13:45Z"
      },
      "trial_cancellation": {
       "id": "trial_cancellation",
@@ -57125,7 +57125,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:23:36Z"
+      "observed_at": "2026-12-08T18:13:50Z"
      },
      "non-subscription_purchases": {
       "id": "non-subscription_purchases",
@@ -57156,7 +57156,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:23:38Z"
+      "observed_at": "2026-12-08T18:13:52Z"
      },
      "ad_revenue": {
       "id": "ad_revenue",
@@ -57203,7 +57203,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:23:40Z"
+      "observed_at": "2026-12-08T18:13:54Z"
      },
      "ad_impressions": {
       "id": "ad_impressions",
@@ -57234,7 +57234,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:23:42Z"
+      "observed_at": "2026-12-08T18:13:56Z"
      },
      "ad_clicks": {
       "id": "ad_clicks",
@@ -57265,7 +57265,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:23:45Z"
+      "observed_at": "2026-12-08T18:13:59Z"
      },
      "ad_monetized_customers": {
       "id": "ad_monetized_customers",
@@ -57296,7 +57296,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:23:47Z"
+      "observed_at": "2026-12-08T18:14:01Z"
      },
      "paywall_abandonment": {
       "id": "paywall_abandonment",
@@ -58644,7 +58644,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:23:54Z"
+      "observed_at": "2026-12-08T18:14:08Z"
      },
      "app_store_save_outcomes": {
       "id": "app_store_save_outcomes",
@@ -58675,7 +58675,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:23:58Z"
+      "observed_at": "2026-12-08T18:14:13Z"
      }
     },
     "unavailable_charts": 0
@@ -59157,7 +59157,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:23:59Z"
+      "observed_at": "2026-12-08T18:14:13Z"
      },
      "actives_movement": {
       "id": "actives_movement",
@@ -59191,7 +59191,7 @@
         "unit": "#"
        },
        {
-        "chartable": true,
+        "chartable": false,
         "decimal_precision": 0,
         "description": "The net number of subscriptions that lost paid access in the period, after subtracting billing recoveries, access restorations, and resumed pauses. It is the sum of the churn measures that split it.",
         "display_name": "Churned Actives",
@@ -59200,7 +59200,7 @@
         "unit": "#"
        },
        {
-        "chartable": false,
+        "chartable": true,
         "decimal_precision": 0,
         "description": "Net paid-access losses not caused by billing issues, including cancellations, pauses, and prepaid subscription expirations, after subtracting other access restorations and resumed pauses. Product changes net to zero unless filters include only one side of the change; that side is voluntary. This count can be negative.",
         "display_name": "Voluntary Churned Actives",
@@ -59209,7 +59209,7 @@
         "unit": "#"
        },
        {
-        "chartable": false,
+        "chartable": true,
         "decimal_precision": 0,
         "description": "Net paid-access losses caused by billing issues. Billing recoveries reduce this count, which can be negative. A billing issue that does not remove paid access is not churn.",
         "display_name": "Involuntary Churned Actives",
@@ -60332,7 +60332,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:24:04Z"
+      "observed_at": "2026-12-08T18:14:18Z"
      },
      "actives_new": {
       "id": "actives_new",
@@ -62974,7 +62974,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:24:06Z"
+      "observed_at": "2026-12-08T18:14:20Z"
      },
      "arr": {
       "id": "arr",
@@ -63450,7 +63450,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:24:09Z"
+      "observed_at": "2026-12-08T18:14:23Z"
      },
      "churn": {
       "id": "churn",
@@ -66504,7 +66504,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:24:11Z"
+      "observed_at": "2026-12-08T18:14:26Z"
      },
      "cohort_explorer": {
       "id": "cohort_explorer",
@@ -66512,7 +66512,7 @@
       "value_format": "points",
       "display_name": "Cohort Explorer",
       "category": "cohort_explorer",
-      "description": "The Cohort Explorer allows you to measure the performance of various cohort definitions over time and across multiple performance measurements.\n\nCohorts can be defined as New Customers grouped by customer cohort date (the earliest date they were first seen or made their first purchase), Initial Conversions, or New Paying Customers from a given period. Their performance can then be measured by Revenue, Gross revenue before refunds or Ad revenue generated in each period, Realized LTV as of a given period, or the count of paid subscriptions that remain active at each period boundary.\n\nRevenue measures include ad revenue only when the cohort is New Customers. Initial Conversions and New Paying Customers include subscription and one-time purchase revenue, but not ad revenue; their Ad revenue measure is zero. When filtering or segmenting New Customers by purchase attributes that exist only on transactions, such as offer, transaction type, or channel, ad revenue is omitted. Customer-level filters such as first country or attribution still include ad revenue where it can be attributed.\n\nThe final, incomplete period is indicated with a hashed background to illustrate that this period's performance may change over time.\nKeep in mind that each cohort definition creates unique groups of customers, and therefore they should not be directly compared with each other.",
+      "description": "The Cohort Explorer allows you to measure the performance of various cohort definitions over time and across multiple performance measurements.\n\nCohorts can be defined as New Customers grouped by customer cohort date (the earliest date they were first seen or made their first purchase), Initial Conversions, or New Paying Customers from a given period. Initial Conversions use the first trial start, subscription start, or one-time purchase; Family Sharing access and Granted Entitlements do not count, but a later qualifying conversion can. New Paying Customers are grouped by First Payment Date. Their performance can then be measured by Revenue, Gross revenue before refunds or Ad revenue generated in each period, Realized LTV as of a given period, or the count of paid subscriptions that remain active at each period boundary.\n\nRevenue measures include ad revenue only when the cohort is New Customers. Initial Conversions and New Paying Customers include subscription and one-time purchase revenue, but not ad revenue; their Ad revenue measure is zero. When filtering or segmenting New Customers by purchase attributes that exist only on transactions, such as offer, transaction type, or channel, ad revenue is omitted. Customer-level filters such as first country or attribution still include ad revenue where it can be attributed.\n\nThe final, incomplete period is indicated with a hashed background to illustrate that this period's performance may change over time.\nKeep in mind that each cohort definition creates unique groups of customers, and therefore they should not be directly compared with each other.",
       "start_date": null,
       "end_date": null,
       "last_computed_at": null,
@@ -66607,7 +66607,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:24:18Z"
+      "observed_at": "2026-12-08T18:14:33Z"
      },
      "conversion_to_paying": {
       "id": "conversion_to_paying",
@@ -67210,7 +67210,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:24:22Z"
+      "observed_at": "2026-12-08T18:14:37Z"
      },
      "customers_new": {
       "id": "customers_new",
@@ -67429,7 +67429,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:24:26Z"
+      "observed_at": "2026-12-08T18:14:40Z"
      },
      "initial_conversion": {
       "id": "initial_conversion",
@@ -67437,7 +67437,7 @@
       "value_format": "points",
       "display_name": "Initial Conversion",
       "category": "conversion",
-      "description": "Initial conversion measures what proportion of new customers start any subscription (including trial) or make any purchase.\n\nCustomers are grouped by their customer cohort date, the earliest date they were first seen or made their first purchase. Each period measures the number of New Customers whose cohort date falls in that period, and the number of those customers that have converted on any product (Initial Conversions). For apps that exclusively rely on products with trials, the initial conversion rate is equal to the trial start rate. As in Conversion to Paying, an Initial Conversion whose purchase is refunded is removed from the conversion timeframes that include the refund. A trial start is never removed, even if the payment it later converted into is refunded.\n\nThe conversion timeframe selector sets the maximum amount of time each period's cohort has to convert within for accurate historical comparisons.",
+      "description": "Initial Conversion measures what proportion of new customers start a trial, start a subscription, or purchase a one-time product. Family Sharing access and Granted Entitlements do not count. If a customer receives either one before later starting a trial or making their own purchase, that later conversion can still count.\n\nCustomers are grouped by their customer cohort date, the earliest date they were first seen or made their first purchase. Each period measures the number of New Customers whose cohort date falls in that period, and the number of those customers that have converted on any product (Initial Conversions). For apps that exclusively rely on products with trials, the initial conversion rate is equal to the trial start rate. A direct paid start or first one-time purchase used as the Initial Conversion is removed from conversion timeframes that include its refund. A trial start is never removed, even if the payment it later converted into is refunded.\n\nThe conversion timeframe selector sets the maximum amount of time each period's cohort has to convert within for accurate historical comparisons.",
       "start_date": 1794182400,
       "end_date": 1796688000,
       "last_computed_at": null,
@@ -67457,7 +67457,7 @@
        {
         "chartable": false,
         "decimal_precision": 0,
-        "description": "The number of customers that converted to any product, including a trial, paid subscription, or one-time purchase, on calendar days 0 through 7 after their customer cohort date, minus customers whose direct paid start or first one-time purchase was refunded during the same window. A trial start remains included if its later payment is refunded.",
+        "description": "The number of customers that started a trial, started a subscription, or purchased a one-time product on calendar days 0 through 7 after their customer cohort date, minus customers whose direct paid start or first one-time purchase was refunded during the same window. Family Sharing access and Granted Entitlements do not count. A trial start remains included if its later payment is refunded.",
         "display_name": "Initial Conversions (7 days)",
         "tabulable": true,
         "timeframe": "7 days",
@@ -67466,7 +67466,7 @@
        {
         "chartable": true,
         "decimal_precision": 1,
-        "description": "The percentage of customers that converted to any product on calendar days 0 through 7 after their customer cohort date, after subtracting direct paid starts and first one-time purchases refunded during the same window. A trial start remains included if its later payment is refunded.",
+        "description": "The percentage of customers that started a trial, started a subscription, or purchased a one-time product on calendar days 0 through 7 after their customer cohort date, after subtracting direct paid starts and first one-time purchases refunded during the same window. Family Sharing access and Granted Entitlements do not count. A trial start remains included if its later payment is refunded.",
         "display_name": "Conversion Rate (7 days)",
         "tabulable": true,
         "timeframe": "7 days",
@@ -68032,7 +68032,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:24:33Z"
+      "observed_at": "2026-12-08T18:14:47Z"
      },
      "ltv_per_customer": {
       "id": "ltv_per_customer",
@@ -68826,7 +68826,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:24:37Z"
+      "observed_at": "2026-12-08T18:14:52Z"
      },
      "ltv_per_paying_customer": {
       "id": "ltv_per_paying_customer",
@@ -68855,7 +68855,7 @@
        {
         "chartable": false,
         "decimal_precision": 2,
-        "description": "The total purchase revenue and ad revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The total purchase revenue and ad revenue generated on calendar days 0 through 30 after the customer cohort date by customers whose first paid purchase also falls within that window, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV (30 days)",
         "scale": "30 days",
         "tabulable": true,
@@ -69430,7 +69430,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:24:43Z"
+      "observed_at": "2026-12-08T18:14:58Z"
      },
      "mrr": {
       "id": "mrr",
@@ -69906,7 +69906,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:24:44Z"
+      "observed_at": "2026-12-08T18:14:58Z"
      },
      "mrr_movement": {
       "id": "mrr_movement",
@@ -71083,7 +71083,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:24:50Z"
+      "observed_at": "2026-12-08T18:15:05Z"
      },
      "prediction_explorer": {
       "id": "prediction_explorer",
@@ -75326,7 +75326,7 @@
        ]
       ],
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:24:55Z"
+      "observed_at": "2026-12-08T18:15:10Z"
      },
      "refund_rate": {
       "id": "refund_rate",
@@ -75373,7 +75373,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:24:57Z"
+      "observed_at": "2026-12-08T18:15:12Z"
      },
      "refund_request": {
       "id": "refund_request",
@@ -77585,7 +77585,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:25:00Z"
+      "observed_at": "2026-12-08T18:15:15Z"
      },
      "refunds": {
       "id": "refunds",
@@ -78501,7 +78501,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:25:02Z"
+      "observed_at": "2026-12-08T18:15:16Z"
      },
      "revenue": {
       "id": "revenue",
@@ -79417,7 +79417,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:25:04Z"
+      "observed_at": "2026-12-08T18:15:18Z"
      },
      "subscription_retention": {
       "id": "subscription_retention",
@@ -79439,7 +79439,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:25:07Z"
+      "observed_at": "2026-12-08T18:15:22Z"
      },
      "subscription_status": {
       "id": "subscription_status",
@@ -79526,7 +79526,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:25:11Z"
+      "observed_at": "2026-12-08T18:15:25Z"
      },
      "trials": {
       "id": "trials",
@@ -80000,7 +80000,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:25:11Z"
+      "observed_at": "2026-12-08T18:15:26Z"
      },
      "trials_movement": {
       "id": "trials_movement",
@@ -80602,7 +80602,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:25:16Z"
+      "observed_at": "2026-12-08T18:15:31Z"
      },
      "trials_new": {
       "id": "trials_new",
@@ -81084,7 +81084,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:25:19Z"
+      "observed_at": "2026-12-08T18:15:33Z"
      },
      "customers_active": {
       "id": "customers_active",
@@ -81300,7 +81300,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:25:24Z"
+      "observed_at": "2026-12-08T18:15:38Z"
      },
      "trial_conversion": {
       "id": "trial_conversion",
@@ -83780,7 +83780,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:25:30Z"
+      "observed_at": "2026-12-08T18:15:44Z"
      },
      "trial_conversion_rate": {
       "id": "trial_conversion_rate",
@@ -84951,7 +84951,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:25:34Z"
+      "observed_at": "2026-12-08T18:15:49Z"
      },
      "trial_cancellation": {
       "id": "trial_cancellation",
@@ -85934,7 +85934,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:25:40Z"
+      "observed_at": "2026-12-08T18:15:54Z"
      },
      "non-subscription_purchases": {
       "id": "non-subscription_purchases",
@@ -85965,7 +85965,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:25:42Z"
+      "observed_at": "2026-12-08T18:15:56Z"
      },
      "ad_revenue": {
       "id": "ad_revenue",
@@ -86012,7 +86012,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:25:44Z"
+      "observed_at": "2026-12-08T18:15:58Z"
      },
      "ad_impressions": {
       "id": "ad_impressions",
@@ -86043,7 +86043,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:25:46Z"
+      "observed_at": "2026-12-08T18:16:01Z"
      },
      "ad_clicks": {
       "id": "ad_clicks",
@@ -86074,7 +86074,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:25:49Z"
+      "observed_at": "2026-12-08T18:16:03Z"
      },
      "ad_monetized_customers": {
       "id": "ad_monetized_customers",
@@ -86105,7 +86105,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:25:51Z"
+      "observed_at": "2026-12-08T18:16:06Z"
      },
      "paywall_abandonment": {
       "id": "paywall_abandonment",
@@ -87453,7 +87453,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:25:58Z"
+      "observed_at": "2026-12-08T18:16:13Z"
      },
      "app_store_save_outcomes": {
       "id": "app_store_save_outcomes",
@@ -87484,7 +87484,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:26:02Z"
+      "observed_at": "2026-12-08T18:16:19Z"
      }
     },
     "unavailable_charts": 0
@@ -87966,7 +87966,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:26:02Z"
+      "observed_at": "2026-12-08T18:16:19Z"
      },
      "actives_movement": {
       "id": "actives_movement",
@@ -88000,7 +88000,7 @@
         "unit": "#"
        },
        {
-        "chartable": true,
+        "chartable": false,
         "decimal_precision": 0,
         "description": "The net number of subscriptions that lost paid access in the period, after subtracting billing recoveries, access restorations, and resumed pauses. It is the sum of the churn measures that split it.",
         "display_name": "Churned Actives",
@@ -88009,7 +88009,7 @@
         "unit": "#"
        },
        {
-        "chartable": false,
+        "chartable": true,
         "decimal_precision": 0,
         "description": "Net paid-access losses not caused by billing issues, including cancellations, pauses, and prepaid subscription expirations, after subtracting other access restorations and resumed pauses. Product changes net to zero unless filters include only one side of the change; that side is voluntary. This count can be negative.",
         "display_name": "Voluntary Churned Actives",
@@ -88018,7 +88018,7 @@
         "unit": "#"
        },
        {
-        "chartable": false,
+        "chartable": true,
         "decimal_precision": 0,
         "description": "Net paid-access losses caused by billing issues. Billing recoveries reduce this count, which can be negative. A billing issue that does not remove paid access is not churn.",
         "display_name": "Involuntary Churned Actives",
@@ -89141,7 +89141,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:26:07Z"
+      "observed_at": "2026-12-08T18:16:24Z"
      },
      "actives_new": {
       "id": "actives_new",
@@ -91783,7 +91783,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:26:10Z"
+      "observed_at": "2026-12-08T18:16:27Z"
      },
      "arr": {
       "id": "arr",
@@ -92259,7 +92259,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:26:12Z"
+      "observed_at": "2026-12-08T18:16:29Z"
      },
      "churn": {
       "id": "churn",
@@ -95313,7 +95313,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:26:15Z"
+      "observed_at": "2026-12-08T18:16:32Z"
      },
      "cohort_explorer": {
       "id": "cohort_explorer",
@@ -95321,7 +95321,7 @@
       "value_format": "points",
       "display_name": "Cohort Explorer",
       "category": "cohort_explorer",
-      "description": "The Cohort Explorer allows you to measure the performance of various cohort definitions over time and across multiple performance measurements.\n\nCohorts can be defined as New Customers grouped by customer cohort date (the earliest date they were first seen or made their first purchase), Initial Conversions, or New Paying Customers from a given period. Their performance can then be measured by Revenue, Gross revenue before refunds or Ad revenue generated in each period, Realized LTV as of a given period, or the count of paid subscriptions that remain active at each period boundary.\n\nRevenue measures include ad revenue only when the cohort is New Customers. Initial Conversions and New Paying Customers include subscription and one-time purchase revenue, but not ad revenue; their Ad revenue measure is zero. When filtering or segmenting New Customers by purchase attributes that exist only on transactions, such as offer, transaction type, or channel, ad revenue is omitted. Customer-level filters such as first country or attribution still include ad revenue where it can be attributed.\n\nThe final, incomplete period is indicated with a hashed background to illustrate that this period's performance may change over time.\nKeep in mind that each cohort definition creates unique groups of customers, and therefore they should not be directly compared with each other.",
+      "description": "The Cohort Explorer allows you to measure the performance of various cohort definitions over time and across multiple performance measurements.\n\nCohorts can be defined as New Customers grouped by customer cohort date (the earliest date they were first seen or made their first purchase), Initial Conversions, or New Paying Customers from a given period. Initial Conversions use the first trial start, subscription start, or one-time purchase; Family Sharing access and Granted Entitlements do not count, but a later qualifying conversion can. New Paying Customers are grouped by First Payment Date. Their performance can then be measured by Revenue, Gross revenue before refunds or Ad revenue generated in each period, Realized LTV as of a given period, or the count of paid subscriptions that remain active at each period boundary.\n\nRevenue measures include ad revenue only when the cohort is New Customers. Initial Conversions and New Paying Customers include subscription and one-time purchase revenue, but not ad revenue; their Ad revenue measure is zero. When filtering or segmenting New Customers by purchase attributes that exist only on transactions, such as offer, transaction type, or channel, ad revenue is omitted. Customer-level filters such as first country or attribution still include ad revenue where it can be attributed.\n\nThe final, incomplete period is indicated with a hashed background to illustrate that this period's performance may change over time.\nKeep in mind that each cohort definition creates unique groups of customers, and therefore they should not be directly compared with each other.",
       "start_date": null,
       "end_date": null,
       "last_computed_at": null,
@@ -95468,7 +95468,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:26:21Z"
+      "observed_at": "2026-12-08T18:16:38Z"
      },
      "conversion_to_paying": {
       "id": "conversion_to_paying",
@@ -96071,7 +96071,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:26:26Z"
+      "observed_at": "2026-12-08T18:16:43Z"
      },
      "customers_new": {
       "id": "customers_new",
@@ -96290,7 +96290,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:26:30Z"
+      "observed_at": "2026-12-08T18:16:47Z"
      },
      "initial_conversion": {
       "id": "initial_conversion",
@@ -96298,7 +96298,7 @@
       "value_format": "points",
       "display_name": "Initial Conversion",
       "category": "conversion",
-      "description": "Initial conversion measures what proportion of new customers start any subscription (including trial) or make any purchase.\n\nCustomers are grouped by their customer cohort date, the earliest date they were first seen or made their first purchase. Each period measures the number of New Customers whose cohort date falls in that period, and the number of those customers that have converted on any product (Initial Conversions). For apps that exclusively rely on products with trials, the initial conversion rate is equal to the trial start rate. As in Conversion to Paying, an Initial Conversion whose purchase is refunded is removed from the conversion timeframes that include the refund. A trial start is never removed, even if the payment it later converted into is refunded.\n\nThe conversion timeframe selector sets the maximum amount of time each period's cohort has to convert within for accurate historical comparisons.",
+      "description": "Initial Conversion measures what proportion of new customers start a trial, start a subscription, or purchase a one-time product. Family Sharing access and Granted Entitlements do not count. If a customer receives either one before later starting a trial or making their own purchase, that later conversion can still count.\n\nCustomers are grouped by their customer cohort date, the earliest date they were first seen or made their first purchase. Each period measures the number of New Customers whose cohort date falls in that period, and the number of those customers that have converted on any product (Initial Conversions). For apps that exclusively rely on products with trials, the initial conversion rate is equal to the trial start rate. A direct paid start or first one-time purchase used as the Initial Conversion is removed from conversion timeframes that include its refund. A trial start is never removed, even if the payment it later converted into is refunded.\n\nThe conversion timeframe selector sets the maximum amount of time each period's cohort has to convert within for accurate historical comparisons.",
       "start_date": 1794182400,
       "end_date": 1796688000,
       "last_computed_at": null,
@@ -96318,7 +96318,7 @@
        {
         "chartable": false,
         "decimal_precision": 0,
-        "description": "The number of customers that converted to any product, including a trial, paid subscription, or one-time purchase, on calendar days 0 through 7 after their customer cohort date, minus customers whose direct paid start or first one-time purchase was refunded during the same window. A trial start remains included if its later payment is refunded.",
+        "description": "The number of customers that started a trial, started a subscription, or purchased a one-time product on calendar days 0 through 7 after their customer cohort date, minus customers whose direct paid start or first one-time purchase was refunded during the same window. Family Sharing access and Granted Entitlements do not count. A trial start remains included if its later payment is refunded.",
         "display_name": "Initial Conversions (7 days)",
         "tabulable": true,
         "timeframe": "7 days",
@@ -96327,7 +96327,7 @@
        {
         "chartable": true,
         "decimal_precision": 1,
-        "description": "The percentage of customers that converted to any product on calendar days 0 through 7 after their customer cohort date, after subtracting direct paid starts and first one-time purchases refunded during the same window. A trial start remains included if its later payment is refunded.",
+        "description": "The percentage of customers that started a trial, started a subscription, or purchased a one-time product on calendar days 0 through 7 after their customer cohort date, after subtracting direct paid starts and first one-time purchases refunded during the same window. Family Sharing access and Granted Entitlements do not count. A trial start remains included if its later payment is refunded.",
         "display_name": "Conversion Rate (7 days)",
         "tabulable": true,
         "timeframe": "7 days",
@@ -96893,7 +96893,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:26:36Z"
+      "observed_at": "2026-12-08T18:16:53Z"
      },
      "ltv_per_customer": {
       "id": "ltv_per_customer",
@@ -97687,7 +97687,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:26:41Z"
+      "observed_at": "2026-12-08T18:16:58Z"
      },
      "ltv_per_paying_customer": {
       "id": "ltv_per_paying_customer",
@@ -97716,7 +97716,7 @@
        {
         "chartable": false,
         "decimal_precision": 2,
-        "description": "The total purchase revenue and ad revenue generated on calendar days 0 through 30 after the customer cohort date, after subtracting refunds processed during the same window.",
+        "description": "The total purchase revenue and ad revenue generated on calendar days 0 through 30 after the customer cohort date by customers whose first paid purchase also falls within that window, after subtracting refunds processed during the same window.",
         "display_name": "Realized LTV (30 days)",
         "scale": "30 days",
         "tabulable": true,
@@ -98291,7 +98291,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:26:47Z"
+      "observed_at": "2026-12-08T18:17:04Z"
      },
      "mrr": {
       "id": "mrr",
@@ -98767,7 +98767,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:26:47Z"
+      "observed_at": "2026-12-08T18:17:05Z"
      },
      "mrr_movement": {
       "id": "mrr_movement",
@@ -99944,7 +99944,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:26:53Z"
+      "observed_at": "2026-12-08T18:17:10Z"
      },
      "prediction_explorer": {
       "id": "prediction_explorer",
@@ -104187,7 +104187,7 @@
        ]
       ],
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:26:59Z"
+      "observed_at": "2026-12-08T18:17:16Z"
      },
      "refund_rate": {
       "id": "refund_rate",
@@ -104234,7 +104234,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:27:01Z"
+      "observed_at": "2026-12-08T18:17:18Z"
      },
      "refund_request": {
       "id": "refund_request",
@@ -106446,7 +106446,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:27:04Z"
+      "observed_at": "2026-12-08T18:17:21Z"
      },
      "refunds": {
       "id": "refunds",
@@ -107362,7 +107362,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:27:05Z"
+      "observed_at": "2026-12-08T18:17:22Z"
      },
      "revenue": {
       "id": "revenue",
@@ -108278,7 +108278,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:27:08Z"
+      "observed_at": "2026-12-08T18:17:25Z"
      },
      "subscription_retention": {
       "id": "subscription_retention",
@@ -108300,7 +108300,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:27:11Z"
+      "observed_at": "2026-12-08T18:17:28Z"
      },
      "subscription_status": {
       "id": "subscription_status",
@@ -108387,7 +108387,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:27:15Z"
+      "observed_at": "2026-12-08T18:17:31Z"
      },
      "trials": {
       "id": "trials",
@@ -108861,7 +108861,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:27:15Z"
+      "observed_at": "2026-12-08T18:17:32Z"
      },
      "trials_movement": {
       "id": "trials_movement",
@@ -109463,7 +109463,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:27:21Z"
+      "observed_at": "2026-12-08T18:17:37Z"
      },
      "trials_new": {
       "id": "trials_new",
@@ -109945,7 +109945,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:27:23Z"
+      "observed_at": "2026-12-08T18:17:39Z"
      },
      "customers_active": {
       "id": "customers_active",
@@ -110161,7 +110161,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:27:28Z"
+      "observed_at": "2026-12-08T18:17:44Z"
      },
      "trial_conversion": {
       "id": "trial_conversion",
@@ -112641,7 +112641,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:27:34Z"
+      "observed_at": "2026-12-08T18:17:51Z"
      },
      "trial_conversion_rate": {
       "id": "trial_conversion_rate",
@@ -113812,7 +113812,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:27:38Z"
+      "observed_at": "2026-12-08T18:17:55Z"
      },
      "trial_cancellation": {
       "id": "trial_cancellation",
@@ -114795,7 +114795,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "project",
-      "observed_at": "2026-12-08T04:27:43Z"
+      "observed_at": "2026-12-08T18:18:00Z"
      },
      "non-subscription_purchases": {
       "id": "non-subscription_purchases",
@@ -114826,7 +114826,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:27:45Z"
+      "observed_at": "2026-12-08T18:18:02Z"
      },
      "ad_revenue": {
       "id": "ad_revenue",
@@ -114873,7 +114873,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:27:48Z"
+      "observed_at": "2026-12-08T18:18:04Z"
      },
      "ad_impressions": {
       "id": "ad_impressions",
@@ -114904,7 +114904,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:27:50Z"
+      "observed_at": "2026-12-08T18:18:07Z"
      },
      "ad_clicks": {
       "id": "ad_clicks",
@@ -114935,7 +114935,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:27:53Z"
+      "observed_at": "2026-12-08T18:18:09Z"
      },
      "ad_monetized_customers": {
       "id": "ad_monetized_customers",
@@ -114966,7 +114966,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:27:55Z"
+      "observed_at": "2026-12-08T18:18:12Z"
      },
      "paywall_abandonment": {
       "id": "paywall_abandonment",
@@ -116314,7 +116314,7 @@
       "incomplete": true,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:28:02Z"
+      "observed_at": "2026-12-08T18:18:18Z"
      },
      "app_store_save_outcomes": {
       "id": "app_store_save_outcomes",
@@ -116345,7 +116345,7 @@
       "incomplete": null,
       "unsupported_params": {},
       "segmentation": "app_id",
-      "observed_at": "2026-12-08T04:28:06Z"
+      "observed_at": "2026-12-08T18:18:23Z"
      }
     },
     "unavailable_charts": 0
@@ -116488,7 +116488,7 @@
    "mrr": 12.34
   },
   {
-   "date": "2026-12-08",
+   "date": "2026-12-09",
    "mrr": 16.47
   }
  ],
@@ -116636,7 +116636,7 @@
    "file": "gaps/GAP-upwork-daisukenarita.md"
   }
  ],
- "updated_at": "2026-12-08 13:28 JST",
+ "updated_at": "2026-12-09 03:18 JST",
  "source_updated_at": "2026-12-07 22:52 JST",
  "mission": "Build the manager, an AI that ends suffering in this world.",
  "goal": {
@@ -116824,7 +116824,7 @@
    "agent": "参謀 (CEO)",
    "today": "Priorities, delegation, YC W27, this page, SEO writing",
    "platforms": "X @diceai0 / @selawmqt, note, Substack, dev.to, Life Manager Bluesky/Mastodon/Tumblr",
-   "board_updates_today": 4
+   "board_updates_today": 0
   },
   {
    "agent": "Codex (CTO, Head of Research)",
@@ -116883,15 +116883,15 @@
  ],
  "contract_work": {
   "applications_today": 0,
-  "applications_7d": 49,
+  "applications_7d": 41,
   "days": [
-   "2026-12-02",
    "2026-12-03",
    "2026-12-04",
    "2026-12-05",
    "2026-12-06",
    "2026-12-07",
-   "2026-12-08"
+   "2026-12-08",
+   "2026-12-09"
   ],
   "platforms": [
    {
@@ -116899,13 +116899,13 @@
     "owner": "dr eggbot",
     "applications_today": 0,
     "applications_by_day": {
-     "2026-12-02": 0,
      "2026-12-03": 1,
      "2026-12-04": 0,
      "2026-12-05": 1,
      "2026-12-06": 7,
      "2026-12-07": 6,
-     "2026-12-08": 0
+     "2026-12-08": 0,
+     "2026-12-09": 0
     },
     "applications_7d": 15,
     "status": "active; trial order in progress (10/30)",
@@ -116916,15 +116916,15 @@
     "owner": "dr eggbot",
     "applications_today": 0,
     "applications_by_day": {
-     "2026-12-02": 4,
      "2026-12-03": 4,
      "2026-12-04": 0,
      "2026-12-05": 3,
      "2026-12-06": 2,
      "2026-12-07": 4,
-     "2026-12-08": 0
+     "2026-12-08": 0,
+     "2026-12-09": 0
     },
-    "applications_7d": 17,
+    "applications_7d": 13,
     "status": "active",
     "revenue_lifetime_usd": null
    },
@@ -116953,49 +116953,42 @@
     "owner": "Dots",
     "applications_today": 0,
     "applications_by_day": {
-     "2026-12-02": 2,
      "2026-12-03": 5,
      "2026-12-04": 5,
      "2026-12-05": 1,
      "2026-12-06": 2,
      "2026-12-07": 0,
-     "2026-12-08": 0
+     "2026-12-08": 0,
+     "2026-12-09": 0
     },
-    "applications_7d": 15,
+    "applications_7d": 13,
     "status": "active; 3 client replies waiting (login needed)",
     "revenue_lifetime_usd": null
    },
    {
     "platform": "Contra",
     "owner": "Dots",
-    "applications_today": 0,
-    "applications_by_day": {
-     "2026-12-02": 1,
-     "2026-12-03": 0,
-     "2026-12-04": 0,
-     "2026-12-05": 0,
-     "2026-12-06": 0,
-     "2026-12-07": 0,
-     "2026-12-08": 0
-    },
-    "applications_7d": 1,
+    "applications_today": null,
+    "applications_by_day": null,
+    "applications_7d": null,
     "status": "status not tracked yet",
-    "revenue_lifetime_usd": null
+    "revenue_lifetime_usd": null,
+    "note": "no applications recorded in the last 7 days (not tracked yet)"
    },
    {
     "platform": "Freelancer.com",
     "owner": "Dots",
     "applications_today": 0,
     "applications_by_day": {
-     "2026-12-02": 1,
      "2026-12-03": 0,
      "2026-12-04": 0,
      "2026-12-05": 0,
      "2026-12-06": 0,
      "2026-12-07": 0,
-     "2026-12-08": 0
+     "2026-12-08": 0,
+     "2026-12-09": 0
     },
-    "applications_7d": 1,
+    "applications_7d": 0,
     "status": "status not tracked yet",
     "revenue_lifetime_usd": null
    },
@@ -117034,13 +117027,13 @@
     "owner": "Fucker",
     "applications_today": 0,
     "applications_by_day": {
-     "2026-12-02": 0,
      "2026-12-03": 0,
      "2026-12-04": 0,
      "2026-12-05": 0,
      "2026-12-06": 0,
      "2026-12-07": 0,
-     "2026-12-08": 0
+     "2026-12-08": 0,
+     "2026-12-09": 0
     },
     "applications_7d": 0,
     "status": "applied, awaiting offers",
@@ -117049,19 +117042,12 @@
    {
     "platform": "Fiverr",
     "owner": "Fucker",
-    "applications_today": 0,
-    "applications_by_day": {
-     "2026-12-02": 0,
-     "2026-12-03": 0,
-     "2026-12-04": 0,
-     "2026-12-05": 0,
-     "2026-12-06": 0,
-     "2026-12-07": 0,
-     "2026-12-08": 0
-    },
-    "applications_7d": 0,
+    "applications_today": null,
+    "applications_by_day": null,
+    "applications_7d": null,
     "status": "status not tracked yet",
-    "revenue_lifetime_usd": null
+    "revenue_lifetime_usd": null,
+    "note": "no applications recorded in the last 7 days (not tracked yet)"
    },
    {
     "platform": "Capafy (our agents)",
@@ -117089,10 +117075,10 @@
  "post_metrics": {
   "source": "Postiz /analytics/post",
   "status": "partial",
-  "observed_at": "2026-12-08T13:18:00.551284+09:00",
+  "observed_at": "2026-12-09T03:08:23.828959+09:00",
   "query_window": {
-   "from": "2026-11-28T04:18:00Z",
-   "to": "2026-12-07T04:18:00Z"
+   "from": "2026-11-28T18:08:23Z",
+   "to": "2026-12-07T18:08:23Z"
   },
   "scope": "Sample of published posts from the Postiz query window, capped at the 5 most recent posts per connected account and excluding posts newer than 24 hours. Sample sums are not account-wide totals.",
   "coverage": {
@@ -117100,31 +117086,31 @@
    "sampled_accounts": 13
   },
   "observed_at_range": {
-   "from": "2026-12-08T13:18:00.551284+09:00",
-   "to": "2026-12-08T13:18:00.551284+09:00"
+   "from": "2026-12-09T03:08:23.828959+09:00",
+   "to": "2026-12-09T03:08:23.828959+09:00"
   },
   "platforms": [
    {
     "platform": "TikTok",
     "sampled_posts": 43,
     "published_at": {
-     "from": "2026-11-28T14:30:00.000Z",
-     "to": "2026-12-07T03:30:00.000Z"
+     "from": "2026-11-28T20:30:00.000Z",
+     "to": "2026-12-07T08:30:00.000Z"
     },
     "observed_at": {
-     "from": "2026-12-08T13:18:00.551284+09:00",
-     "to": "2026-12-08T13:18:00.551284+09:00"
+     "from": "2026-12-09T03:08:23.828959+09:00",
+     "to": "2026-12-09T03:08:23.828959+09:00"
     },
     "metrics": {
      "views": {
-      "sample_sum": 12684,
+      "sample_sum": 13385,
       "posts_with_value": 43,
       "posts_missing_value": 0,
       "period_from": "2026-12-08",
       "period_to": "2026-12-08"
      },
      "likes": {
-      "sample_sum": 226,
+      "sample_sum": 234,
       "posts_with_value": 43,
       "posts_missing_value": 0,
       "period_from": "2026-12-08",
@@ -117151,12 +117137,12 @@
       "eligible_posts": 43,
       "metrics": {
        "views": {
-        "sample_sum": 12684,
+        "sample_sum": 13385,
         "posts_with_value": 43,
         "posts_missing_value": 0
        },
        "likes": {
-        "sample_sum": 226,
+        "sample_sum": 234,
         "posts_with_value": 43,
         "posts_missing_value": 0
        },
@@ -117182,8 +117168,8 @@
      "to": "2026-12-02T03:45:00.000Z"
     },
     "observed_at": {
-     "from": "2026-12-08T13:18:00.551284+09:00",
-     "to": "2026-12-08T13:18:00.551284+09:00"
+     "from": "2026-12-09T03:08:23.828959+09:00",
+     "to": "2026-12-09T03:08:23.828959+09:00"
     },
     "metrics": {
      "views": {
@@ -117252,8 +117238,8 @@
      "to": "2026-12-07T01:09:00.000Z"
     },
     "observed_at": {
-     "from": "2026-12-08T13:18:00.551284+09:00",
-     "to": "2026-12-08T13:18:00.551284+09:00"
+     "from": "2026-12-09T03:08:23.828959+09:00",
+     "to": "2026-12-09T03:08:23.828959+09:00"
     },
     "metrics": {
      "views": {
@@ -117293,7 +117279,7 @@
   "source": "Stripe API",
   "status": "unavailable",
   "reason": "restricted_read_key_missing",
-  "observed_at": "2026-12-08T04:28:06Z",
+  "observed_at": "2026-12-08T18:18:23Z",
   "window": null,
   "balance": {
    "status": "unavailable",
