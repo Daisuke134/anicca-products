@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-08 12:05 JST",
+ "built_at": "2026-12-08 14:05 JST",
  "right_now": [
   {
    "agent": "参謀",
@@ -7,7 +7,7 @@
    "source": "LIVE-STATE.md",
    "task": "team-revenue-loop",
    "blocked": true,
-   "age_hours": 743.5,
+   "age_hours": 745.5,
    "stale": true
   },
   {
@@ -16,7 +16,7 @@
    "source": "BOARD",
    "task": "maritime-demo",
    "blocked": true,
-   "age_hours": 928.1,
+   "age_hours": 930.1,
    "stale": true
   },
   {
@@ -25,7 +25,7 @@
    "source": "BOARD",
    "task": "paid-gigs-to-revenue",
    "blocked": true,
-   "age_hours": 803.0,
+   "age_hours": 805.0,
    "stale": true
   },
   {
@@ -34,7 +34,7 @@
    "source": "BOARD",
    "task": "x402-price-0005-deploy",
    "blocked": true,
-   "age_hours": 752.7,
+   "age_hours": 754.7,
    "stale": true
   },
   {
@@ -43,7 +43,7 @@
    "source": "BOARD",
    "task": "naive-n2",
    "blocked": true,
-   "age_hours": 749.7,
+   "age_hours": 751.7,
    "stale": true
   },
   {
@@ -52,7 +52,7 @@
    "source": "LOOPS.md",
    "task": "loop #39b Anicca JP 固定枠投稿（RULE 0i）",
    "blocked": true,
-   "age_hours": 905.1,
+   "age_hours": 907.1,
    "stale": true
   },
   {
@@ -61,7 +61,7 @@
    "source": "BOARD",
    "task": "life-manager-8745",
    "blocked": true,
-   "age_hours": 746.3,
+   "age_hours": 748.3,
    "stale": true
   },
   {
@@ -70,7 +70,7 @@
    "source": "BOARD",
    "task": "hook-forensics-24h",
    "blocked": true,
-   "age_hours": 741.7,
+   "age_hours": 743.7,
    "stale": true
   },
   {
@@ -79,7 +79,7 @@
    "source": "BOARD",
    "task": "linkedin-posting",
    "blocked": true,
-   "age_hours": 752.6,
+   "age_hours": 754.6,
    "stale": true
   }
  ],
@@ -2662,7 +2662,7 @@
     "text": "- 02:32 JST｜Fucker｜収益ループ夜間軽量パス｜Capafy公開salesVolume合計 3257→3261（Free Clip Map 7095835081 3072→3076のみ・無料）、有料販売の増加なし、公開84件｜変更なし｜深夜・使用量節約のため1サイクルのみ｜詰まり無し｜次: 審査結果・Mercor確認（売上0/費用0）",
     "kind": "observed",
     "observed_at": "2026-12-08 02:32 JST",
-    "freshness": "9h 33m ago",
+    "freshness": "11h 33m ago",
     "source": "DAILY-LOG/2026-12-08.md"
    }
   },
