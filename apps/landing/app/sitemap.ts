@@ -62,6 +62,12 @@ const STATIC_PATHS = [
   "/affirmation-wallpaper-iphone", // PK-SEO6 how-to (root route, canonical for this article)
   "/affirmation-practice-iphone", // PK-SEO7 how-to (root route, canonical for this article)
   "/ai-monk-factory", // canonical has no trailing slash (the slash form 301s; GSC "Redirect error" 10/27–11/1)
+  "/comedy", // AI comedian page (EN)
+  "/comedy/ja", // AI comedian page (JA)
+  "/research/model-comparison", // benchmark article scaffold, results pending
+  "/research/model-comparison/ja",
+  "/about", // founder profile
+  "/about/ja",
   "/data", // Anicca Data Lab storefront (T1128-1310): free S1 sample, Lab Pro, Enterprise/Government
 ];
 
