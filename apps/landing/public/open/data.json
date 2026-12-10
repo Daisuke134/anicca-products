@@ -259,7 +259,7 @@
     "all_time": 162.69,
     "pending": 0,
     "status": "booked",
-    "note": "Status: SUNSET 2026-11-10 (user decision): full stop, no new listings/operations; display only. Nov sales $29.97 (11-20/27/28, $9.99 each; Issue #699). 13:07 JST. 2026-12 current month not yet reconciled from source.",
+    "note": "Status: SUNSET 2026-11-10: full stop, no new listings/operations; display only. Nov sales $29.97 (11-20/27/28, $9.99 each; Issue #699). 13:07 JST. 2026-12 current month not yet reconciled from source.",
     "net_sales_usd": 120.58,
     "paid_out_usd": 0,
     "dashboard_7d_usd": 39.96,
@@ -696,7 +696,7 @@
   },
   "all_time_source": "cfo/revenue_facts.py booked revenue (paid + accepted) + RevenueCat App Store lifetime gross; as of 2026-11-21 21:31 JST",
   "all_time_usd": 2223.84,
-  "trend_note": "Trend totals are the booked monthly series (2026-09 $459.67, 2026-10 $244.64, 2026-11 $31.81). Capafy October statement $83.78 is shown on the Capafy platform row on a dashboard basis and is not ad..."
+  "trend_note": "Trend totals are the booked monthly series (2026-09 $459.67, 2026-10 $244.64, 2026-11 $61.78). Capafy October statement $83.78 is shown on the Capafy platform row on a dashboard basis and is not ad..."
  },
  "coverage_note": "Status: 34 platforms, 68 social, 6 apps+funnels (ASC held 2026-12-06T22:20:01Z), rankings latest, TikTok/LinkedIn latest, funnel n=12, wallet synced; costs $1,672.26.",
  "currency_note": "USD only. This file contains no non-USD currency amounts.",
