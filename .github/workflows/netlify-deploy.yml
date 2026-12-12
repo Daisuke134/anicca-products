@@ -113,6 +113,13 @@ jobs:
           MANAGER_PRODUCTS_REVISION: df059aaae7b0ef6d77241790037e3edb2095a092
         run: node scripts/apply-products-overlay.mjs
 
+      - name: Apply Life Manager retirement evidence (immutable revision)
+        working-directory: apps/landing
+        env:
+          LM_RETIREMENT_REVISION: 11c90bc037a237b3e7cc4ce5bac1e4caf98bd20e
+          LM_RETIREMENT_SHA256: ac9375a78418256b53bf40c3a6f1892561519b6c3bc4efb13706007907254be3
+        run: node scripts/apply-lm-retirement-evidence.mjs
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

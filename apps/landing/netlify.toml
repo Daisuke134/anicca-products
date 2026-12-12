@@ -43,21 +43,22 @@
   status = 302
   force = true
 
-# /lm gate (2026-11-29, t4411u): the pinned Life Manager marketing overlay
-# (life-manager@02325f7) still rewrites out/lm.html and out/lm/ja.html with CTAs to
-# the retired Railway app, so money-path smoke failed on every deploy and the
-# rollback restored the same stale page. `npm run build` keeps the Next-built gate
-# pages under out/gate/ (scripts/preserve-clean-lm.mjs), which the overlay never
-# owns; serve /lm and /lm/ja from there. Keep this block identical in the
-# repository-root netlify.toml.
+# Life Manager is retired. Serve only the English noindex status evidence.
+# Keep both Netlify configuration copies in sync.
 [[redirects]]
   from = "/lm"
+  to = "/lm.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/lm/ja"
   to = "/"
   status = 302
   force = true
 
 [[redirects]]
-  from = "/lm/ja"
+  from = "/lm/ja.html"
   to = "/"
   status = 302
   force = true
@@ -91,7 +92,7 @@
   [headers.values]
     X-Robots-Tag = "noindex"
 
-# 2026-12-07: Life Manager is retired from the public site; /lm and /lm/ja redirect to the top page.
+# 2026-12-07: Life Manager is retired; /lm is a status page and the Japanese routes redirect.
 [[headers]]
   for = "/lm/*"
   [headers.values]
