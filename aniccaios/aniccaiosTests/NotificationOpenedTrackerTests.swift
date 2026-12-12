@@ -124,6 +124,54 @@ final class NotificationOpenedTrackerTests: XCTestCase {
         XCTAssertTrue(props["slot"] is NSNull)
     }
 
+    // MARK: - Build attribution and template identity (T1212-0945)
+
+    func testProperties_carryTheAppVersionAndBuild() {
+        let props = NotificationOpenedTracker.properties(
+            userInfo: fullPayload,
+            lang: "en",
+            appVersion: "1.12.3",
+            appBuild: "882"
+        )
+        XCTAssertEqual(props["$app_version"] as? String, "1.12.3")
+        XCTAssertEqual(props["$app_build"] as? String, "882")
+        XCTAssertEqual(props["$lib"] as? String, "anicca-ios-capture")
+    }
+
+    func testProperties_omitTheVersionWhenItIsUnknown() {
+        let props = NotificationOpenedTracker.properties(userInfo: fullPayload, lang: "en")
+        XCTAssertNil(props["$app_version"])
+        XCTAssertNil(props["$app_build"])
+    }
+
+    func testProperties_templateIdIsTheQuoteIdWhenThePayloadCarriesOne() {
+        let props = NotificationOpenedTracker.properties(
+            userInfo: fullPayload,
+            lang: "en",
+            body: "I am exactly where I need to be."
+        )
+        XCTAssertEqual(props["template_id"] as? String, "quote:quote-en-007")
+    }
+
+    func testProperties_templateIdFallsBackToTheBodyHash() {
+        var payload = fullPayload
+        payload["quoteId"] = NSNull()
+        let props = NotificationOpenedTracker.properties(
+            userInfo: payload,
+            lang: "en",
+            body: "I am exactly where I need to be."
+        )
+        let templateId = props["template_id"] as? String
+        XCTAssertTrue(templateId?.hasPrefix("body:") == true, "null quote_id must not leave the repeat rate unmeasurable")
+    }
+
+    func testProperties_templateIdIsNullWithoutQuoteIdOrBody() {
+        var payload = fullPayload
+        payload["quoteId"] = NSNull()
+        let props = NotificationOpenedTracker.properties(userInfo: payload, lang: "en")
+        XCTAssertTrue(props["template_id"] is NSNull)
+    }
+
     // MARK: - Slot parsing
 
     func testLocalHour_parsesZeroPaddedSlotOnly() {
