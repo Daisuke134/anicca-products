@@ -56,6 +56,9 @@ jobs:
       - name: Life Manager retirement evidence contracts
         run: node --test scripts/apply-lm-retirement-evidence.test.mjs
 
+      - name: Blog language contracts
+        run: node --test lib/blog-lang.test.mjs
+
       - name: AI monk factory atomic database contracts
         working-directory: .
         run: |
