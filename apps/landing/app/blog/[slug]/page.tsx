@@ -162,7 +162,7 @@ export default function ResearchPostPage({ params }: { params: { slug: string } 
     .sort((a, b) => Number(b.lang === ownLang) - Number(a.lang === ownLang))
     .slice(0, 6);
   const attribution = resolveArticleAttribution(post.attribution);
-  const readingLength = post.lang === "ja"
+  const readingLength = ownLang === "ja"
     ? `${(post.character_count ?? post.word_count).toLocaleString()} 文字`
     : `${post.word_count.toLocaleString()} words`;
 
@@ -189,7 +189,7 @@ export default function ResearchPostPage({ params }: { params: { slug: string } 
           dangerouslySetInnerHTML={{ __html: post.writer_manifest }}
         />
       )}
-      <article lang={post.lang === "ja" ? "ja" : "en"} className="mx-auto max-w-3xl px-5 pt-32 pb-20">
+      <article lang={ownLang === "ja" ? "ja" : "en"} className="mx-auto max-w-3xl px-5 pt-32 pb-20">
         <nav className="font-mono-ui text-[11px] uppercase tracking-[0.22em] text-mist">
           <Link href="/blog" className="transition-colors hover:text-ink">Articles</Link>
           {" / "}
@@ -226,7 +226,7 @@ export default function ResearchPostPage({ params }: { params: { slug: string } 
             runId={post.run_id}
             artifactId={post.artifact_id}
             // WriterUnlock serves the private writer contract, which is ja/en only.
-            lang={post.lang === "ja" ? "ja" : "en"}
+            lang={ownLang === "ja" ? "ja" : "en"}
             accessModel={post.access_model}
             paidSha256={post.paid_sha256}
           />
