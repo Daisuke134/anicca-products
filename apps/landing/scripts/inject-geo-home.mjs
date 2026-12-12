@@ -266,13 +266,13 @@ export const VIDEO_OBJECTS = [
     en: { name: "3-Minute Check-In", description: "Learns your sleep, stress triggers, and personal goals." },
     ja: { name: "3分のチェックイン", description: "睡眠・ストレスの引き金・目標を最初に理解します。" } },
   { src: "/videos/sns-ux-02-twin-levelup-ja.mp4", poster: "/videos/sns-ux-02-twin-levelup-ja.jpg",
-    en: { name: "Personal Pattern Level-Up", description: "Progresses Lv.1 to Lv.4 as Anicca learns what calms you." },
+    en: { name: "Personal Pattern Level-Up", description: "Adapts to how you think and what calms you down." },
     ja: { name: "あなた専用の学習レベルアップ", description: "何が落ち着くかを学び、Lv.1からLv.4へ成長します。" } },
   { src: "/videos/sns-ux-03-home-chat-ja.mp4", poster: "/videos/sns-ux-03-home-chat-ja.jpg",
     en: { name: "Calm Support & Restraint", description: "Tests replies first — and stays quiet when silence helps more." },
     ja: { name: "話す前にテスト＆あえて黙る判断", description: "余計な通知で追い立てず、本当に役立つときだけ声をかけます。" } },
   { src: "/videos/sns-ux-04-interview-growth-ja.mp4", poster: "/videos/sns-ux-04-interview-growth-ja.jpg",
-    en: { name: "30-Day View & Growth", description: "Shows how small daily choices reshape your next 30 days." },
+    en: { name: "Personal Interview & Growth", description: "Deepens understanding through quick check-ins over time." },
     ja: { name: "30日先の予測と成長タブ", description: "毎日の小さな選択が30日後の自分をどう変えるかを見せます。" } },
 ];
 
@@ -280,17 +280,21 @@ function ensureVideoObjects(html) {
   if (!/<\/head>/i.test(html)) return html;
   if (html.includes('"VideoObject"')) return html;
   const lang = /<html[^>]+lang="ja"/i.test(html) ? "ja" : "en";
-  const nodes = VIDEO_OBJECTS.filter(
+  const nodes = VIDEO_OBJECTS.map((v) => ({
+    ...v,
+    langSrc: lang === "en" ? v.src.replace(/-ja\.mp4$/, "-en.mp4") : v.src,
+    langPoster: lang === "en" ? v.poster.replace(/-ja\.jpg$/, "-en.jpg") : v.poster,
+  })).filter(
     (v) =>
-      html.includes(v.src) &&
+      html.includes(v.langSrc) &&
       (html.includes(v[lang].name) ||
         html.includes(v[lang].name.replace(/&/g, "&amp;"))),
   ).map((v) => ({
     "@type": "VideoObject",
     name: v[lang].name,
     description: v[lang].description,
-    thumbnailUrl: `https://aniccaai.com${v.poster}`,
-    contentUrl: `https://aniccaai.com${v.src}`,
+    thumbnailUrl: `https://aniccaai.com${v.langPoster}`,
+    contentUrl: `https://aniccaai.com${v.langSrc}`,
     uploadDate: "2026-12-12",
     inLanguage: lang,
   }));
