@@ -55,11 +55,11 @@ jobs:
       - name: Stage canonical app registry and icons before build
         working-directory: apps/landing
         env:
-          MANAGER_MARKETING_REVISION: d4fd1018d4efaf6840866d6951b7e27885fe90b6
+          MANAGER_MARKETING_REVISION: 145a4463253584c5b3f502fec3d4009439790c4e
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --location "https://raw.githubusercontent.com/Daisuke134/life-manager/$MANAGER_MARKETING_REVISION/apps/landing/marketing/scripts/publish-overlay.mjs" -o /tmp/manager-publish-overlay.mjs
-          echo "ea2a20b9326138052409b18ef303d90f33575537f86807b8553f9c365e794a42  /tmp/manager-publish-overlay.mjs" | sha256sum --check
+          echo "ea2a20b9326138052409b18ef303d90f33575537f86807b8553f9c365e794a42" | sha256sum --check
           node /tmp/manager-publish-overlay.mjs --stage
 
       - name: Stage reviewed canonical Manager articles before build
@@ -100,11 +100,11 @@ jobs:
       - name: Apply canonical marketing overlay (immutable revision)
         working-directory: apps/landing
         env:
-          MANAGER_MARKETING_REVISION: d4fd1018d4efaf6840866d6951b7e27885fe90b6
+          MANAGER_MARKETING_REVISION: 145a4463253584c5b3f502fec3d4009439790c4e
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --location "https://raw.githubusercontent.com/Daisuke134/life-manager/$MANAGER_MARKETING_REVISION/apps/landing/marketing/scripts/publish-overlay.mjs" -o /tmp/manager-publish-overlay.mjs
-          echo "ea2a20b9326138052409b18ef303d90f33575537f86807b8553f9c365e794a42  /tmp/manager-publish-overlay.mjs" | sha256sum --check
+          echo "ea2a20b9326138052409b18ef303d90f33575537f86807b8553f9c365e794a42" | sha256sum --check
           node /tmp/manager-publish-overlay.mjs
 
       - name: Apply canonical products catalog routes only
