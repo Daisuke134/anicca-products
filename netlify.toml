@@ -333,3 +333,16 @@
     Permissions-Policy = "tools=(self)"
     Cache-Control = "no-store"
     X-Robots-Tag = "noindex"
+
+# Same-origin landing walkthrough MP4s (guarantees video/mp4 MIME + immutable edge cache)
+[[headers]]
+  for = "/videos/*.mp4"
+  [headers.values]
+    Content-Type = "video/mp4"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/videos/*.jpg"
+  [headers.values]
+    Content-Type = "image/jpeg"
+    Cache-Control = "public, max-age=31536000, immutable"
