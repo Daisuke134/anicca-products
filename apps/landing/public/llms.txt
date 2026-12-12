@@ -206,6 +206,13 @@ Pay per call with x402: no account or API key. An unpaid GET returns HTTP 402 wi
 - [PDF Insight](https://aniccaai.com/pdf-insight)
 - [Tegami — The Daily Anicca Letter (Japanese)](https://aniccaai.com/tegami)
 - [Thankful FAQ](https://aniccaai.com/thankful-faq/)
+- [products](https://aniccaai.com/products/)
+- [Daisuke Narita | CEO](https://aniccaai.com/about)
+- [Daisuke Narita | 代表（CEO）](https://aniccaai.com/about/ja)
+- [What is Anicca’s current revenue? A dated reading of /open](https://aniccaai.com/open/faq/)
+- [Data — Anicca Data Lab](https://aniccaai.com/data)
+- [Model comparison benchmark](https://aniccaai.com/research/model-comparison)
+- [モデル比較ベンチマーク](https://aniccaai.com/research/model-comparison/ja)
 
 ## Affirmation quizzes (English)
 - [Burnout](https://aniccaai.com/affirmation-app/en/quiz/burnout)
