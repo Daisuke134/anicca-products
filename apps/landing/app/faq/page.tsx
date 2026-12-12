@@ -132,6 +132,40 @@ export default function FaqPage() {
           ))}
           {/* closing border */}
           <div className="border-t border-[hsl(var(--border))]" />
+          {/* Free-entry next step: a cleared doubt should end in an action,
+              not a dead end (same three cards as the blog article footer). */}
+          <div className="pt-10">
+            <p className="text-xs font-medium uppercase tracking-widest text-[hsl(var(--text-secondary))]">
+              Start free
+            </p>
+            <div className="mt-4 grid grid-cols-1 gap-px border border-[hsl(var(--border))] bg-[hsl(var(--border))] sm:grid-cols-3">
+              <a
+                href="https://apps.apple.com/app/id6755129214?pt=93486075&ct=faq&mt=8"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col bg-[hsl(var(--bg))] px-5 py-5 transition-opacity hover:opacity-80"
+              >
+                <p className="text-xs uppercase tracking-widest text-[hsl(var(--text-secondary))]">App · Free</p>
+                <p className="mt-2 text-lg text-[hsl(var(--text-primary))]">Anicca for iPhone</p>
+              </a>
+              <a
+                href="https://capafy.ai/publisher/Anicca"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col bg-[hsl(var(--bg))] px-5 py-5 transition-opacity hover:opacity-80"
+              >
+                <p className="text-xs uppercase tracking-widest text-[hsl(var(--text-secondary))]">AI agents · Free to start</p>
+                <p className="mt-2 text-lg text-[hsl(var(--text-primary))]">Browse agents on Capafy</p>
+              </a>
+              <a
+                href="/products/"
+                className="flex flex-col bg-[hsl(var(--bg))] px-5 py-5 transition-opacity hover:opacity-80"
+              >
+                <p className="text-xs uppercase tracking-widest text-[hsl(var(--text-secondary))]">Books &amp; digital products</p>
+                <p className="mt-2 text-lg text-[hsl(var(--text-primary))]">All products</p>
+              </a>
+            </div>
+          </div>
           {/* About link (GEO brand_entity parity: the homepage and the
               guide/index pages link to /about; /faq never did). The
               destination is the site's real About page, verified live. */}
