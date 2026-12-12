@@ -505,12 +505,12 @@
   "note": "opex_monthly = recurring run-rate (Ultra replaces X Super, no double count). gross_profit = revenue MTD minus known expenses MTD (partial)."
  },
  "mrr_breakdown": {
-  "revenuecat": null,
+  "revenuecat": 12.34,
   "capafy": 0.0,
   "capafy_active_paid_periods": [],
   "stripe": null,
   "stripe_active_subscriptions": null,
-  "total": 0,
+  "total": 12.34,
   "method": "RC overview (project anicca) + Capafy paid periods still running (weekly x52/12, gross) + Stripe active subs"
  },
  "metric_gaps": [
