@@ -5,6 +5,7 @@ import Link from "next/link";
 
 const KEY_LINKS: [string, string][] = [
   ["/open", "Open dashboard: live revenue, costs, profit and metrics"],
+  ["/products/", "Products: ebooks and software by Anicca (buy via Stripe)"],
   ["/affirmation-app", "Anicca: daily affirmation app for iPhone"],
   ["/best-affirmation-apps", "Best affirmation apps compared"],
   ["/guides/", "Guides"],
