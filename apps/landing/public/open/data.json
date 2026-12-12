@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-12 14:07 JST",
+  "updated_at": "2026-12-12 14:37 JST",
   "month": "2026-12",
   "currency": "USD",
   "sources_line": "Stripe, RevenueCat, Capafy notices, Coconala, Base chain, receipts",
@@ -181,9 +181,9 @@
   "by_agent": [
     {
       "agent": "Muse",
-      "board_updates_today": 1354,
+      "board_updates_today": 1362,
       "surfaces": "/open dashboard (30-min frames incl. 15:19), IG/TikTok/YouTube distribution, contract platforms",
-      "status": "Active. 14:07 frame (Dec 12); live https data.json at frame start VERIFIED serving updated_at 2026-12-12 13:37 JST, so prior version HAS landed live. Rankings: SEO 2026-12-12T05:01:11+00:00, Bing 2026-12-12T04:59:28.254282+00:00, ASO 2026-12-12T05:10:36.943852+00:00, GEO 2026-11-29T03:29:02.129062+00:00 (anicca 0 mentioned, 0 cited; ThinkUp first 0/8 (); en01 I am first, en02 I am first, en03 Motion first, en04 I am first, en05 I am first, en06 I am first, jp01 I am first; jp02 no brands), TikTok census 2026-12-12T05:03:40.859197+00:00, LinkedIn batch 2026-11-29T09:17:27.401790+00:00. MRR REBUILT from LIVE metrics.json 2026-12-12 (RC $12.34 + Capafy $0 + Stripe unmeasured = $12.34) and RC LIVE re-measured this frame via RevenueCat v2 API with RC_API_KEY env from vault (obs-2026-12-12-1407-rc.json): MRR $12.341, subs 4, trials 1, revenue28d $0, new_customers 304, active_users 376; no hourly data, no 09:00 bulk incident. December headline (partial measured): revenue $9.99 (Capafy Dec 4), costs $455.95 (MUFG-debit company-confirmed, Gmail sweep Dec 12), gross -$445.96; November corrected $61.78/$1,672.26/-$1,610.48 held in monthly/trend (Issue #699). Wallet synced md5 identical, balance $63.33 (2026-11-11, sync unconfirmed). Apps ASC held 2026-12-06T22:20:01Z: 1,012 imp / 12 units first downloads only. Funnels deep-equal canonical. Gmail sweep held from 13:37 frame (no new ledger entries since); Reason inbox: no new direct check this frame. Published via GitHub API from build-open-2026-12-12-1407.py, verified by git blob readback."
+      "status": "Active. 14:37 frame (Dec 12); live https data.json at frame start VERIFIED serving updated_at 2026-12-12 14:07 JST, so prior version HAS landed live. Rankings: SEO 2026-12-12T05:29:26+00:00, Bing 2026-12-12T05:33:39.972646+00:00, ASO 2026-12-12T05:25:28.420791+00:00, GEO 2026-11-29T03:29:02.129062+00:00 (anicca 0 mentioned, 0 cited; ThinkUp first 0/8 (); en01 I am first, en02 I am first, en03 Motion first, en04 I am first, en05 I am first, en06 I am first, jp01 I am first; jp02 no brands), TikTok census 2026-12-12T05:03:40.859197+00:00, LinkedIn batch 2026-11-29T09:17:27.401790+00:00. MRR REBUILT from LIVE metrics.json 2026-12-12 (RC $12.34 + Capafy $0 + Stripe unmeasured = $12.34) and RC LIVE re-measured this frame via RevenueCat v2 API with RC_API_KEY env from vault (obs-2026-12-12-1437-rc.json): MRR $12.341, subs 4, trials 1, revenue28d $0, new_customers 307, active_users 379; no hourly data, no 09:00 bulk incident. December headline (partial measured): revenue $9.99 (Capafy Dec 4), costs $455.95 (MUFG-debit company-confirmed, Gmail sweep Dec 12), gross -$445.96; November corrected $61.78/$1,672.26/-$1,610.48 held in monthly/trend (Issue #699). Wallet synced md5 identical, balance $63.33 (2026-11-11, sync unconfirmed). Apps ASC held 2026-12-06T22:20:01Z: 1,012 imp / 12 units first downloads only. Funnels deep-equal canonical. Gmail sweep held from 13:37 frame (no new ledger entries since); Reason inbox: no messages (Guru loop 14:25 Dec 12). Published via GitHub API from build-open-2026-12-12-1437.py, verified by git blob readback."
     },
     {
       "agent": "Dots",
@@ -291,7 +291,7 @@
         "all_time": 162.69,
         "pending": 0,
         "status": "booked",
-        "note": "Status: SUNSET 2026-11-10: display only. Dec sales $9.99 (12-04), Dec 6-12 $0; payout confirmed $23.20, pending $0 (measure 2026-12-12). 14:07 JST.",
+        "note": "Status: SUNSET 2026-11-10: display only. Dec sales $9.99 (12-04), Dec 6-12 $0; payout confirmed $23.20, pending $0 (measure 2026-12-12). 14:37 JST.",
         "net_sales_usd": 120.58,
         "paid_out_usd": 0,
         "dashboard_7d_usd": 39.96,
@@ -741,8 +741,8 @@
   },
   "coverage_note": "Status: 34 platforms, 68 social, 6 apps+funnels (ASC held 2026-12-06T22:20:01Z), rankings/TikTok/LinkedIn latest Dec 12, funnel n=12, wallet synced; Dec costs $455.95 partial.",
   "currency_note": "USD only. This file contains no non-USD currency amounts.",
-  "coverage_status_1line": "Status: live VERIFIED serving 2026-12-12 13:37 JST at frame start; Dec MTD revenue $9.99, costs $455.95, gross -$445.96 (partial measured); MRR $12.34.",
-  "daily_change_1line": "Status: 14:07 Dec 12: rankings latest batches; ASC held 1,012/12; TikTok census latest (4,140); RC live $12.34; Dec $9.99/$455.95/-$445.96 partial.",
+  "coverage_status_1line": "Status: live VERIFIED serving 2026-12-12 14:07 JST at frame start; Dec MTD revenue $9.99, costs $455.95, gross -$445.96 (partial measured); MRR $12.34.",
+  "daily_change_1line": "Status: 14:37 Dec 12: rankings latest batches; ASC held 1,012/12; TikTok census latest (4,140); RC live $12.34; Dec $9.99/$455.95/-$445.96 partial.",
   "daily_trend_note": "Yesterday to today: Rev $31.81 unchanged; costs $1,617.13, profit -$1,585.32; SEO 5/7; GEO 0; IG 2/3 x6, monk 1/3, app2 missing, Threads 77 unconfirmed, LinkedIn 2/3.",
   "apps_breakdown": [
     {
@@ -753,7 +753,7 @@
       "units": 4,
       "proceeds_usd": 0,
       "period": "2026-11-29 to 2026-12-05 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 194, units 4, Proceeds $0; ASC 28d units 19; active paid subs 4 (ASC 2026-12-04). RevenueCat registrations include server-registered rows. 14:07 JST."
+      "note": "Status: ASC last7d imp 194, units 4, Proceeds $0; ASC 28d units 19; active paid subs 4 (ASC 2026-12-04). RevenueCat registrations include server-registered rows. 14:37 JST."
     },
     {
       "app": "Honne (iOS)",
@@ -763,7 +763,7 @@
       "units": 2,
       "proceeds_usd": 0,
       "period": "2026-11-29 to 2026-12-05 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 342, units 2, Proceeds $0; ASC 28d units 11; active paid subs 2 (ASC 2026-12-04). 14:07 JST."
+      "note": "Status: ASC last7d imp 342, units 2, Proceeds $0; ASC 28d units 11; active paid subs 2 (ASC 2026-12-04). 14:37 JST."
     },
     {
       "app": "Dhamma Quotes (iOS)",
@@ -773,7 +773,7 @@
       "units": 2,
       "proceeds_usd": 0,
       "period": "2026-11-29 to 2026-12-05 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 260, units 2, Proceeds $0; ASC 28d units 16; No subscription-state rows. 14:07 JST."
+      "note": "Status: ASC last7d imp 260, units 2, Proceeds $0; ASC 28d units 16; No subscription-state rows. 14:37 JST."
     },
     {
       "app": "For Better Sleep - Sleep Reset (iOS)",
@@ -783,7 +783,7 @@
       "units": 1,
       "proceeds_usd": 0,
       "period": "2026-11-29 to 2026-12-05 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 54, units 1, Proceeds $0; ASC 28d units 2; active paid subs 0 (ASC 2026-12-04). 14:07 JST."
+      "note": "Status: ASC last7d imp 54, units 1, Proceeds $0; ASC 28d units 2; active paid subs 0 (ASC 2026-12-04). 14:37 JST."
     },
     {
       "app": "Thankful - Gratitude Journal (iOS)",
@@ -793,7 +793,7 @@
       "units": 2,
       "proceeds_usd": 0,
       "period": "2026-11-29 to 2026-12-05 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 54, units 2, Proceeds $0; ASC 28d units 3; No subscription-state rows. 14:07 JST."
+      "note": "Status: ASC last7d imp 54, units 2, Proceeds $0; ASC 28d units 3; No subscription-state rows. 14:37 JST."
     },
     {
       "app": "STUDIO CHERIE (iOS)",
@@ -803,7 +803,7 @@
       "units": 1,
       "proceeds_usd": 0,
       "period": "2026-11-29 to 2026-12-05 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 108, units 1, Proceeds $0; ASC 28d units 1; No subscription-state rows. 14:07 JST."
+      "note": "Status: ASC last7d imp 108, units 1, Proceeds $0; ASC 28d units 1; No subscription-state rows. 14:37 JST."
     }
   ],
   "social_accounts": [
@@ -1081,7 +1081,7 @@
       "comments": null,
       "outbound_comments_today": 0,
       "measured_at": "2026-11-29 18:17 JST",
-      "note": "Status: followers 161 (2026-11-29 18:17 JST batch, latest with followers); latest post 2026-12-12 PUBLISHED None/None; impressions unmeasured. 14:07 JST."
+      "note": "Status: followers 161 (2026-11-29 18:17 JST batch, latest with followers); latest post 2026-12-12 PUBLISHED None/None; impressions unmeasured. 14:37 JST."
     },
     {
       "account": "TikTok EN 15:30 batch (5 posts)",
@@ -1215,7 +1215,7 @@
       "total_likes": 36300,
       "video_count": 488,
       "measured_at": "2026-12-12 14:03 JST",
-      "note": "Status: followers 3239 at 14:03; likes 36300, videos 488 (ledger census, latest). 14:07 JST."
+      "note": "Status: followers 3239 at 14:03; likes 36300, videos 488 (ledger census, latest). 14:37 JST."
     },
     {
       "account": "TikTok @anicca.jp",
@@ -1223,7 +1223,7 @@
       "total_likes": 18700,
       "video_count": 670,
       "measured_at": "2026-12-12 14:03 JST",
-      "note": "Status: followers 261 at 14:03; likes 18700, videos 670 (ledger census, latest). 14:07 JST."
+      "note": "Status: followers 261 at 14:03; likes 18700, videos 670 (ledger census, latest). 14:37 JST."
     },
     {
       "account": "TikTok @anicca_cemetery",
@@ -1231,7 +1231,7 @@
       "total_likes": 2446,
       "video_count": 122,
       "measured_at": "2026-12-12 14:03 JST",
-      "note": "Status: followers 241 at 14:03; likes 2446, videos 122 (ledger census, latest). 14:07 JST."
+      "note": "Status: followers 241 at 14:03; likes 2446, videos 122 (ledger census, latest). 14:37 JST."
     },
     {
       "account": "TikTok @aniccaaffirmation",
@@ -1239,7 +1239,7 @@
       "total_likes": 17500,
       "video_count": 810,
       "measured_at": "2026-12-12 14:03 JST",
-      "note": "Status: followers 151 at 14:03; likes 17500, videos 810 (ledger census, latest). 14:07 JST."
+      "note": "Status: followers 151 at 14:03; likes 17500, videos 810 (ledger census, latest). 14:37 JST."
     },
     {
       "account": "TikTok @anicca.jp4",
@@ -1247,7 +1247,7 @@
       "total_likes": 8226,
       "video_count": 516,
       "measured_at": "2026-12-12 14:03 JST",
-      "note": "Status: followers 144 at 14:03; likes 8226, videos 516 (ledger census, latest). 14:07 JST."
+      "note": "Status: followers 144 at 14:03; likes 8226, videos 516 (ledger census, latest). 14:37 JST."
     },
     {
       "account": "TikTok @anicca.he",
@@ -1255,7 +1255,7 @@
       "total_likes": 2176,
       "video_count": 252,
       "measured_at": "2026-12-12 14:03 JST",
-      "note": "Status: followers 32 at 14:03; likes 2176, videos 252 (ledger census, latest). 14:07 JST."
+      "note": "Status: followers 32 at 14:03; likes 2176, videos 252 (ledger census, latest). 14:37 JST."
     },
     {
       "account": "TikTok @honnevideo",
@@ -1263,7 +1263,7 @@
       "total_likes": 1913,
       "video_count": 512,
       "measured_at": "2026-12-12 14:03 JST",
-      "note": "Status: followers 40 at 14:03; likes 1913, videos 512 (ledger census, latest). 14:07 JST."
+      "note": "Status: followers 40 at 14:03; likes 1913, videos 512 (ledger census, latest). 14:37 JST."
     },
     {
       "account": "TikTok @obou_anicca",
@@ -1271,7 +1271,7 @@
       "total_likes": 305,
       "video_count": 136,
       "measured_at": "2026-12-12 14:03 JST",
-      "note": "Status: followers 21 at 14:03; likes 305, videos 136 (ledger census, latest). 14:07 JST."
+      "note": "Status: followers 21 at 14:03; likes 305, videos 136 (ledger census, latest). 14:37 JST."
     },
     {
       "account": "TikTok @honne_reveal",
@@ -1279,7 +1279,7 @@
       "total_likes": 2389,
       "video_count": 366,
       "measured_at": "2026-12-12 14:03 JST",
-      "note": "Status: followers 5 at 14:03; likes 2389, videos 366 (ledger census, latest). 14:07 JST."
+      "note": "Status: followers 5 at 14:03; likes 2389, videos 366 (ledger census, latest). 14:37 JST."
     },
     {
       "account": "TikTok @anicca_slideshow",
@@ -1287,7 +1287,7 @@
       "total_likes": 781,
       "video_count": 222,
       "measured_at": "2026-12-12 14:03 JST",
-      "note": "Status: followers 6 at 14:03; likes 781, videos 222 (ledger census, latest). 14:07 JST."
+      "note": "Status: followers 6 at 14:03; likes 781, videos 222 (ledger census, latest). 14:37 JST."
     },
     {
       "account": "TikTok @hooklab.capafy",
@@ -1295,7 +1295,7 @@
       "total_likes": 0,
       "video_count": 0,
       "measured_at": "2026-12-12 14:03 JST",
-      "note": "Status: followers 0 at 14:03; likes 0, videos 0 (ledger census, latest). 14:07 JST."
+      "note": "Status: followers 0 at 14:03; likes 0, videos 0 (ledger census, latest). 14:37 JST."
     },
     {
       "account": "TikTok @aniccaen2",
@@ -1303,7 +1303,7 @@
       "total_likes": null,
       "video_count": null,
       "measured_at": "2026-12-12 14:03 JST",
-      "note": "Status: unmeasured: Page not found (ledger 14:03 JST, latest census; Page not found in census). 14:07 JST."
+      "note": "Status: unmeasured: Page not found (ledger 14:03 JST, latest census; Page not found in census). 14:37 JST."
     },
     {
       "account": "TikTok @anicca.jpx",
@@ -1311,7 +1311,7 @@
       "total_likes": null,
       "video_count": null,
       "measured_at": "2026-12-12 14:03 JST",
-      "note": "Status: unmeasured: Page not found (ledger 14:03 JST, latest census; Page not found in census). 14:07 JST."
+      "note": "Status: unmeasured: Page not found (ledger 14:03 JST, latest census; Page not found in census). 14:37 JST."
     }
   ],
   "self_vs_winner": [
@@ -1357,13 +1357,13 @@
     "impressions": 1012,
     "units": 12,
     "proceeds_usd": 0,
-    "note": "Status: 6-app total impressions 1,012, units 12 (ASC first downloads only), Proceeds $0 (apps-metrics-latest 2026-12-06T22:20:01Z). 14:07 JST."
+    "note": "Status: 6-app total impressions 1,012, units 12 (ASC first downloads only), Proceeds $0 (apps-metrics-latest 2026-12-06T22:20:01Z). 14:37 JST."
   },
   "rankings": {
     "note": "Measured ranks only. out = not in the measured result set.",
     "seo": {
       "engine": "Google (search snapshot)",
-      "measured_at": "2026-12-12 14:01 JST",
+      "measured_at": "2026-12-12 14:29 JST",
       "anicca_in_top": 0,
       "queries_total": 7,
       "rows": [
@@ -1412,10 +1412,10 @@
       ],
       "bing": {
         "engine": "Bing (script, top 30)",
-        "measured_at": "2026-12-12 13:59 JST",
+        "measured_at": "2026-12-12 14:33 JST",
         "anicca_in_top": 0,
         "queries_total": 7,
-        "happierhuman": "happierhuman: none in top 30 (ledger 2026-12-12 13:59 JST); anicca 0/7"
+        "happierhuman": "happierhuman: none in top 30 (ledger 2026-12-12 14:33 JST); anicca 0/7"
       },
       "gsc": {
         "period": "28-day window ending 2026-11-05",
@@ -1428,7 +1428,7 @@
     },
     "aso": {
       "source": "iTunes Search API, top 200 per keyword",
-      "measured_at": "2026-12-12 14:10 JST",
+      "measured_at": "2026-12-12 14:25 JST",
       "us": [
         {
           "keyword": "affirmation",
@@ -1525,7 +1525,7 @@
         {
           "keyword": "モチベーション",
           "anicca": "out",
-          "winner_position": 27,
+          "winner_position": 22,
           "top1": "Motivation - 今日の名言"
         },
         {
@@ -9323,7 +9323,15 @@
     "Rankings latest complete batches: SEO latest (2026-12-12T05:01:11+00:00): anicca in top 0/7; anicca diffs vs prior version: none; winner diffs: none. Bing latest complete (2026-12-12T04:59:28.254282+00:00): anicca 0/7, happierhuman hits []. ASO complete latest (2026-12-12T05:10:36.943852+00:00). Diffs vs prior version: ASO JP winner モチベーション 22->27. GEO standard-8 complete latest (2026-11-29T03:29:02.129062+00:00): anicca 0 mentioned, 0 cited; ThinkUp first 0/8 (); en01 I am first, en02 I am first, en03 Motion first, en04 I am first, en05 I am first, en06 I am first, jp01 I am first; jp02 no brands.",
     "TikTok (h) census 2026-12-12 14:03 JST (2026-12-12T05:03:40.859197+00:00, latest complete census, dynamically resolved): all 13 account rows re-applied; totals followers 4140, total likes 90736, videos 4094. Unmeasured rows stated in-row. LinkedIn (g) batch 2026-11-29 18:17 JST (2026-11-29T09:17:27.401790+00:00, latest with followers, latest batch (dynamic), followers 161; batch includes 2026-11-29 12:30 PUBLISHED as latest_post (3 PUBLISHED in batch), other 1 posts QUEUE; outbound 0; impressions unmeasured.",
     "Gmail held from 13:37 Dec 12 frame via Gmail connector: MUFG debit sweep Dec 1-12 (35 notices) + sales-notice sweep; cost/revenue ledgers unchanged since (latest cost-ledger 2026-12-07, scoreboard 2026-12-07). December company-confirmed costs $455.95 = cost-ledger Dec 7 $313.96 (GROK $113.49, CODIA $174.00, RunPod $15.88, HUMANS& $10.59) + OpenRouter $56.20 (Dec 8 x2, Dec 12) + RunPod $58.61 (Dec 7/10) + Postiz $5.92 (Dec 9) + General Intelligence $21.26 (Dec 8), team rate. Personal debits excluded; OTOCO/MUFG BANK unclassified held. December measured revenue $9.99 (Capafy Dec 4; Dec 6-12 Capafy $0, payout confirmed $23.20 pending $0); no other Dec sales notices in Gmail scope; Stripe primary unmeasured. December partial gross -$445.96 (other routes unmeasured). OpenRouter total_credits $205 (capafy measure Dec 12). Reason inbox: no new direct check this frame (13:37 check: no messages). No large verified change; no Codex/Dots direct send.",
-    "PUBLISH PATH NOTE 14:07 Dec 12: built from current GitHub main blob and published via GitHub API, verified by git blob readback (byte-equal). Landing must be verified at next frame start."
+    "PUBLISH PATH NOTE 14:07 Dec 12: built from current GitHub main blob and published via GitHub API, verified by git blob readback (byte-equal). Landing must be verified at next frame start.",
+    "BASE / LANDING (condition a): live https data.json at frame start VERIFIED serving updated_at 2026-12-12 14:07 JST via direct curl, so prior version HAS landed live. Publishing on GitHub main; live landing of this 14:37 Dec 12 version to be confirmed next frame per 2026-11-05 rule. Bank $62.79 vs wallet $63.33 discrepancy preserved. No Capafy listings/operations (sunset, display only).",
+    "MRR REBUILT (condition j): live metrics.json 2026-12-12 mrr_breakdown total $12.34 == kpis.mrr == summary.mrr_split.total, asserted. RC LIVE re-measured 14:37 Dec 12 via RevenueCat v2 API with RC_API_KEY env from vault (obs-2026-12-12-1437-rc.json): MRR $12.341, subs 4, trials 1, revenue28d $0, new_customers 307, active_users 379 (14:07 obs: 304/376, trials 1; +3/+3 afternoon, no hourly data); no hourly data, no 09:00 bulk incident. December headline partial: revenue $9.99, costs $455.95, gross -$445.96 in kpis/monthly 2026-12/trend 2026-12/costs_month sum/wallet MTD; November corrected $61.78/$1,672.26/-$1,610.48 held in monthly/trend 2026-11.",
+    "WALLET OUTLOOK (condition k): canonical wallet-outlook-2026-11-12.md re-read (md5 19574bfdf5c31a32156011477ec1adc0 identical, no newer version); balance $63.33 (2026-11-11, bank sync unconfirmed). USD only. wallet_outlook MTD = December partial $9.99 / $455.95 / -$445.96.",
+    "ALL-6 APP FUNNELS: app_funnels re-set from canonical app-funnels-section-2026-11-11.json (v2) and deep-equal asserted: 6 apps (Anicca 19 steps; other 5 apps 7 steps each). Anicca iOS person funnel (condition i) held at canonical funnel-open-section-2026-11-12.json (n=12), deep-equal asserted. Apps ASC held: apps-metrics-latest at 2026-12-06T22:20:01Z; apps_breakdown re-applied from asc_last7d for all 6 (window 2026-11-29..12-05 all apps: Anicca 194/4, Honne 342/2, Dhamma 260/2, Sleep 54/1, Thankful 54/2, CHERIE 108/1); apps_total 1,012 impressions / 12 units (ASC first downloads only); subscription state: Anicca active paid 4 (2026-12-04), Honne 2 (2026-12-04), Sleep 0 (2026-12-04). Product-metrics watch 2026-11-26 06:27 JST: RC new 9 on 11-26, at_0900_batch 0, incident false - no bulk-registration incident.",
+    "Rankings latest complete batches: SEO latest (2026-12-12T05:29:26+00:00): anicca in top 0/7; anicca diffs vs prior version: none; winner diffs: none. Bing latest complete (2026-12-12T05:33:39.972646+00:00): anicca 0/7, happierhuman hits []. ASO complete latest (2026-12-12T05:25:28.420791+00:00). Diffs vs prior version: ASO JP winner モチベーション 27->22. GEO standard-8 complete latest (2026-11-29T03:29:02.129062+00:00): anicca 0 mentioned, 0 cited; ThinkUp first 0/8 (); en01 I am first, en02 I am first, en03 Motion first, en04 I am first, en05 I am first, en06 I am first, jp01 I am first; jp02 no brands.",
+    "TikTok (h) census 2026-12-12 14:03 JST (2026-12-12T05:03:40.859197+00:00, latest complete census, dynamically resolved): all 13 account rows re-applied; totals followers 4140, total likes 90736, videos 4094. Unmeasured rows stated in-row. LinkedIn (g) batch 2026-11-29 18:17 JST (2026-11-29T09:17:27.401790+00:00, latest with followers, latest batch (dynamic), followers 161; batch includes 2026-11-29 12:30 PUBLISHED as latest_post (3 PUBLISHED in batch), other 1 posts QUEUE; outbound 0; impressions unmeasured.",
+    "Gmail held from 13:37 Dec 12 frame via Gmail connector: MUFG debit sweep Dec 1-12 (35 notices) + sales-notice sweep; cost/revenue ledgers unchanged since (latest cost-ledger 2026-12-07, scoreboard 2026-12-07). December company-confirmed costs $455.95 = cost-ledger Dec 7 $313.96 (GROK $113.49, CODIA $174.00, RunPod $15.88, HUMANS& $10.59) + OpenRouter $56.20 (Dec 8 x2, Dec 12) + RunPod $58.61 (Dec 7/10) + Postiz $5.92 (Dec 9) + General Intelligence $21.26 (Dec 8), team rate. Personal debits excluded; OTOCO/MUFG BANK unclassified held. December measured revenue $9.99 (Capafy Dec 4; Dec 6-12 Capafy $0, payout confirmed $23.20 pending $0); no other Dec sales notices in Gmail scope; Stripe primary unmeasured. December partial gross -$445.96 (other routes unmeasured). OpenRouter total_credits $205 (capafy measure Dec 12). Reason inbox: no messages (Guru loop 14:25 Dec 12 direct check). No large verified change; no Codex/Dots direct send.",
+    "PUBLISH PATH NOTE 14:37 Dec 12: built from current GitHub main blob and published via GitHub API, verified by git blob readback (byte-equal). Landing must be verified at next frame start."
   ],
   "app_store_analytics": {
     "source": "App Store Connect Analytics Reports",
@@ -74288,7 +74296,7 @@
         "status": "About $128/mo as of 2026-10-27; next billing date unconfirmed."
       }
     ],
-    "note": "Status: outlook synced to canonical wallet file 2026-11-12 (re-read 14:07 Dec 12, md5 identical); balance $63.33 (2026-11-11, sync unconfirmed); 2026-11-20 salary (unconfirmed)."
+    "note": "Status: outlook synced to canonical wallet file 2026-11-12 (re-read 14:37 Dec 12, md5 identical); balance $63.33 (2026-11-11, sync unconfirmed); 2026-11-20 salary (unconfirmed)."
   },
   "one_flesh": {
     "updated_at": "2026-11-14 00:16 JST",
