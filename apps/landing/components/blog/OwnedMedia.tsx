@@ -22,7 +22,7 @@ export function AppDiscovery(){return <section aria-labelledby="apps-heading"><h
 // Footer carries the free next step plus the product shelf on every media
 // page (blog index/archive/category, monk database/teachings), so a reader
 // who reaches the end is never at a dead end.
-export function MediaFooter(){return <footer className="media-footer"><Link href="/products/">All products</Link><a href="https://capafy.ai/publisher/Anicca" target="_blank" rel="noopener noreferrer">Free AI agents on Capafy ↗</a><Link href="/letter">Daily Anicca Letter — 14 days free</Link><Link href="/blog/archive/1">All articles</Link><Link href="/feed.xml">RSS feed</Link><Link href="/en#story">About Anicca</Link></footer>}
+export function MediaFooter(){return <footer className="media-footer"><Link href="/products/">All products</Link><a href="https://capafy.ai/publisher/Anicca" target="_blank" rel="noopener noreferrer">Free AI agents on Capafy</a><Link href="/letter">Daily Anicca Letter — 14 days free</Link><Link href="/blog/archive/1">All articles</Link><Link href="/feed.xml">RSS feed</Link><Link href="/en#story">About Anicca</Link></footer>}
 
 // Link to real product summaries, not empty article categories.
 export function ProductGuideNav(){return <nav aria-label="Product introductions" className="media-actions">{loadPublishedApps().map(a=><a key={a.id} href={`#app-${a.id}`} lang={a.presentationLanguage==='ja'?'ja':undefined}>{a.name}</a>)}<Link href="/lm">Life Manager (agent in development)</Link></nav>}
