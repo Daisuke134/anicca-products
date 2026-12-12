@@ -53,6 +53,9 @@ jobs:
       - name: Product catalog overlay contracts
         run: node --test scripts/apply-products-overlay.test.mjs
 
+      - name: Life Manager retirement evidence contracts
+        run: node --test scripts/apply-lm-retirement-evidence.test.mjs
+
       - name: AI monk factory atomic database contracts
         working-directory: .
         run: |
@@ -114,3 +117,10 @@ jobs:
         env:
           MANAGER_PRODUCTS_REVISION: 2569d5e5a28014ef4bfaa5c29df79095487a0e2e
         run: node scripts/apply-products-overlay.mjs
+
+      - name: Apply Life Manager retirement evidence (immutable revision)
+        working-directory: apps/landing
+        env:
+          LM_RETIREMENT_REVISION: 11c90bc037a237b3e7cc4ce5bac1e4caf98bd20e
+          LM_RETIREMENT_SHA256: ac9375a78418256b53bf40c3a6f1892561519b6c3bc4efb13706007907254be3
+        run: node scripts/apply-lm-retirement-evidence.mjs
