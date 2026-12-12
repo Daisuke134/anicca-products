@@ -57,6 +57,7 @@ export default function AiMonkDatabasePage() {
           No. It is a research directory, not a contest. Rows can be incomplete, and reported revenue is only as good as the cited source. Use the dates and sources on this page, and treat the database as a starting point for checking, not as a finished league table.
         </p>
         <p className="mt-3 text-sm text-stone-500">Last updated <time dateTime="2026-11-29">November 29, 2026</time>.</p>
+        <p className="mt-3 text-sm leading-6 text-stone-600"><strong>Freshness note (rechecked December 12, 2026):</strong> the directory snapshot below is dated October 31, 2026. On December 12, @monjechen (listed below at about 1.4M followers in that snapshot) returned “Account unavailable” on Instagram, and @monge.bento measured 570,115 followers. Treat snapshot figures as dated, not current.</p>
       </section>
       <AiMonkDatabase
         accounts={database.accounts as AiMonkAccount[]}
