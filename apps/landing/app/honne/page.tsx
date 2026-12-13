@@ -133,6 +133,7 @@ export default function HonneLandingEn() {
       <h2 id="honne-close">Have a message to think through?</h2><p>Take a second look with Honne, then choose a reply that sounds like you.</p><Download />
       <p className="honne-note">Three free analyses per day. Optional Premium. Requires iOS 18 or later.</p>
     </div></section>
+    <nav aria-label="Free agent tools" className="honne-wrap" style={{padding:"0 16px 24px"}}><h2>Free agent tools</h2><p>Start free on Capafy: <a href="https://capafy.ai/agent/7095835081">Free Clip Map — 10 Best Shorts From Your Video (US$0.00, no subscription)</a>, then <a href="https://capafy.ai/agent/8123079349">Hook Lab — Win the First 3 Seconds</a>. Every ebook and product for sale is on the <a href="/products/">products page</a>.</p></nav>
     <footer className="honne-footer honne-wrap"><a href="/dais">More from Anicca</a><nav aria-label="Honne support"><a href="/honne/privacy">Privacy Policy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a><a href="/honne/support">Support</a><a href="/about">About Anicca</a><a href="/honne/ja" lang="ja">日本語</a></nav><p>Last updated <time dateTime="2026-11-29">November 29, 2026</time>.</p><p>© 2026 Anicca. All rights reserved.</p></footer>
   </main>;
 }
