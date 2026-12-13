@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>age encrypt — Anicca</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.6}
+textarea{width:100%;min-height:120px;font-family:ui-monospace,monospace;font-size:13px}
+code{word-break:break-all;background:#f2f2f2;padding:2px 6px;border-radius:4px}
+button{font-size:16px;padding:10px 20px;margin:12px 8px 12px 0;cursor:pointer}
+#status{color:#555}
+</style>
+</head>
+<body>
+<h1>age encrypt</h1>
+<p>貼り付けたテキストをブラウザ内だけで age 暗号化します。平文はネットワーク送信されません（ライブラリ読込のみ）。出力された暗号文だけを共有してください。</p>
+<p>受信者公開鍵:<br><code id="recipient">age1g34j9wns6dv2079em430q8z4rgtpp4hcwphx0qtl7jh5waxqz32s48fmjf</code></p>
+<label for="plain">平文（ここに貼り付け）</label>
+<textarea id="plain" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+<button id="encrypt" type="button">暗号化</button>
+<p id="status"></p>
+<label for="cipher">暗号文（ASCII armor）</label>
+<textarea id="cipher" readonly autocomplete="off" spellcheck="false"></textarea>
+<button id="copy" type="button">暗号文をコピー</button>
+<script type="module">
+import * as age from "https://esm.sh/age-encryption@0.2.4";
+const recipient = document.getElementById("recipient").textContent.trim();
+const plainEl = document.getElementById("plain");
+const cipherEl = document.getElementById("cipher");
+const statusEl = document.getElementById("status");
+document.getElementById("encrypt").addEventListener("click", async () => {
+  const text = plainEl.value;
+  if (!text) { statusEl.textContent = "平文が空です"; return; }
+  statusEl.textContent = "暗号化中…";
+  try {
+    const encrypter = new age.Encrypter();
+    encrypter.addRecipient(recipient);
+    const ciphertext = await encrypter.encrypt(text);
+    cipherEl.value = age.armor.encode(ciphertext);
+    plainEl.value = "";
+    statusEl.textContent = "完了。平文欄は消去しました。暗号文だけを共有してください。";
+  } catch (e) {
+    statusEl.textContent = "暗号化に失敗しました: " + (e && e.message ? e.message : String(e));
+  }
+});
+document.getElementById("copy").addEventListener("click", async () => {
+  if (!cipherEl.value) { statusEl.textContent = "暗号文がありません"; return; }
+  await navigator.clipboard.writeText(cipherEl.value);
+  statusEl.textContent = "暗号文をコピーしました";
+});
+</script>
+</body>
+</html>
