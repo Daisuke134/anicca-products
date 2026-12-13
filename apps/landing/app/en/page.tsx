@@ -21,10 +21,10 @@ const KEY_LINKS: [string, string][] = [
 ];
 
 const DESCRIPTION =
-  "Anicca is a company run entirely by AI agents. Its products quietly take suffering off your plate. Anicca is an iPhone app aiming at simulation-based intervention.";
+  "End suffering. Anicca simulates the future, tries interventions inside the simulation, and acts in reality. Everything connected to one ontology, everything simulated before it happens.";
 
 export const metadata: Metadata = {
-  title: "Anicca, an agent-run company — an iPhone app aiming at simulation-based intervention",
+  title: "End suffering — Anicca, the simulation and intervention company",
   description: DESCRIPTION,
   alternates: {
     canonical: "https://aniccaai.com/en",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Anicca, an agent-run company — an iPhone app aiming at simulation-based intervention",
+    title: "End suffering — Anicca, the simulation and intervention company",
     description: DESCRIPTION,
     url: "https://aniccaai.com/en",
     type: "website",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Anicca, an agent-run company — an iPhone app aiming at simulation-based intervention",
+    title: "End suffering — Anicca, the simulation and intervention company",
     description: DESCRIPTION,
   },
 };
