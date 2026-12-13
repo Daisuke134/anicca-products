@@ -167,6 +167,10 @@ export default function Page() {
           <p>{f[1]}</p>
         </div>
       ))}
+      <section style={s.card}>
+        <h2>Try a free Anicca agent</h2>
+        <p>Start free on Capafy: <a href="https://capafy.ai/agent/7095835081">Free Clip Map (US$0.00)</a> turns a clip idea into a posting map. Then see <a href="https://capafy.ai/agent/8123079349">Hook Lab</a> and the full <a href="/products/">Anicca products list</a>.</p>
+      </section>
       <p><a href={D.cta[1]}>{D.cta[0]}</a></p>
       <p style={s.small}><a href="/about">About Anicca →</a> · <a href="/es/best-affirmation-apps">Español</a> · <a href="/ja/best-affirmation-apps">日本語</a></p>
     </main>
