@@ -1,0 +1,135 @@
+{
+ "updated_at": "2026-12-14 01:12 JST",
+ "refresh": "hourly (cron anicca-intervention-loop-open); pages re-read every 15 min",
+ "principle": "What we cannot measure, compare and evaluate, we cannot improve. Every rank below is from a published benchmark figure with a source; where no common benchmark exists we say unmeasured, never a made-up rank.",
+ "search_queries": [
+  "best intervention simulation model benchmark Brier score digital twin Simile Aaru accuracy",
+  "human behavior simulation benchmark Twin-2K SimBench OmniBehavior LLM accuracy leaderboard",
+  "social simulation benchmark OASIS MiroFish million agents accuracy evaluation"
+ ],
+ "domains": [
+  {
+   "id": "intervention",
+   "title_en": "Intervention simulation",
+   "title_ja": "介入シミュレーション",
+   "world_best": "No single world champion: there is no common public leaderboard. By published population error, Aaru leads (3.53pt MAE, 2,993 questions); by individual agreement vs human ceiling, Simile/Stanford leads (85%). Figures are self-reported on different metrics and cannot be compared directly.",
+   "anicca_rank": "UNMEASURED — no comparable published figure yet. Among the 6 named systems below with published numbers, Anicca is the only one without one: bottom, unranked.",
+   "anicca_measured": "Manager v1 intervention-prediction Brier 0.383 (internal; Grok 0.355, GPT 0.356); twin preregistrations 14, resolved 0/14 (calibration pairs 0); fully-connected surfaces 0/30. Measured 2026-12-14.",
+   "measurement_wiring": "Resolve the 14 preregistrations (target >=30 calibration pairs), then publish population MAE on a held-out question set in Aaru's format so the rank becomes sayable.",
+   "table": [
+    [
+     "Aaru",
+     "3.53pt mean absolute error, 2,993 questions (population)",
+     "https://www.jeantechnologies.com/blog/how-accurate-are-digital-twins-synthetic-respondents"
+    ],
+    [
+     "Electric Twin",
+     "92% NDAM vs 94% human test-retest ceiling (population)",
+     "https://semilattice.ai/user-simulation-providers"
+    ],
+    [
+     "Artificial Societies",
+     "89.6% distribution accuracy, 1,000 surveys, ceiling 91% (population)",
+     "https://www.jeantechnologies.com/blog/best-synthetic-respondents-companies"
+    ],
+    [
+     "Simile (Stanford, Park et al.)",
+     "85% of human ceiling, individual agreement",
+     "https://semilattice.ai/user-simulation-primer/accuracy"
+    ],
+    [
+     "Semilattice",
+     "0.775 ordinal alignment, 67.9% exact match (individual)",
+     "https://semilattice.ai/user-simulation-providers"
+    ],
+    [
+     "Jean (Alyosha)",
+     "84.6 overall on SOUL benchmark (self-run open eval)",
+     "https://www.jeantechnologies.com/blog/how-accurate-are-digital-twins-synthetic-respondents"
+    ],
+    [
+     "Anicca (us)",
+     "Brier 0.383 internal; resolved calibration pairs 0/14 — UNMEASURED on any common benchmark",
+     "https://aniccaai.com/open/"
+    ]
+   ]
+  },
+  {
+   "id": "human_behavior",
+   "title_en": "Human behavior simulation",
+   "title_ja": "人間行動シミュレーション",
+   "world_best": "OmniBehavior (real Kuaishou traces, 90 days, 5 scenarios): Claude-Opus-4.5 overall 44.55, best of 11 models. SimBench (20 datasets, 45 models): Claude-3.7-Sonnet 40.80/100, best of 45.",
+   "anicca_rank": "UNMEASURED — not evaluated on OmniBehavior or SimBench. Below the 11 measured OmniBehavior models and the 45 measured SimBench models until we submit a score.",
+   "anicca_measured": "Twin-2K model at chance level (chance-corrected -0.5%); Manager v1 Brier 0.383 vs Grok 0.355 / GPT 0.356. OmniBehavior eval adapter wired 2026-12-14 (coverage 9 surfaces PASS, horizon 0.06d vs 90d GAP, resolve 0/14).",
+   "measurement_wiring": "Run Manager on a SimBench subset and the OmniBehavior-style adapter weekly; publish the score next to the 11/45 measured models. OmniBehavior data itself is CC BY-NC-SA (non-commercial) so we adopt its design, not its data.",
+   "table": [
+    [
+     "Claude-Opus-4.5",
+     "OmniBehavior overall 44.55 (#1 of 11)",
+     "https://OmniBehavior.github.io/"
+    ],
+    [
+     "GLM-4.7",
+     "OmniBehavior overall 41.46 (#2 of 11)",
+     "https://OmniBehavior.github.io/"
+    ],
+    [
+     "Claude-Sonnet-4.5",
+     "OmniBehavior overall 40.49 (#3 of 11)",
+     "https://OmniBehavior.github.io/"
+    ],
+    [
+     "GPT-5.2",
+     "OmniBehavior overall 39.07",
+     "https://OmniBehavior.github.io/"
+    ],
+    [
+     "Claude-3.7-Sonnet",
+     "SimBench 40.80/100 (#1 of 45)",
+     "https://proceedings.iclr.cc/paper_files/paper/2026/file/2fc4d6a6400addda7493b9db258c34e0-Paper-Conference.pdf"
+    ],
+    [
+     "GPT-4.1",
+     "SimBench 34.55/100",
+     "https://en.papernotes.org/ICLR2026/llm_evaluation/simbench_benchmarking_the_ability_of_large_language_models_to_simulate_human_beh/"
+    ],
+    [
+     "Anicca (us)",
+     "Not evaluated on either benchmark — UNMEASURED",
+     "https://aniccaai.com/open/"
+    ]
+   ]
+  },
+  {
+   "id": "society",
+   "title_en": "Society simulation",
+   "title_ja": "社会シミュレーション",
+   "world_best": "By scale: OASIS (CAMEL-AI) up to 1,000,000 agents, 23 actions, reproduces information spreading / polarization / herd behavior. By accuracy: nobody — MiroFish and OASIS publish no accuracy benchmark or backtest.",
+   "anicca_rank": "UNMEASURED on accuracy (same as the leaders: no published backtest exists in this field). By population scale: unified twin 5,000-person population + 270-person roster, vs OASIS 1,000,000-agent claim and MiroFish thousands of agents.",
+   "anicca_measured": "Unified population twin 5,000 (Nemotron-Personas) + roster 270 / 27 archetypes; preregistrations 14, resolved 0/14; OASIS adapter wired (270 profiles exported); MiroFish backtest once in Nov 2026, median error 0.895 vs Codex 0.566 (lost).",
+   "measurement_wiring": "Historical backtest harness: preregister society-level predictions, resolve against real outcomes, publish error. First field-wide accuracy number wins the rank.",
+   "table": [
+    [
+     "OASIS (CAMEL-AI)",
+     "Up to 1M agents, 23 actions; no accuracy benchmark published",
+     "https://www.reviewramble.com/github-repos/mirofish"
+    ],
+    [
+     "MiroFish",
+     "Thousands of agents on OASIS; no accuracy benchmark / backtest published",
+     "https://mirofish.co.uk/guides/is-mirofish-any-good"
+    ],
+    [
+     "Artificial Societies",
+     "Persona network; 89.6% distribution accuracy (surveys, not society dynamics)",
+     "https://www.jeantechnologies.com/blog/best-synthetic-respondents-companies"
+    ],
+    [
+     "Anicca (us)",
+     "5,000 population + 270 roster; resolved 0/14 — accuracy UNMEASURED",
+     "https://aniccaai.com/open/"
+    ]
+   ]
+  }
+ ]
+}
