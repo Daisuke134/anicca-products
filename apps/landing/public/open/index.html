@@ -256,6 +256,10 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
   load(); setInterval(load,15*60*1000);
 })();
 </script>
+<div class="tier" id="twin-loop-band"><b>苦しみ信号と介入ループ · SUFFERING SIGNAL &amp; INTERVENTION LOOP</b><span id="twin-loop-upd">Loading…</span></div>
+<div class="c" id="card-twin-loop" style="margin-bottom:12px"><h2>苦しみ検出 → シミュレーション → 介入 → 実測（ベンチマーク） <span class="scope">BLUESKY JETSTREAM · TWIN · BENCHMARK</span></h2>
+<div id="twin-loop-body" aria-live="polite"><div class="m">Loading…</div></div>
+<p class="zero" style="margin:8px 0 0">Counts only; no raw text, DID or handle stored. Silence gate ON: no reply to anyone who has not opted in; crisis language is never a reply target. Post-hoc Brier is labelled post-hoc — only predictions locked before execution count as complete pairs. Sources: intervention-loop.json (hourly Jetstream sample) + twin-dashboard.json (anicca-ops team/metrics, collect_twin_metrics.py). Page re-reads every 15 minutes.</p></div>
 <div class="tier t2"><b>TIER 2 · DRILL-DOWN</b><span>Grouped by platform / business — one granularity per group</span></div>
 <div class="idxgrid" id="drill-index"><a class="idx" href="platforms/"><div class="t">Platforms &amp; products</div><div class="s">Revenue by platform &amp; product · costs detail</div><div class="n" id="idx-stat-platforms">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="capafy/"><div class="t">Capafy</div><div class="s">Marketplace funnel &amp; sales</div><div class="n" id="idx-stat-capafy">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="apps/"><div class="t">Apps</div><div class="s">App Store + RevenueCat, per app</div><div class="n" id="idx-stat-apps">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="social/"><div class="t">Social &amp; distribution</div><div class="s">Post metrics · accounts · self vs winner</div><div class="n" id="idx-stat-social">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="rankings/"><div class="t">Search &amp; rankings</div><div class="s">SEO · ASO · GEO</div><div class="n" id="idx-stat-rankings">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="payments/"><div class="t">Payments · Stripe</div><div class="s">Account metrics</div><div class="n" id="idx-stat-payments">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="client-work/"><div class="t">Client work listings</div><div class="s">Every listing per platform · views · sales · changes</div><div class="n" id="idx-stat-client-work">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="oogiri/"><div class="t">Oogiri evaluation</div><div class="s">Per-post votes, rank and iteration · measured only</div><div class="n" id="idx-stat-oogiri">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="team/"><div class="t">Team &amp; operations</div><div class="s">Agents · loops · targets · usage</div><div class="n" id="idx-stat-team">Detail dashboard</div><div class="go">Open →</div></a></div>
 <div class="c" id="card-aso-daily" style="display:none;margin-top:26px"><h2>ASO keyword ranks, daily <span class="scope">SEARCH · ASO DAILY</span></h2><div class="m" id="aso-daily-meta"></div><div style="overflow-x:auto"><table id="aso-daily"></table></div></div>
@@ -1047,4 +1051,38 @@ getJSON("aso/LATEST.json").then(renderAsoDaily).catch(function(){});
 })();
 </script>
 
+<script>
+(function(){
+function esc(x){return String(x==null?"—":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function num(x){return x==null?"—":Number(x).toLocaleString("en-US")}
+function age(iso){if(!iso)return"";var t=Date.parse(iso);if(isNaN(t))return"";var m=Math.max(0,Math.round((Date.now()-t)/60000));return m<60?" ("+m+" min ago)":" ("+Math.floor(m/60)+"h "+(m%60)+"m ago)"}
+function card(label,value,sub){return '<div class="mc"><div class="mlabel">'+esc(label)+'</div><div style="font-size:28px;font-weight:700;line-height:1.2">'+esc(value)+'</div><div class="m">'+esc(sub)+'</div></div>'}
+function load(){
+ Promise.all([
+  fetch("twin-dashboard.json?v="+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null}),
+  fetch("intervention-loop.json?v="+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+ ]).then(function(res){
+  var d=res[0],loop=res[1],body=document.getElementById("twin-loop-body"),upd=document.getElementById("twin-loop-upd");
+  if(!d&&!loop){body.innerHTML='<div class="m">twin-dashboard.json / intervention-loop.json unavailable — loop state unknown, not zero.</div>';return}
+  d=d||{};var b=d.suffering_signal_bluesky||{},iv=d.interventions||{},pv=d.prediction_vs_actual||{},sf=d.simulation_surfaces||{},pt=d.population_twin||{};
+  var sample=(loop&&loop.jetstream_sample)||{};
+  var distress=sample.distress_signals!=null?sample.distress_signals:b.distress_signals_latest_sample;
+  var perMin=sample.signals_per_min!=null?sample.signals_per_min:b.signals_per_min;
+  var dukkha=sample.dukkha_per_min!=null?sample.dukkha_per_min:b.dukkha_per_min;
+  var daemon=(loop&&loop.daemon&&loop.daemon.state)||b.daemon_state||"unknown";
+  var resident=b.daemon_resident===true;
+  upd.textContent="updated "+(d.updated_at||(loop&&loop.updated_at)||"—")+age(d.updated_at_iso||(loop&&loop.updated_at_iso));
+  body.innerHTML='<div class="cards t1" style="margin:8px 0">'
+   +card("苦しみ信号 / distress signals (latest sample)",num(distress),(perMin!=null?perMin+" signals/min":"")+(dukkha!=null?" · dukkha "+dukkha+"/min":"")+" · "+num(sample.messages_seen!=null?sample.messages_seen:b.messages_seen_latest_sample)+" messages seen")
+   +card("介入イベント / intervention events recorded",num(iv.total_recorded_events),"stimulus-response "+num(iv.stimulus_response_events)+" ("+num(iv.stimulus_response_with_real_response)+" with real response) · client-dialog "+num(iv.client_dialog_events)+" · Bluesky replies posted "+num(b.replies_posted))
+   +card("予測 vs 実測 / Brier complete locked pairs",num(pv.brier_complete_locked_pairs),"post-hoc client-dialog Brier "+(pv.client_dialog_mean_brier_posthoc==null?"—":pv.client_dialog_mean_brier_posthoc)+" (n="+num(pv.client_dialog_terminal_scored_posthoc)+", locked "+num(pv.client_dialog_locked_before_execution)+") · presim complete "+num(pv.presim_complete_pred_actual)+"/"+num(pv.presim_rows))
+   +card("シミュレーション接続面 / fully connected surfaces",num(sf.fully_connected_surfaces),"ontology objects "+num(sf.ontology_objects)+" · fresh "+num(sf.observations_fresh)+" / stale "+num(sf.observations_stale)+" / disconnected "+num(sf.observations_disconnected)+" · sim-gate preregistrations "+num(sf.sim_gate_preregistrations))
+   +card("人口ツイン / population twin persons",num(pt.population_persons),"version "+(pt.version||"—")+" · preregistrations "+num(pt.preregistrations)+(pt.population_persons===0?" · unified population twin not built yet":""))
+   +card("検出daemon / Jetstream daemon",resident?"RUNNING":"NOT RESIDENT",daemon+" · observed "+(b.observed_at||(loop&&loop.updated_at)||"—"))
+   +'</div>';
+ });
+}
+load();setInterval(load,15*60*1000);
+})();
+</script>
 </body></html>
