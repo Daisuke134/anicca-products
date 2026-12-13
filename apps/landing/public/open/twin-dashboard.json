@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-13 23:21 JST",
- "updated_at_iso": "2026-12-13T23:21:46.909959+09:00",
+ "updated_at": "2026-12-13 23:42 JST",
+ "updated_at_iso": "2026-12-13T23:42:14.967743+09:00",
  "suffering_signal_bluesky": {
   "daemon_state": "not resident (PENDING-ACTIVATION)",
   "daemon_resident": false,
@@ -44,11 +44,16 @@
   "source": "team/ontology/latest.json + team/metrics/SIM-GATE-LEDGER.jsonl"
  },
  "population_twin": {
-  "population_persons": 0,
-  "version": null,
-  "preregistrations": 1,
-  "note": "team/twin/ absent: unified population twin not built yet (0 is the honest count)",
-  "source": "team/twin/ + team/metrics/SIM-GATE-LEDGER.jsonl"
+  "population_persons": 270,
+  "archetypes": 27,
+  "version": "population-v1",
+  "preregistrations": 2,
+  "preregistration_surfaces": [
+   "linkedin",
+   "pitch"
+  ],
+  "note": "counted from team/twin/",
+  "source": "team/twin/ + team/metrics/twin-preregistrations.jsonl"
  },
  "benchmark_note": "Brier complete locked pairs is the headline benchmark; target is a growing count of locked prediction -> intervention -> measured outcome pairs, not post-hoc scores."
 }
