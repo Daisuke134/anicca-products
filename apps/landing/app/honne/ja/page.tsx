@@ -198,6 +198,7 @@ export default function HonneLandingJa() {
         </Reveal>
       </Section>
 
+      <nav aria-label="エージェントの無料ツール" style={{ maxWidth: 960, margin: "0 auto", padding: "0 16px 24px" }}><h2>エージェントの無料ツール</h2><p>Capafyで無料から始められます: <a href="https://capafy.ai/agent/7095835081">Free Clip Map — 10 Best Shorts From Your Video（US$0.00、購読不要）</a>、続いて <a href="https://capafy.ai/agent/8123079349">Hook Lab — Win the First 3 Seconds</a>。電子書籍など販売中の商品はすべて<a href="/products/">商品ページ</a>にあります。</p></nav>
       <footer className="border-t border-[hsl(var(--border))] px-4 py-8 text-sm text-[hsl(var(--text-secondary))]">
         <div className="mx-auto max-w-[1400px] space-y-2">
           <p>
