@@ -201,6 +201,32 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 .ofn{font-size:11px;color:var(--faint);line-height:1.45;padding-bottom:3px}
 </style></head><body><div class="w">
 <h1>Anicca Open Dashboard</h1>
+
+<div class="tier" id="rankings-band"><b>MAIN · 世界順位 · WORLD RANKINGS — INTERVENTION / HUMAN BEHAVIOR / SOCIETY SIMULATION</b><span id="rankings-upd">Loading…</span></div>
+<div class="c" id="card-rankings" style="margin-bottom:12px"><h2>世界一は誰か、私たちは世界何位か <span class="scope">MEASURED, OR UNMEASURED — NEVER INVENTED</span></h2>
+<div id="rankings-body" aria-live="polite"><div class="m">Loading…</div></div>
+<p class="zero" style="margin:8px 0 0">What we cannot measure, compare and evaluate, we cannot improve. Ranks come only from published benchmark figures with sources; where no common benchmark exists we say UNMEASURED and show the wiring that will make the rank sayable. Source: world-rankings.json, refreshed hourly; page re-reads every 15 minutes.</p></div>
+<script>
+(function(){
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function render(d){
+    var upd=document.getElementById('rankings-upd'); if(upd) upd.textContent='Updated '+d.updated_at;
+    var el=document.getElementById('rankings-body'); if(!el) return;
+    el.innerHTML='<p style="margin:4px 0">'+esc(d.principle)+'</p>'+d.domains.map(function(dom){
+      var rows=dom.table.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td><a href="'+esc(r[2])+'" target="_blank" rel="noopener">source</a></td></tr>';}).join('');
+      return '<h3 style="margin:16px 0 6px">'+esc(dom.title_ja)+' · '+esc(dom.title_en)+'</h3>'
+        +'<p style="margin:4px 0"><b>World best:</b> '+esc(dom.world_best)+'</p>'
+        +'<p style="margin:4px 0"><b>Anicca rank:</b> '+esc(dom.anicca_rank)+'</p>'
+        +'<p style="margin:4px 0"><b>Anicca measured:</b> '+esc(dom.anicca_measured)+'</p>'
+        +'<p style="margin:4px 0"><b>Measurement wiring:</b> '+esc(dom.measurement_wiring)+'</p>'
+        +'<table><tr><th>System</th><th>Published figure</th><th>Source</th></tr>'+rows+'</table>';
+    }).join('');
+  }
+  function load(){fetch('world-rankings.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(render)
+    .catch(function(){var el=document.getElementById('rankings-body');if(el)el.textContent='world-rankings.json not reachable — rankings unknown, not zero.';});}
+  load(); setInterval(load,15*60*1000);
+})();
+</script>
 <div class="tier" id="transparency-band"><b>MAIN · 完全透明性 · FULL TRANSPARENCY &amp; EXPLAINABILITY</b><span id="transparency-upd">Loading…</span></div>
 <div class="c" id="card-transparency" style="margin-bottom:12px"><h2>なぜそのシミュレーションか、なぜその意思決定か、なぜその介入か、どのツインが何と言ったか <span class="scope">WHY · CANDIDATES · TWINS · PREDICTION · MEASURED DIFF</span></h2>
 <div id="transparency-body" aria-live="polite"><div class="m">Loading…</div></div>
