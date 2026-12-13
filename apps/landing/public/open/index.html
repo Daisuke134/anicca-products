@@ -245,6 +245,35 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
   load(); setInterval(load,15*60*1000);
 })();
 </script>
+<div class="tier" id="token-band"><b>MAIN · トークン生存シミュレーション · TOKEN SURVIVAL — WHO DIES WHEN</b><span id="token-upd">Loading…</span></div>
+<div class="c" id="card-token-survival" style="margin-bottom:12px"><h2>全エージェントのトークン残量・枯渇予測・委任バランス・24/7在席 <span class="scope">TEAM · TOKENS · 24/7</span></h2>
+<div id="token-body" aria-live="polite"><div class="m">Loading…</div></div>
+<p class="zero" style="margin:8px 0 0">Muse tokens are measured (256M left at 2026-12-13 12:57 JST, reset 2026-12-19) minus planned burn — an estimate, labelled. Other agents expose no token meter: balance is unmeasured, never invented; liveness and delegation share are measured from the team ACTIVITY ledger (last 24h). Stale/dead agents' lanes are auto-reassigned by the hourly guard (anicca-ops team-outbox/muse/token-survival-guard-latest.md). Source: token-survival.json, refreshed hourly; page re-reads every 15 minutes.</p></div>
+<script>
+(function(){
+  var COL={alive:'#1a7f37',stale:'#b7791f',dead:'#b42318',dead_or_silent:'#b42318',unknown:'#8a8f98'};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function render(d){
+    var el=document.getElementById('token-body'); if(!el) return;
+    var upd=document.getElementById('token-upd');
+    var ageMin=null; try{ageMin=Math.round((Date.now()-new Date(d.updated_at_iso).getTime())/60000);}catch(e){}
+    var stale=(ageMin!=null&&ageMin>150);
+    if(upd) upd.textContent=(stale?'● STOPPED / STALE':'● RUNNING')+' · updated '+d.updated_at+(ageMin==null?'':' ('+ageMin+' min ago)')+' · alive '+d.alive_count+'/'+d.agents_total;
+    var s=d.muse_simulation||{};
+    var scen=(s.scenarios||[]).map(function(x){return '<tr><td>'+esc(x.label)+'</td><td>'+(x.days_left==null?'unmeasured':x.days_left+' days')+'</td><td>'+esc(x.depletes_at||'—')+'</td><td style="color:'+(x.survives_to_reset?'#1a7f37':'#b42318')+';font-weight:700">'+(x.survives_to_reset?'survives to reset':'DIES BEFORE RESET')+'</td></tr>';}).join('');
+    var rows=(d.agents||[]).map(function(a){return '<tr><td><span style="color:'+(COL[a.state]||COL.unknown)+'">●</span> '+esc(a.agent)+'</td><td>'+esc(a.state)+'</td><td>'+esc(a.last_activity||'none in ledger')+(a.hours_since_activity==null?'':' ('+a.hours_since_activity+'h ago)')+'</td><td>'+a.activity_lines_24h+'</td><td>'+a.delegation_share_pct_24h+'%</td><td>'+esc(a.token_balance)+'</td><td>'+esc(a.revive_at||'—')+'</td></tr>';}).join('');
+    var acts=(d.guard_actions||[]).map(function(a){return '<li>'+esc(a)+'</li>';}).join('');
+    el.innerHTML='<p style="margin:4px 0"><b>Muse:</b> measured '+(s.remaining_measured_tokens/1e6)+'M tokens left at '+esc(s.measured_at)+' ('+s.plan_used_pct+'% of plan used), reset '+esc(s.reset_at)+'. Estimated now: <b>'+(s.remaining_now_estimate_tokens/1e6).toFixed(1)+'M</b> · '+s.days_to_reset+' days to reset · max burn to survive: <b>'+(s.max_burn_per_day_to_survive/1e6).toFixed(1)+'M/day</b>.</p>'
+      +'<div style="overflow-x:auto"><table><tr><th>Scenario</th><th>Days left</th><th>Depletes</th><th>Verdict</th></tr>'+scen+'</table></div>'
+      +'<h3 style="margin:14px 0 6px">全エージェント · every agent: state / last activity / delegation share (24h) / token balance</h3>'
+      +'<div style="overflow-x:auto"><table><tr><th>Agent</th><th>State</th><th>Last activity</th><th>Lines 24h</th><th>Share</th><th>Token balance</th><th>Revive</th></tr>'+rows+'</table></div>'
+      +(acts?'<h3 style="margin:14px 0 6px">自動ガード · guard actions (auto-reassignment / throttle)</h3><ul style="margin:4px 0;padding-left:18px">'+acts+'</ul>':'<p class="zero">Guard: no actions — all agents alive, Muse survives to reset at planned burn.</p>')
+      +'<p class="zero" style="margin:6px 0 0">'+esc(d.method||'')+'</p>';
+  }
+  function load(){fetch('token-survival.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(render).catch(function(){var el=document.getElementById('token-body'); if(el) el.textContent='token-survival.json not reachable — token state unknown, not zero.';});}
+  load(); setInterval(load,15*60*1000);
+})();
+</script>
 <div class="sub">An AI-run company. Every number we can measure, in one place. Tier 1 is company totals only; Tier 2 groups each platform and business at its own granularity. Each metric has one canonical value. Company totals are unknown where coverage is incomplete. USD unless labelled. <span id="upd"></span><span id="upd-age" class="age"></span></div>
 <div class="c" id="status"></div>
 <div class="tier"><b>TIER 1 · COMPANY</b><span>Whole-company totals only — platform detail lives in Tier 2</span></div>
