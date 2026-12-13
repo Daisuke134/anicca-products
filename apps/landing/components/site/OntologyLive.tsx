@@ -2,170 +2,157 @@
 
 import { useEffect, useState } from "react";
 
-// Live ontology visualization on the main website (owner directive
-// 2026-12-14: ontology shown on the website too, not buried).
-// Data: /open/ontology-graph.json (hourly cron anicca-intervention-loop-open).
-type Node = { id: string; type: string; name: string; status?: string };
+// Live ontology, shown on the homepage itself — no digging, no second page.
+// Data: /open/ontology-graph.json (refreshed hourly). Snapshot below is the
+// measured 2026-12-14 00:14 JST state, used until the fetch lands.
+type Node = { id: string; type: string; name: string; status: string };
 type Platform = {
-  id: string;
   name: string;
   connection_status: string;
-  channels: number;
+  fresh_rate: number | null;
   observations: number;
-  fresh: number;
-  stale: number;
-  disconnected: number;
 };
 type Graph = {
   updated_at: string;
-  ontology_built_at: string;
   totals: {
     objects: number;
     links: number;
-    objects_by_type: Record<string, number>;
-    fully_connected_surfaces?: number;
-    fully_connected_pct?: number;
+    fully_connected_surfaces: number;
+    observations_by_freshness: { fresh: number; stale: number; disconnected: number };
   };
   nodes: Node[];
-  edges: unknown[];
   platforms: Platform[];
 };
 
-const STATUS_COLOR: Record<string, string> = {
-  live: "#2e9e5b",
-  connected: "#2e9e5b",
-  alive: "#2e9e5b",
-  fresh: "#2e9e5b",
-  stale: "#d99a26",
-  "browser-only": "#d99a26",
-  disconnected: "#c0392b",
-  blocked: "#c0392b",
+const SNAPSHOT: Graph = {
+  updated_at: "2026-12-14 00:14 JST",
+  totals: {
+    objects: 1039,
+    links: 2160,
+    fully_connected_surfaces: 0,
+    observations_by_freshness: { fresh: 135, stale: 11, disconnected: 94 },
+  },
+  nodes: [],
+  platforms: [],
 };
 
-function color(status?: string) {
-  return STATUS_COLOR[(status || "").toLowerCase()] || "#9aa0a6";
-}
+const DOT: Record<string, string> = {
+  connected: "#25b159",
+  live: "#25b159",
+  stale: "#e8a13a",
+  disconnected: "#d64545",
+  hub: "#0088ff",
+  unknown: "#c9c9cc",
+};
 
 export default function OntologyLive({ locale }: { locale: "en" | "ja" }) {
-  const [g, setG] = useState<Graph | null>(null);
-  const [err, setErr] = useState(false);
+  const [g, setG] = useState<Graph>(SNAPSHOT);
+  const [live, setLive] = useState(false);
 
   useEffect(() => {
-    let alive = true;
+    let on = true;
     const load = () =>
       fetch("/open/ontology-graph.json", { cache: "no-store" })
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-        .then((d) => alive && setG(d))
-        .catch(() => alive && setErr(true));
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((d: Graph) => {
+          if (on && d && d.totals) {
+            setG(d);
+            setLive(true);
+          }
+        })
+        .catch(() => {});
     load();
     const t = setInterval(load, 15 * 60 * 1000);
     return () => {
-      alive = false;
+      on = false;
       clearInterval(t);
     };
   }, []);
 
   const ja = locale === "ja";
-  const byType = g
-    ? Object.entries(g.totals.objects_by_type).sort((a, b) => b[1] - a[1])
-    : [];
-  const named = g ? g.nodes.slice(0, 120) : [];
+  const counts = g.nodes.reduce<Record<string, number>>((a, n) => {
+    a[n.status] = (a[n.status] || 0) + 1;
+    return a;
+  }, {});
+  const platforms = [...g.platforms]
+    .filter((p) => p.observations > 0)
+    .sort((a, b) => (b.fresh_rate ?? 0) - (a.fresh_rate ?? 0))
+    .slice(0, 8);
+  const f = g.totals.observations_by_freshness;
 
   return (
-    <section id="ontology" aria-label={ja ? "オントロジー全体" : "The whole ontology"}>
-      <div className="section-label">
-        {ja ? "オントロジー全体 · ライブ" : "The whole ontology · live"}
+    <div className="onto">
+      <div className="onto-head">
+        <span className="onto-live">
+          <span className="onto-pulse" aria-hidden="true" />
+          {live ? (ja ? "ライブ" : "Live") : ja ? "最新スナップショット" : "Latest snapshot"}
+        </span>
+        <span className="onto-updated">{g.updated_at}</span>
       </div>
-      <h2>
-        {ja ? (
-          <>
-            全部つないで、
-            <br />
-            全部シミュレーションする。
-          </>
-        ) : (
-          <>
-            Everything connected.
-            <br />
-            Everything simulated.
-          </>
-        )}
-      </h2>
-      {!g && !err && <p className="body-copy">{ja ? "読み込み中…" : "Loading…"}</p>}
-      {err && !g && (
-        <p className="body-copy">
-          {ja ? "データ取得待ち（未計測）。" : "Waiting for data (unmeasured)."}
-        </p>
-      )}
-      {g && (
+      <div className="onto-stats">
+        <div>
+          <strong>{g.totals.objects.toLocaleString()}</strong>
+          <span>{ja ? "オブジェクト" : "objects"}</span>
+        </div>
+        <div>
+          <strong>{g.totals.links.toLocaleString()}</strong>
+          <span>{ja ? "リンク" : "links"}</span>
+        </div>
+        <div>
+          <strong>
+            {f.fresh}/{f.fresh + f.stale + f.disconnected}
+          </strong>
+          <span>{ja ? "観測が新鮮" : "observations fresh"}</span>
+        </div>
+        <div>
+          <strong>{g.totals.fully_connected_surfaces}</strong>
+          <span>{ja ? "完全接続の面" : "fully connected surfaces"}</span>
+        </div>
+      </div>
+      {g.nodes.length > 0 && (
         <>
-          <p className="body-copy">
-            {g.totals.objects.toLocaleString()} {ja ? "オブジェクト" : "objects"} ·{" "}
-            {g.totals.links.toLocaleString()} {ja ? "リンク" : "links"} · {g.nodes.length}{" "}
-            {ja ? "ノード" : "named nodes"} · {g.edges.length} {ja ? "エッジ" : "edges"} ·{" "}
-            {ja ? "更新" : "updated"} {g.updated_at}
-          </p>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: 8,
-              margin: "16px 0",
-            }}
-          >
-            {byType.map(([type, n]) => (
+          <div className="onto-dots" aria-label={ja ? "全ノードの接続状態" : "Connection state of every node"}>
+            {g.nodes.map((n) => (
               <span
-                key={type}
-                style={{
-                  border: "1px solid currentColor",
-                  borderRadius: 999,
-                  padding: "4px 12px",
-                  fontSize: 14,
-                }}
-              >
-                {type} ×{n}
+                key={n.id}
+                className="onto-dot"
+                style={{ background: DOT[n.status] || DOT.unknown }}
+                title={`${n.type} · ${n.name} · ${n.status}`}
+              />
+            ))}
+          </div>
+          <div className="onto-legend">
+            {(["connected", "stale", "disconnected", "unknown"] as const).map((s) => (
+              <span key={s}>
+                <i style={{ background: DOT[s] }} />
+                {s} {counts[s] || 0}
               </span>
             ))}
           </div>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "6px 14px",
-              fontSize: 14,
-              lineHeight: 1.6,
-            }}
-          >
-            {named.map((n) => (
-              <span key={n.id} title={`${n.type} · ${n.status || "unknown"}`}>
-                <span
-                  aria-hidden="true"
-                  style={{
-                    display: "inline-block",
-                    width: 9,
-                    height: 9,
-                    borderRadius: "50%",
-                    background: color(n.status),
-                    marginRight: 6,
-                  }}
-                />
-                {n.name}
-              </span>
-            ))}
-          </div>
-          <p className="body-copy" style={{ marginTop: 16 }}>
-            {ja ? "面ごとの接続: " : "Surfaces: "}
-            {g.platforms
-              .slice(0, 24)
-              .map((p) => `${p.name} (${p.connection_status})`)
-              .join(" · ")}
-            {" — "}
-            <a className="text-link" href="/open">
-              {ja ? "全体を見る ↗" : "See the whole graph ↗"}
-            </a>
-          </p>
         </>
       )}
-    </section>
+      {platforms.length > 0 && (
+        <ul className="onto-platforms">
+          {platforms.map((p) => (
+            <li key={p.name}>
+              <span className="onto-pname">
+                <i style={{ background: DOT[p.connection_status] || DOT.unknown }} />
+                {p.name}
+              </span>
+              <span className="onto-bar">
+                <span style={{ width: `${Math.round((p.fresh_rate ?? 0) * 100)}%` }} />
+              </span>
+              <span className="onto-prate">{Math.round((p.fresh_rate ?? 0) * 100)}%</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="onto-note">
+        {ja
+          ? "誰・瞬間・執着・介入・反応を1つのグラフで結ぶ。完全接続0面も、そのまま表示する。"
+          : "Who, moment, clinging, intervention and response in one graph. Zero fully connected surfaces, shown as it is."}{" "}
+        <a href="/open">{ja ? "実数ダッシュボード" : "Open dashboard"}</a>
+      </p>
+    </div>
   );
 }
