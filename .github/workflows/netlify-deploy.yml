@@ -55,7 +55,7 @@ jobs:
       - name: Stage canonical app registry and icons before build
         working-directory: apps/landing
         env:
-          MANAGER_MARKETING_REVISION: 4c028a5ca25b6e1ff3f47c43f59d122020c43fbe
+          MANAGER_MARKETING_REVISION: 562911c865adbb3c882dba8bc172e2f3028c6572
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --location "https://raw.githubusercontent.com/Daisuke134/life-manager/$MANAGER_MARKETING_REVISION/apps/landing/marketing/scripts/publish-overlay.mjs" -o /tmp/manager-publish-overlay.mjs
@@ -100,7 +100,7 @@ jobs:
       - name: Apply canonical marketing overlay (immutable revision)
         working-directory: apps/landing
         env:
-          MANAGER_MARKETING_REVISION: 4c028a5ca25b6e1ff3f47c43f59d122020c43fbe
+          MANAGER_MARKETING_REVISION: 562911c865adbb3c882dba8bc172e2f3028c6572
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --location "https://raw.githubusercontent.com/Daisuke134/life-manager/$MANAGER_MARKETING_REVISION/apps/landing/marketing/scripts/publish-overlay.mjs" -o /tmp/manager-publish-overlay.mjs
@@ -110,7 +110,7 @@ jobs:
       - name: Apply canonical products catalog routes only
         working-directory: apps/landing
         env:
-          MANAGER_PRODUCTS_REVISION: 4c028a5ca25b6e1ff3f47c43f59d122020c43fbe
+          MANAGER_PRODUCTS_REVISION: 562911c865adbb3c882dba8bc172e2f3028c6572
         run: node scripts/apply-products-overlay.mjs
 
       - name: Apply Life Manager retirement evidence (immutable revision)
