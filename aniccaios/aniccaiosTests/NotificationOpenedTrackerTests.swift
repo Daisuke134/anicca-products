@@ -24,6 +24,7 @@ final class NotificationOpenedTrackerTests: XCTestCase {
         "deliveryId": "3ba34f1b-8174-4ba3-abe8-6091f052c3a6",
         "messageId": "3ba34f1b-8174-4ba3-abe8-6091f052c3a6",
         "quoteId": "quote-en-007",
+        "variant": "reflection",
         "scheduledTime": "09:00",
         "deliveryDayLocal": "2026-12-04",
     ]
@@ -71,7 +72,21 @@ final class NotificationOpenedTrackerTests: XCTestCase {
         let props = NotificationOpenedTracker.properties(userInfo: fullPayload, lang: "en")
         XCTAssertTrue(props["send_row_id"] is NSNull, "send_row_id is a server DB row")
         XCTAssertTrue(props["assigned_probability"] is NSNull, "manager probability never reaches the device")
-        XCTAssertTrue(props["variant"] is NSNull, "no variant in the APNs payload")
+    }
+
+    func testProperties_carriesVariantArmFromPayload() {
+        // The sender now puts decision.chosen.kind in the APNs payload as
+        // `variant`, so the open event names the same arm as notification_sent
+        // and the send→open bandit reward can join per arm.
+        let props = NotificationOpenedTracker.properties(userInfo: fullPayload, lang: "en")
+        XCTAssertEqual(props["variant"] as? String, "reflection")
+    }
+
+    func testProperties_variantAbsentInPayloadIsNull() {
+        var payload = fullPayload
+        payload["variant"] = nil
+        let props = NotificationOpenedTracker.properties(userInfo: payload, lang: "en")
+        XCTAssertTrue(props["variant"] is NSNull, "older builds without variant must not invent one")
     }
 
     func testProperties_absentQuoteIdIsNull() {

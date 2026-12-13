@@ -169,6 +169,10 @@ describe('runProblemNudgeApnsSender', () => {
     expect(sent.payload.scheduledTime).toBe('08:00');
     expect(sent.payload.aps.category).toBe('AFFIRMATION');
     expect(sent.payload.problemType).toBeUndefined();
+    // The app's notification_opened event reads userInfo["variant"]; it must
+    // equal the `variant` (decision.chosen.kind) on the server notification_sent
+    // event so a send→open join works per arm. Test manager returns 'reflection'.
+    expect(sent.payload.variant).toBe('reflection');
     expect(prismaMock.nudgeDelivery.create).toHaveBeenCalledTimes(1);
     expect(prismaMock.nudgeDeliverySend.create).toHaveBeenCalledTimes(1);
 
@@ -313,6 +317,18 @@ describe('runProblemNudgeApnsSender', () => {
     expect(declined.sent).toBe(0);
     expect(apnsClient.sendAlert).not.toHaveBeenCalled();
     expect(posthogUrls()).toEqual([]);
+  });
+
+  it('puts the manager arm (decision.chosen.kind) in the APNs payload as variant', async () => {
+    // notification_opened is captured by the app from userInfo; it reuses this
+    // `variant` so the open event names the same arm as notification_sent.
+    // A different arm proves the value is copied from the decision, not a slot.
+    decisionPatch = { chosen: { text: 'Breathe.', kind: 'breathing' } };
+    const apnsClient = acceptedClient();
+    const out = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00.000Z'), { apnsClient });
+    expect(out).toMatchObject({ ok: true, sent: 1, failed: 0 });
+    const sent = apnsClient.sendAlert.mock.calls[0][0];
+    expect(sent.payload.variant).toBe('breathing');
   });
 
   it('emits notification_sent only after the provider call and both sent journal writes', async () => {
