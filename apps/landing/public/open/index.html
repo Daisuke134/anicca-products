@@ -260,6 +260,50 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 <div class="c" id="card-twin-loop" style="margin-bottom:12px"><h2>苦しみ検出 → シミュレーション → 介入 → 実測（ベンチマーク） <span class="scope">BLUESKY JETSTREAM · TWIN · BENCHMARK</span></h2>
 <div id="twin-loop-body" aria-live="polite"><div class="m">Loading…</div></div>
 <p class="zero" style="margin:8px 0 0">Counts only; no raw text, DID or handle stored. Silence gate ON: no reply to anyone who has not opted in; crisis language is never a reply target. Post-hoc Brier is labelled post-hoc — only predictions locked before execution count as complete pairs. Sources: intervention-loop.json (hourly Jetstream sample) + twin-dashboard.json (anicca-ops team/metrics, collect_twin_metrics.py). Page re-reads every 15 minutes.</p></div>
+<div class="tier" id="ontology-band"><b>オントロジー全体 · THE WHOLE ONTOLOGY</b><span id="ontology-upd">Loading…</span></div>
+<div class="c" id="card-ontology" style="margin-bottom:12px"><h2>誰 / 瞬間 / 執着（dukkha）/ 介入 / 反応 — 全ノードと接続状態 <span class="scope">ONTOLOGY GRAPH · ALL SURFACES</span></h2>
+<div id="ontology-body" aria-live="polite"><div class="m">Loading…</div></div>
+<p class="zero" style="margin:8px 0 0">Every named object in the company ontology is a node; Stimulus / Response / MetricObservation / Blocker are aggregate hubs with status breakdowns. Green = connected/live, amber = stale or browser-only, red = disconnected, grey = unmeasured/unknown. Source: ontology-graph.json (anicca-ops team/ontology/latest.json, refreshed hourly). Page re-reads every 15 minutes.</p></div>
+<script>
+(function(){
+  var COL={connected:'#1a7f37',stale:'#b7791f',disconnected:'#b42318',unknown:'#8a8f98',hub:'#5b5bd6'};
+  var ORDER=['Company','Product','Platform','Channel','Agent','Being','Tool','Modality','RevenueStream','Stimulus','Response','MetricObservation','Blocker'];
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function render(d){
+    var el=document.getElementById('ontology-body'); if(!el) return;
+    var upd=document.getElementById('ontology-upd');
+    var ageMin=d.updated_at_iso?Math.round((Date.now()-new Date(d.updated_at_iso).getTime())/60000):null;
+    var stale=ageMin!=null&&ageMin>150;
+    if(upd) upd.textContent=(stale?'● STOPPED / STALE':'● RUNNING')+' · updated '+d.updated_at+(ageMin==null?'':' ('+ageMin+' min ago)')+' · ontology built '+(d.ontology_built_at||'unmeasured');
+    var t=d.totals||{}, fr=t.observations_by_freshness||{};
+    var byType={}; d.nodes.forEach(function(n){(byType[n.type]=byType[n.type]||[]).push(n);});
+    var cols=ORDER.filter(function(k){return byType[k];});
+    var W=1180,colW=W/cols.length,maxRows=Math.max.apply(null,cols.map(function(k){return byType[k].length;}));
+    var rowH=maxRows>60?11:16,H=Math.max(320,60+maxRows*rowH),pos={};
+    cols.forEach(function(k,ci){byType[k].forEach(function(n,ri){pos[n.id]={x:colW*ci+colW/2,y:52+ri*rowH,n:n};});});
+    var svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Ontology graph">';
+    d.edges.forEach(function(e){var a=pos[e.from],b=pos[e.to]; if(!a||!b) return;
+      svg+='<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="#c9ccd4" stroke-width="'+Math.min(3,0.4+Math.log(e.count+1))+'" opacity="0.45"><title>'+esc(e.from)+' —'+esc(e.type)+'×'+e.count+'→ '+esc(e.to)+'</title></line>';});
+    cols.forEach(function(k,ci){svg+='<text x="'+(colW*ci+colW/2)+'" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">'+esc(k)+' ('+((t.objects_by_type||{})[k]||byType[k].length)+')</text>';});
+    d.nodes.forEach(function(n){var p=pos[n.id]; if(!p) return; var r=n.status==='hub'?9:(n.type==='Company'?8:4);
+      svg+='<circle cx="'+p.x+'" cy="'+p.y+'" r="'+r+'" fill="'+(COL[n.status]||COL.unknown)+'"><title>'+esc(n.name)+' ['+esc(n.type)+'] '+(n.detail?esc(n.detail):esc(n.status))+(n.breakdown?' '+esc(JSON.stringify(n.breakdown)):'')+'</title></circle>';
+      if(n.status==='hub'||n.type==='Company'||n.type==='Product') svg+='<text x="'+p.x+'" y="'+(p.y-r-3)+'" text-anchor="middle" font-size="10" fill="currentColor">'+esc(n.name)+'</text>';});
+    svg+='</svg>';
+    var legend=Object.keys(COL).map(function(k){return '<span style="color:'+COL[k]+'">●</span> '+k;}).join(' · ');
+    var rows=d.platforms.map(function(p){
+      var rate=p.fresh_rate==null?'unmeasured':Math.round(p.fresh_rate*100)+'% fresh';
+      return '<tr><td>'+esc(p.name)+'</td><td>'+esc(p.connection_status||'unmeasured')+'</td><td>'+p.channels+'</td><td>'+p.observations+'</td><td>'+p.fresh+' / '+p.stale+' / '+p.disconnected+'</td><td>'+rate+'</td></tr>';}).join('');
+    el.innerHTML='<div class="m"><b style="color:'+(stale?'#b42318':'#1a7f37')+'">'+(stale?'● STOPPED / STALE':'● RUNNING')+'</b> — '+t.objects+' objects · '+t.links+' links · observations fresh '+fr.fresh+' / stale '+fr.stale+' / disconnected '+fr.disconnected+' · fully connected surfaces '+t.fully_connected_surfaces+' (0%) · integrity errors '+t.integrity_errors+' · dangling links '+t.dangling_links+'</div>'
+      +'<div class="m">'+legend+' · hover any node or edge for detail</div>'
+      +'<div style="overflow-x:auto">'+svg+'</div>'
+      +'<h3 style="margin:14px 0 6px">面ごとの接続率 · connection rate by platform (fresh / stale / disconnected observations)</h3>'
+      +'<div style="overflow-x:auto"><table><tr><th>Platform</th><th>Connection</th><th>Channels</th><th>Observations</th><th>Fresh / Stale / Disconnected</th><th>Fresh rate</th></tr>'+rows+'</table></div>'
+      +'<p class="zero" style="margin:6px 0 0">'+esc(d.note||'')+' '+esc(t.fully_connected_note||'')+'</p>';
+  }
+  function load(){fetch('ontology-graph.json?v='+Date.now()).then(function(r){return r.json();}).then(render).catch(function(){var el=document.getElementById('ontology-body'); if(el) el.textContent='ontology-graph.json not reachable — ontology state unknown, not zero.';});}
+  load(); setInterval(load,15*60*1000);
+})();
+</script>
 <div class="tier t2"><b>TIER 2 · DRILL-DOWN</b><span>Grouped by platform / business — one granularity per group</span></div>
 <div class="idxgrid" id="drill-index"><a class="idx" href="platforms/"><div class="t">Platforms &amp; products</div><div class="s">Revenue by platform &amp; product · costs detail</div><div class="n" id="idx-stat-platforms">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="capafy/"><div class="t">Capafy</div><div class="s">Marketplace funnel &amp; sales</div><div class="n" id="idx-stat-capafy">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="apps/"><div class="t">Apps</div><div class="s">App Store + RevenueCat, per app</div><div class="n" id="idx-stat-apps">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="social/"><div class="t">Social &amp; distribution</div><div class="s">Post metrics · accounts · self vs winner</div><div class="n" id="idx-stat-social">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="rankings/"><div class="t">Search &amp; rankings</div><div class="s">SEO · ASO · GEO</div><div class="n" id="idx-stat-rankings">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="payments/"><div class="t">Payments · Stripe</div><div class="s">Account metrics</div><div class="n" id="idx-stat-payments">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="client-work/"><div class="t">Client work listings</div><div class="s">Every listing per platform · views · sales · changes</div><div class="n" id="idx-stat-client-work">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="oogiri/"><div class="t">Oogiri evaluation</div><div class="s">Per-post votes, rank and iteration · measured only</div><div class="n" id="idx-stat-oogiri">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="team/"><div class="t">Team &amp; operations</div><div class="s">Agents · loops · targets · usage</div><div class="n" id="idx-stat-team">Detail dashboard</div><div class="go">Open →</div></a></div>
 <div class="c" id="card-aso-daily" style="display:none;margin-top:26px"><h2>ASO keyword ranks, daily <span class="scope">SEARCH · ASO DAILY</span></h2><div class="m" id="aso-daily-meta"></div><div style="overflow-x:auto"><table id="aso-daily"></table></div></div>
