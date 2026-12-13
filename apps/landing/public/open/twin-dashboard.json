@@ -1,0 +1,54 @@
+{
+ "updated_at": "2026-12-13 23:21 JST",
+ "updated_at_iso": "2026-12-13T23:21:46.909959+09:00",
+ "suffering_signal_bluesky": {
+  "daemon_state": "not resident (PENDING-ACTIVATION)",
+  "daemon_resident": false,
+  "observed_at": "2026-12-13 23:15 JST",
+  "messages_seen_latest_sample": 4950,
+  "posts_seen_latest_sample": 3230,
+  "distress_signals_latest_sample": 5,
+  "signals_per_min": 4.74,
+  "dukkha_per_min": 2.75,
+  "sample_window_seconds": 63,
+  "events_captured_total": 1,
+  "replies_posted": 0,
+  "source": "team/metrics/bluesky-jetstream-latest.json"
+ },
+ "interventions": {
+  "stimulus_response_events": 3372,
+  "stimulus_response_with_real_response": 3325,
+  "client_dialog_events": 275,
+  "total_recorded_events": 3647,
+  "source": "team/data/stimulus-response-log.jsonl + team/data/client-dialog-interventions.jsonl"
+ },
+ "prediction_vs_actual": {
+  "brier_complete_locked_pairs": 0,
+  "client_dialog_terminal_scored_posthoc": 18,
+  "client_dialog_mean_brier_posthoc": 0.052,
+  "client_dialog_locked_before_execution": 0,
+  "presim_rows": 312,
+  "presim_complete_pred_actual": 25,
+  "source": "team/metrics/presim-log.csv + team/data/client-dialog-interventions.jsonl + team/data/stimulus-response-log.jsonl (OWNED-OUTCOME-PAIRS 2026-12-13)"
+ },
+ "simulation_surfaces": {
+  "ontology_objects": 1039,
+  "ontology_links": 2160,
+  "observations_fresh": 135,
+  "observations_stale": 11,
+  "observations_disconnected": 94,
+  "ontology_built_at": "2026-12-13T21:05+09:00",
+  "sim_gate_preregistrations": 1,
+  "fully_connected_surfaces": 0,
+  "fully_connected_note": "sim-gate PASS + intervention_id + measured actual joined per surface; measured 0 on 2026-12-13 (files/ontology-connection-inventory-2026-12-13.md)",
+  "source": "team/ontology/latest.json + team/metrics/SIM-GATE-LEDGER.jsonl"
+ },
+ "population_twin": {
+  "population_persons": 0,
+  "version": null,
+  "preregistrations": 1,
+  "note": "team/twin/ absent: unified population twin not built yet (0 is the honest count)",
+  "source": "team/twin/ + team/metrics/SIM-GATE-LEDGER.jsonl"
+ },
+ "benchmark_note": "Brier complete locked pairs is the headline benchmark; target is a growing count of locked prediction -> intervention -> measured outcome pairs, not post-hoc scores."
+}
