@@ -19,6 +19,7 @@ button{font-size:16px;padding:10px 20px;margin:12px 8px 12px 0;cursor:pointer}
 <p>受信者公開鍵:<br><code id="recipient">age1g34j9wns6dv2079em430q8z4rgtpp4hcwphx0qtl7jh5waxqz32s48fmjf</code></p>
 <label for="plain">平文（ここに貼り付け）</label>
 <textarea id="plain" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+<button id="paste" type="button">クリップボードから貼り付け</button>
 <button id="encrypt" type="button">暗号化</button>
 <p id="status"></p>
 <label for="cipher">暗号文（ASCII armor）</label>
@@ -30,6 +31,16 @@ const recipient = document.getElementById("recipient").textContent.trim();
 const plainEl = document.getElementById("plain");
 const cipherEl = document.getElementById("cipher");
 const statusEl = document.getElementById("status");
+document.getElementById("paste").addEventListener("click", async () => {
+  try {
+    const text = await navigator.clipboard.readText();
+    if (!text) { statusEl.textContent = "クリップボードが空です"; return; }
+    plainEl.value = text;
+    statusEl.textContent = "クリップボードから貼り付けました（" + text.length + "文字）。「暗号化」を押してください。";
+  } catch (e) {
+    statusEl.textContent = "クリップボードの読み取りが許可されませんでした。平文欄へ手動で貼り付けてください。";
+  }
+});
 document.getElementById("encrypt").addEventListener("click", async () => {
   const text = plainEl.value;
   if (!text) { statusEl.textContent = "平文が空です"; return; }
