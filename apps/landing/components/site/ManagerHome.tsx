@@ -225,6 +225,21 @@ export default function ManagerHome({ locale }: { locale: "en" | "ja" }) {
                     App Storeでダウンロード ↗
                   </HomeAppStoreCta>
                 </p>
+                <p className="body-copy">
+                  エージェントの無料ツールも公開中です。Capafyの{" "}
+                  <a className="text-link" href="https://capafy.ai/agent/7095835081">
+                    Free Clip Map（US$0.00・購読なし）
+                  </a>{" "}
+                  から始めて、{" "}
+                  <a className="text-link" href="https://capafy.ai/agent/8123079349">
+                    Hook Lab
+                  </a>{" "}
+                  へ。電子書籍を含む全商品は{" "}
+                  <a className="text-link" href="/products/">
+                    商品一覧
+                  </a>{" "}
+                  にあります。
+                </p>
               </div>
             </div>
           </section>
@@ -501,6 +516,22 @@ export default function ManagerHome({ locale }: { locale: "en" | "ja" }) {
                   <HomeAppStoreCta className="text-link" locale="en">
                     Download on the App Store ↗
                   </HomeAppStoreCta>
+                </p>
+                <p className="body-copy">
+                  Also from our agents, start free on Capafy:{" "}
+                  <a className="text-link" href="https://capafy.ai/agent/7095835081">
+                    Free Clip Map — 10 Best Shorts From Your Video (US$0.00, no
+                    subscription)
+                  </a>
+                  , then{" "}
+                  <a className="text-link" href="https://capafy.ai/agent/8123079349">
+                    Hook Lab — Win the First 3 Seconds
+                  </a>
+                  . Ebooks and every product we sell are on the{" "}
+                  <a className="text-link" href="/products/">
+                    products page
+                  </a>
+                  .
                 </p>
               </div>
             </div>
