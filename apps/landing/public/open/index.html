@@ -209,12 +209,16 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 (function(){
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function breakdown(o){if(!o)return '—';return Object.keys(o).map(function(k){return esc(k)+' '+o[k];}).join(' · ');}
-  function render(d){
+  function render(d,sim){
     var el=document.getElementById('transparency-body'); if(!el)return;
     var upd=document.getElementById('transparency-upd');
     if(upd)upd.textContent='● LIVE · updated '+d.updated_at+' · preregistered '+d.totals.preregistered+' · resolved '+d.totals.resolved_with_measured_diff;
     var h='<p style="margin:6px 0">'+esc(d.principle)+'</p>';
     h+='<p style="margin:6px 0"><b>'+d.totals.preregistered+'</b> preregistered simulations · <b>'+d.totals.calibration_pairs+'</b> calibration pairs (measured diffs) — gaps are labelled, never hidden.</p>';
+    var simById={}; if(sim){(sim.interventions||[]).forEach(function(x){simById[x.intervention_id]=x;});
+      var a=sim.audit||{};
+      h+='<p style="margin:6px 0"><b>監査 audit:</b> chosen=A '+a.chosen_always_A+'/'+a.twin_preregistrations+' (B often abstract strawman — weak evidence) · original explainability '+a.with_original_explainability+'/'+a.twin_preregistrations+' · presim-log '+a.presim_log_rows+' rows, intervention_id '+a.presim_log_with_intervention_id+', actual '+a.presim_log_with_actual+'. Model: deterministic keyword heuristic, zero LLM; twin voices are score decompositions, not quotes.</p>';
+      h+='<p style="margin:6px 0;color:#b42318"><b>シミュレーションなし not simulated:</b></p><ul style="margin:2px 0 8px;padding-left:18px">'+(a.not_simulated_examples||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';}
     d.items.forEach(function(i){
       h+='<div style="border-top:1px solid rgba(127,127,127,.3);padding:10px 0">';
       h+='<div><b>'+esc(i.surface)+'</b> · '+esc(i.ts_jst)+' · <code>'+esc(i.intervention_id)+'</code> · status '+esc(i.status)+' · twins '+i.sample_n+'/'+i.population_size+'</div>';
@@ -226,12 +230,17 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
       var t=i.twins_who_reacted||{};
       h+='<div style="margin:4px 0 4px 12px">どのツインが反応したか / Twins: 年齢 '+breakdown(t.by_age_band)+' | segment '+breakdown(t.by_segment)+' | dukkha '+breakdown(t.by_dukkha_type)+'</div>';
       if(t.verbal_statements_note)h+='<div style="margin:4px 0 4px 12px;opacity:.8">'+esc(t.verbal_statements_note)+'</div>';
+      var sx=simById[i.intervention_id];
+      if(sx&&sx.explainability){var ex=sx.explainability;
+        h+='<div style="margin:4px 0 4px 12px"><b>年齢層別反応 age-band reaction:</b> '+['20s','30s','40s','50s','60s+'].map(function(b){return b+' '+(i.candidates||[]).map(function(c){var g=((ex.by_age_band||{})[c.id]||{})[b];return c.id+'='+(g?g.mean+'(n='+g.n+')':'—');}).join(' vs ');}).join(' · ')+'</div>';
+        h+='<div style="margin:4px 0 4px 12px"><b>ツインの声 twin voices:</b><ul style="margin:2px 0;padding-left:18px">'+(ex.twin_voices||[]).map(function(v){return '<li>'+esc(v.age_band)+' '+esc(v.persona_id)+' ('+esc(v.archetype)+', '+esc(v.dukkha_type)+'): chosen '+v.score_chosen+' vs runner-up '+v.score_runner_up+' → '+esc(v.prefers)+' — '+esc(v.verdict_reason)+'</li>';}).join('')+'</ul></div>';
+        h+='<div style="margin:4px 0 4px 12px;opacity:.8">explainability source: '+esc(sx.explainability_source)+'</div>';}
       h+='<div style="margin:4px 0 4px 12px">実測diff / Measured diff: '+(i.measured_diff?esc(JSON.stringify(i.measured_diff)):esc(i.measured_diff_note||'—'))+'</div>';
       h+='</div>';
     });
     el.innerHTML=h;
   }
-  function load(){fetch('transparency.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(render).catch(function(){var el=document.getElementById('transparency-body');if(el)el.textContent='transparency.json not reachable — transparency state unknown, not zero.';});}
+  function load(){Promise.all([fetch('transparency.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}),fetch('simulation-explainability.json?v='+Date.now()).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})]).then(function(x){render(x[0],x[1]);}).catch(function(){var el=document.getElementById('transparency-body');if(el)el.textContent='transparency.json not reachable — transparency state unknown, not zero.';});}
   load(); setInterval(load,15*60*1000);
 })();
 </script>
