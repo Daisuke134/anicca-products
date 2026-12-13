@@ -278,7 +278,7 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
         a.vx+=dx/dist*f*dist*0.01;a.vy+=dy/dist*f*dist*0.01;b.vx-=dx/dist*f*dist*0.01;b.vy-=dy/dist*f*dist*0.01;});
       var arr=Object.values(P);
       for(var i=0;i<arr.length;i++){var a=arr[i],c=centers[a.n.type]||{x:W/2,y:H/2};
-        a.vx+=(c.x-a.x)*0.004;a.vy+=(c.y-a.y)*0.004;
+        a.vx+=(c.x-a.x)*(a.n.status==='hub'?0.08:0.02);a.vy+=(c.y-a.y)*(a.n.status==='hub'?0.08:0.02);
         for(var j=i+1;j<arr.length;j++){var b=arr[j],dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;
           if(d2<900&&d2>0.01){var f=26/d2;a.vx-=dx*f*0.02;a.vy-=dy*f*0.02;b.vx+=dx*f*0.02;b.vy+=dy*f*0.02;}}}
       arr.forEach(function(a){a.vx*=0.82;a.vy*=0.82;a.x+=a.vx;a.y+=a.vy;
