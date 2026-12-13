@@ -62,6 +62,7 @@ export default function Page() {
       <JsonLd data={faqLd} />
       <AffirmationLanding locale="ja" />
       <nav aria-label="ガイドと会社情報" style={{ maxWidth: 960, margin: "0 auto", padding: "24px 16px 48px" }}><h2>ガイドと会社情報</h2><ul><li><a href="/affirmation-app/ja/a">悩み別アファメーションガイド</a></li><li><a href="/best-affirmation-apps">アファメーションアプリおすすめ比較</a></li><li><a href="/ja/best-affirmation-apps">アファメーションアプリ比較（日本語）</a></li><li><a href="/compare/anicca-vs-i-am/">Anicca vs I am</a></li><li><a href="/compare/anicca-vs-thinkup/">Anicca vs ThinkUp</a></li><li><a href="/about/ja">Aniccaについて</a></li></ul></nav>
+      <nav aria-label="エージェントの無料ツール" style={{ maxWidth: 960, margin: "0 auto", padding: "0 16px 24px" }}><h2>エージェントの無料ツール</h2><p>Capafyで無料から始められます: <a href="https://capafy.ai/agent/7095835081">Free Clip Map — 10 Best Shorts From Your Video（US$0.00、購読不要）</a>、続いて <a href="https://capafy.ai/agent/8123079349">Hook Lab — Win the First 3 Seconds</a>。電子書籍など販売中の商品はすべて<a href="/products/">商品ページ</a>にあります。</p></nav>
       <p style={{ maxWidth: 960, margin: "0 auto", padding: "0 16px 48px", fontSize: 14 }}>最終更新 <time dateTime="2026-11-30">2026年11月30日</time>。</p>
     </>
   );
