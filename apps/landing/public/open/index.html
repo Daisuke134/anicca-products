@@ -201,6 +201,40 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 .ofn{font-size:11px;color:var(--faint);line-height:1.45;padding-bottom:3px}
 </style></head><body><div class="w">
 <h1>Anicca Open Dashboard</h1>
+<div class="tier" id="transparency-band"><b>MAIN · 完全透明性 · FULL TRANSPARENCY &amp; EXPLAINABILITY</b><span id="transparency-upd">Loading…</span></div>
+<div class="c" id="card-transparency" style="margin-bottom:12px"><h2>なぜそのシミュレーションか、なぜその意思決定か、なぜその介入か、どのツインが何と言ったか <span class="scope">WHY · CANDIDATES · TWINS · PREDICTION · MEASURED DIFF</span></h2>
+<div id="transparency-body" aria-live="polite"><div class="m">Loading…</div></div>
+<p class="zero" style="margin:8px 0 0">Full visibility, transparency and explainability as a company — for AI alignment and AI safety, building in public as the most open transparent company in the world (founder, 2026-12-14). Every intervention / decision / simulation shows its candidate options, which digital twins (age band, segment, dukkha type) reacted, why the chosen option won, the preregistered prediction, and the measured diff after execution. Exceptions stay private: secrets, family/personal data, raw me data. Source: transparency.json (anicca-ops team/metrics/twin-preregistrations.jsonl + team/twin/population.jsonl). Page re-reads every 15 minutes.</p></div>
+<script>
+(function(){
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function breakdown(o){if(!o)return '—';return Object.keys(o).map(function(k){return esc(k)+' '+o[k];}).join(' · ');}
+  function render(d){
+    var el=document.getElementById('transparency-body'); if(!el)return;
+    var upd=document.getElementById('transparency-upd');
+    if(upd)upd.textContent='● LIVE · updated '+d.updated_at+' · preregistered '+d.totals.preregistered+' · resolved '+d.totals.resolved_with_measured_diff;
+    var h='<p style="margin:6px 0">'+esc(d.principle)+'</p>';
+    h+='<p style="margin:6px 0"><b>'+d.totals.preregistered+'</b> preregistered simulations · <b>'+d.totals.calibration_pairs+'</b> calibration pairs (measured diffs) — gaps are labelled, never hidden.</p>';
+    d.items.forEach(function(i){
+      h+='<div style="border-top:1px solid rgba(127,127,127,.3);padding:10px 0">';
+      h+='<div><b>'+esc(i.surface)+'</b> · '+esc(i.ts_jst)+' · <code>'+esc(i.intervention_id)+'</code> · status '+esc(i.status)+' · twins '+i.sample_n+'/'+i.population_size+'</div>';
+      (i.candidates||[]).forEach(function(c){
+        var pr=(i.predictions||{})[c.id]||{};
+        h+='<div style="margin:4px 0 4px 12px">'+(i.chosen===c.id?'✅':'▫️')+' <b>'+esc(c.id)+'</b> '+esc(c.text_preview||'')+' <span style="opacity:.75">(predicted '+esc(i.outcome)+' mean '+(pr.weighted_mean!=null?pr.weighted_mean:'—')+')</span></div>';
+      });
+      h+='<div style="margin:4px 0 4px 12px">なぜ採用したか / Why: '+esc(i.why_chosen||'—')+'</div>';
+      var t=i.twins_who_reacted||{};
+      h+='<div style="margin:4px 0 4px 12px">どのツインが反応したか / Twins: 年齢 '+breakdown(t.by_age_band)+' | segment '+breakdown(t.by_segment)+' | dukkha '+breakdown(t.by_dukkha_type)+'</div>';
+      if(t.verbal_statements_note)h+='<div style="margin:4px 0 4px 12px;opacity:.8">'+esc(t.verbal_statements_note)+'</div>';
+      h+='<div style="margin:4px 0 4px 12px">実測diff / Measured diff: '+(i.measured_diff?esc(JSON.stringify(i.measured_diff)):esc(i.measured_diff_note||'—'))+'</div>';
+      h+='</div>';
+    });
+    el.innerHTML=h;
+  }
+  function load(){fetch('transparency.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(render).catch(function(){var el=document.getElementById('transparency-body');if(el)el.textContent='transparency.json not reachable — transparency state unknown, not zero.';});}
+  load(); setInterval(load,15*60*1000);
+})();
+</script>
 <div class="tier" id="ontology-band"><b>MAIN · オントロジー全体 · THE WHOLE ONTOLOGY</b><span id="ontology-upd">Loading…</span></div>
 <div class="c" id="card-ontology" style="margin-bottom:12px"><h2>苦しみ → シミュレーション → 介入 → 反応 → diff — 全体グラフ <span class="scope">ONTOLOGY GRAPH · ALL SURFACES</span></h2>
 <div id="ontology-body" aria-live="polite"><div class="m">Loading…</div></div>
