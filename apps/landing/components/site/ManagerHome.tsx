@@ -1,5 +1,6 @@
 import "./manager-home.css";
 import { HomeAppStoreCta, HomeLocaleLink } from "./HomeCampaignLinks";
+import OntologyLive from "./OntologyLive";
 
 // Public copy and conceptual artwork from the approved bilingual website design.
 export default function ManagerHome({ locale }: { locale: "en" | "ja" }) {
@@ -39,8 +40,8 @@ export default function ManagerHome({ locale }: { locale: "en" | "ja" }) {
             </div>
             <div className="hero-grid">
               <div>
-                <h1>マネージャー。</h1>
-                <p className="tagline">ひとつの存在、すべてに恩恵を。</p>
+                <h1>苦しみを終わらせる。</h1>
+                <p className="tagline">End suffering. マネージャー——ひとつの存在、すべてに恩恵を。</p>
                 <p className="lead">
                   世界を理解し、環境を変え、現実から学ぶ。すべての生命が豊かに生きられる世界を目指す人工知能。
                 </p>
@@ -72,6 +73,8 @@ export default function ManagerHome({ locale }: { locale: "en" | "ja" }) {
               <span>測定できる進歩</span>
             </div>
           </div>
+          <OntologyLive locale="ja" />
+          <OntologyLive locale="en" />
           <section id="vision">
             <div className="section-label">01 / 構想</div>
             <div className="split">
@@ -289,12 +292,13 @@ export default function ManagerHome({ locale }: { locale: "en" | "ja" }) {
             </div>
             <div className="hero-grid">
               <div>
-                <h1>Manager.</h1>
-                <p className="tagline">One entity, blessing for all.</p>
+                <h1>End suffering.</h1>
+                <p className="tagline">Manager — one entity, blessing for all.</p>
                 <p className="lead">
-                  Understand the world. Change its conditions. Learn from
-                  reality. We are building AI to improve the conditions of life
-                  for all living beings.
+                  Suffering is dukkha — clinging to what changes. We simulate
+                  the future, try interventions inside the simulation, choose
+                  the best one, and act in reality. Everything connected to
+                  one ontology, everything simulated before it happens.
                 </p>
                 <div className="links">
                   <a className="button" href="/open">
