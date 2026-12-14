@@ -72,6 +72,13 @@ export default function Page() {
           <p>{f[1]}</p>
         </section>
       ))}
+      <h2>Start free</h2>
+      <p>
+        The free entry point is <a href="https://capafy.ai/agent/7095835081" rel="noopener">Free Clip Map (US$0.00)</a>. From there,{' '}
+        <a href="https://capafy.ai/agent/8123079349" rel="noopener">Hook Lab</a> is the next step for creators. All Anicca products and prices are listed on{' '}
+        <a href="/products/">/products/</a>, and the Anicca app is on the{' '}
+        <a href="https://apps.apple.com/app/id6755129214?pt=93486075&ct=capafy_page&mt=8" rel="noopener">App Store</a>.
+      </p>
       <p>
         Related pages: <a href="/open/">Open dashboard</a> · <a href="/open/faq/">Open FAQ</a> · <a href="/best-affirmation-apps">Best affirmation apps</a> · <a href="/about">About Anicca</a>
       </p>
