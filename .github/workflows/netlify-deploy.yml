@@ -274,6 +274,12 @@ jobs:
         working-directory: apps/landing
         run: node scripts/inject-geo-home.mjs out
 
+      - name: Check published article bodies, illustrations and Open snapshots
+        working-directory: apps/landing
+        run: |
+          node --test scripts/research-parity.test.mjs
+          node scripts/research-parity.mjs
+
       - name: Deploy to Netlify
         working-directory: apps/landing
         env:
