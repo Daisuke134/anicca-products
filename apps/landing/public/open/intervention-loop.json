@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-14 15:02 JST",
- "updated_at_iso": "2026-12-14T15:02:09.830204+09:00",
+ "updated_at": "2026-12-14 15:03 JST",
+ "updated_at_iso": "2026-12-14T15:03:07.483889+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "status": "STOPPED",
  "status_reason": "Jetstream sampler failed this run; see cron log.",
