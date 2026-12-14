@@ -1,16 +1,16 @@
 {
- "updated_at": "2026-12-14 08:05 JST",
- "updated_at_iso": "2026-12-14T08:05:26.103169+09:00",
+ "updated_at": "2026-12-14 09:06 JST",
+ "updated_at_iso": "2026-12-14T09:06:07.010260+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "source": "anicca-ops team/ontology/latest.json (build_ontology.py)",
- "ontology_built_at": "2026-12-13T21:05+09:00",
+ "ontology_built_at": "2026-12-14T09:05+09:00",
  "totals": {
-  "objects": 1039,
-  "links": 2160,
+  "objects": 1040,
+  "links": 2161,
   "objects_by_type": {
    "Agent": 15,
    "Being": 4,
-   "Blocker": 60,
+   "Blocker": 61,
    "Channel": 78,
    "Company": 1,
    "MetricObservation": 240,
@@ -24,7 +24,7 @@
   },
   "links_by_type": {
    "OWNS": 13,
-   "BLOCKED_BY": 235,
+   "BLOCKED_BY": 236,
    "MEASURED_BY": 240,
    "DISTRIBUTES_ON": 55,
    "OPERATED_BY": 96,
@@ -1511,11 +1511,11 @@
   {
    "id": "hub:Blocker",
    "type": "Blocker",
-   "name": "Blocker ×60",
+   "name": "Blocker ×61",
    "status": "hub",
-   "count": 60,
+   "count": 61,
    "breakdown": {
-    "recorded": 60
+    "recorded": 61
    }
   }
  ],
@@ -2557,6 +2557,12 @@
    "to": "modality:video",
    "type": "USES_MODALITY",
    "count": 2
+  },
+  {
+   "from": "platform:99freelas",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
   },
   {
    "from": "platform:99freelas",
