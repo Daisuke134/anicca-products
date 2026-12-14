@@ -249,6 +249,9 @@ export default function HowItWorks() {
             <a href="/income" className="text-[hsl(var(--gold))] underline">receive basic income</a>.
             {' '}Learn more <a href="/about" className="text-[hsl(var(--gold))] underline">About Anicca</a>.
           </p>
+          <p className="mt-6 max-w-[60ch] text-[15px] leading-relaxed text-[hsl(var(--text-secondary))]">
+            Start free with <a href="https://capafy.ai/agent/7095835081" target="_blank" rel="noopener noreferrer" className="text-[hsl(var(--gold))] underline">Free Clip Map on Capafy (US$0.00)</a>, then keep going with <a href="https://capafy.ai/agent/8123079349" target="_blank" rel="noopener noreferrer" className="text-[hsl(var(--gold))] underline">Hook Lab</a>. All products and prices are on <a href="/products/" className="text-[hsl(var(--gold))] underline">/products/</a>, and the Anicca app is free on the <a href="https://apps.apple.com/app/id6755129214?pt=93486075&ct=how_it_works&mt=8" target="_blank" rel="noopener noreferrer" className="text-[hsl(var(--gold))] underline">App Store</a>.
+          </p>
           <p className="mt-6 text-xs text-[hsl(var(--text-secondary))]">
             Last updated <time dateTime="2026-11-29">November 29, 2026</time>.
           </p>
