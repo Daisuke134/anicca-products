@@ -1,25 +1,10 @@
 {
- "updated_at": "2026-12-14 13:04 JST",
- "updated_at_iso": "2026-12-14T13:04:43.743616+09:00",
+ "updated_at": "2026-12-14 14:02 JST",
+ "updated_at_iso": "2026-12-14T14:02:54.343529+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
- "status": "RUNNING",
- "status_reason": "Jetstream sampler connected and counted live posts this run.",
- "jetstream_sample": {
-  "sampled_at_jst": "2026-12-14 13:03 JST",
-  "window_seconds": 70,
-  "messages_seen": 3661,
-  "posts_seen": 1971,
-  "en_posts_seen": 1540,
-  "distress_signals": 4,
-  "signals_per_min": 3.41,
-  "dukkha_weight_sum": 2.4,
-  "dukkha_per_min": 2.05,
-  "by_class": {
-   "craving": 2,
-   "aversion": 2
-  },
-  "crisis_flagged": 0
- },
+ "status": "STOPPED",
+ "status_reason": "Jetstream sampler failed this run; see cron log.",
+ "jetstream_sample": null,
  "daemon": {
   "state": "PENDING-ACTIVATION (not resident yet)",
   "last_heartbeat": "2026-12-13 05:25 JST health-file OK, then STALE (team briefing)",
@@ -33,7 +18,7 @@
   "real_outcomes_measured": 0
  },
  "predictions": {
-  "registry_open": null,
+  "registry_open": 5,
   "registry_resolved_recent": 5,
   "sim_gate_preregistrations": 1,
   "source": "anicca-ops files/twin-prediction-registry-v3-2026-12-13.md + team/metrics/SIM-GATE-LEDGER.jsonl (Issue #799)"
