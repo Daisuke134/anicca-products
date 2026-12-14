@@ -238,6 +238,9 @@ export default function Page() {
       {/* §11.F: footer links /en /fellows verbatim */}
       <Section>
         <div className="mx-auto max-w-[60rem] border-t border-[hsl(var(--border))] pt-8">
+          <p className="mb-4 text-sm leading-relaxed text-[hsl(var(--text-secondary))]">
+            Start free with <a href="https://capafy.ai/agent/7095835081" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 transition-colors hover:text-[hsl(var(--text-primary))]">Free Clip Map on Capafy (US$0.00)</a>, then keep going with <a href="https://capafy.ai/agent/8123079349" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 transition-colors hover:text-[hsl(var(--text-primary))]">Hook Lab</a>. All products and prices are on <a href="/products/" className="underline underline-offset-4 transition-colors hover:text-[hsl(var(--text-primary))]">/products/</a>, and the Anicca app is free on the <a href="https://apps.apple.com/app/id6755129214?pt=93486075&ct=donation&mt=8" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 transition-colors hover:text-[hsl(var(--text-primary))]">App Store</a>.
+          </p>
           <p className="text-xs text-[hsl(var(--text-secondary))]">
             {/* TODO(i18n): EN */}
             Open ledger:{' '}

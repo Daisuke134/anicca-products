@@ -164,6 +164,9 @@ export default function Page() {
           </div>
         </Reveal>
 
+        <p className="mt-16 max-w-[65ch] text-sm leading-relaxed text-[hsl(var(--text-secondary))]">
+            Start free with <a href="https://capafy.ai/agent/7095835081" target="_blank" rel="noopener noreferrer" className="underline">Free Clip Map on Capafy (US$0.00)</a>, then keep going with <a href="https://capafy.ai/agent/8123079349" target="_blank" rel="noopener noreferrer" className="underline">Hook Lab</a>. All products and prices are on <a href="/products/" className="underline">/products/</a>, and the Anicca app is free on the <a href="https://apps.apple.com/app/id6755129214?pt=93486075&ct=research&mt=8" target="_blank" rel="noopener noreferrer" className="underline">App Store</a>.
+          </p>
         <footer className="mt-16 border-t border-[hsl(var(--border))] pt-8 text-xs text-[hsl(var(--text-secondary))]">
           Live numbers:{' '}
           <Link href="/en" className="underline">
