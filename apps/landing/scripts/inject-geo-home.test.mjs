@@ -179,3 +179,18 @@ test("leaves invalid JSON-LD and headless fragments untouched except RSS rule", 
   const fragment = "<p>no document structure</p>";
   assert.equal(injectGeoHomeIntoHtml(fragment), fragment);
 });
+
+test("appends a WebSite node with freshness when the homepage lacks one (2026-12-14 redesign)", () => {
+  const html =
+    '<html lang="en"><head><title>Anicca | Let go of clinging</title>' +
+    '<meta property="article:modified_time" content="2026-11-21"></head>' +
+    '<body><script type="application/ld+json">{"@context":"https://schema.org","@graph":[' +
+    '{"@type":"Organization","name":"Anicca","url":"https://aniccaai.com"}]}</script>' +
+    '<img src="/home/mascot.png" alt=""></body></html>';
+  const out = injectGeoHomeIntoHtml(html);
+  assert.ok(out.includes('"@type":"WebSite"'));
+  assert.ok(out.includes(`"dateModified":"${DATE_MODIFIED}"`));
+  assert.ok(out.includes(`article:modified_time" content="${DATE_MODIFIED}"`));
+  assert.ok(out.includes('<img src="/home/mascot.png" alt="Anicca mascot">'));
+  assert.equal(injectGeoHomeIntoHtml(out), out);
+});

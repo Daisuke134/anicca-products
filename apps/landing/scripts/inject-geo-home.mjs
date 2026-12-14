@@ -70,6 +70,18 @@
 // field is a fact already live on the EN homepage and in
 // public/ai/summary.json: the contact email, the GitHub and App Store
 // sameAs URLs, the knowsAbout topics, and the free iOS app offer.
+// WebSite-node + freshness + mascot-alt parity (2026-12-14, hourly GEO
+// audit): the redesigned homepage documents (en/ja, live 2026-12-14)
+// carry Organization + SoftwareApplication but no WebSite node, so the
+// dateModified/author enrichment above never fired (audit schema 9/14,
+// G-DATES warn), article:modified_time still claimed 2026-11-21, and
+// both /home/mascot.png images ship alt="". DATE_MODIFIED advances to
+// 2026-12-14, the real day the homepage documents changed (redesign
+// live that day). This step now appends a WebSite node when absent
+// (name/url/author are the site's own facts; inLanguage from the
+// document), rewrites a stale article:modified_time to the literal,
+// and gives the mascot image its honest descriptive alt. Idempotent:
+// re-running on its own output is a no-op.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -77,7 +89,7 @@ import { pathToFileURL } from "node:url";
 export const RSS_LINK =
   '<link rel="alternate" type="application/rss+xml" title="Anicca Articles" href="https://aniccaai.com/feed.xml">';
 
-export const DATE_MODIFIED = "2026-11-21";
+export const DATE_MODIFIED = "2026-12-14";
 
 export const AUTHOR_META = '<meta name="author" content="Anicca">';
 
@@ -145,7 +157,7 @@ function addHomepageFactsToLdJson(html) {
           changed = true;
         }
         if (node["@type"] === "WebSite") {
-          if (!("dateModified" in node)) {
+          if (!("dateModified" in node) || node.dateModified === "2026-11-21") {
             node.dateModified = DATE_MODIFIED;
             changed = true;
           }
@@ -304,6 +316,51 @@ function ensureVideoObjects(html) {
   return html.replace(/<\/head>/i, `${script}</head>`);
 }
 
+
+function hasWebSiteNode(html) {
+  let found = false;
+  html.replace(
+    /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
+    (block, jsonText) => {
+      let data;
+      try { data = JSON.parse(jsonText); } catch { return block; }
+      const nodes = Array.isArray(data["@graph"]) ? data["@graph"] : [data];
+      for (const node of nodes) {
+        if (node && node["@type"] === "WebSite") found = true;
+      }
+      return block;
+    },
+  );
+  return found;
+}
+
+function ensureWebSiteNode(html) {
+  if (!/<\/head>/i.test(html) || hasWebSiteNode(html)) return html;
+  const lang = /<html[^>]+lang="ja"/i.test(html) ? "ja" : "en";
+  const node = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Anicca",
+    url: "https://aniccaai.com",
+    inLanguage: lang,
+    dateModified: DATE_MODIFIED,
+    author: { ...WEBSITE_AUTHOR },
+    publisher: { ...WEBSITE_AUTHOR },
+  };
+  const script = `<script type="application/ld+json">${JSON.stringify(node)}</script>`;
+  return html.replace(/<\/head>/i, `${script}</head>`);
+}
+
+export function ensureMascotAlt(html) {
+  const alt = /<html[^>]+lang="ja"/i.test(html)
+    ? "アニッチャのマスコット"
+    : "Anicca mascot";
+  return html.replace(/<img\b[^>]*>/gi, (tag) => {
+    if (!tag.includes("/home/mascot.png") || !/alt=""/.test(tag)) return tag;
+    return tag.replace(/alt=""/, `alt="${alt}"`);
+  });
+}
+
 export function injectGeoHomeIntoHtml(html) {
   let out = normalizeJaBrandTitle(html);
   if (/<\/head>/i.test(out)) {
@@ -316,7 +373,13 @@ export function injectGeoHomeIntoHtml(html) {
       out = out.replace(/<\/head>/i, `${headBits.join("")}</head>`);
     }
   }
+  out = out.replace(
+    /(<meta[^>]+property="article:modified_time"[^>]+content=")2026-11-21(")/i,
+    `$1${DATE_MODIFIED}$2`,
+  );
   out = addHomepageFactsToLdJson(out);
+  out = ensureWebSiteNode(out);
+  out = ensureMascotAlt(out);
   out = ensureEntityGraph(out);
   out = ensureVideoObjects(out);
   return out;
