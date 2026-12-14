@@ -1,14 +1,19 @@
 {
- "updated_at": "2026-12-14 20:04 JST",
- "updated_at_iso": "2026-12-14T20:04:41.514489+09:00",
+ "updated_at": "2026-12-14 21:03 JST",
+ "updated_at_iso": "2026-12-14T21:03:43.279626+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "status": "RUNNING",
  "status_reason": "ACTIVITY ledger read and simulation computed this run.",
- "alive_count": 3,
+ "alive_count": 8,
  "alive_agents": [
+  "muse",
+  "grok",
+  "command-code",
+  "gemini",
   "fo",
   "dots",
-  "chatgpt"
+  "chatgpt",
+  "x-operator"
  ],
  "agents_total": 13,
  "muse_simulation": {
@@ -16,31 +21,31 @@
   "plan_used_pct": 48,
   "remaining_measured_tokens": 256000000,
   "reset_at": "2026-12-19 JST (weekly)",
-  "elapsed_days_since_measure": 1.3,
-  "remaining_now_estimate_tokens": 201136550,
+  "elapsed_days_since_measure": 1.34,
+  "remaining_now_estimate_tokens": 199402561,
   "remaining_now_note": "estimate: measured 256M minus planned burn 42.3M/day x elapsed; not a live meter",
-  "days_to_reset": 4.16,
-  "max_burn_per_day_to_survive": 48310550,
+  "days_to_reset": 4.12,
+  "max_burn_per_day_to_survive": 48370318,
   "scenarios": [
    {
     "label": "planned 42.3M/day (427.6 cron runs/day)",
     "burn_per_day": 42300000,
-    "days_left": 4.76,
+    "days_left": 4.71,
     "depletes_at": "2026-12-19 14:11 JST",
     "survives_to_reset": true
    },
    {
     "label": "1.5x planned",
     "burn_per_day": 63450000,
-    "days_left": 3.17,
-    "depletes_at": "2026-12-18 00:09 JST",
+    "days_left": 3.14,
+    "depletes_at": "2026-12-18 00:29 JST",
     "survives_to_reset": false
    },
    {
     "label": "pre-cut observed 236M/day",
     "burn_per_day": 236000000,
-    "days_left": 0.85,
-    "depletes_at": "2026-12-15 16:31 JST",
+    "days_left": 0.84,
+    "depletes_at": "2026-12-15 17:20 JST",
     "survives_to_reset": false
    }
   ]
@@ -48,44 +53,44 @@
  "agents": [
   {
    "agent": "muse",
-   "state": "stale",
-   "last_activity": "2026-12-14 15:50 JST",
-   "hours_since_activity": 4.2,
-   "activity_lines_24h": 8,
-   "delegation_share_pct_24h": 6.9,
+   "state": "alive",
+   "last_activity": "2026-12-14 20:55 JST",
+   "hours_since_activity": 0.1,
+   "activity_lines_24h": 9,
+   "delegation_share_pct_24h": 5.7,
    "token_balance": "measured (see muse_simulation)",
    "revive_at": null,
    "note": null
   },
   {
    "agent": "grok",
-   "state": "stale",
-   "last_activity": "2026-12-14 15:15 JST",
-   "hours_since_activity": 4.8,
-   "activity_lines_24h": 2,
-   "delegation_share_pct_24h": 1.7,
+   "state": "alive",
+   "last_activity": "2026-12-14 20:55 JST",
+   "hours_since_activity": 0.1,
+   "activity_lines_24h": 4,
+   "delegation_share_pct_24h": 2.5,
    "token_balance": "unmeasured",
    "revive_at": null,
    "note": null
   },
   {
    "agent": "command-code",
-   "state": "stale",
-   "last_activity": "2026-12-14 16:16 JST",
-   "hours_since_activity": 3.8,
-   "activity_lines_24h": 10,
-   "delegation_share_pct_24h": 8.6,
+   "state": "alive",
+   "last_activity": "2026-12-14 20:57 JST",
+   "hours_since_activity": 0.1,
+   "activity_lines_24h": 21,
+   "delegation_share_pct_24h": 13.4,
    "token_balance": "unmeasured",
    "revive_at": null,
    "note": null
   },
   {
    "agent": "gemini",
-   "state": "stale",
-   "last_activity": "2026-12-14 16:16 JST",
-   "hours_since_activity": 3.8,
-   "activity_lines_24h": 7,
-   "delegation_share_pct_24h": 6.0,
+   "state": "alive",
+   "last_activity": "2026-12-14 20:57 JST",
+   "hours_since_activity": 0.1,
+   "activity_lines_24h": 23,
+   "delegation_share_pct_24h": 14.6,
    "token_balance": "unmeasured",
    "revive_at": null,
    "note": null
@@ -93,10 +98,10 @@
   {
    "agent": "fo",
    "state": "alive",
-   "last_activity": "2026-12-14 19:50 JST",
-   "hours_since_activity": 0.2,
-   "activity_lines_24h": 43,
-   "delegation_share_pct_24h": 37.1,
+   "last_activity": "2026-12-14 20:24 JST",
+   "hours_since_activity": 0.7,
+   "activity_lines_24h": 46,
+   "delegation_share_pct_24h": 29.3,
    "token_balance": "unmeasured",
    "revive_at": null,
    "note": null
@@ -138,9 +143,9 @@
    "agent": "codex",
    "state": "dead",
    "last_activity": "2026-12-14 13:03 JST",
-   "hours_since_activity": 7.0,
+   "hours_since_activity": 8.0,
    "activity_lines_24h": 2,
-   "delegation_share_pct_24h": 1.7,
+   "delegation_share_pct_24h": 1.3,
    "token_balance": "unmeasured",
    "revive_at": "2026-12-19 13:05 JST",
    "note": "usage limit extended to 2026-12-19 13:05 JST (team record 2026-12-13)"
@@ -148,10 +153,10 @@
   {
    "agent": "dots",
    "state": "alive",
-   "last_activity": "2026-12-14 19:30 JST",
-   "hours_since_activity": 0.6,
-   "activity_lines_24h": 26,
-   "delegation_share_pct_24h": 22.4,
+   "last_activity": "2026-12-14 20:45 JST",
+   "hours_since_activity": 0.3,
+   "activity_lines_24h": 29,
+   "delegation_share_pct_24h": 18.5,
    "token_balance": "unmeasured",
    "revive_at": null,
    "note": null
@@ -159,10 +164,10 @@
   {
    "agent": "chatgpt",
    "state": "alive",
-   "last_activity": "2026-12-14 19:31 JST",
-   "hours_since_activity": 0.6,
-   "activity_lines_24h": 15,
-   "delegation_share_pct_24h": 12.9,
+   "last_activity": "2026-12-14 20:31 JST",
+   "hours_since_activity": 0.5,
+   "activity_lines_24h": 17,
+   "delegation_share_pct_24h": 10.8,
    "token_balance": "unmeasured",
    "revive_at": null,
    "note": null
@@ -171,32 +176,28 @@
    "agent": "opencode",
    "state": "stale",
    "last_activity": "2026-12-14 15:07 JST",
-   "hours_since_activity": 5.0,
+   "hours_since_activity": 5.9,
    "activity_lines_24h": 1,
-   "delegation_share_pct_24h": 0.9,
+   "delegation_share_pct_24h": 0.6,
    "token_balance": "unmeasured",
    "revive_at": null,
    "note": null
   },
   {
    "agent": "x-operator",
-   "state": "dead_or_silent",
-   "last_activity": "2026-12-14 13:39 JST",
-   "hours_since_activity": 6.4,
-   "activity_lines_24h": 2,
-   "delegation_share_pct_24h": 1.7,
+   "state": "alive",
+   "last_activity": "2026-12-14 20:42 JST",
+   "hours_since_activity": 0.4,
+   "activity_lines_24h": 5,
+   "delegation_share_pct_24h": 3.2,
    "token_balance": "unmeasured",
    "revive_at": null,
    "note": null
   }
  ],
  "guard_actions": [
-  "grok: state=stale, last_activity=2026-12-14 15:15 JST, revive=unknown -> its open lanes are reassigned to an alive named owner now (Muse takes over if no owner claims within 2h); do not assign new work to grok until a fresh ACTIVITY line lands.",
-  "command-code: state=stale, last_activity=2026-12-14 16:16 JST, revive=unknown -> its open lanes are reassigned to an alive named owner now (Muse takes over if no owner claims within 2h); do not assign new work to command-code until a fresh ACTIVITY line lands.",
-  "gemini: state=stale, last_activity=2026-12-14 16:16 JST, revive=unknown -> its open lanes are reassigned to an alive named owner now (Muse takes over if no owner claims within 2h); do not assign new work to gemini until a fresh ACTIVITY line lands.",
   "codex: state=dead, last_activity=2026-12-14 13:03 JST, revive=2026-12-19 13:05 JST -> its open lanes are reassigned to an alive named owner now (Muse takes over if no owner claims within 2h); do not assign new work to codex until a fresh ACTIVITY line lands.",
-  "opencode: state=stale, last_activity=2026-12-14 15:07 JST, revive=unknown -> its open lanes are reassigned to an alive named owner now (Muse takes over if no owner claims within 2h); do not assign new work to opencode until a fresh ACTIVITY line lands.",
-  "x-operator: state=dead_or_silent, last_activity=2026-12-14 13:39 JST, revive=unknown -> its open lanes are reassigned to an alive named owner now (Muse takes over if no owner claims within 2h); do not assign new work to x-operator until a fresh ACTIVITY line lands."
+  "opencode: state=stale, last_activity=2026-12-14 15:07 JST, revive=unknown -> its open lanes are reassigned to an alive named owner now (Muse takes over if no owner claims within 2h); do not assign new work to opencode until a fresh ACTIVITY line lands."
  ],
  "method": "Muse tokens: measured 256M at 2026-12-13 12:57 JST minus planned burn (estimate, labelled). Other agents: token balance unmeasured (no meter); liveness + delegation share measured from anicca-ops team/ACTIVITY.md lines in last 24h. Codex revive time from team record."
 }
