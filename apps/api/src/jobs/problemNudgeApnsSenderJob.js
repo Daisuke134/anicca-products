@@ -548,13 +548,36 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
           deliveryDayLocal: finalNotice ? toLocalDateString(nowUtc, timezone) : deliveryDayLocal,
         };
 
+        // Generation and retries can outlive the initial preferences lookup.
+        // Recheck before each device claim, including the inactivity notice.
+        let latest;
+        try {
+          latest = await prisma.userSetting.findUnique({
+            where: { userId: profileId },
+            select: { notificationsEnabled: true },
+          });
+        } catch {
+          failed += 1;
+          logger.warn('Push settings unavailable at dispatch; suppressing this attempt');
+          return;
+        }
+        // Keep the legacy default only if neither read found a settings row.
+        if (latest === null ? settings !== null : latest?.notificationsEnabled !== true) return;
+
         let providerAccepted = false;
         let dispatchClaimed = false;
         try {
           // The parent row is the durable profile/slot dispatch key. A sending
           // row may already have reached APNs, so it is never reclaimed by age.
           const parentClaim = await prisma.nudgeDelivery.updateMany({
-            where: { id: deliveryId, status: { in: ['queued', 'failed'] } },
+            where: {
+              id: deliveryId, profileId, status: { in: ['queued', 'failed'] },
+              // A token can rotate, be disabled, or move to another profile
+              // while a decision is being generated. Bind it to this claim.
+              sends: { some: { id: sendRow.id, pushToken: {
+                id: t.id, env, profileId, disabledAt: null, token: t.token,
+              } } },
+            },
             data: { status: 'sending', lastAttemptAt: nowUtc },
           });
           if (parentClaim.count !== 1) return;

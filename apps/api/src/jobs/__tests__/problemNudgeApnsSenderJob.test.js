@@ -315,6 +315,88 @@ describe('runProblemNudgeApnsSender', () => {
     expect(posthogUrls()).toEqual([]);
   });
 
+  it.each([
+    ['disabled', { notificationsEnabled: false }],
+    ['removed', null],
+  ])('suppresses dispatch when settings are %s while Manager works', async (_, latest) => {
+    process.env.POSTHOG_API_KEY = 'phc_synthetic';
+    prismaMock.userSetting.findUnique
+      .mockResolvedValueOnce({ notificationsEnabled: true, timezone: 'UTC', language: 'en' })
+      .mockResolvedValueOnce(latest);
+    const apnsClient = acceptedClient();
+    const result = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    expect(fetchUrls.some(url => url.endsWith('/manager/push-decisions'))).toBe(true);
+    expect(apnsClient.sendAlert).not.toHaveBeenCalled();
+    expect(result.sent).toBe(0);
+    expect(prismaMock.nudgeDelivery.updateMany).not.toHaveBeenCalled();
+    expect(fetchUrls.some(url => url.endsWith('/manager/push-observations'))).toBe(false);
+    expect(posthogUrls()).toEqual([]);
+  });
+
+  it('fails closed when the last settings lookup fails', async () => {
+    prismaMock.userSetting.findUnique
+      .mockResolvedValueOnce({ notificationsEnabled: true, timezone: 'UTC', language: 'en' })
+      .mockRejectedValueOnce(new Error('settings unavailable'));
+    const apnsClient = acceptedClient();
+    const result = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    expect(apnsClient.sendAlert).not.toHaveBeenCalled();
+    expect(result).toMatchObject({ sent: 0, failed: 1 });
+    expect(prismaMock.nudgeDelivery.updateMany).not.toHaveBeenCalled();
+  });
+
+  it('checks updated settings even for the last inactivity notice', async () => {
+    process.env.NUDGE_STOP_AFTER_7D_INACTIVE = '1';
+    prismaMock.profile.findUnique.mockResolvedValue({ lastActiveAt: new Date('2026-02-01T08:00:00Z') });
+    prismaMock.userSetting.findUnique
+      .mockResolvedValueOnce({ notificationsEnabled: true, timezone: 'UTC', language: 'en' })
+      .mockResolvedValueOnce({ notificationsEnabled: false });
+    const apnsClient = acceptedClient();
+    await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    expect(apnsClient.sendAlert).not.toHaveBeenCalled();
+    expect(prismaMock.userSetting.findUnique).toHaveBeenCalledTimes(2);
+    expect(prismaMock.nudgeDelivery.updateMany).not.toHaveBeenCalled();
+  });
+
+  it('ties the slot claim to the same profile and active token in the original environment', async () => {
+    const apnsClient = acceptedClient();
+    prismaMock.nudgeDelivery.updateMany.mockResolvedValueOnce({ count: 0 });
+    await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    expect(prismaMock.nudgeDelivery.updateMany).toHaveBeenCalledWith(expect.objectContaining({
+      where: expect.objectContaining({
+        profileId: PROFILE_ID,
+        sends: { some: { id: 'send-1', pushToken: {
+          id: 'ptok-1', env: 'dev', profileId: PROFILE_ID, disabledAt: null, token: 'a'.repeat(64),
+        } } },
+      }),
+    }));
+    expect(apnsClient.sendAlert).not.toHaveBeenCalled();
+  });
+
+  it('preserves the no-settings default for an unchanged device', async () => {
+    prismaMock.userSetting.findUnique.mockResolvedValue(null);
+    const apnsClient = acceptedClient();
+    await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
+  });
+
+  it('stops a stored decision on the second device if notifications changed after a rejection', async () => {
+    const first = { id: 'ptok-1', profileId: PROFILE_ID, token: 'a'.repeat(64) };
+    const second = { ...first, id: 'ptok-2', token: 'b'.repeat(64) };
+    prismaMock.pushToken.findMany.mockResolvedValue([first, second]);
+    useDurableSendState();
+    const apnsClient = acceptedClient();
+    apnsClient.sendAlert.mockImplementationOnce(async () => {
+      prismaMock.userSetting.findUnique.mockResolvedValue({ notificationsEnabled: false });
+      throw new ApnsError({ status: 410, reason: 'Unregistered' });
+    });
+    const out = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    expect(out).toMatchObject({ sent: 0, failed: 1 });
+    expect(fetchUrls.filter(url => url.endsWith('/manager/push-decisions'))).toHaveLength(1);
+    expect(prismaMock.userSetting.findUnique).toHaveBeenCalledTimes(3);
+    expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
+    expect(apnsClient.sendAlert.mock.calls[0][0].deviceToken).toBe(first.token);
+  });
+
   it('emits notification_sent only after the provider call and both sent journal writes', async () => {
     process.env.POSTHOG_API_KEY = 'phc_synthetic';
     const events = [];
