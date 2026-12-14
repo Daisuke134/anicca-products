@@ -295,9 +295,6 @@ export default function LmBody() {
                 </article>
               ))}
             </div>
-          <p className="mt-10 max-w-3xl text-sm leading-7 text-[hsl(var(--text-secondary))]">
-            Start free with <a href="https://capafy.ai/agent/7095835081" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[hsl(var(--gold))]">Free Clip Map on Capafy (US$0.00)</a>, then keep going with <a href="https://capafy.ai/agent/8123079349" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[hsl(var(--gold))]">Hook Lab</a>. All products and prices are on <a href="/products/" className="underline underline-offset-4 hover:text-[hsl(var(--gold))]">/products/</a>, and the Anicca app is free on the <a href="https://apps.apple.com/app/id6755129214?pt=93486075&ct=lm&mt=8" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-[hsl(var(--gold))]">App Store</a>.
-          </p>
             <Link href="/about" className="mt-10 inline-block text-sm text-[hsl(var(--text-primary))] underline underline-offset-4 hover:text-[hsl(var(--gold))]">
               {f.about} →
             </Link>
