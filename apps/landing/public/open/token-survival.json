@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-15 03:03 JST",
- "updated_at_iso": "2026-12-15T03:03:43.395066+09:00",
+ "updated_at": "2026-12-15 04:05 JST",
+ "updated_at_iso": "2026-12-15T04:05:40.037914+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "status": "RUNNING",
  "status_reason": "ACTIVITY ledger read and simulation computed this run.",
@@ -18,31 +18,31 @@
   "plan_used_pct": 48,
   "remaining_measured_tokens": 256000000,
   "reset_at": "2026-12-19 JST (weekly)",
-  "elapsed_days_since_measure": 1.59,
-  "remaining_now_estimate_tokens": 188827504,
+  "elapsed_days_since_measure": 1.63,
+  "remaining_now_estimate_tokens": 187007898,
   "remaining_now_note": "estimate: measured 256M minus planned burn 42.3M/day x elapsed; not a live meter",
-  "days_to_reset": 3.87,
-  "max_burn_per_day_to_survive": 48762215,
+  "days_to_reset": 3.83,
+  "max_burn_per_day_to_survive": 48834807,
   "scenarios": [
    {
     "label": "planned 42.3M/day (427.6 cron runs/day)",
     "burn_per_day": 42300000,
-    "days_left": 4.46,
+    "days_left": 4.42,
     "depletes_at": "2026-12-19 14:11 JST",
     "survives_to_reset": true
    },
    {
     "label": "1.5x planned",
     "burn_per_day": 63450000,
-    "days_left": 2.98,
-    "depletes_at": "2026-12-18 02:29 JST",
+    "days_left": 2.95,
+    "depletes_at": "2026-12-18 02:49 JST",
     "survives_to_reset": false
    },
    {
     "label": "pre-cut observed 236M/day",
     "burn_per_day": 236000000,
-    "days_left": 0.8,
-    "depletes_at": "2026-12-15 22:15 JST",
+    "days_left": 0.79,
+    "depletes_at": "2026-12-15 23:06 JST",
     "survives_to_reset": false
    }
   ]
@@ -52,9 +52,9 @@
    "agent": "muse",
    "state": "dead_or_silent",
    "last_activity": "2026-12-14 20:55 JST",
-   "hours_since_activity": 6.1,
+   "hours_since_activity": 7.2,
    "activity_lines_24h": 9,
-   "delegation_share_pct_24h": 3.9,
+   "delegation_share_pct_24h": 3.7,
    "token_balance": "measured (see muse_simulation)",
    "revive_at": null,
    "note": null
@@ -63,9 +63,9 @@
    "agent": "grok",
    "state": "stale",
    "last_activity": "2026-12-14 23:25 JST",
-   "hours_since_activity": 3.6,
+   "hours_since_activity": 4.7,
    "activity_lines_24h": 5,
-   "delegation_share_pct_24h": 2.2,
+   "delegation_share_pct_24h": 2.1,
    "token_balance": "unmeasured",
    "revive_at": null,
    "note": null
@@ -74,9 +74,9 @@
    "agent": "command-code",
    "state": "alive",
    "last_activity": "2026-12-15 02:41 JST",
-   "hours_since_activity": 0.4,
+   "hours_since_activity": 1.4,
    "activity_lines_24h": 30,
-   "delegation_share_pct_24h": 13.0,
+   "delegation_share_pct_24h": 12.4,
    "token_balance": "unmeasured",
    "revive_at": null,
    "note": null
@@ -85,9 +85,9 @@
    "agent": "gemini",
    "state": "stale",
    "last_activity": "2026-12-15 00:40 JST",
-   "hours_since_activity": 2.4,
+   "hours_since_activity": 3.4,
    "activity_lines_24h": 30,
-   "delegation_share_pct_24h": 13.0,
+   "delegation_share_pct_24h": 12.4,
    "token_balance": "unmeasured",
    "revive_at": null,
    "note": null
@@ -95,10 +95,10 @@
   {
    "agent": "fo",
    "state": "alive",
-   "last_activity": "2026-12-15 02:51 JST",
+   "last_activity": "2026-12-15 03:52 JST",
    "hours_since_activity": 0.2,
-   "activity_lines_24h": 69,
-   "delegation_share_pct_24h": 30.0,
+   "activity_lines_24h": 73,
+   "delegation_share_pct_24h": 30.3,
    "token_balance": "unmeasured",
    "revive_at": null,
    "note": null
@@ -140,9 +140,9 @@
    "agent": "codex",
    "state": "dead",
    "last_activity": "2026-12-14 13:03 JST",
-   "hours_since_activity": 14.0,
+   "hours_since_activity": 15.0,
    "activity_lines_24h": 2,
-   "delegation_share_pct_24h": 0.9,
+   "delegation_share_pct_24h": 0.8,
    "token_balance": "unmeasured",
    "revive_at": "2026-12-19 13:05 JST",
    "note": "usage limit extended to 2026-12-19 13:05 JST (team record 2026-12-13)"
@@ -150,10 +150,10 @@
   {
    "agent": "dots",
    "state": "alive",
-   "last_activity": "2026-12-15 03:00 JST",
+   "last_activity": "2026-12-15 04:00 JST",
    "hours_since_activity": 0.1,
-   "activity_lines_24h": 39,
-   "delegation_share_pct_24h": 17.0,
+   "activity_lines_24h": 44,
+   "delegation_share_pct_24h": 18.3,
    "token_balance": "unmeasured",
    "revive_at": null,
    "note": null
@@ -161,10 +161,10 @@
   {
    "agent": "chatgpt",
    "state": "alive",
-   "last_activity": "2026-12-15 02:31 JST",
-   "hours_since_activity": 0.5,
-   "activity_lines_24h": 31,
-   "delegation_share_pct_24h": 13.5,
+   "last_activity": "2026-12-15 03:31 JST",
+   "hours_since_activity": 0.6,
+   "activity_lines_24h": 33,
+   "delegation_share_pct_24h": 13.7,
    "token_balance": "unmeasured",
    "revive_at": null,
    "note": null
@@ -173,7 +173,7 @@
    "agent": "opencode",
    "state": "dead_or_silent",
    "last_activity": "2026-12-14 15:07 JST",
-   "hours_since_activity": 11.9,
+   "hours_since_activity": 13.0,
    "activity_lines_24h": 1,
    "delegation_share_pct_24h": 0.4,
    "token_balance": "unmeasured",
@@ -184,9 +184,9 @@
    "agent": "x-operator",
    "state": "alive",
    "last_activity": "2026-12-15 02:27 JST",
-   "hours_since_activity": 0.6,
+   "hours_since_activity": 1.6,
    "activity_lines_24h": 14,
-   "delegation_share_pct_24h": 6.1,
+   "delegation_share_pct_24h": 5.8,
    "token_balance": "unmeasured",
    "revive_at": null,
    "note": null
