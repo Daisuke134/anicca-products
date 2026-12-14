@@ -8,13 +8,20 @@ const data = JSON.parse(readFileSync(new URL('../public/open/data.json', import.
 const capafyData = JSON.parse(readFileSync(new URL('../public/open/capafy.json', import.meta.url), 'utf8'));
 const portfolioSnapshot = JSON.parse(readFileSync(new URL('../public/open/metrics.json', import.meta.url), 'utf8'));
 
+// Several standalone dashboard cards now load before the revenue renderer.
+// Select the unique script that writes this component, independent of page order.
+const renderers = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+  .map(match => match[1])
+  .filter(script => script.includes('slot-rev') && script.includes('loadPortfolio'));
+assert.equal(renderers.length, 1, 'expected exactly one dashboard metrics renderer');
+const [code] = renderers;
+
 async function renderKpis(kpiData) {
   const elements = new Map();
   const document = { getElementById(id) {
     if (!elements.has(id)) elements.set(id, { innerHTML: '', textContent: '', style: {} });
     return elements.get(id);
   } };
-  const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   vm.runInNewContext(code, {
     document,
     fetch: async () => ({ ok: true, json: async () => kpiData }),
@@ -43,7 +50,6 @@ test('shows recorded team activity without treating unobserved work as zero comp
   } };
   data.by_agent = [{ agent: 'Muse', board_updates_today: 2, surfaces: 'Dashboard', status: 'Observed' },
                    { agent: 'Dots', board_updates_today: 0, surfaces: 'No new action observed', status: 'Not observed' }];
-  const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   vm.runInNewContext(code, { document, fetch: async () => ({ ok: true, json: async () => data }), Date, URLSearchParams });
   await new Promise(resolve => setImmediate(resolve));
   assert.match(html, /id="team-activity"/);
@@ -61,7 +67,6 @@ test('shows recorded app totals and their source measurement time', async () => 
     if (!elements.has(id)) elements.set(id, { innerHTML: '', textContent: '', style: {} });
     return elements.get(id);
   } };
-  const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   vm.runInNewContext(code, { document, fetch: async () => ({ ok: true, json: async () => data }), Date, URLSearchParams });
   await new Promise(resolve => setImmediate(resolve));
   const rendered = elements.get('apps').innerHTML;
@@ -103,7 +108,6 @@ test('shows App Store daily analytics, coverage, and missing download rows as un
     if (!elements.has(id)) elements.set(id, { innerHTML: '', textContent: '', style: {} });
     return elements.get(id);
   } };
-  const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   vm.runInNewContext(code, { document, fetch: async () => ({ ok: true, json: async () => fixture }), Date, Intl, URLSearchParams });
   await new Promise(resolve => setImmediate(resolve));
   const rendered = elements.get('asc-analytics').innerHTML;
@@ -234,7 +238,6 @@ test('shows Capafy account observations with their collection time', async () =>
     ],
     impressions: [{ name: 'search', count: 12384 }]
   } } };
-  const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   vm.runInNewContext(code, { document, fetch: async url => ({ ok: true, json: async () => url.startsWith('capafy.json') ? capafy : data }), Date, URLSearchParams });
   await new Promise(resolve => setImmediate(resolve));
   assert.ok(elements.has('capafy-activity'), 'Capafy observation is rendered');
@@ -293,7 +296,6 @@ test('shows Capafy Developer Overview beside the separate traffic feed and prese
       } },
     },
   };
-  const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   vm.runInNewContext(code, {
     document,
     fetch: async url => ({ ok: true, json: async () => url.startsWith('capafy.json') ? capafy : data }),
@@ -335,7 +337,6 @@ test('reports unavailable Capafy data rather than hiding the section', async () 
     if (!elements.has(id)) elements.set(id, { innerHTML: '', textContent: '', style: {} });
     return elements.get(id);
   } };
-  const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   vm.runInNewContext(code, { document, fetch: async url => {
     if (url.startsWith('capafy.json')) throw new Error('offline');
     return { ok: true, json: async () => data };
@@ -367,7 +368,6 @@ test('renders platform and ASC summaries as labelled mobile cards with fresh sou
     if (!elements.has(id)) elements.set(id, { innerHTML: '', textContent: '', style: {} });
     return elements.get(id);
   } };
-  const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   vm.runInNewContext(code, { document, fetch: async url => {
     if (url.startsWith('capafy.json')) throw new Error('not needed for this test');
     return { ok: true, json: async () => fixture };
@@ -394,7 +394,6 @@ test('renders platform and ASC summaries as labelled mobile cards with fresh sou
 test('monthly revenue label follows the dashboard month in every viewer timezone', async () => {
   const previousTimezone = process.env.TZ;
   const monthData = { ...data, month: '2026-11' };
-  const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
   try {
     for (const timezone of ['America/Los_Angeles', 'Asia/Tokyo', 'UTC']) {
@@ -481,7 +480,6 @@ test('renders the timestamped business and loop snapshot without converting miss
   fixture.metric_gaps = [{ item: 'LINE contacts', why: 'personal private track' }];
 
   const urls = [];
-  const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   const render = async snapshot => {
     const elements = new Map();
     const document = { getElementById(id) {
@@ -546,7 +544,6 @@ test('refreshes all four Open feeds in place every fifteen minutes', async () =>
   const fetchCounts = new Map();
   const intervals = [];
   let reloads = 0;
-  const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   vm.runInNewContext(code, {
     document,
     fetch: async url => {
@@ -583,7 +580,6 @@ test('reveals team activity after a later snapshot adds activity rows', async ()
     return elements.get(id);
   } };
   const intervals = [];
-  const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   vm.runInNewContext(code, {
     document,
     fetch: async url => {
@@ -610,7 +606,6 @@ test('shows the portfolio section as unavailable when its snapshot fetch fails',
     if (!elements.has(id)) elements.set(id, { innerHTML: '', textContent: '', style: {} });
     return elements.get(id);
   } };
-  const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   vm.runInNewContext(code, {
     document,
     fetch: async url => String(url).includes('metrics.json')
@@ -662,7 +657,6 @@ test('renders RevenueCat source time and keeps an unreadable project unknown', a
     if (!elements.has(id)) elements.set(id, { innerHTML: '', textContent: '', style: {} });
     return elements.get(id);
   } };
-  const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   vm.runInNewContext(code, {
     document,
     fetch: async url => {

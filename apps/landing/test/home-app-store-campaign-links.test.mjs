@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { runInNewContext } from 'node:vm';
+import ts from 'typescript';
+import * as jsxRuntime from 'react/jsx-runtime';
 import { withIncomingCampaign, withLocaleCampaignQuery } from '../lib/affirmation-campaign.mjs';
 
 // Source-contract checks for the homepage CTA. No browser, install, or App Store
@@ -68,23 +70,47 @@ test('homepage App Store link reads the incoming ct client-side', () => {
   assert.match(homeLinks, /withLocaleCampaignQuery\(\s*to\s*,\s*incomingCt\s*\)/);
 });
 
-test('ManagerHome delegates both App Store CTAs to the client component', () => {
-  const hardcoded = managerHome.match(/href="https:\/\/apps\.apple\.com[^"]*"/g) || [];
-  assert.deepEqual(hardcoded, [], 'no App Store href may bypass the ct pass-through');
-  const ctas = [...managerHome.matchAll(/<HomeAppStoreCta\b[^>]*locale="(en|ja)"/g)].map(
-    (match) => match[1],
-  );
-  assert.deepEqual(ctas.sort(), ['en', 'ja']);
-});
+// Render the shared component for each locale. The old source regex expected
+// separate literal EN and JA branches and missed locale={locale} / to={other}.
+function campaignProps(locale) {
+  const links = { HomeAppStoreCta() {}, HomeLocaleLink() {} };
+  const { outputText } = ts.transpileModule(managerHome, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX,
+      target: ts.ScriptTarget.ES2022 },
+  });
+  const exports = {};
+  const imports = new Map([
+    ['react/jsx-runtime', jsxRuntime], ['./HomeCampaignLinks', links],
+    ['./manager-home.css', {}], ['./OntologyLive', {default() {}}],
+  ]);
+  runInNewContext(outputText, { exports, require(name) {
+    assert.ok(imports.has(name), 'unexpected ManagerHome import ' + name);
+    return imports.get(name);
+  } });
+  const ctas = [], targets = [];
+  function visit(node) {
+    if (Array.isArray(node)) return node.forEach(visit);
+    if (!node?.props) return;
+    if (node.type === links.HomeAppStoreCta) ctas.push(node.props.locale);
+    if (node.type === links.HomeLocaleLink) targets.push(node.props.to);
+    if (node.type === 'a') {
+      assert.doesNotMatch(node.props.href ?? '', /^https?:\/\/apps\.apple\.com|^\/(en|ja)(?:[?#/]|$)/,
+        'no direct store or locale links may bypass the campaign component');
+    }
+    visit(node.props.children);
+  }
+  visit(exports.default({locale}));
+  return {ctas, targets};
+}
 
-test('ManagerHome locale switch keeps incoming ct on /en and /ja', () => {
-  const targets = [...managerHome.matchAll(/<HomeLocaleLink\b[^>]*to="(\/en|\/ja)"/g)].map(
-    (match) => match[1],
-  );
-  assert.deepEqual(targets.sort(), ['/en', '/ja']);
-  const bareLocaleLinks = managerHome.match(/href="\/(en|ja)"/g) || [];
-  assert.deepEqual(bareLocaleLinks, [], 'locale links must not drop the query string');
-});
+for (const locale of ['en', 'ja']) {
+  test(locale + ' ManagerHome sends both store links and both language links through campaign components', () => {
+    const {ctas, targets} = campaignProps(locale);
+    const other = locale === 'en' ? '/ja' : '/en';
+    assert.deepEqual(ctas, [locale, locale]);
+    assert.deepEqual(targets, [other, other]);
+  });
+}
 
 test('incoming ct overrides the homepage campaign while preserving pt and mt', () => {
   const EN = storeUrl('EN').href;
