@@ -34,6 +34,21 @@ function groups(en: boolean): Group[] {
           tagline: en ? 'iOS · the first Anicca · App Store' : 'iOS · 最初のアニッチャ · App Store',
           href: '/affirmation-app',
         },
+        {
+          name: en ? 'Anicca agents on Capafy' : 'Capafy のアニッチャ・エージェント',
+          tagline: en
+            ? 'ready-to-use AI agents · start free with Free Clip Map (US$0.00)'
+            : 'すぐ使えるAIエージェント · Free Clip Map（US$0.00）から無料で開始',
+          href: 'https://capafy.ai/agent/7095835081',
+          external: true,
+        },
+        {
+          name: en ? 'All products & prices' : '全プロダクトと価格',
+          tagline: en
+            ? 'apps, agents, ebooks and the AI monk database bundle in one list'
+            : 'アプリ・エージェント・電子書籍・AIモンクデータベースを一覧で',
+          href: '/products/',
+        },
       ],
     },
     {
@@ -43,7 +58,7 @@ function groups(en: boolean): Group[] {
       items: [
         {
           name: 'PDF Insight',
-          tagline: en ? 'chat with your PDFs · $19/mo' : 'PDF と対話 · 月 $19',
+          tagline: en ? 'chat with your PDFs · $15/mo billed yearly' : 'PDF と対話 · 年払いで月 $15',
           href: 'https://clear-pdf-converter.com',
           external: true,
         },
