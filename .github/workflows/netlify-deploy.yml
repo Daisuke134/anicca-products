@@ -289,6 +289,56 @@ jobs:
             ./scripts/netlify-cli/node_modules/.bin/netlify deploy --site "$NETLIFY_SITE_ID" --auth "$NETLIFY_AUTH_TOKEN" --dir=out --functions=netlify/functions --no-build --message "Deploy from GHA preview - $GHA_SHA"
           fi
 
+      # Publish gate (2026-12-14 revenue loop, measured): a locked published
+      # deploy froze aniccaai.com at the 2026-12-13 03:37 JST /open snapshot
+      # while every main deploy reported success on its unique URL only.
+      # Revenue-ladder pages merged 2026-12-14 (PR #1107-#1111) never went
+      # live. Unlock any locked deploy, publish the newest ready deploy,
+      # and fail loudly if the live /open snapshot is not this build's.
+      - name: Publish newest deploy + verify live (prod only)
+        if: github.ref == 'refs/heads/main'
+        working-directory: apps/landing
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYEOF'
+          import json, os, time, urllib.request
+          T = os.environ["NETLIFY_AUTH_TOKEN"]; S = os.environ["NETLIFY_SITE_ID"]
+          API = "https://api.netlify.com/api/v1"
+          def req(m, path):
+              r = urllib.request.Request(API + path, method=m, headers={"Authorization": "Bearer " + T})
+              with urllib.request.urlopen(r, timeout=30) as x:
+                  return x.status, json.loads(x.read() or b"null")
+          _, deploys = req("GET", f"/sites/{S}/deploys?per_page=20")
+          for d in deploys:
+              if d.get("locked"):
+                  print("unlocking locked deploy", d["id"], d.get("published_at"))
+                  print("unlock ->", req("POST", f"/deploys/{d['id']}/unlock")[0])
+          ready = [d for d in deploys if d.get("state") == "ready"]
+          assert ready, "no ready deploy to publish"
+          newest = ready[0]
+          print("newest ready deploy", newest["id"], "published_at", newest.get("published_at"))
+          if not newest.get("published_at"):
+              print("restore/publish ->", req("POST", f"/sites/{S}/deploys/{newest['id']}/restore")[0])
+          want = json.load(open("out/open/data.json"))["updated_at"]
+          print("this build /open updated_at:", want)
+          for i in range(12):
+              time.sleep(15)
+              try:
+                  r = urllib.request.Request("https://aniccaai.com/open/data.json", headers={"Cache-Control": "no-cache"})
+                  live = json.loads(urllib.request.urlopen(r, timeout=20).read())["updated_at"]
+              except Exception as e:
+                  live = f"fetch-error {e}"
+              print(f"live check {i+1}: {live}")
+              if live == want:
+                  print("PUBLISH VERIFIED: aniccaai.com serves this build")
+                  break
+          else:
+              raise SystemExit("PUBLISH FAILED: aniccaai.com does not serve this build (deploy lock/freeze)")
+          PYEOF
+
       # C5/C6 (VCSDD life-manager-cost-connect-reliability): post-deploy money-path smoke + auto-rollback.
       # On main, after publishing prod, assert the live site is up AND the /lm bundle's Stripe link still
       # equals the known-good $29/mo registry link. On FAIL, restore the previous good deploy and fail the
