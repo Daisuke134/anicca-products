@@ -108,6 +108,12 @@ jobs:
           DASHBOARD_SNAPSHOT_URL: http://127.0.0.1:9
 
       # Approved marketing source lives only in the canonical Life Manager repository.
+      - name: Check published article bodies, illustrations and Open snapshots
+        working-directory: apps/landing
+        run: |
+          node --test scripts/research-parity.test.mjs
+          node scripts/research-parity.mjs
+
       - name: Apply canonical marketing overlay (immutable revision)
         working-directory: apps/landing
         env:
