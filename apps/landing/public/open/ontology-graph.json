@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-14 11:05 JST",
- "updated_at_iso": "2026-12-14T11:05:19.420976+09:00",
+ "updated_at": "2026-12-14 12:04 JST",
+ "updated_at_iso": "2026-12-14T12:04:31.432598+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "source": "anicca-ops team/ontology/latest.json (build_ontology.py)",
  "ontology_built_at": "2026-12-14T09:05+09:00",
