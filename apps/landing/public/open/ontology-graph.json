@@ -1,21 +1,21 @@
 {
- "updated_at": "2026-12-14 21:03 JST",
- "updated_at_iso": "2026-12-14T21:03:38.050942+09:00",
+ "updated_at": "2026-12-14 22:06 JST",
+ "updated_at_iso": "2026-12-14T22:06:44.937196+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "source": "anicca-ops team/ontology/latest.json (build_ontology.py)",
- "ontology_built_at": "2026-12-14T09:05+09:00",
+ "ontology_built_at": "2026-12-14T21:18+09:00",
  "totals": {
-  "objects": 1040,
-  "links": 2161,
+  "objects": 1044,
+  "links": 2163,
   "objects_by_type": {
    "Agent": 15,
    "Being": 4,
    "Blocker": 61,
    "Channel": 78,
    "Company": 1,
-   "MetricObservation": 240,
+   "MetricObservation": 242,
    "Modality": 2,
-   "Platform": 62,
+   "Platform": 64,
    "Product": 13,
    "Response": 259,
    "RevenueStream": 23,
@@ -25,7 +25,7 @@
   "links_by_type": {
    "OWNS": 13,
    "BLOCKED_BY": 236,
-   "MEASURED_BY": 240,
+   "MEASURED_BY": 242,
    "DISTRIBUTES_ON": 55,
    "OPERATED_BY": 96,
    "MONETIZES_VIA": 27,
@@ -37,7 +37,7 @@
    "OBSERVED_ON": 259
   },
   "observations_by_freshness": {
-   "fresh": 135,
+   "fresh": 137,
    "disconnected": 94,
    "stale": 11
   },
@@ -867,6 +867,13 @@
    "detail": "browser_only"
   },
   {
+   "id": "platform:giggrabbers",
+   "type": "Platform",
+   "name": "Giggrabbers",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
    "id": "platform:gmail",
    "type": "Platform",
    "name": "Gmail",
@@ -1031,6 +1038,13 @@
    "id": "platform:slack",
    "type": "Platform",
    "name": "Slack",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:soyfreelancer",
+   "type": "Platform",
+   "name": "SoyFreelancer",
    "status": "stale",
    "detail": "browser_only"
   },
@@ -1499,11 +1513,11 @@
   {
    "id": "hub:MetricObservation",
    "type": "MetricObservation",
-   "name": "MetricObservation ×240",
+   "name": "MetricObservation ×242",
    "status": "hub",
-   "count": 240,
+   "count": 242,
    "breakdown": {
-    "fresh": 135,
+    "fresh": 137,
     "disconnected": 94,
     "stale": 11
    }
@@ -2679,6 +2693,12 @@
    "count": 1
   },
   {
+   "from": "platform:giggrabbers",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
    "from": "platform:guru",
    "to": "agent:fucker",
    "type": "OPERATED_BY",
@@ -2790,6 +2810,12 @@
    "from": "platform:skima",
    "to": "agent:dr-eggbot",
    "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:soyfreelancer",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
    "count": 1
   },
   {
@@ -4337,6 +4363,18 @@
    "fresh_rate": null
   },
   {
+   "id": "platform:giggrabbers",
+   "name": "Giggrabbers",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
    "id": "platform:gmail",
    "name": "Gmail",
    "kind": "email",
@@ -4390,6 +4428,18 @@
    "kind": "messaging",
    "connection_status": "browser_only",
    "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:soyfreelancer",
+   "name": "SoyFreelancer",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
    "observations": 0,
    "fresh": 0,
    "stale": 0,
