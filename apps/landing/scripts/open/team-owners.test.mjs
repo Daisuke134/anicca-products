@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,10 +18,12 @@ const REQUIRED_GROK = [
 ];
 const REQUIRED_LEGACY = ['Codex CLI (Mac mini)', 'Muse VM', 'Reason Dots'];
 
-test('live owners board keeps 16 owners, 92 loops, and unknown current tasks', () => {
+test('live owners board keeps 16 owners, 85 distinct loops, and unknown current tasks', () => {
   const data = JSON.parse(readFileSync(teamJsonPath, 'utf8'));
   assert.equal(data.owners.length, 16);
-  assert.equal(data.loops.length, 92);
+  assert.equal(data.loops.length, 85);
+  assert.equal(new Set(data.loops.map(row => row.loop)).size, 85);
+  assert.ok(data.loops.every(row => row.loop && row.owner && row.schedule && Array.isArray(row.times)));
   const names = data.owners.map(owner => owner.owner);
   assert.ok(names.includes('X Operator'));
   assert.equal(names.filter(name => name === 'X Operator').length, 1);
@@ -77,7 +80,10 @@ test('team page distinguishes schedule from observed work and renders owners', a
       return elements.get(id);
     },
   };
-  const code = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .map(match => match[1]).filter(source => source.includes('d.owners'));
+  assert.equal(scripts.length, 1, 'expected one team owners renderer');
+  const [code] = scripts;
   vm.runInNewContext(code, {
     document,
     fetch: async () => ({ ok: true, json: async () => data }),
@@ -93,8 +99,10 @@ test('team page distinguishes schedule from observed work and renders owners', a
   assert.doesNotMatch(rendered, /invented/);
 });
 
-test('builder keeps unrelated loops/accounts and refuses invented current tasks', () => {
-  const tmp = path.resolve(here, 'fixtures/team-owners-out.json');
+test('builder keeps unrelated loops/accounts and refuses invented current tasks', t => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'team-owners-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const tmp = path.join(dir, 'team-owners-out.json');
   // Seed with loops so merge preserves them
   const seed = {
     built_at: 'seed',
@@ -103,7 +111,6 @@ test('builder keeps unrelated loops/accounts and refuses invented current tasks'
     accounts: [{ platform: 'X', account: '@diceai0', poster: '参謀', followers: 1, followers_7d: 0, posts_7d: 0, views_7d: 0, er_7d: 0, avg_views_last5: '未取得', last_post: 'unknown', winner: '未取得' }],
     seo: ['seed seo'],
   };
-  mkdirSync(path.dirname(tmp), { recursive: true });
   writeFileSync(tmp, JSON.stringify(seed));
   const teamRoot = process.env.TEAM_ROOT || '/workspace/team';
   const run = spawnSync('python3', [builderPath, teamRoot, tmp], { encoding: 'utf8' });
