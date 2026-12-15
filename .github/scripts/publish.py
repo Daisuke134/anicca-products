@@ -59,7 +59,10 @@ class Site:
             and valid_id(deploy.get("id"))
             and deploy.get("state") == "ready"
             and deploy.get("published_at")
-            and deploy.get("locked") is False,
+            # The live site and deploy endpoints both serialize unlocked as null.
+            # Never accept an omitted key, a truthy lock or a coercible value.
+            and "locked" in deploy
+            and (deploy["locked"] is None or deploy["locked"] is False),
             "Cannot verify an unlocked production deploy",
         )
         return deploy["id"]

@@ -126,3 +126,17 @@ class Ownership(unittest.TestCase):
                 b'{"updated_at":"now"}'
             )
             self.assertFalse(p.verify(client, NEW, "now"))
+
+    def test_netlify_serializes_unlocked_production_as_null(self):
+        self.client.api.return_value["published_deploy"]["locked"] = None
+        self.assertEqual(self.client.current(), OLD)
+
+    def test_missing_or_nonboolean_lock_does_not_authorize_publish(self):
+        current = self.client.api.return_value["published_deploy"]
+        current.pop("locked")
+        with self.assertRaises(RuntimeError):
+            self.client.current()
+        for invalid in (0, "false", [], {}):
+            current["locked"] = invalid
+            with self.assertRaises(RuntimeError):
+                self.client.current()
