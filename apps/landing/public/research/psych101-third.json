@@ -1,0 +1,62 @@
+{
+  "study": "Psych-101 sample 3",
+  "source": "https://huggingface.co/datasets/marcelbinz/Psych-101",
+  "dataset_split_sha256": "594cd5b103bb0ee902e73d96086c3eef36c7d9a07f3da329489c644f21280ee6",
+  "max_prior_choices": 24,
+  "manager": "Manager v2 cand1",
+  "base": "Qwen3 4B Q4",
+  "balanced_selection": "First 50 records per study within the same sample",
+  "routed": "Use the transition rule when predictions disagree under reversed symbols",
+  "all": {
+    "n": 500,
+    "manager": 219,
+    "base": 226,
+    "manager_changed": 245,
+    "base_changed": 96,
+    "manager_routed": 248,
+    "base_routed": 235,
+    "repeat": 221,
+    "mode": 288,
+    "transition": 271,
+    "outside": 22
+  },
+  "balanced": {
+    "n": 100,
+    "manager": 44,
+    "base": 46,
+    "manager_changed": 48,
+    "base_changed": 20,
+    "manager_routed": 54,
+    "base_routed": 47,
+    "repeat": 52,
+    "mode": 60,
+    "transition": 57,
+    "outside": 4
+  },
+  "bahrami2020": {
+    "n": 109,
+    "manager": 62,
+    "base": 61,
+    "manager_changed": 34,
+    "base_changed": 25,
+    "manager_routed": 77,
+    "base_routed": 67,
+    "repeat": 88,
+    "mode": 85,
+    "transition": 91,
+    "outside": 3
+  },
+  "wulff2018": {
+    "n": 391,
+    "manager": 157,
+    "base": 165,
+    "manager_changed": 211,
+    "base_changed": 71,
+    "manager_routed": 171,
+    "base_routed": 168,
+    "repeat": 133,
+    "mode": 203,
+    "transition": 180,
+    "outside": 19
+  }
+}

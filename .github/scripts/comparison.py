@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[2] / 'apps/landing'
 PUBLIC = ROOT / 'public/research'
 EMAIL = PUBLIC / 'model-comparison.json'
 PERSONAL = PUBLIC / 'psych101-second.json'
+THIRD = PUBLIC / 'psych101-third.json'
 STUDY = ROOT / 'app/research/model-comparison/wvs.json'
 COUNTRIES = {row['id']:row for row in json.loads(STUDY.read_bytes())['countries']}
 
@@ -21,6 +22,17 @@ def expected(lang):
     labels.update({k:study[k] for k in ('candidate','reference')})
     personal = [f'{labels[k]}{v}/{n}{v/n:.1%}' for k,v in study['hits'].items()]
     personal += [f'{labels[k]}{v/n:.1%}{v}/{n}' for k,v in study['changed'].items()]
+    personal.append('第2標本ではManagerが16件多く正解し、第3標本ではQwenが7件多く正解しました。'
+                    if lang == 'ja' else 'Manager got 16 more predictions right in Sample 2. Qwen got 7 more right in Sample 3.')
+    third = json.loads(THIRD.read_bytes())
+    names = dict(zip(['transition','repeat','mode'],rules))
+    names.update(manager=study['candidate'], base=study['reference'],
+                 manager_routed='Manager＋遷移規則' if lang=='ja' else 'Manager + fallback',
+                 base_routed='Qwen＋遷移規則' if lang=='ja' else 'Qwen + fallback')
+    def cell(row, key):
+        return f"{row[key]/row['n']:.1%}{row[key]}/{row['n']}"
+    replication = [name + cell(third['all'],key) + cell(third['balanced'],key)
+                   for key,name in names.items()]
     email = []
     for row in json.loads(EMAIL.read_bytes())['results']:
         name = row['model']
@@ -28,6 +40,7 @@ def expected(lang):
             name = '無作為の一例' if lang == 'ja' else 'One random draw'
         email.append(f"{name}{row['score']:.1%}")
     sections = {'personal':personal, 'email':email, 'opinion':['世界価値観調査' if lang=='ja' else 'World Values Survey']}
+    sections['personal-third'] = replication
     for key,country in COUNTRIES.items():
         sections[key] = [country[lang]] + [
             f"{r['rank']}{r['name']}{r['v']:.4f}" for r in country['rows']]
@@ -97,7 +110,7 @@ def fetch(name):
 
 
 if __name__ == '__main__':
-    for path in (PERSONAL, EMAIL):
+    for path in (PERSONAL, THIRD, EMAIL):
         check_data(path,fetch(path.name))
     for lang, suffix in [('en',''),('ja','/ja')]:
         check_page(fetch('model-comparison'+suffix).decode(),lang)
