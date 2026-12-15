@@ -29,6 +29,11 @@ jobs:
           node-version: '20'
           cache: npm
           cache-dependency-path: apps/landing/package-lock.json
+      - name: Check comparison inputs and readback contracts before building
+        working-directory: .
+        run: |
+          node --test apps/landing/app/research/model-comparison/*.test.mjs
+          python3 -B -m unittest discover -s .github/scripts -p test_comparison.py
       # Next.js incremental build cache: `next build` reuses compiled pages
       # for unchanged source, cutting the build step (measured 154s cold on
       # run 44010899199) on repeat PR builds. Keyed on lockfile + source so
