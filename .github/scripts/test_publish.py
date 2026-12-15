@@ -1,0 +1,128 @@
+import unittest
+from unittest.mock import Mock, patch
+import publish as p
+
+OLD, NEW, OTHER = "d1", "d2", "d3"
+
+
+def row(key):
+    return dict(id=key, site_id="site", state="ready", locked=False, published_at="now")
+
+
+class Ownership(unittest.TestCase):
+    def setUp(self):
+        self.client = p.Site("site", "test")
+        self.client.api = Mock()
+        self.client.api.return_value = {"id": "site", "published_deploy": row(OLD)}
+
+    def test_reject_stale_job(self):
+        with patch.object(
+            p.subprocess, "check_output", return_value="b" * 40 + "\trefs/heads/main\n"
+        ):
+            with self.assertRaises(RuntimeError):
+                p.require_head("a" * 40)
+
+    def test_missing_wrong_or_locked(self):
+        for data in [
+            {},
+            dict(site_id="foreign"),
+            dict(locked=True),
+            dict(state="error"),
+            dict(published_at=None),
+        ]:
+            self.client.api.return_value["published_deploy"] = (
+                (row(OLD) | data) if data else {}
+            )
+            with self.assertRaises(RuntimeError):
+                self.client.current()
+
+    def test_reject_preview_or_bad_receipt(self):
+        for doc in [
+            {},
+            {"deploy_id": NEW, "site_id": "other"},
+            {"site_id": "site", "deploy_id": "../foo"},
+            {"site_id": "site", "deploy_id": NEW},
+            {"site_id": "site", "deploy_id": OLD},
+        ]:
+            with self.assertRaises(RuntimeError):
+                self.client.receipt(doc, OLD)
+
+    def test_rollback_only_owned(self):
+        for observed in [OTHER, OLD]:
+            self.client.current = Mock(return_value=observed)
+            with self.assertRaises(RuntimeError):
+                self.client.rollback(NEW, OLD)
+            self.client.api.assert_not_called()
+
+    def test_confirm_restore(self):
+        self.client.current = Mock(side_effect=[NEW, OLD])
+        self.client.rollback(NEW, OLD)
+        self.client.api.assert_called_once_with(
+            "POST", "/sites/site/deploys/d1/restore"
+        )
+
+    def test_restore_missing_or_same(self):
+        for previous in [None, NEW]:
+            with self.assertRaises(RuntimeError):
+                self.client.rollback(NEW, previous)
+        self.client.api.assert_not_called()
+
+    def test_no_upload_if_superseded_during_smoke(self):
+        with (
+            patch.object(p, "require_head", side_effect=[None, RuntimeError]),
+            patch.object(p, "smoke", return_value=True),
+            patch.object(p, "upload") as upload,
+        ):
+            with self.assertRaises(RuntimeError):
+                p.release(self.client, "x", "now")
+            upload.assert_not_called()
+
+    @patch.object(p.time, "sleep", return_value=None)
+    def test_healthy_and_failed(self, _sleep):
+        for healthy, pre_good in [(True, True), (False, True), (False, False)]:
+            with self.subTest(healthy=healthy, pre_good=pre_good):
+                client = Mock()
+                client.current.return_value = OLD
+                client.receipt.return_value = NEW
+                with (
+                    patch.object(p, "require_head"),
+                    patch.object(p, "smoke", return_value=pre_good),
+                    patch.object(p, "upload"),
+                    patch.object(p, "verify", return_value=healthy),
+                ):
+                    if healthy:
+                        p.release(client, "x", "now")
+                    else:
+                        with self.assertRaises(RuntimeError):
+                            p.release(client, "x", "now")
+                if healthy or not pre_good:
+                    client.rollback.assert_not_called()
+                else:
+                    client.rollback.assert_called_once_with(NEW, OLD)
+
+    def test_equal_snapshot_on_preview_does_not_pass(self):
+        client = Mock()
+        client.current.return_value = OTHER
+        with (
+            patch.object(p.time, "sleep"),
+            patch.object(p.urllib.request, "urlopen") as fetch,
+        ):
+            self.assertFalse(p.verify(client, NEW, "now"))
+            fetch.assert_not_called()
+
+    def test_production_cli_receipt(self):
+        doc = dict(site_id="site", deploy_id=NEW, url="https://aniccaai.com")
+        self.assertEqual(self.client.receipt(doc, OLD), NEW)
+
+    def test_must_recheck_after_smoke(self):
+        client = Mock()
+        client.current.side_effect = [NEW, OTHER, OTHER, OTHER]
+        with (
+            patch.object(p.time, "sleep"),
+            patch.object(p.urllib.request, "urlopen") as fetch,
+            patch.object(p, "smoke", return_value=True),
+        ):
+            fetch.return_value.__enter__.return_value.read.return_value = (
+                b'{"updated_at":"now"}'
+            )
+            self.assertFalse(p.verify(client, NEW, "now"))
