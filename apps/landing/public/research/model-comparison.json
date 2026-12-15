@@ -1,14 +1,119 @@
 {
   "schema": "model-comparison/v1",
-  "status": "pending",
-  "updated_at": "2026-12-07T18:00:00+09:00",
-  "title": { "en": "Model comparison benchmark", "ja": "モデル比較ベンチマーク" },
-  "question": { "en": "Which models do best on the same tasks, under the same prompts?", "ja": "同じ課題・同じプロンプトで、どのモデルが最も良い結果を出すか。" },
-  "method": { "en": "", "ja": "" },
-  "metric": { "en": "", "ja": "" },
-  "models": [],
-  "results": [],
+  "status": "published",
+  "updated_at": "2026-12-15T20:00:00+09:00",
+  "title": {
+    "en": "Who should get the email?",
+    "ja": "誰にメールを送るか"
+  },
+  "question": {
+    "en": "Given the same sending limit, which policy leads to more visits within two weeks?",
+    "ja": "同じ件数のメールを送るなら、どの選び方で2週間以内の訪問が増えるでしょうか。"
+  },
+  "method": {
+    "en": "We replayed 128 records from the 2008 Hillstrom email experiment, using the women’s email and no-email groups. Each model saw seven purchase-history features in four prompt formats. We averaged its preference for sending and selected the highest scores.",
+    "ja": "Hillstromの2008年の無作為化実験から、女性向け商品メールの送信群と未送信群の128件を使いました。各モデルに購買履歴の7項目を4通りの質問で示し、送信を選ぶ確率の平均が高い順に選びました。"
+  },
+  "metric": {
+    "en": "Estimated visit rate across all 128 records, including those skipped. Each visit counts twice when the policy matches the original assignment, and zero otherwise. This is inverse probability weighting (IPW).",
+    "ja": "見送りを含む128件全体の推定訪問率です。実験時の割付と方針が一致した行の訪問を2倍し、128で割ります。これを逆確率重み付け（IPW）と呼びます。"
+  },
+  "primary": 64,
+  "models": [
+    "Manager v2 cand1",
+    "Qwen3 4B Q4",
+    "T-learner",
+    "Random"
+  ],
+  "results": [
+    {
+      "model": "Manager v2 cand1",
+      "n": 128,
+      "score": 0.15625
+    },
+    {
+      "model": "Qwen3 4B Q4",
+      "n": 128,
+      "score": 0.203125
+    },
+    {
+      "model": "T-learner",
+      "n": 128,
+      "score": 0.171875
+    },
+    {
+      "model": "Random",
+      "n": 128,
+      "score": 0.171875
+    }
+  ],
   "figures": [],
-  "caveats": { "en": [], "ja": [] },
-  "source_url": ""
+  "quotas": [
+    {
+      "k": 32,
+      "visits": [
+        6,
+        12,
+        7,
+        9
+      ],
+      "shared": 15,
+      "nonzero": 6,
+      "interval": [
+        -0.1719,
+        -0.0312
+      ]
+    },
+    {
+      "k": 64,
+      "visits": [
+        10,
+        13,
+        11,
+        11
+      ],
+      "shared": 53,
+      "nonzero": 3,
+      "interval": [
+        -0.1094,
+        0.0
+      ]
+    },
+    {
+      "k": 96,
+      "visits": [
+        8,
+        9,
+        9,
+        10
+      ],
+      "shared": 89,
+      "nonzero": 1,
+      "interval": [
+        -0.0469,
+        0.0
+      ]
+    }
+  ],
+  "format": [
+    {
+      "changes": 17,
+      "first": 101,
+      "second": 84
+    },
+    {
+      "changes": 0,
+      "first": 128,
+      "second": 128
+    }
+  ],
+  "caveats": {
+    "en": [
+      "This is an exploratory replay. No emails were sent. The study measures visits and provides no evidence of relief from distress or clinging."
+    ],
+    "ja": [
+      "過去の記録を使った探索的な比較です。新たなメールは送っていません。測ったのは訪問で、苦しさや執着の軽減は検証していません。"
+    ]
+  },
+  "source_url": "https://github.com/Daisuke134/anicca/blob/68d28bc0e6e5d210d6817112ecd82a72c1a8a4d7/models/manager/v0/DATA_CARD.md"
 }
