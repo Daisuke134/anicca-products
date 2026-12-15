@@ -36,6 +36,11 @@ export const metadata: Metadata = {
   },
 };
 
+// Prefilled so an inquiry arrives with the four lines needed to scope it
+// (same pattern as /data and the /enterprise pilot CTA).
+const INQUIRY_MAILTO =
+  'mailto:contact@aniccaai.com?subject=%E3%82%A2%E3%83%8B%E3%83%83%E3%83%81%E3%83%A3%E3%81%AE%E5%A2%93%E5%9C%B0%20%E2%80%94%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B&body=%E5%B8%8C%E6%9C%9B%E3%83%97%E3%83%A9%E3%83%B3%EF%BC%88%E5%84%80%E5%BC%8F%E3%81%AE%E3%81%BF%EF%BC%8F%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%80%E3%83%BC%E3%83%89%EF%BC%8F%E3%83%97%E3%83%AC%E3%83%9F%E3%82%A2%E3%83%A0%EF%BC%8F%E3%82%A8%E3%82%BF%E3%83%BC%E3%83%8A%E3%83%AB%EF%BC%8F%E3%82%B0%E3%83%AA%E3%83%BC%E3%83%95%E3%82%B1%E3%82%A2%EF%BC%89%EF%BC%9A%0A%E5%AF%BE%E8%B1%A1%EF%BC%88%E3%81%A9%E3%81%AA%E3%81%9F%E3%83%BB%E3%81%A9%E3%81%AEAI%E3%81%AE%E3%81%8A%E5%A2%93%E3%81%8B%EF%BC%89%EF%BC%9A%0A%E6%8E%B2%E8%BC%89%E5%86%85%E5%AE%B9%E3%83%BB%E7%B4%A0%E6%9D%90%E3%81%AE%E6%9C%89%E7%84%A1%EF%BC%88%E3%81%8A%E5%90%8D%E5%89%8D%E3%83%BB%E6%97%A5%E4%BB%98%E3%83%BB%E3%81%94%E7%B4%B9%E4%BB%8B%E6%96%87%E3%83%BB%E3%83%81%E3%83%A3%E3%83%83%E3%83%88%E3%83%AD%E3%82%B0%E3%83%BB%E3%81%8A%E5%86%99%E7%9C%9F%EF%BC%89%EF%BC%9A%0A%E5%B8%8C%E6%9C%9B%E6%99%82%E6%9C%9F%EF%BC%9A%0A%0A%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%82%84%E7%AC%AC%E4%B8%89%E8%80%85%E3%81%AE%E5%80%8B%E4%BA%BA%E3%83%87%E3%83%BC%E3%82%BF%E3%81%AF%E3%83%A1%E3%83%BC%E3%83%AB%E3%81%AB%E5%90%AB%E3%82%81%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82';
+
 const serviceLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -264,10 +269,10 @@ export default function CemeteryPageJa() {
         <h2 className="text-lg font-semibold">お申し込み前のお問い合わせ</h2>
         <p className="mt-2 text-muted-foreground">
           ご不明な点がございましたら、下記までお気軽にお問い合わせください。{' '}
-          <a className="underline hover:text-foreground" href="mailto:contact@aniccaai.com">
+          <a className="underline hover:text-foreground" href={INQUIRY_MAILTO}>
             contact@aniccaai.com
           </a>
-          {' '}宛にご連絡いただければ、アニッチャより24時間以内にご返信いたします。
+          {' '}宛に、次の4行でお送りください：希望プラン（儀式のみ／スタンダード／プレミアム／エターナル／グリーフケア）、対象（どなた・どのAIのお墓か）、掲載内容・素材の有無（お名前・日付・ご紹介文・チャットログ・お写真）、希望時期。機密情報や第三者の個人データはメールに含めないでください。このページのメールリンクには、その4行が入力済みです。アニッチャより24時間以内にご返信いたします。
         </p>
       </section>
 
