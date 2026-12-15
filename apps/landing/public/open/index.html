@@ -199,8 +199,49 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 .ofrow{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line2);padding:7px 0 2px}
 .ofl{color:var(--mut);font-size:12px}.ofv{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
 .ofn{font-size:11px;color:var(--faint);line-height:1.45;padding-bottom:3px}
-</style></head><body><div class="w">
+</style><link rel="stylesheet" href="/open/world.css"><link rel="stylesheet" href="/open/signals.css"></head><body><div class="w">
 <h1>Anicca Open Dashboard</h1>
+<section id="world" lang="en" aria-labelledby="w-title">
+  <div class="w-meta"><span data-en="Society simulation · Recorded run" data-ja="社会シミュレーション · 記録の再生">Society simulation · Recorded run</span><button id="w-lang">日本語</button></div>
+  <h2 id="w-title" data-en="What changes when friends reach out?" data-ja="ひと声で、どう変わる？">What changes when friends reach out?</h2>
+  <p class="w-sub" data-en="The same 36 simulated people, with the same connections. At step 3, one group gets a personal sleep message and an invitation from two friends to try a meditation app." data-ja="同じつながりを持つ仮想の36人。ステップ3で片方だけに、睡眠についての個別メッセージと友人2人からの瞑想アプリへの招待が届きます。">The same 36 simulated people, with the same connections. At step 3, one group gets a personal sleep message and an invitation from two friends to try a meditation app.</p>
+  <div id="w-scene">
+    <div class="w-duo">
+      <div id="w-control"><span data-en="No invitation" data-ja="招待なし">No invitation</span><svg aria-hidden="true" viewBox="-165 -165 330 330"></svg><output aria-live="off">–</output><small> / 36</small></div>
+      <div id="w-intervention"><span data-en="With invitation" data-ja="招待あり">With invitation</span><svg aria-hidden="true" viewBox="-165 -165 330 330"></svg><output aria-live="off">–</output><small> / 36</small></div>
+      <div class="w-diff"><strong id="w-delta">–</strong><span data-en="Difference" data-ja="人数差">Difference</span></div>
+    </div>
+    <div class="w-key"><span data-en="Lit dots have tried the app. Lines show friendships." data-ja="光る点はアプリを試した人。線は友人関係を表します。">Lit dots have tried the app. Lines show friendships.</span></div>
+    <div class="w-controls">
+      <button disabled id="w-play">Play</button>
+      <div class="w-time"><div><label for="w-time" id="w-when">Step</label><span id="w-event"></span></div><input id="w-time" type="range" min="0" max="5" step="1" value="0" disabled></div>
+    </div>
+  </div>
+  <p id="w-missing" role="status" hidden data-en="Replay unavailable. Check the original run below." data-ja="再生データを取得できません。下のリンクから記録を確認できます。"></p>
+  <div class="w-foot"><span><span id="w-date"></span> · typesafe/jev-1.14</span><span data-en="One synthetic trial. No human outcomes measured." data-ja="合成実験1回。実際の人への効果は未測定です。"></span><a href="/society-sim/" data-en="Inspect the run ↗" data-ja="実験の詳細 ↗">Inspect the run ↗</a></div>
+  <section id="w-observed" aria-labelledby="w-outcomes">
+    <h3 id="w-outcomes" data-en="Did the predictions hold up?" data-ja="予測を現実と比べられたか">Did the predictions hold up?</h3>
+    <div class="w-facts">
+      <div><b id="w-registered">—</b><span data-en="Preregistered" data-ja="事前登録">Preregistered</span></div>
+      <div><b id="w-surfaces">—</b><span data-en="Channels" data-ja="対象の接点">Channels</span></div>
+      <div><b id="w-resolved">—</b><span data-en="Matched outcomes" data-ja="実測と照合済み">Matched outcomes</span></div>
+    </div>
+    <p data-en="Only predictions paired with an observed outcome can be checked. These registrations used keyword rules." data-ja="結果と結び付けて初めて予測を検証できます。この登録分にはキーワードによる判定を使いました。"></p>
+    <div class="w-foot"><span id="w-last" role="status"></span><span data-en="Checks the registry every minute" data-ja="表示中は1分ごとに登録簿を確認"></span><a href="#transparency-band" data-en="See records ↓" data-ja="記録を見る ↓">See records ↓</a></div>
+  </section>
+  <div id="world-signals"></div>
+  <nav class="w-links" aria-label="Explore Anicca">
+    <a href="/#leaderboard" data-en="Individual behavior ↗" data-ja="個人の行動予測 ↗">Individual behavior ↗</a>
+    <a href="/#countries" data-en="Societies by country ↗" data-ja="国別の社会予測 ↗">Societies by country ↗</a>
+    <a href="/managerbench" data-en="Intervention benchmarks ↗" data-ja="介入の比較評価 ↗">Intervention benchmarks ↗</a>
+    <a href="#transparency-band" data-en="Predictions &amp; outcomes ↓" data-ja="予測と実測 ↓">Predictions &amp; outcomes ↓</a>
+    <a href="#ontology-band" data-en="How it connects ↓" data-ja="データのつながり ↓">How it connects ↓</a>
+    <a href="#card-team" data-en="Team activity ↓" data-ja="チームの活動 ↓">Team activity ↓</a>
+  </nav>
+</section>
+<script src="/open/signals.js"></script>
+<script type="module" src="/open/world.js"></script>
+
 
 <div class="tier" id="rankings-band"><b>MAIN · 世界順位 · WORLD RANKINGS — INTERVENTION / HUMAN BEHAVIOR / SOCIETY SIMULATION</b><span id="rankings-upd">Loading…</span></div>
 <div class="c" id="card-rankings" style="margin-bottom:12px"><h2>世界一は誰か、私たちは世界何位か <span class="scope">MEASURED, OR UNMEASURED — NEVER INVENTED</span></h2>
@@ -969,7 +1010,13 @@ loadLife();
 if(typeof setInterval==='function')setInterval(loadLife,REFRESH_MS);
 
 const loadPortfolio=()=>Promise.all([
- fetch('metrics.json?v='+Date.now()).then(r=>{if(!r.ok)throw new Error('Portfolio snapshot unavailable');return r.json()}),
+ fetch('metrics.json?v='+Date.now()).then(r=>{if(!r.ok)throw new Error('Portfolio snapshot unavailable');return r.json()}).then(d=>{
+   document.dispatchEvent?.(new CustomEvent('anicca-signals',{detail:d.post_metrics ?? null}));
+   return d;
+ }).catch(error=>{
+   document.dispatchEvent?.(new CustomEvent('anicca-signals',{detail:null}));
+   throw error;
+ }),
  fetch('claims-snapshot.json?v='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),
  fetch('usage-snapshot.json?v='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),
  fetch('company-todo.json?v='+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)

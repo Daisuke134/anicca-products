@@ -5,9 +5,12 @@ import vm from 'node:vm';
 
 const html = await readFile(new URL('../../public/open/index.html', import.meta.url), 'utf8');
 const fixture = JSON.parse(await readFile(new URL('./fixtures/public-follow-up.json', import.meta.url)));
-const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const portfolioScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+  .map(match => match[1]).filter(source => source.includes('const loadPortfolio='));
+assert.equal(portfolioScripts.length, 1, 'expected one dashboard portfolio loader');
+const [script] = portfolioScripts;
 
-async function render(feed) {
+async function render(feed, sidecars = {}) {
   const nodes = new Map();
   const document = { getElementById(id) {
     if (!nodes.has(id)) nodes.set(id, { innerHTML: '', textContent: '', style: {} });
@@ -15,6 +18,8 @@ async function render(feed) {
   } };
   const context = vm.createContext({ document, fetch: async (url='') => {
     const href = String(url);
+    const file = href.split('?')[0];
+    if (Object.hasOwn(sidecars, file)) return { ok: true, json: async () => sidecars[file] };
     if (href.includes('usage-snapshot.json')) {
       const body = feed && typeof feed === 'object' && 'usage_snapshot' in feed ? feed.usage_snapshot : (feed && feed.source === 'CheckSubscriptionUsage' ? feed : null);
       return { ok: !!body, json: async () => body };
@@ -91,32 +96,53 @@ test('missing, invalid percentages and offset-free timestamps are unknown withou
 });
 
 test('real published metrics remain unchanged and cannot imply the fixture is published', async () => {
-  const url = new URL('../../public/open/metrics.json', import.meta.url);
-  const before = await readFile(url, 'utf8');
-  const parsed = JSON.parse(before);
-  assert.equal((parsed.public_work || []).length, 29);
-  assert.equal(parsed.usage_snapshot?.weekly_usage_percent, 57.5);
-  assert.equal(parsed.usage_snapshot?.grok_bot_share_percent, undefined);
-  assert.equal(parsed.usage_snapshot?.measured_at, '2026-11-06T08:16:00-08:00');
-  assert.equal(parsed.usage_snapshot?.plan, 'Ultra');
-  assert.equal(parsed.usage_snapshot?.percentage_point_change?.arithmetic_difference_percentage_points, 0.7);
-  assert.deepEqual(parsed.usage_snapshot?.bots, []);
-  const { nodes } = await render(parsed);
-  assert.match(nodes.get('public-work')?.innerHTML || '', /priority/);
+  const urls = ['metrics.json', 'company-todo.json', 'usage-snapshot.json']
+    .map(name => new URL('../../public/open/' + name, import.meta.url));
+  const read = () => Promise.all(urls.map(url => readFile(url, 'utf8')));
+  const before = await read();
+  const [metrics, todo, usage] = before.map(text => JSON.parse(text));
+  assert.equal(todo.public_work.length, 29);
+  assert.equal(usage.weekly_usage_percent, 21.9);
+  assert.equal(usage.grok_bot_share_percent, 18.4);
+  assert.equal(usage.measured_at, '2026-11-10T22:57:55+09:00');
+  assert.equal(usage.plan, 'Ultra');
+  assert.equal(usage.percentage_point_change.arithmetic_difference_percentage_points, -42.8);
+  assert.deepEqual(usage.bots.map(bot => bot.percent), [42, 14, 8, 6, 6, 24]);
+  const { nodes } = await render(metrics, { 'company-todo.json': todo, 'usage-snapshot.json': usage });
   const usageHtml = nodes.get('usage-snapshot')?.innerHTML || '';
   const workHtml = nodes.get('public-work')?.innerHTML || '';
+  assert.match(workHtml, /priority/);
+  assert.match(usageHtml, /21\.9% used/);
+  assert.match(usageHtml, /Grok Bot share of the shared weekly plan: 18\.4%/);
+  assert.match(usageHtml, /Earlier official weekly readings, not this row:.*57\.5% at 2026-11-06T08:16:00-08:00/);
+  assert.match(usageHtml, /Shared plan Ultra/);
+  assert.match(usageHtml, /45 regular enabled \(4 paused\)/);
+  assert.match(usageHtml, /Savings UNKNOWN/);
+  assert.match(usageHtml, /not tokens or dollars; not a savings claim/);
+  assert.match(usageHtml, /Saving claim not allowed/);
+  assert.match(usageHtml, /2026-11-12T20:30:00-08:00/);
+  assert.doesNotMatch(usageHtml, /all daily routines are stopped|Test fixture only|33%|47%/);
+  assert.doesNotMatch(workHtml, /all daily routines are stopped|Fixture arithmetic only|Michael Fenech/);
+  assert.deepEqual(await read(), before);
+});
+
+test('legacy embedded usage keeps arithmetic and unverified routine claims separate', async () => {
+  const { nodes } = await render({ usage_snapshot: {
+    plan: 'Ultra', weekly_usage_percent: 57.5, measured_at: '2026-11-06T08:16:00-08:00',
+    reduction_effect: 'quantitative saving not verified',
+    countermeasure: '49 routines enabled, not all verified working',
+    notes: ['49 enabled (job success/reduction not proven)'],
+    percentage_point_change: { formula: '57.5 - 56.8 = 0.7', meaning: 'not a token reduction' },
+    bots: [],
+  } });
+  const usageHtml = nodes.get('usage-snapshot').innerHTML;
   assert.match(usageHtml, /57\.5%/);
-  assert.match(usageHtml, /Shared plan/);
+  assert.match(usageHtml, /57\.5 - 56\.8 = 0\.7 percentage points/);
   assert.match(usageHtml, /quantitative saving not verified/);
   assert.match(usageHtml, /49 routines enabled, not all verified working/);
   assert.match(usageHtml, /49 enabled \(job success\/reduction not proven\)/);
   assert.match(usageHtml, /not a token reduction/);
-  assert.match(usageHtml, /2026-11-12T20:30:00-08:00/);
-  assert.doesNotMatch(usageHtml, /all daily routines are stopped/);
-  assert.doesNotMatch(workHtml, /all daily routines are stopped/);
-  assert.doesNotMatch(usageHtml, /33%|47%/);
-  assert.doesNotMatch(nodes.get('public-work')?.innerHTML || '', /Fixture arithmetic only|Michael Fenech/);
-  assert.equal(await readFile(url, 'utf8'), before);
+  assert.doesNotMatch(usageHtml, /Grok Bot share of the shared weekly plan: \d|33%|47%/);
 });
 
 test('portfolio fetch failure clears previous targets and measured usage', async () => {
