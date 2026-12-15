@@ -10,8 +10,47 @@ EMAIL = PUBLIC / 'model-comparison.json'
 PERSONAL = PUBLIC / 'psych101-second.json'
 THIRD = PUBLIC / 'psych101-third.json'
 GROUP = PUBLIC / 'group-history.json'
+VICENS = PUBLIC / 'vicens-transfer.json'
 STUDY = ROOT / 'app/research/model-comparison/wvs.json'
 COUNTRIES = {row['id']:row for row in json.loads(STUDY.read_bytes())['countries']}
+
+
+def vicens_sections(lang):
+    """Keep each interval and score pair attached to its own denominator."""
+    report = json.loads(VICENS.read_bytes())
+    ja = lang == 'ja'
+    keys = ('all', 'equal', 'unequal', 'complete', 'equal_complete')
+    labels = (('全体', '同額', '異なる額', '全員の初期資金記録あり', '同額・全員の初期資金記録あり') if ja else
+              ('All teams', 'Equal funds', 'Unequal funds', 'Starting funds recorded for all', 'Equal, starting funds recorded for all'))
+    rules = (('開発用の遷移規則', '本人の選択頻度', '3択を均等に予測', '常に2を予測', '直前の金額を反復') if ja else
+             ('Prior transition rule', 'Personal frequency', 'Uniform probabilities',
+              'Always predict 2', 'Repeat last amount'))
+    chart = ['Vicens et al. (2018)', 'CC BY-SA 4.0',
+             '開発用の12組' if ja else '12 development teams',
+             '95%区間' if ja else '95% interval',
+             'マイナスなら誤差が減っています' if ja else 'Negative values mean less error']
+    sections = {'vicens-transfer': chart}
+
+    def fixed(v):
+        return f'{v:.5f}'.replace('-', '−')
+
+    for key, label in zip(keys, labels):
+        row = report[key]
+        b = row['brier']
+        manager = row['manager']
+        lo, hi = map(fixed, manager['ci95'])
+        name = label + ' · ' + str(row['groups']) + ('組' if ja else ' teams')
+        chart.append(f"{name}{fixed(manager['delta'])}[{lo},{hi}]")
+        table = [
+            name + ' · ' + str(row['n']) + ('件' if ja else ' predictions'),
+            'Brier本人のみ仲間も含む' if ja else 'Brier Own only With peers',
+            'Manager v2 cand1' + fixed(b['manager_own']) + fixed(b['manager_peers']),
+            'Qwen3 4B Q4' + fixed(b['base_own']) + fixed(b['base_peers']),
+        ]
+        for method, title in zip(('transition','frequency','uniform','equal','repeat'), rules):
+            table.append(title + fixed(b[method]))
+        sections['vicens-' + key] = table
+    return sections
 
 
 def expected(lang):
@@ -60,6 +99,7 @@ def expected(lang):
         'Qwen3 4B' + digit + pair('digit_base'),
         *[f"{scores[key]:.4f}" for key in ('transition','frequency','uniform')],
     ]
+    sections.update(vicens_sections(lang))
     for key,country in COUNTRIES.items():
         sections[key] = [country[lang]] + [
             f"{r['rank']}{r['name']}{r['v']:.4f}" for r in country['rows']]
@@ -129,7 +169,7 @@ def fetch(name):
 
 
 if __name__ == '__main__':
-    for path in (PERSONAL, THIRD, GROUP, EMAIL):
+    for path in (PERSONAL, THIRD, GROUP, VICENS, EMAIL):
         check_data(path,fetch(path.name))
     for lang, suffix in [('en',''),('ja','/ja')]:
         check_page(fetch('model-comparison'+suffix).decode(),lang)

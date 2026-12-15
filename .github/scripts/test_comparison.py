@@ -59,3 +59,19 @@ class Comparison(unittest.TestCase):
             ):
                 with self.subTest(lang=lang), self.assertRaises(ValueError):
                     c.check_page(bad,lang)
+
+    def test_transfer_is_a_separate_comparison(self):
+        for lang, html in self.pages.items():
+            with self.subTest(lang=lang), self.assertRaises(ValueError):
+                c.check_page(html.replace('id="vicens-transfer"', 'id="old"'), lang)
+
+    def test_transfer_requires_all_paired_scores_controls_and_intervals(self):
+        for lang, html in self.pages.items():
+            tokens = c.expected(lang)
+            for key in ('transfer', 'all', 'equal', 'unequal', 'complete', 'equal_complete'):
+                name = 'vicens-' + key
+                for item in tokens[name]:
+                    with self.subTest(lang=lang, row=item), self.assertRaises(ValueError):
+                        c.check_page(html.replace(f'<p>{item}</p>', f'<script>{item}</script>'), lang)
+                with self.subTest(lang=lang, interval=key), self.assertRaises(ValueError):
+                    c.check_page(html.replace('id="'+name+'"', 'id="unrelated"'), lang)

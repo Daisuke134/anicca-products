@@ -1,3 +1,4 @@
+import VicensTransfer from './VicensTransfer';
 import GroupComparison from './GroupComparison';
 import PersonalComparison from './PersonalComparison';
 import Link from 'next/link';
@@ -26,6 +27,9 @@ export default function ModelComparisonBody({ lang }: { lang: 'en' | 'ja' }) {
           <a className="rounded-full border border-[#cec6ba] px-4 py-3 hover:bg-white" href="#group-history">
             {ja ? '仲間の行動から予測する ↓' : 'Learning from teammates ↓'}
           </a>
+          <a className="rounded-full border border-[#cec6ba] px-4 py-3 hover:bg-white" href="#vicens-transfer">
+            {ja ? '別の24組で確かめる ↓' : 'Testing 24 new teams ↓'}
+          </a>
           <a className="rounded-full border border-[#cec6ba] px-4 py-3 hover:bg-white" href="#email">
             {ja ? '介入先を選ぶ ↓' : 'Choosing recipients ↓'}
           </a>
@@ -35,6 +39,7 @@ export default function ModelComparisonBody({ lang }: { lang: 'en' | 'ja' }) {
         </nav>
         <PersonalComparison lang={lang} />
         <GroupComparison lang={lang} />
+        <VicensTransfer lang={lang} />
         <EmailComparison lang={lang} />
         <OpinionComparison lang={lang} />
       </article>
