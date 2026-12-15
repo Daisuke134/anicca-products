@@ -1,5 +1,6 @@
 'use client';
 
+import OpinionComparison from './OpinionComparison';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
@@ -21,7 +22,6 @@ type Data = {
 
 const UI = {
   en: {
-    pending: 'Results are not in yet. This page fills in automatically the moment the benchmark data is added, with the chart, the method and the caveats. Nothing is estimated here.',
     method: 'Method',
     metric: 'Metric',
     results: 'Results',
@@ -33,7 +33,6 @@ const UI = {
     otherHref: '/research/model-comparison/ja',
   },
   ja: {
-    pending: '結果はまだ出ていません。ベンチマークのデータが追加された時点で、図・方法・注意点がこのページに自動で表示されます。ここでは何も推定していません。',
     method: '方法',
     metric: '指標',
     results: '結果',
@@ -62,12 +61,11 @@ export default function ModelComparisonBody({ lang }: { lang: 'en' | 'ja' }) {
         <Link href={u.otherHref} className="text-sm font-bold text-[#e0452b]">{u.other}</Link>
       </header>
       <article className="mx-auto max-w-3xl px-6 py-14">
-        <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">{d?.title[lang] || (lang === 'en' ? 'Model comparison benchmark' : 'モデル比較ベンチマーク')}</h1>
-        <p className="mt-6 text-lg leading-relaxed text-[#3a362f]">{d?.question[lang]}</p>
-        {!live ? (
-          <p className="mt-10 rounded-2xl border border-[#e8e2d6] bg-white p-6 leading-relaxed text-[#3a362f]">{u.pending}</p>
-        ) : (
+        <OpinionComparison lang={lang} />
+        {live && d && (
           <>
+            <h2 className="mt-16 border-t border-[#e8e2d6] pt-10 text-3xl font-bold">{d.title[lang]}</h2>
+            <p className="mt-6 text-lg leading-relaxed text-[#3a362f]">{d.question[lang]}</p>
             {d?.method[lang] ? (<><h2 className="mt-12 text-2xl font-extrabold">{u.method}</h2><p className="mt-3 leading-relaxed text-[#3a362f]">{d.method[lang]}</p></>) : null}
             {d?.metric[lang] ? (<><h2 className="mt-10 text-2xl font-extrabold">{u.metric}</h2><p className="mt-3 leading-relaxed text-[#3a362f]">{d.metric[lang]}</p></>) : null}
             <h2 className="mt-12 text-2xl font-extrabold">{u.results}</h2>
@@ -91,7 +89,7 @@ export default function ModelComparisonBody({ lang }: { lang: 'en' | 'ja' }) {
             {d?.source_url ? <p className="mt-8 text-sm"><a className="font-bold underline" href={d.source_url}>{u.source} →</a></p> : null}
           </>
         )}
-        <p className="mt-12 text-xs text-[#5a554b]">{u.updated}: {d?.updated_at}</p>
+        {live && <p className="mt-12 text-xs text-[#5a554b]">{u.updated}: {d?.updated_at}</p>}
       </article>
     </main>
   );
