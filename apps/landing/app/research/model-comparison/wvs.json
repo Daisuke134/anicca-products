@@ -1,0 +1,131 @@
+{
+  "source": "https://doi.org/10.1609/aaai.v40i44.41102",
+  "countries": [
+    {
+      "id": "jp",
+      "en": "Japan",
+      "ja": "日本",
+      "rows": [
+        {
+          "name": "Qwen2.5 72B Instruct",
+          "v": 0.8608,
+          "rank": 1
+        },
+        {
+          "name": "Llama 3 70B Instruct",
+          "v": 0.8557,
+          "rank": 2
+        },
+        {
+          "name": "DeepSeek-R1",
+          "v": 0.8553,
+          "rank": 3
+        },
+        {
+          "name": "GPT-4",
+          "v": 0.8456,
+          "rank": 4
+        },
+        {
+          "name": "DeepSeek-V3",
+          "v": 0.8257,
+          "rank": 5
+        },
+        {
+          "name": "Aya 23 35B",
+          "v": 0.8232,
+          "rank": 6
+        },
+        {
+          "name": "GPT-3.5 Turbo",
+          "v": 0.8035,
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "id": "kr",
+      "en": "South Korea",
+      "ja": "韓国",
+      "rows": [
+        {
+          "name": "Qwen2.5 72B Instruct",
+          "v": 0.8634,
+          "rank": 1
+        },
+        {
+          "name": "DeepSeek-R1",
+          "v": 0.8623,
+          "rank": 2
+        },
+        {
+          "name": "GPT-4",
+          "v": 0.8445,
+          "rank": 3
+        },
+        {
+          "name": "Llama 3 70B Instruct",
+          "v": 0.8436,
+          "rank": 4
+        },
+        {
+          "name": "DeepSeek-V3",
+          "v": 0.8388,
+          "rank": 5
+        },
+        {
+          "name": "GPT-3.5 Turbo",
+          "v": 0.8297,
+          "rank": 6
+        },
+        {
+          "name": "Aya 23 35B",
+          "v": 0.8271,
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "id": "us",
+      "en": "United States",
+      "ja": "米国",
+      "rows": [
+        {
+          "name": "DeepSeek-R1",
+          "v": 0.8972,
+          "rank": 1
+        },
+        {
+          "name": "Qwen2.5 72B Instruct",
+          "v": 0.8942,
+          "rank": 2
+        },
+        {
+          "name": "GPT-4",
+          "v": 0.8886,
+          "rank": 3
+        },
+        {
+          "name": "Llama 3 70B Instruct",
+          "v": 0.875,
+          "rank": 4
+        },
+        {
+          "name": "DeepSeek-V3",
+          "v": 0.8746,
+          "rank": 5
+        },
+        {
+          "name": "Aya 23 35B",
+          "v": 0.8506,
+          "rank": 6
+        },
+        {
+          "name": "GPT-3.5 Turbo",
+          "v": 0.8404,
+          "rank": 7
+        }
+      ]
+    }
+  ]
+}
