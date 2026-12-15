@@ -3,13 +3,13 @@ import study from './wvs.json';
 export default function OpinionComparison({ lang }: { lang: 'en' | 'ja' }) {
   const ja = lang === 'ja';
   return (
-    <section lang={lang}>
+    <section lang={lang} id="opinion" className="mt-14 scroll-mt-6 border-t border-[#e8e2d6] pt-10">
       <p className="mb-4 text-sm font-bold tracking-wide text-[#a03b26]">
         {ja ? '世界価値観調査 第7波 · 7モデル' : 'World Values Survey · Wave 7 · 7 models'}
       </p>
-      <h1 className="text-4xl font-extrabold leading-tight md:text-5xl">
+      <h2 className="text-4xl font-extrabold leading-tight md:text-5xl">
         {ja ? '各国の世論に近い回答をしたのは？' : 'Which models came closest to public opinion?'}
-      </h1>
+      </h2>
       <p className="mt-6 leading-relaxed">
         {ja ? '英語で国を指定せずに得た同じ予測を、日本・韓国・米国の調査回答と比較しました。回答分布の一致度は1に近いほど高くなります。' : 'Researchers compared the same predictions, made in English without naming a country, with survey responses in Japan, South Korea and the US. A score closer to 1 means a closer match between response distributions.'}
       </p>
