@@ -31,3 +31,24 @@ jobs:
           done
           echo "::error::Published Anicca pages do not match the release on main."
           exit 1
+  comparisons:
+    if: github.repository == 'Daisuke134/anicca-products' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check comparison contracts and readback tests
+        run: |
+          node --test apps/landing/app/research/model-comparison/*.test.mjs
+          python3 -B -m unittest discover -s .github/scripts -p test_comparison.py
+      - name: Compare deployed pages and JSON with published results
+        run: |
+          for attempt in 1 2 3; do
+            if python3 -B .github/scripts/comparison.py; then exit 0; fi
+            if [ "$attempt" != 3 ]; then sleep 30; fi
+          done
+          echo "::error::The live comparison pages or their data differ from main."
+          exit 1
