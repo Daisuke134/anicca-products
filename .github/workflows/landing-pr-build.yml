@@ -8,6 +8,7 @@ on:
       - 'scripts/test-ai-monk-factory-db.mjs'
       - '.github/workflows/landing-pr-build.yml'
       - '.github/workflows/netlify-deploy.yml'
+      - '.github/scripts/*.py'
 
 permissions:
   contents: read
@@ -20,6 +21,9 @@ jobs:
         working-directory: apps/landing
     steps:
       - uses: actions/checkout@v4
+      - name: Test publication ownership
+        working-directory: .
+        run: python3 -B -m unittest discover -s .github/scripts -p test_publish.py
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
