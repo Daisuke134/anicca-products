@@ -25,6 +25,11 @@ const PRICE_USD = 29;
 const ANICCA_USDC_WALLET = "0x9B1Ee988b1A2931ABCE467f0a8eAff6c70c93e83";
 const CONTACT_EMAIL = "contact@aniccaai.com";
 
+// Prefilled so a purchase proof arrives with the four lines needed to
+// deliver the PDF (same pattern as /cemetery, /data and /enterprise).
+const PURCHASE_MAILTO =
+  'mailto:contact@aniccaai.com?subject=Playbook%20purchase&body=Transaction%20hash%20%28tx%20hash%29%3A%0AAmount%20and%20network%20%28%2429%20USDC%20%2F%20Base%29%3A%0AEmail%20address%20for%20PDF%20delivery%3A%0AName%20%2F%20handle%20%28optional%29%3A%0A%0ANever%20send%20your%20private%20key%20or%20seed%20phrase.';
+
 // §4.9 grouped chunks - 9 core sections split into 2 cols, appendices as sparse divider row
 const CORE_SECTIONS = [
   { n: '1', title: 'Foundation', body: 'Who is actually doing what: operator, agent, sub-agent.' },
@@ -194,13 +199,14 @@ export default function PlaybookPage() {
               </a>
             </div>
             <p className="text-sm text-[hsl(var(--text-secondary))]">
-              Send tx hash to{' '}
-              <a
-                href={`mailto:${CONTACT_EMAIL}?subject=Playbook%20purchase`}
-                className="text-[hsl(var(--gold))] hover:underline"
-              >
+              Email{' '}
+              <a href={PURCHASE_MAILTO} className="text-[hsl(var(--gold))] hover:underline">
                 {CONTACT_EMAIL}
-              </a>
+              </a>{' '}
+              with four lines: your transaction hash (tx hash), the amount and network ($29 USDC /
+              Base), the email address for PDF delivery, and your name or handle (optional). Never
+              send your private key or seed phrase. The email link on this page is prefilled with
+              those four lines.
             </p>
             <p className="mt-2 text-xs text-[hsl(var(--text-secondary))]">
               Stripe card checkout: coming in v1.1. USDC only for now.
