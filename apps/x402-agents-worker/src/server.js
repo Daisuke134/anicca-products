@@ -61,6 +61,7 @@ export async function createApp() {
       || req.path === '/.well-known/x402'
       || req.path === '/.well-known/agent.json'
       || req.path === '/.well-known/agent-card.json'
+      || req.path === '/.well-known/402index-verify.txt'
       || req.path === '/llms.txt'
       || req.path === '/'
       || req.path === '/favicon.ico',
@@ -89,6 +90,19 @@ export async function createApp() {
     const configuredOrigin = process.env.PUBLIC_ORIGIN;
     const requestOrigin = `${req.protocol}://${req.get('host')}`;
     return res.json(buildA2aAgentCard({ origin: configuredOrigin || requestOrigin }));
+  });
+
+  // 402index domain verification (https://402index.io/api-docs, "Domain Verification"):
+  // POST /api/v1/claim returns a public verification_hash to post at this path;
+  // POST /api/v1/claim/verify then fetches it and approves every listing on the
+  // host at once instead of waiting for manual review. The hash is public by
+  // design (the verification_token is the secret and is never served here).
+  // Unset var -> 404, so nothing is published until a claim exists.
+  app.get('/.well-known/402index-verify.txt', (req, res) => {
+    const hash = (process.env.INDEX402_VERIFY_HASH || '').trim();
+    if (!hash) return res.status(404).type('text/plain; charset=utf-8').send('not configured');
+    res.type('text/plain; charset=utf-8');
+    return res.send(hash);
   });
 
   app.get('/llms.txt', (req, res) => {
@@ -227,6 +241,7 @@ export async function createApp() {
         || req.path === '/.well-known/x402'
         || req.path === '/.well-known/agent.json'
         || req.path === '/.well-known/agent-card.json'
+        || req.path === '/.well-known/402index-verify.txt'
         || req.path === '/llms.txt'
         || req.path === '/'
         || req.path === '/favicon.ico') return next();
