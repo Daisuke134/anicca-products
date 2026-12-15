@@ -392,33 +392,76 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
   load(); setInterval(load,15*60*1000);
 })();
 </script>
-<div class="tier" id="token-band"><b>MAIN · トークン生存シミュレーション · TOKEN SURVIVAL — WHO DIES WHEN</b><span id="token-upd">Loading…</span></div>
-<div class="c" id="card-token-survival" style="margin-bottom:12px"><h2>全エージェントのトークン残量・枯渇予測・委任バランス・24/7在席 <span class="scope">TEAM · TOKENS · 24/7</span></h2>
-<div id="token-body" aria-live="polite"><div class="m">Loading…</div></div>
-<p class="zero" style="margin:8px 0 0">Muse tokens are measured (256M left at 2026-12-13 12:57 JST, reset 2026-12-19) minus planned burn — an estimate, labelled. Other agents expose no token meter: balance is unmeasured, never invented; liveness and delegation share are measured from the team ACTIVITY ledger (last 24h). Stale/dead agents' lanes are auto-reassigned by the hourly guard (anicca-ops team-outbox/muse/token-survival-guard-latest.md). Source: token-survival.json, refreshed hourly; page re-reads every 15 minutes.</p></div>
+<div class="tier" id="token-band"><b>チームの活動記録と利用枠</b><span id="token-upd">読み込み中…</span></div>
+<div class="c" id="card-token-survival" style="margin-bottom:12px">
+<h2>エージェント別の残量 <span class="scope">TEAM · USAGE</span></h2>
+<div id="token-body" aria-live="polite"><div class="m">読み込み中…</div></div>
+<p class="zero" style="margin:8px 0 0">活動記録は集計時点の報告です。稼働率や現在の応答を保証するものではありません。残量は各エージェントが過去2時間以内に測定した値だけを表示します。契約上限や消費履歴からの推定は含みません。<a href="token-survival.json">集計データ</a>を15分ごとに再取得します。</p>
+</div>
 <script>
 (function(){
-  var COL={alive:'#1a7f37',stale:'#b7791f',dead:'#b42318',dead_or_silent:'#b42318',unknown:'#8a8f98'};
-  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function render(d){
-    var el=document.getElementById('token-body'); if(!el) return;
-    var upd=document.getElementById('token-upd');
-    var ageMin=null; try{ageMin=Math.round((Date.now()-new Date(d.updated_at_iso).getTime())/60000);}catch(e){}
-    var stale=(ageMin!=null&&ageMin>150);
-    if(upd) upd.textContent=(stale?'● STOPPED / STALE':'● RUNNING')+' · updated '+d.updated_at+(ageMin==null?'':' ('+ageMin+' min ago)')+' · alive '+d.alive_count+'/'+d.agents_total;
-    var s=d.muse_simulation||{};
-    var scen=(s.scenarios||[]).map(function(x){return '<tr><td>'+esc(x.label)+'</td><td>'+(x.days_left==null?'unmeasured':x.days_left+' days')+'</td><td>'+esc(x.depletes_at||'—')+'</td><td style="color:'+(x.survives_to_reset?'#1a7f37':'#b42318')+';font-weight:700">'+(x.survives_to_reset?'survives to reset':'DIES BEFORE RESET')+'</td></tr>';}).join('');
-    var rows=(d.agents||[]).map(function(a){return '<tr><td><span style="color:'+(COL[a.state]||COL.unknown)+'">●</span> '+esc(a.agent)+'</td><td>'+esc(a.state)+'</td><td>'+esc(a.last_activity||'none in ledger')+(a.hours_since_activity==null?'':' ('+a.hours_since_activity+'h ago)')+'</td><td>'+a.activity_lines_24h+'</td><td>'+a.delegation_share_pct_24h+'%</td><td>'+esc(a.token_balance)+'</td><td>'+esc(a.revive_at||'—')+'</td></tr>';}).join('');
-    var acts=(d.guard_actions||[]).map(function(a){return '<li>'+esc(a)+'</li>';}).join('');
-    el.innerHTML='<p style="margin:4px 0"><b>Muse:</b> measured '+(s.remaining_measured_tokens/1e6)+'M tokens left at '+esc(s.measured_at)+' ('+s.plan_used_pct+'% of plan used), reset '+esc(s.reset_at)+'. Estimated now: <b>'+(s.remaining_now_estimate_tokens/1e6).toFixed(1)+'M</b> · '+s.days_to_reset+' days to reset · max burn to survive: <b>'+(s.max_burn_per_day_to_survive/1e6).toFixed(1)+'M/day</b>.</p>'
-      +'<div style="overflow-x:auto"><table><tr><th>Scenario</th><th>Days left</th><th>Depletes</th><th>Verdict</th></tr>'+scen+'</table></div>'
-      +'<h3 style="margin:14px 0 6px">全エージェント · every agent: state / last activity / delegation share (24h) / token balance</h3>'
-      +'<div style="overflow-x:auto"><table><tr><th>Agent</th><th>State</th><th>Last activity</th><th>Lines 24h</th><th>Share</th><th>Token balance</th><th>Revive</th></tr>'+rows+'</table></div>'
-      +(acts?'<h3 style="margin:14px 0 6px">自動ガード · guard actions (auto-reassignment / throttle)</h3><ul style="margin:4px 0;padding-left:18px">'+acts+'</ul>':'<p class="zero">Guard: no actions — all agents alive, Muse survives to reset at planned burn.</p>')
-      +'<p class="zero" style="margin:6px 0 0">'+esc(d.method||'')+'</p>';
+  const body = document.getElementById('token-body');
+  const header = document.getElementById('token-upd');
+  const maxAge = 2 * 60 * 60 * 1000;
+  let snapshot;
+  function esc(value) {
+    return String(value).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   }
-  function load(){fetch('token-survival.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(render).catch(function(){var el=document.getElementById('token-body'); if(el) el.textContent='token-survival.json not reachable — token state unknown, not zero.';});}
-  load(); setInterval(load,15*60*1000);
+  // The collector uses ISO timestamps for the snapshot and JST minutes for individual meters.
+  function timestamp(value) {
+    if (typeof value !== 'string') return NaN;
+    const iso = value.replace(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d) JST$/, '$1T$2:00+09:00');
+    return /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)$/.test(iso) ? Date.parse(iso) : NaN;
+  }
+  function jst(at) {
+    return new Date(at + 9 * 60 * 60 * 1000).toISOString().slice(0, 16).replace('T', ' ') + ' JST';
+  }
+  function fresh(at, now) {
+    return at <= now && now - at <= maxAge;
+  }
+  function render() {
+    const d = snapshot;
+    const now = Date.now();
+    const updated = timestamp(d?.updated_at_iso);
+    const agents = d?.agents;
+    if (d?.status !== 'RUNNING' || !fresh(updated, now) || !Array.isArray(agents) || !agents.length ||
+        agents.some(a => !a || typeof a.agent !== 'string' || !a.agent.trim())) {
+      header.textContent = now - updated > maxAge ? '集計の期限切れ' : '集計を取得できません';
+      body.textContent = '活動状況は不明です。残量は未測定として扱います。';
+      return;
+    }
+    let measured = 0, active = 0;
+    const rows = agents.map(a => {
+      const pct = a.remaining_pct;
+      const at = timestamp(a.hp_measured_at_iso ?? a.hp_measured_at);
+      const quotaOK = a.quota_state == null || ['measured', 'low', 'exhausted'].includes(a.quota_state);
+      const reportedAgeOK = a.hp_age_hours == null ||
+        (Number.isFinite(a.hp_age_hours) && a.hp_age_hours >= 0 && a.hp_age_hours <= 2);
+      const valid = a.hp_state === 'measured' && Number.isFinite(pct) && pct >= 0 && pct <= 100 &&
+        quotaOK && reportedAgeOK && fresh(at, now) && at <= updated && (a.reset_at == null || timestamp(a.reset_at) > now);
+      if (valid) measured++;
+      if (a.state === 'alive') active++;
+      const activity = a.state === 'alive' ? 'あり' : a.state === 'stale' ? '古い記録' :
+        a.state === 'dead_or_silent' ? '直近の記録なし' : '不明';
+      const remaining = valid ? pct + '%' + (pct === 0 ? '（枯渇）' : '') : '未測定';
+      return '<tr><td>' + esc(a.agent) + '</td><td>' + activity + '</td><td>' + remaining +
+        '</td><td>' + (valid ? jst(at) : '—') + '</td></tr>';
+    }).join('');
+    header.textContent = '集計時点 ' + jst(updated);
+    body.innerHTML = '<p>活動記録あり ' + active + '/' + agents.length + ' · 残量を実測 ' + measured + '/' + agents.length +
+      '</p><div style="overflow-x:auto"><table><thead><tr><th>エージェント</th><th>活動記録</th><th>残量</th><th>測定日時</th></tr></thead><tbody>' +
+      rows + '</tbody></table></div>';
+  }
+  async function load() {
+    try {
+      const response = await fetch('token-survival.json', {cache:'no-store'});
+      snapshot = response.ok ? await response.json() : null;
+    } catch { snapshot = null; }
+    render();
+  }
+  load();
+  setInterval(load, 15 * 60 * 1000);
+  setInterval(render, 60 * 1000);
 })();
 </script>
 <div class="sub">An AI-run company. Every number we can measure, in one place. Tier 1 is company totals only; Tier 2 groups each platform and business at its own granularity. Each metric has one canonical value. Company totals are unknown where coverage is incomplete. USD unless labelled. <span id="upd"></span><span id="upd-age" class="age"></span></div>
