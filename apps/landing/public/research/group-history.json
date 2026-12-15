@@ -35,5 +35,18 @@
   "report_sha256": [
     "0599e6cc3af4f2051c4a7e9652156be5ea1c01639c6a710b2ae6daf27d7095dc",
     "a56671b15035d6d32bca867ac6e71fe8dc4a7fa9a70f370796d6888276cef3aa"
-  ]
+  ],
+  "controls": {
+    "transition": {
+      "other_teams": 11,
+      "history_rounds": 5,
+      "add_per_choice": 1
+    },
+    "frequency": {
+      "own_history_rounds": 5
+    },
+    "uniform": {
+      "choices": 3
+    }
+  }
 }
