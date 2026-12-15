@@ -128,7 +128,7 @@ jobs:
       - name: Apply canonical products catalog routes only
         working-directory: apps/landing
         env:
-          MANAGER_PRODUCTS_REVISION: 4c028a5ca25b6e1ff3f47c43f59d122020c43fbe
+          MANAGER_PRODUCTS_REVISION: 711bcfc9a5d842ac6f6aa88aeb239a7b37b59d7c
         run: node scripts/apply-products-overlay.mjs
 
       - name: Apply Life Manager retirement evidence (immutable revision)
