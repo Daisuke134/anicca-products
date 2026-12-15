@@ -9,6 +9,7 @@ PUBLIC = ROOT / 'public/research'
 EMAIL = PUBLIC / 'model-comparison.json'
 PERSONAL = PUBLIC / 'psych101-second.json'
 THIRD = PUBLIC / 'psych101-third.json'
+GROUP = PUBLIC / 'group-history.json'
 STUDY = ROOT / 'app/research/model-comparison/wvs.json'
 COUNTRIES = {row['id']:row for row in json.loads(STUDY.read_bytes())['countries']}
 
@@ -41,6 +42,24 @@ def expected(lang):
         email.append(f"{name}{row['score']:.1%}")
     sections = {'personal':personal, 'email':email, 'opinion':['世界価値観調査' if lang=='ja' else 'World Values Survey']}
     sections['personal-third'] = replication
+    group = json.loads(GROUP.read_bytes())
+    scores = group['brier']
+    def pair(key):
+        return f"{scores[key+'_own']:.4f}{scores[key+'_peers']:.4f}"
+
+    letters, digit = ('記号6通りの平均', '数字で1回') if lang == 'ja' else ('6 letter mappings', 'One digit')
+    sections['group-history'] = [
+        '対照群の開発用データ' if lang == 'ja' else 'control groups for development',
+        '本人のみ仲間も含む' if lang == 'ja' else 'Own only With peers',
+        (f"{group['groups']}組中{group['improved']}組" if lang == 'ja'
+         else f"{group['improved']} of {group['groups']} teams"),
+        f"{group['delta']:.5f}".replace('-', '−'),
+        'Manager v2' + letters + pair('letter_manager'),
+        'Manager v2' + digit + pair('digit_manager'),
+        'Qwen3 4B' + letters + pair('letter_base'),
+        'Qwen3 4B' + digit + pair('digit_base'),
+        *[f"{scores[key]:.4f}" for key in ('transition','frequency','uniform')],
+    ]
     for key,country in COUNTRIES.items():
         sections[key] = [country[lang]] + [
             f"{r['rank']}{r['name']}{r['v']:.4f}" for r in country['rows']]
@@ -68,7 +87,7 @@ class Page(HTMLParser):
             key = a.get('id')
             if key and key in self.blocks:
                 raise ValueError(f'Duplicate block {key}')
-            self.active.append(key)
+            self.active.append(key or (self.active[-1] if self.active else None))
             if key:
                 self.blocks[key] = []
 
@@ -110,7 +129,7 @@ def fetch(name):
 
 
 if __name__ == '__main__':
-    for path in (PERSONAL, THIRD, EMAIL):
+    for path in (PERSONAL, THIRD, GROUP, EMAIL):
         check_data(path,fetch(path.name))
     for lang, suffix in [('en',''),('ja','/ja')]:
         check_page(fetch('model-comparison'+suffix).decode(),lang)

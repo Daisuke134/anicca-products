@@ -1,3 +1,4 @@
+import GroupComparison from './GroupComparison';
 import PersonalComparison from './PersonalComparison';
 import Link from 'next/link';
 import OpinionComparison from './OpinionComparison';
@@ -22,6 +23,9 @@ export default function ModelComparisonBody({ lang }: { lang: 'en' | 'ja' }) {
           <a className="rounded-full border border-[#cec6ba] px-4 py-3 hover:bg-white" href="#personal">
             {ja ? '次の選択を予測する ↓' : 'Predicting the next choice ↓'}
           </a>
+          <a className="rounded-full border border-[#cec6ba] px-4 py-3 hover:bg-white" href="#group-history">
+            {ja ? '仲間の行動から予測する ↓' : 'Learning from teammates ↓'}
+          </a>
           <a className="rounded-full border border-[#cec6ba] px-4 py-3 hover:bg-white" href="#email">
             {ja ? '介入先を選ぶ ↓' : 'Choosing recipients ↓'}
           </a>
@@ -30,6 +34,7 @@ export default function ModelComparisonBody({ lang }: { lang: 'en' | 'ja' }) {
           </a>
         </nav>
         <PersonalComparison lang={lang} />
+        <GroupComparison lang={lang} />
         <EmailComparison lang={lang} />
         <OpinionComparison lang={lang} />
       </article>
