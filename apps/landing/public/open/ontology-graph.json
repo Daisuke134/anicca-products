@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-15 21:03 JST",
- "updated_at_iso": "2026-12-15T21:03:58.241345+09:00",
+ "updated_at": "2026-12-15 22:06 JST",
+ "updated_at_iso": "2026-12-15T22:06:11.443661+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "source": "anicca-ops team/ontology/latest.json (build_ontology.py)",
- "ontology_built_at": "2026-12-15T09:05+09:00",
+ "ontology_built_at": "2026-12-15T21:20+09:00",
  "totals": {
   "objects": 1044,
   "links": 2163,
