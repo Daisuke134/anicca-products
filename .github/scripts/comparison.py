@@ -1,0 +1,104 @@
+"""Read the two rendered comparison pages and their public aggregates."""
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[2] / 'apps/landing'
+PUBLIC = ROOT / 'public/research'
+EMAIL = PUBLIC / 'model-comparison.json'
+PERSONAL = PUBLIC / 'psych101-second.json'
+STUDY = ROOT / 'app/research/model-comparison/wvs.json'
+COUNTRIES = {row['id']:row for row in json.loads(STUDY.read_bytes())['countries']}
+
+
+def expected(lang):
+    study = json.loads(PERSONAL.read_bytes())
+    n = study['n']
+    rules = (['遷移規則','直前の選択を反復','最も多い選択'] if lang == 'ja'
+             else ['Transition rule','Repeat last choice','Most frequent choice'])
+    labels = dict(zip(['transition','repeat','mode'],rules))
+    labels.update({k:study[k] for k in ('candidate','reference')})
+    personal = [f'{labels[k]}{v}/{n}{v/n:.1%}' for k,v in study['hits'].items()]
+    personal += [f'{labels[k]}{v/n:.1%}{v}/{n}' for k,v in study['changed'].items()]
+    email = []
+    for row in json.loads(EMAIL.read_bytes())['results']:
+        name = row['model']
+        if name == 'Random':
+            name = '無作為の一例' if lang == 'ja' else 'One random draw'
+        email.append(f"{name}{row['score']:.1%}")
+    sections = {'personal':personal, 'email':email, 'opinion':['世界価値観調査' if lang=='ja' else 'World Values Survey']}
+    for key,country in COUNTRIES.items():
+        sections[key] = [country[lang]] + [
+            f"{r['rank']}{r['name']}{r['v']:.4f}" for r in country['rows']]
+    return sections
+
+
+class Page(HTMLParser):
+    """Read content inside main. Embedded Next.js payloads cannot satisfy checks."""
+    def __init__(self):
+        super().__init__()
+        self.skip_text = False
+        self.languages = []
+        self.inside = False
+        self.active = []
+        self.blocks = {}
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in ("script","style"):
+            self.skip_text = True
+        if tag == 'main':
+            self.inside = True
+            self.languages.append(a.get('lang'))
+        if self.inside and tag in ('section','table'):
+            key = a.get('id')
+            if key and key in self.blocks:
+                raise ValueError(f'Duplicate block {key}')
+            self.active.append(key)
+            if key:
+                self.blocks[key] = []
+
+    def handle_endtag(self, tag):
+        if tag in ("script","style"):
+            self.skip_text = False
+        if self.inside and tag in ('section','table') and self.active:
+            self.active.pop()
+        if tag == 'main':
+            self.inside = False
+
+    def handle_data(self, data):
+        if self.inside and self.active and self.active[-1] and not self.skip_text:
+            self.blocks[self.active[-1]].extend(data.split())
+
+
+def check_page(html, lang):
+    page = Page()
+    page.feed(html)
+    page.close()
+    if page.languages != [lang]:
+        raise ValueError(f'Wrong or missing comparison locale {lang}')
+    for key, tokens in expected(lang).items():
+        text = ''.join(page.blocks.get(key, []))
+        for token in tokens:
+            if ''.join(token.split()) not in text:
+                raise ValueError(f'Missing {lang}/{key} comparison value {token}')
+
+
+def check_data(path, content):
+    if json.loads(content) != json.loads(path.read_bytes()):
+        raise ValueError(f'Different production aggregate {path.name}')
+
+
+def fetch(name):
+    req = Request('https://aniccaai.com/research/'+name,headers={'Cache-Control':'no-cache'})
+    with urlopen(req,timeout=20) as response:
+        return response.read()
+
+
+if __name__ == '__main__':
+    for path in (PERSONAL, EMAIL):
+        check_data(path,fetch(path.name))
+    for lang, suffix in [('en',''),('ja','/ja')]:
+        check_page(fetch('model-comparison'+suffix).decode(),lang)
+        print(f'Verified {lang} predictions, interventions, and survey comparisons')

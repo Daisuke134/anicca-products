@@ -1,0 +1,41 @@
+"""Negative cases for the production comparison readback."""
+import unittest
+import comparison as c
+
+
+class Comparison(unittest.TestCase):
+    def setUp(self):
+        self.pages = {}
+        for lang in ('ja','en'):
+            body = [f'<main lang="{lang}">']
+            for section, rows in c.expected(lang).items():
+                tag = 'table' if section in c.COUNTRIES else 'section'
+                body.append(f'<{tag} id="{section}">')
+                for text in rows:
+                    body.append(f'<p>{text}</p>')
+                body.append(f'</{tag}>')
+            body.append('</main>')
+            self.pages[lang] = ''.join(body)
+
+    def test_both_locales(self):
+        for lang, html in self.pages.items():
+            c.check_page(html,lang)
+
+    def test_reject_old_or_misleading_html(self):
+        ja = self.pages['ja']
+        for name, bad in [
+            ('language', self.pages['en']),
+            ('placeholder', ja.replace('id="personal"','id="pending"')),
+            ('stale', ja.replace('42.4%', '<script>42.4%</script>')),
+            ('country', ja.replace('id="jp"', 'id="kr"')),
+            ('swapped', ja.replace('Manager v2 cand1','Qwen3 4B Q4')),
+            ('reversed', ja.replace('354/500','126/500')),
+            ('stale survey', ja.replace('0.8608','0.8609')),
+            ('stale intervention', ja.replace('15.6%', '15.7%')),
+        ]:
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                c.check_page(bad,'ja')
+
+    def test_stale_aggregate(self):
+        with self.assertRaises(ValueError):
+            c.check_data(c.EMAIL, b'{"status":"pending"}')
