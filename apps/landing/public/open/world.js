@@ -62,6 +62,12 @@ function coverage({audit,interventions,updated_at}) {
      new Set(interventions.map(row=>row.intervention_id)).size!==total||
      interventions.some(r=>typeof r.surface!=="string"||!r.surface.trim()||
        typeof r.intervention_id!=="string"||!r.intervention_id.trim()))throw Error("Invalid coverage");
+  // The source audit counts all calibration IDs, including any not in this registry.
+  const measured=interventions.filter(r=>r.status==="resolved"&&Number.isFinite(r.actual));
+  if(measured.length!==resolved||interventions.some(r=>r.status==="resolved"?
+    !Number.isFinite(r.actual):r.status!=="preregistered_actual_unmeasured"||r.actual!==null)){
+    throw Error("Outcomes do not match the registration records");
+  }
   return {total,resolved,surfaces:new Set(interventions.map(r=>r.surface)).size,date};
 }
 if (typeof document!=="undefined") {

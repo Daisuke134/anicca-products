@@ -51,3 +51,17 @@ test('prediction coverage requires distinct registered interventions, real zeros
    const clone=structuredClone(data);change(clone);assert.throws(()=>coverage(clone));
  }
 });
+
+test('an aggregate cannot claim a match without an observed result, including a real zero',()=>{
+ const source=JSON.parse(load('open/simulation-explainability.json'));
+ const d={updated_at:source.updated_at,audit:{twin_preregistrations:1,resolved_with_actual:1},
+   interventions:[{intervention_id:'one',surface:'live',status:'resolved',actual:null}]};
+ for(const value of [null,undefined,'',false,'0',NaN]){
+   d.interventions[0].actual=value;
+   assert.throws(()=>coverage(d));
+ }
+ d.interventions[0].actual=0;
+ assert.equal(coverage(d).resolved,1);
+ d.interventions[0].status='preregistered_actual_unmeasured';
+ assert.throws(()=>coverage(d));
+});
