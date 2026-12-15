@@ -36,6 +36,11 @@ class Comparison(unittest.TestCase):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 c.check_page(bad,'ja')
 
+    def test_refuse_missing_replication(self):
+        for lang, html in self.pages.items():
+            with self.subTest(lang=lang), self.assertRaises(ValueError):
+                c.check_page(html.replace('id="personal-third"', 'id="old"'), lang)
+
     def test_stale_aggregate(self):
         with self.assertRaises(ValueError):
             c.check_data(c.EMAIL, b'{"status":"pending"}')

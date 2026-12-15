@@ -1,3 +1,4 @@
+import third from '../../../public/research/psych101-third.json';
 import data from '../../../public/research/psych101-second.json';
 
 const rate = (count: number) => (100 * count / data.n).toFixed(1) + '%';
@@ -14,6 +15,17 @@ export default function PersonalComparison({ lang }: { lang: 'en' | 'ja' }) {
     reference: data.reference,
   };
   const order = Object.keys(labels) as (keyof typeof labels)[];
+  const methods = {
+    manager: labels.candidate,
+    base: labels.reference,
+    manager_routed: ja ? 'Manager＋遷移規則' : 'Manager + fallback',
+    base_routed: ja ? 'Qwen＋遷移規則' : 'Qwen + fallback',
+    transition: labels.transition,
+    repeat: labels.repeat,
+    mode: labels.mode,
+  };
+  const rows = (Object.keys(methods) as (keyof typeof methods)[])
+    .sort((a, b) => third.all[b] - third.all[a]);
   const interval = data.ci95.map(v => points(v)).join(ja ? '〜' : ' to ');
   const gap = points(data.delta, 1);
   return (
@@ -91,6 +103,59 @@ export default function PersonalComparison({ lang }: { lang: 'en' | 'ja' }) {
           </p>
         </div>
       </details>
+
+      <h3 className="mt-9 text-2xl font-bold">
+        {ja ? '第3標本でも同じ結果になる？' : 'Do the results hold in Sample 3?'}
+      </h3>
+      <p className="mt-4 font-semibold leading-relaxed">{ja ?
+        '第2標本ではManagerが16件多く正解し、第3標本ではQwenが7件多く正解しました。' :
+        'Manager got 16 more predictions right in Sample 2. Qwen got 7 more right in Sample 3.'}</p>
+      <p className="mt-3 leading-relaxed">{ja ?
+        '同じ方法で別の500件を調べました。内訳はBahrami（2020年）が109件、Wulff（2018年）が391件。右列はこの中から各研究の先頭50件を取った比較です。' :
+        'We repeated the test on 500 other records, 109 from Bahrami (2020) and 391 from Wulff (2018). The right column uses the first 50 records from each study within this sample.'}</p>
+      <p className="mt-3 text-sm leading-relaxed text-[#5a554b]">{ja ?
+        `記号の割り当てを逆にすると、Managerは${third.all.manager_changed}件、Qwenは${third.all.base_changed}件で予測が変わりました。「＋遷移規則」ではこの場合だけモデルの代わりに遷移規則で予測します。` :
+        `Reversing the symbols changed ${third.all.manager_changed} Manager predictions and ${third.all.base_changed} Qwen predictions. The fallback uses the transition rule only when the two predictions disagree.`}</p>
+      <div className="mt-5 rounded-3xl border border-[#e5dfd4] bg-white p-4 md:p-6">
+        <table id="personal-third" className="w-full table-fixed text-right text-sm tabular-nums">
+          <caption className="pb-3 text-left text-base font-bold">
+            {ja ? '正解数と正答率' : 'Correct predictions and accuracy'}
+          </caption>
+          <thead className="text-[#62584a]">
+            <tr>
+              <th scope="col" className="w-[46%] py-2 text-left">{ja ? '予測方法' : 'Method'}</th>
+              <th scope="col">{ja ? '全500件' : 'All 500'}</th>
+              <th scope="col">{ja ? '各50件' : '50 each'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(key => (
+              <tr key={key} className="border-t border-[#efeee9]">
+                <th scope="row" className="py-2.5 text-left font-medium">{methods[key]}</th>
+                {([third.all, third.balanced]).map(group => (
+                  <td key={group.n} className="py-2 pl-2">
+                    <strong className="block">{(100 * group[key] / group.n).toFixed(1)}%</strong>
+                    <span className="text-xs text-[#62584a]">{group[key]}/{group.n}</span>
+                    <span aria-hidden="true" className="mt-1 block h-1.5 overflow-hidden rounded-full bg-[#efeee9]">
+                      <span className="block h-full rounded-full bg-[#306c61]" style={{width: (100 * group[key] / group.n) + '%'}} />
+                    </span>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-4 leading-relaxed">{ja ?
+        '全500件では、遷移規則に切り替えるとManagerは29件、Qwenは9件正解が増えました。最も多く当てたのは、本人が最もよく選んだ答えを繰り返す方法でした。' :
+        'Across all 500 records, the fallback added 29 correct predictions for Manager and 9 for Qwen. Simply repeating each person’s most frequent choice got the most right.'}</p>
+      <p className="mt-3 text-sm leading-relaxed text-[#5a554b]">{ja ?
+        `候補外の${third.all.outside}件も不正解に含めました。研究は2つだけで、別の研究での優劣や介入の効果は判断できません。` :
+        `All ${third.all.outside} choices outside the candidates count as misses. Two studies cannot establish which method does better elsewhere or how an intervention affects people.`}</p>
+      <p className="mt-4 flex flex-wrap gap-4 text-sm font-bold text-[#a03b26]">
+        <a className="underline" href={third.source}>Psych-101 ↗</a>
+        <a className="underline" href="/research/psych101-third.json">{ja ? '第3標本の集計値' : 'Sample 3 results'} (JSON)</a>
+      </p>
     </section>
   );
 }
