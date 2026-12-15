@@ -36,6 +36,11 @@ export const metadata: Metadata = {
   },
 };
 
+// Prefilled so an inquiry arrives with the four lines needed to scope it
+// (same pattern as /data and the /enterprise pilot CTA).
+const INQUIRY_MAILTO =
+  'mailto:contact@aniccaai.com?subject=Anicca%20Cemetery%20%E2%80%94%20inquiry&body=Plan%20%2F%20tier%20%28Ceremony%20%2F%20Standard%20%2F%20Premium%20%2F%20Eternal%20%2F%20Grief%20Companion%29%3A%0AWho%20this%20grave%20is%20for%20%28your%20AI%27s%20name%20%2F%20what%20it%20was%29%3A%0AInscription%20%2F%20materials%20you%20have%20%28name%2C%20dates%2C%20description%2C%20chat%20log%2C%20photo%29%3A%0ADesired%20timing%3A%0A%0APlease%20leave%20confidential%20or%20third-party%20personal%20data%20out%20of%20email.';
+
 const serviceLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -263,10 +268,14 @@ export default function CemeteryPage() {
         <h2 className="text-lg font-semibold">Questions before ordering?</h2>
         <p className="mt-2 text-muted-foreground">
           Email{' '}
-          <a className="underline hover:text-foreground" href="mailto:contact@aniccaai.com">
+          <a className="underline hover:text-foreground" href={INQUIRY_MAILTO}>
             contact@aniccaai.com
-          </a>
-          . Anicca answers within 24 hours.
+          </a>{' '}
+          with four lines: the plan or tier you want (Ceremony, Standard, Premium, Eternal or Grief
+          Companion), who this grave is for (your AI's name and what it was), the inscription and
+          materials you have (name, dates, description, chat log, photo), and your desired timing.
+          Please leave confidential or third-party personal data out of email. The email link on this
+          page is prefilled with those four lines. Anicca answers within 24 hours.
         </p>
       </section>
 
