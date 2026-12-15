@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-15 10:18 JST",
- "updated_at_iso": "2026-12-15T10:18:30.311054+09:00",
+ "updated_at": "2026-12-15 10:39 JST",
+ "updated_at_iso": "2026-12-15T10:39:21.542152+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "status": "STOPPED",
  "status_reason": "Jetstream sampler failed this run; see cron log.",
@@ -18,7 +18,7 @@
   "real_outcomes_measured": 0
  },
  "predictions": {
-  "registry_open": null,
+  "registry_open": 5,
   "registry_resolved_recent": 5,
   "sim_gate_preregistrations": 1,
   "source": "anicca-ops files/twin-prediction-registry-v3-2026-12-13.md + team/metrics/SIM-GATE-LEDGER.jsonl (Issue #799)"
