@@ -31,6 +31,11 @@ const steps = [
   },
 ];
 
+// Prefilled so a pilot inquiry arrives with the four lines needed to scope it
+// (same pattern as the ManagerBench paid-comparison CTA).
+const PILOT_MAILTO =
+  'mailto:anicca-agent@inkboxmail.com?subject=ManagerBench%20Enterprise%20Pilot&body=Company%20and%20team%3A%0ADecision%20%2F%20use%20case%20to%20evaluate%3A%0AAnonymized%20historical%20data%20available%20%28yes%2Fno%2C%20rough%20volume%20-%20do%20not%20attach%20data%29%3A%0ATimeline%3A%0A%0APlease%20leave%20personal%20or%20confidential%20data%20out%20of%20email.';
+
 const pilot = [
   {
     q: 'What is the entry offer?',
@@ -93,8 +98,8 @@ export default function EnterprisePage() {
           'Behavioral simulation for financial-crime teams: detect the payment instruction that is not like the others, and have the intervention drafted before your analyst opens the case.'
         }
         cta={
-          <CTA href="mailto:anicca-agent@inkboxmail.com?subject=ManagerBench%20Enterprise%20Pilot" variant="link">
-            Request the pilot spec
+          <CTA href={PILOT_MAILTO} variant="link">
+            Request the pilot spec (prefilled email)
           </CTA>
         }
       />
@@ -174,8 +179,13 @@ export default function EnterprisePage() {
           <div className="border-t border-[hsl(var(--border))]" />
           <Reveal>
             <div className="py-10">
-              <CTA href="mailto:anicca-agent@inkboxmail.com?subject=ManagerBench%20Enterprise%20Pilot" variant="link">
-                Request the pilot spec
+              <p className="mb-4 text-base leading-relaxed text-[hsl(var(--text-secondary))]">
+                Start with four lines: your company and team, the decision or use case to evaluate, whether
+                anonymized historical data is available (rough volume only — do not attach data), and your timeline.
+                The email below is prefilled with those four lines.
+              </p>
+              <CTA href={PILOT_MAILTO} variant="link">
+                Request the pilot spec (prefilled email)
               </CTA>
               <p className="mt-4 text-sm text-[hsl(var(--text-secondary))]">
                 Model card: huggingface.co/anicca-agent/manager-v0. Anicca is a research lab in Tokyo (The Simulation Company).{' '}
