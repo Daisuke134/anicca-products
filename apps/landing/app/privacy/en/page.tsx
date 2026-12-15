@@ -77,6 +77,16 @@ export default function PrivacyEN() {
         <li>App usage/analytics events (e.g., onboarding progress, paywall events, notification interactions)</li>
         <li>Subscription status information (managed via App Store / RevenueCat)</li>
         <li>Support communications (e.g., emails you send to our support address)</li>
+        <li>
+          Twin data you give during onboarding and chat: sleep, how mornings feel, how often you feel
+          overwhelmed, who you lean on, your routine, five short personality answers, and your goal
+          text. These are stored under a pseudonymous account and used only to personalize replies.
+        </li>
+        <li>
+          Chat messages you send to Anicca, the recent conversation needed to answer them, and the
+          reply. Messages are sent to our server, which forwards them to a third-party large language
+          model provider to generate the reply.
+        </li>
       </ul>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">4. Main Collection Methods</h2>
@@ -107,11 +117,21 @@ export default function PrivacyEN() {
         <li>Mixpanel (product analytics)</li>
         <li>Singular (mobile measurement/attribution)</li>
         <li>Railway / hosting providers (API hosting and operational logs)</li>
+        <li>
+          Large language model provider (AI chat): when you use the chat, the message, recent
+          conversation and your twin data are sent through our server to a third-party AI model
+          provider to generate the reply. We do not send your name, age or gender. See section 8.
+        </li>
       </ul>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">8. Data We Do Not Collect</h2>
       <p className="mt-3 text-muted-foreground">
         The Service does not access HealthKit data, motion/activity data, or Screen Time data.
+      </p>
+      <p className="mt-3 text-muted-foreground">
+        Name, age and gender: when you enter these during onboarding they are stored only on your
+        device. They are never sent to our server or to the AI model provider, and they are removed
+        when you delete the app.
       </p>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">9. Retention Period and Deletion</h2>
@@ -161,7 +181,7 @@ export default function PrivacyEN() {
         <a href="/about" className="underline">About Anicca →</a>
       </p>
 
-      <p className="mt-12 text-right text-sm text-muted-foreground">Last Updated: <time dateTime="2026-10-25">October 25, 2026</time></p>
+      <p className="mt-12 text-right text-sm text-muted-foreground">Last Updated: <time dateTime="2026-12-06">December 6, 2026</time></p>
     </main>
   );
 }
