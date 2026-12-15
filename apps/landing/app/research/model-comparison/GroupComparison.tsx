@@ -89,8 +89,8 @@ export default function GroupComparison({ lang }: { lang: 'en' | 'ja' }) {
           : 'The first rule uses the other 11 teams to estimate what people gave next after giving the same amount last time. Personal frequency uses each person’s own five past choices.'}</p>
         <p>{ja ? 'Manager v2 cand1はQwen3 4B Q4を追加調整したものです。A・B・Cと金額の対応を6通りに変え、金額ごとの予測確率を平均しました。金額を数字で直接答えると、両モデルとも誤差が増えました。'
           : 'Manager v2 cand1 adapts Qwen3 4B Q4. We averaged probabilities across all six ways to assign A, B and C to the amounts. Asking for one digit instead increased error for both models.'}</p>
-        <p>{ja ? '同じ12組を再分析しました。仲間の履歴で質問が長くなり、数字の追試では指示文と予測回数も変わりました。差の原因を切り分けたり、他の集団や実生活での効果を判断したりはできません。'
-          : 'Both tests reused the same teams. Adding histories lengthened the prompt, and the digit follow-up changed both the instructions and the number of predictions. We can’t isolate the cause of the differences or infer effects in other groups or daily life.'}</p>
+        <p>{ja ? '対照群の開発用データを再利用した比較です。仲間の履歴で質問が長くなり、数字の追試では指示文と予測回数も変わりました。差の原因を切り分けたり、他の集団や実生活での効果を判断したりはできません。'
+          : 'We reused these control groups for development in both tests. Adding histories lengthened the prompt, and the digit follow-up changed both the instructions and the number of predictions. We can’t isolate the cause of the differences or infer effects in other groups or daily life.'}</p>
       </div>
       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-[#a03b26] underline underline-offset-4">
         <a href="https://zenodo.org/records/6561426">{ja ? '実験データ（Zenodo）' : 'Study data on Zenodo'} ↗</a>

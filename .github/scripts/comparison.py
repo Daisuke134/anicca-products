@@ -49,6 +49,7 @@ def expected(lang):
 
     letters, digit = ('記号6通りの平均', '数字で1回') if lang == 'ja' else ('6 letter mappings', 'One digit')
     sections['group-history'] = [
+        '対照群の開発用データ' if lang == 'ja' else 'control groups for development',
         '本人のみ仲間も含む' if lang == 'ja' else 'Own only With peers',
         (f"{group['groups']}組中{group['improved']}組" if lang == 'ja'
          else f"{group['improved']} of {group['groups']} teams"),

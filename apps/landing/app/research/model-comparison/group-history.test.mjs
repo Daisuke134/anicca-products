@@ -30,3 +30,12 @@ test('the bilingual body links to the group comparison and renders the shared so
   assert.ok(view.includes('id="group-history"'));
   assert.ok(view.includes('/research/group-history.json'));
 });
+
+test('sample limits and comparator inputs accompany the scores in both languages', () => {
+  const d = JSON.parse(load('../../../public/research/group-history.json'));
+  assert.deepEqual(d.controls.transition, { other_teams:11, history_rounds:5, add_per_choice:1 });
+  assert.deepEqual(d.controls.frequency, { own_history_rounds:5 });
+  const view = load('GroupComparison.tsx');
+  assert.ok(view.includes('対照群の開発用データ'));
+  assert.ok(view.includes('control groups for development'));
+});

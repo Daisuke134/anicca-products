@@ -55,6 +55,7 @@ class Comparison(unittest.TestCase):
                 html.replace('Manager v2記号', 'Qwen3 4B記号').replace('Manager v26 letter', 'Qwen3 4B6 letter'),
                 html.replace('本人のみ','本人不明').replace('Own only','Unknown only'),
                 html.replace('−0.00757','+0.00757'),
+                html.replace('対照群の開発用データ','試験').replace('control groups for development','sample'),
             ):
                 with self.subTest(lang=lang), self.assertRaises(ValueError):
                     c.check_page(bad,lang)
