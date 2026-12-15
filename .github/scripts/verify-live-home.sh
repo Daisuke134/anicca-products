@@ -48,7 +48,8 @@ if (( $# == 0 )); then
     cmp "apps/landing/public/open/$asset" "$work/$asset"
   done
   fetch /society-sim/run.json simulation.json
-  node -e 'const run = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
-    require("./apps/landing/public/open/world.js").decode(run)' "$work/simulation.json"
+  node --input-type=module -e 'import {readFileSync} from "node:fs";
+    import {decode} from "./apps/landing/public/open/world.js";
+    decode(JSON.parse(readFileSync(process.argv[1], "utf8")))' "$work/simulation.json"
 fi
 echo "Verified $expected on aniccaai.com"

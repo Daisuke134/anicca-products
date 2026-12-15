@@ -1,71 +1,70 @@
 /* The two arms share one layout. Motion changes presentation only. */
-(function () {
-  "use strict";
-  function decode(d) {
-    function check(ok) { if (!ok) throw new Error("Inconsistent simulation record"); }
-    const n = d.network.n, start = d.intervention.step_from;
-    const id = i => Number.isInteger(i) && i >= 0 && i < n;
-    check(d.format === "anicca-society-sim-run/v1" && d.scenario_id === "health-app-diffusion-jev-001");
-    check(d.engine.decision_model === "typesafe/jev-1.14" && n === 36 && start === 3);
-    check(d.agents.length === n && d.agents.every((a,i)=>a.id === i));
-    check(Number.isFinite(Date.parse(d.generated_at)));
-    const edges = d.network.edges.map(([a,b])=>{
-      check(id(a) && id(b) && a !== b);
-      return [Math.min(a,b),Math.max(a,b)];
+export { decode, layout, coverage };
+function decode(d) {
+  function check(ok) { if (!ok) throw new Error("Inconsistent simulation record"); }
+  const n = d.network.n, start = d.intervention.step_from;
+  const id = i => Number.isInteger(i) && i >= 0 && i < n;
+  check(d.format === "anicca-society-sim-run/v1" && d.scenario_id === "health-app-diffusion-jev-001");
+  check(d.engine.decision_model === "typesafe/jev-1.14" && n === 36 && start === 3);
+  check(d.agents.length === n && d.agents.every((a,i)=>a.id === i));
+  check(Number.isFinite(Date.parse(d.generated_at)));
+  const edges = d.network.edges.map(([a,b])=>{
+    check(id(a) && id(b) && a !== b);
+    return [Math.min(a,b),Math.max(a,b)];
+  });
+  check(edges.length===72 && new Set(edges.map(e=>e.join("-"))).size===edges.length);
+  function steps(arm) {
+    const rows = d.arms[arm].steps;
+    check(rows.length === 6);
+    return rows.map(({step,adopted,adoption_rate},i)=>{
+      check(i===step && Array.isArray(adopted) && adopted.every(id));
+      check(new Set(adopted).size===adopted.length && (!i || rows[i-1].adopted.every(x=>adopted.includes(x))));
+      check(Number.isFinite(adoption_rate) && Math.abs(adoption_rate-adopted.length/n)<1e-8);
+      return [...adopted].sort((a,b)=>a-b);
     });
-    check(edges.length===72 && new Set(edges.map(e=>e.join("-"))).size===edges.length);
-    function steps(arm) {
-      const rows = d.arms[arm].steps;
-      check(rows.length === 6);
-      return rows.map(({step,adopted,adoption_rate},i)=>{
-        check(i===step && Array.isArray(adopted) && adopted.every(id));
-        check(new Set(adopted).size===adopted.length && (!i || rows[i-1].adopted.every(x=>adopted.includes(x))));
-        check(Number.isFinite(adoption_rate) && Math.abs(adoption_rate-adopted.length/n)<1e-8);
-        return [...adopted].sort((a,b)=>a-b);
-      });
-    }
-    const control = steps("control"), intervention = steps("intervention");
-    check(control.slice(0,start).every((v,i)=>v.join() === intervention[i].join()));
-    return {n,start,edges,control,intervention,date:d.generated_at};
   }
-  // Ring initialization preserves local neighbourhoods. Separate close vertices after relaxing.
-  function layout({n,edges}) {
-    const p = Array.from({length:n},(_,i)=>{
-      const a = i*2*Math.PI/n-.4, r = 95+37*Math.cos(i*2.92);
-      return [r*Math.cos(a),r*Math.sin(a)];
-    });
-    for (let k=0;k<180;k++) {
-      const delta=p.map(([x,y])=>[-.012*x,-.012*y]);
-      function pair(i,j,link) {
-        const x=p[i][0]-p[j][0], y=p[i][1]-p[j][1], d=Math.hypot(x,y)||.001;
-        const f=link ? -.032*(d-44) : Math.max(0,39-d)*.18+145/(d*d);
-        for(const [axis,amount] of [x,y].entries()){
-          delta[i][axis]+=amount*f/d;
-          delta[j][axis]-=amount*f/d;
-        }
-      }
-      for (let i=0;i<n;i++) for(let j=0;j<i;j++) pair(i,j,false);
-      for (const [i,j] of edges) pair(i,j,true);
-      for (let i=0;i<n;i++) {
-        const a=p[i], v=delta[i];
-        a[0]+=v[0];a[1]+=v[1];
-        const r=Math.max(1,Math.hypot(...a)/142);
-        a[0]/=r;a[1]/=r;
+  const control = steps("control"), intervention = steps("intervention");
+  check(control.slice(0,start).every((v,i)=>v.join() === intervention[i].join()));
+  return {n,start,edges,control,intervention,date:d.generated_at};
+}
+// Ring initialization preserves local neighbourhoods. Separate close vertices after relaxing.
+function layout({n,edges}) {
+  const p = Array.from({length:n},(_,i)=>{
+    const a = i*2*Math.PI/n-.4, r = 95+37*Math.cos(i*2.92);
+    return [r*Math.cos(a),r*Math.sin(a)];
+  });
+  for (let k=0;k<180;k++) {
+    const delta=p.map(([x,y])=>[-.012*x,-.012*y]);
+    function pair(i,j,link) {
+      const x=p[i][0]-p[j][0], y=p[i][1]-p[j][1], d=Math.hypot(x,y)||.001;
+      const f=link ? -.032*(d-44) : Math.max(0,39-d)*.18+145/(d*d);
+      for(const [axis,amount] of [x,y].entries()){
+        delta[i][axis]+=amount*f/d;
+        delta[j][axis]-=amount*f/d;
       }
     }
-    return p;
+    for (let i=0;i<n;i++) for(let j=0;j<i;j++) pair(i,j,false);
+    for (const [i,j] of edges) pair(i,j,true);
+    for (let i=0;i<n;i++) {
+      const a=p[i], v=delta[i];
+      a[0]+=v[0];a[1]+=v[1];
+      const r=Math.max(1,Math.hypot(...a)/142);
+      a[0]/=r;a[1]/=r;
+    }
   }
-  function coverage({audit,interventions,updated_at}) {
-    const date=Date.parse(updated_at);
-    const total=audit.twin_preregistrations, resolved=audit.resolved_with_actual;
-    if(!Number.isInteger(total)||!Number.isInteger(resolved)||resolved<0||resolved>total||
-       !Number.isFinite(date)||!Array.isArray(interventions)||interventions.length!==total||
-       new Set(interventions.map(row=>row.intervention_id)).size!==total||
-       interventions.some(r=>typeof r.surface!=="string"||!r.surface.trim()||
-         typeof r.intervention_id!=="string"||!r.intervention_id.trim()))throw Error("Invalid coverage");
-    return {total,resolved,surfaces:new Set(interventions.map(r=>r.surface)).size,date};
-  }
-  if (typeof document==="undefined") {module.exports={decode,layout,coverage};return;}
+  return p;
+}
+function coverage({audit,interventions,updated_at}) {
+  const date=Date.parse(updated_at);
+  const total=audit.twin_preregistrations, resolved=audit.resolved_with_actual;
+  if(!Number.isInteger(total)||!Number.isInteger(resolved)||resolved<0||resolved>total||
+     !Number.isFinite(date)||!Array.isArray(interventions)||interventions.length!==total||
+     new Set(interventions.map(row=>row.intervention_id)).size!==total||
+     interventions.some(r=>typeof r.surface!=="string"||!r.surface.trim()||
+       typeof r.intervention_id!=="string"||!r.intervention_id.trim()))throw Error("Invalid coverage");
+  return {total,resolved,surfaces:new Set(interventions.map(r=>r.surface)).size,date};
+}
+if (typeof document!=="undefined") {
   const root=document.getElementById("world");
   const find=id=>root.querySelector("#w-"+id);
   const tr=(en,ja)=>root.lang==="ja"?ja:en;
@@ -192,4 +191,4 @@
       find("scene").hidden=true;
       find("missing").hidden=false;
     });
-})();
+}

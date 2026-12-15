@@ -1,10 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {createRequire} from 'node:module';
+import {decode, layout, coverage} from '../public/open/world.js';
 const load = f=>readFileSync(new URL('../public/'+f,import.meta.url),'utf8');
 const sample = ()=>JSON.parse(load('society-sim/run.json'));
-const {decode, layout}=createRequire(import.meta.url)('../public/open/world.js');
 
 test('real replay, no interpolated outcome or private persona fields',()=>{
   const d=decode(sample());
@@ -41,7 +40,6 @@ test('public overview precedes rankings, reuses the portfolio fetch and keeps th
 });
 
 test('prediction coverage requires distinct registered interventions, real zeros and valid time',()=>{
- const {coverage}=createRequire(import.meta.url)('../public/open/world.js');
  const data=JSON.parse(load('open/simulation-explainability.json'));
  const result=coverage(data);
  assert.equal(result.total,data.interventions.length);
