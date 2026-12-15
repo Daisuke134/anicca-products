@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-15 09:03 JST",
- "updated_at_iso": "2026-12-15T09:03:43.769468+09:00",
+ "updated_at": "2026-12-15 10:29 JST",
+ "updated_at_iso": "2026-12-15T10:29:15.475476+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "source": "anicca-ops team/ontology/latest.json (build_ontology.py)",
- "ontology_built_at": "2026-12-14T21:18+09:00",
+ "ontology_built_at": "2026-12-15T09:05+09:00",
  "totals": {
   "objects": 1044,
   "links": 2163,
@@ -37,9 +37,9 @@
    "OBSERVED_ON": 259
   },
   "observations_by_freshness": {
-   "fresh": 137,
+   "fresh": 56,
    "disconnected": 94,
-   "stale": 11
+   "stale": 92
   },
   "integrity_errors": 0,
   "dangling_links": 0,
@@ -800,8 +800,8 @@
    "id": "platform:bluesky",
    "type": "Platform",
    "name": "Bluesky",
-   "status": "connected",
-   "detail": "live"
+   "status": "disconnected",
+   "detail": "disconnected"
   },
   {
    "id": "platform:braintrust",
@@ -849,8 +849,8 @@
    "id": "platform:devto",
    "type": "Platform",
    "name": "dev.to",
-   "status": "connected",
-   "detail": "live"
+   "status": "disconnected",
+   "detail": "disconnected"
   },
   {
    "id": "platform:fiverr",
@@ -912,8 +912,8 @@
    "id": "platform:instagram",
    "type": "Platform",
    "name": "Instagram",
-   "status": "connected",
-   "detail": "live"
+   "status": "disconnected",
+   "detail": "disconnected"
   },
   {
    "id": "platform:lancers",
@@ -947,8 +947,8 @@
    "id": "platform:linkedin",
    "type": "Platform",
    "name": "LinkedIn",
-   "status": "connected",
-   "detail": "live"
+   "status": "disconnected",
+   "detail": "disconnected"
   },
   {
    "id": "platform:malt",
@@ -961,8 +961,8 @@
    "id": "platform:mastodon",
    "type": "Platform",
    "name": "Mastodon",
-   "status": "connected",
-   "detail": "live"
+   "status": "disconnected",
+   "detail": "disconnected"
   },
   {
    "id": "platform:mercor",
@@ -989,8 +989,8 @@
    "id": "platform:nostr",
    "type": "Platform",
    "name": "Nostr",
-   "status": "connected",
-   "detail": "live"
+   "status": "disconnected",
+   "detail": "disconnected"
   },
   {
    "id": "platform:note",
@@ -1087,22 +1087,22 @@
    "id": "platform:telegraph",
    "type": "Platform",
    "name": "Telegraph",
-   "status": "connected",
-   "detail": "live"
+   "status": "disconnected",
+   "detail": "disconnected"
   },
   {
    "id": "platform:threads",
    "type": "Platform",
    "name": "Threads",
-   "status": "connected",
-   "detail": "live"
+   "status": "disconnected",
+   "detail": "disconnected"
   },
   {
    "id": "platform:tiktok",
    "type": "Platform",
    "name": "TikTok",
-   "status": "connected",
-   "detail": "live"
+   "status": "disconnected",
+   "detail": "disconnected"
   },
   {
    "id": "platform:truelancer",
@@ -1115,8 +1115,8 @@
    "id": "platform:tumblr",
    "type": "Platform",
    "name": "Tumblr",
-   "status": "connected",
-   "detail": "live"
+   "status": "disconnected",
+   "detail": "disconnected"
   },
   {
    "id": "platform:upwork",
@@ -1164,8 +1164,8 @@
    "id": "platform:x",
    "type": "Platform",
    "name": "X",
-   "status": "connected",
-   "detail": "live"
+   "status": "disconnected",
+   "detail": "disconnected"
   },
   {
    "id": "platform:x-email",
@@ -1178,8 +1178,8 @@
    "id": "platform:youtube",
    "type": "Platform",
    "name": "YouTube",
-   "status": "connected",
-   "detail": "live"
+   "status": "disconnected",
+   "detail": "disconnected"
   },
   {
    "id": "platform:ypai",
@@ -1517,9 +1517,9 @@
    "status": "hub",
    "count": 242,
    "breakdown": {
-    "fresh": 137,
+    "fresh": 56,
     "disconnected": 94,
-    "stale": 11
+    "stale": 92
    }
   },
   {
@@ -3802,13 +3802,13 @@
    "id": "platform:tiktok",
    "name": "TikTok",
    "kind": "social",
-   "connection_status": "live",
+   "connection_status": "disconnected",
    "channels": 12,
    "observations": 36,
-   "fresh": 34,
-   "stale": 0,
+   "fresh": 0,
+   "stale": 34,
    "disconnected": 2,
-   "fresh_rate": 0.944
+   "fresh_rate": 0.0
   },
   {
    "id": "platform:revenuecat",
@@ -3826,61 +3826,61 @@
    "id": "platform:instagram",
    "name": "Instagram",
    "kind": "social",
-   "connection_status": "live",
+   "connection_status": "disconnected",
    "channels": 8,
    "observations": 24,
-   "fresh": 16,
-   "stale": 0,
+   "fresh": 0,
+   "stale": 16,
    "disconnected": 8,
-   "fresh_rate": 0.667
+   "fresh_rate": 0.0
   },
   {
    "id": "platform:bluesky",
    "name": "Bluesky",
    "kind": "social",
-   "connection_status": "live",
+   "connection_status": "disconnected",
    "channels": 4,
    "observations": 12,
-   "fresh": 8,
-   "stale": 0,
+   "fresh": 0,
+   "stale": 8,
    "disconnected": 4,
-   "fresh_rate": 0.667
+   "fresh_rate": 0.0
   },
   {
    "id": "platform:mastodon",
    "name": "Mastodon",
    "kind": "social",
-   "connection_status": "live",
+   "connection_status": "disconnected",
    "channels": 4,
    "observations": 12,
-   "fresh": 8,
-   "stale": 0,
+   "fresh": 0,
+   "stale": 8,
    "disconnected": 4,
-   "fresh_rate": 0.667
+   "fresh_rate": 0.0
   },
   {
    "id": "platform:x",
    "name": "X",
    "kind": "social",
-   "connection_status": "live",
+   "connection_status": "disconnected",
    "channels": 4,
    "observations": 12,
-   "fresh": 9,
-   "stale": 0,
+   "fresh": 0,
+   "stale": 9,
    "disconnected": 3,
-   "fresh_rate": 0.75
+   "fresh_rate": 0.0
   },
   {
    "id": "platform:youtube",
    "name": "YouTube",
    "kind": "social",
-   "connection_status": "live",
+   "connection_status": "disconnected",
    "channels": 4,
    "observations": 9,
-   "fresh": 7,
-   "stale": 0,
+   "fresh": 0,
+   "stale": 7,
    "disconnected": 2,
-   "fresh_rate": 0.778
+   "fresh_rate": 0.0
   },
   {
    "id": "platform:substack",
@@ -3889,10 +3889,10 @@
    "connection_status": "live",
    "channels": 2,
    "observations": 8,
-   "fresh": 4,
-   "stale": 0,
+   "fresh": 2,
+   "stale": 2,
    "disconnected": 4,
-   "fresh_rate": 0.5
+   "fresh_rate": 0.25
   },
   {
    "id": "platform:capafy",
@@ -3910,25 +3910,25 @@
    "id": "platform:linkedin",
    "name": "LinkedIn",
    "kind": "social",
-   "connection_status": "live",
+   "connection_status": "disconnected",
    "channels": 2,
    "observations": 6,
-   "fresh": 2,
-   "stale": 0,
+   "fresh": 0,
+   "stale": 2,
    "disconnected": 4,
-   "fresh_rate": 0.333
+   "fresh_rate": 0.0
   },
   {
    "id": "platform:threads",
    "name": "Threads",
    "kind": "social",
-   "connection_status": "live",
+   "connection_status": "disconnected",
    "channels": 2,
    "observations": 6,
-   "fresh": 2,
-   "stale": 0,
+   "fresh": 0,
+   "stale": 2,
    "disconnected": 4,
-   "fresh_rate": 0.333
+   "fresh_rate": 0.0
   },
   {
    "id": "platform:note",
@@ -3973,10 +3973,10 @@
    "connection_status": "live",
    "channels": 0,
    "observations": 4,
-   "fresh": 2,
-   "stale": 2,
+   "fresh": 4,
+   "stale": 0,
    "disconnected": 0,
-   "fresh_rate": 0.5
+   "fresh_rate": 1.0
   },
   {
    "id": "platform:base",
@@ -3985,58 +3985,58 @@
    "connection_status": "live",
    "channels": 0,
    "observations": 3,
-   "fresh": 1,
-   "stale": 2,
+   "fresh": 3,
+   "stale": 0,
    "disconnected": 0,
-   "fresh_rate": 0.333
+   "fresh_rate": 1.0
   },
   {
    "id": "platform:nostr",
    "name": "Nostr",
    "kind": "social",
-   "connection_status": "live",
+   "connection_status": "disconnected",
    "channels": 1,
    "observations": 3,
-   "fresh": 1,
-   "stale": 0,
+   "fresh": 0,
+   "stale": 1,
    "disconnected": 2,
-   "fresh_rate": 0.333
+   "fresh_rate": 0.0
   },
   {
    "id": "platform:telegraph",
    "name": "Telegraph",
    "kind": "social",
-   "connection_status": "live",
+   "connection_status": "disconnected",
    "channels": 1,
    "observations": 3,
-   "fresh": 1,
-   "stale": 0,
+   "fresh": 0,
+   "stale": 1,
    "disconnected": 2,
-   "fresh_rate": 0.333
+   "fresh_rate": 0.0
   },
   {
    "id": "platform:tumblr",
    "name": "Tumblr",
    "kind": "social",
-   "connection_status": "live",
+   "connection_status": "disconnected",
    "channels": 1,
    "observations": 3,
-   "fresh": 1,
-   "stale": 0,
+   "fresh": 0,
+   "stale": 1,
    "disconnected": 2,
-   "fresh_rate": 0.333
+   "fresh_rate": 0.0
   },
   {
    "id": "platform:devto",
    "name": "dev.to",
    "kind": "social",
-   "connection_status": "live",
+   "connection_status": "disconnected",
    "channels": 1,
    "observations": 3,
-   "fresh": 1,
-   "stale": 0,
+   "fresh": 0,
+   "stale": 1,
    "disconnected": 2,
-   "fresh_rate": 0.333
+   "fresh_rate": 0.0
   },
   {
    "id": "platform:alignerr",
@@ -4057,10 +4057,10 @@
    "connection_status": "not_applicable",
    "channels": 1,
    "observations": 2,
-   "fresh": 0,
-   "stale": 2,
+   "fresh": 2,
+   "stale": 0,
    "disconnected": 0,
-   "fresh_rate": 0.0
+   "fresh_rate": 1.0
   },
   {
    "id": "platform:coconala",
@@ -4069,10 +4069,10 @@
    "connection_status": "browser_only",
    "channels": 1,
    "observations": 2,
-   "fresh": 0,
-   "stale": 2,
+   "fresh": 2,
+   "stale": 0,
    "disconnected": 0,
-   "fresh_rate": 0.0
+   "fresh_rate": 1.0
   },
   {
    "id": "platform:contra",
@@ -4093,10 +4093,10 @@
    "connection_status": "browser_only",
    "channels": 1,
    "observations": 2,
-   "fresh": 0,
-   "stale": 2,
+   "fresh": 2,
+   "stale": 0,
    "disconnected": 0,
-   "fresh_rate": 0.0
+   "fresh_rate": 1.0
   },
   {
    "id": "platform:fiverr",
