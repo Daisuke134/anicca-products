@@ -1,0 +1,35 @@
+{
+  "study": "Psych-101 sample 2",
+  "n": 500,
+  "studies": 9,
+  "candidate": "Manager v2 cand1",
+  "reference": "Qwen3 4B Q4",
+  "hits": {
+    "candidate": 212,
+    "mode": 255,
+    "reference": 196,
+    "repeat": 288,
+    "transition": 293
+  },
+  "outside": 13,
+  "delta": 0.032,
+  "ci95": [
+    -0.026845637583892617,
+    0.09844559585492228
+  ],
+  "paired": {
+    "both": 146,
+    "candidate_only": 66,
+    "neither": 238,
+    "reference_only": 50
+  },
+  "dataset_split_sha256": "fd1b4b20e78ea90788014888cdac348b46e5347066ba2b694120292811260166",
+  "source": "https://huggingface.co/datasets/marcelbinz/Psych-101",
+  "changed": {
+    "candidate": 354,
+    "reference": 126
+  },
+  "max_prior_choices": 24,
+  "paired_family_resamples": 20000,
+  "largest_two_families": 356
+}

@@ -1,3 +1,4 @@
+import PersonalComparison from './PersonalComparison';
 import Link from 'next/link';
 import OpinionComparison from './OpinionComparison';
 import EmailComparison from './EmailComparison';
@@ -18,6 +19,9 @@ export default function ModelComparisonBody({ lang }: { lang: 'en' | 'ja' }) {
           {ja ? '行動モデルの比較' : 'Comparing behavior models'}
         </h1>
         <nav aria-label={ja ? '比較を選ぶ' : 'Choose a comparison'} className="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
+          <a className="rounded-full border border-[#cec6ba] px-4 py-3 hover:bg-white" href="#personal">
+            {ja ? '次の選択を予測する ↓' : 'Predicting the next choice ↓'}
+          </a>
           <a className="rounded-full border border-[#cec6ba] px-4 py-3 hover:bg-white" href="#email">
             {ja ? '介入先を選ぶ ↓' : 'Choosing recipients ↓'}
           </a>
@@ -25,6 +29,7 @@ export default function ModelComparisonBody({ lang }: { lang: 'en' | 'ja' }) {
             {ja ? '世論を再現する ↓' : 'Simulating public opinion ↓'}
           </a>
         </nav>
+        <PersonalComparison lang={lang} />
         <EmailComparison lang={lang} />
         <OpinionComparison lang={lang} />
       </article>
