@@ -1,0 +1,33 @@
+name: Verify published Anicca home
+on:
+  workflow_run:
+    workflows: ['Netlify Deploy (Landing)']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: landing-live-check
+  cancel-in-progress: true
+jobs:
+  readback:
+    if: github.repository == 'Daisuke134/anicca-products'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      # Always use trusted main code, never artifacts or the triggering branch.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check production revision, locale and page sections
+        run: |
+          for attempt in 1 2 3; do
+            if bash .github/scripts/verify-live-home.sh; then exit 0; fi
+            if [ "$attempt" != 3 ]; then sleep 30; fi
+          done
+          echo "::error::Published Anicca pages do not match the release on main."
+          exit 1
