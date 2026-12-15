@@ -9,15 +9,24 @@ if [[ ${#pins[@]} != 2 || ${pins[0]} != "${pins[1]}" || ! ${pins[0]} =~ ^[0-9a-f
   echo "Expected matching build and publish revisions" >&2
   exit 1
 fi
+expected=${pins[0]}
+if (( $# )); then
+  if [[ $# != 2 || $1 != "--prior-revision" || ! $2 =~ ^[0-9a-f]{40}$ ]]; then
+    echo "Expected --prior-revision followed by a full commit SHA" >&2
+    exit 1
+  fi
+  expected=$2
+fi
 fetch() {
   curl -fsSL --retry 2 --max-time 20 --proto '=https' --proto-redir '=https' \
+    -H 'Cache-Control: no-cache' \
     -A 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_3 like Mac OS X) AppleWebKit/605.1.15 Version/18.3 Mobile/15E148 Safari/604.1' \
     "https://aniccaai.com$1" -o "$work/$2"
 }
 fetch /manager-release.json release.json
-actual=$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")).revision' "$work/release.json")
-if [[ $actual != "${pins[0]}" ]]; then
-  echo "Production revision differs from main. Expected ${pins[0]}, check /manager-release.json." >&2
+if ! node -e 'const doc = JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));
+  process.exit(doc.revision === process.argv[2] ? 0 : 1)' "$work/release.json" "$expected"; then
+  echo "Production revision differs from $expected, check /manager-release.json." >&2
   exit 1
 fi
 fetch / index.html
@@ -30,4 +39,4 @@ for suffix in '' '/'; do
   done
   node apps/landing/scripts/check-home-release.mjs "$work"
 done
-echo "Verified $actual on aniccaai.com"
+echo "Verified $expected on aniccaai.com"
