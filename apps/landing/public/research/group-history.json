@@ -1,0 +1,39 @@
+{
+  "n": 72,
+  "groups": 12,
+  "added_l3": 0,
+  "delta": -0.007565151206178122,
+  "ci95": [
+    -0.011673491540912203,
+    -0.003022817813170653
+  ],
+  "improved": 10,
+  "brier": {
+    "digit_base_own": 0.8548885333965129,
+    "digit_base_peers": 0.7462762050666804,
+    "digit_manager_own": 0.8950698884331231,
+    "digit_manager_peers": 0.8874346130469992,
+    "letter_base_own": 0.6714188027669238,
+    "letter_base_peers": 0.6578883773086525,
+    "letter_manager_own": 0.6786204984415517,
+    "letter_manager_peers": 0.6710553472353735,
+    "transition": 0.5410016073309116,
+    "frequency": 0.5722222222222223,
+    "uniform": 0.6666666666666667
+  },
+  "source": "https://zenodo.org/records/6561426",
+  "source_sha256": "69b3cdac6967058c945c1bab2f453affb0c72ff1a21dc4c4a88f4b0b07aebeac",
+  "metric": "Mean sum of squared errors over three probabilities (lower is better)",
+  "contrast": "letter_manager_peers minus letter_manager_own",
+  "sample": "Control groups, rounds 1 to 5 predicting round 6. Reused development sample.",
+  "base": "Qwen3 4B Q4",
+  "manager": "Manager v2 cand1 on Qwen3 4B Q4",
+  "letter": "Average probabilities across six label assignments",
+  "digit": "Single digit, conditioned on 0, 2 and 4",
+  "interval": "Paired bootstrap by team, 20000 draws, seed 1215",
+  "inference": "Apple M4 Metal",
+  "report_sha256": [
+    "0599e6cc3af4f2051c4a7e9652156be5ea1c01639c6a710b2ae6daf27d7095dc",
+    "a56671b15035d6d32bca867ac6e71fe8dc4a7fa9a70f370796d6888276cef3aa"
+  ]
+}

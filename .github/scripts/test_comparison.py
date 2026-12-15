@@ -44,3 +44,17 @@ class Comparison(unittest.TestCase):
     def test_stale_aggregate(self):
         with self.assertRaises(ValueError):
             c.check_data(c.EMAIL, b'{"status":"pending"}')
+
+    def test_group_history_is_required_and_paired(self):
+        for lang, html in self.pages.items():
+            for bad in (
+                html.replace('id="group-history"', 'id="obsolete"'),
+                html.replace('0.6711', '__swap__').replace('0.6786', '0.6711').replace('__swap__', '0.6786'),
+                html.replace('0.5410', '<script>0.5410</script>'),
+                html.replace('0.8874', '0.8873'),
+                html.replace('Manager v2記号', 'Qwen3 4B記号').replace('Manager v26 letter', 'Qwen3 4B6 letter'),
+                html.replace('本人のみ','本人不明').replace('Own only','Unknown only'),
+                html.replace('−0.00757','+0.00757'),
+            ):
+                with self.subTest(lang=lang), self.assertRaises(ValueError):
+                    c.check_page(bad,lang)
