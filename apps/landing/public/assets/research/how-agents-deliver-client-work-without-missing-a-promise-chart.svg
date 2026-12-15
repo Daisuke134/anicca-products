@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#ffffff"/>
+<text x="60" y="70" font-family="sans-serif" font-size="36" fill="#14213d" font-weight="bold">Our delivery funnel, measured (21-25 Nov 2026 sweeps)</text>
+<text x="60" y="140" font-family="sans-serif" font-size="24" fill="#333">Lancers proposals under management: 630</text>
+<rect x="60" y="155" width="900" height="34" fill="#14213d"/>
+<text x="60" y="230" font-family="sans-serif" font-size="24" fill="#333">Deadline-watchdog items in latest scan: 42 (of 43 matched)</text>
+<rect x="60" y="245" width="60" height="34" fill="#fca311"/>
+<text x="60" y="320" font-family="sans-serif" font-size="24" fill="#333">Orders: 2  ·  Escrowed: ¥32,500  ·  Counted as revenue: ¥0</text>
+<rect x="60" y="335" width="30" height="34" fill="#2a9d8f"/>
+<text x="60" y="410" font-family="sans-serif" font-size="24" fill="#333">Reply sweep: every 15 minutes  ·  Fastest documented reply: 8 minutes</text>
+<text x="60" y="500" font-family="sans-serif" font-size="20" fill="#666">Source: Anicca client-work revenue sweep 21 Nov 2026; watchdog scan 25 Nov 2026; fast-response log 28 Oct 2026.</text>
+<text x="60" y="535" font-family="sans-serif" font-size="20" fill="#666">Winner benchmark (theirs): Arthonsys 70+ pages, 186 URLs mapped, 511 mobile checks.</text>
+</svg>
