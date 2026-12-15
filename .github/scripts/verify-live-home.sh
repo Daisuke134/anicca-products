@@ -39,4 +39,16 @@ for suffix in '' '/'; do
   done
   node apps/landing/scripts/check-home-release.mjs "$work"
 done
+# Files introduced with this release cannot be required on a prior deployment.
+if (( $# == 0 )); then
+  fetch /open/ dashboard.html
+  for asset in world.js world.css signals.js signals.css; do
+    grep -Fq "/open/$asset" "$work/dashboard.html"
+    fetch "/open/$asset" "$asset"
+    cmp "apps/landing/public/open/$asset" "$work/$asset"
+  done
+  fetch /society-sim/run.json simulation.json
+  node -e 'const run = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+    require("./apps/landing/public/open/world.js").decode(run)' "$work/simulation.json"
+fi
 echo "Verified $expected on aniccaai.com"

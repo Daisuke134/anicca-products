@@ -144,6 +144,26 @@ class Ownership(unittest.TestCase):
         self.assertEqual(args, [prior, [], [], [], prior])
         self.client.api.assert_called_once_with("POST", "/sites/site/deploys/d1/restore")
 
+    def test_unknown_rollback_target_cannot_ship(self):
+        with (
+            patch.object(p, "require_head"),
+            patch.object(p, "live_revision", return_value=OLD_REV),
+            patch.object(p, "smoke", return_value=False),
+            patch.object(p, "upload") as upload,
+        ):
+            with self.assertRaisesRegex(RuntimeError, "preflight"):
+                p.release(self.client, "x", "now")
+            upload.assert_not_called()
+
+    def test_non_object_dashboard_snapshot_is_not_a_success(self):
+        client = Mock()
+        client.current.return_value = NEW
+        with (
+            patch.object(p.time, "sleep"),
+            patch.object(p.urllib.request, "urlopen", side_effect=lambda *a, **kw: BytesIO(b"null")),
+        ):
+            self.assertFalse(p.verify(client, NEW, "now"))
+
     def test_equal_snapshot_on_preview_does_not_pass(self):
         client = Mock()
         client.current.return_value = OTHER

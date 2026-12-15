@@ -149,7 +149,8 @@ def verify(client, own, stamp):
                 LIVE + "/open/data.json", headers={"Cache-Control": "no-cache"}
             )
             with urllib.request.urlopen(req, timeout=20) as resp:
-                if json.load(resp).get("updated_at") != stamp:
+                snapshot = json.load(resp)
+                if not isinstance(snapshot, dict) or snapshot.get("updated_at") != stamp:
                     continue
         except (OSError, ValueError):
             continue
@@ -168,7 +169,7 @@ def release(client, sha, stamp):
     prior = client.current()
     # A pin bump must not disqualify the currently healthy rollback target.
     prior_revision = live_revision()
-    healthy = smoke(prior_revision=prior_revision)
+    check(smoke(prior_revision=prior_revision), "No verified rollback target in preflight")
     check(client.current() == prior, "Production changed during the preflight")
     require_head(sha)
     own = client.receipt(upload(client.site, sha), prior)
@@ -176,15 +177,14 @@ def release(client, sha, stamp):
     if verify(client, own, stamp):
         print("Verified published build", own)
         return
-    if healthy:
-        client.rollback(own, prior)
-        time.sleep(20)
-        check(
-            smoke(prior_revision=prior_revision) and client.current() == prior,
-            "Restored site failed verification",
-        )
-        raise RuntimeError("Publication failed. Verified previous deploy restored.")
-    raise RuntimeError("Publication failed. No verified rollback target.")
+    client.rollback(own, prior)
+    time.sleep(20)
+    check(
+        smoke(prior_revision=prior_revision) and client.current() == prior,
+        "Restored site failed verification",
+    )
+    raise RuntimeError("Publication failed. Verified previous deploy restored.")
+
 
 
 if __name__ == "__main__":
