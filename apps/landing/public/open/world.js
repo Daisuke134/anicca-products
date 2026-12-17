@@ -177,12 +177,12 @@ if (typeof document!=="undefined") {
   function language(lang){
     root.lang=lang;
     root.querySelectorAll("[data-ja]").forEach(el=>{el.textContent=el.dataset[lang];});
-    find("lang").textContent=tr("日本語","English");
+    find("lang").textContent=tr("Japanese","English");
     paint();
     document.dispatchEvent(new CustomEvent("world-language"));
   }
   find("lang").onclick=()=>language(tr("ja","en"));
-  language((navigator.language||"").startsWith("ja")?"ja":"en");
+  language("en");
   fetch("/society-sim/run.json",{signal:AbortSignal.timeout(15000)})
     .then(r=>{if(!r.ok)throw Error();return r.json();})
     .then(data=>{
