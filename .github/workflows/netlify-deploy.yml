@@ -175,7 +175,7 @@ jobs:
         working-directory: apps/landing
         run: node scripts/stage-open-data.mjs
 
-      - name: Seed previous App Store and Mixpanel snapshots
+      - name: Seed previous App Store analytics snapshot
         if: github.ref == 'refs/heads/main'
         working-directory: apps/landing
         run: |
