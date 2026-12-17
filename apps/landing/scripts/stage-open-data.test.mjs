@@ -70,3 +70,29 @@ test('keeps a valid canonical file when there are no timestamped snapshots', (t)
   assert.deepEqual(result, { staged: false, source: 'data.json' });
   assert.equal(JSON.parse(readFileSync(join(outputDir, 'data.json'), 'utf8')).marker, 'canonical');
 });
+
+import { aggregateAniccaScreenEvents } from './open-mixpanel-analytics.mjs';
+import { seedProductionScreens } from './stage-open-data.mjs';
+
+test('keep the latest verified production screens across Export timeouts without replacing the funnel', () => {
+  const sample = day => aggregateAniccaScreenEvents([{event:'screen_viewed', properties:{
+    app_id:'ai.anicca.app.ios', app_environment:'production', screen_instance_id:'demo', screen_id:'home'
+  }}], {observedAt:new Date(day)});
+  const old = {...sample('2026-11-18T12:00Z'), funnel:{marker:'local'}};
+  const latest = {...sample('2026-12-17T10:32Z'), funnel:{marker:'remote'}};
+  const now = new Date('2026-12-17T13:00Z');
+  const target = {product_analytics:{anicca_ios:old}};
+  const seed = candidate => seedProductionScreens(target, candidate, now);
+  for (const candidate of [null, {...latest, status:'unavailable'}, {...latest,app_environment:'simulator'},
+    {...latest,data_from:'2025-01-01'}, {...latest,observed_at:'2026-12-17T23:00Z'},
+    {...latest,coverage:{}}, {...latest,source:'other'}, {...latest,distinct_id:'private'}]) {
+    assert.equal(seed(candidate),false);
+    assert.equal(target.product_analytics.anicca_ios,old);
+  }
+  assert.equal(seed(latest),true);
+  const expected = {...latest,funnel:old.funnel};
+  assert.deepEqual(target.product_analytics.anicca_ios,expected);
+  assert.equal(seed(old),false);
+  assert.equal(seed(sample('2026-12-17T04:58Z')),false);
+  assert.deepEqual(target.product_analytics.anicca_ios,expected);
+});
