@@ -8,20 +8,26 @@ import {spawnSync} from 'node:child_process';
 
 const checker = fileURLToPath(new URL('./check-home-release.mjs', import.meta.url));
 const combo = '<figure data-combo="sample"></figure>'.repeat(3);
-const home = '<div id="pathway"></div><div id="leaderboard"></div><div id="surfaces"></div>';
+const home = name => {
+  const ja = name === 'ja';
+  return '<nav id="pathway"><a href="#model">Manager</a><a id="leaderboard" href="' +
+    (ja ? '/managerbench/ja' : '/managerbench') + '">ManagerBench ' +
+    (ja ? 'モデルを比較する' : 'Explore ManagerBench') +
+    '</a><a href="#surfaces">Anicca</a></nav><div id="surfaces"></div><div id="model"></div>';
+};
 const common = '<div id="matched-pilot"></div>' + combo;
 const article = '<div id="countries"></div><div id="compare"></div>';
 
-function fixture(t) {
+function fixture(t, render = home, args = []) {
   const dir = mkdtempSync(join(tmpdir(), 'home-check-'));
   t.after(() => rmSync(dir, {recursive:true, force:true}));
   mkdirSync(join(dir,'managerbench'));
   for (const name of ['index','en','ja','managerbench','managerbench/ja']) {
-    writeFileSync(join(dir,name+'.html'), common + (name.startsWith('managerbench') ? article : home));
+    writeFileSync(join(dir,name+'.html'), name.startsWith('managerbench') ? common + article : render(name));
   }
   return (name, extra) => {
-    writeFileSync(join(dir,name+'.html'), common + home + extra);
-    return spawnSync(process.execPath,[checker,dir],{encoding:'utf8'});
+    writeFileSync(join(dir,name+'.html'), render(name) + extra);
+    return spawnSync(process.execPath,[checker,dir,...args],{encoding:'utf8'});
   };
 }
 
@@ -46,4 +52,21 @@ test('keeps research, reviews and unrelated fragments accessible', t => {
     '<div class="questionnaire-methods">Seven days of data</div>' +
     '<style>#survey {color: red}</style><!-- id="survey" --><p>App Store · JPN</p>');
   assert.equal(result.status, 0, result.stderr);
+});
+
+test('rejects an embedded comparison even when the card is present', t => {
+  const result = fixture(t)('ja', common);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /ja.html still contains comparison details/);
+});
+
+test('only the pinned rollback revision may use the previous comparison layout', t => {
+  const prior = '0638a5c485ee1074d516d29231a71bade1c248d4';
+  const previous = () => '<nav id="pathway"></nav><div id="leaderboard"></div><div id="surfaces"></div>' + common;
+  const check = fixture(t, previous, ['--prior-revision', prior]);
+  assert.equal(check('en', '').status, 0);
+  assert.equal(check('ja', '<div id="survey"></div>').status, 1);
+  assert.equal(fixture(t, previous)('ja', '').status, 1);
+  assert.equal(fixture(t, previous, ['--prior-revision', 'a'.repeat(40)])('ja', '').status, 1);
+  assert.equal(fixture(t, home, ['--prior-revision', 'a'.repeat(40)])('ja', '').status, 0);
 });
