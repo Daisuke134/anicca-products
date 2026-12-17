@@ -1,3 +1,4 @@
+import { getMaturedReportingWindow } from './open-mixpanel-analytics.mjs';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -148,6 +149,21 @@ export function validateOpenData(content, { requireProductAnalytics = true } = {
   const data = JSON.parse(content);
   if (!Array.isArray(data?.summary?.platforms) || !Array.isArray(data?.kpis)) {
     throw new Error('Open dashboard data is missing platforms or KPIs');
+  }
+  const observation = data.product_analytics?.screen_observation;
+  if (observation !== undefined) {
+    if (!observation || Object.keys(observation).sort().join(',') !== 'data_from,data_to,observed_at,source,views'
+      || observation.source !== 'Mixpanel Segmentation + Activity Feed'
+      || typeof observation.observed_at !== 'string'
+      || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|\+00:00)$/.test(observation.observed_at)
+      || !Number.isFinite(Date.parse(observation.observed_at))
+      || (observation.views !== null && !(Number.isSafeInteger(observation.views) && observation.views >= 10))) {
+      throw new Error('Invalid independent screen observation');
+    }
+    const window = getMaturedReportingWindow(new Date(observation.observed_at));
+    if (observation.data_from !== window.fromDate || observation.data_to !== window.toDate) {
+      throw new Error('Independent screen observation window mismatch');
+    }
   }
   const analytics = data.product_analytics?.anicca_ios;
   if (analytics) validateAniccaAnalytics(analytics);
