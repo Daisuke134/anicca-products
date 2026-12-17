@@ -37,7 +37,7 @@ for suffix in '' '/'; do
     fetch "/$lang$suffix" "$lang.html"
     grep -Eq "<html[^>]*lang=\"$lang\"" "$work/$lang.html" || { echo "Wrong locale /$lang$suffix"; exit 1; }
   done
-  node apps/landing/scripts/check-home-release.mjs "$work"
+  node apps/landing/scripts/check-home-release.mjs "$work" "$@"
 done
 # Files introduced with this release cannot be required on a prior deployment.
 if (( $# == 0 )); then
