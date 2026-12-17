@@ -199,6 +199,7 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 .ofrow{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line2);padding:7px 0 2px}
 .ofl{color:var(--mut);font-size:12px}.ofv{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
 .ofn{font-size:11px;color:var(--faint);line-height:1.45;padding-bottom:3px}
+@media(max-width:600px){:is(#card-rankings,#card-transparency,#card-ontology,#card-token-survival,#card-twin-loop) h2 .scope{display:block;float:none;margin:3px 0 0}}
 </style><link rel="stylesheet" href="/open/world.css"><link rel="stylesheet" href="/open/signals.css"></head><body><div class="w">
 <h1>Anicca Open Dashboard</h1>
 <section id="team-progress" class="c" lang="en" aria-labelledby="team-progress-title" style="margin:12px 0 20px;padding:15px 0 9px;overflow-wrap:anywhere">
@@ -213,7 +214,7 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
   <p style="max-width:74ch;margin:0;line-height:1.6">Publish one case that traces a request, receipt, decision, and verification between agents, with evidence anyone can check.</p>
 </section>
 <section id="world" lang="en" aria-labelledby="w-title">
-  <div class="w-meta"><span data-en="Society simulation · Recorded run" data-ja="社会シミュレーション · 記録の再生">Society simulation · Recorded run</span><button id="w-lang">日本語</button></div>
+  <div class="w-meta"><span data-en="Society simulation · Recorded run" data-ja="社会シミュレーション · 記録の再生">Society simulation · Recorded run</span><button id="w-lang">Japanese</button></div>
   <h2 id="w-title" data-en="What changes when friends reach out?" data-ja="ひと声で、どう変わる？">What changes when friends reach out?</h2>
   <p class="w-sub" data-en="The same 36 simulated people, with the same connections. At step 3, one group gets a personal sleep message and an invitation from two friends to try a meditation app." data-ja="同じつながりを持つ仮想の36人。ステップ3で片方だけに、睡眠についての個別メッセージと友人2人からの瞑想アプリへの招待が届きます。">The same 36 simulated people, with the same connections. At step 3, one group gets a personal sleep message and an invitation from two friends to try a meditation app.</p>
   <div id="w-scene">
@@ -254,8 +255,8 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 <script type="module" src="/open/world.js"></script>
 
 
-<div class="tier" id="rankings-band"><b>MAIN · 世界順位 · WORLD RANKINGS — INTERVENTION / HUMAN BEHAVIOR / SOCIETY SIMULATION</b><span id="rankings-upd">Loading…</span></div>
-<div class="c" id="card-rankings" style="margin-bottom:12px"><h2>世界一は誰か、私たちは世界何位か <span class="scope">MEASURED, OR UNMEASURED — NEVER INVENTED</span></h2>
+<div class="tier" id="rankings-band"><b>MAIN · WORLD RANKINGS — INTERVENTION / HUMAN BEHAVIOR / SOCIETY SIMULATION</b><span id="rankings-upd">Loading…</span></div>
+<div class="c" id="card-rankings" style="margin-bottom:12px"><h2>Who leads, and where does Anicca rank? <span class="scope">MEASURED, OR UNMEASURED — NEVER INVENTED</span></h2>
 <div id="rankings-body" aria-live="polite"><div class="m">Loading…</div></div>
 <p class="zero" style="margin:8px 0 0">What we cannot measure, compare and evaluate, we cannot improve. Ranks come only from published benchmark figures with sources; where no common benchmark exists we say UNMEASURED and show the wiring that will make the rank sayable. Source: world-rankings.json, refreshed hourly; page re-reads every 15 minutes.</p></div>
 <script>
@@ -266,7 +267,7 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
     var el=document.getElementById('rankings-body'); if(!el) return;
     el.innerHTML='<p style="margin:4px 0">'+esc(d.principle)+'</p>'+d.domains.map(function(dom){
       var rows=dom.table.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td><td><a href="'+esc(r[2])+'" target="_blank" rel="noopener">source</a></td></tr>';}).join('');
-      return '<h3 style="margin:16px 0 6px">'+esc(dom.title_ja)+' · '+esc(dom.title_en)+'</h3>'
+      return '<h3 style="margin:16px 0 6px">'+esc(dom.title_en || 'Benchmark domain')+'</h3>'
         +'<p style="margin:4px 0"><b>World best:</b> '+esc(dom.world_best)+'</p>'
         +'<p style="margin:4px 0"><b>Anicca rank:</b> '+esc(dom.anicca_rank)+'</p>'
         +'<p style="margin:4px 0"><b>Anicca measured:</b> '+esc(dom.anicca_measured)+'</p>'
@@ -279,13 +280,14 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
   load(); setInterval(load,15*60*1000);
 })();
 </script>
-<div class="tier" id="transparency-band"><b>MAIN · 完全透明性 · FULL TRANSPARENCY &amp; EXPLAINABILITY</b><span id="transparency-upd">Loading…</span></div>
-<div class="c" id="card-transparency" style="margin-bottom:12px"><h2>なぜそのシミュレーションか、なぜその意思決定か、なぜその介入か、どのツインが何と言ったか <span class="scope">WHY · CANDIDATES · TWINS · PREDICTION · MEASURED DIFF</span></h2>
+<div class="tier" id="transparency-band"><b>MAIN · FULL TRANSPARENCY &amp; EXPLAINABILITY</b><span id="transparency-upd">Loading…</span></div>
+<div class="c" id="card-transparency" style="margin-bottom:12px"><h2>How simulations inform intervention decisions <span class="scope">WHY · CANDIDATES · TWINS · PREDICTION · MEASURED DIFF</span></h2>
 <div id="transparency-body" aria-live="polite"><div class="m">Loading…</div></div>
 <p class="zero" style="margin:8px 0 0">Full visibility, transparency and explainability as a company — for AI alignment and AI safety, building in public as the most open transparent company in the world (founder, 2026-12-14). Every intervention / decision / simulation shows its candidate options, which digital twins (age band, segment, dukkha type) reacted, why the chosen option won, the preregistered prediction, and the measured diff after execution. Exceptions stay private: secrets, family/personal data, raw me data. Source: transparency.json (anicca-ops team/metrics/twin-preregistrations.jsonl + team/twin/population.jsonl). Page re-reads every 15 minutes.</p></div>
 <script>
 (function(){
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function sourceText(value){const raw=String(value==null?'':value);return /[\u3040-\u30ff\u3400-\u9fff]/.test(raw) ? '<details class="source-language"><summary>Original source text (Japanese)</summary><div lang="ja">'+esc(raw)+'</div></details>' : esc(raw);}
   function breakdown(o){if(!o)return '—';return Object.keys(o).map(function(k){return esc(k)+' '+o[k];}).join(' · ');}
   function render(d,sim){
     var el=document.getElementById('transparency-body'); if(!el)return;
@@ -295,25 +297,25 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
     h+='<p style="margin:6px 0"><b>'+d.totals.preregistered+'</b> preregistered simulations · <b>'+d.totals.calibration_pairs+'</b> calibration pairs (measured diffs) — gaps are labelled, never hidden.</p>';
     var simById={}; if(sim){(sim.interventions||[]).forEach(function(x){simById[x.intervention_id]=x;});
       var a=sim.audit||{};
-      h+='<p style="margin:6px 0"><b>監査 audit:</b> chosen=A '+a.chosen_always_A+'/'+a.twin_preregistrations+' (B often abstract strawman — weak evidence) · original explainability '+a.with_original_explainability+'/'+a.twin_preregistrations+' · presim-log '+a.presim_log_rows+' rows, intervention_id '+a.presim_log_with_intervention_id+', actual '+a.presim_log_with_actual+'. Model: deterministic keyword heuristic, zero LLM; twin voices are score decompositions, not quotes.</p>';
-      h+='<p style="margin:6px 0;color:#b42318"><b>シミュレーションなし not simulated:</b></p><ul style="margin:2px 0 8px;padding-left:18px">'+(a.not_simulated_examples||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';}
+      h+='<p style="margin:6px 0"><b>Audit:</b> chosen=A '+a.chosen_always_A+'/'+a.twin_preregistrations+' (B often abstract strawman — weak evidence) · original explainability '+a.with_original_explainability+'/'+a.twin_preregistrations+' · presim-log '+a.presim_log_rows+' rows, intervention_id '+a.presim_log_with_intervention_id+', actual '+a.presim_log_with_actual+'. Model: deterministic keyword heuristic, zero LLM; twin voices are score decompositions, not quotes.</p>';
+      h+='<p style="margin:6px 0;color:#b42318"><b>Not simulated:</b></p><ul style="margin:2px 0 8px;padding-left:18px">'+(a.not_simulated_examples||[]).map(function(x){return '<li>'+sourceText(x)+'</li>';}).join('')+'</ul>';}
     d.items.forEach(function(i){
       h+='<div style="border-top:1px solid rgba(127,127,127,.3);padding:10px 0">';
       h+='<div><b>'+esc(i.surface)+'</b> · '+esc(i.ts_jst)+' · <code>'+esc(i.intervention_id)+'</code> · status '+esc(i.status)+' · twins '+i.sample_n+'/'+i.population_size+'</div>';
       (i.candidates||[]).forEach(function(c){
         var pr=(i.predictions||{})[c.id]||{};
-        h+='<div style="margin:4px 0 4px 12px">'+(i.chosen===c.id?'✅':'▫️')+' <b>'+esc(c.id)+'</b> '+esc(c.text_preview||'')+' <span style="opacity:.75">(predicted '+esc(i.outcome)+' mean '+(pr.weighted_mean!=null?pr.weighted_mean:'—')+')</span></div>';
+        h+='<div style="margin:4px 0 4px 12px">'+(i.chosen===c.id?'✅':'▫️')+' <b>'+esc(c.id)+'</b> '+sourceText(c.text_preview||'')+' <span style="opacity:.75">(predicted '+esc(i.outcome)+' mean '+(pr.weighted_mean!=null?pr.weighted_mean:'—')+')</span></div>';
       });
-      h+='<div style="margin:4px 0 4px 12px">なぜ採用したか / Why: '+esc(i.why_chosen||'—')+'</div>';
+      h+='<div style="margin:4px 0 4px 12px">Why this was chosen: '+sourceText(i.why_chosen||'—')+'</div>';
       var t=i.twins_who_reacted||{};
-      h+='<div style="margin:4px 0 4px 12px">どのツインが反応したか / Twins: 年齢 '+breakdown(t.by_age_band)+' | segment '+breakdown(t.by_segment)+' | dukkha '+breakdown(t.by_dukkha_type)+'</div>';
-      if(t.verbal_statements_note)h+='<div style="margin:4px 0 4px 12px;opacity:.8">'+esc(t.verbal_statements_note)+'</div>';
+      h+='<div style="margin:4px 0 4px 12px">Twins by age: '+breakdown(t.by_age_band)+' | segment '+breakdown(t.by_segment)+' | dukkha '+breakdown(t.by_dukkha_type)+'</div>';
+      if(t.verbal_statements_note)h+='<div style="margin:4px 0 4px 12px;opacity:.8">'+sourceText(t.verbal_statements_note)+'</div>';
       var sx=simById[i.intervention_id];
       if(sx&&sx.explainability){var ex=sx.explainability;
-        h+='<div style="margin:4px 0 4px 12px"><b>年齢層別反応 age-band reaction:</b> '+['20s','30s','40s','50s','60s+'].map(function(b){return b+' '+(i.candidates||[]).map(function(c){var g=((ex.by_age_band||{})[c.id]||{})[b];return c.id+'='+(g?g.mean+'(n='+g.n+')':'—');}).join(' vs ');}).join(' · ')+'</div>';
-        h+='<div style="margin:4px 0 4px 12px"><b>ツインの声 twin voices:</b><ul style="margin:2px 0;padding-left:18px">'+(ex.twin_voices||[]).map(function(v){return '<li>'+esc(v.age_band)+' '+esc(v.persona_id)+' ('+esc(v.archetype)+', '+esc(v.dukkha_type)+'): chosen '+v.score_chosen+' vs runner-up '+v.score_runner_up+' → '+esc(v.prefers)+' — '+esc(v.verdict_reason)+'</li>';}).join('')+'</ul></div>';
+        h+='<div style="margin:4px 0 4px 12px"><b>Reactions by age band:</b> '+['20s','30s','40s','50s','60s+'].map(function(b){return b+' '+(i.candidates||[]).map(function(c){var g=((ex.by_age_band||{})[c.id]||{})[b];return c.id+'='+(g?g.mean+'(n='+g.n+')':'—');}).join(' vs ');}).join(' · ')+'</div>';
+        h+='<div style="margin:4px 0 4px 12px"><b>Twin score explanations:</b><ul style="margin:2px 0;padding-left:18px">'+(ex.twin_voices||[]).map(function(v){return '<li>'+esc(v.age_band)+' '+esc(v.persona_id)+' ('+esc(v.archetype)+', '+esc(v.dukkha_type)+'): chosen '+v.score_chosen+' vs runner-up '+v.score_runner_up+' → '+esc(v.prefers)+' — '+sourceText(v.verdict_reason)+'</li>';}).join('')+'</ul></div>';
         h+='<div style="margin:4px 0 4px 12px;opacity:.8">explainability source: '+esc(sx.explainability_source)+'</div>';}
-      h+='<div style="margin:4px 0 4px 12px">実測diff / Measured diff: '+(i.measured_diff?esc(JSON.stringify(i.measured_diff)):esc(i.measured_diff_note||'—'))+'</div>';
+      h+='<div style="margin:4px 0 4px 12px">Measured difference: '+(i.measured_diff?esc(JSON.stringify(i.measured_diff)):sourceText(i.measured_diff_note||'—'))+'</div>';
       h+='</div>';
     });
     el.innerHTML=h;
@@ -322,8 +324,8 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
   load(); setInterval(load,15*60*1000);
 })();
 </script>
-<div class="tier" id="ontology-band"><b>MAIN · オントロジー全体 · THE WHOLE ONTOLOGY</b><span id="ontology-upd">Loading…</span></div>
-<div class="c" id="card-ontology" style="margin-bottom:12px"><h2>苦しみ → シミュレーション → 介入 → 反応 → diff — 全体グラフ <span class="scope">ONTOLOGY GRAPH · ALL SURFACES</span></h2>
+<div class="tier" id="ontology-band"><b>MAIN · THE WHOLE ONTOLOGY</b><span id="ontology-upd">Loading…</span></div>
+<div class="c" id="card-ontology" style="margin-bottom:12px"><h2>Distress → simulation → intervention → response → measured difference <span class="scope">ONTOLOGY GRAPH · ALL SURFACES</span></h2>
 <div id="ontology-body" aria-live="polite"><div class="m">Loading…</div></div>
 <p class="zero" style="margin:8px 0 0">Every named object in the company ontology is a node; Stimulus / Response / MetricObservation / Blocker are aggregate hubs with status breakdowns. Green = connected/live, amber = stale or browser-only, red = disconnected, grey = unmeasured/unknown. Source: ontology-graph.json (anicca-ops team/ontology/latest.json, refreshed hourly). Page re-reads every 15 minutes.</p></div>
 <script>
@@ -345,36 +347,47 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
     var t=d.totals||{}, fr=t.observations_by_freshness||{};
     var L=state.loop||{}, js=L.jetstream_sample||{}, iv=L.interventions||{};
     var flow='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">'
-      +flowBox('① 苦しみ信号 DUKKHA',(js.signals_per_min!=null?js.signals_per_min+'/分':'未計測'),'Bluesky Jetstream実測<br>重み付き '+(js.dukkha_per_min!=null?js.dukkha_per_min+'/分':'—')+' · crisis '+(js.crisis_flagged!=null?js.crisis_flagged:'—'),'#ef4444')+arrow
-      +flowBox('② シミュレーション','ツイン270人','統一人口ツイン事前登録<br>MiroFish: 2026-11-14 backtest 3件のみ<br>OASIS: 未導入（adapter配線済み）','#818cf8')+arrow
-      +flowBox('③ 介入 INTERVENTION',(iv.replies_sent!=null?iv.replies_sent+'件':'—'),'実返信（沈黙ゲートON）<br>完全接続面 '+t.fully_connected_surfaces+'/30 (0%)','#f59e0b')+arrow
-      +flowBox('④ 反応 RESPONSE','176 / 259','measured / 全Response<br>disconnected 83','#22c55e')+arrow
-      +flowBox('⑤ DIFF → 学習','較正 0件','resolve較正ペア<br>ここが最大の穴','#38bdf8')
+      +flowBox('① Distress signals (dukkha)',(js.signals_per_min!=null?js.signals_per_min+'/min':'Not measured'),'Bluesky Jetstream observations<br>Weighted rate '+(js.dukkha_per_min!=null?js.dukkha_per_min+'/min':'—')+' · crisis '+(js.crisis_flagged!=null?js.crisis_flagged:'—'),'#ef4444')+arrow
+      +flowBox('② Simulation','270 twins','Preregistration for the unified twin population<br>MiroFish: three backtests only (November 14, 2026)<br>OASIS: not deployed (adapter wired)','#818cf8')+arrow
+      +flowBox('③ Intervention',(iv.replies_sent!=null?iv.replies_sent+' replies':'—'),'Actual replies (silence gate on)<br>Fully connected surfaces '+t.fully_connected_surfaces+'/30 (0%)','#f59e0b')+arrow
+      +flowBox('④ Response','176 / 259','measured / total responses<br>disconnected 83','#22c55e')+arrow
+      +flowBox('⑤ Measured difference → learning','0 calibration pairs','Resolved pairs for calibration<br>Largest remaining gap','#38bdf8')
       +'</div>';
     var totalObs=(fr.fresh||0)+(fr.stale||0)+(fr.disconnected||0)||1;
     var bar='<div style="display:flex;height:18px;border-radius:9px;overflow:hidden;margin:6px 0 2px" title="observations freshness">'
       +'<div style="background:#22c55e;width:'+(100*(fr.fresh||0)/totalObs)+'%"></div>'
       +'<div style="background:#f59e0b;width:'+(100*(fr.stale||0)/totalObs)+'%"></div>'
       +'<div style="background:#ef4444;width:'+(100*(fr.disconnected||0)/totalObs)+'%"></div></div>'
-      +'<div style="font-size:11px;opacity:.8">計測240件: <span style="color:#22c55e">● fresh '+fr.fresh+'</span> · <span style="color:#f59e0b">● stale '+fr.stale+'</span> · <span style="color:#ef4444">● disconnected '+fr.disconnected+'</span></div>';
+      +'<div style="font-size:11px;opacity:.8">240 observations: <span style="color:#22c55e">● fresh '+fr.fresh+'</span> · <span style="color:#f59e0b">● stale '+fr.stale+'</span> · <span style="color:#ef4444">● disconnected '+fr.disconnected+'</span></div>';
     var types={}; d.nodes.forEach(function(n){types[n.type]=(types[n.type]||0)+1;});
-    var btns='<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px"><button data-f="" style="cursor:pointer;border-radius:999px;padding:4px 12px;border:1px solid #888;background:'+(!state.filter?'#818cf8':'transparent')+';color:'+(!state.filter?'#fff':'inherit')+';font-weight:700">全部 '+d.nodes.length+'</button>'
+    var btns='<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px"><button data-f="" style="cursor:pointer;border-radius:999px;padding:4px 12px;border:1px solid #888;background:'+(!state.filter?'#818cf8':'transparent')+';color:'+(!state.filter?'#fff':'inherit')+';font-weight:700">All '+d.nodes.length+'</button>'
       +Object.keys(types).sort().map(function(k){return '<button data-f="'+esc(k)+'" style="cursor:pointer;border-radius:999px;padding:4px 12px;border:1px solid '+(TYPECOL[k]||'#888')+';background:'+(state.filter===k?(TYPECOL[k]||'#888'):'transparent')+';color:'+(state.filter===k?'#fff':'inherit')+'"><span style="color:'+(state.filter===k?'#fff':(TYPECOL[k]||'#888'))+'">●</span> '+esc(k)+' '+types[k]+'</button>';}).join('')+'</div>';
     var legend=Object.keys(COL).map(function(k){return '<span style="color:'+COL[k]+'">●</span> '+k;}).join(' · ');
     el.innerHTML='<div style="display:flex;gap:8px;flex-wrap:wrap">'
-      +kpi(t.objects,'オブジェクト','#38bdf8')+kpi(t.links,'リンク','#a78bfa')
-      +kpi(fr.fresh+'<span style="font-size:13px"> / '+totalObs+'</span>','fresh計測','#22c55e')
+      +kpi(t.objects,'Objects','#38bdf8')+kpi(t.links,'Links','#a78bfa')
+      +kpi(fr.fresh+'<span style="font-size:13px"> / '+totalObs+'</span>','Fresh observations','#22c55e')
       +kpi(fr.disconnected,'disconnected','#ef4444')
-      +kpi(t.fully_connected_surfaces+'<span style="font-size:13px"> / 30</span>','完全接続面 (0%)','#f59e0b')
-      +kpi(stale?'STOPPED':'RUNNING','更新 '+esc(d.updated_at),stale?'#ef4444':'#22c55e')
+      +kpi(t.fully_connected_surfaces+'<span style="font-size:13px"> / 30</span>','Fully connected surfaces (0%)','#f59e0b')
+      +kpi(stale?'STOPPED':'RUNNING','Updated '+esc(d.updated_at),stale?'#ef4444':'#22c55e')
       +'</div>'+flow+bar+btns
-      +'<div style="font-size:11px;opacity:.85;margin:4px 0">'+legend+' · ノードにカーソルで詳細 · 大きい点＝ハブ（Stimulus×276 / Response×259 / MetricObservation×240 / Blocker×60）</div>'
+      +'<div style="font-size:11px;opacity:.85;margin:4px 0">'+legend+' · Hover over a node for details. Larger dots are hubs (Stimulus ×276 / Response ×259 / MetricObservation ×240 / Blocker ×60).</div>'
       +'<div style="position:relative;background:radial-gradient(circle at 50% 40%,rgba(129,140,248,.14),rgba(0,0,0,.06) 70%);border:1px solid rgba(127,127,127,.3);border-radius:16px;overflow:hidden">'
       +'<canvas id="onto-canvas" style="width:100%;height:560px;display:block"></canvas>'
       +'<div id="onto-tip" style="position:absolute;pointer-events:none;background:rgba(10,10,20,.92);color:#fff;padding:6px 10px;border-radius:8px;font-size:12px;display:none;max-width:280px"></div></div>'
       +'<p class="zero" style="margin:6px 0 0">'+esc(d.note||'')+' '+esc(t.fully_connected_note||'')+'</p>';
     el.querySelectorAll('button[data-f]').forEach(function(b){b.onclick=function(){state.filter=b.getAttribute('data-f')||null;render();};});
     drawGraph(d);
+  }
+  function nodeLabel(node){
+    const name=String(node.name||'');
+    if(!/[\u3040-\u30ff\u3400-\u9fff]/.test(name)) return name;
+    const labels={
+      'agent:grok-sanbo':'Company coordinator',
+      'channel:capafy:anicca':'Capafy Anicca (all agents)',
+      'product:honne':'Honne (text message decoder)',
+      'product:obou':'OBOU (watercolor monk)'
+    };
+    return labels[node.id] || (/^[a-z0-9:_-]+$/i.test(node.id) ? node.id : 'Source node');
   }
   function drawGraph(d){
     var cv=document.getElementById('onto-canvas'); if(!cv) return;
@@ -421,7 +434,7 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
         ctx.lineWidth=3;ctx.strokeStyle=COL[n.status]||COL.unknown;ctx.stroke();
         if(n.status==='hub'||n.type==='Company'||n.type==='Product'||state.hover===n.id){
           ctx.font=(n.status==='hub'?'800 13px':'600 11px')+' sans-serif';ctx.textAlign='center';
-          ctx.fillStyle='rgba(20,20,30,.85)';var label=n.name;
+          ctx.fillStyle='rgba(20,20,30,.85)';var label=nodeLabel(n);
           var tw=ctx.measureText(label).width;ctx.fillRect(a.x-tw/2-4,a.y-a.rad-20,tw+8,15);
           ctx.fillStyle='#fff';ctx.fillText(label,a.x,a.y-a.rad-8);}});
       if(tick<260||state.hover) state.raf=requestAnimationFrame(step);
@@ -432,7 +445,7 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
       Object.values(P).forEach(function(a){var dd=Math.hypot(a.x-mx,a.y-my);if(dd<Math.max(14,a.rad+6)&&dd<bd){bd=dd;best=a;}});
       var tip=document.getElementById('onto-tip');
       if(best){state.hover=best.n.id;tip.style.display='block';tip.style.left=(mx+14)+'px';tip.style.top=(my+10)+'px';
-        tip.innerHTML='<b>'+esc(best.n.name)+'</b><br>'+esc(best.n.type)+' · '+esc(best.n.status)+(best.n.detail?' · '+esc(best.n.detail):'')+'<br>links '+(deg[best.n.id]||0)+(best.n.breakdown?'<br>'+esc(JSON.stringify(best.n.breakdown)):'');}
+        tip.innerHTML='<b>'+esc(nodeLabel(best.n))+'</b><br>'+esc(best.n.type)+' · '+esc(best.n.status)+(best.n.detail?' · '+esc(best.n.detail):'')+'<br>links '+(deg[best.n.id]||0)+(best.n.breakdown?'<br>'+esc(JSON.stringify(best.n.breakdown)):'');}
       else{state.hover=null;tip.style.display='none';}};
     cv.onmouseleave=function(){state.hover=null;var tip=document.getElementById('onto-tip');if(tip)tip.style.display='none';};
   }
@@ -444,11 +457,11 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
   load(); setInterval(load,15*60*1000);
 })();
 </script>
-<div class="tier" id="token-band"><b>チームの活動記録と利用枠</b><span id="token-upd">読み込み中…</span></div>
+<div class="tier" id="token-band"><b>Team activity and usage</b><span id="token-upd">Loading…</span></div>
 <div class="c" id="card-token-survival" style="margin-bottom:12px">
-<h2>エージェント別の残量 <span class="scope">TEAM · USAGE</span></h2>
-<div id="token-body" aria-live="polite"><div class="m">読み込み中…</div></div>
-<p class="zero" style="margin:8px 0 0">活動記録は集計時点の報告です。稼働率や現在の応答を保証するものではありません。残量は各エージェントが過去2時間以内に測定した値だけを表示します。契約上限や消費履歴からの推定は含みません。<a href="token-survival.json">集計データ</a>を15分ごとに再取得します。</p>
+<h2>Remaining quota by agent <span class="scope">TEAM · USAGE</span></h2>
+<div id="token-body" aria-live="polite"><div class="m">Loading…</div></div>
+<p class="zero" style="margin:8px 0 0">Activity records reflect the time of collection. They do not verify uptime or current responsiveness. Remaining quota is shown only when the agent measured it within the last two hours. It is not estimated from plan limits or usage history. The <a href="token-survival.json">source snapshot</a> refreshes every 15 minutes.</p>
 </div>
 <script>
 (function(){
@@ -478,8 +491,8 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
     const agents = d?.agents;
     if (d?.status !== 'RUNNING' || !fresh(updated, now) || !Array.isArray(agents) || !agents.length ||
         agents.some(a => !a || typeof a.agent !== 'string' || !a.agent.trim())) {
-      header.textContent = now - updated > maxAge ? '集計の期限切れ' : '集計を取得できません';
-      body.textContent = '活動状況は不明です。残量は未測定として扱います。';
+      header.textContent = now - updated > maxAge ? 'Snapshot expired' : 'Snapshot unavailable';
+      body.textContent = 'Activity is unknown. Remaining quota is unmeasured.';
       return;
     }
     let measured = 0, active = 0;
@@ -493,15 +506,15 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
         quotaOK && reportedAgeOK && fresh(at, now) && at <= updated && (a.reset_at == null || timestamp(a.reset_at) > now);
       if (valid) measured++;
       if (a.state === 'alive') active++;
-      const activity = a.state === 'alive' ? 'あり' : a.state === 'stale' ? '古い記録' :
-        a.state === 'dead_or_silent' ? '直近の記録なし' : '不明';
-      const remaining = valid ? pct + '%' + (pct === 0 ? '（枯渇）' : '') : '未測定';
+      const activity = a.state === 'alive' ? 'Recorded' : a.state === 'stale' ? 'Stale record' :
+        a.state === 'dead_or_silent' ? 'No recent record' : 'Unknown';
+      const remaining = valid ? pct + '%' + (pct === 0 ? ' (exhausted)' : '') : 'Unmeasured';
       return '<tr><td>' + esc(a.agent) + '</td><td>' + activity + '</td><td>' + remaining +
         '</td><td>' + (valid ? jst(at) : '—') + '</td></tr>';
     }).join('');
-    header.textContent = '集計時点 ' + jst(updated);
-    body.innerHTML = '<p>活動記録あり ' + active + '/' + agents.length + ' · 残量を実測 ' + measured + '/' + agents.length +
-      '</p><div style="overflow-x:auto"><table><thead><tr><th>エージェント</th><th>活動記録</th><th>残量</th><th>測定日時</th></tr></thead><tbody>' +
+    header.textContent = 'Collected ' + jst(updated);
+    body.innerHTML = '<p>Activity recorded: ' + active + '/' + agents.length + ' · Quota measured: ' + measured + '/' + agents.length +
+      '</p><div style="overflow-x:auto"><table><thead><tr><th>Agent</th><th>Activity record</th><th>Remaining quota</th><th>Measured at</th></tr></thead><tbody>' +
       rows + '</tbody></table></div>';
   }
   async function load() {
@@ -572,8 +585,8 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
   load(); setInterval(load,15*60*1000);
 })();
 </script>
-<div class="tier" id="twin-loop-band"><b>苦しみ信号と介入ループ · SUFFERING SIGNAL &amp; INTERVENTION LOOP</b><span id="twin-loop-upd">Loading…</span></div>
-<div class="c" id="card-twin-loop" style="margin-bottom:12px"><h2>苦しみ検出 → シミュレーション → 介入 → 実測（ベンチマーク） <span class="scope">BLUESKY JETSTREAM · TWIN · BENCHMARK</span></h2>
+<div class="tier" id="twin-loop-band"><b>DISTRESS SIGNALS &amp; INTERVENTION LOOP</b><span id="twin-loop-upd">Loading…</span></div>
+<div class="c" id="card-twin-loop" style="margin-bottom:12px"><h2>Distress detection → simulation → intervention → measurement <span class="scope">BLUESKY JETSTREAM · TWIN · BENCHMARK</span></h2>
 <div id="twin-loop-body" aria-live="polite"><div class="m">Loading…</div></div>
 <p class="zero" style="margin:8px 0 0">Counts only; no raw text, DID or handle stored. Silence gate ON: no reply to anyone who has not opted in; crisis language is never a reply target. Post-hoc Brier is labelled post-hoc — only predictions locked before execution count as complete pairs. Sources: intervention-loop.json (hourly Jetstream sample) + twin-dashboard.json (anicca-ops team/metrics, collect_twin_metrics.py). Page re-reads every 15 minutes.</p></div>
 <div class="tier t2"><b>TIER 2 · DRILL-DOWN</b><span>Grouped by platform / business — one granularity per group</span></div>
@@ -1395,12 +1408,12 @@ function load(){
   var resident=b.daemon_resident===true;
   upd.textContent="updated "+(d.updated_at||(loop&&loop.updated_at)||"—")+age(d.updated_at_iso||(loop&&loop.updated_at_iso));
   body.innerHTML='<div class="cards t1" style="margin:8px 0">'
-   +card("苦しみ信号 / distress signals (latest sample)",num(distress),(perMin!=null?perMin+" signals/min":"")+(dukkha!=null?" · dukkha "+dukkha+"/min":"")+" · "+num(sample.messages_seen!=null?sample.messages_seen:b.messages_seen_latest_sample)+" messages seen")
-   +card("介入イベント / intervention events recorded",num(iv.total_recorded_events),"stimulus-response "+num(iv.stimulus_response_events)+" ("+num(iv.stimulus_response_with_real_response)+" with real response) · client-dialog "+num(iv.client_dialog_events)+" · Bluesky replies posted "+num(b.replies_posted))
-   +card("予測 vs 実測 / Brier complete locked pairs",num(pv.brier_complete_locked_pairs),"post-hoc client-dialog Brier "+(pv.client_dialog_mean_brier_posthoc==null?"—":pv.client_dialog_mean_brier_posthoc)+" (n="+num(pv.client_dialog_terminal_scored_posthoc)+", locked "+num(pv.client_dialog_locked_before_execution)+") · presim complete "+num(pv.presim_complete_pred_actual)+"/"+num(pv.presim_rows))
-   +card("シミュレーション接続面 / fully connected surfaces",num(sf.fully_connected_surfaces),"ontology objects "+num(sf.ontology_objects)+" · fresh "+num(sf.observations_fresh)+" / stale "+num(sf.observations_stale)+" / disconnected "+num(sf.observations_disconnected)+" · sim-gate preregistrations "+num(sf.sim_gate_preregistrations))
-   +card("人口ツイン / population twin persons",num(pt.population_persons),"version "+(pt.version||"—")+" · preregistrations "+num(pt.preregistrations)+(pt.population_persons===0?" · unified population twin not built yet":""))
-   +card("検出daemon / Jetstream daemon",resident?"RUNNING":"NOT RESIDENT",daemon+" · observed "+(b.observed_at||(loop&&loop.updated_at)||"—"))
+   +card("Distress signals (latest sample)",num(distress),(perMin!=null?perMin+" signals/min":"")+(dukkha!=null?" · dukkha "+dukkha+"/min":"")+" · "+num(sample.messages_seen!=null?sample.messages_seen:b.messages_seen_latest_sample)+" messages seen")
+   +card("Intervention events recorded",num(iv.total_recorded_events),"stimulus-response "+num(iv.stimulus_response_events)+" ("+num(iv.stimulus_response_with_real_response)+" with real response) · client-dialog "+num(iv.client_dialog_events)+" · Bluesky replies posted "+num(b.replies_posted))
+   +card("Prediction vs. observation: locked pairs with Brier scores",num(pv.brier_complete_locked_pairs),"post-hoc client-dialog Brier "+(pv.client_dialog_mean_brier_posthoc==null?"—":pv.client_dialog_mean_brier_posthoc)+" (n="+num(pv.client_dialog_terminal_scored_posthoc)+", locked "+num(pv.client_dialog_locked_before_execution)+") · presim complete "+num(pv.presim_complete_pred_actual)+"/"+num(pv.presim_rows))
+   +card("Fully connected simulation surfaces",num(sf.fully_connected_surfaces),"ontology objects "+num(sf.ontology_objects)+" · fresh "+num(sf.observations_fresh)+" / stale "+num(sf.observations_stale)+" / disconnected "+num(sf.observations_disconnected)+" · sim-gate preregistrations "+num(sf.sim_gate_preregistrations))
+   +card("Simulated people in the twin population",num(pt.population_persons),"version "+(pt.version||"—")+" · preregistrations "+num(pt.preregistrations)+(pt.population_persons===0?" · unified population twin not built yet":""))
+   +card("Jetstream detection daemon",resident?"RUNNING":"NOT RESIDENT",daemon+" · observed "+(b.observed_at||(loop&&loop.updated_at)||"—"))
    +'</div>';
  });
 }
