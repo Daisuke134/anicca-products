@@ -1,7 +1,8 @@
 {
  "updated_at": "2026-12-16 09:04 JST",
  "updated_at_iso": "2026-12-16T09:04:01.362105+09:00",
- "status": "RUNNING",
+ "status": "STALE",
+ "status_reason": "No update since 2026-12-16 09:04 JST (hourly feed stopped); last collection below is unchanged and not live.",
  "alive_count": 6,
  "alive_agents": [
   "command-code",
