@@ -3,6 +3,30 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { validateOpenData } from './check-open-data.mjs';
 
+import { getMaturedReportingWindow, withPreservedFunnel } from './open-mixpanel-analytics.mjs';
+
+// The public snapshot's global timestamp says nothing about this individual collector.
+export function seedProductionScreens(target, prior, now = new Date()) {
+  if (prior?.app_environment !== 'production' || prior.status === 'unavailable') return false;
+  const observed = new Date(prior.observed_at);
+  if (!Number.isFinite(observed.getTime()) || observed > now) return false;
+  const window = getMaturedReportingWindow(observed);
+  if (prior.data_from !== window.fromDate || prior.data_to !== window.toDate) return false;
+  const current = target.product_analytics?.anicca_ios;
+  if (current?.app_environment === 'production' && current.status !== 'unavailable'
+      && (current.data_to > prior.data_to || Date.parse(current.observed_at) >= observed.getTime())) return false;
+  const {funnel, ...screens} = prior;
+  const next = withPreservedFunnel(screens, current);
+  try {
+    validateOpenData(JSON.stringify({summary:{platforms:[]}, kpis:[], product_analytics:{anicca_ios:next}}));
+  } catch {
+    return false;
+  }
+  target.product_analytics ??= {};
+  target.product_analytics.anicca_ios = next;
+  return true;
+}
+
 const SNAPSHOT_PATTERN = /^open-dashboard-data-(\d{4})-(\d{2})-(\d{2})-(\d{4})\.json$/;
 
 function getTimestamp(content, label) {

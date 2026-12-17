@@ -175,7 +175,7 @@ jobs:
         working-directory: apps/landing
         run: node scripts/stage-open-data.mjs
 
-      - name: Seed previous App Store analytics snapshot
+      - name: Seed previous App Store and Mixpanel snapshots
         if: github.ref == 'refs/heads/main'
         working-directory: apps/landing
         run: |
@@ -185,9 +185,13 @@ jobs:
           if curl --fail --silent --show-error --location --max-time 20 --header 'Cache-Control: no-cache' 'https://aniccaai.com/open/data.json' -o "$previous"; then
             node --input-type=module - "$previous" <<'NODE'
           import { readFile, writeFile } from 'node:fs/promises';
+          import { seedProductionScreens } from './scripts/stage-open-data.mjs';
           const prior = JSON.parse(await readFile(process.argv[2], 'utf8'));
           const targetPath = 'out/open/data.json';
           const target = JSON.parse(await readFile(targetPath, 'utf8'));
+          if (seedProductionScreens(target, prior.product_analytics?.anicca_ios)) {
+            console.log('Seeded prior verified Mixpanel production screens.');
+          }
           const snapshot = prior.app_store_analytics;
           const expectedApps = ['6755129214', '6757726663', '6759514159', '6762143790', '6759667221'];
           const actualApps = (snapshot?.apps ?? []).map(app => app.app_id).sort();
@@ -257,7 +261,7 @@ jobs:
       - name: Verify Open dashboard data before deploy
         working-directory: apps/landing
         run: |
-          node --test scripts/check-open-data.test.mjs scripts/open-mixpanel-analytics.test.mjs
+          node --test scripts/check-open-data.test.mjs scripts/open-mixpanel-analytics.test.mjs scripts/stage-open-data.test.mjs
           node scripts/check-open-data.mjs out/open/data.json
 
       # GA4 must cover every served page, not only Next.js pages: the canonical marketing

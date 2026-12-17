@@ -199,7 +199,7 @@ export async function fetchMixpanelScreenEvents({
   url.searchParams.set('event', JSON.stringify(SCREEN_EVENTS));
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 30_000);
+  const timer = setTimeout(() => controller.abort(), 60_000);
   try {
     const response = await fetchImpl(url, {
       method: 'GET',
@@ -271,6 +271,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const dataPath = process.argv[2] ?? 'out/open/data.json';
   const data = JSON.parse(readFileSync(dataPath, 'utf8'));
   const analytics = await collectAniccaScreenAnalytics();
+  if (analytics.status === 'unavailable' && analytics.app_environment === 'production'
+      && data.product_analytics?.anicca_ios?.app_environment === 'production'
+      && data.product_analytics.anicca_ios.status !== 'unavailable') {
+    throw new Error('Mixpanel service account unavailable. Keeping the last production observation.');
+  }
   data.product_analytics ??= {};
   data.product_analytics.anicca_ios = withPreservedFunnel(analytics, data.product_analytics.anicca_ios);
   writeFileSync(dataPath, `${JSON.stringify(data, null, 2)}\n`);
