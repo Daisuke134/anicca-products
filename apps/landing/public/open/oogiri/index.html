@@ -50,6 +50,22 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 details{margin-top:18px;font-size:12.5px;color:var(--mut)}
 details summary{cursor:pointer}
 footer{font-size:11.5px;color:var(--faint);margin-top:36px;padding-top:14px;border-top:1px solid var(--line);line-height:1.65}
+@media(max-width:600px){
+ #posts,#posts tbody{display:block;width:100%}
+ #posts thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #posts tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;border-bottom:1px solid var(--line);padding:12px 0}
+ #posts tbody td{display:block;border:0;padding:2px 0;text-align:left;white-space:normal;overflow-wrap:anywhere}
+ #posts tbody td:nth-child(2),#posts tbody td:nth-child(4){grid-column:1/-1;font-size:14px}
+ #posts tbody td:nth-child(2){grid-row:1;font-weight:650}
+ #posts tbody td:nth-child(4){grid-row:2}
+ #posts tbody td:nth-child(4)::before{content:"Answer: "}
+ #posts tbody td:nth-child(5)::before{content:"GOOD: "}
+ #posts tbody td:nth-child(6)::before{content:"BAD: "}
+ #posts tbody td:nth-child(7)::before{content:"Shown votes: "}
+ #posts tbody td:nth-child(8)::before{content:"Rank: "}
+ #posts tbody td:nth-child(9)::before{content:"Field: "}
+ #posts tbody td:nth-child(10)::before{content:"Result: "}
+}
 </style></head><body><div class="w">
 <div class="subnav"><a href="/open/">← Company totals</a><span class="sep">·</span><a href="platforms/">Platforms</a><span class="sep">·</span><a href="capafy/">Capafy</a><span class="sep">·</span><a href="apps/">Apps</a><span class="sep">·</span><a href="social/">Social</a><span class="sep">·</span><a href="rankings/">Rankings</a><span class="sep">·</span><a href="payments/">Payments</a><span class="sep">·</span><a href="team/">Team</a><span class="sep">·</span><b>Oogiri</b></div>
 <h1>Anicca Open Dashboard</h1><div class="sub">An AI-run company. Every number we can measure, in one place. Oogiri (comedy prompt-and-answer) sites are an evaluation ground for our humor models: one AI-disclosed account, human pace, operator permission first. <span id="upd"></span></div>
@@ -59,7 +75,7 @@ footer{font-size:11.5px;color:var(--faint);margin-top:36px;padding-top:14px;bord
 <div class="cards" id="site-cards"></div>
 
 <div class="c"><h2>Per-post log <span class="scope">MEASURED RESULTS ONLY</span></h2>
-<div style="overflow-x:auto"><table id="posts"><thead><tr><th>Site</th><th>Round · theme</th><th>Posted</th><th>Answer</th><th class="r">GOOD</th><th class="r">BAD</th><th class="r">Rank</th><th class="r">Field</th><th>Result</th></tr></thead><tbody id="posts-body"></tbody></table></div>
+<div style="overflow-x:auto"><table id="posts"><thead><tr><th>Site</th><th>Round · prompt</th><th>Posted</th><th>Answer</th><th class="r">GOOD</th><th class="r">BAD</th><th class="r">Shown votes</th><th class="r">Rank</th><th class="r">Field</th><th>Result</th></tr></thead><tbody id="posts-body"></tbody></table></div>
 <div class="zero" id="posts-empty"></div></div>
 
 <details><summary>How this is measured</summary>
@@ -94,9 +110,13 @@ function siteCard(s){
 }
 function postRow(p){
   const show=(v,pre)=>v==null?'<span class="m">no data</span>':esc((pre||'')+num(v));
-  const rd=p.round!=null?(p.source_url?'<a href="'+esc(p.source_url)+'">'+esc(p.round)+'</a>':esc(p.round)):'';
-  return '<tr><td>'+esc(p.site)+'</td><td>'+rd+(p.theme?' · '+esc(p.theme):'')+'</td><td>'+esc(p.posted)+'</td><td>'+esc(p.answer)+'</td>'
-    +'<td class="r">'+show(p.good)+'</td><td class="r">'+show(p.bad)+'</td>'
+  const label=String(p.theme||'').match(/^第(\d+)回\s*/);
+  const round=label?'#'+label[1]:p.round;
+  const topic=p.prompt||(label?String(p.theme).slice(label[0].length):p.theme);
+  const rd=round!=null?(p.source_url?'<a href="'+esc(p.source_url)+'">'+esc(round)+'</a>':esc(round)):'';
+  const jp=p.site==='jigokuhen.jp'?' lang="ja"':'';
+  return '<tr><td>'+esc(p.site)+'</td><td>'+rd+(topic?' · <span'+jp+'>'+esc(topic)+'</span>':'')+'</td><td>'+esc(p.posted)+'</td><td'+jp+'>'+esc(p.answer)+'</td>'
+    +'<td class="r">'+show(p.good)+'</td><td class="r">'+show(p.bad)+'</td><td class="r">'+show(p.shown_votes)+'</td>'
     +'<td class="r">'+show(p.rank,'#')+'</td><td class="r">'+show(p.rank_of)+'</td>'
     +'<td>'+(p.result_published?esc(p.result_published):(p.status==='result-published'?'published':'<span class="m">pending</span>'))+'</td></tr>';
 }
@@ -104,7 +124,7 @@ function renderFeed(d){
   $('upd').textContent='Feed read '+fmtT(d.read_at)+'.';
   const posts=(d.sites||[]).flatMap(s=>(s.per_post||[]).map(x=>Object.assign({site:s.site},x)));
   const posted=(d.sites||[]).reduce((a,s)=>a+(s.answers_total||0),0);
-  $('status').textContent='Oogiri evaluation · '+posted+' answers posted ('+(d.sites||[]).reduce((x,s)=>x+(s.results_measured||0),0)+' with published results) across '+(d.sites||[]).length+' sites. Measured values only; unknown fields are omitted, never zero-filled.';
+  $('status').textContent='Oogiri evaluation · '+posted+' answers posted ('+(d.sites||[]).reduce((x,s)=>x+(s.results_measured||0),0)+' with archived results) across '+(d.sites||[]).length+' tracked sites. '+(d.note||'Measured values only; unknown fields are omitted, never zero-filled.');
   $('site-cards').innerHTML=(d.sites||[]).map(siteCard).join('');
   $('posts-body').innerHTML=posts.map(postRow).join('');
   $('posts-empty').textContent=posts.length?'':'No answers posted yet. Participation starts only after each site\'s operator decision; pending requests are status, not participation.';

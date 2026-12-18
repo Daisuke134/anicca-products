@@ -1391,7 +1391,7 @@ getJSON("asc-installs-daily.json").then(installsChart).catch(function(){setStat(
 
 getJSON("capafy.json").then(capChart).catch(function(){});
 getJSON("client-work.json").then(function(cw){var nL=Array.isArray(cw.listings)?cw.listings.length:0,nP=Array.isArray(cw.platforms)?cw.platforms.length:0;if(nL)setStat("idx-stat-client-work",num(nL)+" listings \u00b7 "+num(nP)+" platforms")}).catch(function(){});
-getJSON("oogiri.json").then(function(og){var ss=Array.isArray(og.sites)?og.sites:[];var posts=ss.reduce(function(s,x){return s+(x.answers_total||0)},0);if(posts)setStat("idx-stat-oogiri",num(posts)+" answers measured \u00b7 "+ss.length+" sites")}).catch(function(){});
+getJSON("oogiri.json").then(function(og){var ss=Array.isArray(og.sites)?og.sites:[];var posts=ss.reduce(function(s,x){return s+(x.answers_total||0)},0);if(posts)setStat("idx-stat-oogiri",num(posts)+" posted \u00b7 "+num(ss.reduce(function(s,x){return s+(x.results_measured||0)},0))+" archived results")}).catch(function(){});
 /* ASO daily keyword ranks (company-default daily pipeline, anicca-ops #1802). Renders only when the staged JSON matches the documented shape; stays hidden otherwise. */
 function renderAsoDaily(a){
  var card=$("card-aso-daily"); if(!card)return;
