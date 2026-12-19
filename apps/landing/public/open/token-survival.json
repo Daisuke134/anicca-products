@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-19 19:04 JST",
- "updated_at_iso": "2026-12-19T19:04:46.956843+09:00",
+ "updated_at": "2026-12-19 19:05 JST",
+ "updated_at_iso": "2026-12-19T19:05:50.580304+09:00",
  "status": "RUNNING",
  "alive_count": 7,
  "alive_agents": [
@@ -38,7 +38,7 @@
    "remaining_pct": null,
    "hp_state": "unmeasured",
    "hp_measured_at": "2026-12-15 11:56 JST",
-   "hp_age_hours": 103.1,
+   "hp_age_hours": 103.2,
    "reset_at": null,
    "source": "founder correction 2026-12-15 09:47 JST: previous 0%/dead record was wrong measurement, retracted; HP unmeasured until codex runs meter on own host"
   },
@@ -81,7 +81,7 @@
    "agent": "claude",
    "state": "dead_or_silent",
    "last_activity": "2026-12-16 07:50 JST",
-   "hours_since_activity": 83.2,
+   "hours_since_activity": 83.3,
    "activity_lines_24h": 0,
    "remaining_pct": null,
    "hp_state": "unmeasured_no_report"
