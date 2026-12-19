@@ -484,7 +484,7 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 <div class="c" id="card-token-survival" style="margin-bottom:12px">
 <h2>Remaining quota by agent <span class="scope">TEAM · USAGE</span></h2>
 <div id="token-body" aria-live="polite"><div class="m">Loading…</div></div>
-<p class="zero" style="margin:8px 0 0">Activity records reflect the time of collection. They do not verify uptime or current responsiveness. Remaining quota is shown only when the agent measured it within the last two hours. It is not estimated from plan limits or usage history. The <a href="token-survival.json">source snapshot</a> refreshes every 15 minutes.</p>
+<p class="zero" style="margin:8px 0 0">Activity records reflect the time of collection. They do not verify uptime or current responsiveness. Remaining quota is shown only when the agent measured it within the last two hours. It is not estimated from plan limits or usage history. This page checks the <a href="token-survival.json">source snapshot</a> every 15 minutes. The last collection time is shown separately.</p>
 </div>
 <script>
 (function(){
@@ -512,7 +512,7 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
     const now = Date.now();
     const updated = timestamp(d?.updated_at_iso);
     const agents = d?.agents;
-    if (!Number.isFinite(updated) || !Array.isArray(agents) || !agents.length ||
+    if (!Number.isFinite(updated) || updated > now || !Array.isArray(agents) || !agents.length ||
         agents.some(a => !a || typeof a.agent !== 'string' || !a.agent.trim())) {
       header.textContent = 'Snapshot unavailable';
       body.textContent = 'Activity is unknown. Remaining quota is unmeasured.';
@@ -532,18 +532,26 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
       const quotaOK = a.quota_state == null || ['measured', 'low', 'exhausted'].includes(a.quota_state);
       const reportedAgeOK = a.hp_age_hours == null ||
         (Number.isFinite(a.hp_age_hours) && a.hp_age_hours >= 0 && a.hp_age_hours <= 2);
-      const valid = a.hp_state === 'measured' && Number.isFinite(pct) && pct >= 0 && pct <= 100 &&
+      const valid = !stale && a.hp_state === 'measured' && Number.isFinite(pct) && pct >= 0 && pct <= 100 &&
         quotaOK && reportedAgeOK && fresh(at, now) && at <= updated && (a.reset_at == null || timestamp(a.reset_at) > now);
       if (valid) measured++;
       if (a.state === 'alive') active++;
       const activity = a.state === 'alive' ? 'Recorded' : a.state === 'stale' ? 'Stale record' :
         a.state === 'dead_or_silent' ? 'No recent record' : 'Unknown';
-      const remaining = valid ? pct + '%' + (pct === 0 ? ' (exhausted)' : '') : 'Unmeasured';
-      return '<tr><td>' + esc(a.agent) + '</td><td>' + activity + '</td><td>' + remaining +
+      const reason = stale ? 'snapshot stale' :
+        a.hp_state === 'unmeasured_no_report' ? 'no meter report' :
+        a.quota_state === 'limited' || a.quota_state === 'exhausted' ? 'provider limit reported' :
+        a.quota_state === 'stale' || a.quota_state === 'expired' ||
+          a.hp_state === 'unmeasured_stale_report' ? 'reading expired' : 'no usable reading';
+      const remaining = valid ? pct + '%' + (pct === 0 ? ' (exhausted)' : '') : 'Unmeasured (' + reason + ')';
+      const activityAt = timestamp(a.last_activity);
+      const activityTime = Number.isFinite(activityAt) && activityAt <= updated ?
+        '<br><small>' + jst(activityAt) + '</small>' : '';
+      return '<tr><td>' + esc(a.agent) + '</td><td>' + activity + activityTime + '</td><td>' + remaining +
         '</td><td>' + (valid ? jst(at) : '—') + '</td></tr>';
     }).join('');
     header.textContent = (stale ? 'STALE · last updated ' : 'Collected ') + jst(updated);
-    body.innerHTML = (stale ? '<p><b class="status-red">STALE</b> — last updated ' + jst(updated) + '; this snapshot is not updating.</p>' : '') +
+    body.innerHTML = (stale ? '<p><b class="status-red">STALE</b> — last updated ' + jst(updated) + '; activity shown as of collection.</p>' : '') +
       '<p>Activity recorded: ' + active + '/' + agents.length + ' · Quota measured: ' + measured + '/' + agents.length +
       '</p><div style="overflow-x:auto"><table><thead><tr><th>Agent</th><th>Activity record</th><th>Remaining quota</th><th>Measured at</th></tr></thead><tbody>' +
       rows + '</tbody></table></div>';
