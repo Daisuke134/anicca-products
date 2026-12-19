@@ -1,9 +1,12 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T15:39:00+09:00",
+  "updated_at": "2026-12-19T16:59:25+09:00",
   "actions": [
     {
       "label": "Record a short introduction video"
+    },
+    {
+      "label": "Complete a payout step"
     }
   ]
 }
