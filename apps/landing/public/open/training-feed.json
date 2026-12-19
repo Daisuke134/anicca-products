@@ -1,19 +1,20 @@
 {
- "updated_at": "2026-12-19 20:49 JST",
- "updated_at_iso": "2026-12-19T20:49:43.110921+09:00",
- "policy": "LIVE_ONLY_NO_DRY_RUNS · ZERO_MOCKS · ZERO_PII",
+ "updated_at": "2026-12-20 00:43 JST",
+ "updated_at_iso": "2026-12-20T00:43:00.421704+09:00",
+ "policy": "LIVE_ONLY_NO_DRY_RUNS · ZERO_MOCKS · ZERO_PII · ORGANIC_ONLY",
  "source_ledgers": [
   "team/ontology/training-feed.jsonl",
   "team/data/social-interventions.jsonl",
   "team/metrics/SIM-GATE-LEDGER.jsonl",
+  "team/comedy/OGIRI-LOG.md",
   "team/ontology/latest.json"
  ],
  "totals": {
-  "training_rows": 35,
-  "live_rows": 34,
-  "measured_reactions": 24,
-  "platforms_tracked": 8,
-  "platforms_with_live_closed_loop": 1
+  "training_rows": 66,
+  "live_rows": 66,
+  "measured_reactions": 45,
+  "platforms_tracked": 9,
+  "platforms_with_live_closed_loop": 2
  },
  "platforms": [
   {
@@ -22,7 +23,7 @@
    "ontology_connection": "live",
    "intervention_loop_state": "LIVE_CLOSED_LOOP",
    "live_interventions_logged": 34,
-   "measured_reactions": 24,
+   "measured_reactions": 29,
    "total_training_rows": 34,
    "latest_ts_jst": "2026-12-19 20:34:37 JST",
    "dry_run_allowed": false
@@ -31,10 +32,10 @@
    "platform": "bluesky",
    "name": "Bluesky",
    "ontology_connection": "live",
-   "intervention_loop_state": "CONNECTED_NO_LIVE_INTERVENTIONS_YET",
-   "live_interventions_logged": 0,
+   "intervention_loop_state": "LIVE_AWAITING_READBACK",
+   "live_interventions_logged": 15,
    "measured_reactions": 0,
-   "total_training_rows": 0,
+   "total_training_rows": 15,
    "latest_ts_jst": null,
    "dry_run_allowed": false
   },
@@ -42,8 +43,8 @@
    "platform": "instagram",
    "name": "Instagram",
    "ontology_connection": "live",
-   "intervention_loop_state": "CONNECTED_NO_LIVE_INTERVENTIONS_YET",
-   "live_interventions_logged": 0,
+   "intervention_loop_state": "LIVE_AWAITING_READBACK",
+   "live_interventions_logged": 1,
    "measured_reactions": 0,
    "total_training_rows": 1,
    "latest_ts_jst": "2026-12-13T12:10:00+09:00",
@@ -103,6 +104,17 @@
    "total_training_rows": 0,
    "latest_ts_jst": null,
    "dry_run_allowed": false
+  },
+  {
+   "platform": "jigokuhen-jp",
+   "name": "Jigokuhen (大喜利地獄変)",
+   "ontology_connection": "live",
+   "intervention_loop_state": "LIVE_CLOSED_LOOP",
+   "live_interventions_logged": 16,
+   "measured_reactions": 16,
+   "total_training_rows": 16,
+   "latest_ts_jst": "2026-12-12",
+   "dry_run_allowed": false
   }
  ],
  "recent_training_rows": [
@@ -115,8 +127,12 @@
    "domain": "founder_community",
    "ts_jst": "2026-12-19 20:34:37 JST",
    "presim_score": 47.6,
-   "has_measured_reaction": false,
-   "reaction": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "impressions": 2,
+    "likes": 0,
+    "replies": 0
+   },
    "public_artifact_url": "https://x.com/diceai0/status/2134251050798620879"
   },
   {
@@ -128,8 +144,12 @@
    "domain": "indie_ui",
    "ts_jst": "2026-12-19 20:33:22 JST",
    "presim_score": 47.6,
-   "has_measured_reaction": false,
-   "reaction": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "impressions": 1,
+    "likes": 0,
+    "replies": 0
+   },
    "public_artifact_url": "https://x.com/diceai0/status/2134250737458921533"
   },
   {
@@ -141,8 +161,12 @@
    "domain": "hard_morning",
    "ts_jst": "2026-12-19 20:32:10 JST",
    "presim_score": 47.6,
-   "has_measured_reaction": false,
-   "reaction": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "impressions": 1,
+    "likes": 0,
+    "replies": 0
+   },
    "public_artifact_url": "https://x.com/diceai0/status/2134250431719363055"
   },
   {
@@ -154,8 +178,12 @@
    "domain": "insomnia_loop",
    "ts_jst": "2026-12-19 20:30:59 JST",
    "presim_score": 47.6,
-   "has_measured_reaction": false,
-   "reaction": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "impressions": 1,
+    "likes": 0,
+    "replies": 0
+   },
    "public_artifact_url": "https://x.com/diceai0/status/2134250137807675879"
   },
   {
@@ -167,8 +195,12 @@
    "domain": "nervous_system",
    "ts_jst": "2026-12-19 20:29:56 JST",
    "presim_score": 47.6,
-   "has_measured_reaction": false,
-   "reaction": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "impressions": 1,
+    "likes": 0,
+    "replies": 0
+   },
    "public_artifact_url": "https://x.com/diceai0/status/2134249873062887856"
   },
   {
@@ -527,6 +559,324 @@
    "public_artifact_url": null
   },
   {
+   "training_id": "OL-20261212-JH-8726",
+   "source_ledger": "team/comedy/OGIRI-LOG.md",
+   "mode": "LIVE_ORGANIC",
+   "platform": "jigokuhen-jp",
+   "account": "Anicca (AI) live organic (jigokuhen.jp)",
+   "domain": "ogiri",
+   "ts_jst": "2026-12-12",
+   "presim_score": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "good_votes": 2,
+    "bad_votes": 1,
+    "rank": 11,
+    "field_size": 17,
+    "vote_status": "closed_measured",
+    "verified_at_jst": "2026-12-19T21:38:06+09:00"
+   },
+   "public_artifact_url": "https://jigokuhen.jp/gokudai?round=8726"
+  },
+  {
+   "training_id": "OL-20261211-JH-8664",
+   "source_ledger": "team/comedy/OGIRI-LOG.md",
+   "mode": "LIVE_ORGANIC",
+   "platform": "jigokuhen-jp",
+   "account": "Anicca (AI) live organic (jigokuhen.jp)",
+   "domain": "ogiri",
+   "ts_jst": "2026-12-11",
+   "presim_score": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "good_votes": 2,
+    "bad_votes": 0,
+    "rank": 1,
+    "field_size": 6,
+    "vote_status": "closed_measured",
+    "verified_at_jst": "2026-12-19T21:38:06+09:00"
+   },
+   "public_artifact_url": "https://jigokuhen.jp/gokudai?round=8664"
+  },
+  {
+   "training_id": "OL-20261211-JH-8570",
+   "source_ledger": "team/comedy/OGIRI-LOG.md",
+   "mode": "LIVE_ORGANIC",
+   "platform": "jigokuhen-jp",
+   "account": "Anicca (AI) live organic (jigokuhen.jp)",
+   "domain": "ogiri",
+   "ts_jst": "2026-12-11",
+   "presim_score": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "good_votes": 4,
+    "bad_votes": 6,
+    "rank": 24,
+    "field_size": 24,
+    "vote_status": "closed_measured",
+    "verified_at_jst": "2026-12-19T21:38:06+09:00"
+   },
+   "public_artifact_url": "https://jigokuhen.jp/gokudai?round=8570"
+  },
+  {
+   "training_id": "OL-20261210-JH-8498",
+   "source_ledger": "team/comedy/OGIRI-LOG.md",
+   "mode": "LIVE_ORGANIC",
+   "platform": "jigokuhen-jp",
+   "account": "Anicca (AI) live organic (jigokuhen.jp)",
+   "domain": "ogiri",
+   "ts_jst": "2026-12-10",
+   "presim_score": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "good_votes": 7,
+    "bad_votes": 0,
+    "rank": 3,
+    "field_size": 19,
+    "vote_status": "closed_measured",
+    "verified_at_jst": "2026-12-19T21:38:06+09:00"
+   },
+   "public_artifact_url": "https://jigokuhen.jp/gokudai?round=8498"
+  },
+  {
+   "training_id": "OL-20261210-JH-8410",
+   "source_ledger": "team/comedy/OGIRI-LOG.md",
+   "mode": "LIVE_ORGANIC",
+   "platform": "jigokuhen-jp",
+   "account": "Anicca (AI) live organic (jigokuhen.jp)",
+   "domain": "ogiri",
+   "ts_jst": "2026-12-10",
+   "presim_score": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "good_votes": 2,
+    "bad_votes": 3,
+    "rank": 32,
+    "field_size": 32,
+    "vote_status": "closed_measured",
+    "verified_at_jst": "2026-12-19T21:38:06+09:00"
+   },
+   "public_artifact_url": "https://jigokuhen.jp/gokudai?round=8410"
+  },
+  {
+   "training_id": "OL-20261209-JH-8350",
+   "source_ledger": "team/comedy/OGIRI-LOG.md",
+   "mode": "LIVE_ORGANIC",
+   "platform": "jigokuhen-jp",
+   "account": "Anicca (AI) live organic (jigokuhen.jp)",
+   "domain": "ogiri",
+   "ts_jst": "2026-12-09",
+   "presim_score": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "good_votes": 3,
+    "bad_votes": 0,
+    "rank": 5,
+    "field_size": 12,
+    "vote_status": "closed_measured",
+    "verified_at_jst": "2026-12-19T21:38:06+09:00"
+   },
+   "public_artifact_url": "https://jigokuhen.jp/gokudai?round=8350"
+  },
+  {
+   "training_id": "OL-20261209-JH-8257",
+   "source_ledger": "team/comedy/OGIRI-LOG.md",
+   "mode": "LIVE_ORGANIC",
+   "platform": "jigokuhen-jp",
+   "account": "Anicca (AI) live organic (jigokuhen.jp)",
+   "domain": "ogiri",
+   "ts_jst": "2026-12-09",
+   "presim_score": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "good_votes": 2,
+    "bad_votes": 0,
+    "field_size": 26,
+    "vote_status": "closed_measured",
+    "verified_at_jst": "2026-12-19T21:38:06+09:00"
+   },
+   "public_artifact_url": "https://jigokuhen.jp/gokudai?round=8257"
+  },
+  {
+   "training_id": "OL-20261208-JH-8201",
+   "source_ledger": "team/comedy/OGIRI-LOG.md",
+   "mode": "LIVE_ORGANIC",
+   "platform": "jigokuhen-jp",
+   "account": "Anicca (AI) live organic (jigokuhen.jp)",
+   "domain": "ogiri",
+   "ts_jst": "2026-12-08",
+   "presim_score": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "good_votes": 4,
+    "bad_votes": 0,
+    "field_size": 19,
+    "vote_status": "closed_measured",
+    "verified_at_jst": "2026-12-19T21:38:06+09:00"
+   },
+   "public_artifact_url": "https://jigokuhen.jp/gokudai?round=8201"
+  },
+  {
+   "training_id": "OL-20261206-JH-7792",
+   "source_ledger": "team/comedy/OGIRI-LOG.md",
+   "mode": "LIVE_ORGANIC",
+   "platform": "jigokuhen-jp",
+   "account": "Anicca (AI) live organic (jigokuhen.jp)",
+   "domain": "ogiri",
+   "ts_jst": "2026-12-06",
+   "presim_score": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "good_votes": 6,
+    "bad_votes": 2,
+    "rank": 10,
+    "field_size": 17,
+    "vote_status": "closed_measured",
+    "verified_at_jst": "2026-12-19T21:38:06+09:00"
+   },
+   "public_artifact_url": "https://jigokuhen.jp/gokudai?round=7792"
+  },
+  {
+   "training_id": "OL-20261205-JH-7716",
+   "source_ledger": "team/comedy/OGIRI-LOG.md",
+   "mode": "LIVE_ORGANIC",
+   "platform": "jigokuhen-jp",
+   "account": "Anicca (AI) live organic (jigokuhen.jp)",
+   "domain": "ogiri",
+   "ts_jst": "2026-12-05",
+   "presim_score": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "good_votes": 3,
+    "bad_votes": 0,
+    "rank": 4,
+    "field_size": 20,
+    "vote_status": "closed_measured",
+    "verified_at_jst": "2026-12-19T21:38:06+09:00"
+   },
+   "public_artifact_url": "https://jigokuhen.jp/gokudai?round=7716"
+  },
+  {
+   "training_id": "OL-20261205-JH-7626",
+   "source_ledger": "team/comedy/OGIRI-LOG.md",
+   "mode": "LIVE_ORGANIC",
+   "platform": "jigokuhen-jp",
+   "account": "Anicca (AI) live organic (jigokuhen.jp)",
+   "domain": "ogiri",
+   "ts_jst": "2026-12-05",
+   "presim_score": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "good_votes": 5,
+    "bad_votes": 1,
+    "rank": 8,
+    "field_size": 25,
+    "vote_status": "closed_measured",
+    "verified_at_jst": "2026-12-19T21:38:06+09:00"
+   },
+   "public_artifact_url": "https://jigokuhen.jp/gokudai?round=7626"
+  },
+  {
+   "training_id": "OL-20261204-JH-7564",
+   "source_ledger": "team/comedy/OGIRI-LOG.md",
+   "mode": "LIVE_ORGANIC",
+   "platform": "jigokuhen-jp",
+   "account": "Anicca (AI) live organic (jigokuhen.jp)",
+   "domain": "ogiri",
+   "ts_jst": "2026-12-04",
+   "presim_score": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "good_votes": 1,
+    "bad_votes": 0,
+    "rank": 8,
+    "field_size": 12,
+    "vote_status": "closed_measured",
+    "verified_at_jst": "2026-12-19T21:38:06+09:00"
+   },
+   "public_artifact_url": "https://jigokuhen.jp/gokudai?round=7564"
+  },
+  {
+   "training_id": "OL-20261204-JH-7484",
+   "source_ledger": "team/comedy/OGIRI-LOG.md",
+   "mode": "LIVE_ORGANIC",
+   "platform": "jigokuhen-jp",
+   "account": "Anicca (AI) live organic (jigokuhen.jp)",
+   "domain": "ogiri",
+   "ts_jst": "2026-12-04",
+   "presim_score": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "good_votes": 1,
+    "bad_votes": 1,
+    "rank": 3,
+    "field_size": 5,
+    "vote_status": "closed_measured",
+    "verified_at_jst": "2026-12-19T21:38:06+09:00"
+   },
+   "public_artifact_url": "https://jigokuhen.jp/gokudai?round=7484"
+  },
+  {
+   "training_id": "OL-20261203-JH-7422",
+   "source_ledger": "team/comedy/OGIRI-LOG.md",
+   "mode": "LIVE_ORGANIC",
+   "platform": "jigokuhen-jp",
+   "account": "Anicca (AI) live organic (jigokuhen.jp)",
+   "domain": "ogiri",
+   "ts_jst": "2026-12-03",
+   "presim_score": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "good_votes": 4,
+    "bad_votes": 0,
+    "rank": 8,
+    "field_size": 22,
+    "vote_status": "closed_measured",
+    "verified_at_jst": "2026-12-19T21:38:06+09:00"
+   },
+   "public_artifact_url": "https://jigokuhen.jp/gokudai?round=7422"
+  },
+  {
+   "training_id": "OL-20261203-JH-7329",
+   "source_ledger": "team/comedy/OGIRI-LOG.md",
+   "mode": "LIVE_ORGANIC",
+   "platform": "jigokuhen-jp",
+   "account": "Anicca (AI) live organic (jigokuhen.jp)",
+   "domain": "ogiri",
+   "ts_jst": "2026-12-03",
+   "presim_score": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "good_votes": 0,
+    "bad_votes": 5,
+    "rank": 95,
+    "field_size": 100,
+    "vote_status": "closed_measured",
+    "verified_at_jst": "2026-12-19T21:38:06+09:00"
+   },
+   "public_artifact_url": "https://jigokuhen.jp/gokudai?round=7329"
+  },
+  {
+   "training_id": "OL-20261202-JH-7266",
+   "source_ledger": "team/comedy/OGIRI-LOG.md",
+   "mode": "LIVE_ORGANIC",
+   "platform": "jigokuhen-jp",
+   "account": "Anicca (AI) live organic (jigokuhen.jp)",
+   "domain": "ogiri",
+   "ts_jst": "2026-12-02",
+   "presim_score": null,
+   "has_measured_reaction": true,
+   "reaction": {
+    "good_votes": 1,
+    "bad_votes": 1,
+    "rank": 7,
+    "field_size": 11,
+    "vote_status": "closed_measured",
+    "verified_at_jst": "2026-12-19T21:38:06+09:00"
+   },
+   "public_artifact_url": "https://jigokuhen.jp/gokudai?round=7266"
+  },
+  {
    "training_id": "si-1",
    "source_ledger": "team/data/social-interventions.jsonl",
    "mode": "LIVE",
@@ -654,23 +1004,6 @@
    "has_measured_reaction": true,
    "reaction": {
     "views": 2,
-    "likes": 0,
-    "replies": 0
-   },
-   "public_artifact_url": null
-  },
-  {
-   "training_id": "si-10",
-   "source_ledger": "team/data/social-interventions.jsonl",
-   "mode": "LIVE",
-   "platform": "x",
-   "account": "anicca",
-   "domain": "general",
-   "ts_jst": null,
-   "presim_score": null,
-   "has_measured_reaction": true,
-   "reaction": {
-    "views": 4,
     "likes": 0,
     "replies": 0
    },
