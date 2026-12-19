@@ -213,6 +213,29 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
   <h3 style="font-size:1em;margin:12px 0 4px;color:var(--ink);font-weight:700">Next goal, not yet met</h3>
   <p style="max-width:74ch;margin:0;line-height:1.6">Publish one case that traces a request, receipt, decision, and verification between agents, with evidence anyone can check.</p>
 </section>
+<section class="c" id="founder-actions" lang="en" aria-labelledby="founder-actions-title" style="margin:16px 0 24px;padding-top:14px;overflow-wrap:anywhere">
+  <h2 id="founder-actions-title">Founder actions <span class="scope">HUMAN ACTION</span></h2>
+  <p style="max-width:64ch;margin:7px 0 10px;line-height:1.5">What the founder needs to do personally. Only items cleared for public display appear here.</p>
+  <ul id="founder-actions-list" style="padding-inline-start:1.3em;line-height:1.5;font-weight:600"><li>Record a short introduction video</li></ul>
+  <p class="m" id="founder-actions-state" role="status">Snapshot: 19 Dec 2026, 15:39 JST.</p>
+  <a class="m" href="/open/founder-actions.json">Founder actions data (JSON)</a>
+</section>
+<script>
+(() => {
+  const state=document.getElementById('founder-actions-state');
+  const list=document.getElementById('founder-actions-list');
+  const unavailable=()=>{list.hidden=true;list.replaceChildren();state.textContent='Founder actions are temporarily unavailable.';};
+  fetch('/open/founder-actions.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('unavailable');return r.json();}).then(d=>{
+    if(d?.schema_version!==1 || typeof d.updated_at!=='string' || !Array.isArray(d.actions) || d.actions.length>30 || !Number.isFinite(Date.parse(d.updated_at)) || d.actions.some(x=>typeof x?.label!=='string'||!x.label.trim()||x.label.length>120)) return unavailable();
+    const time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',year:'numeric',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(d.updated_at));
+    state.textContent=(d.actions.length?'':'No founder actions listed for public display. ')+`Snapshot: ${time} JST.`;
+    list.replaceChildren();
+    for(const a of d.actions){const item=document.createElement('li');item.textContent=a.label;list.append(item);}
+    list.hidden=d.actions.length===0;
+  }).catch(unavailable);
+})();
+</script>
+
 <section id="world" lang="en" aria-labelledby="w-title">
   <div class="w-meta"><span data-en="Society simulation · Recorded run" data-ja="社会シミュレーション · 記録の再生">Society simulation · Recorded run</span><button id="w-lang">Japanese</button></div>
   <h2 id="w-title" data-en="What changes when friends reach out?" data-ja="ひと声で、どう変わる？">What changes when friends reach out?</h2>
