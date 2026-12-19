@@ -1,40 +1,40 @@
 {
- "updated_at": "2026-12-19 22:04 JST",
- "updated_at_iso": "2026-12-19T22:04:39.742164+09:00",
+ "updated_at": "2026-12-19 23:04 JST",
+ "updated_at_iso": "2026-12-19T23:04:43.198428+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "source": "anicca-ops team/ontology/latest.json (build_ontology.py)",
- "ontology_built_at": "2026-12-19T21:06+09:00",
+ "ontology_built_at": "2026-12-19T21:39+09:00",
  "totals": {
-  "objects": 1068,
-  "links": 2179,
+  "objects": 1101,
+  "links": 2258,
   "objects_by_type": {
    "Agent": 14,
    "Being": 4,
-   "Blocker": 60,
-   "Channel": 78,
+   "Blocker": 59,
+   "Channel": 79,
    "Company": 1,
    "MetricObservation": 259,
    "Modality": 2,
-   "Platform": 73,
+   "Platform": 74,
    "Product": 13,
-   "Response": 259,
+   "Response": 275,
    "RevenueStream": 23,
-   "Stimulus": 276,
+   "Stimulus": 292,
    "Tool": 6
   },
   "links_by_type": {
    "OWNS": 13,
-   "BLOCKED_BY": 235,
+   "BLOCKED_BY": 234,
    "MEASURED_BY": 259,
    "DISTRIBUTES_ON": 55,
    "OPERATED_BY": 96,
    "MONETIZES_VIA": 27,
-   "USES_MODALITY": 276,
-   "TARGETS": 276,
-   "DELIVERS_VIA": 261,
+   "USES_MODALITY": 292,
+   "TARGETS": 292,
+   "DELIVERS_VIA": 277,
    "AUTHORED_BY": 163,
-   "ELICITED": 259,
-   "OBSERVED_ON": 259
+   "ELICITED": 275,
+   "OBSERVED_ON": 275
   },
   "observations_by_freshness": {
    "fresh": 157,
@@ -510,6 +510,13 @@
    "detail": ""
   },
   {
+   "id": "channel:ogiri:jigokuhen-jp",
+   "type": "Channel",
+   "name": "Jigokuhen (大喜利地獄変) — 獄題 results",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
    "id": "channel:promptbase:keiodaisuke",
    "type": "Channel",
    "name": "PromptBase keiodaisuke",
@@ -926,6 +933,13 @@
    "id": "platform:instagram",
    "type": "Platform",
    "name": "Instagram",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:jigokuhen-jp",
+   "type": "Platform",
+   "name": "Jigokuhen (大喜利地獄変)",
    "status": "connected",
    "detail": "live"
   },
@@ -1548,21 +1562,21 @@
   {
    "id": "hub:Stimulus",
    "type": "Stimulus",
-   "name": "Stimulus ×276",
+   "name": "Stimulus ×292",
    "status": "hub",
-   "count": 276,
+   "count": 292,
    "breakdown": {
-    "recorded": 276
+    "recorded": 292
    }
   },
   {
    "id": "hub:Response",
    "type": "Response",
-   "name": "Response ×259",
+   "name": "Response ×275",
    "status": "hub",
-   "count": 259,
+   "count": 275,
    "breakdown": {
-    "measured": 176,
+    "measured": 192,
     "disconnected": 83
    }
   },
@@ -1581,11 +1595,11 @@
   {
    "id": "hub:Blocker",
    "type": "Blocker",
-   "name": "Blocker ×60",
+   "name": "Blocker ×59",
    "status": "hub",
-   "count": 60,
+   "count": 59,
    "breakdown": {
-    "recorded": 60
+    "recorded": 59
    }
   }
  ],
@@ -1598,12 +1612,6 @@
   },
   {
    "from": "being:marketplace-client-prospect",
-   "to": "hub:Blocker",
-   "type": "BLOCKED_BY",
-   "count": 1
-  },
-  {
-   "from": "being:ogiri-audience",
    "to": "hub:Blocker",
    "type": "BLOCKED_BY",
    "count": 1
@@ -2444,6 +2452,12 @@
   },
   {
    "from": "hub:Response",
+   "to": "channel:ogiri:jigokuhen-jp",
+   "type": "OBSERVED_ON",
+   "count": 16
+  },
+  {
+   "from": "hub:Response",
    "to": "hub:Blocker",
    "type": "BLOCKED_BY",
    "count": 83
@@ -2471,6 +2485,12 @@
    "to": "being:marketplace-client-prospect",
    "type": "TARGETS",
    "count": 273
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "being:ogiri-audience",
+   "type": "TARGETS",
+   "count": 16
   },
   {
    "from": "hub:Stimulus",
@@ -2606,6 +2626,12 @@
   },
   {
    "from": "hub:Stimulus",
+   "to": "channel:ogiri:jigokuhen-jp",
+   "type": "DELIVERS_VIA",
+   "count": 16
+  },
+  {
+   "from": "hub:Stimulus",
    "to": "channel:youtube:comedy-recordings",
    "type": "DELIVERS_VIA",
    "count": 2
@@ -2614,13 +2640,13 @@
    "from": "hub:Stimulus",
    "to": "hub:Response",
    "type": "ELICITED",
-   "count": 259
+   "count": 275
   },
   {
    "from": "hub:Stimulus",
    "to": "modality:text",
    "type": "USES_MODALITY",
-   "count": 274
+   "count": 290
   },
   {
    "from": "hub:Stimulus",
@@ -4538,6 +4564,18 @@
    "kind": "marketplace",
    "connection_status": "browser_only",
    "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:jigokuhen-jp",
+   "name": "Jigokuhen (大喜利地獄変)",
+   "kind": "social",
+   "connection_status": "live",
+   "channels": 1,
    "observations": 0,
    "fresh": 0,
    "stale": 0,
