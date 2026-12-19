@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="430" viewBox="0 0 880 430" role="img" aria-label="Diagram: the over-apologizing loop — a small moment, a low offense threshold, a reflexive sorry, brief relief, and no chance to learn the moment was safe; exits are pausing to classify, swapping sorry for thanks or a plain fact, and keeping real apologies full">
+<rect width="880" height="430" fill="#F4F6FB"/>
+<text x="40" y="50" font-family="Georgia,serif" font-size="25" fill="#222">The loop that keeps the reflex alive</text>
+<g font-family="Georgia,serif" font-size="17" fill="#222">
+<rect x="40" y="90" width="180" height="70" rx="10" fill="#FBE3D3"/><text x="130" y="120" text-anchor="middle">A small moment</text><text x="130" y="146" text-anchor="middle">(a question, a bump)</text>
+<rect x="260" y="90" width="180" height="70" rx="10" fill="#FBE3D3"/><text x="350" y="120" text-anchor="middle">Threshold alarm:</text><text x="350" y="146" text-anchor="middle">&#8220;that was an offense&#8221;</text>
+<rect x="480" y="90" width="180" height="70" rx="10" fill="#FBE3D3"/><text x="570" y="132" text-anchor="middle">Reflexive &#8220;sorry&#8221;</text>
+<rect x="480" y="230" width="180" height="70" rx="10" fill="#FBE3D3"/><text x="570" y="260" text-anchor="middle">No chance to learn</text><text x="570" y="286" text-anchor="middle">it was safe</text>
+<rect x="260" y="230" width="180" height="70" rx="10" fill="#FBE3D3"/><text x="350" y="272" text-anchor="middle">Brief relief</text>
+</g>
+<g stroke="#8A5A2B" stroke-width="2.5" fill="none">
+<path d="M220 125 L252 125"/><path d="M440 125 L472 125"/>
+<path d="M570 160 L570 222"/><path d="M480 265 L448 265"/>
+<path d="M350 230 L350 168"/>
+</g>
+<g font-family="Georgia,serif" font-size="16" fill="#2F4A2A">
+<rect x="40" y="345" width="800" height="55" rx="10" fill="#EAF0E6"/>
+<text x="60" y="379">Exits: pause and classify &#8594; swap in thanks or a plain fact &#8594; keep real apologies full and rare</text>
+</g>
+</svg>
