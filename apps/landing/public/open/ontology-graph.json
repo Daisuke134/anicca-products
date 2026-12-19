@@ -1,21 +1,21 @@
 {
- "updated_at": "2026-12-19 21:04 JST",
- "updated_at_iso": "2026-12-19T21:04:02.835323+09:00",
+ "updated_at": "2026-12-19 22:04 JST",
+ "updated_at_iso": "2026-12-19T22:04:39.742164+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "source": "anicca-ops team/ontology/latest.json (build_ontology.py)",
- "ontology_built_at": "2026-12-19T09:06+09:00",
+ "ontology_built_at": "2026-12-19T21:06+09:00",
  "totals": {
-  "objects": 1056,
-  "links": 2173,
+  "objects": 1068,
+  "links": 2179,
   "objects_by_type": {
    "Agent": 14,
    "Being": 4,
    "Blocker": 60,
    "Channel": 78,
    "Company": 1,
-   "MetricObservation": 253,
+   "MetricObservation": 259,
    "Modality": 2,
-   "Platform": 67,
+   "Platform": 73,
    "Product": 13,
    "Response": 259,
    "RevenueStream": 23,
@@ -25,7 +25,7 @@
   "links_by_type": {
    "OWNS": 13,
    "BLOCKED_BY": 235,
-   "MEASURED_BY": 253,
+   "MEASURED_BY": 259,
    "DISTRIBUTES_ON": 55,
    "OPERATED_BY": 96,
    "MONETIZES_VIA": 27,
@@ -37,8 +37,9 @@
    "OBSERVED_ON": 259
   },
   "observations_by_freshness": {
-   "fresh": 159,
-   "disconnected": 94
+   "fresh": 157,
+   "disconnected": 94,
+   "stale": 8
   },
   "integrity_errors": 0,
   "dangling_links": 0,
@@ -817,6 +818,13 @@
    "detail": "live"
   },
   {
+   "id": "platform:cartesia-startups-grant",
+   "type": "Platform",
+   "name": "Cartesia Startups Grant",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
    "id": "platform:cloudflare",
    "type": "Platform",
    "name": "Cloudflare",
@@ -908,6 +916,13 @@
    "detail": "browser_only"
   },
   {
+   "id": "platform:indent-for-startups",
+   "type": "Platform",
+   "name": "Indent for Startups",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
    "id": "platform:instagram",
    "type": "Platform",
    "name": "Instagram",
@@ -978,6 +993,13 @@
    "detail": "disconnected"
   },
   {
+   "id": "platform:mongodb-for-startups",
+   "type": "Platform",
+   "name": "MongoDB for Startups",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
    "id": "platform:near-agent-market",
    "type": "Platform",
    "name": "NEAR Agent Market",
@@ -1039,6 +1061,13 @@
    "name": "RevenueCat",
    "status": "connected",
    "detail": "live"
+  },
+  {
+   "id": "platform:sentry-for-startups",
+   "type": "Platform",
+   "name": "Sentry for Startups",
+   "status": "stale",
+   "detail": "browser_only"
   },
   {
    "id": "platform:skima",
@@ -1104,6 +1133,13 @@
    "detail": "live"
   },
   {
+   "id": "platform:templar-community-grants",
+   "type": "Platform",
+   "name": "Templar Community Grants",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
    "id": "platform:threads",
    "type": "Platform",
    "name": "Threads",
@@ -1156,6 +1192,13 @@
    "id": "platform:whop",
    "type": "Platform",
    "name": "Whop / Gumroad",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:wiro-for-startups",
+   "type": "Platform",
+   "name": "Wiro for Startups",
    "status": "stale",
    "detail": "browser_only"
   },
@@ -1526,12 +1569,13 @@
   {
    "id": "hub:MetricObservation",
    "type": "MetricObservation",
-   "name": "MetricObservation ×253",
+   "name": "MetricObservation ×259",
    "status": "hub",
-   "count": 253,
+   "count": 259,
    "breakdown": {
-    "fresh": 159,
-    "disconnected": 94
+    "fresh": 157,
+    "disconnected": 94,
+    "stale": 8
    }
   },
   {
@@ -2663,6 +2707,12 @@
    "count": 3
   },
   {
+   "from": "platform:cartesia-startups-grant",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
    "from": "platform:coconala",
    "to": "agent:dr-eggbot",
    "type": "OPERATED_BY",
@@ -2723,6 +2773,12 @@
    "count": 1
   },
   {
+   "from": "platform:indent-for-startups",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
    "from": "platform:instagram",
    "to": "hub:Blocker",
    "type": "BLOCKED_BY",
@@ -2774,6 +2830,12 @@
    "from": "platform:mixpanel",
    "to": "hub:Blocker",
    "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:mongodb-for-startups",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
    "count": 1
   },
   {
@@ -2831,6 +2893,12 @@
    "count": 3
   },
   {
+   "from": "platform:sentry-for-startups",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
    "from": "platform:skima",
    "to": "agent:dr-eggbot",
    "type": "OPERATED_BY",
@@ -2859,6 +2927,12 @@
    "to": "hub:Blocker",
    "type": "BLOCKED_BY",
    "count": 2
+  },
+  {
+   "from": "platform:templar-community-grants",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
   },
   {
    "from": "platform:threads",
@@ -2900,6 +2974,12 @@
    "from": "platform:whop",
    "to": "agent:muse",
    "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:wiro-for-startups",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
    "count": 1
   },
   {
@@ -3907,10 +3987,10 @@
    "connection_status": "disconnected",
    "channels": 0,
    "observations": 9,
-   "fresh": 8,
-   "stale": 0,
+   "fresh": 0,
+   "stale": 8,
    "disconnected": 1,
-   "fresh_rate": 0.889
+   "fresh_rate": 0.0
   },
   {
    "id": "platform:youtube",
@@ -4393,6 +4473,18 @@
    "fresh_rate": null
   },
   {
+   "id": "platform:cartesia-startups-grant",
+   "name": "Cartesia Startups Grant",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
    "id": "platform:cloudflare",
    "name": "Cloudflare",
    "kind": "hosting",
@@ -4441,6 +4533,18 @@
    "fresh_rate": null
   },
   {
+   "id": "platform:indent-for-startups",
+   "name": "Indent for Startups",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
    "id": "platform:line",
    "name": "LINE",
    "kind": "messaging",
@@ -4465,6 +4569,18 @@
    "fresh_rate": null
   },
   {
+   "id": "platform:mongodb-for-startups",
+   "name": "MongoDB for Startups",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
    "id": "platform:near-ai-agent-market",
    "name": "NEAR AI Agent Market",
    "kind": "marketplace",
@@ -4479,6 +4595,18 @@
   {
    "id": "platform:near-agent-market",
    "name": "NEAR Agent Market",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:sentry-for-startups",
+   "name": "Sentry for Startups",
    "kind": "marketplace",
    "connection_status": "browser_only",
    "channels": 0,
@@ -4549,6 +4677,18 @@
    "fresh_rate": null
   },
   {
+   "id": "platform:templar-community-grants",
+   "name": "Templar Community Grants",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
    "id": "platform:wantedly",
    "name": "Wantedly",
    "kind": "marketplace",
@@ -4566,6 +4706,18 @@
    "kind": "marketplace",
    "connection_status": "browser_only",
    "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:wiro-for-startups",
+   "name": "Wiro for Startups",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
    "observations": 0,
    "fresh": 0,
    "stale": 0,
