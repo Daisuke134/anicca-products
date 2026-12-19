@@ -216,8 +216,9 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 <section class="c" id="founder-actions" lang="en" aria-labelledby="founder-actions-title" style="margin:16px 0 24px;padding-top:14px;overflow-wrap:anywhere">
   <h2 id="founder-actions-title">Founder actions <span class="scope">HUMAN ACTION</span></h2>
   <p style="max-width:64ch;margin:7px 0 10px;line-height:1.5">What the founder needs to do personally. Only items cleared for public display appear here.</p>
-  <ul id="founder-actions-list" style="padding-inline-start:1.3em;line-height:1.5;font-weight:600" hidden></ul>
-  <p class="m" id="founder-actions-state" role="status">Loading the current snapshot…</p>
+  <ul id="founder-actions-list" style="padding-inline-start:1.3em;line-height:1.5;font-weight:600"><li>Record a short introduction video</li></ul>
+  <p class="m" id="founder-actions-state" role="status">Snapshot: 19 Dec 2026, 15:39 JST.</p>
+  <a class="m" href="/open/founder-actions.json">Founder actions data (JSON)</a>
 </section>
 <script>
 (() => {
@@ -228,6 +229,7 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
     if(d?.schema_version!==1 || typeof d.updated_at!=='string' || !Array.isArray(d.actions) || d.actions.length>30 || !Number.isFinite(Date.parse(d.updated_at)) || d.actions.some(x=>typeof x?.label!=='string'||!x.label.trim()||x.label.length>120)) return unavailable();
     const time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',year:'numeric',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(d.updated_at));
     state.textContent=(d.actions.length?'':'No founder actions listed for public display. ')+`Snapshot: ${time} JST.`;
+    list.replaceChildren();
     for(const a of d.actions){const item=document.createElement('li');item.textContent=a.label;list.append(item);}
     list.hidden=d.actions.length===0;
   }).catch(unavailable);
