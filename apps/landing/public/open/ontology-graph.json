@@ -1,21 +1,21 @@
 {
- "updated_at": "2026-12-20 08:03 JST",
- "updated_at_iso": "2026-12-20T08:03:48.500920+09:00",
+ "updated_at": "2026-12-20 08:11 JST",
+ "updated_at_iso": "2026-12-20T08:11:07.586419+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "source": "anicca-ops team/ontology/latest.json (build_ontology.py)",
- "ontology_built_at": "2026-12-19T21:39+09:00",
+ "ontology_built_at": "2026-12-20T07:27+09:00",
  "totals": {
-  "objects": 1101,
-  "links": 2258,
+  "objects": 1098,
+  "links": 2256,
   "objects_by_type": {
    "Agent": 14,
    "Being": 4,
-   "Blocker": 59,
+   "Blocker": 58,
    "Channel": 79,
    "Company": 1,
-   "MetricObservation": 259,
+   "MetricObservation": 258,
    "Modality": 2,
-   "Platform": 74,
+   "Platform": 73,
    "Product": 13,
    "Response": 275,
    "RevenueStream": 23,
@@ -24,8 +24,8 @@
   },
   "links_by_type": {
    "OWNS": 13,
-   "BLOCKED_BY": 234,
-   "MEASURED_BY": 259,
+   "BLOCKED_BY": 233,
+   "MEASURED_BY": 258,
    "DISTRIBUTES_ON": 55,
    "OPERATED_BY": 96,
    "MONETIZES_VIA": 27,
@@ -37,14 +37,15 @@
    "OBSERVED_ON": 275
   },
   "observations_by_freshness": {
-   "fresh": 157,
+   "fresh": 156,
    "disconnected": 94,
    "stale": 8
   },
   "integrity_errors": 0,
   "dangling_links": 0,
   "fully_connected_surfaces": 0,
-  "fully_connected_note": "sim-gate PASS + intervention_id + measured actual joined per surface; measured 0 on 2026-12-13 (files/ontology-connection-inventory-2026-12-13.md)"
+  "denominator_surfaces": 24,
+  "fully_connected_note": "Live surfaces with a preregistered intervention matched to a fresh measured outcome."
  },
  "nodes": [
   {
@@ -881,13 +882,6 @@
    "detail": "browser_only"
   },
   {
-   "id": "platform:giggrabbers",
-   "type": "Platform",
-   "name": "Giggrabbers",
-   "status": "stale",
-   "detail": "browser_only"
-  },
-  {
    "id": "platform:gmail",
    "type": "Platform",
    "name": "Gmail",
@@ -1576,18 +1570,18 @@
    "status": "hub",
    "count": 275,
    "breakdown": {
-    "measured": 192,
-    "disconnected": 83
+    "measured": 193,
+    "disconnected": 82
    }
   },
   {
    "id": "hub:MetricObservation",
    "type": "MetricObservation",
-   "name": "MetricObservation ×259",
+   "name": "MetricObservation ×258",
    "status": "hub",
-   "count": 259,
+   "count": 258,
    "breakdown": {
-    "fresh": 157,
+    "fresh": 156,
     "disconnected": 94,
     "stale": 8
    }
@@ -1595,11 +1589,11 @@
   {
    "id": "hub:Blocker",
    "type": "Blocker",
-   "name": "Blocker ×59",
+   "name": "Blocker ×58",
    "status": "hub",
-   "count": 59,
+   "count": 58,
    "breakdown": {
-    "recorded": 59
+    "recorded": 58
    }
   }
  ],
@@ -2460,7 +2454,7 @@
    "from": "hub:Response",
    "to": "hub:Blocker",
    "type": "BLOCKED_BY",
-   "count": 83
+   "count": 82
   },
   {
    "from": "hub:Stimulus",
@@ -2784,12 +2778,6 @@
    "from": "platform:freelancer-com",
    "to": "agent:dots",
    "type": "OPERATED_BY",
-   "count": 1
-  },
-  {
-   "from": "platform:giggrabbers",
-   "to": "hub:MetricObservation",
-   "type": "MEASURED_BY",
    "count": 1
   },
   {
@@ -4515,18 +4503,6 @@
    "name": "Cloudflare",
    "kind": "hosting",
    "connection_status": "live",
-   "channels": 0,
-   "observations": 0,
-   "fresh": 0,
-   "stale": 0,
-   "disconnected": 0,
-   "fresh_rate": null
-  },
-  {
-   "id": "platform:giggrabbers",
-   "name": "Giggrabbers",
-   "kind": "marketplace",
-   "connection_status": "browser_only",
    "channels": 0,
    "observations": 0,
    "fresh": 0,
