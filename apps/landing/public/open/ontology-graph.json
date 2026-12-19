@@ -1,21 +1,21 @@
 {
- "updated_at": "2026-12-16 09:03 JST",
- "updated_at_iso": "2026-12-16T09:03:55.433808+09:00",
+ "updated_at": "2026-12-19 13:04 JST",
+ "updated_at_iso": "2026-12-19T13:04:02.910447+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "source": "anicca-ops team/ontology/latest.json (build_ontology.py)",
- "ontology_built_at": "2026-12-15T21:20+09:00",
+ "ontology_built_at": "2026-12-19T09:06+09:00",
  "totals": {
-  "objects": 1044,
-  "links": 2163,
+  "objects": 1056,
+  "links": 2173,
   "objects_by_type": {
-   "Agent": 15,
+   "Agent": 14,
    "Being": 4,
-   "Blocker": 61,
+   "Blocker": 60,
    "Channel": 78,
    "Company": 1,
-   "MetricObservation": 242,
+   "MetricObservation": 253,
    "Modality": 2,
-   "Platform": 64,
+   "Platform": 67,
    "Product": 13,
    "Response": 259,
    "RevenueStream": 23,
@@ -24,8 +24,8 @@
   },
   "links_by_type": {
    "OWNS": 13,
-   "BLOCKED_BY": 236,
-   "MEASURED_BY": 242,
+   "BLOCKED_BY": 235,
+   "MEASURED_BY": 253,
    "DISTRIBUTES_ON": 55,
    "OPERATED_BY": 96,
    "MONETIZES_VIA": 27,
@@ -37,9 +37,8 @@
    "OBSERVED_ON": 259
   },
   "observations_by_freshness": {
-   "fresh": 56,
-   "disconnected": 94,
-   "stale": 92
+   "fresh": 159,
+   "disconnected": 94
   },
   "integrity_errors": 0,
   "dangling_links": 0,
@@ -116,13 +115,6 @@
    "name": "muse",
    "status": "connected",
    "detail": "alive"
-  },
-  {
-   "id": "agent:opencode",
-   "type": "Agent",
-   "name": "OpenCode",
-   "status": "unknown",
-   "detail": "unknown"
   },
   {
    "id": "agent:pally",
@@ -706,13 +698,6 @@
    "detail": ""
   },
   {
-   "id": "channel:youtube:anicca-ai",
-   "type": "Channel",
-   "name": "YouTube @anicca-ai",
-   "status": "unknown",
-   "detail": ""
-  },
-  {
    "id": "channel:youtube:aniccaffirmations",
    "type": "Channel",
    "name": "YouTube @aniccaffirmations",
@@ -723,6 +708,13 @@
    "id": "channel:youtube:comedy-recordings",
    "type": "Channel",
    "name": "YouTube (comedy live recordings)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:youtube:impermanence-x4u",
+   "type": "Channel",
+   "name": "YouTube @impermanence-x4u",
    "status": "unknown",
    "detail": ""
   },
@@ -800,8 +792,15 @@
    "id": "platform:bluesky",
    "type": "Platform",
    "name": "Bluesky",
-   "status": "disconnected",
-   "detail": "disconnected"
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:botpool",
+   "type": "Platform",
+   "name": "Botpool",
+   "status": "stale",
+   "detail": "browser_only"
   },
   {
    "id": "platform:braintrust",
@@ -849,8 +848,8 @@
    "id": "platform:devto",
    "type": "Platform",
    "name": "dev.to",
-   "status": "disconnected",
-   "detail": "disconnected"
+   "status": "connected",
+   "detail": "live"
   },
   {
    "id": "platform:fiverr",
@@ -912,8 +911,8 @@
    "id": "platform:instagram",
    "type": "Platform",
    "name": "Instagram",
-   "status": "disconnected",
-   "detail": "disconnected"
+   "status": "connected",
+   "detail": "live"
   },
   {
    "id": "platform:lancers",
@@ -947,8 +946,8 @@
    "id": "platform:linkedin",
    "type": "Platform",
    "name": "LinkedIn",
-   "status": "disconnected",
-   "detail": "disconnected"
+   "status": "connected",
+   "detail": "live"
   },
   {
    "id": "platform:malt",
@@ -961,8 +960,8 @@
    "id": "platform:mastodon",
    "type": "Platform",
    "name": "Mastodon",
-   "status": "disconnected",
-   "detail": "disconnected"
+   "status": "connected",
+   "detail": "live"
   },
   {
    "id": "platform:mercor",
@@ -979,6 +978,20 @@
    "detail": "disconnected"
   },
   {
+   "id": "platform:near-agent-market",
+   "type": "Platform",
+   "name": "NEAR Agent Market",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:near-ai-agent-market",
+   "type": "Platform",
+   "name": "NEAR AI Agent Market",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
    "id": "platform:netlify",
    "type": "Platform",
    "name": "Netlify (aniccaai.com DNS + hosting)",
@@ -989,8 +1002,8 @@
    "id": "platform:nostr",
    "type": "Platform",
    "name": "Nostr",
-   "status": "disconnected",
-   "detail": "disconnected"
+   "status": "connected",
+   "detail": "live"
   },
   {
    "id": "platform:note",
@@ -1087,22 +1100,22 @@
    "id": "platform:telegraph",
    "type": "Platform",
    "name": "Telegraph",
-   "status": "disconnected",
-   "detail": "disconnected"
+   "status": "connected",
+   "detail": "live"
   },
   {
    "id": "platform:threads",
    "type": "Platform",
    "name": "Threads",
-   "status": "disconnected",
-   "detail": "disconnected"
+   "status": "connected",
+   "detail": "live"
   },
   {
    "id": "platform:tiktok",
    "type": "Platform",
    "name": "TikTok",
-   "status": "disconnected",
-   "detail": "disconnected"
+   "status": "connected",
+   "detail": "live"
   },
   {
    "id": "platform:truelancer",
@@ -1115,8 +1128,8 @@
    "id": "platform:tumblr",
    "type": "Platform",
    "name": "Tumblr",
-   "status": "disconnected",
-   "detail": "disconnected"
+   "status": "connected",
+   "detail": "live"
   },
   {
    "id": "platform:upwork",
@@ -1164,8 +1177,8 @@
    "id": "platform:x",
    "type": "Platform",
    "name": "X",
-   "status": "disconnected",
-   "detail": "disconnected"
+   "status": "connected",
+   "detail": "live"
   },
   {
    "id": "platform:x-email",
@@ -1178,8 +1191,8 @@
    "id": "platform:youtube",
    "type": "Platform",
    "name": "YouTube",
-   "status": "disconnected",
-   "detail": "disconnected"
+   "status": "connected",
+   "detail": "live"
   },
   {
    "id": "platform:ypai",
@@ -1513,23 +1526,22 @@
   {
    "id": "hub:MetricObservation",
    "type": "MetricObservation",
-   "name": "MetricObservation ×242",
+   "name": "MetricObservation ×253",
    "status": "hub",
-   "count": 242,
+   "count": 253,
    "breakdown": {
-    "fresh": 56,
-    "disconnected": 94,
-    "stale": 92
+    "fresh": 159,
+    "disconnected": 94
    }
   },
   {
    "id": "hub:Blocker",
    "type": "Blocker",
-   "name": "Blocker ×61",
+   "name": "Blocker ×60",
    "status": "hub",
-   "count": 61,
+   "count": 60,
    "breakdown": {
-    "recorded": 61
+    "recorded": 60
    }
   }
  ],
@@ -1722,7 +1734,7 @@
   },
   {
    "from": "channel:linkedin:daisuke-narita",
-   "to": "agent:grok-sanbo",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -1734,7 +1746,7 @@
   },
   {
    "from": "channel:linkedin:everfocus-labs",
-   "to": "agent:grok-sanbo",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -1794,7 +1806,7 @@
   },
   {
    "from": "channel:nostr:npub1jtay3qxp",
-   "to": "agent:grok-sanbo",
+   "to": "agent:anicca-marketer",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -1854,7 +1866,7 @@
   },
   {
    "from": "channel:telegraph:anicca-telegraph",
-   "to": "agent:grok-sanbo",
+   "to": "agent:anicca-marketer",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -1890,7 +1902,7 @@
   },
   {
    "from": "channel:tiktok:anicca-buddha",
-   "to": "agent:grok-sanbo",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -1902,7 +1914,7 @@
   },
   {
    "from": "channel:tiktok:anicca-he",
-   "to": "agent:opencode",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -1914,7 +1926,7 @@
   },
   {
    "from": "channel:tiktok:anicca-jp",
-   "to": "agent:grok-sanbo",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -1926,7 +1938,7 @@
   },
   {
    "from": "channel:tiktok:anicca-jp4",
-   "to": "agent:grok-sanbo",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -1938,7 +1950,7 @@
   },
   {
    "from": "channel:tiktok:anicca-jpx",
-   "to": "agent:opencode",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -1950,7 +1962,7 @@
   },
   {
    "from": "channel:tiktok:anicca-slideshow",
-   "to": "agent:grok-sanbo",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -1962,7 +1974,7 @@
   },
   {
    "from": "channel:tiktok:aniccaaffirmation",
-   "to": "agent:grok-sanbo",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -1974,7 +1986,7 @@
   },
   {
    "from": "channel:tiktok:aniccaen2",
-   "to": "agent:opencode",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -1986,7 +1998,7 @@
   },
   {
    "from": "channel:tiktok:honnevideo",
-   "to": "agent:grok-sanbo",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -1998,7 +2010,7 @@
   },
   {
    "from": "channel:tiktok:hooklab-capafy",
-   "to": "agent:opencode",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -2010,7 +2022,7 @@
   },
   {
    "from": "channel:tiktok:monk-anicca",
-   "to": "agent:opencode",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -2022,7 +2034,7 @@
   },
   {
    "from": "channel:tiktok:obou-anicca",
-   "to": "agent:opencode",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -2088,7 +2100,7 @@
   },
   {
    "from": "channel:x:manageraqo",
-   "to": "agent:x-operator",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -2112,7 +2124,7 @@
   },
   {
    "from": "channel:youtube:anicca-affirmation-video",
-   "to": "agent:grok-sanbo",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
@@ -2123,25 +2135,25 @@
    "count": 3
   },
   {
-   "from": "channel:youtube:anicca-ai",
-   "to": "agent:grok-sanbo",
+   "from": "channel:youtube:aniccaffirmations",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
   {
-   "from": "channel:youtube:anicca-ai",
+   "from": "channel:youtube:aniccaffirmations",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
    "count": 3
   },
   {
-   "from": "channel:youtube:aniccaffirmations",
-   "to": "agent:grok-sanbo",
+   "from": "channel:youtube:impermanence-x4u",
+   "to": "agent:muse",
    "type": "OPERATED_BY",
    "count": 1
   },
   {
-   "from": "channel:youtube:aniccaffirmations",
+   "from": "channel:youtube:impermanence-x4u",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
    "count": 3
@@ -2633,6 +2645,12 @@
    "count": 1
   },
   {
+   "from": "platform:botpool",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
    "from": "platform:capafy",
    "to": "agent:fucker",
    "type": "OPERATED_BY",
@@ -2705,12 +2723,6 @@
    "count": 1
   },
   {
-   "from": "platform:hubstaff-talent",
-   "to": "hub:MetricObservation",
-   "type": "MEASURED_BY",
-   "count": 1
-  },
-  {
    "from": "platform:instagram",
    "to": "hub:Blocker",
    "type": "BLOCKED_BY",
@@ -2762,7 +2774,19 @@
    "from": "platform:mixpanel",
    "to": "hub:Blocker",
    "type": "BLOCKED_BY",
-   "count": 2
+   "count": 1
+  },
+  {
+   "from": "platform:near-agent-market",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:near-ai-agent-market",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
   },
   {
    "from": "platform:nostr",
@@ -2864,6 +2888,12 @@
    "from": "platform:upwork",
    "to": "agent:dr-eggbot",
    "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:wellfound",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
    "count": 1
   },
   {
@@ -3096,13 +3126,13 @@
   },
   {
    "from": "product:anicca",
-   "to": "channel:youtube:anicca-ai",
+   "to": "channel:youtube:aniccaffirmations",
    "type": "DISTRIBUTES_ON",
    "count": 1
   },
   {
    "from": "product:anicca",
-   "to": "channel:youtube:aniccaffirmations",
+   "to": "channel:youtube:impermanence-x4u",
    "type": "DISTRIBUTES_ON",
    "count": 1
   },
@@ -3110,7 +3140,7 @@
    "from": "product:anicca",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
-   "count": 7
+   "count": 15
   },
   {
    "from": "product:anicca",
@@ -3802,13 +3832,13 @@
    "id": "platform:tiktok",
    "name": "TikTok",
    "kind": "social",
-   "connection_status": "disconnected",
+   "connection_status": "live",
    "channels": 12,
    "observations": 36,
-   "fresh": 0,
-   "stale": 34,
+   "fresh": 34,
+   "stale": 0,
    "disconnected": 2,
-   "fresh_rate": 0.0
+   "fresh_rate": 0.944
   },
   {
    "id": "platform:revenuecat",
@@ -3826,61 +3856,73 @@
    "id": "platform:instagram",
    "name": "Instagram",
    "kind": "social",
-   "connection_status": "disconnected",
+   "connection_status": "live",
    "channels": 8,
    "observations": 24,
-   "fresh": 0,
-   "stale": 16,
+   "fresh": 16,
+   "stale": 0,
    "disconnected": 8,
-   "fresh_rate": 0.0
+   "fresh_rate": 0.667
   },
   {
    "id": "platform:bluesky",
    "name": "Bluesky",
    "kind": "social",
-   "connection_status": "disconnected",
+   "connection_status": "live",
    "channels": 4,
    "observations": 12,
-   "fresh": 0,
-   "stale": 8,
+   "fresh": 8,
+   "stale": 0,
    "disconnected": 4,
-   "fresh_rate": 0.0
+   "fresh_rate": 0.667
   },
   {
    "id": "platform:mastodon",
    "name": "Mastodon",
    "kind": "social",
-   "connection_status": "disconnected",
+   "connection_status": "live",
    "channels": 4,
    "observations": 12,
-   "fresh": 0,
-   "stale": 8,
+   "fresh": 8,
+   "stale": 0,
    "disconnected": 4,
-   "fresh_rate": 0.0
+   "fresh_rate": 0.667
   },
   {
    "id": "platform:x",
    "name": "X",
    "kind": "social",
-   "connection_status": "disconnected",
+   "connection_status": "live",
    "channels": 4,
    "observations": 12,
-   "fresh": 0,
-   "stale": 9,
+   "fresh": 9,
+   "stale": 0,
    "disconnected": 3,
-   "fresh_rate": 0.0
+   "fresh_rate": 0.75
+  },
+  {
+   "id": "platform:mixpanel",
+   "name": "Mixpanel",
+   "kind": "analytics",
+   "connection_status": "disconnected",
+   "channels": 0,
+   "observations": 9,
+   "fresh": 8,
+   "stale": 0,
+   "disconnected": 1,
+   "fresh_rate": 0.889
   },
   {
    "id": "platform:youtube",
    "name": "YouTube",
    "kind": "social",
-   "connection_status": "disconnected",
+   "connection_status": "live",
    "channels": 4,
    "observations": 9,
-   "fresh": 0,
-   "stale": 7,
-   "disconnected": 2,
-   "fresh_rate": 0.0
+   "fresh": 6,
+   "stale": 0,
+   "disconnected": 3,
+   "fresh_rate": 0.667
   },
   {
    "id": "platform:substack",
@@ -3889,10 +3931,10 @@
    "connection_status": "live",
    "channels": 2,
    "observations": 8,
-   "fresh": 2,
-   "stale": 2,
+   "fresh": 4,
+   "stale": 0,
    "disconnected": 4,
-   "fresh_rate": 0.25
+   "fresh_rate": 0.5
   },
   {
    "id": "platform:capafy",
@@ -3910,25 +3952,25 @@
    "id": "platform:linkedin",
    "name": "LinkedIn",
    "kind": "social",
-   "connection_status": "disconnected",
+   "connection_status": "live",
    "channels": 2,
    "observations": 6,
-   "fresh": 0,
-   "stale": 2,
+   "fresh": 2,
+   "stale": 0,
    "disconnected": 4,
-   "fresh_rate": 0.0
+   "fresh_rate": 0.333
   },
   {
    "id": "platform:threads",
    "name": "Threads",
    "kind": "social",
-   "connection_status": "disconnected",
+   "connection_status": "live",
    "channels": 2,
    "observations": 6,
-   "fresh": 0,
-   "stale": 2,
-   "disconnected": 4,
-   "fresh_rate": 0.0
+   "fresh": 3,
+   "stale": 0,
+   "disconnected": 3,
+   "fresh_rate": 0.5
   },
   {
    "id": "platform:note",
@@ -3994,49 +4036,49 @@
    "id": "platform:nostr",
    "name": "Nostr",
    "kind": "social",
-   "connection_status": "disconnected",
+   "connection_status": "live",
    "channels": 1,
    "observations": 3,
-   "fresh": 0,
-   "stale": 1,
+   "fresh": 1,
+   "stale": 0,
    "disconnected": 2,
-   "fresh_rate": 0.0
+   "fresh_rate": 0.333
   },
   {
    "id": "platform:telegraph",
    "name": "Telegraph",
    "kind": "social",
-   "connection_status": "disconnected",
+   "connection_status": "live",
    "channels": 1,
    "observations": 3,
-   "fresh": 0,
-   "stale": 1,
+   "fresh": 1,
+   "stale": 0,
    "disconnected": 2,
-   "fresh_rate": 0.0
+   "fresh_rate": 0.333
   },
   {
    "id": "platform:tumblr",
    "name": "Tumblr",
    "kind": "social",
-   "connection_status": "disconnected",
+   "connection_status": "live",
    "channels": 1,
    "observations": 3,
-   "fresh": 0,
-   "stale": 1,
+   "fresh": 1,
+   "stale": 0,
    "disconnected": 2,
-   "fresh_rate": 0.0
+   "fresh_rate": 0.333
   },
   {
    "id": "platform:devto",
    "name": "dev.to",
    "kind": "social",
-   "connection_status": "disconnected",
+   "connection_status": "live",
    "channels": 1,
    "observations": 3,
-   "fresh": 0,
-   "stale": 1,
+   "fresh": 1,
+   "stale": 0,
    "disconnected": 2,
-   "fresh_rate": 0.0
+   "fresh_rate": 0.333
   },
   {
    "id": "platform:alignerr",
@@ -4267,18 +4309,6 @@
    "fresh_rate": 0.0
   },
   {
-   "id": "platform:mixpanel",
-   "name": "Mixpanel",
-   "kind": "analytics",
-   "connection_status": "disconnected",
-   "channels": 0,
-   "observations": 1,
-   "fresh": 0,
-   "stale": 0,
-   "disconnected": 1,
-   "fresh_rate": 0.0
-  },
-  {
    "id": "platform:netlify",
    "name": "Netlify (aniccaai.com DNS + hosting)",
    "kind": "hosting",
@@ -4332,6 +4362,18 @@
    "kind": "email",
    "connection_status": "browser_only",
    "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:botpool",
+   "name": "Botpool",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
    "observations": 0,
    "fresh": 0,
    "stale": 0,
@@ -4416,6 +4458,30 @@
    "kind": "marketplace",
    "connection_status": "browser_only",
    "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:near-ai-agent-market",
+   "name": "NEAR AI Agent Market",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:near-agent-market",
+   "name": "NEAR Agent Market",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
    "observations": 0,
    "fresh": 0,
    "stale": 0,
