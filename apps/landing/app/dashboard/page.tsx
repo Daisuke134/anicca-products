@@ -49,6 +49,7 @@ export default function DashboardPage() {
   useEffect(() => {
     let cancelled = false;
     async function load() {
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
       try {
         const res = await fetch("/.netlify/functions/dashboard-sync");
         if (!res.ok) throw new Error(`dashboard-sync returned ${res.status}`);
@@ -61,7 +62,7 @@ export default function DashboardPage() {
       }
     }
     load();
-    const iv = setInterval(load, 5000); // live ranking
+    const iv = setInterval(load, 60000); // live ranking
     return () => { cancelled = true; clearInterval(iv); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

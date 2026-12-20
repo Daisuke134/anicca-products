@@ -262,6 +262,7 @@ jobs:
         working-directory: apps/landing
         run: |
           node --test test/sitemap-canonical.test.mjs test/aeo-pages.test.mjs
+          node --test test/netlify-functions-quota.test.mjs
           node --test scripts/check-open-data.test.mjs scripts/open-mixpanel-analytics.test.mjs scripts/stage-open-data.test.mjs
           node scripts/check-open-data.mjs out/open/data.json
 
