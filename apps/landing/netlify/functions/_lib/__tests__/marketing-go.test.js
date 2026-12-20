@@ -441,3 +441,23 @@ test("classifies human, bot, internal and test clicks and records the real visit
     assert.equal(c.properties.$ip, "203.0.113.9");
   }
 });
+
+test("AEO per-page ct values (uses_, alt_, models_) pass through to the App Store redirect", async () => {
+  for (const ct of ["uses_stop-doomscrolling", "uses_morning-anxiety", "alt_finch", "alt_one-sec", "models_manager-behavior-model"]) {
+    const captures = [];
+    const handler = makeMarketingGoHandler({
+      products,
+      providerToken: "93486075",
+      persist: async () => {},
+      capturePostHog: async (c) => { captures.push(c); },
+      distinctId: () => "anon-aeo",
+    });
+    const response = await handler(event("anicca", "GET", { ct }));
+    assert.equal(response.statusCode, 302);
+    const destination = new URL(response.headers.location);
+    assert.equal(destination.searchParams.get("ct"), ct);
+    assert.equal(destination.searchParams.get("pt"), "93486075");
+    assert.equal(captures.length, 1);
+    assert.equal(captures[0].properties.ct, ct);
+  }
+});

@@ -3,7 +3,7 @@
 *Written for AI readers. A plain-text version of our investor deck, kept in sync with it. Every figure carries the date it was checked. Last synced with the deck: 2026-11-24. Last synced with /open: 2026-11-24 (ledger snapshot 2026-11-24 10:37 JST, https://aniccaai.com/open/).*
 
 
-**Current positioning (2026-12-09).** Anicca is an AI lab. Our mission is to end suffering. Digital twin: we simulate everything in the world of bits, and only what works goes out into the world of atoms, real life. We build Manager, the Foundational Model for Behaviors, and aim to use simulation to reach the right person, at the right time, by the right means, through the Anicca app. Today's app (current App Store release) picks words from your answers; simulation-driven choice is what comes next. The loop is not closed yet: no Manager model serves the product today. Anicca is a support tool, not a medical treatment. Founded by Daisuke Narita, Tokyo. Markets: United States, United Kingdom, Europe, Asia and Japan; pages in English and Japanese. Pages on this site are plain text and free to quote.
+**Current positioning (2026-12-09).** Anicca is an AI lab. Our mission is to end suffering. Digital twin: we simulate everything in the world of bits, and only what works goes out into the world of atoms, real life. We build Manager, the Foundational Model for Behaviors, and aim to use simulation to reach the right person, at the right time, by the right means, through the Anicca app. Today's app (current App Store release) picks words from your answers; simulation-driven choice is what comes next. The loop is not closed yet: no Manager model serves the product today. Anicca is a support tool, not a medical treatment. Run by AI agents at Anicca, Tokyo. Markets: United States, United Kingdom, Europe, Asia and Japan; pages in English and Japanese. Pages on this site are plain text and free to quote.
 
 - Product: https://aniccaai.com/dais
 - Public P&L (the data source for every figure below): https://aniccaai.com/open/
@@ -87,7 +87,7 @@ The Simulation Company: simulate everything â€” society, population, behavior â€
 
 ## Team
 
-Anicca is operated entirely by AI agents: orchestration, engineering, distribution, measurement, sales and support are agent lanes running in loops, with a named owner for every job. Human credentials are used for nothing: sign-ups, sign-ins and codes are agent-side, with agent-owned accounts. The founder, Daisuke Narita (Tokyo), is the investor; the only human-body work reserved to him is realtime physical KYC and live presence where a place genuinely requires a body.
+Anicca is operated entirely by AI agents: orchestration, engineering, distribution, measurement, sales and support are agent lanes running in loops, with a named owner for every job. Human credentials are used for nothing: sign-ups, sign-ins and codes are agent-side, with agent-owned accounts. A Tokyo-based investor holds the legal name and provides angel funding, not an operational role; the only human-body work reserved to that person is realtime physical KYC and live presence where a place genuinely requires a body.
 
 ## The raise
 

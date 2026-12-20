@@ -37,6 +37,19 @@ export default function Footer({ locale }: FooterProps) {
                 {locale === 'ja' ? '現金化ガイド' : 'How to cash out'}
               </Link>
               <span aria-hidden="true">|</span>
+              {/* AEO intent hubs (GB-336): every /uses, /alternatives, /models page is reachable from here. */}
+              <Link href="/uses" className={LINK_CLASS}>
+                {locale === 'ja' ? '用途別' : 'Use cases'}
+              </Link>
+              <span aria-hidden="true">|</span>
+              <Link href="/alternatives" className={LINK_CLASS}>
+                {locale === 'ja' ? '比較' : 'Alternatives'}
+              </Link>
+              <span aria-hidden="true">|</span>
+              <Link href="/models" className={LINK_CLASS}>
+                {locale === 'ja' ? '仕組み' : 'Models'}
+              </Link>
+              <span aria-hidden="true">|</span>
               {/* §11.F legal link hrefs + labels preserved */}
               <Link href={`/privacy/${locale}`} className={LINK_CLASS}>
                 {t.privacy}

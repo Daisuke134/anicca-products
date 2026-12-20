@@ -10,6 +10,7 @@ import { allEsAffirmationSlugs } from "@/lib/es-affirmation-problems";
 import { JA_AFFIRMATION_PROBLEMS } from "@/lib/ja-affirmation-problems";
 import { allKokoroTypeIds } from "@/lib/kokoro-quiz";
 import { LM_JA_GUIDES } from "@/lib/lm-ja-guides";
+import { allAeoPaths } from "@/lib/aeo/index";
 
 const BASE_URL = "https://aniccaai.com";
 
@@ -142,10 +143,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   void esAffirmationEntries;
   void kokoroTypeEntries;
 
+  // AEO intent hubs and pages (/uses, /alternatives, /models) come from the
+  // same content module the routes render, so the sitemap grows automatically.
+  const aeoEntries: MetadataRoute.Sitemap = allAeoPaths().map((p) => ({
+    url: `${BASE_URL}${p}`,
+    lastModified: "2026-12-20",
+  }));
+
   const all = [
     ...staticEntries,
     ...jaAffirmationEntries,
     ...enAffirmationEntries,
+    ...aeoEntries,
 
     ...lmGuideEntries,
     ...businessHubEntries,
@@ -160,9 +169,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return true;
   };
   const primary = all.filter(unique);
-  // Keep the crawl budget under 200 as the guide and product catalogs grow.
-  // Reserve all fixed routes first, then use remaining slots for recent articles.
-  const slots = Math.max(0, 199 - primary.length);
+  // Keep the crawl budget bounded as the guide and product catalogs grow.
+  // GB-336 (2026-12-20): the AEO hubs and pages (/uses, /alternatives, /models)
+  // add 27 fixed URLs, so the budget moved from 199 to 249. Reserve all fixed
+  // routes first, then use remaining slots for recent articles.
+  const SITEMAP_LIMIT = 249;
+  const slots = Math.max(0, SITEMAP_LIMIT - primary.length);
   const articles = blogEntries.filter(entry => !/-experiment-[a-f0-9]{12}$/.test(entry.url)).filter(unique);
   return [...primary, ...articles.slice(0, slots)];
 }
