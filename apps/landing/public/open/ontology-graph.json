@@ -1,21 +1,21 @@
 {
- "updated_at": "2026-12-20 21:04 JST",
- "updated_at_iso": "2026-12-20T21:04:05.522090+09:00",
+ "updated_at": "2026-12-20 21:11 JST",
+ "updated_at_iso": "2026-12-20T21:11:03.207498+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "source": "anicca-ops team/ontology/latest.json (build_ontology.py)",
- "ontology_built_at": "2026-12-20T09:06+09:00",
+ "ontology_built_at": "2026-12-20T21:07+09:00",
  "totals": {
-  "objects": 1098,
+  "objects": 1103,
   "links": 2256,
   "objects_by_type": {
    "Agent": 14,
    "Being": 4,
-   "Blocker": 58,
+   "Blocker": 56,
    "Channel": 79,
    "Company": 1,
-   "MetricObservation": 258,
+   "MetricObservation": 262,
    "Modality": 2,
-   "Platform": 73,
+   "Platform": 76,
    "Product": 13,
    "Response": 275,
    "RevenueStream": 23,
@@ -24,8 +24,8 @@
   },
   "links_by_type": {
    "OWNS": 13,
-   "BLOCKED_BY": 233,
-   "MEASURED_BY": 258,
+   "BLOCKED_BY": 229,
+   "MEASURED_BY": 262,
    "DISTRIBUTES_ON": 55,
    "OPERATED_BY": 96,
    "MONETIZES_VIA": 27,
@@ -37,14 +37,15 @@
    "OBSERVED_ON": 275
   },
   "observations_by_freshness": {
-   "fresh": 156,
-   "disconnected": 94,
-   "stale": 8
+   "fresh": 159,
+   "disconnected": 92,
+   "stale": 11
   },
   "integrity_errors": 0,
   "dangling_links": 0,
   "fully_connected_surfaces": 0,
-  "fully_connected_note": "sim-gate PASS + intervention_id + measured actual joined per surface; measured 0 on 2026-12-13 (files/ontology-connection-inventory-2026-12-13.md)"
+  "denominator_surfaces": 24,
+  "fully_connected_note": "Live surfaces with a preregistered intervention matched to a fresh measured outcome."
  },
  "nodes": [
   {
@@ -769,6 +770,13 @@
    "detail": "browser_only"
   },
   {
+   "id": "platform:antinuous-research-fellowship",
+   "type": "Platform",
+   "name": "Antinuous Research Fellowship",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
    "id": "platform:app-store",
    "type": "Platform",
    "name": "App Store",
@@ -842,6 +850,13 @@
    "id": "platform:coconala",
    "type": "Platform",
    "name": "Coconala",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:confluent-for-startups",
+   "type": "Platform",
+   "name": "Confluent for Startups",
    "status": "stale",
    "detail": "browser_only"
   },
@@ -972,6 +987,13 @@
    "detail": "live"
   },
   {
+   "id": "platform:liveblocks-for-startups",
+   "type": "Platform",
+   "name": "Liveblocks for Startups",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
    "id": "platform:malt",
    "type": "Platform",
    "name": "Malt",
@@ -996,8 +1018,8 @@
    "id": "platform:mixpanel",
    "type": "Platform",
    "name": "Mixpanel",
-   "status": "disconnected",
-   "detail": "disconnected"
+   "status": "connected",
+   "detail": "live"
   },
   {
    "id": "platform:mongodb-for-startups",
@@ -1045,8 +1067,8 @@
    "id": "platform:posthog",
    "type": "Platform",
    "name": "PostHog",
-   "status": "disconnected",
-   "detail": "disconnected"
+   "status": "connected",
+   "detail": "live"
   },
   {
    "id": "platform:postiz",
@@ -1576,23 +1598,23 @@
   {
    "id": "hub:MetricObservation",
    "type": "MetricObservation",
-   "name": "MetricObservation ×258",
+   "name": "MetricObservation ×262",
    "status": "hub",
-   "count": 258,
+   "count": 262,
    "breakdown": {
-    "fresh": 156,
-    "disconnected": 94,
-    "stale": 8
+    "fresh": 159,
+    "disconnected": 92,
+    "stale": 11
    }
   },
   {
    "id": "hub:Blocker",
    "type": "Blocker",
-   "name": "Blocker ×58",
+   "name": "Blocker ×56",
    "status": "hub",
-   "count": 58,
+   "count": 56,
    "breakdown": {
-    "recorded": 58
+    "recorded": 56
    }
   }
  ],
@@ -2117,7 +2139,7 @@
    "from": "channel:web:aniccaai-com",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
-   "count": 7
+   "count": 8
   },
   {
    "from": "channel:x:anicca-app",
@@ -2309,7 +2331,7 @@
    "from": "hub:MetricObservation",
    "to": "hub:Blocker",
    "type": "BLOCKED_BY",
-   "count": 94
+   "count": 92
   },
   {
    "from": "hub:Response",
@@ -2666,6 +2688,12 @@
    "count": 1
   },
   {
+   "from": "platform:antinuous-research-fellowship",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
    "from": "platform:app-store",
    "to": "agent:codex",
    "type": "OPERATED_BY",
@@ -2739,6 +2767,12 @@
   },
   {
    "from": "platform:coconala",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:confluent-for-startups",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
    "count": 1
@@ -2822,6 +2856,12 @@
    "count": 2
   },
   {
+   "from": "platform:liveblocks-for-startups",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
    "from": "platform:malt",
    "to": "agent:dots",
    "type": "OPERATED_BY",
@@ -2837,12 +2877,6 @@
    "from": "platform:mercor",
    "to": "agent:fucker",
    "type": "OPERATED_BY",
-   "count": 1
-  },
-  {
-   "from": "platform:mixpanel",
-   "to": "hub:Blocker",
-   "type": "BLOCKED_BY",
    "count": 1
   },
   {
@@ -2880,12 +2914,6 @@
    "to": "hub:Blocker",
    "type": "BLOCKED_BY",
    "count": 2
-  },
-  {
-   "from": "platform:posthog",
-   "to": "hub:Blocker",
-   "type": "BLOCKED_BY",
-   "count": 1
   },
   {
    "from": "platform:postiz",
@@ -3997,13 +4025,13 @@
    "id": "platform:mixpanel",
    "name": "Mixpanel",
    "kind": "analytics",
-   "connection_status": "disconnected",
+   "connection_status": "live",
    "channels": 0,
    "observations": 9,
-   "fresh": 0,
-   "stale": 8,
-   "disconnected": 1,
-   "fresh_rate": 0.0
+   "fresh": 9,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": 1.0
   },
   {
    "id": "platform:youtube",
@@ -4108,10 +4136,10 @@
    "connection_status": "live",
    "channels": 0,
    "observations": 4,
-   "fresh": 4,
-   "stale": 0,
+   "fresh": 2,
+   "stale": 2,
    "disconnected": 0,
-   "fresh_rate": 1.0
+   "fresh_rate": 0.5
   },
   {
    "id": "platform:base",
@@ -4120,10 +4148,10 @@
    "connection_status": "live",
    "channels": 0,
    "observations": 3,
-   "fresh": 3,
-   "stale": 0,
+   "fresh": 1,
+   "stale": 2,
    "disconnected": 0,
-   "fresh_rate": 1.0
+   "fresh_rate": 0.333
   },
   {
    "id": "platform:nostr",
@@ -4192,10 +4220,10 @@
    "connection_status": "not_applicable",
    "channels": 1,
    "observations": 2,
-   "fresh": 2,
-   "stale": 0,
+   "fresh": 0,
+   "stale": 2,
    "disconnected": 0,
-   "fresh_rate": 1.0
+   "fresh_rate": 0.0
   },
   {
    "id": "platform:coconala",
@@ -4204,10 +4232,10 @@
    "connection_status": "browser_only",
    "channels": 1,
    "observations": 2,
-   "fresh": 2,
-   "stale": 0,
+   "fresh": 0,
+   "stale": 2,
    "disconnected": 0,
-   "fresh_rate": 1.0
+   "fresh_rate": 0.0
   },
   {
    "id": "platform:contra",
@@ -4228,10 +4256,10 @@
    "connection_status": "browser_only",
    "channels": 1,
    "observations": 2,
-   "fresh": 2,
-   "stale": 0,
+   "fresh": 0,
+   "stale": 2,
    "disconnected": 0,
-   "fresh_rate": 1.0
+   "fresh_rate": 0.0
   },
   {
    "id": "platform:fiverr",
@@ -4330,6 +4358,18 @@
    "fresh_rate": 0.0
   },
   {
+   "id": "platform:posthog",
+   "name": "PostHog",
+   "kind": "analytics",
+   "connection_status": "live",
+   "channels": 0,
+   "observations": 2,
+   "fresh": 2,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": 1.0
+  },
+  {
    "id": "platform:skima",
    "name": "SKIMA",
    "kind": "marketplace",
@@ -4414,18 +4454,6 @@
    "fresh_rate": 0.0
   },
   {
-   "id": "platform:posthog",
-   "name": "PostHog",
-   "kind": "analytics",
-   "connection_status": "disconnected",
-   "channels": 0,
-   "observations": 1,
-   "fresh": 0,
-   "stale": 0,
-   "disconnected": 1,
-   "fresh_rate": 0.0
-  },
-  {
    "id": "platform:postiz",
    "name": "Postiz",
    "kind": "scheduler",
@@ -4455,6 +4483,18 @@
    "kind": "email",
    "connection_status": "browser_only",
    "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:antinuous-research-fellowship",
+   "name": "Antinuous Research Fellowship",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
    "observations": 0,
    "fresh": 0,
    "stale": 0,
@@ -4502,6 +4542,18 @@
    "name": "Cloudflare",
    "kind": "hosting",
    "connection_status": "live",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:confluent-for-startups",
+   "name": "Confluent for Startups",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
    "channels": 0,
    "observations": 0,
    "fresh": 0,
@@ -4575,6 +4627,18 @@
    "kind": "marketplace",
    "connection_status": "browser_only",
    "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:liveblocks-for-startups",
+   "name": "Liveblocks for Startups",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
    "observations": 0,
    "fresh": 0,
    "stale": 0,
