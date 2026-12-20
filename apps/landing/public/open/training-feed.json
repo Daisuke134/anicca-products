@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-20 08:11 JST",
- "updated_at_iso": "2026-12-20T08:11:08.875209+09:00",
+ "updated_at": "2026-12-20 09:11 JST",
+ "updated_at_iso": "2026-12-20T09:11:04.016373+09:00",
  "policy": "LIVE_ONLY_NO_DRY_RUNS · ZERO_MOCKS · ZERO_PII · ORGANIC_ONLY",
  "source_ledgers": [
   "team/ontology/training-feed.jsonl",
