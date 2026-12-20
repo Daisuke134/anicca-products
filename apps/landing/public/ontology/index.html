@@ -187,7 +187,7 @@
       <div class="kpi"><div class="kpi-label">Training Rows</div><div class="kpi-val" id="t-rows">-</div><div class="kpi-sub">real production ledger</div></div>
       <div class="kpi"><div class="kpi-label">Live Interventions</div><div class="kpi-val" id="t-live">-</div><div class="kpi-sub">dry_run: false only</div></div>
       <div class="kpi"><div class="kpi-label">Measured Reactions</div><div class="kpi-val" id="t-measured">-</div><div class="kpi-sub">joined real outcomes</div></div>
-      <div class="kpi"><div class="kpi-label">Closed-Loop Platforms</div><div class="kpi-val" id="t-closed">-</div><div class="kpi-sub">of 8 target platforms</div></div>
+      <div class="kpi"><div class="kpi-label">Closed-Loop Platforms</div><div class="kpi-val" id="t-closed">-</div><div class="kpi-sub" id="t-closed-caption">Tracked platforms</div></div>
     </div>
     <div class="table-wrap">
       <table>
@@ -382,8 +382,13 @@
     $("t-rows").textContent = fmtNum(tot.training_rows);
     $("t-live").textContent = fmtNum(tot.live_rows);
     $("t-measured").textContent = fmtNum(tot.measured_reactions);
-    $("t-closed").textContent = String(tot.platforms_with_live_closed_loop ?? 0) + " / " + String(tot.platforms_tracked ?? 8);
-    $("mp-summary").textContent = String(tot.platforms_with_live_closed_loop ?? 0) + "/" + String(tot.platforms_tracked ?? 8) + " LIVE CLOSED LOOP · NO DRY RUNS";
+    const tracked = tot.platforms_tracked;
+    const closed = tot.platforms_with_live_closed_loop;
+    const validTracked = Number.isInteger(tracked) && tracked >= 0;
+    const validClosed = validTracked && Number.isInteger(closed) && closed >= 0 && closed <= tracked;
+    $("t-closed").textContent = validClosed ? `${closed} / ${tracked}` : "Unavailable";
+    $("t-closed-caption").textContent = validTracked ? `of ${tracked} tracked platform${tracked === 1 ? "" : "s"}` : "Tracked platform count unavailable";
+    $("mp-summary").textContent = validClosed ? `${closed}/${tracked} LIVE CLOSED LOOP · NO DRY RUNS` : "CLOSED-LOOP COUNT UNAVAILABLE";
 
     const plats = tf.platforms || [];
     $("mp-tbody").innerHTML = plats.map((p) => {
