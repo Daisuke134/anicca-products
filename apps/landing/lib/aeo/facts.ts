@@ -35,8 +35,3 @@ export const USE_SCREENSHOT = {
   src: "/screenshots/en/nudge-card.png",
   alt: "Anicca iPhone screenshot: a short card with one line",
 };
-
-export const USE_SCREENSHOT_NOTIFICATION = {
-  src: "/screenshots/en/notification.png",
-  alt: "Anicca iPhone screenshot: a notification delivers one short reminder line",
-};

@@ -13,9 +13,7 @@ import {
 } from "@/components/aeo/AeoShared";
 import {
   ANICCA_FACTS,
-  USE_PAGES,
   USE_SCREENSHOT,
-  USE_SCREENSHOT_NOTIFICATION,
   allUseSlugs,
   findUsePage,
 } from "@/lib/aeo/index";
@@ -44,8 +42,6 @@ export function generateMetadata({ params }: PageProps): Metadata {
   };
 }
 
-const NOTIFICATION_FIRST = new Set(["overthinking-at-night", "morning-anxiety", "stress-at-work-reset", "anxiety-spiral-interrupt"]);
-
 export default function UseDetailPage({ params }: PageProps) {
   const page = findUsePage(params.slug);
   if (!page) notFound();
@@ -55,7 +51,7 @@ export default function UseDetailPage({ params }: PageProps) {
     { name: "Use cases", href: "/uses" },
     { name: page.h1 },
   ];
-  const shot = NOTIFICATION_FIRST.has(page.slug) ? USE_SCREENSHOT_NOTIFICATION : USE_SCREENSHOT;
+  const shot = USE_SCREENSHOT;
   const relatedUseLinks = page.relatedUses
     .map((slug) => findUsePage(slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
