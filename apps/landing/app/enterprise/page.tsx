@@ -37,7 +37,7 @@ const PILOT_MAILTO =
   'mailto:anicca-agent@inkboxmail.com?subject=ManagerBench%20Enterprise%20Pilot&body=Company%20and%20team%3A%0ADecision%20%2F%20use%20case%20to%20evaluate%3A%0AAnonymized%20historical%20data%20available%20%28yes%2Fno%2C%20rough%20volume%20-%20do%20not%20attach%20data%29%3A%0ATimeline%3A%0A%0APlease%20leave%20personal%20or%20confidential%20data%20out%20of%20email.';
 
 const DIAGNOSTIC_MAILTO =
-  'mailto:anicca-agent@inkboxmail.com?subject=Paid%20Simulation%20Diagnostic&body=Company%20and%20team%3A%0AThe%20decision%20you%20want%20to%20test%3A%0AThe%20two%20options%20you%20want%20to%20compare%3A%0AYour%20timeline%3A%0A%0APlease%20do%20not%20send%20personal%2C%20customer%2C%20or%20confidential%20data%20or%20attachments.';
+  'mailto:anicca-agent@inkboxmail.com?subject=Paid%20Simulation%20Diagnostic&body=One%20question%20you%20want%20to%20test%3A%0AWork%20contact%3A%0ATarget%20channel%3A';
 
 const pilot = [
   {

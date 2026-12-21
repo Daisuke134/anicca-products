@@ -19,3 +19,12 @@ test('diagnostic describes only the scoped comparison and consent-based live tes
   assert.doesNotMatch(page, /ugig\.net|toku\.agency|payable in SOL|Evaluate an AI feature|Connect events to outcomes|ontology-setup/i);
   assert.doesNotMatch(read('../public/ontology/index.html'), /enterprise#ontology-setup/);
 });
+
+test('the diagnostic email opens with exactly the three inquiry fields', () => {
+  const link = page.match(/const DIAGNOSTIC_MAILTO =\s*'([^']+)'/)?.[1];
+  assert.ok(link);
+  const query = new URL(link).searchParams;
+  assert.deepEqual(query.get('body').split('\n'), [
+    'One question you want to test:', 'Work contact:', 'Target channel:',
+  ]);
+});
