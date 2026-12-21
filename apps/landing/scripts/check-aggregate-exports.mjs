@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -74,8 +74,40 @@ export function checkGraph(data) {
   assert(platforms === (byType.Platform ?? 0));
 }
 
+export async function stageGraph(input, readPublished) {
+  if (!Object.hasOwn(input, 'ontology_built_at')) {
+    checkGraph(input);
+    return input;
+  }
+  // The retired publisher still overwrites this file with named nodes.
+  // Never merge its labels, timestamps or totals into the last public observation.
+  keys(input, 'updated_at updated_at_iso refresh source ontology_built_at totals nodes edges platforms note');
+  assert(input.source === 'anicca-ops team/ontology/latest.json (build_ontology.py)');
+  assert(input.nodes.some(n => typeof n.detail === 'string' && !n.id.startsWith('hub:')));
+  const prior = await readPublished();
+  checkGraph(prior);
+  assert(Date.parse(prior.updated_at_iso) <= Date.now());
+  return prior;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const read = name => JSON.parse(readFileSync(join(process.argv[2],name),'utf8'));
-  checkScore(read('company-score.json'));
-  checkGraph(read('ontology-graph.json'));
+  const path = name => join(process.argv[2],name);
+  const read = name => JSON.parse(readFileSync(path(name),'utf8'));
+  const name = 'ontology-graph.json';
+  const input = read(name);
+  if (process.argv[3] === '--stage-graph') {
+    const graph = await stageGraph(input, async () => {
+      const response = await fetch('https://aniccaai.com/open/ontology-graph.json',
+        {redirect:'error', signal:AbortSignal.timeout(15000)});
+      assert(response.ok, 'Last published graph unavailable');
+      return response.json();
+    });
+    if (graph !== input) {
+      writeFileSync(path(name), JSON.stringify(graph,null,1)+'\n');
+      console.warn('::warning::Named graph rejected. Keeping public counts observed at ' + graph.updated_at_iso);
+    }
+  } else {
+    checkScore(read('company-score.json'));
+    checkGraph(input);
+  }
 }
