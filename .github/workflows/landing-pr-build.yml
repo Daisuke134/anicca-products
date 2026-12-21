@@ -114,9 +114,17 @@ jobs:
           echo "8c27b26788f1a2cc3ff20c3540bb25558a9f0cfd9dcae87d3d98544d9e916dd3  /tmp/manager-blog-install.mjs" | sha256sum --check
           node /tmp/manager-blog-install.mjs
 
+      - name: Validate the Open aggregate before building
+        working-directory: apps/landing
+        run: |
+          node scripts/check-aggregate-exports.mjs public/open --stage-graph
+          node --test scripts/check-aggregate-exports.test.mjs
       - run: npm run build
         env:
           DASHBOARD_SNAPSHOT_URL: http://127.0.0.1:9
+      - name: Check the exported Open aggregate
+        working-directory: apps/landing
+        run: node scripts/check-aggregate-exports.mjs out/open
 
       # Approved marketing source lives only in the canonical Life Manager repository.
       - name: Check published article bodies, illustrations and Open snapshots
