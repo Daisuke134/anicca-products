@@ -26,3 +26,7 @@ Markdown content negotiation for `/` and `/en` is served by the regular Netlify 
 ## Anicca iPhone subscription copy
 
 Free download and optional subscriptions are separate. The annual plans have no verified introductory offer. Do not promise a free trial in the landing pages, comparison tables, generated articles, or machine-readable answers. Refer readers to the App Store purchase screen for the terms available to them. Preserve other products' terms.
+
+## Open aggregate exports
+
+Before production upload, the ontology export contains counts by object type, relation counts between types and grouped platform statistics by category and connection state. The company score export contains only the timestamp and overall diagnostic score. Reject unexpected identifiers, individual records or invalid totals before upload.
