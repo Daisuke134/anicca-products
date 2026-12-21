@@ -101,6 +101,22 @@ describe('x402-agents discovery surface', () => {
     expect(res.body.resources.some(u => u.endsWith('/funding-rates'))).toBe(true);
   });
 
+  it('GET /.well-known/402index-verify.txt serves the public claim hash, 404 when unset', async () => {
+    const { createApp } = await import('../server.js');
+    const app = await createApp();
+
+    delete process.env.INDEX402_VERIFY_HASH;
+    const unset = await request(app).get('/.well-known/402index-verify.txt');
+    expect(unset.status).toBe(404);
+
+    process.env.INDEX402_VERIFY_HASH = 'abc123hash\n';
+    const set = await request(app).get('/.well-known/402index-verify.txt');
+    expect(set.status).toBe(200);
+    expect(set.headers['content-type']).toMatch(/text\/plain/);
+    expect(set.text).toBe('abc123hash');
+    delete process.env.INDEX402_VERIFY_HASH;
+  });
+
   it('GET /.well-known/agent.json returns the agent card', async () => {
     const { createApp } = await import('../server.js');
     const app = await createApp();
