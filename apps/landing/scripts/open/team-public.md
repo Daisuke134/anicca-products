@@ -13,3 +13,7 @@ Apply the internal path filter to nested keys and values, including relative acc
 Apply the same restrictions to the intervention, twin, simulation and marketplace snapshots. Only report the timestamp and simulation counts for transparency. Marketplace output includes the timestamp, the number of rows in the listing sample and separately reported platform counts. Keep accounts, individual listings, candidate text and operational notes out of these feeds. Treat missing counts as unknown.
 
 The simulation audit feed retains the latest preregistration time and seven counts. Omit individual synthetic profiles, candidate text, examples and intervention records.
+
+Show activity coverage and quota coverage independently against the same positive team size. Retain a measured zero. A missing, negative or out-of-range reading makes only that reading unknown. A missing or future collection time invalidates both readings.
+
+Use the simulation and twin snapshots’ own observation times. A newer intervention sample cannot refresh the twin timestamp. Show STALE after two hours, preserve the observation time, and mark missing or future timestamps as unknown. An old or unknown twin observation cannot establish a running daemon.

@@ -37,3 +37,57 @@ test('shows only aggregate activity and quota coverage with finite freshness', a
   for (const item of [null,{...snapshot,activity_count:null},{...snapshot,updated_at_iso:'2099-12-15T00:00:00Z'}])
     assert.match((await screen(item)).read(), /Unknown/);
 });
+
+test('a missing activity count does not hide a measured quota', async () => {
+  const {activity_count, ...partial} = snapshot;
+  const view = await screen({...partial,hp_measured_count:1});
+  assert.match(view.read(), /Collected 2026-12-15 12:00 JST/);
+  assert.match(view.read(), /collection: Unknown · Quota measured: 1\/13/);
+  await view.advance(121);
+  assert.match(view.read(), /STALE/);
+  assert.match(view.read(), /1\/13/);
+  for (const bad of [null,-1,14,0.5]) {
+    const inverse = await screen({...snapshot,activity_count:0,hp_measured_count:bad});
+    assert.match(inverse.read(), /collection: 0\/13 · Quota measured: Unknown/);
+  }
+  assert.doesNotMatch((await screen({...snapshot,agents_total:0})).read(), /\/0/);
+});
+
+async function observedCards(simulation, twin, minutes) {
+  const nodes = {};
+  const scripts = [...source.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+  const context = vm.createContext({
+    document: {getElementById:id=>nodes[id]??={},addEventListener:(_,fn)=>fn()},
+    Date:class extends Date {static now(){return Date.parse(stamp) + minutes*60000;}},
+    setInterval(){},
+    fetch:async url=>{
+      const data = url.startsWith('transparency.') ? simulation :
+        url.startsWith('twin-dashboard.') ? twin : {updated_at_iso:new Date(Date.parse(stamp)+minutes*60000).toISOString()};
+      return {ok:!!data,json:async()=>data};
+    }
+  });
+  vm.runInContext(source.match(/const snapshotTime=stamp=>\{[\s\S]*?\n\};/)[0],context);
+  for (const script of scripts.filter(s=>s.includes('transparency-upd') || s.includes('twin-loop-upd')))
+    vm.runInContext(script,context);
+  await new Promise(resolve=>setImmediate(resolve));
+  return [nodes['transparency-upd'].textContent,nodes['twin-loop-upd'].textContent,nodes['twin-loop-body'].innerHTML];
+}
+
+test('simulation and twin use their own timestamps even with a recent intervention', async () => {
+  const simulation={updated_at:'2026-12-15 12:00 JST'};
+  const twin={...simulation,updated_at_iso:stamp,suffering_signal_bluesky:{daemon_resident:true,daemon_state:'RUNNING'}};
+  for (const minutes of [120,121]) {
+    const [sim,twinTime,body] = await observedCards(simulation,twin,minutes);
+    for(const label of [sim,twinTime]){
+      assert.match(label,/2026-12-15 12:00 JST/);
+      assert.equal(label.includes('STALE'),minutes>120);
+    }
+    assert.equal(body.includes('RUNNING'),minutes<=120);
+  }
+  for (const [sim,t] of [[{},null],[simulation,twin]]) {
+    const [a,b,body] = await observedCards(sim,t,-1);
+    assert.match(a,/unknown/i);
+    assert.match(b,/unknown/i);
+    assert.doesNotMatch(body,/RUNNING/);
+  }
+});
