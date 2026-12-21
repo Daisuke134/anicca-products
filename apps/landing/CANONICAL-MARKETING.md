@@ -44,3 +44,7 @@ The Japanese /let-go/ guide illustrates how the comparison works with fictional 
 Keep the dated first readout apart from the calculator. Unknown player counts and effect sizes stay unknown. Use Gallup's complete 2025 worldwide results as context only, never as a game baseline.
 
 Only official pages with the direct game link add the game_link_click event to the existing GA4 installation. Report by page and session source where available. This counts outbound link clicks, never starts, unique players or benefit. Do not add player IDs, ratings, simulation results or example selections to the event.
+
+## Japanese stream reflection
+
+Use the same immutable marketing revision for staging and overlay in both workflows. Only /ja offers the optional ten-minute reflection after the stream links. Preserve its isolated inline sandbox and its network restrictions through the final instrumentation pass. The reflection must generate no analytics events or persistent records. Keep the sole implementation in the canonical marketing package.
