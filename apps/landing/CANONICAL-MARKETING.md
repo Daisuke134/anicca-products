@@ -38,3 +38,5 @@ The immutable marketing package owns #let-go on /, /en and /ja. The landing site
 The Japanese /let-go/ guide illustrates how the comparison works with fictional group averages only. It accepts no personal ratings. Positive, zero and negative examples must show the play group's reduction minus the wait group's reduction, without suggesting proven benefit. Link back to the playable game and explain the missing real-world follow-up.
 
 Keep the dated first readout apart from the calculator. Unknown player counts and effect sizes stay unknown. Use Gallup's complete 2025 worldwide results as context only, never as a game baseline.
+
+Only official pages with the direct game link add the game_link_click event to the existing GA4 installation. Report by page and session source where available. This counts outbound link clicks, never starts, unique players or benefit. Do not add player IDs, ratings, simulation results or example selections to the event.
