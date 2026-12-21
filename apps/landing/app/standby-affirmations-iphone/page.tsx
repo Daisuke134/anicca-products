@@ -68,7 +68,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // the article itself (data/research/standby-affirmations-iphone.json,
 // served on this page): the iOS 17 requirement, the charger requirement,
 // the six steps, Night mode, the Small-widget note, the troubleshooting
-// notes, and the free-download / 3-day-trial line.
+// notes, and the free-download line.
 // The visible FAQ and the FAQPage JSON-LD are generated from this one array,
 // so they always match verbatim.
 const FAQ_ITEMS: { question: string; answer: string }[] = [
@@ -95,7 +95,7 @@ const FAQ_ITEMS: { question: string; answer: string }[] = [
   {
     question: "Is the Anicca affirmation widget free?",
     answer:
-      "Anicca is a free download with a 3-day trial for the full set of affirmations and reminders.",
+      "Anicca is free to download. Check the purchase screen for subscription options.",
   },
 ];
 

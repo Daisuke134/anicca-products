@@ -62,7 +62,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // this how-to page. Every answer is built ONLY from facts already stated in
 // the article itself (data/research/home-screen-affirmation-widget-iphone.json,
 // served on this page): the iOS requirement, the six steps, the two widget
-// sizes, the troubleshooting notes, and the free-download / 3-day-trial line.
+// sizes, the troubleshooting notes, and the free-download line.
 // The visible FAQ and the FAQPage JSON-LD are generated from this one array,
 // so they always match verbatim.
 const FAQ_ITEMS: { question: string; answer: string }[] = [
@@ -92,7 +92,7 @@ const FAQ_ITEMS: { question: string; answer: string }[] = [
   {
     question: "Is the Anicca affirmation widget free?",
     answer:
-      "Anicca is a free download with a 3-day trial for the full set of affirmations and reminders.",
+      "Anicca is free to download. Check the purchase screen for subscription options.",
   },
 ];
 

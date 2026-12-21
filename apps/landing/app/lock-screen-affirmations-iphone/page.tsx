@@ -70,7 +70,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // (data/research/lock-screen-affirmations-iphone.json, served on this page):
 // the iOS 16.6 requirement, the rectangular accessory widget, the line-per-day
 // behaviour, the Always-On and extra-Lock-Screen notes, the troubleshooting
-// list, and the free-download / 3-day-trial line. The visible FAQ and the
+// list, and the free-download line. The visible FAQ and the
 // FAQPage JSON-LD are generated from this one array, so they always match.
 const FAQ_ITEMS: { question: string; answer: string }[] = [
   {
@@ -96,7 +96,7 @@ const FAQ_ITEMS: { question: string; answer: string }[] = [
   {
     question: "Is Anicca free?",
     answer:
-      "Anicca is a free download with a 3-day trial for the full set of affirmations and reminders.",
+      "Anicca is free to download. Check the purchase screen for subscription options.",
   },
 ];
 
