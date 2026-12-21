@@ -30,3 +30,14 @@ test('Anicca subscription copy does not promise an introductory trial', () => {
     assert.equal(claim?.[0], undefined, path);
   }
 });
+
+test('catalog summaries distinguish listings from available purchase options', () => {
+  for (const path of ['best-affirmation-apps-2026.html', 'llms.txt', 'llms-apps.txt',
+    '.well-known/ai.txt', 'company.md', 'ai/summary.json', 'products/index.html']) {
+    const source = readFileSync(new URL('../public/' + path, import.meta.url), 'utf8');
+    const line = source.split(/\n(?!#   )/).find(row => row.includes('$149.99') && row.includes('$59.99'));
+    assert.ok(line, path);
+    assert.doesNotMatch(line, /\$7\.99|monthly is not offered|月額プランはありません/i, path);
+    assert.match(line, /Apple purchase screen|Appleの購入画面/, path);
+  }
+});
