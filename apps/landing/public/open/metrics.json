@@ -129234,7 +129234,7 @@
    "replaces": "X Super ¥17,800/month (not double-counted)"
   }
  ],
- "fx": "USD/JPY 156.84 (team finance rate, finance/REVENUE-BY-SOURCE.json fx_jpy_per_usd, 2026-10-31)",
+ "fx": null,
  "businesses": [
   {
    "name": "Contract work (freelance platforms)",

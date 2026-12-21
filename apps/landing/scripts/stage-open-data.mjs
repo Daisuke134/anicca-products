@@ -153,10 +153,13 @@ export function publicDashboard(name, data) {
   const privateKeys = new Set(['by_agent','agent_efficiency','handoffs','public_work','usage_snapshot',
     'public_company_todo','claims_snapshot','owner','system_owner','host','task_id','bots','agent_or_service','loops']);
   for (const key of ['wallet_outlook','upcoming_charges','sns_entries','ct_values']) privateKeys.add(key);
-  const internalPath = /(?:\bteam(?:-outbox)?\/|anicca-ops\b|\/Users\/|\/workspace\/)/i;
+  const internalPath = /(?:\bteam(?:-outbox)?\/|anicca-ops\b|\/Users\/|\/workspace\/|~\/|(?<![\w/])(?:cfo|finance|files)\/|(?<![\w.])\/(?:tmp|home|opt|private|var)\/)/i;
   const projected = JSON.parse(JSON.stringify(data,(key,value) => {
     if (privateKeys.has(key) || internalPath.test(key) ||
         (key === 'agents' && !Number.isSafeInteger(value))) return undefined;
+    if (key === 'preserved_rich_sections' && Array.isArray(value)) {
+      return value.filter(section => typeof section === 'string' && !privateKeys.has(section));
+    }
     return typeof value === 'string' && internalPath.test(value) ? null : value;
   }));
   if (Array.isArray(data.loops)) projected.registered_loops=data.loops.length || null;

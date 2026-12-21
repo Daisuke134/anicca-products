@@ -175,3 +175,18 @@ test('public data keeps aggregate totals without private schedules or routes', a
   assert.equal(out.app_funnels.link_step.status,'unmeasured');
   assert.deepEqual(publicDashboard('data.json',out),out);
 });
+
+test('public snapshots strip local routes and withdrawn section names but retain public links', async () => {
+  const {publicDashboard} = await import('./stage-open-data.mjs');
+  for (const name of ['data.json','metrics.json']) {
+    const inputs = ['cfo/a','source: finance/a','files/a','~/notes','/tmp/a','/home/a','/opt/a','/private/a','/var/a'];
+    const url = 'https://example.org/files/report';
+    const out = publicDashboard(name, {
+      fx:inputs, report:{'files/internal':1,url},
+      box_refresh:{preserved_rich_sections:['summary','wallet_outlook','upcoming_charges',null]},
+    });
+    assert.deepEqual(out.fx, inputs.map(() => null));
+    assert.deepEqual(out.report,{url});
+    assert.deepEqual(out.box_refresh.preserved_rich_sections,['summary']);
+  }
+});
