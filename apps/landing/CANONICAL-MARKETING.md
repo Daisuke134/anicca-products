@@ -4,6 +4,10 @@ The canonical marketing source is `Daisuke134/life-manager/apps/landing/marketin
 
 The post-deploy smoke checks the actual HTML and any legacy page chunk using the existing tested `assertWebAppHandoff`, then checks provider health, legacy Stripe reachability and the checkout method guard. The static page does not require a nonexistent Next.js page chunk. Auto-rollback remains active.
 
+## Anicca catalog terms
+
+Use the same purchase guidance as the service description across product cards, machine-readable summaries and comparison pages. Distinguish the free download from optional purchases. Describe annual and lifetime amounts as U.S. App Store listings. Direct readers to the Apple purchase screen for current options and eligibility. Avoid a single asserted weekly price or a claim that monthly plans are unavailable.
+
 ## Manager homepage publication
 
 The earlier homepage story from PR #733 is already live; this is a separate research-progress update. Life Manager PR #8940 merged into main at `f1926301087199fd319d60a36769ce27dc517e12` on 2026-10-25. It adds current population-synthesis results, partial E16 evidence, the 90-evaluation EBA landscape, behavior-change and persuasion research, Humans& references, and the existing 67-article library while distinguishing measured engineering results from unproven human effects. At the start of this publisher PR, production still serves the previous full-site marketing pin `510d0ba5bffe6784e77fb605779d7754a642e370`; this candidate must not be described as live until the Netlify deployment and public readbacks pass.
