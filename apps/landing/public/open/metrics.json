@@ -129328,7 +129328,7 @@
    "name": "The Manager (AI that ends suffering)",
    "revenue_mtd": null,
    "mrr": null,
-   "metric": "published research articles / experiments run (team/research/manager-lab)",
+   "metric": null,
    "metric_value": "3 articles / 4 experiments",
    "research_articles": 3,
    "experiments_run": 4,
