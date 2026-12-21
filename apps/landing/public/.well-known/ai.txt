@@ -10,7 +10,7 @@
 #   a support tool, not a medical treatment.
 #   Download: https://apps.apple.com/app/id6755129214
 #   Pricing: Free to download, with an optional in-app subscription:
-#   Weekly $7.99, Annual $59.99 (Best value, 3-day free trial), Lifetime
+#   Weekly $7.99, Annual $59.99 (Best value), Lifetime
 #   $149.99 (U.S. App Store, checked December 19, 2026); Monthly is not offered.
 #   Other products: Honne (iPhone, reads the feeling behind a text message and
 #   drafts a reply), Thankful (iPhone, a simple gratitude app), Daily Dhamma

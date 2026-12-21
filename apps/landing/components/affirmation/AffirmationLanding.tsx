@@ -120,7 +120,7 @@ const COPY: Record<Locale, Copy> = {
       },
       {
         q: 'Is Anicca free?',
-        a: 'Anicca is free to download on the App Store. Anicca Premium is $59.99/year in the US with a 3-day free trial; local prices, other plans and renewal terms appear on the purchase screen before you pay. The free download alone already sends cards — the subscription only adds more.',
+        a: 'Anicca is free to download on the App Store. Anicca Premium is $59.99/year in the US; local prices, other plans and renewal terms appear on the purchase screen before you pay. The free download alone already sends cards — the subscription only adds more.',
       },
     ],
 
@@ -131,7 +131,7 @@ const COPY: Record<Locale, Copy> = {
     numbers: [
       { value: '741,077', label: 'App Store ratings for I am', sub: 'at 4.83, iTunes Lookup, 30 Nov 2026' },
       { value: '49 JP · 1 US', label: 'App Store ratings for Anicca', sub: 'at 4.53 (JP) and 5.0 (US), iTunes Lookup, 7 Dec 2026' },
-      { value: '$59.99', label: 'Anicca Premium, per year (US)', sub: '3-day free trial, price on the purchase screen' },
+      { value: '$59.99', label: 'Anicca Premium, per year (US)', sub: 'Check the purchase screen for local prices' },
       { value: '/open', label: 'Anicca revenue, live', sub: 'not copied here because it changes daily; aniccaai.com/open is the source' },
     ],
     numbersSource:
@@ -267,9 +267,9 @@ const COPY: Record<Locale, Copy> = {
     pro: {
       name: 'Anicca Premium',
       price: '$59.99/year',
-      sub: 'US pricing, with a 3-day free trial. Local prices are shown before you purchase.',
+      sub: 'US pricing. Local prices are shown before you purchase.',
       bullets: [
-        'Annual plan: $59.99/year after the free trial',
+        'Annual plan: $59.99/year',
         'Check the price and renewal terms in the app',
         'Choose whether to subscribe',
       ],
@@ -282,7 +282,7 @@ const COPY: Record<Locale, Copy> = {
       { q: "What is Anicca?", a: "Anicca aims at simulation-based intervention: reaching the right person, at the right time, by the right means. The iPhone app today (current App Store release) picks a short line for you from your answers to a few opening questions and notifies you at a time Anicca decides. Choosing who, when and by what means with simulation is what comes next. It is a support tool, not a medical treatment." },
       { q: "How do I receive cards?", a: "Choose the topics you want support with, then allow notifications on your iPhone if you want the line to arrive during the day. You can manage that permission in iPhone Settings at any time. You can also add a Lock Screen widget so a new line is there when you pick up the phone. Opening the app is optional once that is set." },
       { q: "What does Anicca mean?", a: "Anicca is a Pāli word for impermanence: things change, including the feeling you are in right now. That idea sits behind the app's gentle tone. The cards are written to be short, specific and believable, not as a command to stay positive. The name is also the name of the company that makes the app." },
-      { q: "How much does it cost?", a: "Anicca is free to download. Anicca Premium is $59.99/year in the US, with a 3-day free trial. Local prices, available plans, and renewal terms are shown on the purchase screen before you pay. Check that screen, not a blog post, for the price in your country." },
+      { q: "How much does it cost?", a: "Anicca is free to download. Anicca Premium is $59.99/year in the US. Local prices, available plans, and renewal terms are shown on the purchase screen before you pay. Check that screen, not a blog post, for the price in your country." },
       { q: "Which iPhones are supported?", a: "Anicca requires iOS 17.0 or later, which is the compatibility listed on the App Store on 7 December 2026. Older iPhones that cannot run that system are not supported. Check the live App Store listing for current compatibility before you download." },
       { q: "Where can I read about privacy?", a: "The Privacy Policy is linked from the App Store listing and from this site. Read that document for details about how your data is handled. The product is built so you can use the cards without a social feed or a public profile." },
     ],
@@ -337,7 +337,7 @@ const COPY: Record<Locale, Copy> = {
       },
       {
         q: 'Aniccaは無料？',
-        a: 'App Storeからのダウンロードは無料です。Anicca Premiumは米国価格で年額 $59.99、3日間の無料トライアル付き。地域ごとの料金・他のプラン・更新条件は、支払う前の購入画面に表示されます。無料のダウンロードだけでもカードは届きます。',
+        a: 'App Storeからのダウンロードは無料です。Anicca Premiumは米国価格で年額 $59.99。地域ごとの料金・他のプラン・更新条件は、支払う前の購入画面に表示されます。無料のダウンロードだけでもカードは届きます。',
       },
     ],
 
@@ -348,7 +348,7 @@ const COPY: Record<Locale, Copy> = {
     numbers: [
       { value: '741,077', label: 'I am のApp Store評価件数', sub: '4.83・iTunes Lookup・2026年11月30日' },
       { value: '日本49・米国1', label: 'Anicca のApp Store評価件数', sub: '日本4.53・米国5.0・iTunes Lookup・2026年12月7日' },
-      { value: '$59.99', label: 'Anicca Premium 年額（米国）', sub: '3日間の無料トライアル・価格は購入画面で' },
+      { value: '$59.99', label: 'Anicca Premium 年額（米国）', sub: '価格は購入画面で' },
       { value: '/open', label: 'Anicca の売上（ライブ）', sub: '日々変わるため転記せず、aniccaai.com/open を出典とします' },
     ],
     numbersSource:
@@ -452,9 +452,9 @@ const COPY: Record<Locale, Copy> = {
     pro: {
       name: 'Anicca Premium',
       price: '年額 $59.99（米国価格）',
-      sub: '3日間の無料トライアル付き。地域ごとの料金は購入前に表示されます。',
+      sub: '地域ごとの料金は購入前に表示されます。',
       bullets: [
-        '年額プラン: 無料トライアル後、年額 $59.99（米国価格）',
+        '年額プラン: 年額 $59.99（米国価格）',
         '料金と更新条件をアプリで確認',
         '登録するかを自分で選ぶ',
       ],
@@ -467,7 +467,7 @@ const COPY: Record<Locale, Copy> = {
       { q: "Aniccaとは？", a: "Aniccaは、シミュレーションにもとづいて、適切な人に、適切なタイミングと手段で介入することをめざしています。いまのiPhoneアプリ（現在のApp Store版）は、最初の質問への回答をもとに短い言葉を選び、アニッチャが決めたタイミングで通知します。シミュレーションで「誰に・いつ・どの手段で」を選ぶ部分は、これからです。医療ではなく、日常のサポートの道具です。" },
       { q: "カードはどう受け取りますか？", a: "支えが欲しいテーマを選び、日中に届けてほしい場合はiPhoneで通知を許可します。許可は「設定」でいつでも変えられます。ロック画面にウィジェットを置けば、スマホを手に取ったときに新しい一行がそこにあります。設定したあとは、アプリを開かなくても使えます。" },
       { q: "Aniccaの意味は？", a: "パーリ語で「無常」、物事は移り変わるという意味です。今いる感情も含めて、です。アプリのやさしい言葉の背景にある考え方です。カードは、前向きでいろという命令ではなく、短く、具体的で、信じられる一文になるように書いています。社名も同じ言葉です。" },
-      { q: "料金は？", a: "ダウンロードは無料です。Anicca Premiumは米国価格で年額 $59.99、3日間の無料トライアル付きです。利用できるプラン、地域ごとの料金、更新条件は、支払う前の購入画面で確認できます。国ごとの価格は、記事ではなく、その画面を見てください。" },
+      { q: "料金は？", a: "ダウンロードは無料です。Anicca Premiumは米国価格で年額 $59.99です。利用できるプラン、地域ごとの料金、更新条件は、支払う前の購入画面で確認できます。国ごとの価格は、記事ではなく、その画面を見てください。" },
       { q: "対応するiPhoneは？", a: "iOS 17.0以降に対応しています。これは2026年12月7日時点のApp Store表示です。そのOSを動かせない古いiPhoneには対応していません。ダウンロード前に、最新の対応条件を商品ページで確認してください。" },
       { q: "プライバシーについてはどこで確認できますか？", a: "App Storeの商品ページと、このサイトからプライバシーポリシーを開けます。データの取り扱いの詳細は、その文書を読んでください。このアプリは、ソーシャルフィードや公開プロフィールなしでカードを使えるように作っています。" },
     ],

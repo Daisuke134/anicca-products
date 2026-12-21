@@ -51,7 +51,7 @@ const D = {
       url: "https://apps.apple.com/app/id6755129214?pt=93486075&ct=seo_best_affirm&mt=8",
       best: "Best if you forget to open apps",
       why: "Anicca is not a library you browse. It aims at simulation-based intervention: the right person, the right moment, the right way. Per the current App Store release notes, the model picks the day's words from your onboarding answers and Anicca decides when to send the notification. No streaks, no feed. On 29 November 2026: version 1.11.2, iOS 16.6 or later, 1 App Store rating at 5.0. It is far smaller than I am or Innertune and is listed because it solves a different problem, not because it is the biggest.",
-      note: "Free to download. Anicca Premium is $59.99/year in the US, with a 3-day free trial. Local prices, available plans, and renewal terms are shown on the purchase screen. iPhone only. Disclosure: we make it.",
+      note: "Free to download. Anicca Premium is $59.99/year in the US. Local prices, available plans, and renewal terms are shown on the purchase screen. iPhone only. Disclosure: we make it.",
     },
   ],
   verdictHeading: "Anicca vs I am vs ThinkUp — which one should you use?",
@@ -81,7 +81,7 @@ const D = {
     ],
     [
       "How much does Anicca cost?",
-      "Anicca is free to download on the App Store. Anicca Premium is $59.99/year in the US, with a 3-day free trial. Local prices, other plans if they appear, and renewal terms are shown on the purchase screen before you pay. We do not quote other plan prices here unless we have just re-checked the live listing.",
+      "Anicca is free to download on the App Store. Anicca Premium is $59.99/year in the US. Local prices, other plans if they appear, and renewal terms are shown on the purchase screen before you pay. We do not quote other plan prices here unless we have just re-checked the live listing.",
     ],
   ],
   cta: [

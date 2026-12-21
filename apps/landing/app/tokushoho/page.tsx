@@ -76,7 +76,7 @@ export default function TokushohoPage() {
         <div>
           <dt className="font-semibold text-foreground">販売価格</dt>
           <dd className="mt-1 text-muted-foreground">
-            Anicca Pro プラン：月額 $9.99（税込・App Store 内課金）。価格は App Store の表示通貨で表示されます。初回 1週間の無料トライアルがあります。
+            Anicca Pro プラン：月額 $9.99（税込・App Store 内課金）。価格は App Store の表示通貨で表示されます。
           </dd>
         </div>
         <div>
