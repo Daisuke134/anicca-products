@@ -91,3 +91,38 @@ test('simulation and twin use their own timestamps even with a recent interventi
     assert.doesNotMatch(body,/RUNNING/);
   }
 });
+
+async function intervention(data, minutes = 0) {
+  const body = {};
+  const script = source.split('id="card-intervention-loop"')[1].split('<script>')[1].split('</script>')[0];
+  vm.runInNewContext(script, {
+    document: {getElementById: () => body},
+    Date: class extends Date {static now(){return Date.parse(stamp) + minutes * 60000;}},
+    fetch: async () => ({ok:true, json:async()=>data}),
+    setInterval(){}
+  });
+  await new Promise(resolve=>setImmediate(resolve));
+  return body.innerHTML;
+}
+
+test('a Jetstream sample is separate from runtime status and missing outcomes', async () => {
+  const data = {updated_at_iso:stamp, status:'SAMPLED', jetstream_sample:{messages_seen:4, posts_seen:0},
+    interventions:{replies_sent:null,real_outcomes_measured:null},
+    predictions:{registry_open:1,registry_resolved_recent:null,sim_gate_preregistrations:0}};
+  const out = await intervention(data);
+  assert.match(out,/● SAMPLED/);
+  assert.doesNotMatch(out,/STOPPED|RUNNING|null|undefined|NaN|<td><\/td>/);
+  assert.match(out,/Replies sent<\/td><td>unmeasured/);
+  assert.match(out,/Real outcomes measured<\/td><td>unmeasured/);
+  assert.match(out,/0 posts/);
+  assert.match(out,/SIM-GATE preregistrations 0/);
+  assert.match(await intervention({...data,status:'RUNNING',daemon:{state:'UNKNOWN'}}),/● SAMPLED/);
+  assert.match(await intervention(data,151),/● STALE/);
+  assert.match(await intervention(data,-1),/● UNKNOWN/);
+  for (const updated_at_iso of [null,'invalid']) {
+    assert.match(await intervention({...data,updated_at_iso}),/● UNKNOWN/);
+  }
+  const stopped = await intervention({...data,status:'STOPPED',interventions:{replies_sent:0}});
+  assert.match(stopped,/● STOPPED/);
+  assert.match(stopped,/Replies sent<\/td><td>0/);
+});
