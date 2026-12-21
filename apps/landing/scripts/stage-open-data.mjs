@@ -95,6 +95,21 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   console.log(result.staged ? `Staged ${result.source} as data.json` : `Keeping ${result.source}`);
 }
 
+function socialSummary(rows, prior) {
+  const valid = n => Number.isSafeInteger(n) && n >= 0;
+  const accounts = rows ? rows.length : prior?.accounts;
+  if (!valid(accounts)) return undefined;
+  const summary = {accounts};
+  for (const metric of ['followers','posts','likes','comments','impressions_7d']) {
+    const values = rows?.map(row => row?.[metric]).filter(valid);
+    const measured = values ? values.length : prior[metric]?.measured;
+    const total = values ? values.reduce((a,b) => a+b, 0) : prior[metric]?.total;
+    summary[metric] = valid(measured) && measured > 0 && measured <= accounts && valid(total)
+      ? {total, measured} : {total:null, measured:0};
+  }
+  return summary;
+}
+
 // Older collectors can still place operational records in a staging directory.
 // Apply the same public boundary after choosing the newest dashboard snapshot.
 export function publicDashboard(name, data) {
@@ -155,10 +170,15 @@ export function publicDashboard(name, data) {
   for (const key of ['wallet_outlook','upcoming_charges','sns_entries','ct_values']) privateKeys.add(key);
   const internalPath = /(?:\bteam(?:-outbox)?\/|anicca-ops\b|\/Users\/|\/workspace\/|~\/|(?<![\w/])(?:cfo|finance|files)\/|(?<![\w.])\/(?:tmp|home|opt|private|var)\/)/i;
   const projected = JSON.parse(JSON.stringify(data,(key,value) => {
+    if (value && typeof value === 'object' && ('social_accounts' in value || 'social_summary' in value)) {
+      const {social_accounts, social_summary, ...rest} = value;
+      value = {...rest, social_summary:socialSummary(Array.isArray(social_accounts) ? social_accounts : null, social_summary)};
+    }
     if (privateKeys.has(key) || internalPath.test(key) ||
         (key === 'agents' && !Number.isSafeInteger(value))) return undefined;
     if (key === 'preserved_rich_sections' && Array.isArray(value)) {
-      return value.filter(section => typeof section === 'string' && !privateKeys.has(section));
+      return [...new Set(value.filter(section => typeof section === 'string' && !privateKeys.has(section))
+        .map(section => section === 'social_accounts' ? 'social_summary' : section))];
     }
     return typeof value === 'string' && internalPath.test(value) ? null : value;
   }));

@@ -230,3 +230,20 @@ test('dashboard source labels only reference public feeds', () => {
   assert.ok(labels?.length);
   assert.ok(!labels.some(s=>/anicca-ops|\bteam\/|\.py\b/.test(s)));
 });
+
+test('social summaries exclude accounts and preserve coverage through restaging', async () => {
+  const {publicDashboard} = await import('./stage-open-data.mjs');
+  const stage = input => publicDashboard('data.json', input);
+  const result = stage({
+    social_accounts:[{account:'PRIVATE',likes:0,followers:4},{followers:6,likes:false,posts:-3}],
+    box_refresh:{preserved_rich_sections:['social_accounts']},
+    nested:{social_summary:{accounts:2,account:'PRIVATE',likes:{total:9,measured:3}}},
+  });
+  const unknown = {total:null,measured:0};
+  assert.deepEqual(result.social_summary, {accounts:2,likes:{total:0,measured:1},
+    followers:{total:10,measured:2},posts:unknown,comments:unknown,impressions_7d:unknown});
+  assert.deepEqual(result.nested.social_summary.likes, unknown);
+  assert.deepEqual(result.box_refresh.preserved_rich_sections,['social_summary']);
+  assert.doesNotMatch(JSON.stringify(result), /PRIVATE|social_accounts/);
+  assert.deepEqual(stage(result), result);
+});
