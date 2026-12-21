@@ -39,6 +39,9 @@ const PILOT_MAILTO =
 const DIAGNOSTIC_MAILTO =
   'mailto:anicca-agent@inkboxmail.com?subject=Paid%20Simulation%20Diagnostic&body=One%20question%20you%20want%20to%20test%3A%0AWork%20contact%3A%0ATarget%20channel%3A';
 
+const INTERVENTION_MAILTO =
+  'mailto:anicca-agent@inkboxmail.com?subject=Paid%20Intervention%20Inquiry&body=One%20question%20you%20want%20to%20test%3A%0AWork%20contact%3A%0ATarget%20channel%3A';
+
 const pilot = [
   {
     q: 'What is the financial-crime pilot?',
@@ -120,15 +123,27 @@ export default function EnterprisePage() {
                 <strong>Compare two options with simulated customers.</strong> We aim to deliver a recommendation and its reasoning within three business days after we agree on the scope and receive the materials. Simulated responses are estimates, not evidence of how real customers will respond.
               </li>
               <li>
-                <strong>Test one message with users who have consented.</strong> If the agreed scope includes a live test, we run one message with participating users and measure the agreed outcome over seven days. We confirm consent, the audience and the measurement plan before sending anything.
+                <strong>Optional live test with users who have consented.</strong> You can add a live test to the diagnostic. We send one message and measure the agreed outcome over seven days. We confirm consent, the audience and the measurement plan before sending anything.
               </li>
             </ol>
-            <CTA href={DIAGNOSTIC_MAILTO} variant="link">
-              Inquire about a paid diagnostic (email)
-            </CTA>
+            <p className="mb-2">Request a quote by email</p>
+            <div className="flex flex-col items-start gap-3">
+              <CTA href={DIAGNOSTIC_MAILTO} variant="link">
+                Simulation quote
+              </CTA>
+              <CTA href={INTERVENTION_MAILTO} variant="link">
+                Quote with optional live test
+              </CTA>
+            </div>
             <p className="mt-3 text-sm text-[hsl(var(--text-secondary))]">
               A short project summary is enough. Do not attach customer data or include personal or confidential information.
             </p>
+            <p className="mt-6 text-base leading-relaxed text-[hsl(var(--text-secondary))]">
+              Choosing a model? ManagerBench compares two candidates with your current method.
+            </p>
+            <CTA href="/managerbench#compare" variant="link">
+              Request a comparison quote
+            </CTA>
           </Reveal>
         </div>
       </Section>
