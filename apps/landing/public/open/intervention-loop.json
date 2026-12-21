@@ -1,30 +1,28 @@
 {
- "updated_at": "2026-12-21 14:03 JST",
- "updated_at_iso": "2026-12-21T14:03:47.984249+09:00",
+ "updated_at": "2026-12-21 15:03 JST",
+ "updated_at_iso": "2026-12-21T15:03:16.688781+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "status": "RUNNING",
  "status_reason": "Jetstream sampler connected and counted live posts this run.",
  "jetstream_sample": {
-  "sampled_at_jst": "2026-12-21 14:03 JST",
-  "window_seconds": 63,
-  "messages_seen": 3372,
-  "posts_seen": 1707,
-  "en_posts_seen": 1260,
-  "distress_signals": 3,
-  "signals_per_min": 2.85,
-  "dukkha_weight_sum": 1.8,
-  "dukkha_per_min": 1.71,
+  "sampled_at_jst": "2026-12-21 15:03 JST",
+  "window_seconds": 62,
+  "messages_seen": 3393,
+  "posts_seen": 1732,
+  "en_posts_seen": 1257,
+  "distress_signals": 5,
+  "signals_per_min": 4.86,
+  "dukkha_weight_sum": 3.0,
+  "dukkha_per_min": 2.91,
   "by_class": {
-   "clinging_to_person": 1,
-   "health_fear": 1,
-   "aversion": 1
+   "health_fear": 5
   },
   "crisis_flagged": 0
  },
  "daemon": {
   "state": "PENDING-ACTIVATION (not resident yet)",
   "last_heartbeat": "2026-12-13 05:25 JST health-file OK, then STALE (team briefing)",
-  "blocker": null
+  "blocker": "actor pepper secret + cron activation (anicca-ops workers/ingest HANDOFF)"
  },
  "interventions": {
   "shadow_events_recorded": null,
@@ -37,7 +35,7 @@
   "registry_open": 5,
   "registry_resolved_recent": 5,
   "sim_gate_preregistrations": 1,
-  "source": null
+  "source": "anicca-ops files/twin-prediction-registry-v3-2026-12-13.md + team/metrics/SIM-GATE-LEDGER.jsonl (Issue #799)"
  },
- "method": null
+ "method": "60s live sample of Bluesky Jetstream (app.bsky.feed.post), English posts, distress keyword heuristic bsky-jetstream-shadow-heuristic-v0 (anicca-ops workers/ingest). Counts only; no raw text/DID/handle stored."
 }
