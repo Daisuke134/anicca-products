@@ -308,16 +308,28 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 <div id="transparency-body" aria-live="polite"><div class="m">Loading…</div></div>
 <p class="zero">Counts cover registered simulations. Matching a prediction to an observation does not establish benefit.</p></div>
 <script>
+function openCardObservation(stamp){
+  const at=snapshotTime(stamp);
+  const age=Date.now()-at;
+  if(!Number.isFinite(age)||age<0)return {current:false,label:'Update time unknown'};
+  const current=age<=7200000;
+  const jst=new Date(at+32400000).toISOString().slice(0,16).replace('T',' ')+' JST';
+  return {current,label:(current?'':'STALE · ')+'Updated '+jst};
+}
 (function(){
   function load(){
     fetch('transparency.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
       var t=d.totals||{};
-      document.getElementById('transparency-upd').textContent='Updated '+(d.updated_at||'unknown');
+      document.getElementById('transparency-upd').textContent=openCardObservation(d.updated_at).label;
       document.getElementById('transparency-body').textContent=(t.preregistered??'Unknown')+' preregistered · '+
         (t.resolved_with_measured_diff??'Unknown')+' with measurements · '+(t.calibration_pairs??'Unknown')+' calibration pairs';
-    }).catch(function(){document.getElementById('transparency-body').textContent='Simulation coverage unknown.';});
+    }).catch(function(){
+      document.getElementById('transparency-upd').textContent='Update time unknown';
+      document.getElementById('transparency-body').textContent='Simulation coverage unknown.';
+    });
   }
-  load(); setInterval(load,15*60*1000);
+  document.addEventListener('DOMContentLoaded',load,{once:true});
+  setInterval(load,15*60*1000);
 })();
 </script>
 <div class="tier" id="ontology-band"><b>MAIN · THE WHOLE ONTOLOGY</b><span id="ontology-upd">Loading…</span></div>
@@ -470,14 +482,14 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
     const total = snapshot?.agents_total;
     const measured = snapshot?.hp_measured_count;
     const records = snapshot?.activity_count;
-    if (!Number.isFinite(age) || age<0 || !Number.isSafeInteger(total) || total<=0 ||
-        ![measured,records].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=total)) {
+    if (!Number.isFinite(age) || age<0 || !Number.isSafeInteger(total) || total<=0) {
       header.textContent='Unknown';
       body.textContent='Coverage unavailable';
       return;
     }
     header.textContent=(age>7200000?'STALE · ':'')+'Collected '+new Date(at+32400000).toISOString().slice(0,16).replace('T',' ')+' JST';
-    body.textContent='Activity recorded within two hours of collection: '+records+'/'+total+' · Quota measured: '+measured+'/'+total;
+    const coverage=n=>Number.isSafeInteger(n)&&n>=0&&n<=total ? n+'/'+total : 'Unknown';
+    body.textContent='Activity recorded within two hours of collection: '+coverage(records)+' · Quota measured: '+coverage(measured);
   }
   async function load() {
     try {
@@ -1243,7 +1255,6 @@ getJSON("aso/LATEST.json").then(renderAsoDaily).catch(function(){});
 (function(){
 function esc(x){return String(x==null?"—":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function num(x){return x==null?"—":Number(x).toLocaleString("en-US")}
-function age(iso){if(!iso)return"";var t=Date.parse(iso);if(isNaN(t))return"";var m=Math.max(0,Math.round((Date.now()-t)/60000));return m<60?" ("+m+" min ago)":" ("+Math.floor(m/60)+"h "+(m%60)+"m ago)"}
 function card(label,value,sub){return '<div class="mc"><div class="mlabel">'+esc(label)+'</div><div style="font-size:28px;font-weight:700;line-height:1.2">'+esc(value)+'</div><div class="m">'+esc(sub)+'</div></div>'}
 function load(){
  Promise.all([
@@ -1251,6 +1262,8 @@ function load(){
   fetch("intervention-loop.json?v="+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
  ]).then(function(res){
   var d=res[0],loop=res[1],body=document.getElementById("twin-loop-body"),upd=document.getElementById("twin-loop-upd");
+  var observation=openCardObservation(d&&(d.updated_at_iso||d.updated_at));
+  upd.textContent=observation.label;
   if(!d&&!loop){body.innerHTML='<div class="m">twin-dashboard.json / intervention-loop.json unavailable — loop state unknown, not zero.</div>';return}
   d=d||{};var b=d.suffering_signal_bluesky||{},iv=d.interventions||{},pv=d.prediction_vs_actual||{},sf=d.simulation_surfaces||{},pt=d.population_twin||{};
   var sample=(loop&&loop.jetstream_sample)||{};
@@ -1258,15 +1271,15 @@ function load(){
   var perMin=sample.signals_per_min!=null?sample.signals_per_min:b.signals_per_min;
   var dukkha=sample.dukkha_per_min!=null?sample.dukkha_per_min:b.dukkha_per_min;
   var daemon=(loop&&loop.daemon&&loop.daemon.state)||b.daemon_state||"unknown";
-  var resident=b.daemon_resident===true;
-  upd.textContent="updated "+(d.updated_at||(loop&&loop.updated_at)||"—")+age(d.updated_at_iso||(loop&&loop.updated_at_iso));
+  var resident=observation.current && typeof b.daemon_resident==="boolean"
+    ? (b.daemon_resident?"RUNNING":"NOT RESIDENT") : "UNKNOWN";
   body.innerHTML='<div class="cards t1" style="margin:8px 0">'
    +card("Distress signals (latest sample)",num(distress),(perMin!=null?perMin+" signals/min":"")+(dukkha!=null?" · dukkha "+dukkha+"/min":"")+" · "+num(sample.messages_seen!=null?sample.messages_seen:b.messages_seen_latest_sample)+" messages seen")
    +card("Intervention events recorded",num(iv.total_recorded_events),"stimulus-response "+num(iv.stimulus_response_events)+" ("+num(iv.stimulus_response_with_real_response)+" with real response) · client-dialog "+num(iv.client_dialog_events)+" · Bluesky replies posted "+num(b.replies_posted))
    +card("Prediction vs. observation: locked pairs with Brier scores",num(pv.brier_complete_locked_pairs),"post-hoc client-dialog Brier "+(pv.client_dialog_mean_brier_posthoc==null?"—":pv.client_dialog_mean_brier_posthoc)+" (n="+num(pv.client_dialog_terminal_scored_posthoc)+", locked "+num(pv.client_dialog_locked_before_execution)+") · presim complete "+num(pv.presim_complete_pred_actual)+"/"+num(pv.presim_rows))
    +card("Fully connected simulation surfaces",num(sf.fully_connected_surfaces),"ontology objects "+num(sf.ontology_objects)+" · fresh "+num(sf.observations_fresh)+" / stale "+num(sf.observations_stale)+" / disconnected "+num(sf.observations_disconnected)+" · sim-gate preregistrations "+num(sf.sim_gate_preregistrations))
    +card("Simulated people in the twin population",num(pt.population_persons),"version "+(pt.version||"—")+" · preregistrations "+num(pt.preregistrations)+(pt.population_persons===0?" · unified population twin not built yet":""))
-   +card("Jetstream detection daemon",resident?"RUNNING":"NOT RESIDENT",daemon+" · observed "+(b.observed_at||(loop&&loop.updated_at)||"—"))
+   +card("Jetstream detection daemon",resident,resident==="UNKNOWN" ? "Current status unverified" : daemon+" · observed "+(b.observed_at||"—"))
    +'</div>';
  });
 }
