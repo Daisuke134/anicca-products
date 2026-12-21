@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, readFileSync, readdirSync, mkdirSync } from 'node:fs';
+import { writeFileSync, copyFileSync, existsSync, readFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { validateOpenData } from './check-open-data.mjs';
@@ -91,5 +91,54 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     sourceDir: resolve('public/open'),
     outputDir: resolve('out/open'),
   });
+  projectPublicFiles(resolve('out/open'));
   console.log(result.staged ? `Staged ${result.source} as data.json` : `Keeping ${result.source}`);
+}
+
+// Older collectors can still place operational records in a staging directory.
+// Apply the same public boundary after choosing the newest dashboard snapshot.
+export function publicDashboard(name, data) {
+  if (name === 'company-todo.json' && Number.isSafeInteger(data.rows) && data.rows>0 &&
+      /^\d{4}-\d\d-\d\d$/.test(data.declared_updated)) {
+    return {rows:data.rows,declared_updated:data.declared_updated};
+  }
+  if (['claims-snapshot.json','usage-snapshot.json','life.json','company-todo.json'].includes(name)) {
+    return {status:'not_published'};
+  }
+  if (name === 'token-survival.json') {
+    const {updated_at_iso, agents_total, activity_count, hp_measured_count} = data;
+    return {updated_at_iso, agents_total, activity_count, hp_measured_count};
+  }
+  if (name === 'team/team.json') {
+    const {built_at, days} = data;
+    if (!/^\d{4}-\d\d-\d\d \d\d:\d\d JST$/.test(built_at) || !days || !Object.keys(days).length ||
+        Object.keys(days).length>2) throw Error('Expected dated aggregate team counts');
+    for (const [date, counts] of Object.entries(days)) {
+      if (!/^\d{4}-\d\d-\d\d$/.test(date) || !counts || typeof counts!=='object' || Array.isArray(counts))
+        throw Error('Invalid team date or counts');
+      for (const [stage, n] of Object.entries(counts)) {
+        if (!['received','reported','monitored','implemented','verified','integrated','distributed','measured'].includes(stage) ||
+            !Number.isSafeInteger(n) || n<=0) throw Error('Unexpected team record');
+      }
+    }
+    return {built_at,days};
+  }
+  const privateKeys = new Set(['by_agent','agent_efficiency','handoffs','public_work','usage_snapshot',
+    'public_company_todo','claims_snapshot','owner','system_owner','host','task_id','bots','agent_or_service','loops']);
+  const projected = JSON.parse(JSON.stringify(data,(key,value)=>
+    privateKeys.has(key) || (key==='agents' && !Number.isSafeInteger(value)) ? undefined : value));
+  if (Array.isArray(data.loops)) projected.registered_loops=data.loops.length || null;
+  return projected;
+}
+
+export function projectPublicFiles(root) {
+  for (const name of ['data.json','metrics.json','costs.json','company-score.json','usage-snapshot.json',
+    'claims-snapshot.json','life.json','company-todo.json','token-survival.json','team/team.json']) {
+    const file=join(root,name);
+    if (!existsSync(file)) continue;
+    const original=JSON.parse(readFileSync(file,'utf8'));
+    const projected=publicDashboard(name,original);
+    if(JSON.stringify(projected)!==JSON.stringify(original))
+      writeFileSync(file,JSON.stringify(projected,null,1)+'\n');
+  }
 }

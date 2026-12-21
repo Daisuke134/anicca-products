@@ -35,6 +35,10 @@ class ClaimBoardTests(unittest.TestCase):
         self.conn.close()
         self.tmp.cleanup()
 
+    def test_export_omits_owners_tasks_and_alerts(self):
+        export = cb.public_snapshot(cb.snapshot(self.conn))
+        self.assertEqual(set(export), {"generated_at", "task_count"})
+
     def test_concurrent_claims_one_wins(self):
         results = [None, None]
 

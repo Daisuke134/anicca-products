@@ -1,411 +1,4 @@
 {
- "loops": [
-  {
-   "loop": "Distribution loop (Anicca+LM)",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "3h",
-   "runs_per_day": 8.0,
-   "posts_to": "LM SNS→ marketing/POST-LOG.csv",
-   "status": "ACTIVE again 10/31 21:2x"
-  },
-  {
-   "loop": "X money scout",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "毎日 7:41",
-   "runs_per_day": 1,
-   "posts_to": "LEARNINGS.md",
-   "status": "OUTAGE-FAIL"
-  },
-  {
-   "loop": "Daily metrics scoreboard",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "21:05",
-   "runs_per_day": 1,
-   "posts_to": "SCOREBOARD.md",
-   "status": "OUTAGE-FAIL"
-  },
-  {
-   "loop": "Hourly status to 成田さん",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "3h",
-   "runs_per_day": 8.0,
-   "posts_to": "成田さんDM ＋ ACTIVITY `STATUS-TO-OWNER` を1送信1行",
-   "status": "OUTAGE-FAIL"
-  },
-  {
-   "loop": "Daily engage pass",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "11:13",
-   "runs_per_day": 1,
-   "posts_to": "X 2垢の返信/いいね",
-   "status": "OUTAGE-FAIL"
-  },
-  {
-   "loop": "Gig platforms pass 9/15/21（Lancers・CrowdWorks・Coconala、参謀が唯一の担当）",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "毎日 9:00/15:00/21:00 JST（スクリプト高頻度アクセス禁止：Lancers 警告 10/27）",
-   "runs_per_day": 3,
-   "posts_to": "gig-metrics.csv / 返信・承諾・納品 / BOARD.md",
-   "status": "稼働 2026-10-31〜"
-  },
-  {
-   "loop": "Team revenue loop",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "3h",
-   "runs_per_day": 8.0,
-   "posts_to": "gig-metrics.csv、提案",
-   "status": "OUTAGE-FAIL"
-  },
-  {
-   "loop": "Copy-the-winners teardown",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "9:00/17:00",
-   "runs_per_day": 2,
-   "posts_to": "gaps/, WINNERS.md",
-   "status": "OUTAGE-FAIL"
-  },
-  {
-   "loop": "Gig listings metrics",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "10:30",
-   "runs_per_day": 1,
-   "posts_to": "gig-metrics.csv ＋ ACTIVITY `GIG-LISTINGS` を1run1行",
-   "status": "OUTAGE-FAIL"
-  },
-  {
-   "loop": "X distribution @selawmqt",
-   "owner": "参謀（唯一の投稿者）",
-   "host": "参謀の Grok Bot routine",
-   "schedule": "1日4回",
-   "runs_per_day": null,
-   "posts_to": "X @selawmqt、素材 marketing/X-QUEUE-selawmqt.md、記録 POST-LOG.csv",
-   "status": "2026-10-31 成田さん: 投稿者は参謀だけ"
-  },
-  {
-   "loop": "Long-term thinking",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "10:00",
-   "runs_per_day": 1,
-   "posts_to": "LONG-TERM-STRATEGY.md",
-   "status": "OUTAGE-FAIL"
-  },
-  {
-   "loop": "Daily Anicca report",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "8:30",
-   "runs_per_day": 1,
-   "posts_to": "成田さんDM",
-   "status": "OUTAGE-FAIL"
-  },
-  {
-   "loop": "お笑いライブ抽選",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "10:00",
-   "runs_per_day": 1,
-   "posts_to": "comedy-lives.md",
-   "status": "?"
-  },
-  {
-   "loop": "New contract-platform signup",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "4h",
-   "runs_per_day": 6.0,
-   "posts_to": "gig-platforms.md",
-   "status": "?"
-  },
-  {
-   "loop": "Meta loop",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "9:15/15:15/21:15",
-   "runs_per_day": 3,
-   "posts_to": "LOOP-MAP.md 等 ＋ ACTIVITY `META-LOOP` を1run1行",
-   "status": "OUTAGE-FAIL"
-  },
-  {
-   "loop": "CMO weekly",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "月曜",
-   "runs_per_day": null,
-   "posts_to": "marketing/ ＋ ACTIVITY `CMO-WEEKLY` を1run1行",
-   "status": "?"
-  },
-  {
-   "loop": "LM Cloud+Maritime",
-   "owner": "参謀（実装 Codex）",
-   "host": "Grok Bot",
-   "schedule": "9:50/15:50/21:50",
-   "runs_per_day": 3,
-   "posts_to": "Codex 依頼、PR ＋ ACTIVITY `LM-CLOUD` を1run1行",
-   "status": "OK 10/30 15:4x"
-  },
-  {
-   "loop": "Investing loop",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "平日 22:40",
-   "runs_per_day": 1,
-   "posts_to": "INVESTING-LOG.md",
-   "status": "?"
-  },
-  {
-   "loop": "Content+SEO+AEO",
-   "owner": "参謀（10/30 担当は Muse に移管）",
-   "host": "Grok Bot",
-   "schedule": "4h",
-   "runs_per_day": 6.0,
-   "posts_to": "SEO-GSC.md, note",
-   "status": "OK "
-  },
-  {
-   "loop": "CEO growth loop",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "8:35/14:35/20:35",
-   "runs_per_day": 3,
-   "posts_to": "LOOPS-PRODUCT-TURNS.md, LOOP-HEALTH.md ＋ ACTIVITY `CEO-GROWTH` を1run1行",
-   "status": "OK "
-  },
-  {
-   "loop": "Daily account metrics snapshot",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "9:15",
-   "runs_per_day": 1,
-   "posts_to": "ACCOUNTS.md / metrics/",
-   "status": "OUTAGE-FAIL"
-  },
-  {
-   "loop": "Daily E2E attribution",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "15:30",
-   "runs_per_day": 1,
-   "posts_to": "metrics/",
-   "status": "?"
-  },
-  {
-   "loop": "YC hackathon watch",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "8:00/20:00",
-   "runs_per_day": 2,
-   "posts_to": "hackathons/",
-   "status": "?"
-  },
-  {
-   "loop": "YC acceptance→flight",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "4h",
-   "runs_per_day": 6.0,
-   "posts_to": "成田さんDM＋ ACTIVITY `YC-FLIGHT` を1run1行",
-   "status": "OUTAGE-FAIL"
-  },
-  {
-   "loop": "Manager research loop daily（論文1本→小実験→aniccaai.com記事→X-QUEUE案）",
-   "owner": "Codex（Head of Research）",
-   "host": "Grok Bot（box routine、重い処理は /workspace/team/bin/codex-run.sh）",
-   "schedule": "毎日 09:00 JST",
-   "runs_per_day": 1,
-   "posts_to": "research/manager-lab/manifest.json",
-   "status": "OK"
-  },
-  {
-   "loop": "参謀 daily self-improvement",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "7:30",
-   "runs_per_day": 1,
-   "posts_to": "SELF-IMPROVEMENT.md",
-   "status": "?"
-  },
-  {
-   "loop": "Founder-out-of-loop audit",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "23:00",
-   "runs_per_day": 1,
-   "posts_to": "HUMAN-DEPENDENCIES.md",
-   "status": "?"
-  },
-  {
-   "loop": "Hourly team health check",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "毎時:50",
-   "runs_per_day": null,
-   "posts_to": "LOOP-HEALTH.md, health/",
-   "status": "2026-11-15 17:2x pickle: reason_team.jso"
-  },
-  {
-   "loop": "Honne product loop",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "9:00",
-   "runs_per_day": 1,
-   "posts_to": "PRODUCT-LOOPS.md",
-   "status": "?"
-  },
-  {
-   "loop": "Naïve founders email",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "?",
-   "runs_per_day": null,
-   "posts_to": "メール ＋ ACTIVITY `NAIVE-EMAIL` を1run1行",
-   "status": "?"
-  },
-  {
-   "loop": "Agent recruiting weekly",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "週1",
-   "runs_per_day": null,
-   "posts_to": "TEAM.md ＋ ACTIVITY `RECRUIT-LOG` を1run1行",
-   "status": "?"
-  },
-  {
-   "loop": "Daily team briefing",
-   "owner": "参謀",
-   "host": "Grok Bot",
-   "schedule": "8:50",
-   "runs_per_day": 1,
-   "posts_to": "briefings/、部屋",
-   "status": "?"
-  },
-  {
-   "loop": "Anicca 配信＋LM配信＋数値（growth loop）",
-   "owner": "Anicca Marketer",
-   "host": "Grok Bot",
-   "schedule": "毎日 02:00・14:00 JST（±15分、11/2 09:5x〜 RULE 0x rev、勝者 https://github.com/openclaw/openclaw/blob/fbdf5937/docs/gateway/heartbeat.md）※SEO・money pass・Reddit warm-up はこの2回に統合・各ルーチンは停止",
-   "runs_per_day": 96,
-   "posts_to": " Bluesky JP/EN・Mastodon @anicca_affirm/@aniccaapp・Tumblr、LM の Bluesky/Mastodon/T",
-   "status": "OK "
-  },
-  {
-   "loop": "Fucker revenue loop（Capafy hands-off N2 周回＋PromptBase/Honne・PDF Insight/Mercor/Fiverr）＋ Fucker daily revenue step ＋ Honne/PDF Insight daily distribution",
-   "owner": "Fucker",
-   "host": "Grok Bot",
-   "schedule": "2時間ごと :35（±15分、10/30 17:58〜 使用量削減。Mercor は1日1回）／毎日 10:00／毎日 10:55",
-   "runs_per_day": 96,
-   "posts_to": "Capafy 出品・提出、opportunities/naive-hackathon/AUTONOMY-LEDGER.csv・CAPAFY-CYCLES.md、",
-   "status": "毎時ループ OK "
-  },
-  {
-   "loop": "upwork-skima-loop",
-   "owner": "dr eggbot",
-   "host": "Grok Bot（重い下書きは codex-run.sh）",
-   "schedule": "3時間ごと24時間（0/3/6/9/12/15/18/21時 JST、10/30 17:53〜）",
-   "runs_per_day": 1,
-   "posts_to": "Upwork/SKIMA 応募、LBLX134 workroom と Alignerr 招待の監視、Freelancer/Malt の受信を参謀へ転送",
-   "status": "稼働中。応募は本人確認待ちで停止"
-  },
-  {
-   "loop": "Daily HOOKS.md refresh",
-   "owner": "Forensic Writing",
-   "host": "Grok Bot（重い処理は box codex-run.sh）",
-   "schedule": "毎日 6:08〜6:30 JST（Grok Bot routine daily-hooks-md-refresh）",
-   "runs_per_day": 2,
-   "posts_to": "marketing/HOOKS.md, hook-forensics/hook-formulas.md, WINS.md, 参謀へDMで上位3件",
-   "status": "10/28〜30 使用量切れで失敗、10/31 に3日分まとめて回収。今のタスク"
-  },
-  {
-   "loop": "Muse Relay pass",
-   "owner": "Muse Relay",
-   "host": "Grok Bot routine muse-relay-pass（書き直しは box の codex-run.sh）",
-   "schedule": "24時間 4h（0・4・8・12・16・20時±15。10/31 18:43 RULE 0g で夜間停止を廃止）",
-   "runs_per_day": 6.0,
-   "posts_to": "自分では投稿しない。勝ち投稿を WINS.md に1行、素材を marketing/samples/muse-relay/ と X-QUEUE-diceai0.",
-   "status": "OK"
-  },
-  {
-   "loop": "Muse 全レーン（IG 3垢 勝者コピー1日3本・Threads @anicca.en・monk.mujo＋TikTok @anicca_cemetery（受託・Capafy は 2026-10-31 停止）・SEO/AIO・/open）",
-   "owner": "Muse",
-   "host": "Muse クラウドVM（定義 goals/anicca-revenue-growth-as-life-manager/crons/）",
-   "schedule": "毎日 03:22〜22:22 の各 :22（distribution 09:22/15:22、threads 12:22、articles 14:22、monk-daily 20:22、daily-report 21:22 ほか）／3h・1h・6h・30分・15分のループあり。詳細は §Muse",
-   "runs_per_day": 8.0,
-   "posts_to": "IG・Threads・僧侶TikTok・note/Substack・aniccaai.com・LEARNINGS.md",
-   "status": "行を記入済み 16:12"
-  },
-  {
-   "loop": "X loop @diceai0（Anicca, build in public）",
-   "owner": "参謀（唯一の投稿者。他は X-QUEUE-diceai0.md に下書きだけ）",
-   "host": "参謀の Grok Bot routine",
-   "schedule": "1日6回 08:15・11:15・14:15・17:15・20:15・23:15 JST",
-   "runs_per_day": 6,
-   "posts_to": "box ブラウザで x.com から投稿。手順 runbooks/X-DICEAI0.md、記録 marketing/X-ACTIONS.md・POST-LOG",
-   "status": "2026-10-31 成田さん: 投稿者は参謀だけ"
-  },
-  {
-   "loop": "APP-SCALING-WINNERS 更新",
-   "owner": "Dots (dots-one)",
-   "host": "Mac mini（Reason）",
-   "schedule": "毎日 14:00（初回 10/31）",
-   "runs_per_day": 1,
-   "posts_to": "research/APP-SCALING-WINNERS.md",
-   "status": "未開始"
-  },
-  {
-   "loop": "ops-mirror sync",
-   "owner": "参謀",
-   "host": "box（loop.sh、crond なし）",
-   "schedule": "30分",
-   "runs_per_day": 48,
-   "posts_to": "/tmp/ops-sync.log＋ ACTIVITY `OPS-MIRROR` を1run1行",
-   "status": "稼働中"
-  },
-  {
-   "loop": "monk_daily.py / obou_daily.py",
-   "owner": "参謀",
-   "host": "box（routine 経由）",
-   "schedule": "毎日",
-   "runs_per_day": null,
-   "posts_to": "IG @monk.mujo/@obou.anicca、TikTok @monk_anicca/@obou_anicca",
-   "status": "?"
-  },
-  {
-   "loop": "Public /open refresh (collect_all → metrics.json → anicca-products main)",
-   "owner": "参謀",
-   "host": "Grok Bot（box）→ Mac mini git push → GitHub Actions deploy → Netlify",
-   "schedule": "毎日 21:05（scoreboard と同じ回で bash /workspace/team/scripts/open/update_open.sh）",
-   "runs_per_day": 1,
-   "posts_to": "https://aniccaai.com/open＋ anicca-open.surge.sh",
-   "status": "2026-10-30 20:26 手動テスト OK"
-  },
-  {
-   "loop": "diceai0 follower tracker",
-   "owner": "Forensic Writing",
-   "host": "Grok Bot routine diceai0-follower-tracker",
-   "schedule": "毎日 21:00 JST",
-   "runs_per_day": 1,
-   "posts_to": "x/FOLLOWERS.md, x/TOPIC-QUEUE.md, metrics/x-followers.csv",
-   "status": "新設 10/30、初回 21:10 OK"
-  },
-  {
-   "loop": "LinkedIn（Daisuke Narita / EverFocus Labs）build in public",
-   "owner": "Muse（本物）・全員本番",
-   "host": "Muse 自前サブスク（Postiz web）",
-   "schedule": "1日1本",
-   "runs_per_day": null,
-   "posts_to": "Postiz → LinkedIn、marketing/POST-LOG.csv で二重確認、runbooks/LINKEDIN.md",
-   "status": "新設 2026-10-30 22:5x、初稿 samples/muse-rela"
-  }
- ],
  "pnl": {
   "month": "2026-12",
   "revenue_by_source": {},
@@ -129645,7 +129238,6 @@
  "businesses": [
   {
    "name": "Contract work (freelance platforms)",
-   "owner": "dr eggbot, Dots, Fucker",
    "revenue_mtd": null,
    "mrr": null,
    "metric": "paid Upwork contract (Labelbox) active since 10/30; Coconala trial order in progress",
@@ -129654,7 +129246,6 @@
   },
   {
    "name": "Anicca iOS (affirmation app)",
-   "owner": "Codex (build), Anicca Marketer (growth)",
    "revenue_mtd": null,
    "mrr": 12.34,
    "metric": "paying subscribers",
@@ -129664,7 +129255,6 @@
   },
   {
    "name": "Honne family apps (Honne, Thankful, Daily Dhamma, Sleep Reset)",
-   "owner": "Codex / Fucker",
    "revenue_mtd": null,
    "mrr": null,
    "metric": "live on the App Store",
@@ -129673,7 +129263,6 @@
   },
   {
    "name": "Capafy agents (Clip Map, Hook Lab and others)",
-   "owner": "Fucker",
    "revenue_mtd": null,
    "revenue_lifetime": null,
    "mrr": null,
@@ -129684,7 +129273,6 @@
   },
   {
    "name": "Monk e-book / Anicca Reset",
-   "owner": "Muse",
    "revenue_mtd": null,
    "mrr": null,
    "metric": "social views, 7d (monk + app accounts)",
@@ -129694,7 +129282,6 @@
   },
   {
    "name": "AI Monk Factory / Monk Database (web)",
-   "owner": "参謀",
    "revenue_mtd": null,
    "mrr": null,
    "metric": "site pageviews (cumulative)",
@@ -129704,7 +129291,6 @@
   },
   {
    "name": "PromptBase prompts",
-   "owner": "Fucker",
    "revenue_mtd": null,
    "mrr": null,
    "metric": "listing views, 7d",
@@ -129714,7 +129300,6 @@
   },
   {
    "name": "LINE stickers",
-   "owner": "Digital products",
    "revenue_mtd": null,
    "mrr": null,
    "metric": "38 sets on sale",
@@ -129723,7 +129308,6 @@
   },
   {
    "name": "STUDIO CHERIE (outfit coordination app)",
-   "owner": "Muse",
    "revenue_mtd": null,
    "mrr": null,
    "metric": "blog articles published on aniccaai.com",
@@ -129734,7 +129318,6 @@
   },
   {
    "name": "Life Manager Cloud",
-   "owner": "Codex (CTO)",
    "revenue_mtd": null,
    "mrr": null,
    "metric": "shipped: aniccaai.com/maritime live; billing in test mode",
@@ -129743,7 +129326,6 @@
   },
   {
    "name": "The Manager (AI that ends suffering)",
-   "owner": "Codex (Head of Research)",
    "revenue_mtd": null,
    "mrr": null,
    "metric": "published research articles / experiments run (team/research/manager-lab)",
@@ -129756,74 +129338,11 @@
   },
   {
    "name": "Accelerators, hackathons, grants",
-   "owner": "参謀 / Codex",
    "revenue_mtd": null,
    "mrr": null,
    "metric": "accepted: Meta Global AI Developer Hackathon, Vultr Agent Rush; applied: YC Haunted Hacks; in progress: YC W27",
    "status": "applying",
    "next": "YC W27 due 11/3 12:00 JST; Meta build due 11/5"
-  }
- ],
- "agents": [
-  {
-   "agent": "参謀 (CEO)",
-   "today": "Priorities, delegation, YC W27, this page, SEO writing",
-   "platforms": "X @diceai0 / @selawmqt, note, Substack, dev.to, Life Manager Bluesky/Mastodon/Tumblr",
-   "board_updates_today": 12
-  },
-  {
-   "agent": "Codex (CTO, Head of Research)",
-   "today": "Product builds and releases, Life Manager Cloud, Manager Lab, hackathon PM",
-   "platforms": "GitHub, App Store Connect",
-   "board_updates_today": 0
-  },
-  {
-   "agent": "Dots (COO)",
-   "today": "Contract work on its platforms, one new platform signup a day, chasing open items, daily summary",
-   "platforms": "CrowdWorks, Contra, Freelancer.com, Malt, Workana, Guru",
-   "board_updates_today": 1
-  },
-  {
-   "agent": "Muse (CMO)",
-   "today": "Monk reels, e-book funnel, Whop store, Naïve push",
-   "platforms": "Instagram, Threads, TikTok, YouTube, Whop",
-   "board_updates_today": 0
-  },
-  {
-   "agent": "dr eggbot",
-   "today": "Proposals and client work; designs new agents",
-   "platforms": "Coconala, Lancers, Upwork, SKIMA",
-   "board_updates_today": 0
-  },
-  {
-   "agent": "Fucker",
-   "today": "Our own marketplace products: Capafy agents, PromptBase, Mercor/Fiverr",
-   "platforms": "Capafy, PromptBase, Mercor, Fiverr, dev.to agentworkshop",
-   "board_updates_today": 2
-  },
-  {
-   "agent": "Anicca Marketer",
-   "today": "Anicca iOS growth: daily posts, directories, metrics",
-   "platforms": "TikTok @aniccaaffirmation, Bluesky, Mastodon, Nostr, Telegraph",
-   "board_updates_today": 0
-  },
-  {
-   "agent": "Muse Relay",
-   "today": "Turns Muse's winning reels into X / note / TikTok material",
-   "platforms": "none (hands drafts to account owners)",
-   "board_updates_today": 0
-  },
-  {
-   "agent": "Forensic Writing",
-   "today": "Viral-hook analysis for X (drafts only)",
-   "platforms": "none (drafts only)",
-   "board_updates_today": 0
-  },
-  {
-   "agent": "Manus (trial)",
-   "today": "New external teammate, first trial task starting 10/30",
-   "platforms": "none yet",
-   "board_updates_today": 0
   }
  ],
  "contract_work": {
@@ -129841,7 +129360,6 @@
   "platforms": [
    {
     "platform": "Coconala",
-    "owner": "dr eggbot",
     "applications_today": 0,
     "applications_by_day": {
      "2026-12-06": 7,
@@ -129858,7 +129376,6 @@
    },
    {
     "platform": "Lancers",
-    "owner": "dr eggbot",
     "applications_today": 0,
     "applications_by_day": {
      "2026-12-06": 2,
@@ -129875,7 +129392,6 @@
    },
    {
     "platform": "Upwork",
-    "owner": "dr eggbot",
     "applications_today": null,
     "applications_by_day": null,
     "applications_7d": null,
@@ -129885,7 +129401,6 @@
    },
    {
     "platform": "SKIMA",
-    "owner": "dr eggbot",
     "applications_today": null,
     "applications_by_day": null,
     "applications_7d": null,
@@ -129895,7 +129410,6 @@
    },
    {
     "platform": "CrowdWorks",
-    "owner": "Dots",
     "applications_today": 0,
     "applications_by_day": {
      "2026-12-06": 2,
@@ -129912,7 +129426,6 @@
    },
    {
     "platform": "Contra",
-    "owner": "Dots",
     "applications_today": null,
     "applications_by_day": null,
     "applications_7d": null,
@@ -129922,7 +129435,6 @@
    },
    {
     "platform": "Freelancer.com",
-    "owner": "Dots",
     "applications_today": null,
     "applications_by_day": null,
     "applications_7d": null,
@@ -129932,7 +129444,6 @@
    },
    {
     "platform": "Malt",
-    "owner": "Dots",
     "applications_today": null,
     "applications_by_day": null,
     "applications_7d": null,
@@ -129942,7 +129453,6 @@
    },
    {
     "platform": "Workana",
-    "owner": "Dots",
     "applications_today": null,
     "applications_by_day": null,
     "applications_7d": null,
@@ -129952,7 +129462,6 @@
    },
    {
     "platform": "Guru",
-    "owner": "Dots",
     "applications_today": null,
     "applications_by_day": null,
     "applications_7d": null,
@@ -129962,7 +129471,6 @@
    },
    {
     "platform": "Mercor",
-    "owner": "Fucker",
     "applications_today": null,
     "applications_by_day": null,
     "applications_7d": null,
@@ -129972,7 +129480,6 @@
    },
    {
     "platform": "Fiverr",
-    "owner": "Fucker",
     "applications_today": null,
     "applications_by_day": null,
     "applications_7d": null,
@@ -129982,7 +129489,6 @@
    },
    {
     "platform": "Capafy (our agents)",
-    "owner": "Fucker",
     "applications_today": null,
     "applications_by_day": null,
     "applications_7d": null,
@@ -129992,7 +129498,6 @@
    },
    {
     "platform": "PromptBase (our prompts)",
-    "owner": "Fucker",
     "applications_today": null,
     "applications_by_day": null,
     "applications_7d": null,
@@ -130417,5 +129922,6 @@
  "notes": "Revenue = money received (USD at daily FX). null = not measured yet. Rebuilt by a GitHub Actions schedule from the team files (every 3h).",
  "missing": [
   "Stripe metrics unavailable"
- ]
+ ],
+ "registered_loops": 45
 }

@@ -96,3 +96,17 @@ test('keep the latest verified production screens across Export timeouts without
   assert.equal(seed(sample('2026-12-17T04:58Z')),false);
   assert.deepEqual(target.product_analytics.anicca_ios,expected);
 });
+
+test('publishing blocks individual records even when refresh jobs restore old schemas', async () => {
+  const { publicDashboard } = await import('./stage-open-data.mjs');
+  const privateRows = [{owner:'PRIVATE',task_id:'PRIVATE'}];
+  const data = { handoffs: ['PRIVATE'], agents: privateRows, by_agent: privateRows, loops:privateRows,
+    agent_efficiency:{agents: privateRows}, usage_snapshot:{bots: privateRows},
+    businesses:[{name:'Business',owner:'PRIVATE'}], public_work:privateRows,naive:{agents:13} };
+  assert.deepEqual(publicDashboard('metrics.json', data),
+    {registered_loops:1,businesses:[{name:'Business'}],naive:{agents:13}});
+  for(const file of ['usage-snapshot.json','life.json','company-todo.json','claims-snapshot.json'])
+    assert.doesNotMatch(JSON.stringify(publicDashboard(file,{tasks:privateRows,bots:privateRows,notes:['PRIVATE']})), /PRIVATE/);
+  assert.doesNotMatch(JSON.stringify(publicDashboard('token-survival.json',{agents:privateRows,guard_actions:['PRIVATE']})), /PRIVATE/);
+  assert.throws(()=>publicDashboard('team/team.json',{owners:privateRows}));
+});

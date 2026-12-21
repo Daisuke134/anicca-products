@@ -387,6 +387,10 @@ def snapshot(conn: sqlite3.Connection) -> dict[str, Any]:
     }
 
 
+def public_snapshot(state):
+    return {"generated_at": state["generated_at"], "task_count": len(state["tasks"])}
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--db", default=os.environ.get("ANICCA_CLAIM_DB", "apps/landing/scripts/open/.claim-board.sqlite"))
@@ -470,7 +474,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.cmd == "snapshot":
             snap = snapshot(conn)
             if args.out:
-                Path(args.out).write_text(json.dumps(snap, indent=2) + "\n")
+                Path(args.out).write_text(json.dumps(public_snapshot(snap), indent=2) + "\n")
             print(json.dumps(snap, indent=2))
         elif args.cmd == "project-public-work":
             payload = json.loads(Path(args.from_json).read_text(encoding="utf-8"))
@@ -481,7 +485,7 @@ def main(argv: list[str] | None = None) -> int:
             snap = snapshot(conn)
             snap["projected_from"] = "public_work"
             snap["projected_count"] = len(priorities)
-            Path(args.out).write_text(json.dumps(snap, indent=2) + "\n", encoding="utf-8")
+            Path(args.out).write_text(json.dumps(public_snapshot(snap), indent=2) + "\n", encoding="utf-8")
             print(json.dumps({"projected": priorities, "hosted": False}))
         return 0
     finally:

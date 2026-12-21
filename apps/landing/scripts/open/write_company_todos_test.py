@@ -6,14 +6,11 @@ from pathlib import Path
 
 SCRIPT=Path(__file__).with_name('write_company_todos.py')
 
+import write_company_todos as mod
+
 def run_writer(source):
- with tempfile.TemporaryDirectory() as temp:
-  root=Path(temp); (root/'COMPANY_TODO.md').write_text(source)
-  output=root/'apps/landing/public/open'; output.mkdir(parents=True)
-  (output/'metrics.json').write_text('{"summary": {"keep": 1}, "kpis": [{"keep": 2}]}')
-  (root/'usage.json').write_text(json.dumps(dict(source='CheckSubscriptionUsage',measured_at='2026-11-05T22:28:00-08:00',timezone='America/Los_Angeles',plan='Ultra',weekly_usage_percent=12.7,grok_bot_share_percent=12.5,reset_at='2026-11-12T20:30:00-08:00',bots=[])))
-  subprocess.run(['python3',str(SCRIPT),str(root),'--usage-record',str(root/'usage.json')],check=True,capture_output=True,text=True)
-  return json.loads((output/'metrics.json').read_text())
+ rows=mod.project_rows(source)
+ return {'public_work':rows, 'public_company_todo':mod.projection_source(source,rows)}
 
 class NumberedOwnerTodoWriterTest(unittest.TestCase):
  def test_real_source_preserves_original_one_based_priority_and_single_owner(self):
@@ -21,8 +18,6 @@ class NumberedOwnerTodoWriterTest(unittest.TestCase):
   rows=result['public_work']
   self.assertEqual([r['priority'] for r in rows], [i for i in range(1,31) if i!=15])
   self.assertNotIn('R-1', json.dumps(rows,ensure_ascii=False))
-  self.assertEqual(result['summary'], {'keep': 1})
-  self.assertEqual(result['kpis'], [{'keep': 2}])
   self.assertEqual(result['public_company_todo']['declared_updated'],'2026-11-06')
   by={row['priority']: row['last_evidence_public'] for row in rows}
   self.assertIn('f585e9f599ddff304b20f7f090b238db3f2d5a1da30eaa12f258264134bc03a1', by[11])
@@ -82,38 +77,16 @@ class NumberedOwnerTodoWriterTest(unittest.TestCase):
   self.assertIn('| 2 | b | Owner B | keep |', updated)
   with self.assertRaises(SystemExit):
    mod.replace_evidence(source, 2, 'Owner A', 'stolen')
- def test_repo_usage_path_matches_metrics(self):
-  root=Path(__file__).resolve().parents[4]/'apps/landing/public/open'
-  usage=json.loads((root/'usage-snapshot.json').read_text())
-  metrics=json.loads((root/'metrics.json').read_text())
-  todo=json.loads((root/'company-todo.json').read_text())
-  self.assertEqual(usage['weekly_usage_percent'], metrics['usage_snapshot']['weekly_usage_percent'])
-  self.assertEqual(usage['measured_at'], metrics['usage_snapshot']['measured_at'])
-  self.assertEqual(usage['weekly_usage_percent'], todo['usage_snapshot']['weekly_usage_percent'])
-  self.assertEqual(usage['measured_at'], todo['usage_snapshot']['measured_at'])
- def test_finance_refresh_cannot_drop_projection_or_rewrite_finance(self):
-  source=(Path(__file__).resolve().parents[4]/'COMPANY_TODO.md').read_text()
+ def test_writer_does_not_publish_rows_or_modify_finance(self):
   with tempfile.TemporaryDirectory() as temp:
    root=Path(temp)
-   (root/'COMPANY_TODO.md').write_text(source)
+   (root/'COMPANY_TODO.md').write_text('Updated: 2025-11-05 (America/Los_Angeles)\n| 1 | Private work | One owner | Evidence |\n')
    output=root/'apps/landing/public/open'
    output.mkdir(parents=True)
-   finance='{\n "grok_ultra": ["keep-finance"],\n "goal": {"current_mrr_usd": 20.0}\n}\n'
-   (output/'metrics.json').write_text(finance)
-   (root/'usage.json').write_text(json.dumps(dict(source='CheckSubscriptionUsage',measured_at='2026-11-05T23:00:00-08:00',timezone='America/Los_Angeles',plan='Ultra',weekly_usage_percent=21.1,grok_bot_share_percent=21,reset_at='2026-11-12T20:30:00-08:00',bots=[])))
-   subprocess.run(['python3',str(SCRIPT),str(root),'--usage-record',str(root/'usage.json')],check=True,capture_output=True,text=True)
-   # The finance generator replaces metrics.json and does not emit public_work.
-   (output/'metrics.json').write_text(finance)
-   subprocess.run(['python3',str(SCRIPT),str(root),'--usage-record',str(root/'usage.json')],check=True,capture_output=True,text=True)
-   text=(output/'metrics.json').read_text()
-   self.assertIn('"grok_ultra": ["keep-finance"]', text)
-   parsed=json.loads(text)
-   self.assertEqual(parsed['goal'], {'current_mrr_usd': 20.0})
-   self.assertEqual(len(parsed['public_work']), 29)
-   self.assertEqual(parsed['usage_snapshot']['weekly_usage_percent'], 21.1)
-   sidecar=json.loads((output/'company-todo.json').read_text())
-   self.assertEqual([row['priority'] for row in sidecar['public_work']], [i for i in range(1,31) if i!=15])
-   self.assertNotIn('public_work', finance)
+   (output/'metrics.json').write_text('{"goal":{"mrr":123}}')
+   subprocess.run(['python3',str(SCRIPT),str(root)],check=True)
+   self.assertEqual((output/'metrics.json').read_text(),'{"goal":{"mrr":123}}')
+   self.assertEqual(json.loads((output/'company-todo.json').read_text()),{'rows':1, 'declared_updated':'2025-11-05'})
  def test_numeric_rows_in_order(self):
   source='Updated: 2026-11-05 (America/Los_Angeles)\n'+''.join(f'| {n} | Public action {n} | One owner | Accepted proof {n}: OPEN |\n' for n in [1,2,3])
   rows=run_writer(source)['public_work']

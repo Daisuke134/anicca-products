@@ -466,14 +466,14 @@ test('Open JSON-only pushes are included in main deployment paths', () => {
   assert.doesNotMatch(push, /!apps\/landing\/public\/open\/(?:\*\.json|\*\*\/\*\.json)/);
 });
 
-test('renders the timestamped business and loop snapshot without converting missing revenue to zero', async () => {
+test('renders the timestamped business snapshot without exposing loop rows and without converting missing revenue to zero', async () => {
   const fixture = structuredClone(portfolioSnapshot);
   fixture.updated_at = '2026-11-06 02:18 JST';
   fixture.source_updated_at = '2026-11-03 12:12 JST';
   fixture.businesses = [structuredClone(portfolioSnapshot.businesses.find(row => row.name.startsWith('Capafy agents')))];
   fixture.businesses[0].revenue_mtd = null;
   fixture.businesses[0].mrr = null;
-  fixture.loops = [structuredClone(portfolioSnapshot.loops[0])];
+  fixture.loops = [{loop:'PRIVATE', owner:'PRIVATE', host:'PRIVATE', status:'FAIL'}];
   // Privacy scrub removes personal/private gap rows from the public count.
   // Use a sanitized private-looking fixture so CI/local both expect 0, not a misreported production 1.
   fixture.metric_gaps = [{ item: 'LINE contacts', why: 'personal private track' }];
@@ -510,16 +510,13 @@ test('renders the timestamped business and loop snapshot without converting miss
   assert.match(elements.get('portfolio-snapshot').textContent, /2d 15h 33m ago/);
   const summary = elements.get('portfolio-summary').innerHTML;
   assert.match(summary, /1 business/);
-  assert.match(summary, /1 loop/);
+  assert.doesNotMatch(summary, /PRIVATE|1 loop/);
   assert.match(summary, /0 metric gaps/);
   assert.match(elements.get('portfolio-businesses').innerHTML, /Capafy agents/);
   assert.match(elements.get('portfolio-businesses').innerHTML, /no data/);
   assert.doesNotMatch(elements.get('portfolio-businesses').innerHTML, /\$0\.00/);
-  const loopTable = elements.get('portfolio-loops').innerHTML;
-  assert.match(loopTable, /Distribution loop/);
-  for (const label of ['Loop', 'Owner', 'Host', 'Schedule', 'Runs per day', 'Status as of snapshot']) {
-    assert.match(loopTable, new RegExp(`data-label="${label}"`));
-  }
+  assert.equal(elements.has('portfolio-loops'),false);
+  assert.doesNotMatch(elements.get('silent-failures').innerHTML, /PRIVATE/);
   assert.match(elements.get('portfolio-gaps').innerHTML, /No metric gaps listed in this snapshot/);
   assert.doesNotMatch(elements.get('portfolio-gaps').innerHTML, /LINE|contacts|Capafy renewals/);
 
@@ -530,10 +527,10 @@ test('renders the timestamped business and loop snapshot without converting miss
   assert.doesNotMatch(withoutObservationTime.get('portfolio-snapshot').textContent, /Source observed 2026-11-06 02:18 JST/);
 });
 
-test('refreshes all four Open feeds in place every fifteen minutes', async () => {
+test('refreshes public feeds in place every fifteen minutes', async () => {
   const fixture = structuredClone(portfolioSnapshot);
   fixture.businesses = [structuredClone(portfolioSnapshot.businesses.find(row => row.name.startsWith('Capafy agents')))];
-  fixture.loops = [structuredClone(portfolioSnapshot.loops[0])];
+  fixture.loops = [{loop:'PRIVATE', owner:'PRIVATE', host:'PRIVATE', status:'FAIL'}];
   fixture.metric_gaps = [structuredClone(portfolioSnapshot.metric_gaps[0])];
   const elements = new Map();
   const document = { getElementById(id) {
@@ -562,10 +559,11 @@ test('refreshes all four Open feeds in place every fifteen minutes', async () =>
   fixture.businesses[0].status = 'Updated activity';
   fixture.updated_at = '2026-11-06 03:18 JST';
   const refreshes = intervals.filter(interval => interval.milliseconds === 15 * 60 * 1000);
-  assert.equal(refreshes.length, 4, 'all four source feeds receive a 15-minute refresh');
+  assert.equal(refreshes.length, 3);
+  assert.equal(fetchCounts.has('life.json'),false);
   await Promise.all(refreshes.map(interval => interval.handler()));
 
-  for (const filename of ['data.json', 'capafy.json', 'life.json', 'metrics.json']) assert.equal(fetchCounts.get(filename), 2, filename);
+  for (const filename of ['data.json', 'capafy.json', 'metrics.json']) assert.equal(fetchCounts.get(filename), 2, filename);
   assert.match(elements.get('portfolio-businesses').innerHTML, /Updated activity/);
   assert.equal(reloads, 0, 'refreshing feed data does not reload the page and re-emit pageview telemetry');
 });
