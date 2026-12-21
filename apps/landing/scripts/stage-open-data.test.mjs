@@ -156,3 +156,22 @@ test('ontology groups distinguish unknown coverage from measured zero and mark s
   assert.equal(fields['k-connected'].textContent,'0 / 24');
   assert.match(html,/Platform groups/);
 });
+
+test('public data keeps aggregate totals without private schedules or routes', async () => {
+  const {publicDashboard} = await import('./stage-open-data.mjs');
+  const input = {
+    wallet_outlook:{note:'PRIVATE'},
+    upcoming_charges:{source:'PRIVATE',note:'PRIVATE',items:[
+      {kind:'personal',name:'PRIVATE'},{kind:'company',name:'service',source:'PRIVATE',memo:'PRIVATE'}]},
+    products:[{source:'team/research/PRIVATE.md'}],
+    app_funnels:{link_step:{status:'unmeasured',reason:'team-outbox/PRIVATE',ct_values:['PRIVATE']},
+      sns_entries:[{account:'PRIVATE'}],apps:[{views:5}]}
+  };
+  const out = publicDashboard('data.json',input);
+  assert.doesNotMatch(JSON.stringify(out), /PRIVATE/);
+  assert.equal(out.upcoming_charges,undefined);
+  assert.equal(out.products[0].source,null);
+  assert.equal(out.app_funnels.apps[0].views,5);
+  assert.equal(out.app_funnels.link_step.status,'unmeasured');
+  assert.deepEqual(publicDashboard('data.json',out),out);
+});
