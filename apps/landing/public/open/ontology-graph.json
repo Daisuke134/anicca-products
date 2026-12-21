@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-21 09:11 JST",
- "updated_at_iso": "2026-12-21T09:11:03.100316+09:00",
+ "updated_at": "2026-12-21 10:03 JST",
+ "updated_at_iso": "2026-12-21T10:03:56.785937+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "source": "anicca-ops team/ontology/latest.json (build_ontology.py)",
  "ontology_built_at": "2026-12-21T09:07+09:00",
@@ -44,8 +44,7 @@
   "integrity_errors": 0,
   "dangling_links": 0,
   "fully_connected_surfaces": 0,
-  "denominator_surfaces": 24,
-  "fully_connected_note": "Live surfaces with a preregistered intervention matched to a fresh measured outcome."
+  "fully_connected_note": "sim-gate PASS + intervention_id + measured actual joined per surface; measured 0 on 2026-12-13 (files/ontology-connection-inventory-2026-12-13.md)"
  },
  "nodes": [
   {
