@@ -3,3 +3,5 @@
 → Daisuke134/anicca-ops team/OPEN-PAGE-V2.md「公開チーム集計」
 
 Only the generation time and numeric overall score are public in company-score.json.
+
+The public ontology reports observation time, object and relationship counts by type, and platform groups. Missing coverage remains unknown. Only a measured zero displays zero. The observation freshness denominator includes stale observations. Mark snapshots over two hours old as stale.

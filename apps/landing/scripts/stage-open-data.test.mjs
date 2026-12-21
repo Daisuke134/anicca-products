@@ -136,3 +136,23 @@ test('company score publishes only its timestamp and numeric total', async () =>
   assert.deepEqual(project(0), {generated_at:'2026-12-20T00:00:00.000Z', overall:0});
   assert.equal(project({internal:true}).overall, null);
 });
+
+test('ontology groups distinguish unknown coverage from measured zero and mark stale observations', async () => {
+  const {runInNewContext} = await import('node:vm');
+  const html = readFileSync(new URL('../public/ontology/index.html', import.meta.url),'utf8');
+  const render = html.slice(html.indexOf('function renderOntology()'),html.indexOf('function renderLoop()'));
+  const fields = {};
+  const $ = key => fields[key] ??= {querySelectorAll:()=>[]};
+  const totals = {denominator_surfaces:24,observations_by_freshness:{fresh:3,disconnected:1,stale:2}};
+  const state = {onto:{totals,updated_at_iso:'2020-01-01T00:00:00Z'},activeTypes:new Set()};
+  const run = () => runInNewContext(render+';renderOntology()', {state,$,fmtNum:n=>String(n),
+      buildGraphLayout(){},renderPlatforms(){}});
+  run();
+  assert.equal(fields['k-connected'].textContent,'Unknown');
+  assert.match(fields['onto-updated'].textContent,/STALE/);
+  assert.equal(fields['k-fresh'].textContent,'50%');
+  totals.fully_connected_surfaces=0;
+  run();
+  assert.equal(fields['k-connected'].textContent,'0 / 24');
+  assert.match(html,/Platform groups/);
+});
