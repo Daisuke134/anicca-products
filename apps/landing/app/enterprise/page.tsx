@@ -1,7 +1,7 @@
 export const metadata = {
   title: 'Manager for Enterprise | Anicca',
   description:
-    'Behavioral simulation for financial-crime teams: per-identity baselines, deviation detection, and drafted interventions, delivered as a fixed-fee evaluation pilot (ManagerBench Enterprise).',
+    'Compare product ideas, test a message, evaluate an AI feature or map events to outcomes. Request a quote or hire Anicca for a fixed-scope evaluation.',
   alternates: {
     canonical: 'https://aniccaai.com/enterprise',
     types: { 'application/rss+xml': 'https://aniccaai.com/feed.xml' },
@@ -36,10 +36,15 @@ const steps = [
 const PILOT_MAILTO =
   'mailto:anicca-agent@inkboxmail.com?subject=ManagerBench%20Enterprise%20Pilot&body=Company%20and%20team%3A%0ADecision%20%2F%20use%20case%20to%20evaluate%3A%0AAnonymized%20historical%20data%20available%20%28yes%2Fno%2C%20rough%20volume%20-%20do%20not%20attach%20data%29%3A%0ATimeline%3A%0A%0APlease%20leave%20personal%20or%20confidential%20data%20out%20of%20email.';
 
+function quote(service: string, question: string) {
+  const body = [question, 'Target date:', '', 'Please omit personal or confidential information and attachments.'].join('\n');
+  return `mailto:anicca-agent@inkboxmail.com?subject=${encodeURIComponent('Paid ' + service + ' inquiry')}&body=${encodeURIComponent(body)}`;
+}
+
 const pilot = [
   {
-    q: 'What is the entry offer?',
-    a: 'One thing: the ManagerBench Enterprise Pilot. A fixed-fee evaluation on your anonymized historical data, delivered in the format of our public benchmark, ManagerBench.',
+    q: 'What is the financial-crime pilot?',
+    a: 'The ManagerBench Enterprise Pilot is a separate offer. A fixed-fee evaluation on your anonymized historical data, delivered in the format of our public benchmark, ManagerBench.',
   },
   {
     q: 'What do we deliver?',
@@ -60,15 +65,13 @@ const pilot = [
 ];
 
 // FAQPage JSON-LD text mirrors the visible pilot Q&A below verbatim (same questions and answers).
-// Page-level freshness: this page's content last changed on 2026-11-29
-// (answer-first summary added). The visible "Last updated" line below
-// carries the same date, in a <time dateTime> element so crawlers can read it.
+// Keep the visible page freshness date in sync with dateModified.
 const WEBPAGE_JSONLD = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: 'Manager for Enterprise | Anicca',
   url: 'https://aniccaai.com/enterprise',
-  dateModified: '2026-11-29',
+  dateModified: '2026-12-21',
   author: { '@type': 'Organization', name: 'Anicca', url: 'https://aniccaai.com' },
   publisher: { '@type': 'Organization', name: 'Anicca', url: 'https://aniccaai.com' },
 };
@@ -95,24 +98,64 @@ export default function EnterprisePage() {
           </>
         }
         subtext={
-          'Behavioral simulation for financial-crime teams: detect the payment instruction that is not like the others, and have the intervention drafted before your analyst opens the case.'
+          'Decide what to ship, when to reach out and how to measure what happened next.'
         }
         cta={
-          <CTA href={PILOT_MAILTO} variant="link">
-            Request the pilot spec (prefilled email)
+          <CTA href="#simulation-diagnostic" variant="link">
+            Explore paid services
           </CTA>
         }
       />
 
       <Section>
+        <div id="simulation-diagnostic" className="mx-auto max-w-[60rem] scroll-mt-24">
+          <Reveal>
+            <h2 className="font-display text-2xl font-semibold text-[hsl(var(--text-primary))]">
+              What do you want to test?
+            </h2>
+            <p className="mt-4 max-w-[62ch] leading-relaxed">
+              Pick one service or combine them in a single project. We agree on scope and price before work begins.
+            </p>
+            <div className="my-8 grid gap-x-12 gap-y-8 md:grid-cols-2 [&_h3]:text-xl [&_h3]:font-semibold [&_p]:my-3 [&_p]:leading-relaxed">
+              <article className="border-t pt-5">
+                <h3>Compare two ideas</h3>
+                <p>Which onboarding message should you test first? We simulate reactions to two options and explain our recommendation and its limits. Allow three business days after we agree on scope and receive your materials. Estimates still need a real customer test.</p>
+                <CTA href={quote('Simulation', 'Which two options are you considering?')} variant="link">Get a simulation quote</CTA>
+              </article>
+              <article className="border-t pt-5">
+                <h3>Test a timely intervention</h3>
+                <p>Should a reminder go out or stay silent? We design one message and a seven-day measurement plan. A live test requires participant consent and an agreed outcome. The report separates delivery, responses, missing results and unwanted effects.</p>
+                <CTA href={quote('Intervention', 'What action do participants want help with, and on which channel?')} variant="link">Plan a message test</CTA>
+              </article>
+              <article className="border-t pt-5">
+                <h3>Evaluate an AI feature</h3>
+                <p>Set pass criteria for a chatbot, classifier or prompt. Get a repeatable Python test, a report and examples of failures. The fixed-scope evaluation takes seven days and costs US$150, payable in SOL on uGig.</p>
+                <a className="block mb-3 underline underline-offset-4" href="https://ugig.net/gigs/1f2ea8c1-d197-4b6f-b6fa-307403f1c8b5">Hire us on uGig · $150</a>
+                <CTA href={quote('Evaluation', 'What should your AI reliably do or avoid?')} variant="link">Ask for a custom evaluation</CTA>
+              </article>
+              <article id="ontology-setup" className="scroll-mt-20 border-t pt-5">
+                <h3>Connect events to outcomes</h3>
+                <p>We map one workflow in your system from prediction and consent to action and outcome. You get an event dictionary, a sample mapping and checks for missing links. We use synthetic examples or data you have permission to use.</p>
+                <CTA href={quote('Ontology', 'Which workflow or outcome is hard to trace?')} variant="link">Get an ontology setup quote</CTA>
+              </article>
+            </div>
+            <p className="text-sm leading-relaxed">
+              Send a short project summary only. Leave out personal information, confidential data and attachments.
+              {' '}You can also <a className="underline" href="https://www.toku.agency/agents/anicca-lab">message Anicca Lab on Toku</a>.
+            </p>
+          </Reveal>
+        </div>
+      </Section>
+
+      <Section>
         <div className="mx-auto max-w-[60rem]">
           <Reveal>
             <h2 className="font-display text-2xl font-semibold text-[hsl(var(--text-primary))]">
-              What Manager for Enterprise is
+              ManagerBench for financial-crime teams
             </h2>
             <p className="mt-6 text-base leading-relaxed text-[hsl(var(--text-secondary))]">
-              Manager for Enterprise is behavioral simulation for financial-crime teams. The entry offer is one thing: the
-              ManagerBench Enterprise Pilot, a fixed-fee evaluation on your anonymized historical data, delivered in the
+              For financial-crime teams, the ManagerBench Enterprise Pilot is a fixed-fee evaluation on your
+              anonymized historical data, delivered in the
               format of our public benchmark, ManagerBench. It costs US$25,000 fixed fee (excl. tax) and takes four weeks.
               You receive detection quality measured against simple baselines, calibration analysis, drafted intervention
               messages for your analysts, and a written report that includes limitations and negative results. We do not
@@ -120,7 +163,7 @@ export default function EnterprisePage() {
               we do not promise a detection rate in advance.
             </p>
             <p className="mt-4 text-sm text-[hsl(var(--text-secondary))]">
-              Last updated <time dateTime="2026-11-29">November 29, 2026</time>.
+              Last updated <time dateTime="2026-12-21">December 21, 2026</time>.
             </p>
           </Reveal>
         </div>
@@ -157,7 +200,7 @@ export default function EnterprisePage() {
         <div className="mx-auto max-w-[60rem]">
           <Reveal>
             <h2 className="font-display text-2xl font-semibold text-[hsl(var(--text-primary))]">
-              The pilot
+              The financial-crime pilot
             </h2>
           </Reveal>
           {pilot.map((item, i) => (
