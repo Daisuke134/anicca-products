@@ -24,7 +24,7 @@
  "daemon": {
   "state": "PENDING-ACTIVATION (not resident yet)",
   "last_heartbeat": "2026-12-13 05:25 JST health-file OK, then STALE (team briefing)",
-  "blocker": "actor pepper secret + cron activation (anicca-ops workers/ingest HANDOFF)"
+  "blocker": null
  },
  "interventions": {
   "shadow_events_recorded": null,
@@ -37,7 +37,7 @@
   "registry_open": 5,
   "registry_resolved_recent": 5,
   "sim_gate_preregistrations": 1,
-  "source": "anicca-ops files/twin-prediction-registry-v3-2026-12-13.md + team/metrics/SIM-GATE-LEDGER.jsonl (Issue #799)"
+  "source": null
  },
- "method": "60s live sample of Bluesky Jetstream (app.bsky.feed.post), English posts, distress keyword heuristic bsky-jetstream-shadow-heuristic-v0 (anicca-ops workers/ingest). Counts only; no raw text/DID/handle stored."
+ "method": null
 }
