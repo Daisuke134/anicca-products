@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import {readFileSync, writeFileSync} from 'node:fs';
-import {join} from 'node:path';
+import {lstatSync, readdirSync, readFileSync, rmdirSync, unlinkSync, writeFileSync} from 'node:fs';
+import {basename, dirname, join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 const types = new Set('Company Product Platform Channel Agent Being Tool Modality RevenueStream Stimulus Response MetricObservation Blocker'.split(' '));
@@ -96,12 +96,35 @@ export async function stageGraph(input, readPublished) {
   return prior;
 }
 
+// Git stores only the aggregate below this name. The exported URL stays a file.
+export function graphFile(path) {
+  const stat = lstatSync(path);
+  if (stat.isFile()) return path;
+  assert(stat.isDirectory(), 'Expected a graph directory or a regular file');
+  assert.deepEqual(readdirSync(path), ['aggregate.json']);
+  const child = join(path,'aggregate.json');
+  assert(lstatSync(child).isFile(), 'Expected a regular aggregate');
+  return child;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const path = name => join(process.argv[2],name);
   const read = name => JSON.parse(readFileSync(path(name),'utf8'));
   const name = 'ontology-graph.json';
-  const input = read(name);
-  if (process.argv[3] === '--stage-graph') {
+  const target = path(name);
+  const file = graphFile(target);
+  const bytes = readFileSync(file);
+  const input = JSON.parse(bytes);
+  if (process.argv[3] === '--emit-graph') {
+    checkGraph(input);
+    if (file !== target) {
+      const root = resolve(process.argv[2]);
+      assert(basename(root) === 'open' && basename(dirname(root)) === 'out');
+      unlinkSync(file);
+      rmdirSync(target);
+      writeFileSync(target, bytes, {flag:'wx'});
+    }
+  } else if (process.argv[3] === '--stage-graph' && file === target) {
     const graph = await stageGraph(input, async () => {
       const response = await fetch('https://aniccaai.com/open/ontology-graph.json',
         {redirect:'error', signal:AbortSignal.timeout(15000)});
@@ -113,7 +136,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       console.warn('::warning::Named graph rejected. Keeping public counts observed at ' + graph.updated_at_iso);
     }
   } else {
-    checkScore(read('company-score.json'));
+    if (process.argv[3] !== '--stage-graph') {
+      assert.equal(file,target,'Export has no single graph file');
+      checkScore(read('company-score.json'));
+    }
     checkGraph(input);
   }
 }

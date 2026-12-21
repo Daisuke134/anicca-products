@@ -1,0 +1,501 @@
+{
+ "updated_at": "2026-12-21 09:07 JST",
+ "updated_at_iso": "2026-12-21T09:07:00+09:00",
+ "totals": {
+  "objects": 1107,
+  "links": 2262,
+  "objects_by_type": {
+   "Agent": 14,
+   "Being": 4,
+   "Blocker": 56,
+   "Channel": 80,
+   "Company": 1,
+   "MetricObservation": 265,
+   "Modality": 2,
+   "Platform": 76,
+   "Product": 13,
+   "Response": 275,
+   "RevenueStream": 23,
+   "Stimulus": 292,
+   "Tool": 6
+  },
+  "links_by_type": {
+   "OWNS": 13,
+   "BLOCKED_BY": 230,
+   "MEASURED_BY": 265,
+   "DISTRIBUTES_ON": 56,
+   "OPERATED_BY": 97,
+   "MONETIZES_VIA": 27,
+   "USES_MODALITY": 292,
+   "TARGETS": 292,
+   "DELIVERS_VIA": 277,
+   "AUTHORED_BY": 163,
+   "ELICITED": 275,
+   "OBSERVED_ON": 275
+  },
+  "observations_by_freshness": {
+   "fresh": 161,
+   "disconnected": 93,
+   "stale": 11
+  },
+  "integrity_errors": 0,
+  "dangling_links": 0,
+  "fully_connected_surfaces": 0,
+  "denominator_surfaces": 24
+ },
+ "nodes": [
+  {
+   "id": "hub:Agent",
+   "type": "Agent",
+   "name": "Agent ×14",
+   "status": "hub",
+   "count": 14
+  },
+  {
+   "id": "hub:Being",
+   "type": "Being",
+   "name": "Being ×4",
+   "status": "hub",
+   "count": 4
+  },
+  {
+   "id": "hub:Blocker",
+   "type": "Blocker",
+   "name": "Blocker ×56",
+   "status": "hub",
+   "count": 56
+  },
+  {
+   "id": "hub:Channel",
+   "type": "Channel",
+   "name": "Channel ×80",
+   "status": "hub",
+   "count": 80
+  },
+  {
+   "id": "hub:Company",
+   "type": "Company",
+   "name": "Company ×1",
+   "status": "hub",
+   "count": 1
+  },
+  {
+   "id": "hub:MetricObservation",
+   "type": "MetricObservation",
+   "name": "MetricObservation ×265",
+   "status": "hub",
+   "count": 265
+  },
+  {
+   "id": "hub:Modality",
+   "type": "Modality",
+   "name": "Modality ×2",
+   "status": "hub",
+   "count": 2
+  },
+  {
+   "id": "hub:Platform",
+   "type": "Platform",
+   "name": "Platform ×76",
+   "status": "hub",
+   "count": 76
+  },
+  {
+   "id": "hub:Product",
+   "type": "Product",
+   "name": "Product ×13",
+   "status": "hub",
+   "count": 13
+  },
+  {
+   "id": "hub:Response",
+   "type": "Response",
+   "name": "Response ×275",
+   "status": "hub",
+   "count": 275
+  },
+  {
+   "id": "hub:RevenueStream",
+   "type": "RevenueStream",
+   "name": "RevenueStream ×23",
+   "status": "hub",
+   "count": 23
+  },
+  {
+   "id": "hub:Stimulus",
+   "type": "Stimulus",
+   "name": "Stimulus ×292",
+   "status": "hub",
+   "count": 292
+  },
+  {
+   "id": "hub:Tool",
+   "type": "Tool",
+   "name": "Tool ×6",
+   "status": "hub",
+   "count": 6
+  }
+ ],
+ "edges": [
+  {
+   "from": "hub:Being",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 2
+  },
+  {
+   "from": "hub:Channel",
+   "to": "hub:Agent",
+   "type": "OPERATED_BY",
+   "count": 50
+  },
+  {
+   "from": "hub:Channel",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "hub:Channel",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 158
+  },
+  {
+   "from": "hub:Company",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "hub:Company",
+   "to": "hub:Product",
+   "type": "OWNS",
+   "count": 13
+  },
+  {
+   "from": "hub:Company",
+   "to": "hub:RevenueStream",
+   "type": "MONETIZES_VIA",
+   "count": 3
+  },
+  {
+   "from": "hub:MetricObservation",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 93
+  },
+  {
+   "from": "hub:Platform",
+   "to": "hub:Agent",
+   "type": "OPERATED_BY",
+   "count": 24
+  },
+  {
+   "from": "hub:Platform",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 32
+  },
+  {
+   "from": "hub:Platform",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 20
+  },
+  {
+   "from": "hub:Product",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 2
+  },
+  {
+   "from": "hub:Product",
+   "to": "hub:Channel",
+   "type": "DISTRIBUTES_ON",
+   "count": 56
+  },
+  {
+   "from": "hub:Product",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 36
+  },
+  {
+   "from": "hub:Product",
+   "to": "hub:RevenueStream",
+   "type": "MONETIZES_VIA",
+   "count": 24
+  },
+  {
+   "from": "hub:Response",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 82
+  },
+  {
+   "from": "hub:Response",
+   "to": "hub:Channel",
+   "type": "OBSERVED_ON",
+   "count": 275
+  },
+  {
+   "from": "hub:RevenueStream",
+   "to": "hub:Agent",
+   "type": "OPERATED_BY",
+   "count": 23
+  },
+  {
+   "from": "hub:RevenueStream",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 18
+  },
+  {
+   "from": "hub:RevenueStream",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 49
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "hub:Agent",
+   "type": "AUTHORED_BY",
+   "count": 163
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "hub:Being",
+   "type": "TARGETS",
+   "count": 292
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "hub:Channel",
+   "type": "DELIVERS_VIA",
+   "count": 277
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "hub:Modality",
+   "type": "USES_MODALITY",
+   "count": 292
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "hub:Response",
+   "type": "ELICITED",
+   "count": 275
+  }
+ ],
+ "platforms": [
+  {
+   "name": "analytics ×1",
+   "kind": "analytics",
+   "connection_status": "disconnected",
+   "platforms": 1,
+   "channels": 0,
+   "observations": 1,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 1,
+   "unknown": 0,
+   "fresh_rate": 0.0
+  },
+  {
+   "name": "analytics ×4",
+   "kind": "analytics",
+   "connection_status": "live",
+   "platforms": 4,
+   "channels": 0,
+   "observations": 42,
+   "fresh": 39,
+   "stale": 0,
+   "disconnected": 3,
+   "unknown": 0,
+   "fresh_rate": 0.929
+  },
+  {
+   "name": "app_store ×1",
+   "kind": "app_store",
+   "connection_status": "not_applicable",
+   "platforms": 1,
+   "channels": 1,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 2,
+   "disconnected": 0,
+   "unknown": 0,
+   "fresh_rate": 0.0
+  },
+  {
+   "name": "chain ×1",
+   "kind": "chain",
+   "connection_status": "live",
+   "platforms": 1,
+   "channels": 0,
+   "observations": 3,
+   "fresh": 1,
+   "stale": 2,
+   "disconnected": 0,
+   "unknown": 0,
+   "fresh_rate": 0.333
+  },
+  {
+   "name": "email ×2",
+   "kind": "email",
+   "connection_status": "browser_only",
+   "platforms": 2,
+   "channels": 2,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "unknown": 0,
+   "fresh_rate": null
+  },
+  {
+   "name": "hosting ×1",
+   "kind": "hosting",
+   "connection_status": "disconnected",
+   "platforms": 1,
+   "channels": 1,
+   "observations": 1,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 1,
+   "unknown": 0,
+   "fresh_rate": 0.0
+  },
+  {
+   "name": "hosting ×1",
+   "kind": "hosting",
+   "connection_status": "live",
+   "platforms": 1,
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "unknown": 0,
+   "fresh_rate": null
+  },
+  {
+   "name": "marketplace ×41",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "platforms": 41,
+   "channels": 21,
+   "observations": 37,
+   "fresh": 0,
+   "stale": 4,
+   "disconnected": 33,
+   "unknown": 0,
+   "fresh_rate": 0.0
+  },
+  {
+   "name": "marketplace ×1",
+   "kind": "marketplace",
+   "connection_status": "live",
+   "platforms": 1,
+   "channels": 1,
+   "observations": 7,
+   "fresh": 2,
+   "stale": 0,
+   "disconnected": 5,
+   "unknown": 0,
+   "fresh_rate": 0.286
+  },
+  {
+   "name": "messaging ×4",
+   "kind": "messaging",
+   "connection_status": "browser_only",
+   "platforms": 4,
+   "channels": 4,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "unknown": 0,
+   "fresh_rate": null
+  },
+  {
+   "name": "messaging ×1",
+   "kind": "messaging",
+   "connection_status": "not_applicable",
+   "platforms": 1,
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "unknown": 0,
+   "fresh_rate": null
+  },
+  {
+   "name": "payments ×1",
+   "kind": "payments",
+   "connection_status": "browser_only",
+   "platforms": 1,
+   "channels": 0,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 2,
+   "unknown": 0,
+   "fresh_rate": 0.0
+  },
+  {
+   "name": "payments ×1",
+   "kind": "payments",
+   "connection_status": "live",
+   "platforms": 1,
+   "channels": 0,
+   "observations": 4,
+   "fresh": 2,
+   "stale": 2,
+   "disconnected": 0,
+   "unknown": 0,
+   "fresh_rate": 0.5
+  },
+  {
+   "name": "publishing ×2",
+   "kind": "publishing",
+   "connection_status": "live",
+   "platforms": 2,
+   "channels": 3,
+   "observations": 14,
+   "fresh": 6,
+   "stale": 0,
+   "disconnected": 8,
+   "unknown": 0,
+   "fresh_rate": 0.429
+  },
+  {
+   "name": "scheduler ×1",
+   "kind": "scheduler",
+   "connection_status": "live",
+   "platforms": 1,
+   "channels": 0,
+   "observations": 1,
+   "fresh": 1,
+   "stale": 0,
+   "disconnected": 0,
+   "unknown": 0,
+   "fresh_rate": 1.0
+  },
+  {
+   "name": "social ×13",
+   "kind": "social",
+   "connection_status": "live",
+   "platforms": 13,
+   "channels": 46,
+   "observations": 132,
+   "fresh": 92,
+   "stale": 0,
+   "disconnected": 40,
+   "unknown": 0,
+   "fresh_rate": 0.697
+  }
+ ]
+}
