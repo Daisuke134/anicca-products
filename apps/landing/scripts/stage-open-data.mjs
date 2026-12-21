@@ -110,9 +110,19 @@ function socialSummary(rows, prior) {
   return summary;
 }
 
+function observationTime(value) {
+  if (typeof value !== 'string' ||
+      !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-]\d\d:\d\d)$/.test(value) ||
+      !(Date.parse(value) <= Date.now())) return null;
+  // Reject dates normalized by Date.parse, such as February 29 in a non-leap year.
+  const local=value.slice(0,19);
+  return new Date(local+'Z').toISOString().startsWith(local) ? value : null;
+}
+
 // Older collectors can still place operational records in a staging directory.
 // Apply the same public boundary after choosing the newest dashboard snapshot.
 export function publicDashboard(name, data) {
+  const count=n=>Number.isSafeInteger(n) && n>=0 ? n : null;
   if (name === 'company-score.json') {
     const {generated_at, overall} = data;
     return {
@@ -129,8 +139,41 @@ export function publicDashboard(name, data) {
     return {status:'not_published'};
   }
   if (name === 'token-survival.json') {
-    const {updated_at_iso, agents_total, activity_count, hp_measured_count} = data;
-    return {updated_at_iso, agents_total, activity_count, hp_measured_count};
+    const updated_at_iso=observationTime(data.updated_at_iso);
+    const agents_total=count(data.agents_total) || null;
+    const coverage=n=>updated_at_iso && agents_total && count(n)!==null && n<=agents_total ? n : null;
+    return {updated_at_iso, agents_total, activity_count:coverage(data.activity_count),
+      hp_measured_count:coverage(data.hp_measured_count)};
+  }
+  if (name === 'intervention-loop.json') {
+    const updated_at_iso=observationTime(data.updated_at_iso);
+    const sample=data.jetstream_sample ?? {};
+    const rate=sample.signals_per_min;
+    const posts=count(sample.posts_seen);
+    const sampled=updated_at_iso && posts!==null;
+    const label=(value,expected)=>value===expected ? value : null;
+    return {
+      updated_at:updated_at_iso ? new Date(Date.parse(updated_at_iso)+32400000).toISOString().slice(0,16).replace('T',' ')+' JST' : null,
+      updated_at_iso,
+      refresh:label(data.refresh,'hourly (cron anicca-intervention-loop-open); card re-reads every 15 min'),
+      status:sampled ? 'SAMPLED' : 'UNKNOWN',
+      status_reason:sampled ? 'One Jetstream sample. Continuous operation is unverified.' : null,
+      jetstream_sample:{
+        window_seconds:count(sample.window_seconds) || null,
+        messages_seen:count(sample.messages_seen), posts_seen:posts,
+        en_posts_seen:count(sample.en_posts_seen), distress_signals:count(sample.distress_signals),
+        signals_per_min:Number.isFinite(rate) && rate>=0 ? rate : null
+      },
+      channel_view:null, channel_view_updated_at_iso:null,
+      daemon:{state:'UNKNOWN',last_heartbeat:null},
+      interventions:{shadow_events_recorded:null,replies_sent:null,real_outcomes_measured:null},
+      predictions:{
+        registry_open:count(data.predictions?.registry_open), registry_resolved_recent:null,
+        sim_gate_preregistrations:count(data.predictions?.sim_gate_preregistrations),
+        source:label(data.predictions?.source,'Prediction registry and preregistration counts')
+      },
+      method:label(data.method,'60s sample of English Bluesky posts with a keyword heuristic. Counts only. No raw text, DID or handle stored.')
+    };
   }
   if (name === 'training-feed.json') {
     const names = new Map(Object.entries({x:'X (Twitter)',bluesky:'Bluesky',instagram:'Instagram',
@@ -183,7 +226,6 @@ export function publicDashboard(name, data) {
     return typeof value === 'string' && internalPath.test(value) ? null : value;
   }));
   if (Array.isArray(data.loops)) projected.registered_loops=data.loops.length || null;
-  const count=n=>Number.isSafeInteger(n) && n>=0 ? n : null;
   if (name === 'simulation-explainability.json') {
     const {updated_at, audit}=projected;
     const fields=['twin_preregistrations','with_original_explainability','chosen_always_A','resolved_with_actual',
