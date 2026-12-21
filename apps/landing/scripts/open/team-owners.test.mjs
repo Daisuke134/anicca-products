@@ -12,16 +12,49 @@ const teamJsonPath = path.resolve(here, '../../public/open/team/team.json');
 const teamHtmlPath = path.resolve(here, '../../public/open/team/index.html');
 const builderPath = path.resolve(here, 'build_team_owners.py');
 
+test('dashboard and team detail share the latest record, age and missing state', async () => {
+  const dashboard = readFileSync(path.resolve(here, '../../public/open/index.html'), 'utf8');
+  const card = dashboard.split('<section id="team-progress"')[1].split('</section>')[0];
+  for (const page of [card, readFileSync(teamHtmlPath, 'utf8')]) {
+    assert.match(page, /src="\/open\/team\/activity.js"/);
+  }
+  assert.doesNotMatch(card, /Updated December 17/);
+  const code = readFileSync(path.resolve(here, '../../public/open/team/activity.js'), 'utf8');
+  async function show(data) {
+    const stamp = {}, summary = {};
+    let now = Date.parse('2026-12-21T19:20:00+09:00');
+    let timer;
+    vm.runInNewContext(code, {
+      document: {getElementById: id => ({stamp, 'team-summary': summary})[id]},
+      Date: class extends Date {static now() {return now;}},
+      fetch: async url => ({ok: url === '/open/team/team.json' && !!data, json: async () => data}),
+      setTimeout: (fn, ms) => {timer = () => {now += ms; fn();};}
+    });
+    await new Promise(resolve => setImmediate(resolve));
+    return {stamp, summary, timer};
+  }
+  const fixture = {built_at:'2026-12-21 17:20 JST', days:{'2026-12-20':{verified:42},'2026-12-21':{verified:13, private:9}}};
+  const view = await show(fixture);
+  assert.equal(view.stamp.textContent, 'Last record '+fixture.built_at);
+  assert.equal(view.summary.textContent, 'Verification 13');
+  view.timer();
+  assert.match(view.stamp.textContent, /^STALE/);
+  assert.match((await show({...fixture,built_at:'2026-12-21 17:19 JST'})).stamp.textContent, /^STALE/);
+  for (const bad of [null, {...fixture, days:{}}, {...fixture, built_at:'2026-12-21 19:21 JST'}]) {
+    assert.match((await show(bad)).stamp.textContent, /Unknown/);
+  }
+});
+
 test('only aggregate stage counts and observation dates are public', async () => {
   const data = JSON.parse(readFileSync(teamJsonPath));
   assert.deepEqual(Object.keys(data).sort(), ['built_at', 'days']);
-  const code = readFileSync(teamHtmlPath, 'utf8').split('<script>')[1].split('</script>')[0];
-  const show = async (stamp, ok=true) => {
+  const code = readFileSync(path.resolve(here, '../../public/open/team/activity.js'), 'utf8');
+  const show = async (stamp, ok=true, counts={verified:3,PRIVATE:1}) => {
     const nodes = {};
     vm.runInNewContext(code, {
-      document:{getElementById:id=>nodes[id] ||= {}},
+      document:{getElementById:id=>id==='team-summary'?null:(nodes[id] ||= {})},
       Date:class extends Date {static now(){return Date.parse('2025-01-01T10:00:00+09:00')}},
-      fetch:async()=>({ok,json:async()=>({built_at:stamp,owners:['PRIVATE'],days:{'2025-01-01':{verified:3,PRIVATE:1}}})}),
+      fetch:async()=>({ok,json:async()=>({built_at:stamp,owners:['PRIVATE'],days:{'2025-01-01':counts}})}),
       setTimeout:()=>{}
     });
     await new Promise(resolve=>setImmediate(resolve));
@@ -32,6 +65,7 @@ test('only aggregate stage counts and observation dates are public', async () =>
   assert.match(await show('2025-01-01 07:59 JST'), /STALE/);
   assert.match(await show('2025-01-01 10:01 JST'), /Unknown/);
   assert.match(await show(null,false), /Unknown/);
+  assert.match(await show('2025-01-01 09:01 JST',true,{}), /Unknown/);
   assert.match(await show('2025-01-01 09:01 JST'), /3/);
 });
 

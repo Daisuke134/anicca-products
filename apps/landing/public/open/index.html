@@ -204,7 +204,12 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 <h1>Anicca Open Dashboard</h1>
 <section id="team-progress" class="c" lang="en" aria-labelledby="team-progress-title" style="margin:12px 0 20px;padding:15px 0 9px;overflow-wrap:anywhere">
   <h2 id="team-progress-title">Team work and decisions <span class="scope">TEAM PROGRESS</span></h2>
-  <p style="max-width:72ch;color:var(--ink2);margin:7px 0 14px;line-height:1.55">Updated December 17, 2026 (Japan time). This log separates work we can verify from what we plan to do next.</p>
+  <p id="stamp" role="status" style="color:var(--ink2)">Loading team records…</p>
+  <p id="team-summary" style="line-height:1.6"></p>
+  <p style="max-width:72ch;line-height:1.55"><a href="team/">Compare daily records</a> · Counts cover the last recorded day in Japan. A task can appear at several stages. These records do not show who is online, who received an intervention or whether it helped.</p>
+  <script src="/open/team/activity.js"></script>
+  <details>
+  <summary>December 17, 2026 · Work and plans at the time</summary>
   <h3 style="font-size:1em;margin:12px 0 4px;color:var(--ink);font-weight:700">Verified work</h3>
   <ul style="max-width:74ch;margin:0;padding-inline-start:1.3em;line-height:1.6">
     <li><strong>December 16, published:</strong> A <a href="https://aniccaai.com/blog/anicca-future-simulation-next-30-days">public guide</a> explains Anicca 1.12.4's 30-day Future Simulation view.</li>
@@ -212,6 +217,7 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
   </ul>
   <h3 style="font-size:1em;margin:12px 0 4px;color:var(--ink);font-weight:700">Next goal, not yet met</h3>
   <p style="max-width:74ch;margin:0;line-height:1.6">Publish one case that traces a request, receipt, decision, and verification between agents, with evidence anyone can check.</p>
+  </details>
 </section>
 <section class="c" id="founder-actions" lang="en" aria-labelledby="founder-actions-title" style="margin:16px 0 24px;padding-top:14px;overflow-wrap:anywhere">
   <h2 id="founder-actions-title">Founder actions <span class="scope">HUMAN ACTION</span></h2>
