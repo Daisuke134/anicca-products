@@ -74,6 +74,10 @@ jobs:
           echo "8c27b26788f1a2cc3ff20c3540bb25558a9f0cfd9dcae87d3d98544d9e916dd3  /tmp/manager-blog-install.mjs" | sha256sum --check
           node /tmp/manager-blog-install.mjs
 
+      - name: Preserve the verified public ontology before export
+        working-directory: apps/landing
+        run: node scripts/check-aggregate-exports.mjs public/open --stage-graph
+
       - name: Build
         working-directory: apps/landing
         run: npm run build

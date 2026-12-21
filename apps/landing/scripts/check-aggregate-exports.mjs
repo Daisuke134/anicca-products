@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -23,6 +23,7 @@ export function checkScore(data) {
 export function checkGraph(data) {
   keys(data, 'updated_at updated_at_iso totals nodes edges platforms');
   date(data.updated_at_iso);
+  assert(Date.parse(data.updated_at_iso) <= Date.now());
   const jst = new Date(Date.parse(data.updated_at_iso) + 32400000).toISOString();
   assert(data.updated_at === jst.slice(0,16).replace('T',' ') + ' JST');
   const totals = data.totals;
@@ -60,7 +61,8 @@ export function checkGraph(data) {
     observations += n;
   }
   assert(observations === (byType.MetricObservation ?? 0));
-  let platforms = 0;
+  let platforms = 0, channels = 0;
+  const attributed = {fresh:0, stale:0, disconnected:0, unknown:0};
   for (const row of data.platforms) {
     keys(row,'name kind connection_status platforms channels observations fresh stale disconnected unknown fresh_rate');
     assert(kinds.has(row.kind) && states.has(row.connection_status));
@@ -70,12 +72,48 @@ export function checkGraph(data) {
     assert(row.observations ? Number.isFinite(row.fresh_rate) && Math.abs(row.fresh_rate - row.fresh / row.observations) <= 0.000501
                             : row.fresh_rate === null);
     platforms += row.platforms;
+    channels += row.channels;
+    for (const key of Object.keys(attributed)) attributed[key] += row[key];
   }
   assert(platforms === (byType.Platform ?? 0));
+  assert(channels <= (byType.Channel ?? 0));
+  for (const [key,n] of Object.entries(attributed))
+    assert(n <= (totals.observations_by_freshness[key] ?? 0));
+}
+
+export async function stageGraph(input, readPublished) {
+  if (!Object.hasOwn(input, 'ontology_built_at')) {
+    checkGraph(input);
+    return input;
+  }
+  // The retired publisher still overwrites this file with named nodes.
+  // Never merge its labels, timestamps or totals into the last public observation.
+  keys(input, 'updated_at updated_at_iso refresh source ontology_built_at totals nodes edges platforms note');
+  assert(input.source === 'anicca-ops team/ontology/latest.json (build_ontology.py)');
+  assert(input.nodes.some(n => typeof n.detail === 'string' && !n.id.startsWith('hub:')));
+  const prior = await readPublished();
+  checkGraph(prior);
+  return prior;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const read = name => JSON.parse(readFileSync(join(process.argv[2],name),'utf8'));
-  checkScore(read('company-score.json'));
-  checkGraph(read('ontology-graph.json'));
+  const path = name => join(process.argv[2],name);
+  const read = name => JSON.parse(readFileSync(path(name),'utf8'));
+  const name = 'ontology-graph.json';
+  const input = read(name);
+  if (process.argv[3] === '--stage-graph') {
+    const graph = await stageGraph(input, async () => {
+      const response = await fetch('https://aniccaai.com/open/ontology-graph.json',
+        {redirect:'error', signal:AbortSignal.timeout(15000)});
+      assert(response.ok, 'Last published graph unavailable');
+      return response.json();
+    });
+    if (graph !== input) {
+      writeFileSync(path(name), JSON.stringify(graph,null,1)+'\n');
+      console.warn('::warning::Named graph rejected. Keeping public counts observed at ' + graph.updated_at_iso);
+    }
+  } else {
+    checkScore(read('company-score.json'));
+    checkGraph(input);
+  }
 }
