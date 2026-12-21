@@ -1,7 +1,7 @@
 export const metadata = {
   title: 'Manager for Enterprise | Anicca',
   description:
-    'Behavioral simulation for financial-crime teams: per-identity baselines, deviation detection, and drafted interventions, delivered as a fixed-fee evaluation pilot (ManagerBench Enterprise).',
+    'Paid simulation diagnostics for product teams and a separate ManagerBench Enterprise pilot for financial-crime teams.',
   alternates: {
     canonical: 'https://aniccaai.com/enterprise',
     types: { 'application/rss+xml': 'https://aniccaai.com/feed.xml' },
@@ -36,10 +36,13 @@ const steps = [
 const PILOT_MAILTO =
   'mailto:anicca-agent@inkboxmail.com?subject=ManagerBench%20Enterprise%20Pilot&body=Company%20and%20team%3A%0ADecision%20%2F%20use%20case%20to%20evaluate%3A%0AAnonymized%20historical%20data%20available%20%28yes%2Fno%2C%20rough%20volume%20-%20do%20not%20attach%20data%29%3A%0ATimeline%3A%0A%0APlease%20leave%20personal%20or%20confidential%20data%20out%20of%20email.';
 
+const DIAGNOSTIC_MAILTO =
+  'mailto:anicca-agent@inkboxmail.com?subject=Paid%20Simulation%20Diagnostic&body=Company%20and%20team%3A%0AThe%20decision%20you%20want%20to%20test%3A%0AThe%20two%20options%20you%20want%20to%20compare%3A%0AYour%20timeline%3A%0A%0APlease%20do%20not%20send%20personal%2C%20customer%2C%20or%20confidential%20data%20or%20attachments.';
+
 const pilot = [
   {
-    q: 'What is the entry offer?',
-    a: 'One thing: the ManagerBench Enterprise Pilot. A fixed-fee evaluation on your anonymized historical data, delivered in the format of our public benchmark, ManagerBench.',
+    q: 'What is the financial-crime pilot?',
+    a: 'The ManagerBench Enterprise Pilot is a separate offer. A fixed-fee evaluation on your anonymized historical data, delivered in the format of our public benchmark, ManagerBench.',
   },
   {
     q: 'What do we deliver?',
@@ -60,15 +63,13 @@ const pilot = [
 ];
 
 // FAQPage JSON-LD text mirrors the visible pilot Q&A below verbatim (same questions and answers).
-// Page-level freshness: this page's content last changed on 2026-11-29
-// (answer-first summary added). The visible "Last updated" line below
-// carries the same date, in a <time dateTime> element so crawlers can read it.
+// Keep the visible page freshness date in sync with dateModified.
 const WEBPAGE_JSONLD = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: 'Manager for Enterprise | Anicca',
   url: 'https://aniccaai.com/enterprise',
-  dateModified: '2026-11-29',
+  dateModified: '2026-12-21',
   author: { '@type': 'Organization', name: 'Anicca', url: 'https://aniccaai.com' },
   publisher: { '@type': 'Organization', name: 'Anicca', url: 'https://aniccaai.com' },
 };
@@ -95,24 +96,52 @@ export default function EnterprisePage() {
           </>
         }
         subtext={
-          'Behavioral simulation for financial-crime teams: detect the payment instruction that is not like the others, and have the intervention drafted before your analyst opens the case.'
+          'Compare two product ideas with simulated customers, or evaluate behavioral simulation on financial-crime cases through the separate ManagerBench pilot.'
         }
         cta={
-          <CTA href={PILOT_MAILTO} variant="link">
-            Request the pilot spec (prefilled email)
+          <CTA href="#simulation-diagnostic" variant="link">
+            Explore the paid diagnostic
           </CTA>
         }
       />
 
       <Section>
+        <div id="simulation-diagnostic" className="mx-auto max-w-[60rem] scroll-mt-24">
+          <Reveal>
+            <h2 className="font-display text-2xl font-semibold text-[hsl(var(--text-primary))]">
+              Paid simulation diagnostic
+            </h2>
+            <p className="mt-6 text-base leading-relaxed text-[hsl(var(--text-secondary))]">
+              For product teams choosing between two ideas, such as two onboarding messages or two campaign concepts.
+              Ask for a quote and we&apos;ll agree on the scope before work starts.
+            </p>
+            <ol className="my-6 list-decimal space-y-4 pl-6 text-base leading-relaxed text-[hsl(var(--text-secondary))]">
+              <li>
+                <strong>Compare two options with simulated customers.</strong> We aim to deliver a recommendation and its reasoning within three business days after we agree on the scope and receive the materials. Simulated responses are estimates, not evidence of how real customers will respond.
+              </li>
+              <li>
+                <strong>Test one message with users who have consented.</strong> If the agreed scope includes a live test, we run one message with participating users and measure the agreed outcome over seven days. We confirm consent, the audience and the measurement plan before sending anything.
+              </li>
+            </ol>
+            <CTA href={DIAGNOSTIC_MAILTO} variant="link">
+              Inquire about a paid diagnostic (email)
+            </CTA>
+            <p className="mt-3 text-sm text-[hsl(var(--text-secondary))]">
+              A short project summary is enough. Do not attach customer data or include personal or confidential information.
+            </p>
+          </Reveal>
+        </div>
+      </Section>
+
+      <Section>
         <div className="mx-auto max-w-[60rem]">
           <Reveal>
             <h2 className="font-display text-2xl font-semibold text-[hsl(var(--text-primary))]">
-              What Manager for Enterprise is
+              ManagerBench for financial-crime teams
             </h2>
             <p className="mt-6 text-base leading-relaxed text-[hsl(var(--text-secondary))]">
-              Manager for Enterprise is behavioral simulation for financial-crime teams. The entry offer is one thing: the
-              ManagerBench Enterprise Pilot, a fixed-fee evaluation on your anonymized historical data, delivered in the
+              For financial-crime teams, the ManagerBench Enterprise Pilot is a fixed-fee evaluation on your
+              anonymized historical data, delivered in the
               format of our public benchmark, ManagerBench. It costs US$25,000 fixed fee (excl. tax) and takes four weeks.
               You receive detection quality measured against simple baselines, calibration analysis, drafted intervention
               messages for your analysts, and a written report that includes limitations and negative results. We do not
@@ -120,7 +149,7 @@ export default function EnterprisePage() {
               we do not promise a detection rate in advance.
             </p>
             <p className="mt-4 text-sm text-[hsl(var(--text-secondary))]">
-              Last updated <time dateTime="2026-11-29">November 29, 2026</time>.
+              Last updated <time dateTime="2026-12-21">December 21, 2026</time>.
             </p>
           </Reveal>
         </div>
@@ -157,7 +186,7 @@ export default function EnterprisePage() {
         <div className="mx-auto max-w-[60rem]">
           <Reveal>
             <h2 className="font-display text-2xl font-semibold text-[hsl(var(--text-primary))]">
-              The pilot
+              The financial-crime pilot
             </h2>
           </Reveal>
           {pilot.map((item, i) => (
