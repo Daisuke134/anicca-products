@@ -30,3 +30,9 @@ Free download and optional subscriptions are separate. The annual plans have no 
 ## Open aggregate exports
 
 Before production upload, the ontology export contains counts by object type, relation counts between types and grouped platform statistics by category and connection state. The company score export contains only the timestamp and overall diagnostic score. Reject unexpected identifiers, individual records or invalid totals before upload.
+
+## River game
+
+The immutable marketing package owns #let-go on /, /en and /ja. The landing site serves /home/let-go.jpg, the original six-second frame from Anicca's own YouTube walkthrough jMWFWtwOz5s. The cue and payoff are visible together, following the same gameplay capture and the input-first demo at https://x.com/Linus_K_AI/status/2134047048433365369. No confirmed conversion benchmark. Verify the game link, image and voluntary comparison in both languages after the release. Neither visits nor video views measure relief.
+
+The Japanese /let-go/ guide illustrates how the comparison works with fictional group averages only. It accepts no personal ratings. Positive, zero and negative examples must show the play group's reduction minus the wait group's reduction, without suggesting proven benefit. Link back to the playable game and explain the missing real-world follow-up.
