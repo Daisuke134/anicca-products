@@ -22,3 +22,30 @@ test('public graph preserves counts and excludes individual details', () => {
     assert.throws(() => checkGraph(copy));
   }
 });
+
+test('a named graph can only reuse a checked public aggregate with its original time', async () => {
+  const {stageGraph} = await import('./check-aggregate-exports.mjs');
+  const prior = {
+    updated_at:'2025-01-01 09:00 JST',updated_at_iso:'2025-01-01T00:00:00Z',
+    totals:{objects:1,links:0,objects_by_type:{Agent:1},links_by_type:{},
+      observations_by_freshness:{},integrity_errors:0,dangling_links:0,
+      fully_connected_surfaces:null,denominator_surfaces:null},
+    nodes:[{id:'hub:Agent',type:'Agent',name:'Agent ×1',status:'hub',count:1}],
+    edges:[],platforms:[]
+  };
+  const legacy = {...prior,ontology_built_at:'2025-01-01T09:00+09:00',
+    source:'anicca-ops team/ontology/latest.json (build_ontology.py)',refresh:'hourly',note:'PRIVATE',
+    nodes:[{id:'agent:PRIVATE',type:'Agent',name:'PRIVATE',detail:'PRIVATE',status:'stale'}]};
+  const noRead = () => {throw Error('no prior available')};
+  assert.equal(await stageGraph(prior,noRead),prior);
+  assert.deepEqual(await stageGraph(legacy,async () => structuredClone(prior)),prior);
+  await assert.rejects(stageGraph(legacy,noRead),/no prior/);
+  for (const bad of [legacy,{...prior,note:'PRIVATE'},{...prior,edges:[{from:'PRIVATE'}]},
+      {...prior,updated_at:'2999-01-01 09:00 JST',updated_at_iso:'2999-01-01T00:00:00Z'}]) {
+    await assert.rejects(stageGraph(legacy,async () => bad));
+  }
+  for (const bad of [{...prior,note:'PRIVATE'}, {...legacy,extra:true},
+      {...legacy,source:'other'}, {...legacy,nodes:prior.nodes}]) {
+    await assert.rejects(stageGraph(bad,async () => prior));
+  }
+});
