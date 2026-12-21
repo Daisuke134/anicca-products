@@ -28,3 +28,19 @@ test('the diagnostic email opens with exactly the three inquiry fields', () => {
     'One question you want to test:', 'Work contact:', 'Target channel:',
   ]);
 });
+
+test('the live test is an optional diagnostic quote with the same three fields', () => {
+  const diagnostic = new URL(page.match(/const DIAGNOSTIC_MAILTO =\s*'([^']+)'/)?.[1]);
+  const live = page.match(/const INTERVENTION_MAILTO =\s*'([^']+)'/)?.[1];
+  assert.ok(live, 'missing live-test quote link');
+  const inquiry = new URL(live);
+  assert.equal(inquiry.protocol, 'mailto:');
+  assert.equal(inquiry.pathname, diagnostic.pathname);
+  assert.equal(inquiry.searchParams.get('subject'), 'Paid Intervention Inquiry');
+  assert.equal(inquiry.searchParams.get('body'), diagnostic.searchParams.get('body'));
+  assert.match(page, /href=\{INTERVENTION_MAILTO\}[^>]*>\s*Quote with optional live test/);
+});
+
+test('the separate model comparison links to the existing ManagerBench quote section', () => {
+  assert.match(page, /href="\/managerbench#compare"[^>]*>\s*Request a comparison quote/);
+});
