@@ -53,10 +53,9 @@ test('shows recorded team activity without treating unobserved work as zero comp
   vm.runInNewContext(code, { document, fetch: async () => ({ ok: true, json: async () => data }), Date, URLSearchParams });
   await new Promise(resolve => setImmediate(resolve));
   assert.match(html, /id="team-activity"/);
-  const rendered = elements.get('team-activity').innerHTML;
-  assert.match(rendered, /Muse/);
-  assert.match(rendered, /Dashboard/);
-  assert.match(rendered, /No new action observed/);
+  const rendered = elements.get('team-activity')?.innerHTML || '';
+  assert.doesNotMatch(rendered, /Muse|Dashboard|Dots/);
+
   assert.doesNotMatch(rendered, /0 tasks completed/);
 });
 
@@ -571,7 +570,7 @@ test('refreshes all four Open feeds in place every fifteen minutes', async () =>
   assert.equal(reloads, 0, 'refreshing feed data does not reload the page and re-emit pageview telemetry');
 });
 
-test('reveals team activity after a later snapshot adds activity rows', async () => {
+test('omits private rows even after refreshing', async () => {
   const currentData = structuredClone(data);
   currentData.by_agent = [];
   const elements = new Map();
@@ -593,11 +592,11 @@ test('reveals team activity after a later snapshot adds activity rows', async ()
     setInterval: (handler, milliseconds) => { intervals.push({ handler, milliseconds }); return intervals.length; },
   });
   await new Promise(resolve => setImmediate(resolve));
-  assert.equal(elements.get('card-team').style.display, 'none');
+  assert.notEqual(elements.get('card-team').style.display, 'none');
   currentData.by_agent = [{ agent: 'New agent', surfaces: 'New work', status: 'Verified result' }];
   await intervals.find(interval => interval.milliseconds === 15 * 60 * 1000).handler();
-  assert.equal(elements.get('card-team').style.display, '');
-  assert.match(elements.get('team-activity').innerHTML, /New agent/);
+  assert.notEqual(elements.get('card-team').style.display, 'none');
+  assert.doesNotMatch(elements.get('team-activity')?.innerHTML || '', /New agent/);
 });
 
 test('shows the portfolio section as unavailable when its snapshot fetch fails', async () => {

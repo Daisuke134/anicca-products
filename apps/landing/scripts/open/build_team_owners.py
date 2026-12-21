@@ -255,6 +255,8 @@ def main() -> int:
     existing = {}
     if out_json.exists():
         existing = json.loads(out_json.read_text(encoding="utf-8"))
+        if "days" in existing:
+            raise SystemExit("refusing to add private owners to the aggregate board")
     owners = build_owners(team_root, now)
     data = merge_public(existing, owners, built_at)
     out_json.parent.mkdir(parents=True, exist_ok=True)

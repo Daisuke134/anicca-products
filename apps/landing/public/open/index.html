@@ -482,71 +482,29 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 </script>
 <div class="tier" id="token-band"><b>Team activity and usage</b><span id="token-upd">Loading…</span></div>
 <div class="c" id="card-token-survival" style="margin-bottom:12px">
-<h2>Remaining quota by agent <span class="scope">TEAM · USAGE</span></h2>
+<h2>Measurement coverage <span class="scope">TEAM · USAGE</span></h2>
 <div id="token-body" aria-live="polite"><div class="m">Loading…</div></div>
-<p class="zero" style="margin:8px 0 0">Activity records reflect the time of collection. They do not verify uptime or current responsiveness. Remaining quota is shown only when the agent measured it within the last two hours. It is not estimated from plan limits or usage history. The <a href="token-survival.json">source snapshot</a> refreshes every 15 minutes.</p>
+<p class="zero" style="margin:8px 0 0">Activity records reflect the time of collection. They do not verify uptime or current responsiveness. <a href="team/">Daily stage counts and observation time</a> · <a href="token-survival.json">Coverage snapshot</a></p>
 </div>
 <script>
 (function(){
   const body = document.getElementById('token-body');
   const header = document.getElementById('token-upd');
-  const maxAge = 2 * 60 * 60 * 1000;
   let snapshot;
-  function esc(value) {
-    return String(value).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  }
-  // The collector uses ISO timestamps for the snapshot and JST minutes for individual meters.
-  function timestamp(value) {
-    if (typeof value !== 'string') return NaN;
-    const iso = value.replace(/^(\d{4}-\d\d-\d\d) (\d\d:\d\d) JST$/, '$1T$2:00+09:00');
-    return /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?(Z|[+-]\d\d:\d\d)$/.test(iso) ? Date.parse(iso) : NaN;
-  }
-  function jst(at) {
-    return new Date(at + 9 * 60 * 60 * 1000).toISOString().slice(0, 16).replace('T', ' ') + ' JST';
-  }
-  function fresh(at, now) {
-    return at <= now && now - at <= maxAge;
-  }
   function render() {
-    const d = snapshot;
-    const now = Date.now();
-    const updated = timestamp(d?.updated_at_iso);
-    const agents = d?.agents;
-    if (!Number.isFinite(updated) || !Array.isArray(agents) || !agents.length ||
-        agents.some(a => !a || typeof a.agent !== 'string' || !a.agent.trim())) {
-      header.textContent = 'Snapshot unavailable';
-      body.textContent = 'Activity is unknown. Remaining quota is unmeasured.';
+    const at = Date.parse(snapshot?.updated_at_iso);
+    const age = Date.now()-at;
+    const total = snapshot?.agents_total;
+    const measured = snapshot?.hp_measured_count;
+    const records = snapshot?.activity_count;
+    if (!Number.isFinite(age) || age<0 || !Number.isSafeInteger(total) || total<=0 ||
+        ![measured,records].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=total)) {
+      header.textContent='Unknown';
+      body.textContent='Coverage unavailable';
       return;
     }
-    const status = d?.status;
-    const stale = status === 'STALE' || !fresh(updated, now);
-    if (status !== 'RUNNING' && status !== 'STALE') {
-      header.textContent = 'Snapshot unavailable';
-      body.textContent = 'Activity is unknown. Remaining quota is unmeasured.';
-      return;
-    }
-    let measured = 0, active = 0;
-    const rows = agents.map(a => {
-      const pct = a.remaining_pct;
-      const at = timestamp(a.hp_measured_at_iso ?? a.hp_measured_at);
-      const quotaOK = a.quota_state == null || ['measured', 'low', 'exhausted'].includes(a.quota_state);
-      const reportedAgeOK = a.hp_age_hours == null ||
-        (Number.isFinite(a.hp_age_hours) && a.hp_age_hours >= 0 && a.hp_age_hours <= 2);
-      const valid = a.hp_state === 'measured' && Number.isFinite(pct) && pct >= 0 && pct <= 100 &&
-        quotaOK && reportedAgeOK && fresh(at, now) && at <= updated && (a.reset_at == null || timestamp(a.reset_at) > now);
-      if (valid) measured++;
-      if (a.state === 'alive') active++;
-      const activity = a.state === 'alive' ? 'Recorded' : a.state === 'stale' ? 'Stale record' :
-        a.state === 'dead_or_silent' ? 'No recent record' : 'Unknown';
-      const remaining = valid ? pct + '%' + (pct === 0 ? ' (exhausted)' : '') : 'Unmeasured';
-      return '<tr><td>' + esc(a.agent) + '</td><td>' + activity + '</td><td>' + remaining +
-        '</td><td>' + (valid ? jst(at) : '—') + '</td></tr>';
-    }).join('');
-    header.textContent = (stale ? 'STALE · last updated ' : 'Collected ') + jst(updated);
-    body.innerHTML = (stale ? '<p><b class="status-red">STALE</b> — last updated ' + jst(updated) + '; this snapshot is not updating.</p>' : '') +
-      '<p>Activity recorded: ' + active + '/' + agents.length + ' · Quota measured: ' + measured + '/' + agents.length +
-      '</p><div style="overflow-x:auto"><table><thead><tr><th>Agent</th><th>Activity record</th><th>Remaining quota</th><th>Measured at</th></tr></thead><tbody>' +
-      rows + '</tbody></table></div>';
+    header.textContent=(age>7200000?'STALE · ':'')+'Collected '+new Date(at+32400000).toISOString().slice(0,16).replace('T',' ')+' JST';
+    body.textContent='Activity recorded within two hours of collection: '+records+'/'+total+' · Quota measured: '+measured+'/'+total;
   }
   async function load() {
     try {
@@ -623,7 +581,7 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 <div id="twin-loop-body" aria-live="polite"><div class="m">Loading…</div></div>
 <p class="zero" style="margin:8px 0 0">Counts only; no raw text, DID or handle stored. Silence gate ON: no reply to anyone who has not opted in; crisis language is never a reply target. Post-hoc Brier is labelled post-hoc — only predictions locked before execution count as complete pairs. Sources: intervention-loop.json (hourly Jetstream sample) + twin-dashboard.json (anicca-ops team/metrics, collect_twin_metrics.py). Page re-reads every 15 minutes.</p></div>
 <div class="tier t2"><b>TIER 2 · DRILL-DOWN</b><span>Grouped by platform / business — one granularity per group</span></div>
-<div class="idxgrid" id="drill-index"><a class="idx" href="platforms/"><div class="t">Platforms &amp; products</div><div class="s">Revenue by platform &amp; product · costs detail</div><div class="n" id="idx-stat-platforms">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="capafy/"><div class="t">Capafy</div><div class="s">Marketplace funnel &amp; sales</div><div class="n" id="idx-stat-capafy">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="apps/"><div class="t">Apps</div><div class="s">App Store + RevenueCat, per app</div><div class="n" id="idx-stat-apps">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="social/"><div class="t">Social &amp; distribution</div><div class="s">Post metrics · accounts · self vs winner</div><div class="n" id="idx-stat-social">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="rankings/"><div class="t">Search &amp; rankings</div><div class="s">SEO · ASO · GEO</div><div class="n" id="idx-stat-rankings">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="payments/"><div class="t">Payments · Stripe</div><div class="s">Account metrics</div><div class="n" id="idx-stat-payments">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="client-work/"><div class="t">Client work listings</div><div class="s">Every listing per platform · views · sales · changes</div><div class="n" id="idx-stat-client-work">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="oogiri/"><div class="t">Oogiri evaluation</div><div class="s">Per-post votes, rank and iteration · measured only</div><div class="n" id="idx-stat-oogiri">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="team/"><div class="t">Team &amp; operations</div><div class="s">Agents · loops · targets · usage</div><div class="n" id="idx-stat-team">Detail dashboard</div><div class="go">Open →</div></a></div>
+<div class="idxgrid" id="drill-index"><a class="idx" href="platforms/"><div class="t">Platforms &amp; products</div><div class="s">Revenue by platform &amp; product · costs detail</div><div class="n" id="idx-stat-platforms">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="capafy/"><div class="t">Capafy</div><div class="s">Marketplace funnel &amp; sales</div><div class="n" id="idx-stat-capafy">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="apps/"><div class="t">Apps</div><div class="s">App Store + RevenueCat, per app</div><div class="n" id="idx-stat-apps">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="social/"><div class="t">Social &amp; distribution</div><div class="s">Post metrics · accounts · self vs winner</div><div class="n" id="idx-stat-social">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="rankings/"><div class="t">Search &amp; rankings</div><div class="s">SEO · ASO · GEO</div><div class="n" id="idx-stat-rankings">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="payments/"><div class="t">Payments · Stripe</div><div class="s">Account metrics</div><div class="n" id="idx-stat-payments">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="client-work/"><div class="t">Client work listings</div><div class="s">Every listing per platform · views · sales · changes</div><div class="n" id="idx-stat-client-work">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="oogiri/"><div class="t">Oogiri evaluation</div><div class="s">Per-post votes, rank and iteration · measured only</div><div class="n" id="idx-stat-oogiri">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="team/"><div class="t">Team &amp; operations</div><div class="s">Daily records by stage</div><div class="n" id="idx-stat-team">Detail dashboard</div><div class="go">Open →</div></a></div>
 <div class="c" id="card-aso-daily" style="display:none;margin-top:26px"><h2>ASO keyword ranks, daily <span class="scope">SEARCH · ASO DAILY</span></h2><div class="m" id="aso-daily-meta"></div><div style="overflow-x:auto"><table id="aso-daily"></table></div></div>
 <section class="grpwrap" id="grp-platforms">
 <div class="grp">Platforms &amp; products <small>revenue by source</small></div>
@@ -671,7 +629,7 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 </section>
 <section class="grpwrap" id="grp-team">
 <div class="grp">Team &amp; operations <small>agents · loops · targets</small></div>
-<div class="c" id="card-team"><h2>Team activity <span class="scope ">TEAM</span></h2><table id="team-activity"></table></div>
+<div class="c" id="card-team"><h2>Team activity <span class="scope ">TEAM</span></h2><p id="team-activity"><a href="team/">Compare daily stage counts</a> · User reach and benefit unknown</p></div>
 <div class="c" id="card-silent-failures" style="margin-top:12px"><h2>Silent failures / TODO <span class="scope ">TEAM · OPS</span></h2><div class="m">Public snapshot signals and unverified work; not live incident verification. Missing coverage is unknown, not zero.</div><div id="silent-failures" aria-live="polite">Loading…</div><h2>Shared targets</h2><div id="public-work" aria-live="polite">Loading…</div><h2>Task claims</h2><div class="m">Public snapshot not application permission. Claim via claim_board.py only; lease tokens never appear here. Snapshot refresh follows the same 15-minute JSON reload.</div><div id="claims-snapshot" aria-live="polite">Loading…</div></div>
 <div class="c" id="card-usage-snapshot" style="margin-top:12px"><h2>Grok Bot / plan usage snapshot <span class="scope ">TEAM · USAGE</span></h2><div class="m">Measured CheckSubscriptionUsage shares on the existing public /open board. Named bot shares are the same Grok Bot plan (not separate external/CLI cost meters). Page re-reads JSON every 15 minutes; not live token telemetry. Raw tokens stay UNAVAILABLE on this path.</div><div id="usage-snapshot" aria-live="polite">Loading…</div></div>
 <div class="c" id="card-life" style="margin-top:12px"><h2>Agent life (tokens / usage) <span class="scope ">TEAM · USAGE</span></h2><div class="m">Remaining life per agent / service, from primary-source measurements only. Unmeasured items are labelled unmeasured; nothing is estimated. Snapshot JSON; page re-reads every 15 minutes.</div><div id="life" aria-live="polite">Loading…</div></div>
@@ -1013,7 +971,6 @@ const loadData=()=>fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{
  }
 
  const tr=(s,n)=>esc(s==null?'':(String(s).length>n?String(s).slice(0,n)+'…':String(s)));
- if(Array.isArray(d.by_agent)&&d.by_agent.length){$('team-activity').innerHTML='<tr><th>Agent</th><th>Work</th><th>Latest observed result</th></tr>'+d.by_agent.map(a=>`<tr><td><b>${esc(a.agent)}</b></td><td>${esc(a.surfaces)}</td><td>${esc(a.status)}</td></tr>`).join('')}else{$('card-team').style.display='none'}
  const st=$('status');if(d.coverage_status_1line){st.textContent=d.coverage_status_1line}else{st.style.display='none'}
  if(d.apps_breakdown&&d.apps_breakdown.length){const md=a=>{const pm=(a.period||'').match(/\d{4}-\d{2}-\d{2}/g);if(pm)return pm[pm.length-1];const nm=(a.note||'').match(/\d{4}-\d{2}-\d{2}/g);return nm?nm[nm.length-1]:'';};$('apps').innerHTML='<tr><th>App</th><th class="r">This month</th><th class="r">All-time gross</th><th>Latest measured</th></tr>'+d.apps_breakdown.map(a=>{const dt=md(a);return `<tr><td><b>${esc(a.app)}</b></td><td class="r">${U(a.this_month_usd)}</td><td class="r">${U(a.all_time_gross_usd)}</td><td class="m" style="font-size:11px">${tr(a.note,180)}${dt?`<div class="m" style="font-size:10px">Last measured ${esc(dt)}</div>`:''}</td></tr>`}).join('')}else{$('card-apps').style.display='none'}
  const A=d.app_store_analytics;
@@ -1371,7 +1328,6 @@ function dataCharts(d){
  if(rk.seo||rk.geo)setIdx("idx-stat-rankings","SEO in top "+((rk.seo||{}).anicca_in_top||"\u2014")+"/"+((rk.seo||{}).queries_total||7)+" \u00b7 GEO recommended "+((rk.geo||{}).recommended||0)+"/"+((rk.geo||{}).recommended_of||8));
  var stripe=plats.filter(function(p){return /^Stripe/.test(p.platform||"")})[0];
  if(stripe)setIdx("idx-stat-payments","Stripe all-time "+(money(stripe.all_time)||"")+" \u00b7 "+(((d.summary||{}).mrr_split||{}).stripe_active_subscriptions||0)+" active subs");
- if(Array.isArray(d.by_agent))setIdx("idx-stat-team",d.by_agent.length+" agents reporting");
 }
 
 /* ---------- Capafy chart + index stat ---------- */

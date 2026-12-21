@@ -12,91 +12,27 @@ const teamJsonPath = path.resolve(here, '../../public/open/team/team.json');
 const teamHtmlPath = path.resolve(here, '../../public/open/team/index.html');
 const builderPath = path.resolve(here, 'build_team_owners.py');
 
-const REQUIRED_GROK = [
-  '参謀', 'Anicca Marketer', 'Fucker', 'dr eggbot', 'Forensic Writing', 'Muse Relay',
-  'Muse（中継 bot）', 'Codex（中継 bot）', 'Dots（中継 bot）', 'Pause', 'Applications', 'Reporter', 'X Operator',
-];
-const REQUIRED_LEGACY = ['Codex CLI (Mac mini)', 'Muse VM', 'Reason Dots'];
-
-test('live owners board keeps 16 owners, 85 distinct loops, and unknown current tasks', () => {
-  const data = JSON.parse(readFileSync(teamJsonPath, 'utf8'));
-  assert.equal(data.owners.length, 16);
-  assert.equal(data.loops.length, 85);
-  assert.equal(new Set(data.loops.map(row => row.loop)).size, 85);
-  assert.ok(data.loops.every(row => row.loop && row.owner && row.schedule && Array.isArray(row.times)));
-  const names = data.owners.map(owner => owner.owner);
-  assert.ok(names.includes('X Operator'));
-  assert.equal(names.filter(name => name === 'X Operator').length, 1);
-  assert.equal(data.owners.at(-1).owner, 'Reason Dots');
-  for (const owner of data.owners) {
-    assert.equal(owner.current_task.text, 'unknown');
-    assert.equal(owner.cadence.kind, 'schedule');
-  }
-});
-
-test('team.json lists every known Grok bot and legacy Codex/Muse/Dots contacts', () => {
-  const data = JSON.parse(readFileSync(teamJsonPath, 'utf8'));
-  assert.ok(Array.isArray(data.owners), 'owners array present');
-  const names = data.owners.map(o => o.owner);
-  for (const name of REQUIRED_GROK) assert.ok(names.includes(name), `missing grok bot ${name}`);
-  for (const name of REQUIRED_LEGACY) assert.ok(names.includes(name), `missing legacy ${name}`);
-});
-
-test('current tasks stay unknown; cadence is schedule; outcomes are labeled', () => {
-  const data = JSON.parse(readFileSync(teamJsonPath, 'utf8'));
-  for (const owner of data.owners) {
-    assert.equal(owner.current_task.kind, 'unknown');
-    assert.equal(owner.current_task.text, 'unknown');
-    assert.equal(owner.cadence.kind, 'schedule');
-    assert.ok(owner.task?.kind === 'assigned_lane');
-    assert.ok(['observed', 'unknown'].includes(owner.latest_outcome.kind));
-    assert.ok(owner.latest_outcome.freshness);
-  }
-  for (const name of REQUIRED_LEGACY) {
-    const row = data.owners.find(o => o.owner === name);
-    assert.equal(row.kind, 'legacy_contact');
-    assert.equal(row.current_task.text, 'unknown');
-  }
-  for (const name of ['Muse（中継 bot）', 'Codex（中継 bot）', 'Dots（中継 bot）']) {
-    const row = data.owners.find(o => o.owner === name);
-    assert.equal(row.kind, 'legacy_standin');
-    assert.equal(row.current_task.text, 'unknown');
-  }
-});
-
-test('team page distinguishes schedule from observed work and renders owners', async () => {
-  const html = readFileSync(teamHtmlPath, 'utf8');
-  const data = JSON.parse(readFileSync(teamJsonPath, 'utf8'));
-  assert.match(html, /cadence = schedule/);
-  assert.match(html, /outcome = observed/);
-  assert.match(html, /current task = unknown unless live/);
-  assert.match(html, /id=owners/);
-  assert.match(html, /Legacy board cards \(not live current-task claims\)/);
-
-  const elements = new Map();
-  const document = {
-    getElementById(id) {
-      if (!elements.has(id)) elements.set(id, { innerHTML: '', textContent: '' });
-      return elements.get(id);
-    },
+test('only aggregate stage counts and observation dates are public', async () => {
+  const data = JSON.parse(readFileSync(teamJsonPath));
+  assert.deepEqual(Object.keys(data).sort(), ['built_at', 'days']);
+  const code = readFileSync(teamHtmlPath, 'utf8').split('<script>')[1].split('</script>')[0];
+  const show = async (stamp, ok=true) => {
+    const nodes = {};
+    vm.runInNewContext(code, {
+      document:{getElementById:id=>nodes[id] ||= {}},
+      Date:class extends Date {static now(){return Date.parse('2025-01-01T10:00:00+09:00')}},
+      fetch:async()=>({ok,json:async()=>({built_at:stamp,owners:['PRIVATE'],days:{'2025-01-01':{verified:3,PRIVATE:1}}})}),
+      setTimeout:()=>{}
+    });
+    await new Promise(resolve=>setImmediate(resolve));
+    const result = JSON.stringify(nodes);
+    assert.doesNotMatch(result,/PRIVATE|RUNNING|undefined/);
+    return result;
   };
-  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
-    .map(match => match[1]).filter(source => source.includes('d.owners'));
-  assert.equal(scripts.length, 1, 'expected one team owners renderer');
-  const [code] = scripts;
-  vm.runInNewContext(code, {
-    document,
-    fetch: async () => ({ ok: true, json: async () => data }),
-  });
-  await new Promise(r => setImmediate(r));
-  const rendered = elements.get('owners').innerHTML;
-  assert.match(rendered, /参謀/);
-  assert.match(rendered, /Codex CLI \(Mac mini\)/);
-  assert.match(rendered, /Muse VM/);
-  assert.match(rendered, /Reason Dots/);
-  assert.match(rendered, /schedule/);
-  assert.match(rendered, /unknown/);
-  assert.doesNotMatch(rendered, /invented/);
+  assert.match(await show('2025-01-01 07:59 JST'), /STALE/);
+  assert.match(await show('2025-01-01 10:01 JST'), /Unknown/);
+  assert.match(await show(null,false), /Unknown/);
+  assert.match(await show('2025-01-01 09:01 JST'), /3/);
 });
 
 test('builder keeps unrelated loops/accounts and refuses invented current tasks', t => {

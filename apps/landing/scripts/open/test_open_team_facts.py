@@ -133,3 +133,18 @@ class OpenTeamFactsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_private_writers_cannot_replace_aggregate(tmp_path):
+    import subprocess, sys
+    import pytest
+    from pathlib import Path
+    dest = tmp_path / 'team' / 'team.json'
+    dest.parent.mkdir()
+    snapshot = '{"built_at":"2025-01-01 00:00 JST","days":{}}'
+    dest.write_text(snapshot)
+    with pytest.raises(SystemExit):
+        TF.write_team_json(str(tmp_path))
+    owner_script = Path(__file__).with_name('build_team_owners.py')
+    assert subprocess.run([sys.executable, owner_script, tmp_path, dest]).returncode != 0
+    assert dest.read_text() == snapshot
