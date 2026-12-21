@@ -1,0 +1,81 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+
+const types = new Set('Company Product Platform Channel Agent Being Tool Modality RevenueStream Stimulus Response MetricObservation Blocker'.split(' '));
+const relations = new Set('OWNS BLOCKED_BY MEASURED_BY DISTRIBUTES_ON OPERATED_BY MONETIZES_VIA USES_MODALITY TARGETS DELIVERS_VIA AUTHORED_BY ELICITED OBSERVED_ON'.split(' '));
+const kinds = new Set('marketplace social analytics messaging publishing payments hosting email chain app_store scheduler'.split(' '));
+const states = new Set(['live','browser_only','not_applicable','disconnected']);
+const keys = (data, list) => assert.deepEqual(Object.keys(data).sort(), list.split(' ').sort());
+const count = n => assert(Number.isSafeInteger(n) && n >= 0);
+function date(value) {
+  assert(typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?(Z|[+-]\d\d:\d\d)$/.test(value));
+  assert(Number.isFinite(Date.parse(value)));
+}
+
+export function checkScore(data) {
+  keys(data, 'generated_at overall');
+  date(data.generated_at);
+  assert(Number.isFinite(data.overall) && data.overall >= 0 && data.overall <= 100);
+}
+
+export function checkGraph(data) {
+  keys(data, 'updated_at updated_at_iso totals nodes edges platforms');
+  date(data.updated_at_iso);
+  const jst = new Date(Date.parse(data.updated_at_iso) + 32400000).toISOString();
+  assert(data.updated_at === jst.slice(0,16).replace('T',' ') + ' JST');
+  const totals = data.totals;
+  keys(totals, 'objects links objects_by_type links_by_type observations_by_freshness integrity_errors dangling_links fully_connected_surfaces denominator_surfaces');
+  for (const k of ['integrity_errors','dangling_links','fully_connected_surfaces','denominator_surfaces']) {
+    if (totals[k] !== null) count(totals[k]);
+  }
+  if (totals.fully_connected_surfaces !== null)
+    assert(totals.denominator_surfaces > 0 && totals.fully_connected_surfaces <= totals.denominator_surfaces);
+  const byType = {}, byRelation = {}, ids = new Set();
+  let objects = 0, links = 0;
+  for (const node of data.nodes) {
+    keys(node,'id type name status count');
+    assert(types.has(node.type) && node.id === 'hub:' + node.type && !ids.has(node.id));
+    count(node.count);
+    assert(node.status === 'hub' && node.name === node.type + ' ×' + node.count);
+    ids.add(node.id);
+    byType[node.type] = node.count;
+    objects += node.count;
+  }
+  for (const edge of data.edges) {
+    keys(edge,'from to type count');
+    assert(ids.has(edge.from) && ids.has(edge.to) && relations.has(edge.type));
+    count(edge.count);
+    byRelation[edge.type] = (byRelation[edge.type] ?? 0) + edge.count;
+    links += edge.count;
+  }
+  assert(objects === totals.objects && links === totals.links);
+  assert.deepEqual(byType, totals.objects_by_type);
+  assert.deepEqual(byRelation, totals.links_by_type);
+  let observations = 0;
+  for (const [k,n] of Object.entries(totals.observations_by_freshness)) {
+    assert(['fresh','stale','disconnected','unknown'].includes(k));
+    count(n);
+    observations += n;
+  }
+  assert(observations === (byType.MetricObservation ?? 0));
+  let platforms = 0;
+  for (const row of data.platforms) {
+    keys(row,'name kind connection_status platforms channels observations fresh stale disconnected unknown fresh_rate');
+    assert(kinds.has(row.kind) && states.has(row.connection_status));
+    for (const key of ['platforms','channels','observations','fresh','stale','disconnected','unknown']) count(row[key]);
+    assert(row.name === row.kind + ' ×' + row.platforms);
+    assert(row.observations === row.fresh + row.stale + row.disconnected + row.unknown);
+    assert(row.observations ? Number.isFinite(row.fresh_rate) && Math.abs(row.fresh_rate - row.fresh / row.observations) <= 0.000501
+                            : row.fresh_rate === null);
+    platforms += row.platforms;
+  }
+  assert(platforms === (byType.Platform ?? 0));
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const read = name => JSON.parse(readFileSync(join(process.argv[2],name),'utf8'));
+  checkScore(read('company-score.json'));
+  checkGraph(read('ontology-graph.json'));
+}

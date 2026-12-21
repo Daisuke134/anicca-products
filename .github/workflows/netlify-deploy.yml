@@ -286,6 +286,8 @@ jobs:
         run: |
           node --test scripts/research-parity.test.mjs
           node scripts/research-parity.mjs
+          node --test scripts/check-aggregate-exports.test.mjs
+          node scripts/check-aggregate-exports.mjs out/open
 
       - name: Test publication ownership
         run: python3 -B -m unittest discover -s .github/scripts -p test_publish.py
