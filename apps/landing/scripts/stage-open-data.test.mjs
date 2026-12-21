@@ -211,6 +211,51 @@ test('separate feeds publish counts without private notes or per-account rows', 
   for(const name of ['intervention-loop','twin-dashboard']) assert.equal(read(name).predictions.registry_open,0);
 });
 
+test('legacy intervention snapshots retain only dated public measurements', async () => {
+  const {publicDashboard}=await import('./stage-open-data.mjs');
+  const stage = input => publicDashboard('intervention-loop.json', input);
+  const updated_at_iso='2025-01-02T03:04:05.123456+09:00';
+  const sample = {window_seconds:62,messages_seen:120,posts_seen:50,en_posts_seen:20,
+    distress_signals:0,signals_per_min:0};
+  const result = stage({updated_at_iso, status:'RUNNING', status_reason:'PRIVATE', method:'PRIVATE',
+    refresh:'PRIVATE', extra:'PRIVATE', channel_view:{bluesky:{owner:'PRIVATE'}},
+    daemon:{state:'RUNNING',last_heartbeat:'PRIVATE'},
+    interventions:{replies_sent:0,real_outcomes_measured:3,shadow_events_note:'PRIVATE'},
+    predictions:{registry_open:0,registry_resolved_recent:4,source:'PRIVATE'},
+    jetstream_sample:{...sample,by_class:{PRIVATE:1},crisis_flagged:1,dukkha_weight_sum:1,dukkha_per_min:1}});
+  assert.deepEqual(result.jetstream_sample,sample);
+  assert.equal(result.updated_at_iso,updated_at_iso);
+  assert.equal(result.updated_at,'2025-01-02 03:04 JST');
+  assert.equal(result.status,'SAMPLED');
+  assert.equal(result.daemon.state,'UNKNOWN');
+  assert.equal(result.interventions.replies_sent,null);
+  assert.equal(result.interventions.real_outcomes_measured,null);
+  assert.equal(result.predictions.registry_open,0);
+  assert.equal(result.predictions.registry_resolved_recent,null);
+  assert.equal(result.predictions.sim_gate_preregistrations,null);
+  assert.doesNotMatch(JSON.stringify(result),/PRIVATE/);
+  assert.deepEqual(stage(result),result);
+  for (const updated_at_iso of [undefined,'PRIVATE','2025-02-29T00:10:00Z','2999-01-01T00:00:00Z']) {
+    const unknown=stage({updated_at_iso,updated_at:'PRIVATE',jetstream_sample:{
+      window_seconds:0,messages_seen:-1,posts_seen:0,en_posts_seen:0.5,
+      distress_signals:'2',signals_per_min:Infinity}});
+    assert.equal(unknown.status,'UNKNOWN');
+    assert.deepEqual(unknown.jetstream_sample,{window_seconds:null,messages_seen:null,posts_seen:0,
+      en_posts_seen:null,distress_signals:null,signals_per_min:null});
+    assert.doesNotMatch(JSON.stringify(unknown),/PRIVATE/);
+  }
+});
+
+test('usage coverage rejects nested details in otherwise allowed fields', async () => {
+  const {publicDashboard}=await import('./stage-open-data.mjs');
+  const stage = input => publicDashboard('token-survival.json',input);
+  const source={updated_at_iso:'2025-01-02T03:04:05+09:00',agents_total:13,activity_count:6,hp_measured_count:0};
+  assert.deepEqual(stage(source),source);
+  assert.deepEqual(stage({...source,activity_count:{name:'PRIVATE'}}),{...source,activity_count:null});
+  assert.deepEqual(stage({...source,hp_measured_count:14}),{...source,hp_measured_count:null});
+  assert.doesNotMatch(JSON.stringify(stage({updated_at_iso:'PRIVATE',agents_total:['PRIVATE']})),/PRIVATE/);
+});
+
 test('simulation audit exposes only named counts and observation time', async t => {
   const {projectPublicFiles}=await import('./stage-open-data.mjs');
   const {outputDir}=fixture(t);
