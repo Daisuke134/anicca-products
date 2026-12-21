@@ -7,6 +7,7 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#faf9f4;color:#203932;font:17px/1.85 system-ui,sans-serif}main,nav,footer{width:min(92%,880px);margin:auto}nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{padding:24px 0;font-size:14px}nav strong{letter-spacing:.2em}a{color:#195846;text-underline-offset:.25em}header{background:#182e2c;color:white;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1fr 42%}header div{padding:clamp(24px,5vw,50px)}header img{width:100%;height:100%;object-fit:cover;min-height:0;max-height:580px}h1,h2{font:500 clamp(28px,4vw,42px)/1.5 "Hiragino Mincho ProN","Yu Mincho",serif;margin:.45em 0;letter-spacing:-.04em}h1{font-size:clamp(34px,5vw,52px)}small{font-size:14px}header small{color:#f1c298}.cta{display:inline-block;background:#ffdfbe;color:#132821;padding:12px 22px;border-radius:50px;text-decoration:none;font-weight:650}section{padding:44px 0;border-bottom:1px solid #ced9cf}section>small{letter-spacing:.15em;color:#47645c}.flow{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:10px;margin:24px 0}.flow>*{background:#e6efe9;padding:15px 7px;border-radius:12px}.flow strong{grid-column:1/-1;background:#24473c;color:white}.flow span{font-weight:600}.flow small{display:block;font-weight:400}.lab{background:#fff;border:1px solid #d6dfd7;padding:clamp(17px,4vw,36px);border-radius:20px}.lab p{margin:.5em 0}label{display:block;margin:20px 0}select{font:inherit;color:inherit;border:1px solid #9dbbb0;border-radius:8px;padding:7px 12px;background:white}output{display:block;padding:18px;background:#f8e9d8;border-radius:12px}output b{font-size:38px;line-height:1.3;font-variant-numeric:tabular-nums;display:block}ol{padding-left:1.45em}li{margin:12px 0}li::marker{color:#96603e;font-weight:600}
 @media(max-width:660px){header{display:flex;flex-direction:column-reverse}header img{height:235px;object-position:50% 46%}section{padding:32px 0}body{font-size:16px}.flow small{font-size:13px}.line{gap:6px}}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:20px 0}.stats div{padding:16px;border:1px solid #ced9cf;border-radius:15px;background:white}.stats dt{font-size:14px}.stats dd{margin:0;font-size:clamp(23px,4vw,34px);font-weight:600}.bars div{display:grid;grid-template-columns:5em 1fr 3em;gap:6px;align-items:center;font-size:16px;margin:10px 0}.bars i{display:block;background:#e4e7df;border-radius:5px;overflow:hidden}.bars i:before{content:"";display:block;background:#377968;height:14px;width:var(--pct)}.bars b{text-align:right}
 </style></head><body>
 <nav><a href="/ja#let-go"><strong>ANICCA</strong></a><a href="#compare">比較を試す ↓</a></nav>
 <main><header><div><small>THE WORLD YOU CANNOT KEEP</small><h1>指を離した、<br>そのあとに。</h1>
@@ -25,17 +26,28 @@
 <span>前後の変化<small>遊んだ側</small></span><span>前後の変化<small>待った側</small></span>
 <strong>両グループの平均変化を比較</strong></div>
 <p>振り分けは無作為です。待った人もそのあとで遊べます。未回答は改善に含めず、悪化した回答も分けて数えます。直後の自己評価で、診断や長期的な効果は判定できません。</p></section>
-<section id="compare"><small>03　計算例</small><h2>ゲームでどれだけ余分に軽くなった？</h2>
+<section id="observed"><small>03　初回の集計記録</small>
+<h2>いま分かっていること</h2>
+<p><time datetime="2026-12-21T11:44:00+09:00">2026年12月21日 11時44分（日本時間）</time>に確認した記録です。自動更新はありません。</p>
+<dl class="stats"><div><dt>総プレイヤー数</dt><dd>未計測</dd></div><div><dt>改善幅の差</dt><dd>算出不可</dd></div><div><dt>遊ぶ群の前後回答</dt><dd>0 組</dd></div><div><dt>待つ群の前後回答</dt><dd>0 組</dd></div></dl>
+<p>任意評価に残っていた記録は0件です。普通に遊んだ人は数えていないので、何人遊んだか、何人が楽になったかは分かりません。</p>
+</section>
+<section id="compare"><small>04　計算例</small><h2>ゲームでどれだけ余分に軽くなった？</h2>
 <div class="lab"><b>架空の例です。実測結果ではありません。</b><p>両グループの開始時の苦しさを平均3点とします。下で終了時の平均を変えてみてください。0は苦しさがなく、4が最も苦しい状態です。</p>
 <label class="line">すぐ遊ぶ　3 → <select id="play"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option></select></label>
 <label class="line">静かに待つ　3 → <select id="wait"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
 <output aria-live="polite">改善幅の差（点）<b id="gap"></b><span id="explain"></span></output>
 <p><small>（遊ぶ前 − 遊んだ後）−（待つ前 − 待った後）。考えの離れにくさも別に計算します。この例の選択は評価の回答になりません。</small></p></div></section>
-<section><small>04　次に確かめること</small><h2>日常に戻ったときまで。</h2>
+<section><small>05　次に確かめること</small><h2>日常に戻ったときまで。</h2>
 <ol><li>回答がそろった割合と、助けになった・変わらない・つらくなったという声を両方の群で確認する。</li>
 <li>翌日の行動まで変わったかを、本人が望む範囲で確かめる。今の翌日の振り返りは端末内だけに残り、集計されません。</li>
 <li>結果をもとに次の体験を見直し、改めて比較する。ゲームの評価回答をモデルの訓練には使いません。</li></ol>
-<a href="https://www.youtube.com/watch?v=jMWFWtwOz5s">30秒のプレイ動画を見る</a></section></main>
+<a href="https://www.youtube.com/watch?v=jMWFWtwOz5s">30秒のプレイ動画を見る</a></section>
+<section><small>06　世界の調査から</small><h2>昨日、どんな気持ちで過ごした？</h2>
+<p>Gallupが2025年に140の国と地域で調べた、前日の多くの時間に次の感情や痛みを経験した人の割合です。</p>
+<div class="bars"><div>心配<i aria-hidden="true" style="--pct:38%"></i><b>38%</b></div><div>ストレス<i aria-hidden="true" style="--pct:36%"></i><b>36%</b></div><div>体の痛み<i aria-hidden="true" style="--pct:33%"></i><b>33%</b></div><div>悲しみ<i aria-hidden="true" style="--pct:26%"></i><b>26%</b></div><div>怒り<i aria-hidden="true" style="--pct:23%"></i><b>23%</b></div></div>
+<p>複数に当てはまる人もいるため、足し合わせることはできません。この調査からゲームの効果や、すべての生き物の苦しみの総量は求められません。</p>
+<a href="https://www.gallup.com/analytics/349280/gallup-global-emotions-report.aspx">Gallupの調査を読む（英語）</a></section></main>
 <footer><a href="/ja">Anicca ホーム</a><a href="/privacy/ja">プライバシー</a></footer>
 <script id="example">
 const find=id=>document.getElementById(id)
