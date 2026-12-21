@@ -200,41 +200,59 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 .ofl{color:var(--mut);font-size:12px}.ofv{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
 .ofn{font-size:11px;color:var(--faint);line-height:1.45;padding-bottom:3px}
 @media(max-width:600px){:is(#card-rankings,#card-transparency,#card-ontology,#card-token-survival,#card-twin-loop) h2 .scope{display:block;float:none;margin:3px 0 0}}
+.open-overview{padding:clamp(24px,5vw,68px) 0 26px;border-bottom:1px solid var(--ink);max-width:100%}
+.open-eyebrow{margin:0 0 13px;color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.open-overview h1{font-size:clamp(36px,7vw,76px);max-width:16ch;line-height:1.02}
+.open-deck{max-width:54ch;margin:16px 0 22px;color:var(--ink2);font-size:clamp(15px,2vw,18px)}
+.open-route,.open-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.open-route a,.open-links a{display:inline-flex;min-height:44px;align-items:center;color:var(--ink);font-weight:650;text-underline-offset:4px}
+.open-route a:first-child{background:var(--ink);color:var(--bg);padding-inline:16px;border-radius:var(--r)}
+.open-chapter{padding:20px 0;border-bottom:1px solid var(--line);scroll-margin-top:20px}
+.open-chapter h2{font-family:var(--serif);font-size:clamp(23px,3.5vw,34px);line-height:1.15;margin:0 0 8px}
+.open-chapter p,.open-chapter li{max-width:67ch;color:var(--ink2)}
+.open-chapter p{margin:8px 0}
+.open-chapter ul{padding-inline-start:1.25em}
+.open-chapter li+li{margin-top:6px}
+.open-chapter h3{margin:14px 0 3px;font-size:14px}
+#open-technical{margin-top:48px}
 </style><link rel="stylesheet" href="/open/world.css"><link rel="stylesheet" href="/open/signals.css"></head><body><div class="w">
-<h1>Anicca Open Dashboard</h1>
-<section id="team-progress" class="c" lang="en" aria-labelledby="team-progress-title" style="margin:12px 0 20px;padding:15px 0 9px;overflow-wrap:anywhere">
-  <h2 id="team-progress-title">Team work and decisions <span class="scope">TEAM PROGRESS</span></h2>
-  <p style="max-width:72ch;color:var(--ink2);margin:7px 0 14px;line-height:1.55">Updated December 17, 2026 (Japan time). This log separates work we can verify from what we plan to do next.</p>
-  <h3 style="font-size:1em;margin:12px 0 4px;color:var(--ink);font-weight:700">Verified work</h3>
-  <ul style="max-width:74ch;margin:0;padding-inline-start:1.3em;line-height:1.6">
-    <li><strong>December 16, published:</strong> A <a href="https://aniccaai.com/blog/anicca-future-simulation-next-30-days">public guide</a> explains Anicca 1.12.4's 30-day Future Simulation view.</li>
-    <li style="margin-top:6px"><strong>December 17, checked against a separate source:</strong> The <a href="https://apps.apple.com/us/app/anicca-nudges-streaks/id6755129214">U.S. App Store notes</a> list version 1.12.4 and its four-tab view. This check does not verify device behavior or user outcomes.</li>
+<header id="open-overview" class="open-overview">
+  <p class="open-eyebrow">Anicca Open Dashboard</p>
+  <h1>See what we built and what we can prove.</h1>
+  <p class="open-deck">Anicca builds tools that help people let go of fixations. Here you can see what shipped, inspect the evidence, and help us improve it.</p>
+  <nav class="open-route" aria-label="On this dashboard">
+    <a href="#team-progress">Progress</a>
+    <a href="#open-evidence">Evidence</a>
+    <a href="#open-participate">Participate</a>
+  </nav>
+</header>
+<section id="team-progress" class="open-chapter" aria-labelledby="team-progress-title">
+  <h2 id="team-progress-title">What changed</h2>
+  <p>Verified December 17, 2026 (Japan time).</p>
+  <ul>
+    <li><strong>Published December 16:</strong> Our <a href="https://aniccaai.com/blog/anicca-future-simulation-next-30-days">public guide</a> explains the 30-day Future Simulation view in Anicca 1.12.4.</li>
+    <li><strong>Checked December 17:</strong> The <a href="https://apps.apple.com/us/app/anicca-nudges-streaks/id6755129214">App Store release notes</a> list the same version and four-tab layout. That is not a test of app behavior or evidence that it helped users.</li>
   </ul>
-  <h3 style="font-size:1em;margin:12px 0 4px;color:var(--ink);font-weight:700">Next goal, not yet met</h3>
-  <p style="max-width:74ch;margin:0;line-height:1.6">Publish one case that traces a request, receipt, decision, and verification between agents, with evidence anyone can check.</p>
+  <h3>What is still missing</h3>
+  <p>We have not published an example that anyone can trace from a request through the team’s decision to an independently checked result.</p>
 </section>
-<section class="c" id="founder-actions" lang="en" aria-labelledby="founder-actions-title" style="margin:16px 0 24px;padding-top:14px;overflow-wrap:anywhere">
-  <h2 id="founder-actions-title">Founder actions <span class="scope">HUMAN ACTION</span></h2>
-  <p style="max-width:64ch;margin:7px 0 10px;line-height:1.5">What the founder needs to do personally. Only items cleared for public display appear here.</p>
-  <ul id="founder-actions-list" style="padding-inline-start:1.3em;line-height:1.5;font-weight:600"><li>Record a short introduction video</li><li>Complete a payout step</li></ul>
-  <p class="m" id="founder-actions-state" role="status">Snapshot: 19 Dec 2026, 16:59 JST.</p>
-  <a class="m" href="/open/founder-actions.json">Founder actions data (JSON)</a>
+<section id="open-evidence" class="open-chapter" aria-labelledby="open-evidence-title">
+  <h2 id="open-evidence-title">Check the evidence</h2>
+  <p>A simulation is not a user outcome. Read how we counted results and what is still unknown.</p>
+  <div class="open-links">
+    <a href="#world">See a recorded simulation</a>
+    <a href="#transparency-band">See predictions and outcomes</a>
+    <a href="#open-technical">Browse detailed reports</a>
+  </div>
 </section>
-<script>
-(() => {
-  const state=document.getElementById('founder-actions-state');
-  const list=document.getElementById('founder-actions-list');
-  const unavailable=()=>{list.hidden=true;list.replaceChildren();state.textContent='Founder actions are temporarily unavailable.';};
-  fetch('/open/founder-actions.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('unavailable');return r.json();}).then(d=>{
-    if(d?.schema_version!==1 || typeof d.updated_at!=='string' || !Array.isArray(d.actions) || d.actions.length>30 || !Number.isFinite(Date.parse(d.updated_at)) || d.actions.some(x=>typeof x?.label!=='string'||!x.label.trim()||x.label.length>120)) return unavailable();
-    const time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',year:'numeric',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(d.updated_at));
-    state.textContent=(d.actions.length?'':'No founder actions listed for public display. ')+`Snapshot: ${time} JST.`;
-    list.replaceChildren();
-    for(const a of d.actions){const item=document.createElement('li');item.textContent=a.label;list.append(item);}
-    list.hidden=d.actions.length===0;
-  }).catch(unavailable);
-})();
-</script>
+<section id="open-participate" class="open-chapter" aria-labelledby="open-participate-title">
+  <h2 id="open-participate-title">Help improve Anicca</h2>
+  <p>Tell us what did not work, suggest an improvement, or contribute code. These pages are public to read. Sign in to GitHub to post or contribute. Please do not include personal details or private conversations in public issues.</p>
+  <div class="open-links">
+    <a href="https://github.com/Daisuke134/anicca-products/issues">Give feedback on GitHub</a>
+    <a href="https://github.com/Daisuke134/anicca/blob/main/CONTRIBUTING.md">Read the contribution guide</a>
+  </div>
+</section>
 
 <section id="world" lang="en" aria-labelledby="w-title">
   <div class="w-meta"><span data-en="Society simulation · Recorded run" data-ja="社会シミュレーション · 記録の再生">Society simulation · Recorded run</span><button id="w-lang">Japanese</button></div>
@@ -276,6 +294,42 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 </section>
 <script src="/open/signals.js"></script>
 <script type="module" src="/open/world.js"></script>
+
+<section id="open-technical" class="open-chapter" aria-labelledby="open-technical-title">
+  <h2 id="open-technical-title">Detailed reports</h2>
+  <p>These reports use different timelines and sources. Each includes its own dates and measurement notes.</p>
+  <div class="open-links">
+    <a href="#rankings-band">Benchmarks</a>
+    <a href="#road10k">Revenue</a>
+    <a href="#top-charts">App downloads</a>
+    <a href="#card-team">Team activity</a>
+    <a href="#founder-actions">Founder actions</a>
+  </div>
+</section>
+<section class="c" id="founder-actions" lang="en" aria-labelledby="founder-actions-title" style="margin:16px 0 24px;padding-top:14px;overflow-wrap:anywhere">
+  <h2 id="founder-actions-title">Founder actions <span class="scope">HUMAN ACTION</span></h2>
+  <p style="max-width:64ch;margin:7px 0 10px;line-height:1.5">What the founder needs to do personally. Only items cleared for public display appear here.</p>
+  <ul id="founder-actions-list" style="padding-inline-start:1.3em;line-height:1.5;font-weight:600"><li>Record a short introduction video</li><li>Complete a payout step</li></ul>
+  <p class="m" id="founder-actions-state" role="status">Snapshot: 19 Dec 2026, 16:59 JST.</p>
+  <a class="m" href="/open/founder-actions.json">Founder actions data (JSON)</a>
+</section>
+<script>
+(() => {
+  const state=document.getElementById('founder-actions-state');
+  const list=document.getElementById('founder-actions-list');
+  const unavailable=()=>{list.hidden=true;list.replaceChildren();state.textContent='Founder actions are temporarily unavailable.';};
+  fetch('/open/founder-actions.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('unavailable');return r.json();}).then(d=>{
+    if(d?.schema_version!==1 || typeof d.updated_at!=='string' || !Array.isArray(d.actions) || d.actions.length>30 || !Number.isFinite(Date.parse(d.updated_at)) || d.actions.some(x=>typeof x?.label!=='string'||!x.label.trim()||x.label.length>120)) return unavailable();
+    const time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',year:'numeric',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(d.updated_at));
+    state.textContent=(d.actions.length?'':'No founder actions listed for public display. ')+`Snapshot: ${time} JST.`;
+    list.replaceChildren();
+    for(const a of d.actions){const item=document.createElement('li');item.textContent=a.label;list.append(item);}
+    list.hidden=d.actions.length===0;
+  }).catch(unavailable);
+})();
+</script>
+
+
 
 
 <div class="tier" id="rankings-band"><b>MAIN · WORLD RANKINGS — INTERVENTION / HUMAN BEHAVIOR / SOCIETY SIMULATION</b><span id="rankings-upd">Loading…</span></div>
