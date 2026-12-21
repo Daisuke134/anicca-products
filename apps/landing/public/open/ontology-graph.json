@@ -1,6 +1,9 @@
 {
- "updated_at": "2026-12-21 09:07 JST",
- "updated_at_iso": "2026-12-21T09:07:00+09:00",
+ "updated_at": "2026-12-21 22:06 JST",
+ "updated_at_iso": "2026-12-21T22:06:17.391601+09:00",
+ "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
+ "source": "anicca-ops team/ontology/latest.json (build_ontology.py)",
+ "ontology_built_at": "2026-12-21T09:07+09:00",
  "totals": {
   "objects": 1107,
   "links": 2262,
@@ -41,143 +44,2306 @@
   "integrity_errors": 0,
   "dangling_links": 0,
   "fully_connected_surfaces": 0,
-  "denominator_surfaces": 24
+  "fully_connected_note": "sim-gate PASS + intervention_id + measured actual joined per surface; measured 0 on 2026-12-13 (files/ontology-connection-inventory-2026-12-13.md)"
  },
  "nodes": [
   {
-   "id": "hub:Agent",
+   "id": "agent:anicca-marketer",
    "type": "Agent",
-   "name": "Agent ×14",
-   "status": "hub",
-   "count": 14
+   "name": "anicca-marketer",
+   "status": "stale",
+   "detail": "stale"
   },
   {
-   "id": "hub:Being",
+   "id": "agent:applications",
+   "type": "Agent",
+   "name": "applications",
+   "status": "stale",
+   "detail": "stale"
+  },
+  {
+   "id": "agent:codex",
+   "type": "Agent",
+   "name": "Codex",
+   "status": "unknown",
+   "detail": "unknown"
+  },
+  {
+   "id": "agent:command-code",
+   "type": "Agent",
+   "name": "command-code",
+   "status": "connected",
+   "detail": "alive"
+  },
+  {
+   "id": "agent:dots",
+   "type": "Agent",
+   "name": "Dots",
+   "status": "unknown",
+   "detail": "unknown"
+  },
+  {
+   "id": "agent:dr-eggbot",
+   "type": "Agent",
+   "name": "dr eggbot",
+   "status": "unknown",
+   "detail": "unknown"
+  },
+  {
+   "id": "agent:fo",
+   "type": "Agent",
+   "name": "fo",
+   "status": "connected",
+   "detail": "alive"
+  },
+  {
+   "id": "agent:fucker",
+   "type": "Agent",
+   "name": "fucker",
+   "status": "connected",
+   "detail": "alive"
+  },
+  {
+   "id": "agent:grok-sanbo",
+   "type": "Agent",
+   "name": "参謀",
+   "status": "unknown",
+   "detail": "unknown"
+  },
+  {
+   "id": "agent:muse",
+   "type": "Agent",
+   "name": "muse",
+   "status": "connected",
+   "detail": "alive"
+  },
+  {
+   "id": "agent:pally",
+   "type": "Agent",
+   "name": "pally",
+   "status": "connected",
+   "detail": "alive"
+  },
+  {
+   "id": "agent:pickle",
+   "type": "Agent",
+   "name": "pickle",
+   "status": "stale",
+   "detail": "stale"
+  },
+  {
+   "id": "agent:q",
+   "type": "Agent",
+   "name": "q",
+   "status": "connected",
+   "detail": "alive"
+  },
+  {
+   "id": "agent:x-operator",
+   "type": "Agent",
+   "name": "x-operator",
+   "status": "connected",
+   "detail": "alive"
+  },
+  {
+   "id": "being:cold-email:17fc14ed289f",
    "type": "Being",
-   "name": "Being ×4",
-   "status": "hub",
-   "count": 4
+   "name": "Cold-email recipient (hashed)",
+   "status": "unknown",
+   "detail": "person_segment"
   },
   {
-   "id": "hub:Blocker",
-   "type": "Blocker",
-   "name": "Blocker ×56",
-   "status": "hub",
-   "count": 56
+   "id": "being:comedy-live-audience",
+   "type": "Being",
+   "name": "Comedy live audience (Shochiku 40th-class 9/6 live)",
+   "status": "unknown",
+   "detail": "audience"
   },
   {
-   "id": "hub:Channel",
+   "id": "being:marketplace-client-prospect",
+   "type": "Being",
+   "name": "Marketplace client prospect (buyer posting a request)",
+   "status": "unknown",
+   "detail": "person_segment"
+  },
+  {
+   "id": "being:ogiri-audience",
+   "type": "Being",
+   "name": "Ogiri audience (verified human voters)",
+   "status": "unknown",
+   "detail": "audience"
+  },
+  {
+   "id": "channel:agentmail:anicca-agent",
    "type": "Channel",
-   "name": "Channel ×80",
-   "status": "hub",
-   "count": 80
+   "name": "AgentMail",
+   "status": "unknown",
+   "detail": ""
   },
   {
-   "id": "hub:Company",
+   "id": "channel:app-store:ios",
+   "type": "Channel",
+   "name": "App Store (iOS)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:bluesky:anicca-affirm-bsky-social",
+   "type": "Channel",
+   "name": "Bluesky anicca-affirm.bsky.social",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:bluesky:aniccaapp-bsky-social",
+   "type": "Channel",
+   "name": "Bluesky aniccaapp.bsky.social",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:bluesky:lifemanager-jp-bsky-social",
+   "type": "Channel",
+   "name": "Bluesky lifemanager-jp.bsky.social",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:bluesky:lifemanagerapp-bsky-social",
+   "type": "Channel",
+   "name": "Bluesky lifemanagerapp.bsky.social",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:capafy:anicca",
+   "type": "Channel",
+   "name": "Capafy Anicca（全エージェント合計）",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:99freelas",
+   "type": "Channel",
+   "name": "99Freelas (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:braintrust",
+   "type": "Channel",
+   "name": "Braintrust (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:coconala",
+   "type": "Channel",
+   "name": "Coconala (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:contra",
+   "type": "Channel",
+   "name": "Contra (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:crowdworks",
+   "type": "Channel",
+   "name": "CrowdWorks (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:freelancer-com",
+   "type": "Channel",
+   "name": "Freelancer.com (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:hubstaff-talent",
+   "type": "Channel",
+   "name": "Hubstaff Talent (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:lancers",
+   "type": "Channel",
+   "name": "Lancers (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:legiit",
+   "type": "Channel",
+   "name": "Legiit (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:mercor",
+   "type": "Channel",
+   "name": "Mercor (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:starfield-labs",
+   "type": "Channel",
+   "name": "Starfield Labs (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:superteam-earn",
+   "type": "Channel",
+   "name": "Superteam Earn (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:truelancer",
+   "type": "Channel",
+   "name": "Truelancer (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:upwork",
+   "type": "Channel",
+   "name": "Upwork (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:wantedly",
+   "type": "Channel",
+   "name": "Wantedly (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:wellfound",
+   "type": "Channel",
+   "name": "Wellfound (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:workana",
+   "type": "Channel",
+   "name": "Workana (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:workship",
+   "type": "Channel",
+   "name": "Workship (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:x-email",
+   "type": "Channel",
+   "name": "X/email (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:ypai",
+   "type": "Channel",
+   "name": "YPAI (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:client-work:zeerk",
+   "type": "Channel",
+   "name": "Zeerk (client work)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:devto:aniccaapp",
+   "type": "Channel",
+   "name": "dev.to aniccaapp",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:gmail:owner",
+   "type": "Channel",
+   "name": "Gmail",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:imessage:boba",
+   "type": "Channel",
+   "name": "iMessage / Boba",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:instagram:ani-cca1234",
+   "type": "Channel",
+   "name": "Instagram ani.cca1234",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:instagram:anicca-en",
+   "type": "Channel",
+   "name": "Instagram anicca.en",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:instagram:anicca-encards",
+   "type": "Channel",
+   "name": "Instagram anicca.encards",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:instagram:anicca-ios",
+   "type": "Channel",
+   "name": "Instagram anicca.ios",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:instagram:anicca-ios-jp",
+   "type": "Channel",
+   "name": "Instagram anicca.ios.jp",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:instagram:anicca-jp-videos",
+   "type": "Channel",
+   "name": "Instagram anicca.jp.videos",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:instagram:anicca123456",
+   "type": "Channel",
+   "name": "Instagram anicca123456",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:instagram:monk-mujo",
+   "type": "Channel",
+   "name": "Instagram monk.mujo",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:instagram:obou-anicca",
+   "type": "Channel",
+   "name": "Instagram obou.anicca",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:line:anicca",
+   "type": "Channel",
+   "name": "LINE",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:linkedin:daisuke-narita",
+   "type": "Channel",
+   "name": "linkedin daisuke-narita",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:linkedin:everfocus-labs",
+   "type": "Channel",
+   "name": "linkedin-page everfocus-labs",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:mastodon:anicca-affirm-mastodon-social",
+   "type": "Channel",
+   "name": "Mastodon anicca_affirm@mastodon.social",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:mastodon:aniccaapp-mastodon-social",
+   "type": "Channel",
+   "name": "Mastodon aniccaapp@mastodon.social",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:mastodon:lifemanager-jp-mastodon-social",
+   "type": "Channel",
+   "name": "Mastodon lifemanager_jp@mastodon.social",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:mastodon:lifemanagerapp-mastodon-social",
+   "type": "Channel",
+   "name": "Mastodon lifemanagerapp@mastodon.social",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:nostr:npub1jtay3qxp",
+   "type": "Channel",
+   "name": "Nostr npub1jtay3qxp…",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:note:anicca123",
+   "type": "Channel",
+   "name": "note anicca123",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:ogiri:jigokuhen-jp",
+   "type": "Channel",
+   "name": "Jigokuhen (大喜利地獄変) — 獄題 results",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:promptbase:keiodaisuke",
+   "type": "Channel",
+   "name": "PromptBase keiodaisuke",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:slack:anicca",
+   "type": "Channel",
+   "name": "Slack",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:substack:aniccaai2026",
+   "type": "Channel",
+   "name": "aniccaai2026.substack.com",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:substack:aniccabuddha",
+   "type": "Channel",
+   "name": "aniccabuddha.substack.com",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:telegram:anicca",
+   "type": "Channel",
+   "name": "Telegram",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:telegraph:anicca-telegraph",
+   "type": "Channel",
+   "name": "Telegraph anicca-telegraph",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:threads:anicca-en",
+   "type": "Channel",
+   "name": "Threads anicca.en",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:threads:stardust-doubutsu",
+   "type": "Channel",
+   "name": "Threads stardust_doubutsu",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:tiktok:anicca-buddha",
+   "type": "Channel",
+   "name": "TikTok anicca_buddha",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:tiktok:anicca-he",
+   "type": "Channel",
+   "name": "TikTok anicca.he",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:tiktok:anicca-jp",
+   "type": "Channel",
+   "name": "TikTok anicca.jp",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:tiktok:anicca-jp4",
+   "type": "Channel",
+   "name": "TikTok anicca.jp4",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:tiktok:anicca-jpx",
+   "type": "Channel",
+   "name": "TikTok anicca.jpx",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:tiktok:anicca-slideshow",
+   "type": "Channel",
+   "name": "TikTok anicca_slideshow",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:tiktok:aniccaaffirmation",
+   "type": "Channel",
+   "name": "TikTok aniccaaffirmation",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:tiktok:aniccaen2",
+   "type": "Channel",
+   "name": "TikTok aniccaen2",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:tiktok:honnevideo",
+   "type": "Channel",
+   "name": "TikTok honnevideo",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:tiktok:hooklab-capafy",
+   "type": "Channel",
+   "name": "tiktok-business hooklab.capafy",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:tiktok:monk-anicca",
+   "type": "Channel",
+   "name": "TikTok monk_anicca",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:tiktok:obou-anicca",
+   "type": "Channel",
+   "name": "TikTok obou_anicca",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:tumblr:dailyanicca",
+   "type": "Channel",
+   "name": "Tumblr dailyanicca",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:web:aniccaai-com",
+   "type": "Channel",
+   "name": "aniccaai.com",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:x:anicca-app",
+   "type": "Channel",
+   "name": "X anicca_app",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:x:diceai0",
+   "type": "Channel",
+   "name": "X diceai0",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:x:manageraqo",
+   "type": "Channel",
+   "name": "X Manageraqo",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:x:selawmqt",
+   "type": "Channel",
+   "name": "X selawmqt",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:youtube:anicca-affirmation-video",
+   "type": "Channel",
+   "name": "YouTube @anicca-affirmation-video",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:youtube:aniccaffirmations",
+   "type": "Channel",
+   "name": "YouTube @aniccaffirmations",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:youtube:comedy-recordings",
+   "type": "Channel",
+   "name": "YouTube (comedy live recordings)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:youtube:impermanence-x4u",
+   "type": "Channel",
+   "name": "YouTube @impermanence-x4u",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "company:anicca",
    "type": "Company",
-   "name": "Company ×1",
-   "status": "hub",
-   "count": 1
+   "name": "Anicca",
+   "status": "unknown",
+   "detail": ""
   },
   {
-   "id": "hub:MetricObservation",
-   "type": "MetricObservation",
-   "name": "MetricObservation ×265",
-   "status": "hub",
-   "count": 265
-  },
-  {
-   "id": "hub:Modality",
+   "id": "modality:text",
    "type": "Modality",
-   "name": "Modality ×2",
-   "status": "hub",
-   "count": 2
+   "name": "text",
+   "status": "unknown",
+   "detail": "text"
   },
   {
-   "id": "hub:Platform",
+   "id": "modality:video",
+   "type": "Modality",
+   "name": "video",
+   "status": "unknown",
+   "detail": "video"
+  },
+  {
+   "id": "platform:99freelas",
    "type": "Platform",
-   "name": "Platform ×76",
-   "status": "hub",
-   "count": 76
+   "name": "99Freelas",
+   "status": "stale",
+   "detail": "browser_only"
   },
   {
-   "id": "hub:Product",
+   "id": "platform:agentmail",
+   "type": "Platform",
+   "name": "AgentMail",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:alignerr",
+   "type": "Platform",
+   "name": "Alignerr",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:antinuous-research-fellowship",
+   "type": "Platform",
+   "name": "Antinuous Research Fellowship",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:app-store",
+   "type": "Platform",
+   "name": "App Store",
+   "status": "unknown",
+   "detail": "not_applicable"
+  },
+  {
+   "id": "platform:bank-mufg",
+   "type": "Platform",
+   "name": "MUFG bank statement",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:base",
+   "type": "Platform",
+   "name": "Base (x402 USDC)",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:bing-webmaster",
+   "type": "Platform",
+   "name": "Bing Webmaster Tools",
+   "status": "disconnected",
+   "detail": "disconnected"
+  },
+  {
+   "id": "platform:bluesky",
+   "type": "Platform",
+   "name": "Bluesky",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:botpool",
+   "type": "Platform",
+   "name": "Botpool",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:braintrust",
+   "type": "Platform",
+   "name": "Braintrust",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:capafy",
+   "type": "Platform",
+   "name": "Capafy",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:cartesia-startups-grant",
+   "type": "Platform",
+   "name": "Cartesia Startups Grant",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:cloudflare",
+   "type": "Platform",
+   "name": "Cloudflare",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:coconala",
+   "type": "Platform",
+   "name": "Coconala",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:confluent-for-startups",
+   "type": "Platform",
+   "name": "Confluent for Startups",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:contra",
+   "type": "Platform",
+   "name": "Contra",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:crowdworks",
+   "type": "Platform",
+   "name": "CrowdWorks",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:devto",
+   "type": "Platform",
+   "name": "dev.to",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:fiverr",
+   "type": "Platform",
+   "name": "Fiverr",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:freelancer-com",
+   "type": "Platform",
+   "name": "Freelancer.com",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:gmail",
+   "type": "Platform",
+   "name": "Gmail",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:google-search-console",
+   "type": "Platform",
+   "name": "Google Search Console",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:guru",
+   "type": "Platform",
+   "name": "Guru",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:hubstaff-talent",
+   "type": "Platform",
+   "name": "Hubstaff Talent",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:imessage",
+   "type": "Platform",
+   "name": "iMessage / Boba",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:indent-for-startups",
+   "type": "Platform",
+   "name": "Indent for Startups",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:instagram",
+   "type": "Platform",
+   "name": "Instagram",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:jigokuhen-jp",
+   "type": "Platform",
+   "name": "Jigokuhen (大喜利地獄変)",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:lancers",
+   "type": "Platform",
+   "name": "Lancers",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:legiit",
+   "type": "Platform",
+   "name": "Legiit",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:line",
+   "type": "Platform",
+   "name": "LINE",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:line-creators-market",
+   "type": "Platform",
+   "name": "LINE Creators Market",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:linkedin",
+   "type": "Platform",
+   "name": "LinkedIn",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:liveblocks-for-startups",
+   "type": "Platform",
+   "name": "Liveblocks for Startups",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:malt",
+   "type": "Platform",
+   "name": "Malt",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:mastodon",
+   "type": "Platform",
+   "name": "Mastodon",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:mercor",
+   "type": "Platform",
+   "name": "Mercor",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:mixpanel",
+   "type": "Platform",
+   "name": "Mixpanel",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:mongodb-for-startups",
+   "type": "Platform",
+   "name": "MongoDB for Startups",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:near-agent-market",
+   "type": "Platform",
+   "name": "NEAR Agent Market",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:near-ai-agent-market",
+   "type": "Platform",
+   "name": "NEAR AI Agent Market",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:netlify",
+   "type": "Platform",
+   "name": "Netlify (aniccaai.com DNS + hosting)",
+   "status": "disconnected",
+   "detail": "disconnected"
+  },
+  {
+   "id": "platform:nostr",
+   "type": "Platform",
+   "name": "Nostr",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:note",
+   "type": "Platform",
+   "name": "note",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:posthog",
+   "type": "Platform",
+   "name": "PostHog",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:postiz",
+   "type": "Platform",
+   "name": "Postiz",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:promptbase",
+   "type": "Platform",
+   "name": "PromptBase",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:revenuecat",
+   "type": "Platform",
+   "name": "RevenueCat",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:sentry-for-startups",
+   "type": "Platform",
+   "name": "Sentry for Startups",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:skima",
+   "type": "Platform",
+   "name": "SKIMA",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:slack",
+   "type": "Platform",
+   "name": "Slack",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:soyfreelancer",
+   "type": "Platform",
+   "name": "SoyFreelancer",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:starfield-labs",
+   "type": "Platform",
+   "name": "Starfield Labs",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:stripe",
+   "type": "Platform",
+   "name": "Stripe",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:substack",
+   "type": "Platform",
+   "name": "Substack",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:superteam-earn",
+   "type": "Platform",
+   "name": "Superteam Earn",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:telegram",
+   "type": "Platform",
+   "name": "Telegram",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:telegraph",
+   "type": "Platform",
+   "name": "Telegraph",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:templar-community-grants",
+   "type": "Platform",
+   "name": "Templar Community Grants",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:threads",
+   "type": "Platform",
+   "name": "Threads",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:tiktok",
+   "type": "Platform",
+   "name": "TikTok",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:truelancer",
+   "type": "Platform",
+   "name": "Truelancer",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:tumblr",
+   "type": "Platform",
+   "name": "Tumblr",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:upwork",
+   "type": "Platform",
+   "name": "Upwork",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:wantedly",
+   "type": "Platform",
+   "name": "Wantedly",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:wellfound",
+   "type": "Platform",
+   "name": "Wellfound",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:whop",
+   "type": "Platform",
+   "name": "Whop / Gumroad",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:wiro-for-startups",
+   "type": "Platform",
+   "name": "Wiro for Startups",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:workana",
+   "type": "Platform",
+   "name": "Workana",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:workship",
+   "type": "Platform",
+   "name": "Workship",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:x",
+   "type": "Platform",
+   "name": "X",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:x-email",
+   "type": "Platform",
+   "name": "X/email",
+   "status": "unknown",
+   "detail": "not_applicable"
+  },
+  {
+   "id": "platform:youtube",
+   "type": "Platform",
+   "name": "YouTube",
+   "status": "connected",
+   "detail": "live"
+  },
+  {
+   "id": "platform:ypai",
+   "type": "Platform",
+   "name": "YPAI",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "platform:zeerk",
+   "type": "Platform",
+   "name": "Zeerk",
+   "status": "stale",
+   "detail": "browser_only"
+  },
+  {
+   "id": "product:anicca",
    "type": "Product",
-   "name": "Product ×13",
-   "status": "hub",
-   "count": 13
+   "name": "Anicca (affirmation / suffering-ending app)",
+   "status": "unknown",
+   "detail": ""
   },
   {
-   "id": "hub:Response",
-   "type": "Response",
-   "name": "Response ×275",
-   "status": "hub",
-   "count": 275
+   "id": "product:capafy-agents",
+   "type": "Product",
+   "name": "Capafy agents",
+   "status": "unknown",
+   "detail": ""
   },
   {
-   "id": "hub:RevenueStream",
+   "id": "product:client-work",
+   "type": "Product",
+   "name": "Client work (contract services)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "product:dhamma",
+   "type": "Product",
+   "name": "Dhamma",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "product:honne",
+   "type": "Product",
+   "name": "Honne 本音翻訳",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "product:life-manager",
+   "type": "Product",
+   "name": "Life Manager",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "product:line-stickers",
+   "type": "Product",
+   "name": "LINE stickers",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "product:monk-ebook",
+   "type": "Product",
+   "name": "Monk ebook / kit",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "product:obou",
+   "type": "Product",
+   "name": "OBOU 水彩の僧侶",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "product:promptbase-prompts",
+   "type": "Product",
+   "name": "PromptBase prompts",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "product:sleep-reset",
+   "type": "Product",
+   "name": "Sleep Reset",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "product:thankful",
+   "type": "Product",
+   "name": "Thankful",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "product:x402-api",
+   "type": "Product",
+   "name": "x402 paid API",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:alignerr",
    "type": "RevenueStream",
-   "name": "RevenueStream ×23",
-   "status": "hub",
-   "count": 23
+   "name": "Alignerr revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:app-store",
+   "type": "RevenueStream",
+   "name": "App Store subscriptions (RevenueCat)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:bank-mufg",
+   "type": "RevenueStream",
+   "name": "Others revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:capafy",
+   "type": "RevenueStream",
+   "name": "Capafy revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:coconala",
+   "type": "RevenueStream",
+   "name": "Coconala revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:contra",
+   "type": "RevenueStream",
+   "name": "Contra revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:crowdworks",
+   "type": "RevenueStream",
+   "name": "CrowdWorks revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:fiverr",
+   "type": "RevenueStream",
+   "name": "Fiverr revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:freelancer-com",
+   "type": "RevenueStream",
+   "name": "Freelancer.com revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:guru",
+   "type": "RevenueStream",
+   "name": "Guru revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:lancers",
+   "type": "RevenueStream",
+   "name": "Lancers revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:line-creators-market",
+   "type": "RevenueStream",
+   "name": "LINE Creators Market revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:malt",
+   "type": "RevenueStream",
+   "name": "Malt revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:mercor",
+   "type": "RevenueStream",
+   "name": "Mercor revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:note",
+   "type": "RevenueStream",
+   "name": "note / Substack revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:promptbase",
+   "type": "RevenueStream",
+   "name": "PromptBase revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:skima",
+   "type": "RevenueStream",
+   "name": "SKIMA revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:stripe",
+   "type": "RevenueStream",
+   "name": "Stripe",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:truelancer",
+   "type": "RevenueStream",
+   "name": "Truelancer revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:upwork",
+   "type": "RevenueStream",
+   "name": "Upwork revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:whop",
+   "type": "RevenueStream",
+   "name": "Whop / Gumroad revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:workana",
+   "type": "RevenueStream",
+   "name": "Workana revenue",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "revenue:x402",
+   "type": "RevenueStream",
+   "name": "x402 (Base USDC)",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "tool:agentmail-api",
+   "type": "Tool",
+   "name": "AgentMail API",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "tool:boba-imessage-bridge",
+   "type": "Tool",
+   "name": "iMessage / Boba API",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "tool:gmail-api",
+   "type": "Tool",
+   "name": "Gmail API",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "tool:line-messaging-api",
+   "type": "Tool",
+   "name": "LINE API",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "tool:slack-api",
+   "type": "Tool",
+   "name": "Slack API",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "tool:telegram-bot-api",
+   "type": "Tool",
+   "name": "Telegram API",
+   "status": "unknown",
+   "detail": ""
   },
   {
    "id": "hub:Stimulus",
    "type": "Stimulus",
    "name": "Stimulus ×292",
    "status": "hub",
-   "count": 292
+   "count": 292,
+   "breakdown": {
+    "recorded": 292
+   }
   },
   {
-   "id": "hub:Tool",
-   "type": "Tool",
-   "name": "Tool ×6",
+   "id": "hub:Response",
+   "type": "Response",
+   "name": "Response ×275",
    "status": "hub",
-   "count": 6
+   "count": 275,
+   "breakdown": {
+    "measured": 193,
+    "disconnected": 82
+   }
+  },
+  {
+   "id": "hub:MetricObservation",
+   "type": "MetricObservation",
+   "name": "MetricObservation ×265",
+   "status": "hub",
+   "count": 265,
+   "breakdown": {
+    "fresh": 161,
+    "disconnected": 93,
+    "stale": 11
+   }
+  },
+  {
+   "id": "hub:Blocker",
+   "type": "Blocker",
+   "name": "Blocker ×56",
+   "status": "hub",
+   "count": 56,
+   "breakdown": {
+    "recorded": 56
+   }
   }
  ],
  "edges": [
   {
-   "from": "hub:Being",
-   "to": "hub:Blocker",
-   "type": "BLOCKED_BY",
-   "count": 2
-  },
-  {
-   "from": "hub:Channel",
-   "to": "hub:Agent",
-   "type": "OPERATED_BY",
-   "count": 50
-  },
-  {
-   "from": "hub:Channel",
+   "from": "being:comedy-live-audience",
    "to": "hub:Blocker",
    "type": "BLOCKED_BY",
    "count": 1
   },
   {
-   "from": "hub:Channel",
-   "to": "hub:MetricObservation",
-   "type": "MEASURED_BY",
-   "count": 158
+   "from": "being:marketplace-client-prospect",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
   },
   {
-   "from": "hub:Company",
+   "from": "channel:bluesky:anicca-affirm-bsky-social",
+   "to": "agent:anicca-marketer",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:bluesky:anicca-affirm-bsky-social",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:bluesky:aniccaapp-bsky-social",
+   "to": "agent:anicca-marketer",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:bluesky:aniccaapp-bsky-social",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:bluesky:lifemanager-jp-bsky-social",
+   "to": "agent:grok-sanbo",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:bluesky:lifemanager-jp-bsky-social",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:bluesky:lifemanagerapp-bsky-social",
+   "to": "agent:grok-sanbo",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:bluesky:lifemanagerapp-bsky-social",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:capafy:anicca",
+   "to": "agent:grok-sanbo",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:capafy:anicca",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:devto:aniccaapp",
+   "to": "agent:grok-sanbo",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:devto:aniccaapp",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:instagram:ani-cca1234",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:instagram:ani-cca1234",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:instagram:anicca-en",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:instagram:anicca-en",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:instagram:anicca-encards",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:instagram:anicca-encards",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:instagram:anicca-ios",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:instagram:anicca-ios",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:instagram:anicca-ios-jp",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:instagram:anicca-ios-jp",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:instagram:anicca-jp-videos",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:instagram:anicca-jp-videos",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:instagram:anicca123456",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:instagram:anicca123456",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:instagram:monk-mujo",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:instagram:monk-mujo",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:instagram:obou-anicca",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:instagram:obou-anicca",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:linkedin:daisuke-narita",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:linkedin:daisuke-narita",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:linkedin:everfocus-labs",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:linkedin:everfocus-labs",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:mastodon:anicca-affirm-mastodon-social",
+   "to": "agent:anicca-marketer",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:mastodon:anicca-affirm-mastodon-social",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:mastodon:aniccaapp-mastodon-social",
+   "to": "agent:anicca-marketer",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:mastodon:aniccaapp-mastodon-social",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:mastodon:lifemanager-jp-mastodon-social",
+   "to": "agent:grok-sanbo",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:mastodon:lifemanager-jp-mastodon-social",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:mastodon:lifemanagerapp-mastodon-social",
+   "to": "agent:grok-sanbo",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:mastodon:lifemanagerapp-mastodon-social",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:nostr:npub1jtay3qxp",
+   "to": "agent:anicca-marketer",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:nostr:npub1jtay3qxp",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:note:anicca123",
+   "to": "agent:grok-sanbo",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:note:anicca123",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 4
+  },
+  {
+   "from": "channel:promptbase:keiodaisuke",
+   "to": "agent:fucker",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:promptbase:keiodaisuke",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:substack:aniccaai2026",
+   "to": "agent:grok-sanbo",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:substack:aniccaai2026",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 4
+  },
+  {
+   "from": "channel:substack:aniccabuddha",
+   "to": "agent:grok-sanbo",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:substack:aniccabuddha",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 4
+  },
+  {
+   "from": "channel:telegraph:anicca-telegraph",
+   "to": "agent:anicca-marketer",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:telegraph:anicca-telegraph",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:threads:anicca-en",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:threads:anicca-en",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:threads:stardust-doubutsu",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:threads:stardust-doubutsu",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:tiktok:anicca-buddha",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:tiktok:anicca-buddha",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:tiktok:anicca-he",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:tiktok:anicca-he",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:tiktok:anicca-jp",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:tiktok:anicca-jp",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:tiktok:anicca-jp4",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:tiktok:anicca-jp4",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:tiktok:anicca-jpx",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:tiktok:anicca-jpx",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:tiktok:anicca-slideshow",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:tiktok:anicca-slideshow",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:tiktok:aniccaaffirmation",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:tiktok:aniccaaffirmation",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:tiktok:aniccaen2",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:tiktok:aniccaen2",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:tiktok:honnevideo",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:tiktok:honnevideo",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:tiktok:hooklab-capafy",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:tiktok:hooklab-capafy",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:tiktok:monk-anicca",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:tiktok:monk-anicca",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:tiktok:obou-anicca",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:tiktok:obou-anicca",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:tumblr:dailyanicca",
+   "to": "agent:anicca-marketer",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:tumblr:dailyanicca",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:web:aniccaai-com",
+   "to": "agent:grok-sanbo",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:web:aniccaai-com",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:web:aniccaai-com",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 8
+  },
+  {
+   "from": "channel:x:anicca-app",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:x:anicca-app",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:x:diceai0",
+   "to": "agent:x-operator",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:x:diceai0",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:x:manageraqo",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:x:manageraqo",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:x:selawmqt",
+   "to": "agent:x-operator",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:x:selawmqt",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:youtube:anicca-affirmation-video",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:youtube:anicca-affirmation-video",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:youtube:aniccaffirmations",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:youtube:aniccaffirmations",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:youtube:impermanence-x4u",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:youtube:impermanence-x4u",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "company:anicca",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
    "count": 2
   },
   {
-   "from": "hub:Company",
-   "to": "hub:Product",
+   "from": "company:anicca",
+   "to": "product:anicca",
    "type": "OWNS",
-   "count": 13
+   "count": 1
   },
   {
-   "from": "hub:Company",
-   "to": "hub:RevenueStream",
+   "from": "company:anicca",
+   "to": "product:capafy-agents",
+   "type": "OWNS",
+   "count": 1
+  },
+  {
+   "from": "company:anicca",
+   "to": "product:client-work",
+   "type": "OWNS",
+   "count": 1
+  },
+  {
+   "from": "company:anicca",
+   "to": "product:dhamma",
+   "type": "OWNS",
+   "count": 1
+  },
+  {
+   "from": "company:anicca",
+   "to": "product:honne",
+   "type": "OWNS",
+   "count": 1
+  },
+  {
+   "from": "company:anicca",
+   "to": "product:life-manager",
+   "type": "OWNS",
+   "count": 1
+  },
+  {
+   "from": "company:anicca",
+   "to": "product:line-stickers",
+   "type": "OWNS",
+   "count": 1
+  },
+  {
+   "from": "company:anicca",
+   "to": "product:monk-ebook",
+   "type": "OWNS",
+   "count": 1
+  },
+  {
+   "from": "company:anicca",
+   "to": "product:obou",
+   "type": "OWNS",
+   "count": 1
+  },
+  {
+   "from": "company:anicca",
+   "to": "product:promptbase-prompts",
+   "type": "OWNS",
+   "count": 1
+  },
+  {
+   "from": "company:anicca",
+   "to": "product:sleep-reset",
+   "type": "OWNS",
+   "count": 1
+  },
+  {
+   "from": "company:anicca",
+   "to": "product:thankful",
+   "type": "OWNS",
+   "count": 1
+  },
+  {
+   "from": "company:anicca",
+   "to": "product:x402-api",
+   "type": "OWNS",
+   "count": 1
+  },
+  {
+   "from": "company:anicca",
+   "to": "revenue:bank-mufg",
    "type": "MONETIZES_VIA",
-   "count": 3
+   "count": 1
+  },
+  {
+   "from": "company:anicca",
+   "to": "revenue:stripe",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "company:anicca",
+   "to": "revenue:whop",
+   "type": "MONETIZES_VIA",
+   "count": 1
   },
   {
    "from": "hub:MetricObservation",
@@ -186,46 +2352,142 @@
    "count": 93
   },
   {
-   "from": "hub:Platform",
-   "to": "hub:Agent",
-   "type": "OPERATED_BY",
-   "count": 24
+   "from": "hub:Response",
+   "to": "channel:client-work:99freelas",
+   "type": "OBSERVED_ON",
+   "count": 12
   },
   {
-   "from": "hub:Platform",
-   "to": "hub:Blocker",
-   "type": "BLOCKED_BY",
-   "count": 32
-  },
-  {
-   "from": "hub:Platform",
-   "to": "hub:MetricObservation",
-   "type": "MEASURED_BY",
-   "count": 20
-  },
-  {
-   "from": "hub:Product",
-   "to": "hub:Blocker",
-   "type": "BLOCKED_BY",
+   "from": "hub:Response",
+   "to": "channel:client-work:braintrust",
+   "type": "OBSERVED_ON",
    "count": 2
   },
   {
-   "from": "hub:Product",
-   "to": "hub:Channel",
-   "type": "DISTRIBUTES_ON",
-   "count": 56
+   "from": "hub:Response",
+   "to": "channel:client-work:coconala",
+   "type": "OBSERVED_ON",
+   "count": 39
   },
   {
-   "from": "hub:Product",
-   "to": "hub:MetricObservation",
-   "type": "MEASURED_BY",
-   "count": 36
+   "from": "hub:Response",
+   "to": "channel:client-work:contra",
+   "type": "OBSERVED_ON",
+   "count": 4
   },
   {
-   "from": "hub:Product",
-   "to": "hub:RevenueStream",
-   "type": "MONETIZES_VIA",
-   "count": 24
+   "from": "hub:Response",
+   "to": "channel:client-work:crowdworks",
+   "type": "OBSERVED_ON",
+   "count": 52
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:client-work:freelancer-com",
+   "type": "OBSERVED_ON",
+   "count": 5
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:client-work:hubstaff-talent",
+   "type": "OBSERVED_ON",
+   "count": 10
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:client-work:lancers",
+   "type": "OBSERVED_ON",
+   "count": 58
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:client-work:legiit",
+   "type": "OBSERVED_ON",
+   "count": 4
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:client-work:mercor",
+   "type": "OBSERVED_ON",
+   "count": 5
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:client-work:starfield-labs",
+   "type": "OBSERVED_ON",
+   "count": 1
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:client-work:superteam-earn",
+   "type": "OBSERVED_ON",
+   "count": 1
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:client-work:truelancer",
+   "type": "OBSERVED_ON",
+   "count": 6
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:client-work:upwork",
+   "type": "OBSERVED_ON",
+   "count": 17
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:client-work:wantedly",
+   "type": "OBSERVED_ON",
+   "count": 10
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:client-work:wellfound",
+   "type": "OBSERVED_ON",
+   "count": 10
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:client-work:workana",
+   "type": "OBSERVED_ON",
+   "count": 1
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:client-work:workship",
+   "type": "OBSERVED_ON",
+   "count": 9
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:client-work:x-email",
+   "type": "OBSERVED_ON",
+   "count": 1
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:client-work:ypai",
+   "type": "OBSERVED_ON",
+   "count": 9
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:client-work:zeerk",
+   "type": "OBSERVED_ON",
+   "count": 2
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:gmail:owner",
+   "type": "OBSERVED_ON",
+   "count": 1
+  },
+  {
+   "from": "hub:Response",
+   "to": "channel:ogiri:jigokuhen-jp",
+   "type": "OBSERVED_ON",
+   "count": 16
   },
   {
    "from": "hub:Response",
@@ -234,268 +2496,2395 @@
    "count": 82
   },
   {
-   "from": "hub:Response",
-   "to": "hub:Channel",
-   "type": "OBSERVED_ON",
-   "count": 275
-  },
-  {
-   "from": "hub:RevenueStream",
-   "to": "hub:Agent",
-   "type": "OPERATED_BY",
-   "count": 23
-  },
-  {
-   "from": "hub:RevenueStream",
-   "to": "hub:Blocker",
-   "type": "BLOCKED_BY",
-   "count": 18
-  },
-  {
-   "from": "hub:RevenueStream",
-   "to": "hub:MetricObservation",
-   "type": "MEASURED_BY",
-   "count": 49
-  },
-  {
    "from": "hub:Stimulus",
-   "to": "hub:Agent",
+   "to": "agent:pickle",
    "type": "AUTHORED_BY",
    "count": 163
   },
   {
    "from": "hub:Stimulus",
-   "to": "hub:Being",
+   "to": "being:cold-email:17fc14ed289f",
    "type": "TARGETS",
-   "count": 292
+   "count": 1
   },
   {
    "from": "hub:Stimulus",
-   "to": "hub:Channel",
+   "to": "being:comedy-live-audience",
+   "type": "TARGETS",
+   "count": 2
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "being:marketplace-client-prospect",
+   "type": "TARGETS",
+   "count": 273
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "being:ogiri-audience",
+   "type": "TARGETS",
+   "count": 16
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:99freelas",
    "type": "DELIVERS_VIA",
-   "count": 277
+   "count": 12
   },
   {
    "from": "hub:Stimulus",
-   "to": "hub:Modality",
-   "type": "USES_MODALITY",
-   "count": 292
+   "to": "channel:client-work:braintrust",
+   "type": "DELIVERS_VIA",
+   "count": 2
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:coconala",
+   "type": "DELIVERS_VIA",
+   "count": 39
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:contra",
+   "type": "DELIVERS_VIA",
+   "count": 4
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:crowdworks",
+   "type": "DELIVERS_VIA",
+   "count": 52
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:freelancer-com",
+   "type": "DELIVERS_VIA",
+   "count": 5
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:hubstaff-talent",
+   "type": "DELIVERS_VIA",
+   "count": 10
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:lancers",
+   "type": "DELIVERS_VIA",
+   "count": 58
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:legiit",
+   "type": "DELIVERS_VIA",
+   "count": 4
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:mercor",
+   "type": "DELIVERS_VIA",
+   "count": 5
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:starfield-labs",
+   "type": "DELIVERS_VIA",
+   "count": 1
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:superteam-earn",
+   "type": "DELIVERS_VIA",
+   "count": 1
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:truelancer",
+   "type": "DELIVERS_VIA",
+   "count": 6
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:upwork",
+   "type": "DELIVERS_VIA",
+   "count": 17
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:wantedly",
+   "type": "DELIVERS_VIA",
+   "count": 10
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:wellfound",
+   "type": "DELIVERS_VIA",
+   "count": 10
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:workana",
+   "type": "DELIVERS_VIA",
+   "count": 1
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:workship",
+   "type": "DELIVERS_VIA",
+   "count": 9
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:x-email",
+   "type": "DELIVERS_VIA",
+   "count": 1
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:ypai",
+   "type": "DELIVERS_VIA",
+   "count": 9
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:client-work:zeerk",
+   "type": "DELIVERS_VIA",
+   "count": 2
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:gmail:owner",
+   "type": "DELIVERS_VIA",
+   "count": 1
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:ogiri:jigokuhen-jp",
+   "type": "DELIVERS_VIA",
+   "count": 16
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "channel:youtube:comedy-recordings",
+   "type": "DELIVERS_VIA",
+   "count": 2
   },
   {
    "from": "hub:Stimulus",
    "to": "hub:Response",
    "type": "ELICITED",
    "count": 275
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "modality:text",
+   "type": "USES_MODALITY",
+   "count": 290
+  },
+  {
+   "from": "hub:Stimulus",
+   "to": "modality:video",
+   "type": "USES_MODALITY",
+   "count": 2
+  },
+  {
+   "from": "platform:99freelas",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:99freelas",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:alignerr",
+   "to": "agent:dr-eggbot",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:antinuous-research-fellowship",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:app-store",
+   "to": "agent:codex",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:app-store",
+   "to": "agent:grok-sanbo",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:bank-mufg",
+   "to": "agent:grok-sanbo",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:base",
+   "to": "agent:codex",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:bing-webmaster",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:bing-webmaster",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:bluesky",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:botpool",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:capafy",
+   "to": "agent:fucker",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:capafy",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 3
+  },
+  {
+   "from": "platform:cartesia-startups-grant",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:coconala",
+   "to": "agent:dr-eggbot",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:coconala",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:confluent-for-startups",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:contra",
+   "to": "agent:fucker",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:crowdworks",
+   "to": "agent:fucker",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:crowdworks",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:devto",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 2
+  },
+  {
+   "from": "platform:fiverr",
+   "to": "agent:fucker",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:freelancer-com",
+   "to": "agent:dots",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:guru",
+   "to": "agent:fucker",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:indent-for-startups",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:instagram",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:lancers",
+   "to": "agent:dr-eggbot",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:lancers",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:line-creators-market",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:linkedin",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 2
+  },
+  {
+   "from": "platform:liveblocks-for-startups",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:malt",
+   "to": "agent:dots",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:mastodon",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:mercor",
+   "to": "agent:fucker",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:mongodb-for-startups",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:near-agent-market",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:near-ai-agent-market",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:nostr",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 2
+  },
+  {
+   "from": "platform:note",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:note",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 2
+  },
+  {
+   "from": "platform:postiz",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:promptbase",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:promptbase",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 3
+  },
+  {
+   "from": "platform:sentry-for-startups",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:skima",
+   "to": "agent:dr-eggbot",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:soyfreelancer",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:stripe",
+   "to": "agent:codex",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:substack",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 2
+  },
+  {
+   "from": "platform:telegraph",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 2
+  },
+  {
+   "from": "platform:templar-community-grants",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:threads",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 2
+  },
+  {
+   "from": "platform:tiktok",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 2
+  },
+  {
+   "from": "platform:truelancer",
+   "to": "agent:fucker",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:tumblr",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 2
+  },
+  {
+   "from": "platform:upwork",
+   "to": "agent:dr-eggbot",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:wellfound",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:whop",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:wiro-for-startups",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:workana",
+   "to": "agent:dots",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "platform:x",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 2
+  },
+  {
+   "from": "platform:youtube",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:app-store:ios",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:bluesky:anicca-affirm-bsky-social",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:bluesky:aniccaapp-bsky-social",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:devto:aniccaapp",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:instagram:ani-cca1234",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:instagram:anicca-en",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:instagram:anicca-encards",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:instagram:anicca-ios",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:instagram:anicca-ios-jp",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:instagram:anicca-jp-videos",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:instagram:anicca123456",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:linkedin:daisuke-narita",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:linkedin:everfocus-labs",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:mastodon:anicca-affirm-mastodon-social",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:mastodon:aniccaapp-mastodon-social",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:nostr:npub1jtay3qxp",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:substack:aniccaai2026",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:substack:aniccabuddha",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:telegraph:anicca-telegraph",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:threads:anicca-en",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:tiktok:anicca-buddha",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:tiktok:anicca-he",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:tiktok:anicca-jp",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:tiktok:anicca-jp4",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:tiktok:anicca-jpx",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:tiktok:anicca-slideshow",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:tiktok:aniccaaffirmation",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:tiktok:aniccaen2",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:tiktok:hooklab-capafy",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:tumblr:dailyanicca",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:web:aniccaai-com",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:x:anicca-app",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:x:diceai0",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:x:manageraqo",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:youtube:anicca-affirmation-video",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:youtube:aniccaffirmations",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:youtube:impermanence-x4u",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 15
+  },
+  {
+   "from": "product:anicca",
+   "to": "revenue:app-store",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:capafy-agents",
+   "to": "channel:capafy:anicca",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:capafy-agents",
+   "to": "channel:x:selawmqt",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:capafy-agents",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "product:capafy-agents",
+   "to": "revenue:capafy",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:client-work",
+   "to": "revenue:alignerr",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:client-work",
+   "to": "revenue:coconala",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:client-work",
+   "to": "revenue:contra",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:client-work",
+   "to": "revenue:crowdworks",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:client-work",
+   "to": "revenue:fiverr",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:client-work",
+   "to": "revenue:freelancer-com",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:client-work",
+   "to": "revenue:guru",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:client-work",
+   "to": "revenue:lancers",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:client-work",
+   "to": "revenue:malt",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:client-work",
+   "to": "revenue:mercor",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:client-work",
+   "to": "revenue:skima",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:client-work",
+   "to": "revenue:truelancer",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:client-work",
+   "to": "revenue:upwork",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:client-work",
+   "to": "revenue:workana",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:dhamma",
+   "to": "channel:app-store:ios",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:dhamma",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 6
+  },
+  {
+   "from": "product:dhamma",
+   "to": "revenue:app-store",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:honne",
+   "to": "channel:app-store:ios",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:honne",
+   "to": "channel:tiktok:honnevideo",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:honne",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "product:honne",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 1
+  },
+  {
+   "from": "product:honne",
+   "to": "revenue:app-store",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:life-manager",
+   "to": "channel:bluesky:lifemanager-jp-bsky-social",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:life-manager",
+   "to": "channel:bluesky:lifemanagerapp-bsky-social",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:life-manager",
+   "to": "channel:mastodon:lifemanager-jp-mastodon-social",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:life-manager",
+   "to": "channel:mastodon:lifemanagerapp-mastodon-social",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:line-stickers",
+   "to": "channel:threads:stardust-doubutsu",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:line-stickers",
+   "to": "revenue:line-creators-market",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:monk-ebook",
+   "to": "channel:instagram:monk-mujo",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:monk-ebook",
+   "to": "channel:note:anicca123",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:monk-ebook",
+   "to": "channel:tiktok:monk-anicca",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:monk-ebook",
+   "to": "revenue:note",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:obou",
+   "to": "channel:instagram:obou-anicca",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:obou",
+   "to": "channel:tiktok:obou-anicca",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:promptbase-prompts",
+   "to": "channel:promptbase:keiodaisuke",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:promptbase-prompts",
+   "to": "channel:x:selawmqt",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:promptbase-prompts",
+   "to": "revenue:promptbase",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:sleep-reset",
+   "to": "channel:app-store:ios",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:sleep-reset",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "product:sleep-reset",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 6
+  },
+  {
+   "from": "product:sleep-reset",
+   "to": "revenue:app-store",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:thankful",
+   "to": "channel:app-store:ios",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:thankful",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 6
+  },
+  {
+   "from": "product:thankful",
+   "to": "revenue:app-store",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "product:x402-api",
+   "to": "revenue:x402",
+   "type": "MONETIZES_VIA",
+   "count": 1
+  },
+  {
+   "from": "revenue:alignerr",
+   "to": "agent:dr-eggbot",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:alignerr",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:alignerr",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:app-store",
+   "to": "agent:codex",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:app-store",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:bank-mufg",
+   "to": "agent:grok-sanbo",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:bank-mufg",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:bank-mufg",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:capafy",
+   "to": "agent:fucker",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:capafy",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:capafy",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:coconala",
+   "to": "agent:dr-eggbot",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:coconala",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:contra",
+   "to": "agent:fucker",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:contra",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:contra",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:crowdworks",
+   "to": "agent:fucker",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:crowdworks",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:fiverr",
+   "to": "agent:fucker",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:fiverr",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:fiverr",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:freelancer-com",
+   "to": "agent:dots",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:freelancer-com",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:freelancer-com",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:guru",
+   "to": "agent:fucker",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:guru",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:guru",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:lancers",
+   "to": "agent:dr-eggbot",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:lancers",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:lancers",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:line-creators-market",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:line-creators-market",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:line-creators-market",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:malt",
+   "to": "agent:dots",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:malt",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:malt",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:mercor",
+   "to": "agent:fucker",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:mercor",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:mercor",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:note",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:note",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:note",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:promptbase",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:promptbase",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:promptbase",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:skima",
+   "to": "agent:dr-eggbot",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:skima",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:skima",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:stripe",
+   "to": "agent:codex",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:stripe",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 4
+  },
+  {
+   "from": "revenue:truelancer",
+   "to": "agent:fucker",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:truelancer",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:truelancer",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:upwork",
+   "to": "agent:dr-eggbot",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:upwork",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:upwork",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:whop",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:whop",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:whop",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:workana",
+   "to": "agent:dots",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:workana",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:workana",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 2
+  },
+  {
+   "from": "revenue:x402",
+   "to": "agent:codex",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "revenue:x402",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
   }
  ],
  "platforms": [
   {
-   "name": "analytics ×1",
-   "kind": "analytics",
-   "connection_status": "disconnected",
-   "platforms": 1,
-   "channels": 0,
-   "observations": 1,
-   "fresh": 0,
+   "id": "platform:tiktok",
+   "name": "TikTok",
+   "kind": "social",
+   "connection_status": "live",
+   "channels": 12,
+   "observations": 36,
+   "fresh": 34,
    "stale": 0,
-   "disconnected": 1,
-   "unknown": 0,
-   "fresh_rate": 0.0
+   "disconnected": 2,
+   "fresh_rate": 0.944
   },
   {
-   "name": "analytics ×4",
+   "id": "platform:instagram",
+   "name": "Instagram",
+   "kind": "social",
+   "connection_status": "live",
+   "channels": 9,
+   "observations": 27,
+   "fresh": 18,
+   "stale": 0,
+   "disconnected": 9,
+   "fresh_rate": 0.667
+  },
+  {
+   "id": "platform:revenuecat",
+   "name": "RevenueCat",
    "kind": "analytics",
    "connection_status": "live",
-   "platforms": 4,
    "channels": 0,
-   "observations": 42,
-   "fresh": 39,
+   "observations": 26,
+   "fresh": 23,
    "stale": 0,
    "disconnected": 3,
-   "unknown": 0,
-   "fresh_rate": 0.929
+   "fresh_rate": 0.885
   },
   {
-   "name": "app_store ×1",
-   "kind": "app_store",
-   "connection_status": "not_applicable",
-   "platforms": 1,
-   "channels": 1,
-   "observations": 2,
-   "fresh": 0,
-   "stale": 2,
-   "disconnected": 0,
-   "unknown": 0,
-   "fresh_rate": 0.0
-  },
-  {
-   "name": "chain ×1",
-   "kind": "chain",
+   "id": "platform:bluesky",
+   "name": "Bluesky",
+   "kind": "social",
    "connection_status": "live",
-   "platforms": 1,
-   "channels": 0,
-   "observations": 3,
-   "fresh": 1,
-   "stale": 2,
-   "disconnected": 0,
-   "unknown": 0,
-   "fresh_rate": 0.333
+   "channels": 4,
+   "observations": 12,
+   "fresh": 8,
+   "stale": 0,
+   "disconnected": 4,
+   "fresh_rate": 0.667
   },
   {
-   "name": "email ×2",
-   "kind": "email",
-   "connection_status": "browser_only",
-   "platforms": 2,
+   "id": "platform:mastodon",
+   "name": "Mastodon",
+   "kind": "social",
+   "connection_status": "live",
+   "channels": 4,
+   "observations": 12,
+   "fresh": 8,
+   "stale": 0,
+   "disconnected": 4,
+   "fresh_rate": 0.667
+  },
+  {
+   "id": "platform:x",
+   "name": "X",
+   "kind": "social",
+   "connection_status": "live",
+   "channels": 4,
+   "observations": 12,
+   "fresh": 9,
+   "stale": 0,
+   "disconnected": 3,
+   "fresh_rate": 0.75
+  },
+  {
+   "id": "platform:mixpanel",
+   "name": "Mixpanel",
+   "kind": "analytics",
+   "connection_status": "live",
+   "channels": 0,
+   "observations": 9,
+   "fresh": 9,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": 1.0
+  },
+  {
+   "id": "platform:youtube",
+   "name": "YouTube",
+   "kind": "social",
+   "connection_status": "live",
+   "channels": 4,
+   "observations": 9,
+   "fresh": 6,
+   "stale": 0,
+   "disconnected": 3,
+   "fresh_rate": 0.667
+  },
+  {
+   "id": "platform:substack",
+   "name": "Substack",
+   "kind": "publishing",
+   "connection_status": "live",
    "channels": 2,
-   "observations": 0,
-   "fresh": 0,
+   "observations": 8,
+   "fresh": 4,
    "stale": 0,
-   "disconnected": 0,
-   "unknown": 0,
-   "fresh_rate": null
+   "disconnected": 4,
+   "fresh_rate": 0.5
   },
   {
-   "name": "hosting ×1",
-   "kind": "hosting",
-   "connection_status": "disconnected",
-   "platforms": 1,
-   "channels": 1,
-   "observations": 1,
-   "fresh": 0,
-   "stale": 0,
-   "disconnected": 1,
-   "unknown": 0,
-   "fresh_rate": 0.0
-  },
-  {
-   "name": "hosting ×1",
-   "kind": "hosting",
-   "connection_status": "live",
-   "platforms": 1,
-   "channels": 0,
-   "observations": 0,
-   "fresh": 0,
-   "stale": 0,
-   "disconnected": 0,
-   "unknown": 0,
-   "fresh_rate": null
-  },
-  {
-   "name": "marketplace ×41",
-   "kind": "marketplace",
-   "connection_status": "browser_only",
-   "platforms": 41,
-   "channels": 21,
-   "observations": 37,
-   "fresh": 0,
-   "stale": 4,
-   "disconnected": 33,
-   "unknown": 0,
-   "fresh_rate": 0.0
-  },
-  {
-   "name": "marketplace ×1",
+   "id": "platform:capafy",
+   "name": "Capafy",
    "kind": "marketplace",
    "connection_status": "live",
-   "platforms": 1,
    "channels": 1,
    "observations": 7,
    "fresh": 2,
    "stale": 0,
    "disconnected": 5,
-   "unknown": 0,
    "fresh_rate": 0.286
   },
   {
-   "name": "messaging ×4",
-   "kind": "messaging",
-   "connection_status": "browser_only",
-   "platforms": 4,
-   "channels": 4,
-   "observations": 0,
-   "fresh": 0,
+   "id": "platform:linkedin",
+   "name": "LinkedIn",
+   "kind": "social",
+   "connection_status": "live",
+   "channels": 2,
+   "observations": 6,
+   "fresh": 2,
    "stale": 0,
-   "disconnected": 0,
-   "unknown": 0,
-   "fresh_rate": null
+   "disconnected": 4,
+   "fresh_rate": 0.333
   },
   {
-   "name": "messaging ×1",
-   "kind": "messaging",
-   "connection_status": "not_applicable",
-   "platforms": 1,
+   "id": "platform:threads",
+   "name": "Threads",
+   "kind": "social",
+   "connection_status": "live",
+   "channels": 2,
+   "observations": 6,
+   "fresh": 3,
+   "stale": 0,
+   "disconnected": 3,
+   "fresh_rate": 0.5
+  },
+  {
+   "id": "platform:note",
+   "name": "note",
+   "kind": "publishing",
+   "connection_status": "live",
    "channels": 1,
-   "observations": 0,
-   "fresh": 0,
+   "observations": 6,
+   "fresh": 2,
    "stale": 0,
-   "disconnected": 0,
-   "unknown": 0,
-   "fresh_rate": null
+   "disconnected": 4,
+   "fresh_rate": 0.333
   },
   {
-   "name": "payments ×1",
-   "kind": "payments",
-   "connection_status": "browser_only",
-   "platforms": 1,
+   "id": "platform:google-search-console",
+   "name": "Google Search Console",
+   "kind": "analytics",
+   "connection_status": "live",
    "channels": 0,
-   "observations": 2,
+   "observations": 5,
+   "fresh": 5,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": 1.0
+  },
+  {
+   "id": "platform:promptbase",
+   "name": "PromptBase",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 5,
    "fresh": 0,
    "stale": 0,
-   "disconnected": 2,
-   "unknown": 0,
+   "disconnected": 5,
    "fresh_rate": 0.0
   },
   {
-   "name": "payments ×1",
+   "id": "platform:stripe",
+   "name": "Stripe",
    "kind": "payments",
    "connection_status": "live",
-   "platforms": 1,
    "channels": 0,
    "observations": 4,
    "fresh": 2,
    "stale": 2,
    "disconnected": 0,
-   "unknown": 0,
    "fresh_rate": 0.5
   },
   {
-   "name": "publishing ×2",
-   "kind": "publishing",
+   "id": "platform:base",
+   "name": "Base (x402 USDC)",
+   "kind": "chain",
    "connection_status": "live",
-   "platforms": 2,
-   "channels": 3,
-   "observations": 14,
-   "fresh": 6,
-   "stale": 0,
-   "disconnected": 8,
-   "unknown": 0,
-   "fresh_rate": 0.429
+   "channels": 0,
+   "observations": 3,
+   "fresh": 1,
+   "stale": 2,
+   "disconnected": 0,
+   "fresh_rate": 0.333
   },
   {
-   "name": "scheduler ×1",
+   "id": "platform:nostr",
+   "name": "Nostr",
+   "kind": "social",
+   "connection_status": "live",
+   "channels": 1,
+   "observations": 3,
+   "fresh": 1,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.333
+  },
+  {
+   "id": "platform:telegraph",
+   "name": "Telegraph",
+   "kind": "social",
+   "connection_status": "live",
+   "channels": 1,
+   "observations": 3,
+   "fresh": 1,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.333
+  },
+  {
+   "id": "platform:tumblr",
+   "name": "Tumblr",
+   "kind": "social",
+   "connection_status": "live",
+   "channels": 1,
+   "observations": 3,
+   "fresh": 1,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.333
+  },
+  {
+   "id": "platform:devto",
+   "name": "dev.to",
+   "kind": "social",
+   "connection_status": "live",
+   "channels": 1,
+   "observations": 3,
+   "fresh": 1,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.333
+  },
+  {
+   "id": "platform:alignerr",
+   "name": "Alignerr",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:app-store",
+   "name": "App Store",
+   "kind": "app_store",
+   "connection_status": "not_applicable",
+   "channels": 1,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 2,
+   "disconnected": 0,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:coconala",
+   "name": "Coconala",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 2,
+   "disconnected": 0,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:contra",
+   "name": "Contra",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:crowdworks",
+   "name": "CrowdWorks",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 2,
+   "disconnected": 0,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:fiverr",
+   "name": "Fiverr",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:freelancer-com",
+   "name": "Freelancer.com",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:guru",
+   "name": "Guru",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:line-creators-market",
+   "name": "LINE Creators Market",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:lancers",
+   "name": "Lancers",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:bank-mufg",
+   "name": "MUFG bank statement",
+   "kind": "payments",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:malt",
+   "name": "Malt",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:mercor",
+   "name": "Mercor",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:posthog",
+   "name": "PostHog",
+   "kind": "analytics",
+   "connection_status": "live",
+   "channels": 0,
+   "observations": 2,
+   "fresh": 2,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": 1.0
+  },
+  {
+   "id": "platform:skima",
+   "name": "SKIMA",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:truelancer",
+   "name": "Truelancer",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:upwork",
+   "name": "Upwork",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:whop",
+   "name": "Whop / Gumroad",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:workana",
+   "name": "Workana",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 2,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 2,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:bing-webmaster",
+   "name": "Bing Webmaster Tools",
+   "kind": "analytics",
+   "connection_status": "disconnected",
+   "channels": 0,
+   "observations": 1,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 1,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:netlify",
+   "name": "Netlify (aniccaai.com DNS + hosting)",
+   "kind": "hosting",
+   "connection_status": "disconnected",
+   "channels": 1,
+   "observations": 1,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 1,
+   "fresh_rate": 0.0
+  },
+  {
+   "id": "platform:postiz",
+   "name": "Postiz",
    "kind": "scheduler",
    "connection_status": "live",
-   "platforms": 1,
    "channels": 0,
    "observations": 1,
    "fresh": 1,
    "stale": 0,
    "disconnected": 0,
-   "unknown": 0,
    "fresh_rate": 1.0
   },
   {
-   "name": "social ×13",
+   "id": "platform:99freelas",
+   "name": "99Freelas",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:agentmail",
+   "name": "AgentMail",
+   "kind": "email",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:antinuous-research-fellowship",
+   "name": "Antinuous Research Fellowship",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:botpool",
+   "name": "Botpool",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:braintrust",
+   "name": "Braintrust",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:cartesia-startups-grant",
+   "name": "Cartesia Startups Grant",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:cloudflare",
+   "name": "Cloudflare",
+   "kind": "hosting",
+   "connection_status": "live",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:confluent-for-startups",
+   "name": "Confluent for Startups",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:gmail",
+   "name": "Gmail",
+   "kind": "email",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:hubstaff-talent",
+   "name": "Hubstaff Talent",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:indent-for-startups",
+   "name": "Indent for Startups",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:jigokuhen-jp",
+   "name": "Jigokuhen (大喜利地獄変)",
    "kind": "social",
    "connection_status": "live",
-   "platforms": 13,
-   "channels": 46,
-   "observations": 132,
-   "fresh": 92,
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
    "stale": 0,
-   "disconnected": 40,
-   "unknown": 0,
-   "fresh_rate": 0.697
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:line",
+   "name": "LINE",
+   "kind": "messaging",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:legiit",
+   "name": "Legiit",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:liveblocks-for-startups",
+   "name": "Liveblocks for Startups",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:mongodb-for-startups",
+   "name": "MongoDB for Startups",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:near-ai-agent-market",
+   "name": "NEAR AI Agent Market",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:near-agent-market",
+   "name": "NEAR Agent Market",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:sentry-for-startups",
+   "name": "Sentry for Startups",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:slack",
+   "name": "Slack",
+   "kind": "messaging",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:soyfreelancer",
+   "name": "SoyFreelancer",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:starfield-labs",
+   "name": "Starfield Labs",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:superteam-earn",
+   "name": "Superteam Earn",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:telegram",
+   "name": "Telegram",
+   "kind": "messaging",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:templar-community-grants",
+   "name": "Templar Community Grants",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:wantedly",
+   "name": "Wantedly",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:wellfound",
+   "name": "Wellfound",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:wiro-for-startups",
+   "name": "Wiro for Startups",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 0,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:workship",
+   "name": "Workship",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:x-email",
+   "name": "X/email",
+   "kind": "messaging",
+   "connection_status": "not_applicable",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:ypai",
+   "name": "YPAI",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:zeerk",
+   "name": "Zeerk",
+   "kind": "marketplace",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
+  },
+  {
+   "id": "platform:imessage",
+   "name": "iMessage / Boba",
+   "kind": "messaging",
+   "connection_status": "browser_only",
+   "channels": 1,
+   "observations": 0,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 0,
+   "fresh_rate": null
   }
- ]
+ ],
+ "note": "Every named object is a node. Stimulus/Response/MetricObservation/Blocker are aggregate hubs with status breakdowns (event volume). Unmeasured stays unmeasured; nothing is estimated."
 }
