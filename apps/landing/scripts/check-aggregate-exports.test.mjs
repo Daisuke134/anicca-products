@@ -49,3 +49,23 @@ test('a named graph can only reuse a checked public aggregate with its original 
     await assert.rejects(stageGraph(bad,async () => prior));
   }
 });
+
+test('the graph validator rejects future observations on every input path', () => {
+  const data = JSON.parse(readFileSync(new URL('../public/open/ontology-graph.json',import.meta.url)));
+  data.updated_at = '2999-01-01 09:00 JST';
+  data.updated_at_iso = '2999-01-01T00:00:00Z';
+  assert.throws(() => checkGraph(data));
+});
+
+test('platform groups cannot exceed the graph totals', () => {
+  const data = JSON.parse(readFileSync(new URL('../public/open/ontology-graph.json',import.meta.url)));
+  const row = data.platforms[0];
+  const channels = row.channels;
+  row.channels = (data.totals.objects_by_type.Channel ?? 0) + 1;
+  assert.throws(() => checkGraph(data));
+  row.channels = channels;
+  row.observations = row.fresh = data.totals.objects + 1;
+  row.stale = row.disconnected = row.unknown = 0;
+  row.fresh_rate = 1;
+  assert.throws(() => checkGraph(data));
+});
