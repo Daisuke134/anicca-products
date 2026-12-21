@@ -25,7 +25,8 @@ test('dashboard and team detail share the latest record, age and missing state',
     let now = Date.parse('2026-12-21T19:20:00+09:00');
     let timer;
     vm.runInNewContext(code, {
-      document: {getElementById: id => ({stamp, 'team-summary': summary})[id]},
+      addEventListener() {},
+      document: {addEventListener() {}, getElementById: id => ({stamp, 'team-summary': summary})[id]},
       Date: class extends Date {static now() {return now;}},
       fetch: async url => ({ok: url === '/open/team/team.json' && !!data, json: async () => data}),
       setTimeout: (fn, ms) => {timer = () => {now += ms; fn();};}
@@ -45,6 +46,55 @@ test('dashboard and team detail share the latest record, age and missing state',
   }
 });
 
+test('resume refreshes once, ignores late results and removes unverified counts', async () => {
+  const code = readFileSync(path.resolve(here, '../../public/open/team/activity.js'), 'utf8');
+  const nodes = {stamp:{}, counts:{}, 'team-summary':{}};
+  const events = {}, requests = [], timers = new Set();
+  const addEventListener = (name, callback) => { events[name] = callback; };
+  const document = {getElementById:id=>nodes[id], addEventListener, hidden:false};
+  vm.runInNewContext(code, {
+    document, addEventListener,
+    Date:class extends Date {static now(){return Date.parse('2026-12-21T23:30:00+09:00')}},
+    fetch: () => new Promise(resolve => requests.push(resolve)),
+    setTimeout: fn => timers.add(fn) && fn, clearTimeout: fn => timers.delete(fn)
+  });
+  const visibility = hidden => {document.hidden=hidden; events.visibilitychange?.();};
+  async function reply(index, time, verified) {
+    requests[index]({ok:!!time, json:async()=>({
+      built_at:'2026-12-21 '+time+' JST',days:{'2026-12-21':{verified}}
+    })});
+    await new Promise(resolve=>setImmediate(resolve));
+  }
+  events.pageshow?.({persisted:false});
+  visibility(false);
+  assert.equal(requests.length, 1);
+  await reply(0, '21:59', 17);
+  assert.equal(timers.size, 1);
+  visibility(true);
+  visibility(false);
+  assert.equal(requests.length, 2);
+  assert.equal(timers.size, 0);
+  events.pagehide({persisted:true});
+  visibility(true);
+  visibility(false);
+  events.pageshow({persisted:true});
+  assert.equal(requests.length, 3);
+  await reply(2, '23:23', 31);
+  await reply(1, '22:10', 20);
+  assert.equal(nodes.stamp.textContent, 'Last record 2026-12-21 23:23 JST');
+  assert.equal(nodes['team-summary'].textContent, 'Verification 31');
+  assert.match(nodes.counts.innerHTML, /<td>31<\/td>/);
+  assert.equal(timers.size, 1);
+  events.pagehide({persisted:true});
+  events.pageshow({persisted:true});
+  assert.equal(requests.length, 4);
+  await reply(3, null);
+  assert.match(nodes.stamp.textContent, /Unknown/);
+  assert.equal(nodes['team-summary'].textContent, '');
+  assert.equal(nodes.counts.innerHTML, '');
+  assert.equal(timers.size, 0);
+});
+
 test('only aggregate stage counts and observation dates are public', async () => {
   const data = JSON.parse(readFileSync(teamJsonPath));
   assert.deepEqual(Object.keys(data).sort(), ['built_at', 'days']);
@@ -52,7 +102,8 @@ test('only aggregate stage counts and observation dates are public', async () =>
   const show = async (stamp, ok=true, counts={verified:3,PRIVATE:1}) => {
     const nodes = {};
     vm.runInNewContext(code, {
-      document:{getElementById:id=>id==='team-summary'?null:(nodes[id] ||= {})},
+      addEventListener() {},
+      document:{addEventListener() {}, getElementById:id=>id==='team-summary'?null:(nodes[id] ||= {})},
       Date:class extends Date {static now(){return Date.parse('2025-01-01T10:00:00+09:00')}},
       fetch:async()=>({ok,json:async()=>({built_at:stamp,owners:['PRIVATE'],days:{'2025-01-01':counts}})}),
       setTimeout:()=>{}
