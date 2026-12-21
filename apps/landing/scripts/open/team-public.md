@@ -19,3 +19,5 @@ Show activity coverage and quota coverage independently against the same positiv
 Use the simulation and twin snapshots’ own observation times. A newer intervention sample cannot refresh the twin timestamp. Show STALE after two hours, preserve the observation time, and mark missing or future timestamps as unknown. An old or unknown twin observation cannot establish a running daemon.
 
 Replace social_accounts at every depth with social_summary. Count source accounts and report only total and measured for followers, likes, comments, posts and impressions_7d. Use nonnegative safe integers, preserve measured zeros, and leave totals unknown without observations. Strip individual rows and unexpected fields even when a legacy collector or a precomputed summary supplies them. Reapplying the projection must preserve the same summary.
+
+The intervention card labels a single Jetstream observation SAMPLED. It cannot establish that a resident worker is running or stopped. Keep the card’s stale warning for old observations. Missing, invalid or future observation times give UNKNOWN. Show each missing value as unmeasured and preserve measured zeros independently.

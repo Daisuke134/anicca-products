@@ -530,30 +530,33 @@ function openCardObservation(stamp){
 <script>
 (function(){
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function row(k,v){return '<tr><td>'+esc(k)+'</td><td>'+esc(v)+'</td></tr>';}
+  function reading(v){return v==null||v===''?'unmeasured':v;}
+  function row(k,v){return '<tr><td>'+esc(k)+'</td><td>'+esc(reading(v))+'</td></tr>';}
   function render(d){
     var el=document.getElementById('intervention-loop'); if(!el) return;
-    var ageMin=null, stale=false;
-    if(d.updated_at_iso){ ageMin=Math.round((Date.now()-new Date(d.updated_at_iso).getTime())/60000); stale=ageMin>150; }
-    var running=(d.status==='RUNNING')&&!stale;
-    var statusLabel=running?'● RUNNING':((d.status==='STALE'||stale)?'● STALE':'● STOPPED');
     var s=d.jetstream_sample||{}, iv=d.interventions||{}, pr=d.predictions||{}, dm=d.daemon||{};
-    var byClass=s.by_class?Object.keys(s.by_class).map(function(k){return k+' '+s.by_class[k];}).join(' · '):'unmeasured';
+    var age=Date.now()-Date.parse(d.updated_at_iso);
+    var ageMin=Number.isFinite(age)&&age>=0?Math.round(age/60000):null;
+    var status=['SAMPLED','RUNNING','STOPPED','STALE'].includes(d.status)?d.status:'UNKNOWN';
+    if(status==='RUNNING' && d.jetstream_sample && dm.state!=='RUNNING') status='SAMPLED';
+    if(ageMin==null) status='UNKNOWN';
+    else if(ageMin>150) status='STALE';
+    var byClass=s.by_class?Object.keys(s.by_class).map(function(k){return k+' '+reading(s.by_class[k]);}).join(' · '):'unmeasured';
     el.innerHTML=
-      '<div class="m"><b style="color:'+(running?'#1a7f37':'#b42318')+'">'+statusLabel+'</b> — last updated '+esc(d.updated_at)+(ageMin==null?'':' ('+ageMin+' min ago)')+' · '+esc(d.refresh||'')+'</div>'
+      '<div class="m"><b>● '+status+'</b> — last updated '+esc(d.updated_at||d.updated_at_iso||'unknown')+(ageMin==null?'':' ('+ageMin+' min ago)')+' · '+esc(d.refresh||'')+'</div>'
       +(d.status_reason?'<div class="m">'+esc(d.status_reason)+'</div>':'')
       +'<table>'
-      +row('Jetstream messages (60s sample)', s.messages_seen==null?'unmeasured':s.messages_seen+' msgs · '+s.posts_seen+' posts · '+s.en_posts_seen+' EN posts')
-      +row('Distress signals detected', s.distress_signals==null?'unmeasured':s.distress_signals+' in sample · '+s.signals_per_min+'/min')
-      +row('Dukkha total (weighted)', s.dukkha_per_min==null?'unmeasured':s.dukkha_per_min+' /min (sum '+s.dukkha_weight_sum+')')
+      +row('Jetstream messages (60s sample)', reading(s.messages_seen)+' msgs · '+reading(s.posts_seen)+' posts · '+reading(s.en_posts_seen)+' EN posts')
+      +row('Distress signals detected', reading(s.distress_signals)+' in sample · '+reading(s.signals_per_min)+'/min')
+      +row('Dukkha total (weighted)', s.dukkha_per_min==null?null:s.dukkha_per_min+' /min (sum '+reading(s.dukkha_weight_sum)+')')
       +row('By obsession class', byClass)
-      +row('Crisis-flagged (never reply target)', s.crisis_flagged==null?'unmeasured':s.crisis_flagged)
-      +row('Shadow intervention events', iv.shadow_events_recorded==null?'unmeasured — '+(iv.shadow_events_note||''):iv.shadow_events_recorded)
+      +row('Crisis-flagged (never reply target)', s.crisis_flagged)
+      +row('Shadow intervention events', iv.shadow_events_recorded==null?iv.shadow_events_note:iv.shadow_events_recorded)
       +row('Replies sent', iv.replies_sent)
-      +row('Silence gate', iv.silence_gate||'')
+      +row('Silence gate', iv.silence_gate)
       +row('Real outcomes measured', iv.real_outcomes_measured)
-      +row('Predictions preregistered (open)', pr.registry_open==null?'unmeasured':pr.registry_open+' open · '+pr.registry_resolved_recent+' resolved recently · SIM-GATE preregistrations '+(pr.sim_gate_preregistrations==null?'unmeasured':pr.sim_gate_preregistrations))
-      +row('Daemon (resident worker)', (dm.state||'')+' · last heartbeat '+(dm.last_heartbeat||'')+' · blocker: '+(dm.blocker||''))
+      +row('Predictions preregistered (open)', reading(pr.registry_open)+' open · '+reading(pr.registry_resolved_recent)+' resolved recently · SIM-GATE preregistrations '+reading(pr.sim_gate_preregistrations))
+      +row('Daemon (resident worker)', (dm.state||'UNKNOWN')+' · last heartbeat '+reading(dm.last_heartbeat)+(dm.blocker?' · blocker: '+dm.blocker:''))
       +'</table>'
       +'<p class="zero" style="margin:6px 0 0">'+esc(d.method||'')+' Source: '+esc(pr.source||'')+'</p>';
   }
