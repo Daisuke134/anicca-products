@@ -1,19 +1,19 @@
 {
- "updated_at": "2026-12-21 09:03 JST",
- "updated_at_iso": "2026-12-21T09:03:58.280253+09:00",
+ "updated_at": "2026-12-21 09:11 JST",
+ "updated_at_iso": "2026-12-21T09:11:03.100316+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "source": "anicca-ops team/ontology/latest.json (build_ontology.py)",
- "ontology_built_at": "2026-12-20T21:07+09:00",
+ "ontology_built_at": "2026-12-21T09:07+09:00",
  "totals": {
-  "objects": 1103,
-  "links": 2256,
+  "objects": 1107,
+  "links": 2262,
   "objects_by_type": {
    "Agent": 14,
    "Being": 4,
    "Blocker": 56,
-   "Channel": 79,
+   "Channel": 80,
    "Company": 1,
-   "MetricObservation": 262,
+   "MetricObservation": 265,
    "Modality": 2,
    "Platform": 76,
    "Product": 13,
@@ -24,10 +24,10 @@
   },
   "links_by_type": {
    "OWNS": 13,
-   "BLOCKED_BY": 229,
-   "MEASURED_BY": 262,
-   "DISTRIBUTES_ON": 55,
-   "OPERATED_BY": 96,
+   "BLOCKED_BY": 230,
+   "MEASURED_BY": 265,
+   "DISTRIBUTES_ON": 56,
+   "OPERATED_BY": 97,
    "MONETIZES_VIA": 27,
    "USES_MODALITY": 292,
    "TARGETS": 292,
@@ -37,14 +37,15 @@
    "OBSERVED_ON": 275
   },
   "observations_by_freshness": {
-   "fresh": 159,
-   "disconnected": 92,
+   "fresh": 161,
+   "disconnected": 93,
    "stale": 11
   },
   "integrity_errors": 0,
   "dangling_links": 0,
   "fully_connected_surfaces": 0,
-  "fully_connected_note": "sim-gate PASS + intervention_id + measured actual joined per surface; measured 0 on 2026-12-13 (files/ontology-connection-inventory-2026-12-13.md)"
+  "denominator_surfaces": 24,
+  "fully_connected_note": "Live surfaces with a preregistered intervention matched to a fresh measured outcome."
  },
  "nodes": [
   {
@@ -429,6 +430,13 @@
    "id": "channel:instagram:anicca-jp-videos",
    "type": "Channel",
    "name": "Instagram anicca.jp.videos",
+   "status": "unknown",
+   "detail": ""
+  },
+  {
+   "id": "channel:instagram:anicca123456",
+   "type": "Channel",
+   "name": "Instagram anicca123456",
    "status": "unknown",
    "detail": ""
   },
@@ -1597,12 +1605,12 @@
   {
    "id": "hub:MetricObservation",
    "type": "MetricObservation",
-   "name": "MetricObservation ×262",
+   "name": "MetricObservation ×265",
    "status": "hub",
-   "count": 262,
+   "count": 265,
    "breakdown": {
-    "fresh": 159,
-    "disconnected": 92,
+    "fresh": 161,
+    "disconnected": 93,
     "stale": 11
    }
   },
@@ -1770,6 +1778,18 @@
   },
   {
    "from": "channel:instagram:anicca-jp-videos",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 3
+  },
+  {
+   "from": "channel:instagram:anicca123456",
+   "to": "agent:muse",
+   "type": "OPERATED_BY",
+   "count": 1
+  },
+  {
+   "from": "channel:instagram:anicca123456",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
    "count": 3
@@ -2330,7 +2350,7 @@
    "from": "hub:MetricObservation",
    "to": "hub:Blocker",
    "type": "BLOCKED_BY",
-   "count": 92
+   "count": 93
   },
   {
    "from": "hub:Response",
@@ -3097,6 +3117,12 @@
   {
    "from": "product:anicca",
    "to": "channel:instagram:anicca-jp-videos",
+   "type": "DISTRIBUTES_ON",
+   "count": 1
+  },
+  {
+   "from": "product:anicca",
+   "to": "channel:instagram:anicca123456",
    "type": "DISTRIBUTES_ON",
    "count": 1
   },
@@ -3961,6 +3987,18 @@
    "fresh_rate": 0.944
   },
   {
+   "id": "platform:instagram",
+   "name": "Instagram",
+   "kind": "social",
+   "connection_status": "live",
+   "channels": 9,
+   "observations": 27,
+   "fresh": 18,
+   "stale": 0,
+   "disconnected": 9,
+   "fresh_rate": 0.667
+  },
+  {
    "id": "platform:revenuecat",
    "name": "RevenueCat",
    "kind": "analytics",
@@ -3971,18 +4009,6 @@
    "stale": 0,
    "disconnected": 3,
    "fresh_rate": 0.885
-  },
-  {
-   "id": "platform:instagram",
-   "name": "Instagram",
-   "kind": "social",
-   "connection_status": "live",
-   "channels": 8,
-   "observations": 24,
-   "fresh": 16,
-   "stale": 0,
-   "disconnected": 8,
-   "fresh_rate": 0.667
   },
   {
    "id": "platform:bluesky",
