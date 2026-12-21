@@ -163,12 +163,40 @@ export function publicDashboard(name, data) {
     return typeof value === 'string' && internalPath.test(value) ? null : value;
   }));
   if (Array.isArray(data.loops)) projected.registered_loops=data.loops.length || null;
+  const count=n=>Number.isSafeInteger(n) && n>=0 ? n : null;
+  if (name === 'simulation-explainability.json') {
+    const {updated_at, audit}=projected;
+    const fields=['twin_preregistrations','with_original_explainability','chosen_always_A','resolved_with_actual',
+      'presim_log_rows','presim_log_with_intervention_id','presim_log_with_actual'];
+    return {
+      updated_at:typeof updated_at==='string' && /^\d{4}-\d\d-\d\dT/.test(updated_at) && Number.isFinite(Date.parse(updated_at)) ? updated_at : null,
+      audit:Object.fromEntries(fields.map(key=>[key,count(audit?.[key])])),
+    };
+  }
+  if (name === 'client-work.json' || name === 'transparency.json') {
+    const updated_at=/^\d{4}-\d\d-\d\d \d\d:\d\d JST$/.test(projected.updated_at) ? projected.updated_at : null;
+    if (name === 'transparency.json') {
+      const t=projected.totals || {};
+      return {updated_at, totals:{
+        preregistered:count(t.preregistered),
+        resolved_with_measured_diff:count(t.resolved_with_measured_diff),
+        calibration_pairs:count(t.calibration_pairs),
+      }};
+    }
+    const platforms=Array.isArray(projected.platforms) ? projected.platforms.map(row=>({
+      platform:typeof row?.platform === 'string' ? row.platform : null,
+      listings:count(row?.listings),
+    })) : null;
+    return {updated_at,platforms,listing_count:Array.isArray(projected.listings)
+      ? projected.listings.length : count(projected.listing_count)};
+  }
   return projected;
 }
 
 export function projectPublicFiles(root) {
   for (const name of ['data.json','metrics.json','costs.json','company-score.json','usage-snapshot.json',
-    'claims-snapshot.json','life.json','company-todo.json','token-survival.json','team/team.json','training-feed.json']) {
+    'claims-snapshot.json','life.json','company-todo.json','token-survival.json','team/team.json','training-feed.json',
+    'intervention-loop.json','twin-dashboard.json','client-work.json','transparency.json','simulation-explainability.json']) {
     const file=join(root,name);
     if (!existsSync(file)) continue;
     const original=JSON.parse(readFileSync(file,'utf8'));

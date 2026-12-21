@@ -190,3 +190,43 @@ test('public snapshots strip local routes and withdrawn section names but retain
     assert.deepEqual(out.box_refresh.preserved_rich_sections,['summary']);
   }
 });
+
+test('separate feeds publish counts without private notes or per-account rows', async t => {
+  const {projectPublicFiles}=await import('./stage-open-data.mjs');
+  const {outputDir}=fixture(t);
+  const raw={updated_at:'2026-12-21 11:00 JST', source:'team/PRIVATE', upcoming_charges:['PRIVATE'],
+    predictions:{registry_open:0,source:'files/PRIVATE'}, daemon:{blocker:'anicca-ops/PRIVATE'}};
+  const input={
+    'intervention-loop':raw,'twin-dashboard':raw,
+    'client-work':{...raw,platforms:[{platform:'Shop',listings:5,account:'PRIVATE'}],listings:[{action:'PRIVATE'}]},
+    transparency:{...raw,totals:{preregistered:1,resolved_with_measured_diff:0,calibration_pairs:null,extra:'PRIVATE'},items:['PRIVATE']},
+  };
+  const read=name=>JSON.parse(readFileSync(join(outputDir,name+'.json'),'utf8'));
+  for(const [key,value] of Object.entries(input)) writeFileSync(join(outputDir,key+'.json'),JSON.stringify(value));
+  projectPublicFiles(outputDir);
+  projectPublicFiles(outputDir);
+  for(const key of Object.keys(input)) assert.doesNotMatch(JSON.stringify(read(key)),/PRIVATE/);
+  assert.deepEqual(read('client-work'),{updated_at:raw.updated_at,platforms:[{platform:'Shop',listings:5}],listing_count:1});
+  assert.deepEqual(read('transparency'),{updated_at:raw.updated_at,totals:{preregistered:1,resolved_with_measured_diff:0,calibration_pairs:null}});
+  for(const name of ['intervention-loop','twin-dashboard']) assert.equal(read(name).predictions.registry_open,0);
+});
+
+test('simulation audit exposes only named counts and observation time', async t => {
+  const {projectPublicFiles}=await import('./stage-open-data.mjs');
+  const {outputDir}=fixture(t);
+  const path=join(outputDir,'simulation-explainability.json');
+  const updated_at='2026-12-14T00:41:10+09:00';
+  writeFileSync(path,JSON.stringify({updated_at,interventions:[{persona_id:'PRIVATE'}],
+    audit:{with_original_explainability:0,twin_preregistrations:1,chosen_always_A:-1,extra:3,not_simulated_examples:['PRIVATE']}}));
+  projectPublicFiles(outputDir);
+  assert.deepEqual(JSON.parse(readFileSync(path,'utf8')),{updated_at,audit:{
+    with_original_explainability:0,twin_preregistrations:1,chosen_always_A:null,resolved_with_actual:null,
+    presim_log_rows:null,presim_log_with_intervention_id:null,presim_log_with_actual:null}});
+});
+
+test('dashboard source labels only reference public feeds', () => {
+  const html=readFileSync(new URL('../public/open/index.html',import.meta.url),'utf8');
+  const labels=html.match(/<p [^>]*>[^<]*Sources?: [^<]*<\/p>/g);
+  assert.ok(labels?.length);
+  assert.ok(!labels.some(s=>/anicca-ops|\bteam\/|\.py\b/.test(s)));
+});
