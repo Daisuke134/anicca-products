@@ -96,3 +96,63 @@ test('keep the latest verified production screens across Export timeouts without
   assert.equal(seed(sample('2026-12-17T04:58Z')),false);
   assert.deepEqual(target.product_analytics.anicca_ios,expected);
 });
+
+test('publishing blocks individual records even when refresh jobs restore old schemas', async () => {
+  const { publicDashboard } = await import('./stage-open-data.mjs');
+  const privateRows = [{owner:'PRIVATE',task_id:'PRIVATE'}];
+  const data = { handoffs: ['PRIVATE'], agents: privateRows, by_agent: privateRows, loops:privateRows,
+    agent_efficiency:{agents: privateRows}, usage_snapshot:{bots: privateRows},
+    businesses:[{name:'Business',owner:'PRIVATE'}], public_work:privateRows,naive:{agents:13} };
+  assert.deepEqual(publicDashboard('metrics.json', data),
+    {registered_loops:1,businesses:[{name:'Business'}],naive:{agents:13}});
+  for(const file of ['usage-snapshot.json','life.json','company-todo.json','claims-snapshot.json'])
+    assert.doesNotMatch(JSON.stringify(publicDashboard(file,{tasks:privateRows,bots:privateRows,notes:['PRIVATE']})), /PRIVATE/);
+  assert.doesNotMatch(JSON.stringify(publicDashboard('token-survival.json',{agents:privateRows,guard_actions:['PRIVATE']})), /PRIVATE/);
+  assert.throws(()=>publicDashboard('team/team.json',{owners:privateRows}));
+});
+
+test('legacy training exports are projected before deployment, including nested records', async () => {
+  const {publicDashboard} = await import('./stage-open-data.mjs');
+  const result = publicDashboard('training-feed.json', {
+    recent_training_rows:[{training_id:'PRIVATE',public_artifact_url:'PRIVATE'}], source_ledgers:['PRIVATE'],
+    totals:{training_rows:23,notes:'PRIVATE'}, platforms:[{platform:'bluesky',name:'PRIVATE',
+      latest_ts_jst:'PRIVATE',account:'PRIVATE',measured_reactions:5,ontology_connection:'PRIVATE'}]});
+  assert.equal(result.totals.training_rows,23);
+  assert.equal(result.platforms[0].measured_reactions,5);
+  assert.doesNotMatch(JSON.stringify(result),/PRIVATE|recent_training_rows|latest_ts_jst/);
+});
+
+test('public ontology presents aggregate training observations only', () => {
+  const html = readFileSync(new URL('../public/ontology/index.html', import.meta.url),'utf8');
+  assert.doesNotMatch(html,/recent_training_rows|training_id|public_artifact_url|presim_score|EN post ->/);
+  assert.match(html,/fmtNum\(tot.measured_reactions\)/);
+});
+
+test('company score publishes only its timestamp and numeric total', async () => {
+  const {publicDashboard} = await import('./stage-open-data.mjs');
+  const project = overall => publicDashboard('company-score.json', {
+    generated_at:'2026-12-20T00:00:00Z', overall, metrics:{internal:true}
+  });
+  assert.deepEqual(project(0), {generated_at:'2026-12-20T00:00:00.000Z', overall:0});
+  assert.equal(project({internal:true}).overall, null);
+});
+
+test('ontology groups distinguish unknown coverage from measured zero and mark stale observations', async () => {
+  const {runInNewContext} = await import('node:vm');
+  const html = readFileSync(new URL('../public/ontology/index.html', import.meta.url),'utf8');
+  const render = html.slice(html.indexOf('function renderOntology()'),html.indexOf('function renderLoop()'));
+  const fields = {};
+  const $ = key => fields[key] ??= {querySelectorAll:()=>[]};
+  const totals = {denominator_surfaces:24,observations_by_freshness:{fresh:3,disconnected:1,stale:2}};
+  const state = {onto:{totals,updated_at_iso:'2020-01-01T00:00:00Z'},activeTypes:new Set()};
+  const run = () => runInNewContext(render+';renderOntology()', {state,$,fmtNum:n=>String(n),
+      buildGraphLayout(){},renderPlatforms(){}});
+  run();
+  assert.equal(fields['k-connected'].textContent,'Unknown');
+  assert.match(fields['onto-updated'].textContent,/STALE/);
+  assert.equal(fields['k-fresh'].textContent,'50%');
+  totals.fully_connected_surfaces=0;
+  run();
+  assert.equal(fields['k-connected'].textContent,'0 / 24');
+  assert.match(html,/Platform groups/);
+});

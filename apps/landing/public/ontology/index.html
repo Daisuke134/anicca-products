@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Anicca Live Ontology &amp; Real-Time Bluesky Intervention Graph</title>
-<meta name="description" content="The most transparent ontology in the world: live Anicca production ontology graph, platform freshness, and real-time Bluesky Jetstream closed-loop intervention monitor. Zero mocks, zero PII." />
+<title>Anicca Ontology &amp; Intervention Statistics</title>
+<meta name="description" content="Aggregate ontology, platform observation freshness and intervention statistics." />
 <style>
   :root {
     --bg: #0b0d12; --surface: #121620; --surface-2: #181e2c; --border: #252e42;
@@ -88,9 +88,9 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>Anicca Live Ontology, All-Platform Interventions &amp; Incremental Training Feed</h1>
+      <h1>Anicca Ontology &amp; Intervention Statistics</h1>
       <p class="sub">
-        The world&#39;s most transparent live ontology. Every object, link, platform freshness rate, and Bluesky Jetstream intervention telemetry reading on this page comes directly from live production feeds. <strong>Zero mock data. Zero hardcoded triples. Zero PII.</strong>
+        Counts are grouped by object type, relationship and platform category. Check observation times before interpreting the data.
       </p>
       <div class="badges">
         <span class="badge"><span id="onto-dot" class="dot"></span>Ontology: <span id="onto-updated">loading...</span></span>
@@ -100,7 +100,7 @@
       </div>
     </div>
     <div class="header-actions">
-      <button id="btn-refresh" type="button">Refresh Live JSON</button>
+      <button id="btn-refresh" type="button">Refresh reports</button>
       <a class="btn" href="/open/ontology-graph.json" target="_blank" rel="noopener">ontology-graph.json</a>
       <a class="btn" href="/open/intervention-loop.json" target="_blank" rel="noopener">intervention-loop.json</a>
       <a class="btn" href="/open/training-feed.json" target="_blank" rel="noopener">training-feed.json</a>
@@ -112,7 +112,7 @@
     <div class="kpi"><div class="kpi-label">Ontology Objects</div><div class="kpi-val" id="k-objects">-</div><div class="kpi-sub" id="k-nodes-sub">loading...</div></div>
     <div class="kpi"><div class="kpi-label">Ontology Links</div><div class="kpi-val" id="k-links">-</div><div class="kpi-sub" id="k-edges-sub">loading...</div></div>
     <div class="kpi"><div class="kpi-label">Graph Integrity</div><div class="kpi-val" id="k-integrity">-</div><div class="kpi-sub" id="k-dangling-sub">errors / dangling</div></div>
-    <div class="kpi"><div class="kpi-label">Observation Freshness</div><div class="kpi-val" id="k-fresh">-</div><div class="kpi-sub" id="k-fresh-sub">fresh vs disconnected</div></div>
+    <div class="kpi"><div class="kpi-label">Observation Freshness</div><div class="kpi-val" id="k-fresh">-</div><div class="kpi-sub" id="k-fresh-sub">fresh / all observations</div></div>
     <div class="kpi"><div class="kpi-label">Fully Connected Surfaces</div><div class="kpi-val" id="k-connected">-</div><div class="kpi-sub">sim-gate + id + actual</div></div>
     <div class="kpi"><div class="kpi-label">Bluesky Signals / min</div><div class="kpi-val" id="k-bsky-spm">-</div><div class="kpi-sub" id="k-bsky-sub">server 60s sample</div></div>
   </section>
@@ -122,7 +122,7 @@
         <span>Interactive Production Ontology Graph</span>
         <span style="font-family:var(--mono);font-size:0.78rem;color:var(--muted)" id="graph-count">loading...</span>
       </h2>
-      <p class="card-desc">Live nodes and aggregate hubs from <code>/open/ontology-graph.json</code> (built from <code>team/ontology/latest.json</code>). Click any node to inspect its live edges; toggle types or search to filter.</p>
+      <p class="card-desc">Each node represents a group of objects. Select a group to inspect relationship counts.</p>
       <div class="toolbar">
         <input id="node-search" type="search" placeholder="Search node name, id, or status..." />
         <button id="btn-reset-view" type="button">Reset View</button>
@@ -137,7 +137,7 @@
     </section>
     <aside class="inspector" id="inspector">
       <h3>Node Inspector</h3>
-      <p class="card-desc" id="insp-empty">Click any node in the graph to inspect its live ontology attributes and edges.</p>
+      <p class="card-desc" id="insp-empty">Click any node in the graph to inspect the group and its relationships.</p>
       <div id="insp-body" style="display:none">
         <div class="kv" id="insp-kv"></div>
         <h3 style="margin-top:12px">Connected Edges (<span id="insp-edge-count">0</span>)</h3>
@@ -147,63 +147,39 @@
   </div>
   <section class="card">
     <h2>
-      <span>All-Platform Live Interventions Matrix (Live Only · NO DRY RUNS)</span>
+      <span>Intervention records by platform</span>
       <span class="tag live" id="mp-summary">loading...</span>
     </h2>
     <p class="card-desc">
-      Real-time suffering &amp; obsession interventions tracked across <strong>all platforms</strong> (X, Bluesky, Instagram, Threads, Reddit, YouTube, TikTok, Mastodon). Dry runs are prohibited (<code>dry_run_allowed: false</code>). Disconnected or unwired platforms are shown honestly as 0 until live interventions fire.
+      Counts reflect the reporting window in the ledger. Missing records do not establish zero activity.
+      Reactions do not establish a change in well-being.
     </p>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th>Platform</th>
-            <th>Ontology Conn</th>
-            <th>Intervention Loop State</th>
-            <th>Live Interventions</th>
-            <th>Measured Reactions</th>
-            <th>Training Rows</th>
-            <th>Latest Live (JST)</th>
-            <th>Policy</th>
+            <th>Live records</th>
+            <th>Reactions measured</th>
+            <th>Training rows</th>
           </tr>
         </thead>
-        <tbody id="mp-tbody"><tr><td colspan="8">loading /open/training-feed.json...</td></tr></tbody>
+        <tbody id="mp-tbody"><tr><td colspan="4">loading /open/training-feed.json...</td></tr></tbody>
       </table>
     </div>
   </section>
 
   <section class="card">
     <h2>
-      <span>Incremental Training Data Feed (Ontology Continuous Improvement Ledger)</span>
-      <div style="display:flex;gap:8px;align-items:center">
-        <input id="train-search" type="search" placeholder="Filter by platform, domain, id..." />
-        <a class="btn" href="/open/training-feed.json" target="_blank" rel="noopener">Raw Feed JSON</a>
-      </div>
+      <span>Training data coverage</span>
+      <a class="btn" href="/open/training-feed.json">Aggregate data</a>
     </h2>
-    <p class="card-desc">
-      Every live intervention result and measured user reaction flows into <code>team/ontology/training-feed.jsonl</code> (published to <code>/open/training-feed.json</code>) as incremental training data for recursive self-improvement. Zero synthetic/mock rows; all third-party handles and raw texts stripped.
-    </p>
+    <p class="card-desc">Only platform totals are shared. Individual interventions and predictions remain private.</p>
     <div class="kpis" style="margin-bottom:14px">
       <div class="kpi"><div class="kpi-label">Training Rows</div><div class="kpi-val" id="t-rows">-</div><div class="kpi-sub">real production ledger</div></div>
       <div class="kpi"><div class="kpi-label">Live Interventions</div><div class="kpi-val" id="t-live">-</div><div class="kpi-sub">dry_run: false only</div></div>
-      <div class="kpi"><div class="kpi-label">Measured Reactions</div><div class="kpi-val" id="t-measured">-</div><div class="kpi-sub">joined real outcomes</div></div>
-      <div class="kpi"><div class="kpi-label">Closed-Loop Platforms</div><div class="kpi-val" id="t-closed">-</div><div class="kpi-sub">of 8 target platforms</div></div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Timestamp (JST)</th>
-            <th>Platform</th>
-            <th>Mode</th>
-            <th>Domain / Dukkha</th>
-            <th>Presim Score</th>
-            <th>Measured Reaction</th>
-            <th>Public Receipt</th>
-          </tr>
-        </thead>
-        <tbody id="train-tbody"><tr><td colspan="7">loading /open/training-feed.json...</td></tr></tbody>
-      </table>
+      <div class="kpi"><div class="kpi-label">Measured Reactions</div><div class="kpi-val" id="t-measured">-</div><div class="kpi-sub">reaction recorded</div></div>
+      <div class="kpi"><div class="kpi-label">Platforms with measurements</div><div class="kpi-val" id="t-closed">-</div><div class="kpi-sub">of platforms tracked</div></div>
     </div>
   </section>
 
@@ -228,9 +204,9 @@
     <div class="log-box" id="ws-log"><div class="log-row">Anonymized real-time Jetstream telemetry log ready.</div></div>
   </section>
   <section class="card">
-    <h2><span>All Production Platforms &amp; Observation Freshness (<span id="plat-count">0</span>)</span><input id="plat-search" type="search" placeholder="Filter platforms..." /></h2>
-    <p class="card-desc">Every platform tracked in Anicca&#39;s ontology with live channel counts, observation freshness, and disconnection status. Unmeasured stays unmeasured.</p>
-    <div class="table-wrap"><table><thead><tr><th>Platform</th><th>Kind</th><th>Connection</th><th>Channels</th><th>Observations</th><th>Fresh</th><th>Disconnected</th><th>Fresh Rate</th></tr></thead><tbody id="plat-tbody"></tbody></table></div>
+    <h2><span>Platform groups &amp; Observation Freshness (<span id="plat-count">-</span>)</span><input id="plat-search" type="search" placeholder="Filter platforms..." /></h2>
+    <p class="card-desc">Groups combine platforms with the same category and connection status. The first column shows the number of platforms in each group.</p>
+    <div class="table-wrap"><table><thead><tr><th>Platforms</th><th>Kind</th><th>Connection</th><th>Channels</th><th>Observations</th><th>Fresh</th><th>Disconnected</th><th>Fresh Rate</th></tr></thead><tbody id="plat-tbody"></tbody></table></div>
   </section>
   <footer>
     <div>Source: <code>/open/ontology-graph.json</code> &amp; <code>/open/intervention-loop.json</code> (Daisuke134/anicca-ops hourly publish).</div>
@@ -262,7 +238,7 @@
   const CRISIS_RE = /\b(kill myself|end my life|want to die|suicid\w*|self[- ]harm|hurt myself)\b/i;
   const ANICCA_BSKY_HANDLES = ["aniccaapp.bsky.social", "anicca-affirm.bsky.social", "lifemanagerapp.bsky.social", "lifemanager-jp.bsky.social"];
   const state = {
-    onto: null, loop: null, train: null, activeTypes: new Set(), search: "", platSearch: "", trainSearch: "",
+    onto: null, loop: null, train: null, activeTypes: new Set(), search: "", platSearch: "",
     selectedNodeId: null, nodes: [], edges: [], nodeMap: new Map(),
     cam: { x: 0, y: 0, scale: 1 }, draggingNode: null, panning: false, lastMouse: { x: 0, y: 0 },
     ws: null, wsTimer: null, wsStats: { msgs: 0, posts: 0, en: 0, signals: 0, crisis: 0, byClass: {} }
@@ -293,8 +269,11 @@
   }
   function renderOntology() {
     const d = state.onto; if (!d) return;
-    $("onto-updated").textContent = d.updated_at || "unknown";
-    $("onto-dot").className = "dot live";
+    const age = Date.now() - Date.parse(d.updated_at_iso);
+    const known = Number.isFinite(age) && age >= 0;
+    const stale = known && age > 7200000;
+    $("onto-updated").textContent = known ? (stale ? "STALE · " : "") + (d.updated_at || d.updated_at_iso) : "Unknown";
+    $("onto-dot").className = known && !stale ? "dot" : "dot warn";
     const t = d.totals || {};
     $("k-objects").textContent = fmtNum(t.objects);
     $("k-nodes-sub").textContent = fmtNum((d.nodes || []).length) + " visible nodes/hubs";
@@ -302,22 +281,24 @@
     $("k-edges-sub").textContent = fmtNum((d.edges || []).length) + " aggregated edges";
     $("k-integrity").textContent = String(t.integrity_errors ?? "-") + " / " + String(t.dangling_links ?? "-");
     const obs = t.observations_by_freshness || {};
-    const fresh = obs.fresh || 0, disc = obs.disconnected || 0, obsTotal = fresh + disc;
-    $("k-fresh").textContent = obsTotal ? Math.round((fresh / obsTotal) * 100) + "%" : "-";
+    const fresh = obs.fresh, disc = obs.disconnected;
+    const obsTotal = Object.values(obs).reduce((sum,n) => sum+n,0);
+    $("k-fresh").textContent = obsTotal && Number.isInteger(fresh) ? Math.round((fresh / obsTotal) * 100) + "%" : "-";
     $("k-fresh-sub").textContent = fmtNum(fresh) + " fresh | " + fmtNum(disc) + " disconnected";
-    $("k-connected").textContent = fmtNum(t.fully_connected_surfaces ?? 0);
+    const connected = t.fully_connected_surfaces, total = t.denominator_surfaces;
+    $("k-connected").textContent = Number.isInteger(connected) && Number.isInteger(total) &&
+      total > 0 && connected >= 0 && connected <= total ? fmtNum(connected) + " / " + fmtNum(total) : "Unknown";
     const lb = t.links_by_type || {};
     $("link-type-bars").innerHTML = Object.entries(lb).sort((a, b) => b[1] - a[1]).map(([k, v]) =>
       "<div class=\"bar-chip\"><span style=\"color:var(--accent)\">" + esc(k) + "</span>: " + fmtNum(v) + "</div>"
     ).join("");
     const types = Array.from(new Set((d.nodes || []).map((n) => n.type))).sort();
     if (state.activeTypes.size === 0) types.forEach((tp) => state.activeTypes.add(tp));
-    const counts = {};
-    (d.nodes || []).forEach((n) => { counts[n.type] = (counts[n.type] || 0) + 1; });
+    const counts = t.objects_by_type || {};
     $("type-pills").innerHTML = types.map((tp) => {
       const col = TYPE_COLORS[tp] || "#94a3b8";
       const active = state.activeTypes.has(tp) ? "active" : "";
-      return "<span class=\"pill " + active + "\" data-type=\"" + esc(tp) + "\"><span class=\"swatch\" style=\"background:" + col + "\"></span>" + esc(tp) + " (" + (counts[tp] || 0) + ")</span>";
+      return "<span class=\"pill " + active + "\" data-type=\"" + esc(tp) + "\"><span class=\"swatch\" style=\"background:" + col + "\"></span>" + esc(tp) + " (" + fmtNum(counts[tp]) + ")</span>";
     }).join("");
     $("type-pills").querySelectorAll(".pill").forEach((el) => {
       el.addEventListener("click", () => {
@@ -345,8 +326,8 @@
     $("p-gate").textContent = iv.silence_gate ? (iv.silence_gate.startsWith("ON") ? "ON (opt-in only)" : iv.silence_gate) : "-";
     $("p-crisis").textContent = String(js.crisis_flagged ?? 0) + " / " + String(state.wsStats.crisis);
     $("p-daemon").textContent = (l.daemon && l.daemon.state) ? l.daemon.state : "-";
-    $("p-replies").textContent = fmtNum(iv.replies_sent ?? 0);
-    $("p-outcomes").textContent = fmtNum(iv.real_outcomes_measured ?? 0);
+    $("p-replies").textContent = fmtNum(iv.replies_sent);
+    $("p-outcomes").textContent = fmtNum(iv.real_outcomes_measured);
     const pr = l.predictions || {};
     $("p-pred-open").textContent = fmtNum(pr.registry_open);
     $("p-pred-res").textContent = fmtNum(pr.registry_resolved_recent);
@@ -376,48 +357,22 @@
       $("train-dot").className = "dot warn";
       return;
     }
-    $("train-updated").textContent = (tf.updated_at || "live") + " (" + fmtNum((tf.totals || {}).training_rows) + " rows)";
-    $("train-dot").className = "dot live";
+    const age = Date.now()-Date.parse(tf.updated_at_iso);
+    const known = Number.isFinite(age) && age >= 0;
+    const stale = known && age > 7200000;
+    $("train-updated").textContent = known ? (stale ? "STALE · " : "")+tf.updated_at : "Unknown";
+    $("train-dot").className = known && !stale ? "dot" : "dot warn";
     const tot = tf.totals || {};
     $("t-rows").textContent = fmtNum(tot.training_rows);
     $("t-live").textContent = fmtNum(tot.live_rows);
     $("t-measured").textContent = fmtNum(tot.measured_reactions);
-    $("t-closed").textContent = String(tot.platforms_with_live_closed_loop ?? 0) + " / " + String(tot.platforms_tracked ?? 8);
-    $("mp-summary").textContent = String(tot.platforms_with_live_closed_loop ?? 0) + "/" + String(tot.platforms_tracked ?? 8) + " LIVE CLOSED LOOP · NO DRY RUNS";
-
-    const plats = tf.platforms || [];
-    $("mp-tbody").innerHTML = plats.map((p) => {
-      const st = p.intervention_loop_state || "UNKNOWN";
-      const cls = st === "LIVE_CLOSED_LOOP" ? "live" : (st.startsWith("LIVE") ? "warn" : "dead");
-      return "<tr>"
-        + "<td class=\"name-col\">" + esc(p.name) + "</td>"
-        + "<td>" + esc(p.ontology_connection) + "</td>"
-        + "<td><span class=\"tag " + cls + "\">" + esc(st) + "</span></td>"
-        + "<td>" + fmtNum(p.live_interventions_logged) + "</td>"
-        + "<td>" + fmtNum(p.measured_reactions) + "</td>"
-        + "<td>" + fmtNum(p.total_training_rows) + "</td>"
-        + "<td>" + esc(p.latest_ts_jst || "-") + "</td>"
-        + "<td><span class=\"tag live\">LIVE ONLY</span></td>"
-        + "</tr>";
-    }).join("");
-
-    const q = state.trainSearch.trim().toLowerCase();
-    const rows = (tf.recent_training_rows || []).filter((r) =>
-      !q || (r.platform || "").toLowerCase().includes(q) || (r.domain || "").toLowerCase().includes(q) || (r.training_id || "").toLowerCase().includes(q)
-    );
-    $("train-tbody").innerHTML = rows.map((r) => {
-      const rx = r.reaction ? Object.entries(r.reaction).filter(([k]) => !k.startsWith("checked_at")).map(([k, v]) => k + ":" + v).join(" ") : "awaiting readback";
-      const link = r.public_artifact_url ? "<a href=\"" + esc(r.public_artifact_url) + "\" target=\"_blank\" rel=\"noopener\">view post</a>" : esc(r.training_id);
-      return "<tr>"
-        + "<td>" + esc(r.ts_jst || "-") + "</td>"
-        + "<td><span class=\"tag live\">" + esc((r.platform || "").toUpperCase()) + "</span></td>"
-        + "<td>" + esc(r.mode || "-") + "</td>"
-        + "<td class=\"name-col\">" + esc(r.domain || "-") + "</td>"
-        + "<td>" + (r.presim_score != null ? esc(String(r.presim_score)) : "-") + "</td>"
-        + "<td>" + esc(rx) + "</td>"
-        + "<td>" + link + "</td>"
-        + "</tr>";
-    }).join("") || "<tr><td colspan=\"7\">No matching training rows.</td></tr>";
+    const coverage = fmtNum(tot.platforms_with_live_closed_loop)+" / "+fmtNum(tot.platforms_tracked);
+    $("t-closed").textContent = coverage;
+    $("mp-summary").textContent = coverage + " · measured records";
+    $("mp-tbody").innerHTML = (tf.platforms || []).map(p =>
+      "<tr><td>" + esc(p.name) + "</td><td>" + fmtNum(p.live_interventions_logged) +
+      "</td><td>" + fmtNum(p.measured_reactions) + "</td><td>" + fmtNum(p.total_training_rows) +
+      "</td></tr>").join("");
   }
   function renderPlatforms() {
     const d = state.onto; if (!d) return;
@@ -427,7 +382,7 @@
     $("plat-tbody").innerHTML = list.map((p) => {
       const rate = p.fresh_rate != null ? Math.round(p.fresh_rate * 100) + "%" : "-";
       const cls = p.connection_status === "live" ? "live" : (p.connection_status === "partial" ? "warn" : "dead");
-      return "<tr><td class=\"name-col\">" + esc(p.name) + "</td><td>" + esc(p.kind || "-") + "</td><td><span class=\"tag " + cls + "\">" + esc(p.connection_status || "unknown") + "</span></td><td>" + fmtNum(p.channels) + "</td><td>" + fmtNum(p.observations) + "</td><td>" + fmtNum(p.fresh) + "</td><td>" + fmtNum(p.disconnected) + "</td><td>" + rate + "</td></tr>";
+      return "<tr><td class=\"name-col\">" + fmtNum(p.platforms) + "</td><td>" + esc(p.kind || "-") + "</td><td><span class=\"tag " + cls + "\">" + esc(p.connection_status || "unknown") + "</span></td><td>" + fmtNum(p.channels) + "</td><td>" + fmtNum(p.observations) + "</td><td>" + fmtNum(p.fresh) + "</td><td>" + fmtNum(p.disconnected) + "</td><td>" + rate + "</td></tr>";
     }).join("");
   }
   function buildGraphLayout() {
@@ -512,7 +467,7 @@
     const n = state.nodeMap.get(nodeId);
     if (!n) { $("insp-empty").style.display = "block"; $("insp-body").style.display = "none"; drawGraph(); return; }
     $("insp-empty").style.display = "none"; $("insp-body").style.display = "block";
-    $("insp-kv").innerHTML = [["Name", n.name], ["ID", n.id], ["Type", n.type], ["Status", n.status || "-"], ["Detail", n.detail || "-"]]
+    $("insp-kv").innerHTML = [["Name", n.name], ["ID", n.id], ["Type", n.type], ["Status", n.status || "-"], ["Objects", fmtNum(n.count)]]
       .map(([k, v]) => "<div><span>" + esc(k) + "</span>" + esc(v) + "</div>").join("");
     const rel = (state.onto.edges || []).filter((e) => e.from === nodeId || e.to === nodeId);
     $("insp-edge-count").textContent = String(rel.length);
@@ -611,8 +566,6 @@
           state.wsStats.byClass[bestClass] = (state.wsStats.byClass[bestClass] || 0) + 1;
           const isCrisis = CRISIS_RE.test(text);
           if (isCrisis) state.wsStats.crisis += 1;
-          const gateMsg = isCrisis ? "CRISIS BLOCKED (never a reply target)" : "SILENCE GATE ON (non-opted-in -> 0 replies, shadow counted)";
-          appendWsLog("[" + new Date().toLocaleTimeString() + "] EN post -> <span class=\"cls\">" + esc(bestClass) + "</span> (w=" + bestWeight + ") -> <span class=\"gate\">" + gateMsg + "</span>");
         }
         if (state.wsStats.msgs % 15 === 0 || bestClass) updateWsUi();
       } catch (_) {}
@@ -625,7 +578,6 @@
   $("btn-refresh").addEventListener("click", () => { loadLiveData(); loadPublicBlueskyChannels(); });
   $("node-search").addEventListener("input", (e) => { state.search = e.target.value; buildGraphLayout(); });
   $("plat-search").addEventListener("input", (e) => { state.platSearch = e.target.value; renderPlatforms(); });
-  $("train-search").addEventListener("input", (e) => { state.trainSearch = e.target.value; renderTrainingFeed(); });
   $("btn-reset-view").addEventListener("click", () => { state.cam = { x: 0, y: 0, scale: 1 }; drawGraph(); });
   $("btn-toggle-all").addEventListener("click", () => {
     if (!state.onto) return;

@@ -37,10 +37,10 @@ async function render(metrics, claims) {
 
 test('absent claims snapshot stays unpublished, not zero success', async () => {
   const nodes = await render({}, null);
-  assert.match(nodes.get('claims-snapshot')?.innerHTML || '', /Claims snapshot unavailable|not published yet|unknown/i);
+  assert.equal(nodes.has('claims-snapshot'), false);
 });
 
-test('blocked publish with quantity 0 is red and not treated as posted', async () => {
+test('legacy claims never expose task identifiers or publication state', async () => {
   const nodes = await render({ loops: [], metric_gaps: [], businesses: [] }, {
     generated_at: '2026-11-06T05:00:00Z',
     note: 'public snapshot not application permission',
@@ -58,13 +58,13 @@ test('blocked publish with quantity 0 is red and not treated as posted', async (
     }],
     alerts: [{ kind: 'silent_failure', message: 'x-15min-engine last_public_at unknown', created_at: '2026-11-06T05:00:00Z' }],
   });
-  const claims = nodes.get('claims-snapshot').innerHTML;
-  assert.match(claims, /x-15min-engine/);
-  assert.match(claims, /unknown/);
-  assert.match(claims, /0 posted|yes \(0 posted\)/);
-  assert.match(claims, /public snapshot not application permission/);
-  assert.doesNotMatch(claims, /lease_token/);
-  const silent = nodes.get('silent-failures').innerHTML;
-  assert.match(silent, /last_public_at unknown/);
-  assert.match(silent, /quantity_done=0|0 posted|blocked publish/i);
+  assert.equal(nodes.has('claims-snapshot'), false);
+  assert.doesNotMatch(nodes.get('silent-failures').innerHTML, /x-15min-engine|0 posted|lease_token/);
+});
+
+test('all dashboard entry points exclude individual feeds and access instructions', async () => {
+  for(const page of ['', 'apps/', 'payments/', 'rankings/', 'capafy/', 'platforms/', 'social/']) {
+    const html = await readFile(new URL('../../public/open/'+page+'index.html', import.meta.url), 'utf8');
+    assert.doesNotMatch(html, /claims-snapshot|usage-snapshot|company-todo\.json|portfolio-loops|by_agent|life\.json|card-human|d\.agents\b|d\.loops\b/);
+  }
 });

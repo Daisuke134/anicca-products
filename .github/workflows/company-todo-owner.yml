@@ -43,11 +43,10 @@ jobs:
             --evidence "$EVIDENCE" \
             --out /tmp/COMPANY_TODO.md
           cp /tmp/COMPANY_TODO.md COMPANY_TODO.md
-          python3 apps/landing/scripts/open/write_company_todos.py . \
-            --usage-record apps/landing/public/open/usage-snapshot.json
+          python3 apps/landing/scripts/open/write_company_todos.py .
           branch="owner-row-${PRIORITY}-${GITHUB_RUN_ID}"
           git checkout -b "$branch"
-          git add COMPANY_TODO.md apps/landing/public/open/company-todo.json apps/landing/public/open/metrics.json
+          git add COMPANY_TODO.md apps/landing/public/open/company-todo.json
           git -c user.name="$ACTOR" -c user.email="${ACTOR}@users.noreply.github.com" \
             commit -m "todo: update priority ${PRIORITY} evidence for ${ACTOR}"
           git push origin "HEAD:${branch}"

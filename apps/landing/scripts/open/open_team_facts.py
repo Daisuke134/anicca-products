@@ -369,6 +369,8 @@ def write_team_json(outdir: str, now: dt.datetime | None = None) -> dict:
     if os.path.exists(dest):
         with open(dest, encoding="utf-8") as handle:
             existing = json.loads(handle.read())
+        if "days" in existing:
+            raise SystemExit("refusing to replace the aggregate board with private rows")
         owners = existing.get("owners")
         if isinstance(owners, list) and owners and isinstance(owners[0], dict) and "owner" in owners[0]:
             names = [row.get("owner") for row in owners]
