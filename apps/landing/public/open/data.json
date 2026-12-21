@@ -31,8 +31,8 @@
     {
       "key": "cost",
       "label": "Observed payment notices (current month)",
-      "usd": 477.97,
-      "source": "December MUFG-debit company-confirmed costs: GROK XAI $113.49 + CODIA $174.00 + RunPod $74.49 + HUMANS& $10.59 + OpenRouter $56.20 + Postiz $5.92 + General Intelligence $21.26 + COMMANDCODE.AI $11.46 + SWITCHSCIENCE $10.56 (cost-ledger + Gmail MUFG sweeps to 2026-12-21). Partial: other routes unmeasured.",
+      "usd": 831.68,
+      "source": "December MUFG-debit company-confirmed costs: GROK XAI $113.49 + CODIA $174.00 + RunPod $74.49 + HUMANS& $10.59 + OpenRouter $56.20 + Postiz $5.92 + General Intelligence $21.26 + COMMANDCODE.AI $11.46 + SWITCHSCIENCE $10.56 + OPENAI $353.71 (cost-ledger + Gmail MUFG sweeps to 2026-12-21). Partial: other routes unmeasured.",
       "pct": null
     },
     {
@@ -45,9 +45,9 @@
     {
       "key": "gp",
       "label": "Profit this month",
-      "usd": -467.98,
-      "source": "December measured revenue $9.99 minus December company-confirmed costs $477.97 (partial; other routes unmeasured).",
-      "pct": -4684
+      "usd": -821.69,
+      "source": "December measured revenue $9.99 minus December company-confirmed costs $831.68 (partial; other routes unmeasured).",
+      "pct": -8225
     },
     {
       "key": "gpl",
@@ -59,9 +59,9 @@
     {
       "key": "margin",
       "label": "Margin",
-      "pct": -4684,
-      "source": "December gross -$467.98 / revenue $9.99 (partial measured set).",
-      "usd": -467.98
+      "pct": -8225,
+      "source": "December gross -$821.69 / revenue $9.99 (partial measured set).",
+      "usd": -821.69
     },
     {
       "key": "mrr",
@@ -112,9 +112,9 @@
     {
       "month": "2026-12 (to date)",
       "revenue_usd": 9.99,
-      "cost_usd": 477.97,
-      "gross_profit_usd": -467.98,
-      "source": "December measured partial: Capafy $9.99 revenue; MUFG-debit company-confirmed costs $477.97 (incl. SWITCHSCIENCE $10.56 on 2026-12-21). Other routes unmeasured."
+      "cost_usd": 831.68,
+      "gross_profit_usd": -821.69,
+      "source": "December measured partial: Capafy $9.99 revenue; MUFG-debit company-confirmed costs $831.68 (incl. OPENAI $353.71 ChatGPT Pro 500 upgrade on 2026-12-21). Other routes unmeasured."
     }
   ],
   "streams": [],
@@ -167,10 +167,15 @@
       "item": "SWITCHSCIENCE",
       "usd": 10.56,
       "source": "MUFG debit 2026-12-21 (Gmail MUFG notice, cost-ledger 2026-12-21)"
+    },
+    {
+      "item": "OPENAI (ChatGPT Pro 500 upgrade)",
+      "usd": 353.71,
+      "source": "MUFG debit 2026-12-21 (Gmail MUFG notice, cost-ledger 2026-12-21)"
     }
   ],
   "costs_month_total": {
-    "usd": 477.97,
+    "usd": 831.68,
     "source": "December MUFG-debit company-confirmed costs (partial; other routes unmeasured), Gmail sweeps to 2026-12-21"
   },
   "active_costs": [],
@@ -185,8 +190,8 @@
   ],
   "reconciliation_complete": false,
   "gross_profit_detail": {
-    "usd": -467.98,
-    "source": "December measured revenue $9.99 minus company-confirmed costs $477.97 (partial). November corrected: $61.78 - $1,672.26 = -$1,610.48 (Issue #699)."
+    "usd": -821.69,
+    "source": "December measured revenue $9.99 minus company-confirmed costs $831.68 (partial). November corrected: $61.78 - $1,672.26 = -$1,610.48 (Issue #699)."
   },
   "wallets": [],
   "balances": [],
@@ -722,10 +727,10 @@
     "all_time_usd": 2223.84,
     "trend_note": "Trend totals are the booked monthly series (2026-09 $459.67, 2026-10 $244.64, 2026-11 $61.78). Capafy October statement $83.78 is shown on the Capafy platform row on a dashboard basis and is not ad..."
   },
-  "coverage_note": "Status: 34 platforms, 68 social (summary), 6 apps+funnels (ASC 2026-12-20T21:40:26Z held), rankings/TikTok/LinkedIn latest batches, funnel n=12; Dec costs $477.97 partial.",
+  "coverage_note": "Status: 34 platforms, 68 social (summary), 6 apps+funnels (ASC 2026-12-20T21:40:26Z held), rankings/TikTok/LinkedIn latest batches, funnel n=12; Dec costs $831.68 partial.",
   "currency_note": "USD only. This file contains no non-USD currency amounts.",
-  "coverage_status_1line": "Status: live serving 2026-12-21 19:54 JST at frame start (19:54 version landed, verified); GitHub main sanitized structure; Dec $9.99/$477.97/-$467.98; MRR $12.34.",
-  "daily_change_1line": "Status: 22:54 Dec 21: Dec $9.99/$477.97/-$467.98 (SwitchScience $10.56 added); RC $12.341 new 459 active 507 (22:56 obs); TikTok 2026-12-21 22:05 JST totals (4,140).",
+  "coverage_status_1line": "Status: live serving 2026-12-21 19:54 JST at frame start (19:54 version landed, verified); GitHub main sanitized structure; Dec $9.99/$831.68/-$821.69; MRR $12.34.",
+  "daily_change_1line": "Status: 22:54 Dec 21: Dec $9.99/$831.68/-$821.69 (OPENAI $353.71 Pro 500 upgrade added); RC $12.341 new 459 active 507 (22:56 obs); TikTok 2026-12-21 22:05 JST totals (4,140).",
   "daily_trend_note": "Yesterday to today: Rev $31.81 unchanged; costs $1,617.13, profit -$1,585.32; SEO 5/7; GEO 0; IG 2/3 x6, monk 1/3, app2 missing, Threads 77 unconfirmed, LinkedIn 2/3.",
   "apps_breakdown": [
     {
