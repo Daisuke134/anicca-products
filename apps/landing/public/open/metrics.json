@@ -129234,7 +129234,7 @@
    "replaces": "X Super ¥17,800/month (not double-counted)"
   }
  ],
- "fx": "USD/JPY 156.84 (team finance rate, finance/REVENUE-BY-SOURCE.json fx_jpy_per_usd, 2026-10-31)",
+ "fx": null,
  "businesses": [
   {
    "name": "Contract work (freelance platforms)",
@@ -129328,7 +129328,7 @@
    "name": "The Manager (AI that ends suffering)",
    "revenue_mtd": null,
    "mrr": null,
-   "metric": "published research articles / experiments run (team/research/manager-lab)",
+   "metric": null,
    "metric_value": "3 articles / 4 experiments",
    "research_articles": 3,
    "experiments_run": 4,

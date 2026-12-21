@@ -20,3 +20,20 @@ test("falls back to </body>, and leaves headless fragments untouched", () => {
   const fragment = "<p>no document structure</p>";
   assert.equal(injectGaIntoHtml(fragment), fragment);
 });
+
+import { runInNewContext } from "node:vm";
+test("only the direct river link emits a click, without game or example data", () => {
+  const href = "https://anicca-let-go.successfulaloes64.chatgpt.site/";
+  const page = injectGaIntoHtml('<head></head><body><a href="' + href + '">Play</a></body>');
+  assert.equal(injectGaIntoHtml(page), page);
+  assert.equal((page.match(/game_link_click/g) || []).length, 1);
+  assert.ok(!injectGaIntoHtml('<head></head>').includes('game_link_click'));
+  let onClick;
+  const events = [];
+  const document = {addEventListener(type, fn) { if(type==="click") onClick=fn; }};
+  runInNewContext(page.match(/<script id="river-click">([\s\S]+?)<\/script>/)[1], {
+    document, gtag: (...args) => events.push(args)
+  });
+  for (const target of [null, {href:"https://example.org/"}, {href}]) onClick({target:{closest:()=>target}});
+  assert.deepEqual(events, [["event","game_link_click"]]);
+});

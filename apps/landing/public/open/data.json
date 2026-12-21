@@ -5,13 +5,13 @@
   "currency": "USD",
   "sources_line": "Stripe, RevenueCat, Capafy notices, Coconala, Base chain, receipts",
   "model": "Layout modelled on felixcraft.ai/dashboard",
-  "spec": "team/OPEN-PAGE-V2.md",
+  "spec": null,
   "kpis": [
     {
       "key": "rev7",
       "label": "Revenue (7d)",
       "usd": 0,
-      "source": "cfo/revenue_facts.py: REVENUE-BY-SOURCE paid + 検収済み・入金予定 rows, USD via dated ECB",
+      "source": null,
       "pct": null
     },
     {
@@ -73,7 +73,7 @@
       "key": "run",
       "label": "Active costs / month",
       "usd": null,
-      "source": "FORWARD-LOOKING list, not actuals: sum of 継続中 rows in finance/COST-CUTS.md incl. rent; 解約済み and amounts データなし excluded",
+      "source": null,
       "pct": null,
       "pending": "Coverage incomplete; company revenue and profit are not established."
     },
@@ -188,7 +188,7 @@
       "experiments_run": 3,
       "latest_article_url": "https://aniccaai.com/blog/lab-action-centered-bandit-2026-11-01-ja",
       "metric": "3 articles / 3 experiments",
-      "source": "team/research/manager-lab/manifest.json (article list) + experiment folders"
+      "source": null
     }
   ],
   "summary": {
@@ -708,7 +708,7 @@
       "source": "MUFG via Moneytree (BANK-BALANCE.md), total only",
       "basis": "Bank total; no debt on record"
     },
-    "all_time_source": "cfo/revenue_facts.py booked revenue (paid + accepted) + RevenueCat App Store lifetime gross; as of 2026-11-21 21:31 JST",
+    "all_time_source": null,
     "all_time_usd": 2223.84,
     "trend_note": "Trend totals are the booked monthly series (2026-09 $459.67, 2026-10 $244.64, 2026-11 $61.78). Capafy October statement $83.78 is shown on the Capafy platform row on a dashboard basis and is not ad..."
   },
@@ -777,514 +777,6 @@
       "proceeds_usd": 0,
       "period": "2026-12-13 to 2026-12-19 (ASC last 7d)",
       "note": "Status: ASC last7d imp 68, units 1, Proceeds $0; ASC 28d units 2; No subscription-state rows. 10:54 JST."
-    }
-  ],
-  "social_accounts": [
-    {
-      "account": "X @diceai0",
-      "followers": 928,
-      "posts": 22,
-      "likes": null,
-      "comments": null,
-      "latest_post": "https://x.com/diceai0/status/2120153363891241298",
-      "impressions_7d": 2634,
-      "impressions_7d_note": "Sum of public impressions on 22 original posts in 2026-11-03 15:00 UTC .. 2026-11-10 22:55 JST. 25 posts were returned in the window; 3 self-thread replies (48+28+34=110 impressions) were excluded from this total. Including those replies the 25-post sum is 2,734. The newest article had 0 impressions at fetch because it had just posted. Public X API, ~22:55 JST.",
-      "measured_at": "2026-11-10 22:55 JST",
-      "note": "Public X API 2026-11-10 22:55 JST: followers 928, following 4506, lifetime tweet_count 3815. posts column is 22 originals in the last 7 days, not lifetime tweet_count. 7d impressions 2,634."
-    },
-    {
-      "account": "X @selawmqt",
-      "followers": 13,
-      "posts": 1,
-      "likes": null,
-      "comments": null,
-      "latest_post": "https://x.com/selawmqt/status/2119953295473099028",
-      "impressions_7d": 1,
-      "measured_at": "2026-11-10 22:55 JST",
-      "note": "Public X API 2026-11-10 22:55 JST: followers 13, following 29, lifetime tweet_count 917. posts column is 1 post in the last 7 days (even when replies were not excluded). 7d impressions 1."
-    },
-    {
-      "account": "Threads @anicca.en",
-      "posts": 45,
-      "note": "Status: today 2/3, latest Dfe05Lzj0mu landed 22:07 JST, post_count 50; 23:00 slot queued; followers 0. 19:37 JST.",
-      "followers": 0
-    },
-    {
-      "account": "IG anicca.en",
-      "latest_post": "https://www.instagram.com/p/DfdU8Hsjict/",
-      "likes": 1,
-      "comments": 0,
-      "followers": 3,
-      "note": "Status: 2nd post DfdU8Hsjict +1h FORMAL at 09:08 JST (hourly 0920): 1 like 0 comments, followers 3; not initial anomaly; today 2/3. 19:37 JST."
-    },
-    {
-      "account": "IG anicca.ios.jp",
-      "latest_post": "https://www.instagram.com/p/DfdRdOWjmc9/",
-      "likes": 0,
-      "comments": 0,
-      "followers": 2,
-      "note": "Status: 2nd post DfdRdOWjmc9 +1h FORMAL at 09:0x JST (obs 0901): 0 likes 0 comments, followers 2; today 2/3. 19:37 JST."
-    },
-    {
-      "account": "IG anicca.jp.videos",
-      "latest_post": "https://www.instagram.com/p/DfdRWoWDhLy/",
-      "likes": 2,
-      "comments": 0,
-      "followers": 12,
-      "note": "Status: 2nd post DfdRWoWDhLy likes 1->2 at 12:20 JST, 0 comments, followers 12; today 2/3. 19:37 JST."
-    },
-    {
-      "account": "IG monk.mujo",
-      "latest_post": "https://www.instagram.com/reel/Dfew2zOj2ux/",
-      "likes": 2,
-      "comments": 0,
-      "note": "Status: reel Dfew2zOj2ux (21:32 JST, correct avatar ee4d1127 remake) likes 2, comments 0; today 3/3 reached (hourly 22:20 fresh). 19:37 JST.",
-      "followers": 15
-    },
-    {
-      "account": "IG obou.anicca",
-      "latest_post": "https://www.instagram.com/reel/Dfau2J5GVxX/",
-      "likes": 0,
-      "comments": 0,
-      "followers": 10,
-      "note": "Status: 08:00 + 12:50 UNMET (obs 14:01, HeyGen credit 0, INC-27); latest DfYtcMED9Ft 0/0; today 0/3. 19:37 JST."
-    },
-    {
-      "account": "IG anicca.app",
-      "latest_post": "https://www.instagram.com/p/DfdU9x8jpVX/",
-      "likes": 0,
-      "comments": 0,
-      "note": "Status: 2nd post DfdU9x8jpVX +1h FORMAL at 09:09 JST (hourly 0920): 0 likes 0 comments, followers 0; initial anomaly; today 2/3. 19:37 JST.",
-      "followers": 0
-    },
-    {
-      "account": "IG ani.cca1234",
-      "latest_post": "https://www.instagram.com/p/DfdVGtKjqfs/",
-      "likes": 0,
-      "comments": 0,
-      "note": "Status: 2nd post DfdVGtKjqfs +1h FORMAL at 09:10 JST (hourly 0920): 0 likes 0 comments, followers 1; initial anomaly; today 2/3. 19:37 JST.",
-      "followers": 1
-    },
-    {
-      "account": "IG anicca.bochi",
-      "latest_post": "https://www.instagram.com/p/DfaqVAPDwsC/",
-      "likes": 0,
-      "comments": 0,
-      "note": "Status: 07:30 archive + 12:15 UNMET (distribution-max 14:04: winner speed diff, no line-animation route); today 0/3; 21:00 frame next. 19:37 JST.",
-      "followers": 2
-    },
-    {
-      "account": "IG anicca.app2 (BIP)",
-      "latest_post": "https://www.instagram.com/p/Dfd35zqj7Ij/",
-      "note": "Status: post Dfd35zqj7Ij +1h FORMAL 0 likes 0 comments, followers 0 (hourly 14:20 direct read); initial anomaly, total 6. 19:37 JST.",
-      "likes": 0,
-      "comments": 0,
-      "followers": 0
-    },
-    {
-      "account": "TikTok honnevideo 12:00 wave",
-      "views": 86,
-      "likes": 1,
-      "comments": 0,
-      "note": "Status: 12:00 wave total 3,309 views, 110 likes, 1 comment on all 9. Last measured 2026-11-04 19:37 JST."
-    },
-    {
-      "account": "TikTok anicca.jp 12:00 wave",
-      "views": 112,
-      "likes": 4,
-      "comments": 0,
-      "note": "Status: 12:00 wave total 3,309 views, 110 likes, 1 comment on all 9. Last measured 2026-11-04 19:37 JST."
-    },
-    {
-      "account": "TikTok anicca jp4 12:00 wave",
-      "views": 650,
-      "likes": 28,
-      "comments": 0,
-      "note": "Status: 12:00 wave total 3,309 views, 110 likes, 1 comment on all 9. Last measured 2026-11-04 19:37 JST."
-    },
-    {
-      "account": "TikTok anicca he 12:00 wave",
-      "views": 451,
-      "likes": 17,
-      "comments": 0,
-      "note": "Status: 12:00 wave total 3,309 views, 110 likes, 1 comment on all 9. Last measured 2026-11-04 19:37 JST."
-    },
-    {
-      "account": "TikTok anicca jpx 12:00 wave",
-      "views": 173,
-      "likes": 7,
-      "comments": 1,
-      "note": "Status: 12:00 wave total 3,309 views, 110 likes, 1 comment on all 9. Last measured 2026-11-04 19:37 JST."
-    },
-    {
-      "account": "TikTok anicca_buddha 12:00 wave",
-      "views": 201,
-      "likes": 9,
-      "comments": 0,
-      "note": "Status: 12:00 wave total 3,309 views, 110 likes, 1 comment on all 9. Last measured 2026-11-04 19:37 JST."
-    },
-    {
-      "account": "TikTok anicca en2 12:00 wave",
-      "views": 76,
-      "likes": 2,
-      "comments": 0,
-      "note": "Status: 12:00 wave total 3,309 views, 110 likes, 1 comment on all 9. Last measured 2026-11-04 19:37 JST."
-    },
-    {
-      "account": "TikTok anicca_slideshow 12:00 wave",
-      "views": 58,
-      "likes": 0,
-      "comments": 0,
-      "note": "Status: 12:00 wave total 3,309 views, 110 likes, 1 comment on all 9. Last measured 2026-11-04 19:37 JST."
-    },
-    {
-      "account": "TikTok honne_reveal 12:00 wave",
-      "views": 67,
-      "likes": 0,
-      "comments": 0,
-      "note": "Status: 12:00 wave total 3,309 views, 110 likes, 1 comment on all 9. Last measured 2026-11-04 19:37 JST."
-    },
-    {
-      "account": "TikTok monk 2026-11-03 post",
-      "views": 183,
-      "likes": 37,
-      "comments": 1,
-      "shares": 1,
-      "note": "Status: 183 views, 37 likes, 1 comment, 1 share, flat 6th interval. Last measured 2026-11-04 19:37 JST."
-    },
-    {
-      "account": "TikTok @aniccaaffirmation 11:30 wave",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "note": "Status: PUBLISHED, 1 view, 0 participation at 15:20 (delayed aggregation; not counted as no reach). Last measured 2026-11-04 19:37 JST."
-    },
-    {
-      "account": "TikTok @aniccaaffirmation 13:00 wave",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "note": "Status: PUBLISHED, 1 view, 0 participation at 15:20 (delayed aggregation; not counted as no reach). Last measured 2026-11-04 19:37 JST."
-    },
-    {
-      "account": "TikTok @aniccaaffirmation 2026-11-04 09:30 post",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "note": "Status: Postiz PUBLISHED; YouTube rescheduled to 2026-11-05 09:30 JST. Last measured 2026-11-04 19:37 JST."
-    },
-    {
-      "account": "TikTok obou_anicca 2026-11-04 post",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "note": "Status: OBOU TikTok post, 0 views at 14:20 read, about 53h after publish. Last measured 2026-11-06 19:37 JST."
-    },
-    {
-      "account": "YouTube @aniccaffirmations",
-      "latest_post": "https://youtube.com/shorts/6bxHn2Uz-oU",
-      "note": "Status: 02:00/09:30/11:30 all UNPUBLISHED, no route (dist-max 13:04); material placed; today 0/3. 19:37 JST."
-    },
-    {
-      "account": "YouTube monk.mujo",
-      "latest_post": "https://www.youtube.com/watch?v=DorHM5WBHG0",
-      "note": "Status: today 2 published; RBvSFzwAWNs still 0/0/0/0 at ~3h20m (night 20:22 recheck). 19:37 JST."
-    },
-    {
-      "account": "YouTube Postiz channels (@anicca-ai / @anicca-affirmation-video)",
-      "note": "Status: Postiz YouTube posts blocked by daily quota errors (2026-11-04 + NEW 09:30 Gmail 2026-11-07); no new published post via Postiz. Last measured 2026-11-07 19:37 JST."
-    },
-    {
-      "account": "TikTok monk 2026-11-04 post",
-      "views": 60,
-      "likes": 9,
-      "comments": 1,
-      "shares": 0,
-      "note": "Status: 60 views, 9 likes, 1 comment, 0 shares (was 41/7/0/0). Last measured 2026-11-04 19:37 JST."
-    },
-    {
-      "account": "TikTok @anicca.jp photo 17:13 post",
-      "note": "Status: Postiz PUBLISHED 2026-11-04 17:13 JST; views unmeasured, not counted as reach. Last measured 2026-11-04 19:37 JST."
-    },
-    {
-      "account": "TikTok @anicca.jp HYBRID #1",
-      "latest_post": "https://www.tiktok.com/@anicca.jp/photo/7704225952990169109",
-      "views": 830,
-      "likes": 27,
-      "comments": 1,
-      "note": "Status: HYBRID cmw1u6uk50h6mpl07br2emi54 830/27/1/0 at 13:20, flat; +24h B2 828/27/1/0 confirmed 17:20. Last measured 2026-11-06 19:37 JST."
-    },
-    {
-      "account": "TikTok @honne_reveal Part 1",
-      "latest_post": "https://www.tiktok.com/@honne_reveal/video/7704240762645481493",
-      "views": 183,
-      "likes": 7,
-      "comments": 0,
-      "note": "Status: honne_reveal Part 1 cmw1w7jcx0iu7la07320eonl7 183/7/0/0 at 13:20, flat; +24h B2 183/7/0/0 confirmed 18:04. Last measured 2026-11-06 19:37 JST."
-    },
-    {
-      "account": "IG @tryhonne",
-      "latest_post": "https://www.instagram.com/p/DfUIinzoBL6/",
-      "likes": 0,
-      "comments": 0,
-      "note": "Status: v3 published ~18:32 JST, still public; v2 deletion confirmed 22:01 browser read. Last measured 2026-11-04 19:37 JST."
-    },
-    {
-      "account": "TikTok @honnevideo rino_renai copy",
-      "latest_post": "https://www.tiktok.com/@honnevideo/video/7704243010157955093",
-      "views": 453,
-      "likes": 6,
-      "comments": 0,
-      "note": "Status: rino_renai cmw1wdgwv0ixjla07u198lrep 453/6/0/0 at 13:20, flat; +24h B2 428/6/0/0 confirmed 18:04 (+25 since). Last measured 2026-11-06 19:37 JST."
-    },
-    {
-      "account": "TikTok @anicca_cemetery 2026-11-05 post",
-      "note": "Status: renamed @anicca_cemetery (Yang Sutta), 197 followers; latest 61/8/0 at 07:07 (Postiz + TikTok page agree; +2/+1 since 02:20). Last measured 2026-11-06 19:37 JST.",
-      "views": 61,
-      "likes": 8,
-      "comments": 0,
-      "followers": 197
-    },
-    {
-      "account": "LinkedIn Daisuke Narita",
-      "followers": 186,
-      "latest_post": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538208348790272000",
-      "views": null,
-      "likes": null,
-      "comments": null,
-      "outbound_comments_today": 0,
-      "measured_at": "2026-12-14 07:59 JST",
-      "note": "Status: followers 186 (2026-12-14 07:59 JST batch, latest with followers); latest post 2026-12-14 PUBLISHED None/None; impressions unmeasured. 10:54 JST."
-    },
-    {
-      "account": "TikTok EN 15:30 batch (5 posts)",
-      "note": "Status: 15:30 EN batch 5 posts, 719 views / 13 likes / 1 comment at 02:20 (buddha 264/8 best, slideshow 138/2/1 holds the comment). Last measured 2026-11-06 19:37 JST.",
-      "views": 719,
-      "likes": 13,
-      "comments": 1
-    },
-    {
-      "account": "TikTok anicca jp4 14:08 batch",
-      "views": 868,
-      "likes": 28,
-      "comments": 0,
-      "note": "Status: 14:08 batch jp4 868 views / 28 likes at 02:20 (growth stopped, 29th frame flat). Last measured 2026-11-07 19:37 JST."
-    },
-    {
-      "account": "TikTok obou_anicca 2026-11-05 fill",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "note": "Status: OBOU TikTok fill cmw3bp40z01neqs0803pgwb7b PUBLISHED 18:1x; 0/0 at 21:01 read; first-move anomaly continues. Last measured 2026-11-05 19:37 JST."
-    },
-    {
-      "account": "TikTok JP 16:15 + EN 17:30 batches (10 posts)",
-      "views": 3306,
-      "likes": 103,
-      "comments": 0,
-      "note": "Status: honnevideo 17:30 3,170/32 at 02:20 (2,900/28 at 01:20, +270/+4; Views past 3,000, 7th straight max move); comments still 0. Last measured 2026-11-07 19:37 JST."
-    },
-    {
-      "account": "TikTok JP 19:00 batch (5 posts)",
-      "views": 1488,
-      "likes": 39,
-      "comments": 0,
-      "note": "Status: 19:00 JP batch 5 posts, 1,552 views / 41 likes at 04:20 (+64/+2); comments 0. Last measured 2026-11-06 19:37 JST."
-    },
-    {
-      "account": "TikTok EN 21:00 batch (5 posts)",
-      "views": 311,
-      "likes": 9,
-      "comments": 0,
-      "note": "Status: EN 21:00 +5h at 02:20: buddha 115/1, en2 85/4, honne_reveal 77/4, slideshow 69/2, affirmation 60/1; monk/obou 0/0 anomaly; cmvw85 +24h empty 36th. Last measured 2026-11-07 19:37 JST."
-    },
-    {
-      "account": "TikTok JP 21:30 batch (5 posts)",
-      "views": 648,
-      "likes": 23,
-      "comments": 0,
-      "note": "Status: JP 21:00 +5h at 02:20: honnevideo 796/9, jp4 460/10, jpx 413/8, he 348/15 (+6 likes, max JP reaction gain), jp 280/6; comments all 0. Last measured 2026-11-07 19:37 JST."
-    },
-    {
-      "account": "TikTok 22:00 single (Affirmation Girl)",
-      "views": 49,
-      "likes": 0,
-      "comments": 0,
-      "note": "Status: 22:00 single cmvw8604s0205pk1c6phvujkl (Affirmation Girl) 49 views / 0 likes / 0 comments at 02:20 (+33). Last measured 2026-11-06 19:37 JST."
-    },
-    {
-      "account": "TikTok obou_anicca 2026-11-05 21:25 fill",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "note": "Status: OBOU fill cmw3iqvda03f0nv08cc7l070i PUBLISHED 21:25:28 JST (Yang Mun copy, 39.49s); +1h 0/0/0/0 confirmed at 23:01 (initial anomaly CONFIRMED). Last measured 2026-11-05 19:37 JST."
-    },
-    {
-      "account": "TikTok obou_anicca 2026-11-05 new fill",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "note": "Status: OBOU new fill cmw3bp40z01neqs0803pgwb7b 0/0/0/0 at 05:20 (initial anomaly continuing, ~11h). Last measured 2026-11-06 19:37 JST."
-    },
-    {
-      "account": "TikTok JP 19:45 batch (4 posts)",
-      "views": 452,
-      "likes": 19,
-      "comments": 1,
-      "note": "Status: 19:45 JP batch 4 posts; anicca.jp 133/7/comment 1 at 14:20 (was 126/7). Last measured 2026-11-06 19:37 JST."
-    },
-    {
-      "account": "TikTok JP 23:45 batch (5 posts)",
-      "views": 207,
-      "likes": 3,
-      "comments": 0,
-      "note": "Status: JP 23:30 +2h at 02:20: honnevideo 354/1, he 260/5, jp4 228/9, jp 49/3, jpx 45/2; all growing, comments 0. Last measured 2026-11-07 19:37 JST."
-    },
-    {
-      "account": "TikTok obou_anicca 2026-11-05 4th (white water)",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "latest_post": "https://www.tiktok.com/@obou_anicca/video/7704700701095528468",
-      "note": "Status: OBOU 4th PUBLISHED 23:55 JST (Postiz cmw3nrfvp; Yang Mun copy, 82.84s); +1h 0/0/0/0 confirmed at 01:20, still 0 at 06:2x (~6.4h). Last measured 2026-11-06 06:2x JST."
-    },
-    {
-      "account": "TikTok EN 07:24 batch (3 posts)",
-      "views": 2,
-      "likes": 0,
-      "comments": 0,
-      "latest_post": "https://www.tiktok.com/@aniccaaffirmation/photo/7704816451064776711",
-      "note": "Status: EN 07:24 batch +24h CONFIRMED (hourly 08:20): affirmation 1/0, en2 0/0, slideshow 1/0; arrival only, no likes. Last measured 2026-11-07 19:37 JST."
-    },
-    {
-      "account": "TikTok monk 07:51 batch (2 posts)",
-      "views": 101,
-      "likes": 13,
-      "comments": 0,
-      "latest_post": "https://www.tiktok.com/@monk_anicca/video/7704823741968125192",
-      "note": "Status: monk 07:51 batch +24h CONFIRMED (hourly 08:20): cemetery 101/13 escape continues, obou 0/0 anomaly. Last measured 2026-11-07 19:37 JST."
-    },
-    {
-      "account": "TikTok EN 09:30 batch (5 posts)",
-      "views": 890,
-      "likes": 41,
-      "comments": 0,
-      "note": "Status: EN 09:30 batch 5 posts +24h CONFIRMED (hourly 10:20): buddha 873/41 big escape, affirmation 10/0, en2 3/0, slideshow 4/0, honne_reveal 0/0; comments 0 all. Last measured 2026-11-07 19:37 JST."
-    },
-    {
-      "account": "TikTok monk 09:33 batch (2 posts)",
-      "views": 0,
-      "likes": 0,
-      "comments": 0,
-      "note": "Status: monk 2ch 09:33 +24h CONFIRMED (hourly 10:20): both 0/0/0/0, full first-move anomaly; obou 0/0 too. Last measured 2026-11-07 19:37 JST."
-    },
-    {
-      "account": "TikTok 12:30 batch (12 posts)",
-      "note": "Status: 12:30 12/12 PUBLISHED; +1h FORMAL (hourly 14:20): abnormal 1/12 (obou only); honnevideo 247/3, jp4 124/8, he 63/4; comments 0 all. 19:37 JST."
-    },
-    {
-      "account": "TikTok @anicca_buddha",
-      "followers": 3236,
-      "total_likes": 36300,
-      "video_count": 529,
-      "measured_at": "2026-12-21 10:05 JST",
-      "note": "Status: followers 3236 at 10:05; likes 36300, videos 529 (ledger census, latest). 10:54 JST."
-    },
-    {
-      "account": "TikTok @anicca.jp",
-      "followers": 260,
-      "total_likes": 18800,
-      "video_count": 715,
-      "measured_at": "2026-12-21 10:05 JST",
-      "note": "Status: followers 260 at 10:05; likes 18800, videos 715 (ledger census, latest). 10:54 JST."
-    },
-    {
-      "account": "TikTok @anicca_cemetery",
-      "followers": 241,
-      "total_likes": 2457,
-      "video_count": 126,
-      "measured_at": "2026-12-21 10:05 JST",
-      "note": "Status: followers 241 at 10:05; likes 2457, videos 126 (ledger census, latest). 10:54 JST."
-    },
-    {
-      "account": "TikTok @aniccaaffirmation",
-      "followers": 149,
-      "total_likes": 17600,
-      "video_count": 853,
-      "measured_at": "2026-12-21 10:05 JST",
-      "note": "Status: followers 149 at 10:05; likes 17600, videos 853 (ledger census, latest). 10:54 JST."
-    },
-    {
-      "account": "TikTok @anicca.jp4",
-      "followers": 145,
-      "total_likes": 8327,
-      "video_count": 560,
-      "measured_at": "2026-12-21 10:05 JST",
-      "note": "Status: followers 145 at 10:05; likes 8327, videos 560 (ledger census, latest). 10:54 JST."
-    },
-    {
-      "account": "TikTok @anicca.he",
-      "followers": 32,
-      "total_likes": 2177,
-      "video_count": 259,
-      "measured_at": "2026-12-21 10:05 JST",
-      "note": "Status: followers 32 at 10:05; likes 2177, videos 259 (ledger census, latest). 10:54 JST."
-    },
-    {
-      "account": "TikTok @honnevideo",
-      "followers": 43,
-      "total_likes": 2120,
-      "video_count": 543,
-      "measured_at": "2026-12-21 10:05 JST",
-      "note": "Status: followers 43 at 10:05; likes 2120, videos 543 (ledger census, latest). 10:54 JST."
-    },
-    {
-      "account": "TikTok @obou_anicca",
-      "followers": 21,
-      "total_likes": 382,
-      "video_count": 171,
-      "measured_at": "2026-12-21 10:05 JST",
-      "note": "Status: followers 21 at 10:05; likes 382, videos 171 (ledger census, latest). 10:54 JST."
-    },
-    {
-      "account": "TikTok @honne_reveal",
-      "followers": 6,
-      "total_likes": 2399,
-      "video_count": 366,
-      "measured_at": "2026-12-21 10:05 JST",
-      "note": "Status: followers 6 at 10:05; likes 2399, videos 366 (ledger census, latest). 10:54 JST."
-    },
-    {
-      "account": "TikTok @anicca_slideshow",
-      "followers": 9,
-      "total_likes": 898,
-      "video_count": 265,
-      "measured_at": "2026-12-21 10:05 JST",
-      "note": "Status: followers 9 at 10:05; likes 898, videos 265 (ledger census, latest). 10:54 JST."
-    },
-    {
-      "account": "TikTok @hooklab.capafy",
-      "followers": 0,
-      "total_likes": 0,
-      "video_count": 0,
-      "measured_at": "2026-12-21 10:05 JST",
-      "note": "Status: followers 0 at 10:05; likes 0, videos 0 (ledger census, latest). 10:54 JST."
-    },
-    {
-      "account": "TikTok @aniccaen2",
-      "followers": null,
-      "total_likes": null,
-      "video_count": null,
-      "measured_at": "2026-12-21 10:05 JST",
-      "note": "Status: unmeasured: Page not found (ledger 10:05 JST, latest census; Page not found in census). 10:54 JST."
-    },
-    {
-      "account": "TikTok @anicca.jpx",
-      "followers": null,
-      "total_likes": null,
-      "video_count": null,
-      "measured_at": "2026-12-21 10:05 JST",
-      "note": "Status: unmeasured: Page not found (ledger 10:05 JST, latest census; Page not found in census). 10:54 JST."
     }
   ],
   "self_vs_winner": [
@@ -65094,7 +64586,7 @@
       "funnel": {
         "app_environment": "production",
         "app_id": "ai.anicca.app.ios",
-        "basis": "distinct_id cohort: users whose first app_opened under app_environment=production on a physical device fell in 2026-11-04..2026-11-10; steps counted through 2026-11-11. Steps are cohort reach in design order. This section is the in-app portion of the single fixed funnel (anicca-ops files/full-funnel-spec-and-data-2026-11-12.md v3 + v4 addendum) and carries exactly the same numbers as app_funnels version 2 in data.json: same window, same recount, same counting definition.",
+        "basis": null,
         "caveats": [
           "Cohort (12) is a different count from App Store Connect first-time downloads (1) in the same window: the cohort includes TestFlight, reinstall and earlier-install users whose first production open fell in the window. Never quote the cohort as new users.",
           "Notification permission is a result breakdown, not a gate: all 12 cohort users completed onboarding regardless of allowed / denied / skipped."
@@ -65561,7 +65053,7 @@
   "store_funnel_updated_at": "2026-11-11 13:53 JST",
   "app_funnels": {
     "version": 2,
-    "built_from": "ASC analytics snapshot (window 2026-11-04..11-10) + Mixpanel Raw Export recount 2026-11-12 (production + physical devices only; fixed cohort) + Postiz analytics:post per-post views + Instagram official account-insights + RevenueCat API v2. Full record: anicca-ops files/funnel-fix-2026-11-12.md",
+    "built_from": null,
     "standard_shape": [
       "sns_views (per surface/account)",
       "sns_to_store (ct campaign)",
@@ -65585,280 +65077,11 @@
       "In-app cohort counting rules (fixed): app_environment=production only, virtual device models (iPhone99,x) and simulator excluded. Tool: tools/measurement/funnel_cohort.py.",
       "Steps that cannot be measured yet are shown as unmeasured with the reason and the receiver that will fill them, never estimated."
     ],
-    "sns_entries": [
-      {
-        "platform": "TikTok",
-        "account": "anicca_buddha",
-        "target_app": "Anicca",
-        "ct": "tt_buddha",
-        "posts_published": 19,
-        "posts_measured": 8,
-        "views": 5727,
-        "status": "measured",
-        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
-        "note": "partial: analytics returned for 8 of 19 posts"
-      },
-      {
-        "platform": "TikTok",
-        "account": "anicca.jp",
-        "target_app": "Anicca",
-        "ct": "tt_jp",
-        "posts_published": 18,
-        "posts_measured": 18,
-        "views": 12999,
-        "status": "measured",
-        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post"
-      },
-      {
-        "platform": "TikTok",
-        "account": "anicca.jp4",
-        "target_app": "Anicca",
-        "ct": "tt_jp4",
-        "posts_published": 17,
-        "posts_measured": 15,
-        "views": 16323,
-        "status": "measured",
-        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
-        "note": "partial: 15 of 17 posts"
-      },
-      {
-        "platform": "TikTok",
-        "account": "anicca.jpx",
-        "target_app": "Anicca",
-        "ct": null,
-        "posts_published": 16,
-        "posts_measured": 16,
-        "views": 13508,
-        "status": "measured",
-        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
-        "note": "no ct assigned in the 2026-11-12 ct table"
-      },
-      {
-        "platform": "TikTok",
-        "account": "anicca.he",
-        "target_app": "Anicca",
-        "ct": "tt_he",
-        "posts_published": 16,
-        "posts_measured": 11,
-        "views": 8851,
-        "status": "measured",
-        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
-        "note": "partial: 11 of 16 posts"
-      },
-      {
-        "platform": "TikTok",
-        "account": "anicca_slideshow",
-        "target_app": "Anicca",
-        "ct": "tt_slide",
-        "posts_published": 16,
-        "posts_measured": 15,
-        "views": 3123,
-        "status": "measured",
-        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
-        "note": "partial: 15 of 16 posts"
-      },
-      {
-        "platform": "TikTok",
-        "account": "aniccaaffirmation",
-        "target_app": "Anicca",
-        "ct": "tt_aff",
-        "posts_published": 21,
-        "posts_measured": 19,
-        "views": 2579,
-        "status": "measured",
-        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
-        "note": "partial: 19 of 21 posts"
-      },
-      {
-        "platform": "TikTok",
-        "account": "aniccaen2",
-        "target_app": "Anicca",
-        "ct": null,
-        "posts_published": 16,
-        "posts_measured": 16,
-        "views": 2624,
-        "status": "measured",
-        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
-        "note": "no ct assigned in the 2026-11-12 ct table"
-      },
-      {
-        "platform": "TikTok",
-        "account": "monk_anicca",
-        "target_app": "Anicca",
-        "ct": "tt_cem",
-        "posts_published": 14,
-        "posts_measured": 14,
-        "views": 1578,
-        "status": "measured",
-        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
-        "note": "monk lane; posting ended by owner decision 2026-11-12"
-      },
-      {
-        "platform": "TikTok",
-        "account": "obou_anicca",
-        "target_app": "Anicca",
-        "ct": null,
-        "posts_published": 16,
-        "posts_measured": 15,
-        "views": 2,
-        "status": "measured",
-        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
-        "note": "partial: 15 of 16 posts"
-      },
-      {
-        "platform": "TikTok",
-        "account": "honnevideo",
-        "target_app": "Honne",
-        "ct": "tt_honnev",
-        "posts_published": 17,
-        "posts_measured": 17,
-        "views": 37592,
-        "status": "measured",
-        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post"
-      },
-      {
-        "platform": "TikTok",
-        "account": "honne_reveal",
-        "target_app": "Honne",
-        "ct": "tt_honner",
-        "posts_published": 17,
-        "posts_measured": 17,
-        "views": 2429,
-        "status": "measured",
-        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post"
-      },
-      {
-        "platform": "Instagram",
-        "account": "anicca.en",
-        "target_app": "Anicca",
-        "ct": "ig_en",
-        "posts_published": null,
-        "posts_measured": null,
-        "views": 238,
-        "status": "measured",
-        "note": "official account-insights Views in window (all posts)"
-      },
-      {
-        "platform": "Instagram",
-        "account": "anicca.jp.videos",
-        "target_app": "Anicca",
-        "ct": "ig_jpv",
-        "posts_published": null,
-        "posts_measured": null,
-        "views": 148,
-        "status": "measured",
-        "note": "official account-insights Views in window (all posts)"
-      },
-      {
-        "platform": "Instagram",
-        "account": "monk.mujo",
-        "target_app": "Anicca",
-        "ct": "ig_monk",
-        "posts_published": null,
-        "posts_measured": null,
-        "views": 707,
-        "status": "measured",
-        "note": "official account-insights Views in window; monk lane, posting ended 2026-11-12"
-      },
-      {
-        "platform": "Instagram",
-        "account": "obou.anicca",
-        "target_app": "Anicca",
-        "ct": null,
-        "posts_published": null,
-        "posts_measured": null,
-        "views": 3,
-        "status": "measured",
-        "note": "official account-insights Views in window"
-      },
-      {
-        "platform": "Instagram",
-        "account": "honnehonyaku",
-        "target_app": "Honne",
-        "ct": "ig_honne",
-        "posts_published": null,
-        "posts_measured": null,
-        "views": 8,
-        "status": "measured",
-        "note": "official account-insights Views in window (all posts)"
-      },
-      {
-        "platform": "YouTube",
-        "account": "@anicca-affirmation-video",
-        "target_app": "Anicca",
-        "ct": null,
-        "posts_published": 18,
-        "posts_measured": 18,
-        "views": 52,
-        "status": "measured",
-        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post"
-      },
-      {
-        "platform": "YouTube",
-        "account": "@anicca-ai",
-        "target_app": "Anicca",
-        "ct": null,
-        "posts_published": 6,
-        "posts_measured": 5,
-        "views": 6,
-        "status": "measured",
-        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
-        "note": "partial: 5 of 6 posts"
-      },
-      {
-        "platform": "X",
-        "account": "diceai0",
-        "target_app": "Anicca",
-        "ct": null,
-        "posts_published": 6,
-        "posts_measured": 4,
-        "views": 566,
-        "status": "measured",
-        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
-        "note": "Impressions; partial: 4 of 6 posts; company account, shown under Anicca"
-      },
-      {
-        "platform": "LinkedIn",
-        "account": "daisuke-narita",
-        "target_app": "Anicca",
-        "ct": null,
-        "posts_published": 21,
-        "posts_measured": 0,
-        "views": null,
-        "status": "unmeasured",
-        "note": "unmeasured: Postiz analytics:post returns empty arrays for LinkedIn; alternative official route (LinkedIn post analytics) not connected"
-      },
-      {
-        "platform": "Blog",
-        "account": "aniccaai.com/blog",
-        "target_app": "Anicca",
-        "ct": "web_blog",
-        "posts_published": null,
-        "posts_measured": null,
-        "views": null,
-        "status": "unmeasured",
-        "note": "unmeasured: no official page-view route connected; tracked instead by per-article ct (web_blog_YYYYMMDD_slug) into ASC campaign reports once links are placed"
-      }
-    ],
     "link_step": {
       "step_id": "sns_to_store",
       "label": "SNS view -> store arrival (per ct campaign)",
       "status": "unmeasured",
-      "reason": "ct links are not placed yet (Issue #40; placement is blocked in another lane). Receiver built first, per the owner's rule: ASC Analytics campaign (ct) aggregation is defined and the ct table is fixed (anicca-ops team-outbox/muse/ct-links-2026-11-12.md, pt=93486075). From the first window after placement, store impressions/downloads join the chain per account.",
-      "ct_values": [
-        "ig_en",
-        "ig_jpv",
-        "ig_honne",
-        "tt_buddha",
-        "tt_aff",
-        "tt_slide",
-        "tt_jp",
-        "tt_jp4",
-        "tt_he",
-        "tt_honnev",
-        "tt_honner",
-        "web_blog"
-      ]
+      "reason": null
     },
     "apps": [
       {
@@ -66377,114 +65600,6 @@
       }
     ]
   },
-  "wallet_outlook": {
-    "source": "Canonical: Daisuke134/anicca-ops files/wallet-outlook-2026-11-12.md. Company and household share one wallet. USD only; converted at build time.",
-    "balance": {
-      "usd": 63.33,
-      "measured_at": "2026-11-11 (Moneytree)",
-      "note": "Status: bank balance $63.33 measured 2026-11-11 via Moneytree; full sync with actual bank balance unconfirmed."
-    },
-    "revenue_mtd_usd": 9.99,
-    "costs_mtd_usd": 455.95,
-    "gross_profit_mtd_usd": -445.96,
-    "monthly_cost_run_rate_usd": 563.78,
-    "run_rate_note": "Status: run rate $563.78/mo set 2026-10-30; subscription screens not re-measured since 2026-10-31.",
-    "incoming_dated": [
-      {
-        "date": "2026-11-20",
-        "item": "Salary (monthly, next payment)",
-        "amount_usd": null,
-        "amount_status": "unconfirmed",
-        "status": "Date confirmed only; amount unconfirmed."
-      },
-      {
-        "date": "by 2026-11-26",
-        "item": "Trip.com refund (SF-Manila-Tokyo cancellation)",
-        "amount_usd": 558.2,
-        "status": "Issued, not yet received; not offset against costs until receipt is measured."
-      }
-    ],
-    "incoming_undated": [
-      {
-        "item": "Relixir subscription 2 refund request",
-        "amount_usd": 20,
-        "status": "Cancelled and refund requested 2026-11-06; awaiting support reply."
-      },
-      {
-        "item": "Google Cloud refund case 77148001",
-        "amount_usd": 132.85,
-        "status": "Plus tax; reply sent 2026-11-06; awaiting security review and billing adjustment."
-      },
-      {
-        "item": "OpenRouter balance refund request",
-        "amount_usd": null,
-        "amount_status": "unconfirmed",
-        "status": "Request sent; all 5 keys disabled 2026-11-11."
-      }
-    ],
-    "subscriptions_upcoming": [
-      {
-        "item": "Adobe Premiere (cancelled)",
-        "amount_usd": null,
-        "date": "2026-11-16",
-        "status": "Ends 2026-11-16 PT; already cancelled."
-      },
-      {
-        "item": "HeyGen Creator Credit Monthly (cancelled, via Apple)",
-        "amount_usd": 28.69,
-        "date": "2026-11-20",
-        "status": "Ends 2026-11-20; cancelled, no renewal, no new cost."
-      },
-      {
-        "item": "Postiz Pro (cancelled)",
-        "amount_usd": 49,
-        "date": "2026-11-25",
-        "status": "Paid access until 2026-11-25; no next charge."
-      },
-      {
-        "item": "Adobe Illustrator (cancelled)",
-        "amount_usd": null,
-        "date": "2026-11-29",
-        "status": "Ends 2026-11-29 PT; already cancelled."
-      },
-      {
-        "item": "X Super (changed from Ultra)",
-        "amount_usd": 113.49,
-        "date": "2026-11-30",
-        "status": "Change effective 2026-11-30; first charge on the new plan that day."
-      },
-      {
-        "item": "Relixir subscription 1",
-        "amount_usd": 20,
-        "date": "2026-12-02",
-        "status": "Period 2026-11-02 to 2026-12-02."
-      },
-      {
-        "item": "Muse Power Plan",
-        "amount_usd": 22.31,
-        "date": "2026-12-06",
-        "status": "Auto-renews monthly from 2026-12-06 unless cancelled."
-      },
-      {
-        "item": "LinkedIn Premium Career",
-        "amount_usd": 12.69,
-        "date": "2026-12-07",
-        "status": "Renews 2026-12-07; rises to $25.44/mo from 2027-01-06."
-      }
-    ],
-    "subscriptions_unconfirmed": [
-      {
-        "item": "OpenAI ChatGPT",
-        "status": "Next billing date unconfirmed; plan state unconfirmed in ledger."
-      },
-      {
-        "item": "Anthropic Claude Max",
-        "amount_usd": 128,
-        "status": "About $128/mo as of 2026-10-27; next billing date unconfirmed."
-      }
-    ],
-    "note": "Status: outlook synced to canonical wallet file 2026-11-12 (re-read 10:54 Dec 21, md5 identical); balance $63.33 (2026-11-11, sync unconfirmed); 2026-11-20 salary (unconfirmed)."
-  },
   "one_flesh": {
     "updated_at": "2026-11-14 00:16 JST",
     "flow": "Model predicts → Eval judges → Product delivers & measures real responses → Data feeds Model",
@@ -66513,7 +65628,7 @@
           "note": "Scoped to across-game family · Talp card + human ceiling + copying check required"
         }
       ],
-      "source": "Canonical: files/model-eval-results-2026-11-12.md",
+      "source": null,
       "source_as_of": "2026-11-13"
     },
     "eval": {
@@ -66573,262 +65688,6 @@
       "source_as_of": "2026-11-13"
     }
   },
-  "upcoming_charges": {
-    "updated_at": "2026-11-14 23:20 JST",
-    "timezone": "Asia/Tokyo",
-    "source": "team/research/subscriptions-audit-2026-11-14.md; 成田さん 2026-11-14 23:17 JST asked that the gym charge and tonight's keep/cancel decisions be on the public dashboard and in the team files.",
-    "note": "Upcoming and still-open charges as of the 2026-11-14 23:20 JST Asia/Tokyo audit. Rows marked cancelling were in a browser cancel pass and are not yet confirmed cancelled. Personal rows are listed so the team can see them; they are not included in company cost totals. Amounts are yen as observed on the audit, or USD when the receipt was in USD. Next dates marked expected are last charge plus one cycle, not a printed renewal date. No payment-card digits are published.",
-    "company_totals_include_personal": false,
-    "items": [
-      {
-        "name": "PAY IT FORWARD JIU-JITSU",
-        "kind": "personal",
-        "amount_jpy": 16500,
-        "amount_usd": null,
-        "cycle": "monthly",
-        "last_charge": "2026-10-26",
-        "next_charge": "2026-11-26",
-        "next_charge_certainty": "expected",
-        "status": "personal_active",
-        "label": "Personal monthly gym membership, not company software spend. Last observed debit 2026-10-26 11:23 JST; next expected around 2026-11-26.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; MUFG debit notice 2026-10-26 11:23 JST"
-      },
-      {
-        "name": "U-NEXT",
-        "kind": "personal",
-        "amount_jpy": 2189,
-        "amount_usd": null,
-        "cycle": "monthly, after a 31-day free trial",
-        "last_charge": "2026-11-03",
-        "next_charge": "2026-12-02",
-        "next_charge_certainty": "expected",
-        "status": "personal_cancelling",
-        "label": "Personal video streaming. Re-subscribed 2026-11-01 with a 31-day free trial. Cancel before about 2026-12-02 or it converts at ¥2,189/month. Browser cancel pass in progress, not yet confirmed.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; cancel mail 2026-11-01, resubscribe 2026-11-01, MUFG debit 2026-11-03"
-      },
-      {
-        "name": "Grok / Grok Bot (X Subscription Super)",
-        "kind": "company",
-        "amount_jpy": 17800,
-        "amount_usd": null,
-        "cycle": "monthly",
-        "last_charge": "2026-10-31",
-        "next_charge": "2026-11-30",
-        "next_charge_certainty": "confirmed",
-        "status": "keep",
-        "label": "KEEP. Already scheduled Ultra → Super. First Super charge is ¥17,800 on 2026-11-30. Email: you keep Ultra until then; no payment was due on the plan-change day.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; plan-change mail 2026-11-06 02:50 JST; Super list price ¥17,800/mo"
-      },
-      {
-        "name": "ChatGPT / OpenAI",
-        "kind": "company",
-        "amount_jpy": 3596,
-        "amount_usd": null,
-        "cycle": "monthly, mapping of October charges to plans still open",
-        "last_charge": "2026-10-24",
-        "next_charge": "2026-11-22",
-        "next_charge_certainty": "expected",
-        "status": "keep",
-        "label": "KEEP. The plus-sized October charge of ¥3,596 is expected around 2026-11-22. A Pro debit that had been due around 2026-11-02 was not in MUFG notices through 2026-11-14. Do not treat the missing Pro debit as a confirmed amount.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; MUFG OpenAI debits 2026-10-02 ¥30,000, 2026-10-22 ¥3,596, 2026-10-24 ¥13,259; no OpenAI debit 2026-10-25 through 2026-11-14"
-      },
-      {
-        "name": "Muse",
-        "kind": "company",
-        "amount_jpy": null,
-        "amount_usd": null,
-        "cycle": null,
-        "last_charge": null,
-        "next_charge": null,
-        "next_charge_certainty": "none_found",
-        "status": "keep",
-        "label": "KEEP. No paid Muse subscription was found in the 2026-11-14 audit of bank notices, receipts, or expenses. A separate App Store Power Plan is listed below and is in the cancel pass.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; no Muse invoice in the last 3 months of mail or expenses"
-      },
-      {
-        "name": "Postiz",
-        "kind": "company",
-        "amount_jpy": 7936,
-        "amount_usd": null,
-        "cycle": "monthly",
-        "last_charge": "2026-10-26",
-        "next_charge": "2026-11-25",
-        "next_charge_certainty": "expected",
-        "status": "cancelling",
-        "label": "Cancelling before the expected 2026-11-25 renewal. Browser pass in progress, not yet confirmed cancelled. Last debit ¥7,936 on 2026-10-26. Still posting as of 2026-11-14 21:48 JST.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; MUFG debit 2026-10-26 09:05 JST; live Postiz notification mail through 2026-11-14 21:48 JST"
-      },
-      {
-        "name": "LinkedIn Premium Career (Apple)",
-        "kind": "company",
-        "amount_jpy": 1990,
-        "amount_usd": null,
-        "cycle": "monthly",
-        "last_charge": "2026-11-06",
-        "next_charge": "2026-12-07",
-        "next_charge_certainty": "confirmed",
-        "status": "cancelling",
-        "label": "Cancelling before 2026-12-07 (renewal date printed on the receipt). Browser pass in progress, not yet confirmed cancelled. ¥1,990 tax included.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; Apple receipt mail 2026-11-07 18:53 JST, order MKX889NVM9"
-      },
-      {
-        "name": "Power Plan (App Store)",
-        "kind": "company",
-        "amount_jpy": 3499,
-        "amount_usd": null,
-        "cycle": "monthly",
-        "last_charge": "2026-11-07",
-        "next_charge": "2026-12-07",
-        "next_charge_certainty": "expected",
-        "status": "cancelling",
-        "label": "Cancelling. Receipt body did not print a renewal date; next charge expected around 2026-12-07. Browser pass in progress, not yet confirmed cancelled. ¥3,499 tax included.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; Apple receipt 2026-11-07 18:08 JST, order MKX889K9T8"
-      },
-      {
-        "name": "OpenRouter auto top-up",
-        "kind": "company",
-        "amount_jpy": 8621,
-        "amount_usd": 52.75,
-        "cycle": "prepaid / auto top-up",
-        "last_charge": "2026-11-08",
-        "next_charge": null,
-        "next_charge_certainty": "on_demand",
-        "status": "cancelling_auto_topup",
-        "label": "Turning auto top-up off. No fixed next charge. Last purchase $52.75 / ¥8,621 on 2026-11-08. Credits already bought are sunk.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; OpenRouter receipt #1840-0406 and MUFG debit 2026-11-08 09:05 JST"
-      },
-      {
-        "name": "HeyGen API auto top-up",
-        "kind": "company",
-        "amount_jpy": 1634,
-        "amount_usd": 10,
-        "cycle": "prepaid / auto-recharge risk",
-        "last_charge": "2026-11-09",
-        "next_charge": null,
-        "next_charge_certainty": "on_demand",
-        "status": "cancelling_auto_topup",
-        "label": "Turning auto-recharge off. No fixed next charge. Last API credit pack $10.00 / ¥1,634 on 2026-11-09. Separate from the Apple HeyGen Creator plan already set to end 2026-11-20.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; Stripe receipt #2117-0825 and MUFG debit 2026-11-09 12:31 JST"
-      },
-      {
-        "name": "Relixir auto top-up",
-        "kind": "company",
-        "amount_jpy": 3271,
-        "amount_usd": null,
-        "cycle": "prepaid / repeated top-ups",
-        "last_charge": "2026-11-06",
-        "next_charge": null,
-        "next_charge_certainty": "on_demand",
-        "status": "cancelling_auto_topup",
-        "label": "Turning auto top-up off. No fixed next charge. Three purchases in a week; last MUFG debit ¥3,271 on 2026-11-06.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; MUFG debits 2026-10-31, 2026-11-04, 2026-11-06"
-      },
-      {
-        "name": "Maritime AI auto top-up",
-        "kind": "company",
-        "amount_jpy": 3268,
-        "amount_usd": 20,
-        "cycle": "prepaid credits; not proven monthly",
-        "last_charge": "2026-11-07",
-        "next_charge": null,
-        "next_charge_certainty": "on_demand",
-        "status": "cancelling_auto_topup",
-        "label": "Turning card-on-file / further top-ups off. One $20.00 / ¥3,268 credit pack on 2026-11-07; not proven recurring unless auto-recharge is on.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; Stripe receipt #2640-8505 and MUFG debit 2026-11-07 21:15 JST"
-      },
-      {
-        "name": "Telnyx auto-recharge",
-        "kind": "company",
-        "amount_jpy": 3268,
-        "amount_usd": null,
-        "cycle": "usage / top-up",
-        "last_charge": "2026-10-12",
-        "next_charge": null,
-        "next_charge_certainty": "on_demand",
-        "status": "cancelling_auto_topup",
-        "label": "Turning auto-recharge off. No November debit found through 2026-11-14. Last debit ¥3,268 on 2026-10-12.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; MUFG debit 2026-10-12 17:27 JST"
-      },
-      {
-        "name": "Hetzner",
-        "kind": "company",
-        "amount_jpy": 253,
-        "amount_usd": 1.55,
-        "cycle": "monthly in arrears; may postpone under $10",
-        "last_charge": "2026-10-02",
-        "next_charge": null,
-        "next_charge_certainty": "unknown",
-        "status": "cancelling_if_empty",
-        "label": "Close if the console is empty. No November invoice found in mail tonight. Last debit $1.55 / ¥253 on 2026-10-02.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; MUFG debit 2026-10-02 and invoice 084001155256"
-      },
-      {
-        "name": "DigitalOcean",
-        "kind": "company",
-        "amount_jpy": 0,
-        "amount_usd": 0,
-        "cycle": "monthly usage; charges only if balance is over $1",
-        "last_charge": "2026-10-01",
-        "next_charge": null,
-        "next_charge_certainty": "unknown",
-        "status": "cancelling_if_empty",
-        "label": "Close if still empty. October invoice was $0.00. Last debit ¥162 on 2026-10-01. Charges only if usage returns.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; DigitalOcean invoice mail 2026-11-01 15:04 JST ($0.00)"
-      },
-      {
-        "name": "Railway",
-        "kind": "company",
-        "amount_jpy": 3756,
-        "amount_usd": null,
-        "cycle": "monthly usage",
-        "last_charge": "2026-10-28",
-        "next_charge": "2026-11-28",
-        "next_charge_certainty": "expected",
-        "status": "open_not_in_tonight_cancel_pass",
-        "label": "Not in tonight's cancel pass. May still host live products. Last debit ¥3,756 on 2026-10-28; next expected around 2026-11-28. No November invoice in mail through 2026-11-14.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; MUFG debit 2026-10-28 09:05 JST"
-      },
-      {
-        "name": "X Premium (standalone)",
-        "kind": "company",
-        "amount_jpy": 918,
-        "amount_usd": null,
-        "cycle": "monthly",
-        "last_charge": "2026-10-25",
-        "next_charge": "2026-11-24",
-        "next_charge_certainty": "expected",
-        "status": "open_not_in_tonight_cancel_pass",
-        "label": "Not in tonight's cancel pass. Last debit ¥918 on 2026-10-25; next expected 2026-11-24. Article access on the paying account still to be confirmed before any cancel.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; MUFG debit 2026-10-25 and X receipt period Oct 24–Nov 24"
-      },
-      {
-        "name": "Zoho Workplace Mail 10GB",
-        "kind": "company",
-        "amount_jpy": 1980,
-        "amount_usd": null,
-        "cycle": "yearly",
-        "last_charge": "2026-01-09",
-        "next_charge": "2027-01-09",
-        "next_charge_certainty": "expected",
-        "status": "open_not_in_tonight_cancel_pass",
-        "label": "Not in tonight's cancel pass. Company contact mailbox on aniccaai.com. ¥1,980/year (¥1,800 + ¥180 tax). Next expected 2027-01-09.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md; Zoho Store registration 2026-01-09 and invoice 11141950"
-      },
-      {
-        "name": "Apple Developer Program",
-        "kind": "company",
-        "amount_jpy": 12980,
-        "amount_usd": null,
-        "cycle": "yearly",
-        "last_charge": "2026-06-01",
-        "next_charge": "2027-06-02",
-        "next_charge_certainty": "membership_valid_through",
-        "status": "open_not_in_tonight_cancel_pass",
-        "label": "Not in tonight's cancel pass. Needed to keep iOS apps on the App Store. Paid ¥12,980 on 2026-06-01; membership valid 2026-06-02 through 2027-06-02. Next charge not seen.",
-        "source": "team/research/subscriptions-audit-2026-11-14.md and team/finance/SUBSCRIPTIONS.md; Apple receipt MC75953903 / order W1442003095"
-      }
-    ]
-  },
   "source_month": "2026-11",
   "source_updated_at": "2026-12-11 17:18 JST",
   "box_refresh": {
@@ -66840,16 +65699,37 @@
       "app_funnels",
       "app_store_analytics",
       "apps_breakdown",
-      "handoffs",
       "naive",
       "one_flesh",
       "product_analytics",
       "rankings",
       "self_vs_winner",
-      "social_accounts",
-      "store_funnel",
-      "wallet_outlook"
+      "social_summary",
+      "store_funnel"
     ],
     "note": "updated_at + MRR re-verified on the box; revenue/cost/GP and the app/social/winner sections are carried from the last full build (2026-12-07 13:49 JST) because their external builder is offline."
+  },
+  "social_summary": {
+    "accounts": 68,
+    "followers": {
+      "total": 5511,
+      "measured": 25
+    },
+    "posts": {
+      "total": 68,
+      "measured": 3
+    },
+    "likes": {
+      "total": 458,
+      "measured": 46
+    },
+    "comments": {
+      "total": 6,
+      "measured": 46
+    },
+    "impressions_7d": {
+      "total": 2635,
+      "measured": 2
+    }
   }
 }

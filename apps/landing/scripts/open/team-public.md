@@ -5,3 +5,17 @@
 Only the generation time and numeric overall score are public in company-score.json.
 
 The public ontology reports observation time, object and relationship counts by type, and platform groups. Missing coverage remains unknown. Only a measured zero displays zero. The observation freshness denominator includes stale observations. Mark snapshots over two hours old as stale.
+
+The public snapshot excludes household forecasts, individual scheduled charges, internal file references and campaign identifiers from the acquisition funnel. Keep aggregate accounting totals and measured funnel totals. Apply the same projection to newly staged snapshots. The ranking and transparency labels must wrap within the card at 320 CSS pixels.
+
+Apply the internal path filter to nested keys and values, including relative accounting and file references. Preserve external URLs with public path segments. Do not list excluded sections as preserved when refreshing a snapshot.
+
+Apply the same restrictions to the intervention, twin, simulation and marketplace snapshots. Only report the timestamp and simulation counts for transparency. Marketplace output includes the timestamp, the number of rows in the listing sample and separately reported platform counts. Keep accounts, individual listings, candidate text and operational notes out of these feeds. Treat missing counts as unknown.
+
+The simulation audit feed retains the latest preregistration time and seven counts. Omit individual synthetic profiles, candidate text, examples and intervention records.
+
+Show activity coverage and quota coverage independently against the same positive team size. Retain a measured zero. A missing, negative or out-of-range reading makes only that reading unknown. A missing or future collection time invalidates both readings.
+
+Use the simulation and twin snapshots’ own observation times. A newer intervention sample cannot refresh the twin timestamp. Show STALE after two hours, preserve the observation time, and mark missing or future timestamps as unknown. An old or unknown twin observation cannot establish a running daemon.
+
+Replace social_accounts at every depth with social_summary. Count source accounts and report only total and measured for followers, likes, comments, posts and impressions_7d. Use nonnegative safe integers, preserve measured zeros, and leave totals unknown without observations. Strip individual rows and unexpected fields even when a legacy collector or a precomputed summary supplies them. Reapplying the projection must preserve the same summary.

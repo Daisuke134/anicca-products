@@ -29,6 +29,13 @@ export const GA_SNIPPET =
 const SKIP_FILE = /^(google[0-9a-f]+\.html|.*verification.*\.html)$/i;
 
 export function injectGaIntoHtml(html) {
+  const game = 'https://anicca-let-go.successfulaloes64.chatgpt.site/';
+  if (html.includes('href="' + game + '"') && !html.includes('id="river-click"')) {
+    const listener = `<script id="river-click">document.addEventListener("click",function(e){
+      if(e.target.closest("a")?.href==="${game}" && typeof gtag==="function") gtag("event","game_link_click");
+    });</script>`;
+    html = html.replace(/<\/body>/i, listener + '</body>');
+  }
   if (html.includes(GA_MEASUREMENT_ID)) return html;
   if (/<\/head>/i.test(html)) return html.replace(/<\/head>/i, `${GA_SNIPPET}</head>`);
   if (/<\/body>/i.test(html)) return html.replace(/<\/body>/i, `${GA_SNIPPET}</body>`);

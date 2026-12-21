@@ -199,7 +199,7 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 .ofrow{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line2);padding:7px 0 2px}
 .ofl{color:var(--mut);font-size:12px}.ofv{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
 .ofn{font-size:11px;color:var(--faint);line-height:1.45;padding-bottom:3px}
-@media(max-width:600px){:is(#card-rankings,#card-transparency,#card-ontology,#card-token-survival,#card-twin-loop) h2 .scope{display:block;float:none;margin:3px 0 0}}
+@media(max-width:600px){:is(#card-rankings,#card-transparency,#card-ontology,#card-token-survival,#card-twin-loop) h2 .scope{display:block;float:none;margin:3px 0 0;white-space:normal;overflow-wrap:anywhere}}
 .open-overview{padding:clamp(24px,5vw,68px) 0 26px;border-bottom:1px solid var(--ink);max-width:100%}
 .open-eyebrow{margin:0 0 13px;color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .open-overview h1{font-size:clamp(36px,7vw,76px);max-width:16ch;line-height:1.02}
@@ -330,8 +330,6 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 </script>
 
 
-
-
 <div class="tier" id="rankings-band"><b>MAIN · WORLD RANKINGS — INTERVENTION / HUMAN BEHAVIOR / SOCIETY SIMULATION</b><span id="rankings-upd">Loading…</span></div>
 <div class="c" id="card-rankings" style="margin-bottom:12px"><h2>Who leads, and where does Anicca rank? <span class="scope">MEASURED, OR UNMEASURED — NEVER INVENTED</span></h2>
 <div id="rankings-body" aria-live="polite"><div class="m">Loading…</div></div>
@@ -358,53 +356,38 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 })();
 </script>
 <div class="tier" id="transparency-band"><b>MAIN · FULL TRANSPARENCY &amp; EXPLAINABILITY</b><span id="transparency-upd">Loading…</span></div>
-<div class="c" id="card-transparency" style="margin-bottom:12px"><h2>How simulations inform intervention decisions <span class="scope">WHY · CANDIDATES · TWINS · PREDICTION · MEASURED DIFF</span></h2>
+<div class="c" id="card-transparency" style="margin-bottom:12px"><h2>Simulation coverage <span class="scope">PREREGISTRATION · MEASUREMENT</span></h2>
 <div id="transparency-body" aria-live="polite"><div class="m">Loading…</div></div>
-<p class="zero" style="margin:8px 0 0">Full visibility, transparency and explainability as a company — for AI alignment and AI safety, building in public as the most open transparent company in the world (founder, 2026-12-14). Every intervention / decision / simulation shows its candidate options, which digital twins (age band, segment, dukkha type) reacted, why the chosen option won, the preregistered prediction, and the measured diff after execution. Exceptions stay private: secrets, family/personal data, raw me data. Source: transparency.json (anicca-ops team/metrics/twin-preregistrations.jsonl + team/twin/population.jsonl). Page re-reads every 15 minutes.</p></div>
+<p class="zero">Counts cover registered simulations. Matching a prediction to an observation does not establish benefit.</p></div>
 <script>
+function openCardObservation(stamp){
+  const at=snapshotTime(stamp);
+  const age=Date.now()-at;
+  if(!Number.isFinite(age)||age<0)return {current:false,label:'Update time unknown'};
+  const current=age<=7200000;
+  const jst=new Date(at+32400000).toISOString().slice(0,16).replace('T',' ')+' JST';
+  return {current,label:(current?'':'STALE · ')+'Updated '+jst};
+}
 (function(){
-  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function sourceText(value){const raw=String(value==null?'':value);return /[\u3040-\u30ff\u3400-\u9fff]/.test(raw) ? '<details class="source-language"><summary>Original source text (Japanese)</summary><div lang="ja">'+esc(raw)+'</div></details>' : esc(raw);}
-  function breakdown(o){if(!o)return '—';return Object.keys(o).map(function(k){return esc(k)+' '+o[k];}).join(' · ');}
-  function render(d,sim){
-    var el=document.getElementById('transparency-body'); if(!el)return;
-    var upd=document.getElementById('transparency-upd');
-    if(upd)upd.textContent='● LIVE · updated '+d.updated_at+' · preregistered '+d.totals.preregistered+' · resolved '+d.totals.resolved_with_measured_diff;
-    var h='<p style="margin:6px 0">'+esc(d.principle)+'</p>';
-    h+='<p style="margin:6px 0"><b>'+d.totals.preregistered+'</b> preregistered simulations · <b>'+d.totals.calibration_pairs+'</b> calibration pairs (measured diffs) — gaps are labelled, never hidden.</p>';
-    var simById={}; if(sim){(sim.interventions||[]).forEach(function(x){simById[x.intervention_id]=x;});
-      var a=sim.audit||{};
-      h+='<p style="margin:6px 0"><b>Audit:</b> chosen=A '+a.chosen_always_A+'/'+a.twin_preregistrations+' (B often abstract strawman — weak evidence) · original explainability '+a.with_original_explainability+'/'+a.twin_preregistrations+' · presim-log '+a.presim_log_rows+' rows, intervention_id '+a.presim_log_with_intervention_id+', actual '+a.presim_log_with_actual+'. Model: deterministic keyword heuristic, zero LLM; twin voices are score decompositions, not quotes.</p>';
-      h+='<p style="margin:6px 0;color:#b42318"><b>Not simulated:</b></p><ul style="margin:2px 0 8px;padding-left:18px">'+(a.not_simulated_examples||[]).map(function(x){return '<li>'+sourceText(x)+'</li>';}).join('')+'</ul>';}
-    d.items.forEach(function(i){
-      h+='<div style="border-top:1px solid rgba(127,127,127,.3);padding:10px 0">';
-      h+='<div><b>'+esc(i.surface)+'</b> · '+esc(i.ts_jst)+' · <code>'+esc(i.intervention_id)+'</code> · status '+esc(i.status)+' · twins '+i.sample_n+'/'+i.population_size+'</div>';
-      (i.candidates||[]).forEach(function(c){
-        var pr=(i.predictions||{})[c.id]||{};
-        h+='<div style="margin:4px 0 4px 12px">'+(i.chosen===c.id?'✅':'▫️')+' <b>'+esc(c.id)+'</b> '+sourceText(c.text_preview||'')+' <span style="opacity:.75">(predicted '+esc(i.outcome)+' mean '+(pr.weighted_mean!=null?pr.weighted_mean:'—')+')</span></div>';
-      });
-      h+='<div style="margin:4px 0 4px 12px">Why this was chosen: '+sourceText(i.why_chosen||'—')+'</div>';
-      var t=i.twins_who_reacted||{};
-      h+='<div style="margin:4px 0 4px 12px">Twins by age: '+breakdown(t.by_age_band)+' | segment '+breakdown(t.by_segment)+' | dukkha '+breakdown(t.by_dukkha_type)+'</div>';
-      if(t.verbal_statements_note)h+='<div style="margin:4px 0 4px 12px;opacity:.8">'+sourceText(t.verbal_statements_note)+'</div>';
-      var sx=simById[i.intervention_id];
-      if(sx&&sx.explainability){var ex=sx.explainability;
-        h+='<div style="margin:4px 0 4px 12px"><b>Reactions by age band:</b> '+['20s','30s','40s','50s','60s+'].map(function(b){return b+' '+(i.candidates||[]).map(function(c){var g=((ex.by_age_band||{})[c.id]||{})[b];return c.id+'='+(g?g.mean+'(n='+g.n+')':'—');}).join(' vs ');}).join(' · ')+'</div>';
-        h+='<div style="margin:4px 0 4px 12px"><b>Twin score explanations:</b><ul style="margin:2px 0;padding-left:18px">'+(ex.twin_voices||[]).map(function(v){return '<li>'+esc(v.age_band)+' '+esc(v.persona_id)+' ('+esc(v.archetype)+', '+esc(v.dukkha_type)+'): chosen '+v.score_chosen+' vs runner-up '+v.score_runner_up+' → '+esc(v.prefers)+' — '+sourceText(v.verdict_reason)+'</li>';}).join('')+'</ul></div>';
-        h+='<div style="margin:4px 0 4px 12px;opacity:.8">explainability source: '+esc(sx.explainability_source)+'</div>';}
-      h+='<div style="margin:4px 0 4px 12px">Measured difference: '+(i.measured_diff?esc(JSON.stringify(i.measured_diff)):sourceText(i.measured_diff_note||'—'))+'</div>';
-      h+='</div>';
+  function load(){
+    fetch('transparency.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+      var t=d.totals||{};
+      document.getElementById('transparency-upd').textContent=openCardObservation(d.updated_at).label;
+      document.getElementById('transparency-body').textContent=(t.preregistered??'Unknown')+' preregistered · '+
+        (t.resolved_with_measured_diff??'Unknown')+' with measurements · '+(t.calibration_pairs??'Unknown')+' calibration pairs';
+    }).catch(function(){
+      document.getElementById('transparency-upd').textContent='Update time unknown';
+      document.getElementById('transparency-body').textContent='Simulation coverage unknown.';
     });
-    el.innerHTML=h;
   }
-  function load(){Promise.all([fetch('transparency.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}),fetch('simulation-explainability.json?v='+Date.now()).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})]).then(function(x){render(x[0],x[1]);}).catch(function(){var el=document.getElementById('transparency-body');if(el)el.textContent='transparency.json not reachable — transparency state unknown, not zero.';});}
-  load(); setInterval(load,15*60*1000);
+  document.addEventListener('DOMContentLoaded',load,{once:true});
+  setInterval(load,15*60*1000);
 })();
 </script>
 <div class="tier" id="ontology-band"><b>MAIN · THE WHOLE ONTOLOGY</b><span id="ontology-upd">Loading…</span></div>
 <div class="c" id="card-ontology" style="margin-bottom:12px"><h2>Distress → simulation → intervention → response → measured difference <span class="scope">ONTOLOGY GRAPH · ALL SURFACES</span></h2>
 <div id="ontology-body" aria-live="polite"><div class="m">Loading…</div></div>
-<p class="zero" style="margin:8px 0 0">Every named object in the company ontology is a node; Stimulus / Response / MetricObservation / Blocker are aggregate hubs with status breakdowns. Green = connected/live, amber = stale or browser-only, red = disconnected, grey = unmeasured/unknown. Source: ontology-graph.json (anicca-ops team/ontology/latest.json, refreshed hourly). Page re-reads every 15 minutes.</p></div>
+<p class="zero" style="margin:8px 0 0">Nodes summarize groups of objects by type. Stimulus / Response / MetricObservation / Blocker are aggregate hubs with status breakdowns. Green = connected/live, amber = stale or browser-only, red = disconnected, grey = unmeasured/unknown. Source: ontology-graph.json. Page re-reads every 15 minutes.</p></div>
 <script>
 (function(){
   var COL={connected:'#22c55e',stale:'#f59e0b',disconnected:'#ef4444',unknown:'#9ca3af',hub:'#818cf8'};
@@ -551,14 +534,14 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
     const total = snapshot?.agents_total;
     const measured = snapshot?.hp_measured_count;
     const records = snapshot?.activity_count;
-    if (!Number.isFinite(age) || age<0 || !Number.isSafeInteger(total) || total<=0 ||
-        ![measured,records].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=total)) {
+    if (!Number.isFinite(age) || age<0 || !Number.isSafeInteger(total) || total<=0) {
       header.textContent='Unknown';
       body.textContent='Coverage unavailable';
       return;
     }
     header.textContent=(age>7200000?'STALE · ':'')+'Collected '+new Date(at+32400000).toISOString().slice(0,16).replace('T',' ')+' JST';
-    body.textContent='Activity recorded within two hours of collection: '+records+'/'+total+' · Quota measured: '+measured+'/'+total;
+    const coverage=n=>Number.isSafeInteger(n)&&n>=0&&n<=total ? n+'/'+total : 'Unknown';
+    body.textContent='Activity recorded within two hours of collection: '+coverage(records)+' · Quota measured: '+coverage(measured);
   }
   async function load() {
     try {
@@ -633,9 +616,9 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 <div class="tier" id="twin-loop-band"><b>DISTRESS SIGNALS &amp; INTERVENTION LOOP</b><span id="twin-loop-upd">Loading…</span></div>
 <div class="c" id="card-twin-loop" style="margin-bottom:12px"><h2>Distress detection → simulation → intervention → measurement <span class="scope">BLUESKY JETSTREAM · TWIN · BENCHMARK</span></h2>
 <div id="twin-loop-body" aria-live="polite"><div class="m">Loading…</div></div>
-<p class="zero" style="margin:8px 0 0">Counts only; no raw text, DID or handle stored. Silence gate ON: no reply to anyone who has not opted in; crisis language is never a reply target. Post-hoc Brier is labelled post-hoc — only predictions locked before execution count as complete pairs. Sources: intervention-loop.json (hourly Jetstream sample) + twin-dashboard.json (anicca-ops team/metrics, collect_twin_metrics.py). Page re-reads every 15 minutes.</p></div>
+<p class="zero" style="margin:8px 0 0">Counts only; no raw text, DID or handle stored. Silence gate ON: no reply to anyone who has not opted in; crisis language is never a reply target. Post-hoc Brier is labelled post-hoc — only predictions locked before execution count as complete pairs. Sources: intervention-loop.json (hourly Jetstream sample) + twin-dashboard.json. Page re-reads every 15 minutes.</p></div>
 <div class="tier t2"><b>TIER 2 · DRILL-DOWN</b><span>Grouped by platform / business — one granularity per group</span></div>
-<div class="idxgrid" id="drill-index"><a class="idx" href="platforms/"><div class="t">Platforms &amp; products</div><div class="s">Revenue by platform &amp; product · costs detail</div><div class="n" id="idx-stat-platforms">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="capafy/"><div class="t">Capafy</div><div class="s">Marketplace funnel &amp; sales</div><div class="n" id="idx-stat-capafy">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="apps/"><div class="t">Apps</div><div class="s">App Store + RevenueCat, per app</div><div class="n" id="idx-stat-apps">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="social/"><div class="t">Social &amp; distribution</div><div class="s">Post metrics · accounts · self vs winner</div><div class="n" id="idx-stat-social">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="rankings/"><div class="t">Search &amp; rankings</div><div class="s">SEO · ASO · GEO</div><div class="n" id="idx-stat-rankings">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="payments/"><div class="t">Payments · Stripe</div><div class="s">Account metrics</div><div class="n" id="idx-stat-payments">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="client-work/"><div class="t">Client work listings</div><div class="s">Every listing per platform · views · sales · changes</div><div class="n" id="idx-stat-client-work">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="oogiri/"><div class="t">Oogiri evaluation</div><div class="s">Per-post votes, rank and iteration · measured only</div><div class="n" id="idx-stat-oogiri">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="team/"><div class="t">Team &amp; operations</div><div class="s">Daily records by stage</div><div class="n" id="idx-stat-team">Detail dashboard</div><div class="go">Open →</div></a></div>
+<div class="idxgrid" id="drill-index"><a class="idx" href="platforms/"><div class="t">Platforms &amp; products</div><div class="s">Revenue by platform &amp; product · costs detail</div><div class="n" id="idx-stat-platforms">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="capafy/"><div class="t">Capafy</div><div class="s">Marketplace funnel &amp; sales</div><div class="n" id="idx-stat-capafy">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="apps/"><div class="t">Apps</div><div class="s">App Store + RevenueCat, per app</div><div class="n" id="idx-stat-apps">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="social/"><div class="t">Social &amp; distribution</div><div class="s">Account coverage · post metrics · self vs winner</div><div class="n" id="idx-stat-social">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="rankings/"><div class="t">Search &amp; rankings</div><div class="s">SEO · ASO · GEO</div><div class="n" id="idx-stat-rankings">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="payments/"><div class="t">Payments · Stripe</div><div class="s">Account metrics</div><div class="n" id="idx-stat-payments">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="client-work/"><div class="t">Client work listings</div><div class="s">Reported counts by platform</div><div class="n" id="idx-stat-client-work">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="oogiri/"><div class="t">Oogiri evaluation</div><div class="s">Per-post votes, rank and iteration · measured only</div><div class="n" id="idx-stat-oogiri">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="team/"><div class="t">Team &amp; operations</div><div class="s">Daily records by stage</div><div class="n" id="idx-stat-team">Detail dashboard</div><div class="go">Open →</div></a></div>
 <div class="c" id="card-aso-daily" style="display:none;margin-top:26px"><h2>ASO keyword ranks, daily <span class="scope">SEARCH · ASO DAILY</span></h2><div class="m" id="aso-daily-meta"></div><div style="overflow-x:auto"><table id="aso-daily"></table></div></div>
 <section class="grpwrap" id="grp-platforms">
 <div class="grp">Platforms &amp; products <small>revenue by source</small></div>
@@ -668,9 +651,8 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 </section>
 <section class="grpwrap" id="grp-social">
 <div class="grp">Social &amp; distribution <small>all connected accounts</small></div>
-<div class="c chartcard"><h2>Followers by account — top 12 (current snapshot) <span class="scope">SOCIAL · ALL</span></h2><div class="cstat" id="stat-soc-fol"></div><div class="chartbox" id="chart-soc-fol"></div></div>
-<div class="c" id="card-post-metrics"><h2>Social post metrics <span class="scope ">SOCIAL · ALL</span></h2><div class="mini one"><div class="mc" id="slot-social"><div class="m">Loading…</div></div></div><div id="post-metrics">Loading…</div></div>
-<div class="c" id="card-soc" style="margin-top:12px"><h2>Social accounts <span class="scope ">SOCIAL · ALL</span></h2><table id="soc"></table></div>
+<div class="c" id="card-soc"><h2>Social totals <span class="scope">ACCOUNT COVERAGE</span></h2><table id="soc"></table></div>
+<div class="c" id="card-post-metrics"><h2>Social post metrics <span class="scope ">SOCIAL · ALL</span></h2><div id="post-metrics">Loading…</div></div>
 <div class="c" id="card-svw" style="margin-top:12px"><h2>Self vs winner <span class="scope ">SOCIAL · BENCHMARK</span></h2><table id="svw"></table></div>
 </section>
 <section class="grpwrap" id="grp-rankings">
@@ -760,6 +742,24 @@ const parseTs=s=>{if(!s)return null;const t=Date.parse(String(s).replace(' JST',
 const ageStr=t=>{const h=(Date.now()-t)/36e5;if(!isFinite(h)||h<0)return '';if(h<1)return Math.max(1,Math.round(h*60))+'m ago';if(h<26)return Math.round(h)+'h ago';return Math.round(h/24)+'d ago'};
 const ageCls=t=>{const h=(Date.now()-t)/36e5;return h<26?'fresh':h<168?'stale':'old'};
 const mc=(id,label,value,extra,note)=>{const el=$(id);if(el)el.innerHTML=`<h3>${label}</h3><div class="v">${value}</div>${extra||''}<div class="n">${note||''}</div>`};
+const renderSocialSummary=summary=>{
+ const index=$('idx-stat-social'),table=$('soc');
+ if(!Number.isInteger(summary?.accounts)||summary.accounts<0){
+  index.textContent='Account coverage unavailable';
+  table.innerHTML='<tr><td>Account coverage unavailable</td></tr>';
+  return;
+ }
+ const metrics=[['followers','Followers'],['posts','Posts'],['likes','Likes'],['comments','Comments'],['impressions_7d','Impressions (7 days)']];
+ const rows=metrics.map(([key,label])=>{
+  const metric=summary[key],n=metric?.measured;
+  const measured=Number.isInteger(n)&&n>=0&&n<=summary.accounts?n:null;
+  const total=measured>0&&Number.isFinite(metric.total)?NN(metric.total):'—';
+  return {label,total,coverage:NN(measured)+'/'+NN(summary.accounts)};
+ });
+ index.textContent=rows[0].total+' followers · '+rows[0].coverage+' accounts measured';
+ table.innerHTML='<thead><tr><th>Metric</th><th class="r">Total</th><th class="r">Accounts measured</th></tr></thead><tbody>'+
+  rows.map(row=>`<tr><td>${row.label}</td><td class="r">${row.total}</td><td class="r">${row.coverage}</td></tr>`).join('')+'</tbody>';
+};
 const renderPostMetrics=feed=>{
  if(!feed||!Array.isArray(feed.platforms))return '<div class="m">Postiz post metrics have not been collected.</div>';
  const platforms=feed.platforms,coverage=feed.coverage||{},window=feed.query_window||{};
@@ -891,8 +891,7 @@ const loadData=()=>fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{
  const A2=d.app_store_analytics;let instVal=null,instSeries=[],instNote='App Store Connect analytics not collected yet';
  if(A2&&Array.isArray(A2.apps)&&A2.apps.length&&A2.summary&&A2.summary.downloads){const byDate={};A2.apps.forEach(app=>{(app.daily||[]).forEach(r=>{const ft=r.downloads?r.downloads.first_time:null;if(ft!=null)byDate[r.date]=(byDate[r.date]||0)+ft;else if(!(r.date in byDate))byDate[r.date]=null})});instSeries=Object.keys(byDate).sort().map(k=>byDate[k]);instVal=A2.summary.downloads.first_time;instNote=`${esc(A2.period.start_date)} – ${esc(A2.period.end_date)} · App Store Connect · first-time downloads only (auto-update ${NN(A2.summary.downloads.auto_update)} events excluded)`}
  mc('slot-inst','App installs (first-time downloads)',instVal==null?'<span class="m">no data</span>':NN(instVal),spark(instSeries,'#2f5d8a'),instNote);
- const sa=Array.isArray(d.social_accounts)?d.social_accounts:[],sumF=f=>{const vs=sa.map(a=>a[f]).filter(v=>v!=null);return{sum:vs.reduce((a,b)=>a+b,0),n:vs.length}},lk=sumF('likes'),cm=sumF('comments'),fw=sumF('followers');
- mc('slot-social','Social likes, '+sa.length+' accounts',NN(lk.sum),'',`Measured ${lk.n}/${sa.length} accounts · comments ${NN(cm.sum)} (${cm.n} measured) · followers ${NN(fw.sum)} (${fw.n} measured) · per-account detail below`);
+ renderSocialSummary(d.social_summary);
  const R=d.rankings;let rankVal='<span class="m">no data</span>',rankNote='';
  if(R){let bestJp=null,bestKw='';((R.aso&&R.aso.jp)||[]).forEach(r=>{if(typeof r.anicca==='number'&&(bestJp==null||r.anicca<bestJp)){bestJp=r.anicca;bestKw=r.keyword}});rankVal=R.seo?`${R.seo.anicca_in_top}/${R.seo.queries_total}`:'—';rankNote=`SEO queries in top results · ASO JP best ${bestJp==null?'out':'#'+bestJp+(bestKw?' ('+esc(bestKw)+')':'')} · ASO US all out of top 200 · GEO recommended ${R.geo?R.geo.recommended:0}/${R.geo?R.geo.recommended_of:0}, cited ${R.geo?R.geo.cited:0}/${R.geo?R.geo.cited_of:0} · measured ${esc(R.seo?R.seo.measured_at:'')}${(()=>{const t=parseTs(R.seo&&R.seo.measured_at);return t?' ('+ageStr(t)+')':''})()}`}
  mc('slot-rank','Search & AI visibility',rankVal,'',rankNote);
@@ -949,8 +948,6 @@ const loadData=()=>fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{
   content+='<div class="m">Download rows are reported events, not Sales and Trends proceeds. Unique counts stay on source rows because dimension rows are not added into an overall unique total. Missing app-days are not zero; see the reported coverage before comparing totals.</div>';
   $('asc-analytics').innerHTML=content;
  }else{$('asc-analytics').textContent='App Store Connect analytics not collected yet.'}
- const N=v=>v==null?'<span class="m">—</span>':esc(v);
- if(d.social_accounts&&d.social_accounts.length){$('soc').innerHTML='<tr><th>Account</th><th class="r">Followers</th><th class="r">Posts</th><th class="r">Likes</th><th class="r">Comments</th><th>Latest post</th></tr>'+d.social_accounts.map(a=>`<tr><td><b>${esc(a.account)}</b>${a.note?'<div class="m" style="font-size:11px">'+tr(a.note,110)+'</div>':''}</td><td class="r">${N(a.followers)}</td><td class="r">${N(a.posts)}</td><td class="r">${N(a.likes)}</td><td class="r">${N(a.comments)}</td><td>${a.latest_post?`<a href="${esc(a.latest_post)}" target="_blank" rel="noopener">open</a>`:'<span class="m">—</span>'}</td></tr>`).join('')}else{$('card-soc').style.display='none'}
  if(d.self_vs_winner&&d.self_vs_winner.length){$('svw').innerHTML='<tr><th>Matchup</th><th>Self</th><th>Winner</th><th>Gap</th></tr>'+d.self_vs_winner.map(a=>`<tr><td><b>${esc(a.pair)}</b></td><td>${esc(a.self)}</td><td>${esc(a.winner)}</td><td class="m" style="font-size:11.5px">${tr(a.gap,240)}</td></tr>`).join('')}else{$('card-svw').style.display='none'}
  if(d.rankings){const R=d.rankings,P=v=>v==='out'?'<span class="m">out</span>':esc(v);
  const t=(h,rows)=>`<div style="margin-top:10px"><b style="font-size:12.5px">${h}</b></div><table>${rows}</table>`;let h='';
@@ -1241,23 +1238,10 @@ function dataCharts(d){
   o2.tooltip={trigger:"item",backgroundColor:"#fff",borderColor:"#e3ded4",borderWidth:1,extraCssText:"box-shadow:0 10px 28px rgba(16,24,40,.14);border-radius:10px;padding:10px 12px;",textStyle:{color:INK,fontSize:12},formatter:function(p){return p.name+": "+money(p.value)}};
   mkChart("chart-plat-all",o2);
  }
- /* Followers by social account (snapshot, top 12) */
- var soc=(d.social_accounts||[]).filter(function(a){return typeof a.followers==="number"&&a.followers>0}).sort(function(a,b){return a.followers-b.followers}).slice(-12);
- if(soc.length){
-  var o3=baseOpt(); o3.grid={left:6,right:16,top:10,bottom:2,containLabel:true};
-  o3.xAxis={type:"value",splitLine:{lineStyle:{color:"#edeae3"}},axisLabel:{color:MUT,fontSize:11}};
-  o3.yAxis={type:"category",data:soc.map(function(a){return a.account}),axisLine:{show:false},axisTick:{show:false},axisLabel:{color:MUT,fontSize:11}};
-  o3.series=[{name:"Followers",type:"bar",data:soc.map(function(a){return a.followers}),itemStyle:{color:BLUE,borderRadius:[0,4,4,0]},barMaxWidth:18}];
-  o3.tooltip={trigger:"item",backgroundColor:"#fff",borderColor:"#e3ded4",borderWidth:1,extraCssText:"box-shadow:0 10px 28px rgba(16,24,40,.14);border-radius:10px;padding:10px 12px;",textStyle:{color:INK,fontSize:12},formatter:function(p){return p.name+": "+num(p.value)+" followers"}};
-  mkChart("chart-soc-fol",o3);
- }
  /* Drill-down index stats */
  function setIdx(id,text){setStat(id,text)}
  var kpi={}; (d.kpis||[]).forEach(function(k){kpi[k.key]=k});
  if(plats.length)setIdx("idx-stat-platforms",plats.length+" platforms \u00b7 "+(money(kpi.revm?kpi.revm.usd:null)||"")+" revenue this month");
- var socAll=d.social_accounts||[];
- if(socAll.length){var f=0,fc=0;socAll.forEach(function(a){if(typeof a.followers==="number"){f+=a.followers;fc++}});
-  setIdx("idx-stat-social",socAll.length+" accounts \u00b7 "+num(f)+" followers ("+fc+" measured)");}
  var rk=d.rankings||((d.summary||{}).rankings_snapshot)||{};
  if(rk.seo||rk.geo)setIdx("idx-stat-rankings","SEO in top "+((rk.seo||{}).anicca_in_top||"\u2014")+"/"+((rk.seo||{}).queries_total||7)+" \u00b7 GEO recommended "+((rk.geo||{}).recommended||0)+"/"+((rk.geo||{}).recommended_of||8));
  var stripe=plats.filter(function(p){return /^Stripe/.test(p.platform||"")})[0];
@@ -1303,9 +1287,9 @@ function installsChart(j){
 getJSON("asc-installs-daily.json").then(installsChart).catch(function(){setStat("stat-installs","App Store installs data unavailable")});
 
 getJSON("capafy.json").then(capChart).catch(function(){});
-getJSON("client-work.json").then(function(cw){var nL=Array.isArray(cw.listings)?cw.listings.length:0,nP=Array.isArray(cw.platforms)?cw.platforms.length:0;if(nL)setStat("idx-stat-client-work",num(nL)+" listings \u00b7 "+num(nP)+" platforms")}).catch(function(){});
+getJSON("client-work.json").then(function(cw){setStat("idx-stat-client-work",num(cw.listing_count)+" sample rows · "+num(Array.isArray(cw.platforms)?cw.platforms.length:null)+" platforms")}).catch(function(){});
 getJSON("oogiri.json").then(function(og){var ss=Array.isArray(og.sites)?og.sites:[];var posts=ss.reduce(function(s,x){return s+(x.answers_total||0)},0);if(posts)setStat("idx-stat-oogiri",num(posts)+" posted \u00b7 "+num(ss.reduce(function(s,x){return s+(x.results_measured||0)},0))+" archived results")}).catch(function(){});
-/* ASO daily keyword ranks (company-default daily pipeline, anicca-ops #1802). Renders only when the staged JSON matches the documented shape; stays hidden otherwise. */
+/* ASO daily keyword ranks. Renders only when the staged JSON matches the documented shape; stays hidden otherwise. */
 function renderAsoDaily(a){
  var card=$("card-aso-daily"); if(!card)return;
  var kw=a&&Array.isArray(a.keywords)?a.keywords:null;
@@ -1324,7 +1308,6 @@ getJSON("aso/LATEST.json").then(renderAsoDaily).catch(function(){});
 (function(){
 function esc(x){return String(x==null?"—":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function num(x){return x==null?"—":Number(x).toLocaleString("en-US")}
-function age(iso){if(!iso)return"";var t=Date.parse(iso);if(isNaN(t))return"";var m=Math.max(0,Math.round((Date.now()-t)/60000));return m<60?" ("+m+" min ago)":" ("+Math.floor(m/60)+"h "+(m%60)+"m ago)"}
 function card(label,value,sub){return '<div class="mc"><div class="mlabel">'+esc(label)+'</div><div style="font-size:28px;font-weight:700;line-height:1.2">'+esc(value)+'</div><div class="m">'+esc(sub)+'</div></div>'}
 function load(){
  Promise.all([
@@ -1332,6 +1315,8 @@ function load(){
   fetch("intervention-loop.json?v="+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null})
  ]).then(function(res){
   var d=res[0],loop=res[1],body=document.getElementById("twin-loop-body"),upd=document.getElementById("twin-loop-upd");
+  var observation=openCardObservation(d&&(d.updated_at_iso||d.updated_at));
+  upd.textContent=observation.label;
   if(!d&&!loop){body.innerHTML='<div class="m">twin-dashboard.json / intervention-loop.json unavailable — loop state unknown, not zero.</div>';return}
   d=d||{};var b=d.suffering_signal_bluesky||{},iv=d.interventions||{},pv=d.prediction_vs_actual||{},sf=d.simulation_surfaces||{},pt=d.population_twin||{};
   var sample=(loop&&loop.jetstream_sample)||{};
@@ -1339,15 +1324,15 @@ function load(){
   var perMin=sample.signals_per_min!=null?sample.signals_per_min:b.signals_per_min;
   var dukkha=sample.dukkha_per_min!=null?sample.dukkha_per_min:b.dukkha_per_min;
   var daemon=(loop&&loop.daemon&&loop.daemon.state)||b.daemon_state||"unknown";
-  var resident=b.daemon_resident===true;
-  upd.textContent="updated "+(d.updated_at||(loop&&loop.updated_at)||"—")+age(d.updated_at_iso||(loop&&loop.updated_at_iso));
+  var resident=observation.current && typeof b.daemon_resident==="boolean"
+    ? (b.daemon_resident?"RUNNING":"NOT RESIDENT") : "UNKNOWN";
   body.innerHTML='<div class="cards t1" style="margin:8px 0">'
    +card("Distress signals (latest sample)",num(distress),(perMin!=null?perMin+" signals/min":"")+(dukkha!=null?" · dukkha "+dukkha+"/min":"")+" · "+num(sample.messages_seen!=null?sample.messages_seen:b.messages_seen_latest_sample)+" messages seen")
    +card("Intervention events recorded",num(iv.total_recorded_events),"stimulus-response "+num(iv.stimulus_response_events)+" ("+num(iv.stimulus_response_with_real_response)+" with real response) · client-dialog "+num(iv.client_dialog_events)+" · Bluesky replies posted "+num(b.replies_posted))
    +card("Prediction vs. observation: locked pairs with Brier scores",num(pv.brier_complete_locked_pairs),"post-hoc client-dialog Brier "+(pv.client_dialog_mean_brier_posthoc==null?"—":pv.client_dialog_mean_brier_posthoc)+" (n="+num(pv.client_dialog_terminal_scored_posthoc)+", locked "+num(pv.client_dialog_locked_before_execution)+") · presim complete "+num(pv.presim_complete_pred_actual)+"/"+num(pv.presim_rows))
    +card("Fully connected simulation surfaces",num(sf.fully_connected_surfaces),"ontology objects "+num(sf.ontology_objects)+" · fresh "+num(sf.observations_fresh)+" / stale "+num(sf.observations_stale)+" / disconnected "+num(sf.observations_disconnected)+" · sim-gate preregistrations "+num(sf.sim_gate_preregistrations))
    +card("Simulated people in the twin population",num(pt.population_persons),"version "+(pt.version||"—")+" · preregistrations "+num(pt.preregistrations)+(pt.population_persons===0?" · unified population twin not built yet":""))
-   +card("Jetstream detection daemon",resident?"RUNNING":"NOT RESIDENT",daemon+" · observed "+(b.observed_at||(loop&&loop.updated_at)||"—"))
+   +card("Jetstream detection daemon",resident,resident==="UNKNOWN" ? "Current status unverified" : daemon+" · observed "+(b.observed_at||"—"))
    +'</div>';
  });
 }

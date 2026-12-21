@@ -95,6 +95,21 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   console.log(result.staged ? `Staged ${result.source} as data.json` : `Keeping ${result.source}`);
 }
 
+function socialSummary(rows, prior) {
+  const valid = n => Number.isSafeInteger(n) && n >= 0;
+  const accounts = rows ? rows.length : prior?.accounts;
+  if (!valid(accounts)) return undefined;
+  const summary = {accounts};
+  for (const metric of ['followers','posts','likes','comments','impressions_7d']) {
+    const values = rows?.map(row => row?.[metric]).filter(valid);
+    const measured = values ? values.length : prior[metric]?.measured;
+    const total = values ? values.reduce((a,b) => a+b, 0) : prior[metric]?.total;
+    summary[metric] = valid(measured) && measured > 0 && measured <= accounts && valid(total)
+      ? {total, measured} : {total:null, measured:0};
+  }
+  return summary;
+}
+
 // Older collectors can still place operational records in a staging directory.
 // Apply the same public boundary after choosing the newest dashboard snapshot.
 export function publicDashboard(name, data) {
@@ -152,15 +167,56 @@ export function publicDashboard(name, data) {
   }
   const privateKeys = new Set(['by_agent','agent_efficiency','handoffs','public_work','usage_snapshot',
     'public_company_todo','claims_snapshot','owner','system_owner','host','task_id','bots','agent_or_service','loops']);
-  const projected = JSON.parse(JSON.stringify(data,(key,value)=>
-    privateKeys.has(key) || (key==='agents' && !Number.isSafeInteger(value)) ? undefined : value));
+  for (const key of ['wallet_outlook','upcoming_charges','sns_entries','ct_values']) privateKeys.add(key);
+  const internalPath = /(?:\bteam(?:-outbox)?\/|anicca-ops\b|\/Users\/|\/workspace\/|~\/|(?<![\w/])(?:cfo|finance|files)\/|(?<![\w.])\/(?:tmp|home|opt|private|var)\/)/i;
+  const projected = JSON.parse(JSON.stringify(data,(key,value) => {
+    if (value && typeof value === 'object' && ('social_accounts' in value || 'social_summary' in value)) {
+      const {social_accounts, social_summary, ...rest} = value;
+      value = {...rest, social_summary:socialSummary(Array.isArray(social_accounts) ? social_accounts : null, social_summary)};
+    }
+    if (privateKeys.has(key) || internalPath.test(key) ||
+        (key === 'agents' && !Number.isSafeInteger(value))) return undefined;
+    if (key === 'preserved_rich_sections' && Array.isArray(value)) {
+      return [...new Set(value.filter(section => typeof section === 'string' && !privateKeys.has(section))
+        .map(section => section === 'social_accounts' ? 'social_summary' : section))];
+    }
+    return typeof value === 'string' && internalPath.test(value) ? null : value;
+  }));
   if (Array.isArray(data.loops)) projected.registered_loops=data.loops.length || null;
+  const count=n=>Number.isSafeInteger(n) && n>=0 ? n : null;
+  if (name === 'simulation-explainability.json') {
+    const {updated_at, audit}=projected;
+    const fields=['twin_preregistrations','with_original_explainability','chosen_always_A','resolved_with_actual',
+      'presim_log_rows','presim_log_with_intervention_id','presim_log_with_actual'];
+    return {
+      updated_at:typeof updated_at==='string' && /^\d{4}-\d\d-\d\dT/.test(updated_at) && Number.isFinite(Date.parse(updated_at)) ? updated_at : null,
+      audit:Object.fromEntries(fields.map(key=>[key,count(audit?.[key])])),
+    };
+  }
+  if (name === 'client-work.json' || name === 'transparency.json') {
+    const updated_at=/^\d{4}-\d\d-\d\d \d\d:\d\d JST$/.test(projected.updated_at) ? projected.updated_at : null;
+    if (name === 'transparency.json') {
+      const t=projected.totals || {};
+      return {updated_at, totals:{
+        preregistered:count(t.preregistered),
+        resolved_with_measured_diff:count(t.resolved_with_measured_diff),
+        calibration_pairs:count(t.calibration_pairs),
+      }};
+    }
+    const platforms=Array.isArray(projected.platforms) ? projected.platforms.map(row=>({
+      platform:typeof row?.platform === 'string' ? row.platform : null,
+      listings:count(row?.listings),
+    })) : null;
+    return {updated_at,platforms,listing_count:Array.isArray(projected.listings)
+      ? projected.listings.length : count(projected.listing_count)};
+  }
   return projected;
 }
 
 export function projectPublicFiles(root) {
   for (const name of ['data.json','metrics.json','costs.json','company-score.json','usage-snapshot.json',
-    'claims-snapshot.json','life.json','company-todo.json','token-survival.json','team/team.json','training-feed.json']) {
+    'claims-snapshot.json','life.json','company-todo.json','token-survival.json','team/team.json','training-feed.json',
+    'intervention-loop.json','twin-dashboard.json','client-work.json','transparency.json','simulation-explainability.json']) {
     const file=join(root,name);
     if (!existsSync(file)) continue;
     const original=JSON.parse(readFileSync(file,'utf8'));

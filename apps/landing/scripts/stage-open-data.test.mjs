@@ -156,3 +156,94 @@ test('ontology groups distinguish unknown coverage from measured zero and mark s
   assert.equal(fields['k-connected'].textContent,'0 / 24');
   assert.match(html,/Platform groups/);
 });
+
+test('public data keeps aggregate totals without private schedules or routes', async () => {
+  const {publicDashboard} = await import('./stage-open-data.mjs');
+  const input = {
+    wallet_outlook:{note:'PRIVATE'},
+    upcoming_charges:{source:'PRIVATE',note:'PRIVATE',items:[
+      {kind:'personal',name:'PRIVATE'},{kind:'company',name:'service',source:'PRIVATE',memo:'PRIVATE'}]},
+    products:[{source:'team/research/PRIVATE.md'}],
+    app_funnels:{link_step:{status:'unmeasured',reason:'team-outbox/PRIVATE',ct_values:['PRIVATE']},
+      sns_entries:[{account:'PRIVATE'}],apps:[{views:5}]}
+  };
+  const out = publicDashboard('data.json',input);
+  assert.doesNotMatch(JSON.stringify(out), /PRIVATE/);
+  assert.equal(out.upcoming_charges,undefined);
+  assert.equal(out.products[0].source,null);
+  assert.equal(out.app_funnels.apps[0].views,5);
+  assert.equal(out.app_funnels.link_step.status,'unmeasured');
+  assert.deepEqual(publicDashboard('data.json',out),out);
+});
+
+test('public snapshots strip local routes and withdrawn section names but retain public links', async () => {
+  const {publicDashboard} = await import('./stage-open-data.mjs');
+  for (const name of ['data.json','metrics.json']) {
+    const inputs = ['cfo/a','source: finance/a','files/a','~/notes','/tmp/a','/home/a','/opt/a','/private/a','/var/a'];
+    const url = 'https://example.org/files/report';
+    const out = publicDashboard(name, {
+      fx:inputs, report:{'files/internal':1,url},
+      box_refresh:{preserved_rich_sections:['summary','wallet_outlook','upcoming_charges',null]},
+    });
+    assert.deepEqual(out.fx, inputs.map(() => null));
+    assert.deepEqual(out.report,{url});
+    assert.deepEqual(out.box_refresh.preserved_rich_sections,['summary']);
+  }
+});
+
+test('separate feeds publish counts without private notes or per-account rows', async t => {
+  const {projectPublicFiles}=await import('./stage-open-data.mjs');
+  const {outputDir}=fixture(t);
+  const raw={updated_at:'2026-12-21 11:00 JST', source:'team/PRIVATE', upcoming_charges:['PRIVATE'],
+    predictions:{registry_open:0,source:'files/PRIVATE'}, daemon:{blocker:'anicca-ops/PRIVATE'}};
+  const input={
+    'intervention-loop':raw,'twin-dashboard':raw,
+    'client-work':{...raw,platforms:[{platform:'Shop',listings:5,account:'PRIVATE'}],listings:[{action:'PRIVATE'}]},
+    transparency:{...raw,totals:{preregistered:1,resolved_with_measured_diff:0,calibration_pairs:null,extra:'PRIVATE'},items:['PRIVATE']},
+  };
+  const read=name=>JSON.parse(readFileSync(join(outputDir,name+'.json'),'utf8'));
+  for(const [key,value] of Object.entries(input)) writeFileSync(join(outputDir,key+'.json'),JSON.stringify(value));
+  projectPublicFiles(outputDir);
+  projectPublicFiles(outputDir);
+  for(const key of Object.keys(input)) assert.doesNotMatch(JSON.stringify(read(key)),/PRIVATE/);
+  assert.deepEqual(read('client-work'),{updated_at:raw.updated_at,platforms:[{platform:'Shop',listings:5}],listing_count:1});
+  assert.deepEqual(read('transparency'),{updated_at:raw.updated_at,totals:{preregistered:1,resolved_with_measured_diff:0,calibration_pairs:null}});
+  for(const name of ['intervention-loop','twin-dashboard']) assert.equal(read(name).predictions.registry_open,0);
+});
+
+test('simulation audit exposes only named counts and observation time', async t => {
+  const {projectPublicFiles}=await import('./stage-open-data.mjs');
+  const {outputDir}=fixture(t);
+  const path=join(outputDir,'simulation-explainability.json');
+  const updated_at='2026-12-14T00:41:10+09:00';
+  writeFileSync(path,JSON.stringify({updated_at,interventions:[{persona_id:'PRIVATE'}],
+    audit:{with_original_explainability:0,twin_preregistrations:1,chosen_always_A:-1,extra:3,not_simulated_examples:['PRIVATE']}}));
+  projectPublicFiles(outputDir);
+  assert.deepEqual(JSON.parse(readFileSync(path,'utf8')),{updated_at,audit:{
+    with_original_explainability:0,twin_preregistrations:1,chosen_always_A:null,resolved_with_actual:null,
+    presim_log_rows:null,presim_log_with_intervention_id:null,presim_log_with_actual:null}});
+});
+
+test('dashboard source labels only reference public feeds', () => {
+  const html=readFileSync(new URL('../public/open/index.html',import.meta.url),'utf8');
+  const labels=html.match(/<p [^>]*>[^<]*Sources?: [^<]*<\/p>/g);
+  assert.ok(labels?.length);
+  assert.ok(!labels.some(s=>/anicca-ops|\bteam\/|\.py\b/.test(s)));
+});
+
+test('social summaries exclude accounts and preserve coverage through restaging', async () => {
+  const {publicDashboard} = await import('./stage-open-data.mjs');
+  const stage = input => publicDashboard('data.json', input);
+  const result = stage({
+    social_accounts:[{account:'PRIVATE',likes:0,followers:4},{followers:6,likes:false,posts:-3}],
+    box_refresh:{preserved_rich_sections:['social_accounts']},
+    nested:{social_summary:{accounts:2,account:'PRIVATE',likes:{total:9,measured:3}}},
+  });
+  const unknown = {total:null,measured:0};
+  assert.deepEqual(result.social_summary, {accounts:2,likes:{total:0,measured:1},
+    followers:{total:10,measured:2},posts:unknown,comments:unknown,impressions_7d:unknown});
+  assert.deepEqual(result.nested.social_summary.likes, unknown);
+  assert.deepEqual(result.box_refresh.preserved_rich_sections,['social_summary']);
+  assert.doesNotMatch(JSON.stringify(result), /PRIVATE|social_accounts/);
+  assert.deepEqual(stage(result), result);
+});
