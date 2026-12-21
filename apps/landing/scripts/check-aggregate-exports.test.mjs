@@ -69,3 +69,37 @@ test('platform groups cannot exceed the graph totals', () => {
   row.fresh_rate = 1;
   assert.throws(() => checkGraph(data));
 });
+
+test('packaged graph reaches the original export URL only after validation', async t => {
+  const {mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSync, unlinkSync} = await import('node:fs');
+  const {tmpdir} = await import('node:os');
+  const {join} = await import('node:path');
+  const {execFileSync} = await import('node:child_process');
+  const {fileURLToPath} = await import('node:url');
+  const script = fileURLToPath(new URL('./check-aggregate-exports.mjs', import.meta.url));
+  const root = mkdtempSync(join(tmpdir(),'open-graph-'));
+  t.after(() => rmSync(root,{recursive:true,force:true}));
+  const dir = join(root,'out/open');
+  const url = join(dir,'ontology-graph.json');
+  const child = join(url,'aggregate.json');
+  const run = flag => execFileSync(process.execPath,[script,dir,flag],{stdio:'pipe'});
+  mkdirSync(url,{recursive:true});
+  const data = readFileSync(new URL('../public/open/ontology-graph.json/aggregate.json', import.meta.url));
+  writeFileSync(child,data);
+  run('--stage-graph');
+  assert.deepEqual(readFileSync(child),data);
+  writeFileSync(join(url,'unexpected'),'{}');
+  assert.throws(() => run('--emit-graph'));
+  unlinkSync(join(url,'unexpected'));
+  writeFileSync(child,'{"notCounts":true}');
+  assert.throws(() => run('--emit-graph'));
+  unlinkSync(child);
+  writeFileSync(join(root,'other'),data);
+  symlinkSync(join(root,'other'),child);
+  assert.throws(() => run('--emit-graph'));
+  unlinkSync(child);
+  writeFileSync(child,data);
+  run('--emit-graph');
+  assert.deepEqual(readFileSync(url),data);
+  run('--emit-graph');
+});
