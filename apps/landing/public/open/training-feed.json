@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-21 08:11 JST",
- "updated_at_iso": "2026-12-21T08:11:10.479907+09:00",
+ "updated_at": "2026-12-21 09:11 JST",
+ "updated_at_iso": "2026-12-21T09:11:04.406746+09:00",
  "policy": "LIVE_ONLY_NO_DRY_RUNS · ZERO_MOCKS · ZERO_PII · ORGANIC_ONLY",
  "source_ledgers": [
   "team/ontology/training-feed.jsonl",
@@ -10,8 +10,8 @@
   "team/ontology/latest.json"
  ],
  "totals": {
-  "training_rows": 88,
-  "live_rows": 88,
+  "training_rows": 91,
+  "live_rows": 91,
   "measured_reactions": 45,
   "platforms_tracked": 9,
   "platforms_with_live_closed_loop": 2
@@ -33,9 +33,9 @@
    "name": "Bluesky",
    "ontology_connection": "live",
    "intervention_loop_state": "LIVE_AWAITING_READBACK",
-   "live_interventions_logged": 37,
+   "live_interventions_logged": 40,
    "measured_reactions": 0,
-   "total_training_rows": 37,
+   "total_training_rows": 40,
    "latest_ts_jst": null,
    "dry_run_allowed": false
   },
