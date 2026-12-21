@@ -354,3 +354,8 @@
   [headers.values]
     Content-Type = "image/jpeg"
     Cache-Control = "public, max-age=31536000, immutable"
+
+[[redirects]]
+  from = "/anicca-aside/privacy"
+  to = "/aside/privacy/"
+  status = 301
