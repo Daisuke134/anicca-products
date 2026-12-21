@@ -60,7 +60,7 @@ const faqs = [
   },
   {
     q: 'How much does the Anicca affirmation app cost?',
-    a: 'The iPhone app is free to download. Anicca Premium is $59.99/year in the US, with a 3-day free trial. Local prices, other plans if they appear, and renewal terms are shown on the App Store purchase screen before you pay. That screen, not this page, is the source of truth for your country.',
+    a: 'The iPhone app is free to download. Anicca Premium is $59.99/year in the US. Local prices, other plans if they appear, and renewal terms are shown on the App Store purchase screen before you pay. That screen, not this page, is the source of truth for your country.',
   },
   {
     q: "Where can I see Anicca's revenue and costs?",

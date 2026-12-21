@@ -61,7 +61,7 @@ Prices and limits as of 2026-11-24. Where a price was not source-verified on tha
 
 | Product | Price | Limit / terms |
 |---|---|---|
-| Anicca (iPhone) | Free to download; Weekly $7.99; Annual $59.99 (initially selected, "Best value", 3-day free trial); U.S. App Store lists Lifetime at $149.99 (checked December 19, 2026). Monthly is not offered. | Soft paywall; never shown to subscribed users |
+| Anicca (iPhone) | Free to download; Weekly $7.99; Annual $59.99 (initially selected, "Best value"); U.S. App Store lists Lifetime at $149.99 (checked December 19, 2026). Monthly is not offered. | Soft paywall; never shown to subscribed users |
 | Honne (iPhone) | Free; optional Premium (Premium price not source-verified on 2026-11-24) | Free: 3 analyses per day |
 | Thankful (iPhone) | Free to download; subscription price not source-verified on 2026-11-24 | — |
 | Daily Dhamma (iPhone) | Free to download; subscription price not source-verified on 2026-11-24 | — |

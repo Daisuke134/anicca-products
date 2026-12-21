@@ -87,6 +87,8 @@ jobs:
       - run: npm run test:telemetry
       - name: Site hit attribution contracts
         run: npm run test:site-hit
+      - name: Netlify functions quota guard
+        run: node --test test/netlify-functions-quota.test.mjs
       - run: npm run test:anicca-app-store-routing
       - name: Open dashboard data and UI contracts
         working-directory: apps/landing

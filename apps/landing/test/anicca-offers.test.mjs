@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+test('Anicca subscription copy does not promise an introductory trial', () => {
+  for (const path of [
+    'public/best-affirmation-apps-2026.html',
+    'public/llms.txt', 'public/llms-apps.txt', 'public/.well-known/ai.txt',
+    'public/company.md', 'public/ai/summary.json', 'public/products/index.html',
+    'components/affirmation/AffirmationLanding.tsx',
+    'lib/aeo/facts.ts', 'lib/aeo/alternatives.ts', 'lib/aeo/models.ts',
+    ...['home-screen-affirmation-widget-iphone', 'lock-screen-affirmations-iphone',
+      'standby-affirmations-iphone'].flatMap(slug => [
+        `app/${slug}/page.tsx`, `data/research/${slug}.json`,
+      ]),
+    'data/research/lock-screen-affirmation-widget-iphone.json',
+    'app/tokushoho/page.tsx', 'app/faq/page.tsx',
+    'app/affirmation-app/page.tsx', 'app/affirmation-app/ja/page.tsx',
+    ...['', 'ja/'].flatMap(locale => [
+      `app/${locale}best-affirmation-apps/page.tsx`,
+      `public/${locale}best-affirmation-apps-for-morning-anxiety/index.html`,
+      ...['i-am', 'thinkup', 'innertune'].map(app => `public/${locale}compare/anicca-vs-${app}/index.html`),
+    ]),
+    ...['headspace-alternative', 'buddhist-meditation-app', 'speech-to-text-affirmation',
+      'bond-ai-alternative', 'daily-affirmation-own-voice', 'i-am-app-alternative',
+      'affirmation-app-alternative'].map(slug => `public/${slug}/index.html`),
+  ]) {
+    const source = readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+    const claim = source.match(/(?:3|7)[ -]day (?:free )?trial|無料トライアル|after the free trial/i);
+    assert.equal(claim?.[0], undefined, path);
+  }
+});

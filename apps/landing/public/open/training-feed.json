@@ -1,26 +1,26 @@
 {
- "updated_at": "2026-12-21 09:11 JST",
- "updated_at_iso": "2026-12-21T00:11:04.406Z",
+ "updated_at": "2026-12-21 11:11 JST",
+ "updated_at_iso": "2026-12-21T02:11:05.200Z",
  "totals": {
   "training_rows": 91,
   "live_rows": 91,
-  "measured_reactions": 45,
-  "platforms_tracked": 9,
-  "platforms_with_live_closed_loop": 2
+  "measured_reactions": 90,
+  "platforms_tracked": 10,
+  "platforms_with_live_closed_loop": 3
  },
  "platforms": [
   {
    "platform": "x",
    "name": "X (Twitter)",
    "live_interventions_logged": 34,
-   "measured_reactions": 29,
+   "measured_reactions": 34,
    "total_training_rows": 34
   },
   {
    "platform": "bluesky",
    "name": "Bluesky",
    "live_interventions_logged": 40,
-   "measured_reactions": 0,
+   "measured_reactions": 40,
    "total_training_rows": 40
   },
   {
@@ -47,6 +47,13 @@
   {
    "platform": "youtube",
    "name": "YouTube",
+   "live_interventions_logged": 0,
+   "measured_reactions": 0,
+   "total_training_rows": 0
+  },
+  {
+   "platform": "twitch",
+   "name": "Twitch",
    "live_interventions_logged": 0,
    "measured_reactions": 0,
    "total_training_rows": 0

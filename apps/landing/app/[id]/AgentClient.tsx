@@ -29,6 +29,7 @@ export default function AgentClient({ id: rawId }: { id: string }) {
   useEffect(() => {
     let cancelled = false;
     async function load() {
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
       try {
         const res = await fetch("/.netlify/functions/dashboard-sync");
         const json = await res.json();
@@ -39,7 +40,7 @@ export default function AgentClient({ id: rawId }: { id: string }) {
       } catch { /* keep last */ }
     }
     load();
-    const iv = setInterval(load, 4000);
+    const iv = setInterval(load, 60000);
     return () => { cancelled = true; clearInterval(iv); };
   }, [key]);
 

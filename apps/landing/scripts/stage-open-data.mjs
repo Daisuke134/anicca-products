@@ -98,6 +98,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 // Older collectors can still place operational records in a staging directory.
 // Apply the same public boundary after choosing the newest dashboard snapshot.
 export function publicDashboard(name, data) {
+  if (name === 'company-score.json') {
+    const {generated_at, overall} = data;
+    return {
+      generated_at: typeof generated_at === 'string' && Number.isFinite(Date.parse(generated_at))
+        ? new Date(generated_at).toISOString() : null,
+      overall: Number.isFinite(overall) ? overall : null
+    };
+  }
   if (name === 'company-todo.json' && Number.isSafeInteger(data.rows) && data.rows>0 &&
       /^\d{4}-\d\d-\d\d$/.test(data.declared_updated)) {
     return {rows:data.rows,declared_updated:data.declared_updated};

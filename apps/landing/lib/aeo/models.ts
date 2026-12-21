@@ -140,7 +140,7 @@ export const MODEL_PAGES: ModelPage[] = [
       },
       {
         q: "Is Anicca free?",
-        a: "Anicca is free to download. Weekly $7.99; Annual $59.99 with a 3-day free trial; U.S. Lifetime $149.99 (checked 2026-12-19 in aniccaai.com/llms.txt; the purchase screen shows your local price).",
+        a: "Anicca is free to download. Weekly $7.99; Annual $59.99; U.S. Lifetime $149.99 (checked 2026-12-19 in aniccaai.com/llms.txt; the purchase screen shows your local price).",
       },
     ],
     related: [

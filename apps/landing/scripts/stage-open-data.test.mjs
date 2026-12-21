@@ -127,3 +127,12 @@ test('public ontology presents aggregate training observations only', () => {
   assert.doesNotMatch(html,/recent_training_rows|training_id|public_artifact_url|presim_score|EN post ->/);
   assert.match(html,/fmtNum\(tot.measured_reactions\)/);
 });
+
+test('company score publishes only its timestamp and numeric total', async () => {
+  const {publicDashboard} = await import('./stage-open-data.mjs');
+  const project = overall => publicDashboard('company-score.json', {
+    generated_at:'2026-12-20T00:00:00Z', overall, metrics:{internal:true}
+  });
+  assert.deepEqual(project(0), {generated_at:'2026-12-20T00:00:00.000Z', overall:0});
+  assert.equal(project({internal:true}).overall, null);
+});
