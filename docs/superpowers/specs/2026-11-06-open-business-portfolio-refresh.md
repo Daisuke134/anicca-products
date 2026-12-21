@@ -35,3 +35,13 @@ This connects the already-published portfolio snapshot. It does not repair its s
 - The same source snapshot in Ops, `team/metrics/snapshots/latest.json`, was observed at `2026-11-03 12:12 JST`. The public feed has no `source_updated_at`, so its export timestamp currently looks like source freshness in this section.
 - PR #873 deployment run `42092867013` completed successfully; fresh desktop and 390px captures show the deployed portfolio counts, but cannot establish source freshness.
 - Remaining: label export and source observation times separately, publish the Ops provenance field and push trigger, verify the deployed public JSON and desktop/mobile UI, then resume the upstream collector and provider-coverage TODO in the Life Manager SSOT.
+
+## Public social coverage
+
+The Open dashboard and its apps, capafy, payments, platforms, rankings and
+social pages use only `data.json.social_summary` for connected account totals.
+Show the number of measured accounts out of `accounts` next to each total
+for followers, posts, likes, comments and seven-day impressions. A measured
+zero is valid. Missing totals or missing coverage stay unavailable, including
+when refreshing from an older feed. Show no account names, links, notes or
+individual follower rankings. Keep the platform post sample separate.
