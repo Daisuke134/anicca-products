@@ -23,6 +23,7 @@ export function checkScore(data) {
 export function checkGraph(data) {
   keys(data, 'updated_at updated_at_iso totals nodes edges platforms');
   date(data.updated_at_iso);
+  assert(Date.parse(data.updated_at_iso) <= Date.now());
   const jst = new Date(Date.parse(data.updated_at_iso) + 32400000).toISOString();
   assert(data.updated_at === jst.slice(0,16).replace('T',' ') + ' JST');
   const totals = data.totals;
@@ -60,7 +61,8 @@ export function checkGraph(data) {
     observations += n;
   }
   assert(observations === (byType.MetricObservation ?? 0));
-  let platforms = 0;
+  let platforms = 0, channels = 0;
+  const attributed = {fresh:0, stale:0, disconnected:0, unknown:0};
   for (const row of data.platforms) {
     keys(row,'name kind connection_status platforms channels observations fresh stale disconnected unknown fresh_rate');
     assert(kinds.has(row.kind) && states.has(row.connection_status));
@@ -70,8 +72,13 @@ export function checkGraph(data) {
     assert(row.observations ? Number.isFinite(row.fresh_rate) && Math.abs(row.fresh_rate - row.fresh / row.observations) <= 0.000501
                             : row.fresh_rate === null);
     platforms += row.platforms;
+    channels += row.channels;
+    for (const key of Object.keys(attributed)) attributed[key] += row[key];
   }
   assert(platforms === (byType.Platform ?? 0));
+  assert(channels <= (byType.Channel ?? 0));
+  for (const [key,n] of Object.entries(attributed))
+    assert(n <= (totals.observations_by_freshness[key] ?? 0));
 }
 
 export async function stageGraph(input, readPublished) {
@@ -86,7 +93,6 @@ export async function stageGraph(input, readPublished) {
   assert(input.nodes.some(n => typeof n.detail === 'string' && !n.id.startsWith('hub:')));
   const prior = await readPublished();
   checkGraph(prior);
-  assert(Date.parse(prior.updated_at_iso) <= Date.now());
   return prior;
 }
 
