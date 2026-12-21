@@ -48,3 +48,7 @@ Only official pages with the direct game link add the game_link_click event to t
 ## Japanese stream reflection
 
 Use the same immutable marketing revision for staging and overlay in both workflows. Only /ja offers the optional ten-minute reflection after the stream links. Preserve its isolated inline sandbox and its network restrictions through the final instrumentation pass. The reflection must generate no analytics events or persistent records. Keep the sole implementation in the canonical marketing package.
+
+## ManagerBench quote navigation
+
+The English and Japanese ManagerBench pages link from the top tools to their own `#compare` section. Keep the existing quote email and the simulation diagnostic link. Verify the two page hashes against the marketing manifest and check the fragment on both published pages.
