@@ -1,33 +1,42 @@
 {
- "updated_at": "2026-12-21 21:03 JST",
- "updated_at_iso": "2026-12-21T21:03:21.442319+09:00",
+ "updated_at": "2026-12-21 22:05 JST",
+ "updated_at_iso": "2026-12-21T22:05:52.421225+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
- "status": "SAMPLED",
- "status_reason": "One Jetstream sample. Continuous operation is unverified.",
+ "status": "RUNNING",
+ "status_reason": "Jetstream sampler connected and counted live posts this run.",
  "jetstream_sample": {
+  "sampled_at_jst": "2026-12-21 22:05 JST",
   "window_seconds": 62,
-  "messages_seen": 4165,
-  "posts_seen": 2462,
-  "en_posts_seen": 1450,
-  "distress_signals": 4,
-  "signals_per_min": 3.89
+  "messages_seen": 4478,
+  "posts_seen": 2802,
+  "en_posts_seen": 1803,
+  "distress_signals": 2,
+  "signals_per_min": 1.92,
+  "dukkha_weight_sum": 1.2,
+  "dukkha_per_min": 1.15,
+  "by_class": {
+   "craving": 1,
+   "health_fear": 1
+  },
+  "crisis_flagged": 0
  },
- "channel_view": null,
- "channel_view_updated_at_iso": null,
  "daemon": {
-  "state": "UNKNOWN",
-  "last_heartbeat": null
+  "state": "PENDING-ACTIVATION (not resident yet)",
+  "last_heartbeat": "2026-12-13 05:25 JST health-file OK, then STALE (team briefing)",
+  "blocker": "actor pepper secret + cron activation (anicca-ops workers/ingest HANDOFF)"
  },
  "interventions": {
   "shadow_events_recorded": null,
-  "replies_sent": null,
-  "real_outcomes_measured": null
+  "shadow_events_note": "unmeasured: daemon not resident; hourly 60s samples only",
+  "replies_sent": 0,
+  "silence_gate": "ON — opt-in registry empty; silence for every non-opted-in author; crisis language never a reply target",
+  "real_outcomes_measured": 0
  },
  "predictions": {
   "registry_open": 5,
-  "registry_resolved_recent": null,
+  "registry_resolved_recent": 5,
   "sim_gate_preregistrations": 1,
-  "source": "Prediction registry and preregistration counts"
+  "source": "anicca-ops files/twin-prediction-registry-v3-2026-12-13.md + team/metrics/SIM-GATE-LEDGER.jsonl (Issue #799)"
  },
- "method": "60s sample of English Bluesky posts with a keyword heuristic. Counts only. No raw text, DID or handle stored."
+ "method": "60s live sample of Bluesky Jetstream (app.bsky.feed.post), English posts, distress keyword heuristic bsky-jetstream-shadow-heuristic-v0 (anicca-ops workers/ingest). Counts only; no raw text/DID/handle stored."
 }
