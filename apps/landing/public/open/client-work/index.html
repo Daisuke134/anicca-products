@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><base href="/open/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anicca Open — Client work listings</title><meta name="description" content="Every client-work listing we have, per platform: what it sells, price, views, sales, and what we are changing.">
+<title>Anicca Open — Client work listings</title><meta name="description" content="Reported listing counts by platform and size of the measured sample.">
 <style>
 @font-face{font-family:"Newsreader";src:url(/open/fonts/Newsreader-normal.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(/open/fonts/InstrumentSans-normal.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
@@ -18,17 +18,14 @@ a{color:var(--accent-deep);text-decoration:none}a:hover{text-decoration:underlin
 <h1>Client work listings</h1>
 <div class="sub" id="meta">Loading…</div>
 <div class="c"><h2>By platform</h2><table id="plat"></table></div>
-<div class="c"><h2>Every listing</h2><div class="m" style="margin-bottom:6px">Views = per-listing 30-day views on the date shown. UNKNOWN / — means not measured yet; it is not zero.</div><table id="list"></table></div>
 </div>
 <script>
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const v=x=>x==null?'<span class="m">UNKNOWN</span>':esc(x);
 fetch('client-work.json?v='+Date.now()).then(r=>{if(!r.ok)throw new Error('client-work.json');return r.json()}).then(d=>{
- document.getElementById('meta').textContent='Updated '+d.updated_at+' · '+d.note;
- document.getElementById('plat').innerHTML='<tr><th>Platform</th><th>Account</th><th class="r">Listings</th><th>Views</th><th>Applications sent</th><th>Replies</th><th>Delivered</th><th>Revenue</th></tr>'+
-  d.platforms.map(p=>`<tr><td><b>${esc(p.platform)}</b></td><td>${esc(p.account)}</td><td class="r">${esc(p.listings)}</td><td>${esc(p.views)}</td><td>${esc(p.apps)}</td><td>${esc(p.replies)}</td><td>${esc(p.deliveries)}</td><td>${esc(p.revenue)}</td></tr>`).join('');
- document.getElementById('list').innerHTML='<tr><th>Platform</th><th>Listing</th><th>Sells</th><th>Price</th><th class="r">Views</th><th class="r">Search impr.</th><th class="r">♥</th><th class="r">Sales</th><th>Status</th><th>What we are changing</th></tr>'+
-  d.listings.map(l=>`<tr><td>${esc(l.platform)}</td><td>${l.url?`<a href="${esc(l.url)}" rel="noopener" target="_blank">${esc(l.title)}</a>`:esc(l.title)}</td><td>${esc(l.sells)}</td><td>${v(l.price)}</td><td class="r">${v(l.views_30d)}${l.views_measured&&l.views_30d!=null?`<div class="m">${esc(l.views_measured)}</div>`:''}</td><td class="r">${l.search_impressions==null?'<span class="m">—</span>':esc(l.search_impressions)}</td><td class="r">${v(l.favorites)}</td><td class="r">${esc(l.sales_public)}</td><td><span class="pill ${esc(l.status)}">${esc(l.status)}</span></td><td>${esc(l.action)}</td></tr>`).join('');
+ document.getElementById('meta').textContent='Updated '+(d.updated_at||'unknown')+' · Sample rows: '+(d.listing_count??'unknown')+'. Reported platform counts cover a wider catalog.';
+ document.getElementById('plat').innerHTML='<tr><th>Platform</th><th class="r">Reported listings</th></tr>'+
+  (Array.isArray(d.platforms)?d.platforms.map(p=>`<tr><td><b>${v(p.platform)}</b></td><td class="r">${v(p.listings)}</td></tr>`).join(''):'<tr><td colspan="2">Unknown</td></tr>');
 }).catch(e=>{document.getElementById('meta').textContent='Data unavailable: '+e.message});
 </script><footer style="margin:32px auto;max-width:880px;padding:20px;border-top:1px solid #8884;font-family:system-ui,sans-serif;line-height:1.6"><h2 style="font-size:18px;margin:0 0 8px">Try Anicca free</h2><p style="margin:0">Start free on Capafy: <a href="https://capafy.ai/agent/7095835081">Free Clip Map (US$0.00)</a>, then <a href="https://capafy.ai/agent/8123079349">Hook Lab</a>. Or get the <a href="https://apps.apple.com/app/id6755129214?ct=open-dashboard">Anicca app on the App Store</a> and see the <a href="/products/">full products list</a>.</p></footer>
 </body></html>

@@ -13,14 +13,14 @@
   "sample_window_seconds": 63,
   "events_captured_total": 1,
   "replies_posted": 0,
-  "source": "team/metrics/bluesky-jetstream-latest.json"
+  "source": null
  },
  "interventions": {
   "stimulus_response_events": 3372,
   "stimulus_response_with_real_response": 3325,
   "client_dialog_events": 275,
   "total_recorded_events": 3647,
-  "source": "team/data/stimulus-response-log.jsonl + team/data/client-dialog-interventions.jsonl"
+  "source": null
  },
  "prediction_vs_actual": {
   "brier_complete_locked_pairs": 0,
@@ -29,7 +29,7 @@
   "client_dialog_locked_before_execution": 0,
   "presim_rows": 312,
   "presim_complete_pred_actual": 25,
-  "source": "team/metrics/presim-log.csv + team/data/client-dialog-interventions.jsonl + team/data/stimulus-response-log.jsonl (OWNED-OUTCOME-PAIRS 2026-12-13)"
+  "source": null
  },
  "simulation_surfaces": {
   "ontology_objects": 1039,
@@ -40,8 +40,8 @@
   "ontology_built_at": "2026-12-13T21:05+09:00",
   "sim_gate_preregistrations": 1,
   "fully_connected_surfaces": 0,
-  "fully_connected_note": "sim-gate PASS + intervention_id + measured actual joined per surface; measured 0 on 2026-12-13 (files/ontology-connection-inventory-2026-12-13.md)",
-  "source": "team/ontology/latest.json + team/metrics/SIM-GATE-LEDGER.jsonl"
+  "fully_connected_note": null,
+  "source": null
  },
  "population_twin": {
   "population_persons": 270,
@@ -52,8 +52,8 @@
    "linkedin",
    "pitch"
   ],
-  "note": "counted from team/twin/",
-  "source": "team/twin/ + team/metrics/twin-preregistrations.jsonl"
+  "note": null,
+  "source": null
  },
  "benchmark_note": "Brier complete locked pairs is the headline benchmark; target is a growing count of locked prediction -> intervention -> measured outcome pairs, not post-hoc scores."
 }

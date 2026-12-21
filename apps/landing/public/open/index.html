@@ -304,53 +304,26 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 })();
 </script>
 <div class="tier" id="transparency-band"><b>MAIN · FULL TRANSPARENCY &amp; EXPLAINABILITY</b><span id="transparency-upd">Loading…</span></div>
-<div class="c" id="card-transparency" style="margin-bottom:12px"><h2>How simulations inform intervention decisions <span class="scope">WHY · CANDIDATES · TWINS · PREDICTION · MEASURED DIFF</span></h2>
+<div class="c" id="card-transparency" style="margin-bottom:12px"><h2>Simulation coverage <span class="scope">PREREGISTRATION · MEASUREMENT</span></h2>
 <div id="transparency-body" aria-live="polite"><div class="m">Loading…</div></div>
-<p class="zero" style="margin:8px 0 0">Full visibility, transparency and explainability as a company — for AI alignment and AI safety, building in public as the most open transparent company in the world (founder, 2026-12-14). Every intervention / decision / simulation shows its candidate options, which digital twins (age band, segment, dukkha type) reacted, why the chosen option won, the preregistered prediction, and the measured diff after execution. Exceptions stay private: secrets, family/personal data, raw me data. Source: transparency.json (anicca-ops team/metrics/twin-preregistrations.jsonl + team/twin/population.jsonl). Page re-reads every 15 minutes.</p></div>
+<p class="zero">Counts cover registered simulations. Matching a prediction to an observation does not establish benefit.</p></div>
 <script>
 (function(){
-  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function sourceText(value){const raw=String(value==null?'':value);return /[\u3040-\u30ff\u3400-\u9fff]/.test(raw) ? '<details class="source-language"><summary>Original source text (Japanese)</summary><div lang="ja">'+esc(raw)+'</div></details>' : esc(raw);}
-  function breakdown(o){if(!o)return '—';return Object.keys(o).map(function(k){return esc(k)+' '+o[k];}).join(' · ');}
-  function render(d,sim){
-    var el=document.getElementById('transparency-body'); if(!el)return;
-    var upd=document.getElementById('transparency-upd');
-    if(upd)upd.textContent='● LIVE · updated '+d.updated_at+' · preregistered '+d.totals.preregistered+' · resolved '+d.totals.resolved_with_measured_diff;
-    var h='<p style="margin:6px 0">'+esc(d.principle)+'</p>';
-    h+='<p style="margin:6px 0"><b>'+d.totals.preregistered+'</b> preregistered simulations · <b>'+d.totals.calibration_pairs+'</b> calibration pairs (measured diffs) — gaps are labelled, never hidden.</p>';
-    var simById={}; if(sim){(sim.interventions||[]).forEach(function(x){simById[x.intervention_id]=x;});
-      var a=sim.audit||{};
-      h+='<p style="margin:6px 0"><b>Audit:</b> chosen=A '+a.chosen_always_A+'/'+a.twin_preregistrations+' (B often abstract strawman — weak evidence) · original explainability '+a.with_original_explainability+'/'+a.twin_preregistrations+' · presim-log '+a.presim_log_rows+' rows, intervention_id '+a.presim_log_with_intervention_id+', actual '+a.presim_log_with_actual+'. Model: deterministic keyword heuristic, zero LLM; twin voices are score decompositions, not quotes.</p>';
-      h+='<p style="margin:6px 0;color:#b42318"><b>Not simulated:</b></p><ul style="margin:2px 0 8px;padding-left:18px">'+(a.not_simulated_examples||[]).map(function(x){return '<li>'+sourceText(x)+'</li>';}).join('')+'</ul>';}
-    d.items.forEach(function(i){
-      h+='<div style="border-top:1px solid rgba(127,127,127,.3);padding:10px 0">';
-      h+='<div><b>'+esc(i.surface)+'</b> · '+esc(i.ts_jst)+' · <code>'+esc(i.intervention_id)+'</code> · status '+esc(i.status)+' · twins '+i.sample_n+'/'+i.population_size+'</div>';
-      (i.candidates||[]).forEach(function(c){
-        var pr=(i.predictions||{})[c.id]||{};
-        h+='<div style="margin:4px 0 4px 12px">'+(i.chosen===c.id?'✅':'▫️')+' <b>'+esc(c.id)+'</b> '+sourceText(c.text_preview||'')+' <span style="opacity:.75">(predicted '+esc(i.outcome)+' mean '+(pr.weighted_mean!=null?pr.weighted_mean:'—')+')</span></div>';
-      });
-      h+='<div style="margin:4px 0 4px 12px">Why this was chosen: '+sourceText(i.why_chosen||'—')+'</div>';
-      var t=i.twins_who_reacted||{};
-      h+='<div style="margin:4px 0 4px 12px">Twins by age: '+breakdown(t.by_age_band)+' | segment '+breakdown(t.by_segment)+' | dukkha '+breakdown(t.by_dukkha_type)+'</div>';
-      if(t.verbal_statements_note)h+='<div style="margin:4px 0 4px 12px;opacity:.8">'+sourceText(t.verbal_statements_note)+'</div>';
-      var sx=simById[i.intervention_id];
-      if(sx&&sx.explainability){var ex=sx.explainability;
-        h+='<div style="margin:4px 0 4px 12px"><b>Reactions by age band:</b> '+['20s','30s','40s','50s','60s+'].map(function(b){return b+' '+(i.candidates||[]).map(function(c){var g=((ex.by_age_band||{})[c.id]||{})[b];return c.id+'='+(g?g.mean+'(n='+g.n+')':'—');}).join(' vs ');}).join(' · ')+'</div>';
-        h+='<div style="margin:4px 0 4px 12px"><b>Twin score explanations:</b><ul style="margin:2px 0;padding-left:18px">'+(ex.twin_voices||[]).map(function(v){return '<li>'+esc(v.age_band)+' '+esc(v.persona_id)+' ('+esc(v.archetype)+', '+esc(v.dukkha_type)+'): chosen '+v.score_chosen+' vs runner-up '+v.score_runner_up+' → '+esc(v.prefers)+' — '+sourceText(v.verdict_reason)+'</li>';}).join('')+'</ul></div>';
-        h+='<div style="margin:4px 0 4px 12px;opacity:.8">explainability source: '+esc(sx.explainability_source)+'</div>';}
-      h+='<div style="margin:4px 0 4px 12px">Measured difference: '+(i.measured_diff?esc(JSON.stringify(i.measured_diff)):sourceText(i.measured_diff_note||'—'))+'</div>';
-      h+='</div>';
-    });
-    el.innerHTML=h;
+  function load(){
+    fetch('transparency.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+      var t=d.totals||{};
+      document.getElementById('transparency-upd').textContent='Updated '+(d.updated_at||'unknown');
+      document.getElementById('transparency-body').textContent=(t.preregistered??'Unknown')+' preregistered · '+
+        (t.resolved_with_measured_diff??'Unknown')+' with measurements · '+(t.calibration_pairs??'Unknown')+' calibration pairs';
+    }).catch(function(){document.getElementById('transparency-body').textContent='Simulation coverage unknown.';});
   }
-  function load(){Promise.all([fetch('transparency.json?v='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}),fetch('simulation-explainability.json?v='+Date.now()).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})]).then(function(x){render(x[0],x[1]);}).catch(function(){var el=document.getElementById('transparency-body');if(el)el.textContent='transparency.json not reachable — transparency state unknown, not zero.';});}
   load(); setInterval(load,15*60*1000);
 })();
 </script>
 <div class="tier" id="ontology-band"><b>MAIN · THE WHOLE ONTOLOGY</b><span id="ontology-upd">Loading…</span></div>
 <div class="c" id="card-ontology" style="margin-bottom:12px"><h2>Distress → simulation → intervention → response → measured difference <span class="scope">ONTOLOGY GRAPH · ALL SURFACES</span></h2>
 <div id="ontology-body" aria-live="polite"><div class="m">Loading…</div></div>
-<p class="zero" style="margin:8px 0 0">Every named object in the company ontology is a node; Stimulus / Response / MetricObservation / Blocker are aggregate hubs with status breakdowns. Green = connected/live, amber = stale or browser-only, red = disconnected, grey = unmeasured/unknown. Source: ontology-graph.json (anicca-ops team/ontology/latest.json, refreshed hourly). Page re-reads every 15 minutes.</p></div>
+<p class="zero" style="margin:8px 0 0">Nodes summarize groups of objects by type. Stimulus / Response / MetricObservation / Blocker are aggregate hubs with status breakdowns. Green = connected/live, amber = stale or browser-only, red = disconnected, grey = unmeasured/unknown. Source: ontology-graph.json. Page re-reads every 15 minutes.</p></div>
 <script>
 (function(){
   var COL={connected:'#22c55e',stale:'#f59e0b',disconnected:'#ef4444',unknown:'#9ca3af',hub:'#818cf8'};
@@ -579,9 +552,9 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 <div class="tier" id="twin-loop-band"><b>DISTRESS SIGNALS &amp; INTERVENTION LOOP</b><span id="twin-loop-upd">Loading…</span></div>
 <div class="c" id="card-twin-loop" style="margin-bottom:12px"><h2>Distress detection → simulation → intervention → measurement <span class="scope">BLUESKY JETSTREAM · TWIN · BENCHMARK</span></h2>
 <div id="twin-loop-body" aria-live="polite"><div class="m">Loading…</div></div>
-<p class="zero" style="margin:8px 0 0">Counts only; no raw text, DID or handle stored. Silence gate ON: no reply to anyone who has not opted in; crisis language is never a reply target. Post-hoc Brier is labelled post-hoc — only predictions locked before execution count as complete pairs. Sources: intervention-loop.json (hourly Jetstream sample) + twin-dashboard.json (anicca-ops team/metrics, collect_twin_metrics.py). Page re-reads every 15 minutes.</p></div>
+<p class="zero" style="margin:8px 0 0">Counts only; no raw text, DID or handle stored. Silence gate ON: no reply to anyone who has not opted in; crisis language is never a reply target. Post-hoc Brier is labelled post-hoc — only predictions locked before execution count as complete pairs. Sources: intervention-loop.json (hourly Jetstream sample) + twin-dashboard.json. Page re-reads every 15 minutes.</p></div>
 <div class="tier t2"><b>TIER 2 · DRILL-DOWN</b><span>Grouped by platform / business — one granularity per group</span></div>
-<div class="idxgrid" id="drill-index"><a class="idx" href="platforms/"><div class="t">Platforms &amp; products</div><div class="s">Revenue by platform &amp; product · costs detail</div><div class="n" id="idx-stat-platforms">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="capafy/"><div class="t">Capafy</div><div class="s">Marketplace funnel &amp; sales</div><div class="n" id="idx-stat-capafy">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="apps/"><div class="t">Apps</div><div class="s">App Store + RevenueCat, per app</div><div class="n" id="idx-stat-apps">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="social/"><div class="t">Social &amp; distribution</div><div class="s">Post metrics · accounts · self vs winner</div><div class="n" id="idx-stat-social">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="rankings/"><div class="t">Search &amp; rankings</div><div class="s">SEO · ASO · GEO</div><div class="n" id="idx-stat-rankings">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="payments/"><div class="t">Payments · Stripe</div><div class="s">Account metrics</div><div class="n" id="idx-stat-payments">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="client-work/"><div class="t">Client work listings</div><div class="s">Every listing per platform · views · sales · changes</div><div class="n" id="idx-stat-client-work">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="oogiri/"><div class="t">Oogiri evaluation</div><div class="s">Per-post votes, rank and iteration · measured only</div><div class="n" id="idx-stat-oogiri">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="team/"><div class="t">Team &amp; operations</div><div class="s">Daily records by stage</div><div class="n" id="idx-stat-team">Detail dashboard</div><div class="go">Open →</div></a></div>
+<div class="idxgrid" id="drill-index"><a class="idx" href="platforms/"><div class="t">Platforms &amp; products</div><div class="s">Revenue by platform &amp; product · costs detail</div><div class="n" id="idx-stat-platforms">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="capafy/"><div class="t">Capafy</div><div class="s">Marketplace funnel &amp; sales</div><div class="n" id="idx-stat-capafy">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="apps/"><div class="t">Apps</div><div class="s">App Store + RevenueCat, per app</div><div class="n" id="idx-stat-apps">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="social/"><div class="t">Social &amp; distribution</div><div class="s">Post metrics · accounts · self vs winner</div><div class="n" id="idx-stat-social">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="rankings/"><div class="t">Search &amp; rankings</div><div class="s">SEO · ASO · GEO</div><div class="n" id="idx-stat-rankings">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="payments/"><div class="t">Payments · Stripe</div><div class="s">Account metrics</div><div class="n" id="idx-stat-payments">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="client-work/"><div class="t">Client work listings</div><div class="s">Reported counts by platform</div><div class="n" id="idx-stat-client-work">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="oogiri/"><div class="t">Oogiri evaluation</div><div class="s">Per-post votes, rank and iteration · measured only</div><div class="n" id="idx-stat-oogiri">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="team/"><div class="t">Team &amp; operations</div><div class="s">Daily records by stage</div><div class="n" id="idx-stat-team">Detail dashboard</div><div class="go">Open →</div></a></div>
 <div class="c" id="card-aso-daily" style="display:none;margin-top:26px"><h2>ASO keyword ranks, daily <span class="scope">SEARCH · ASO DAILY</span></h2><div class="m" id="aso-daily-meta"></div><div style="overflow-x:auto"><table id="aso-daily"></table></div></div>
 <section class="grpwrap" id="grp-platforms">
 <div class="grp">Platforms &amp; products <small>revenue by source</small></div>
@@ -1249,9 +1222,9 @@ function installsChart(j){
 getJSON("asc-installs-daily.json").then(installsChart).catch(function(){setStat("stat-installs","App Store installs data unavailable")});
 
 getJSON("capafy.json").then(capChart).catch(function(){});
-getJSON("client-work.json").then(function(cw){var nL=Array.isArray(cw.listings)?cw.listings.length:0,nP=Array.isArray(cw.platforms)?cw.platforms.length:0;if(nL)setStat("idx-stat-client-work",num(nL)+" listings \u00b7 "+num(nP)+" platforms")}).catch(function(){});
+getJSON("client-work.json").then(function(cw){setStat("idx-stat-client-work",num(cw.listing_count)+" sample rows · "+num(Array.isArray(cw.platforms)?cw.platforms.length:null)+" platforms")}).catch(function(){});
 getJSON("oogiri.json").then(function(og){var ss=Array.isArray(og.sites)?og.sites:[];var posts=ss.reduce(function(s,x){return s+(x.answers_total||0)},0);if(posts)setStat("idx-stat-oogiri",num(posts)+" posted \u00b7 "+num(ss.reduce(function(s,x){return s+(x.results_measured||0)},0))+" archived results")}).catch(function(){});
-/* ASO daily keyword ranks (company-default daily pipeline, anicca-ops #1802). Renders only when the staged JSON matches the documented shape; stays hidden otherwise. */
+/* ASO daily keyword ranks. Renders only when the staged JSON matches the documented shape; stays hidden otherwise. */
 function renderAsoDaily(a){
  var card=$("card-aso-daily"); if(!card)return;
  var kw=a&&Array.isArray(a.keywords)?a.keywords:null;
