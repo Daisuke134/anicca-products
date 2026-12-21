@@ -121,3 +121,9 @@ test('legacy training exports are projected before deployment, including nested 
   assert.equal(result.platforms[0].measured_reactions,5);
   assert.doesNotMatch(JSON.stringify(result),/PRIVATE|recent_training_rows|latest_ts_jst/);
 });
+
+test('public ontology presents aggregate training observations only', () => {
+  const html = readFileSync(new URL('../public/ontology/index.html', import.meta.url),'utf8');
+  assert.doesNotMatch(html,/recent_training_rows|training_id|public_artifact_url|presim_score|EN post ->/);
+  assert.match(html,/fmtNum\(tot.measured_reactions\)/);
+});

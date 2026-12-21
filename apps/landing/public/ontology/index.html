@@ -238,7 +238,7 @@
   const CRISIS_RE = /\b(kill myself|end my life|want to die|suicid\w*|self[- ]harm|hurt myself)\b/i;
   const ANICCA_BSKY_HANDLES = ["aniccaapp.bsky.social", "anicca-affirm.bsky.social", "lifemanagerapp.bsky.social", "lifemanager-jp.bsky.social"];
   const state = {
-    onto: null, loop: null, train: null, activeTypes: new Set(), search: "", platSearch: "", 
+    onto: null, loop: null, train: null, activeTypes: new Set(), search: "", platSearch: "",
     selectedNodeId: null, nodes: [], edges: [], nodeMap: new Map(),
     cam: { x: 0, y: 0, scale: 1 }, draggingNode: null, panning: false, lastMouse: { x: 0, y: 0 },
     ws: null, wsTimer: null, wsStats: { msgs: 0, posts: 0, en: 0, signals: 0, crisis: 0, byClass: {} }
@@ -321,8 +321,8 @@
     $("p-gate").textContent = iv.silence_gate ? (iv.silence_gate.startsWith("ON") ? "ON (opt-in only)" : iv.silence_gate) : "-";
     $("p-crisis").textContent = String(js.crisis_flagged ?? 0) + " / " + String(state.wsStats.crisis);
     $("p-daemon").textContent = (l.daemon && l.daemon.state) ? l.daemon.state : "-";
-    $("p-replies").textContent = fmtNum(iv.replies_sent ?? 0);
-    $("p-outcomes").textContent = fmtNum(iv.real_outcomes_measured ?? 0);
+    $("p-replies").textContent = fmtNum(iv.replies_sent);
+    $("p-outcomes").textContent = fmtNum(iv.real_outcomes_measured);
     const pr = l.predictions || {};
     $("p-pred-open").textContent = fmtNum(pr.registry_open);
     $("p-pred-res").textContent = fmtNum(pr.registry_resolved_recent);
@@ -561,8 +561,6 @@
           state.wsStats.byClass[bestClass] = (state.wsStats.byClass[bestClass] || 0) + 1;
           const isCrisis = CRISIS_RE.test(text);
           if (isCrisis) state.wsStats.crisis += 1;
-          const gateMsg = isCrisis ? "CRISIS BLOCKED (never a reply target)" : "SILENCE GATE ON (non-opted-in -> 0 replies, shadow counted)";
-          appendWsLog("[" + new Date().toLocaleTimeString() + "] EN post -> <span class=\"cls\">" + esc(bestClass) + "</span> (w=" + bestWeight + ") -> <span class=\"gate\">" + gateMsg + "</span>");
         }
         if (state.wsStats.msgs % 15 === 0 || bestClass) updateWsUi();
       } catch (_) {}

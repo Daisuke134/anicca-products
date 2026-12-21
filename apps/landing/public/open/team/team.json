@@ -1,12 +1,12 @@
 {
-  "built_at": "2026-12-21 10:27 JST",
+  "built_at": "2026-12-21 10:50 JST",
   "days": {
     "2026-12-20": {
       "received": 53,
-      "reported": 80
+      "reported": 91
     },
     "2026-12-21": {
-      "reported": 17,
+      "reported": 20,
       "received": 6
     }
   }
