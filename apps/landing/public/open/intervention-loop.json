@@ -2,42 +2,32 @@
  "updated_at": "2026-12-21 18:03 JST",
  "updated_at_iso": "2026-12-21T18:03:43.940731+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
- "status": "RUNNING",
- "status_reason": "Jetstream sampler connected and counted live posts this run.",
+ "status": "SAMPLED",
+ "status_reason": "One Jetstream sample. Continuous operation is unverified.",
  "jetstream_sample": {
-  "sampled_at_jst": "2026-12-21 18:03 JST",
   "window_seconds": 62,
   "messages_seen": 3532,
   "posts_seen": 1888,
   "en_posts_seen": 1062,
   "distress_signals": 4,
-  "signals_per_min": 3.87,
-  "dukkha_weight_sum": 2.4,
-  "dukkha_per_min": 2.32,
-  "by_class": {
-   "health_fear": 2,
-   "aversion": 1,
-   "craving": 1
-  },
-  "crisis_flagged": 0
+  "signals_per_min": 3.87
  },
+ "channel_view": null,
+ "channel_view_updated_at_iso": null,
  "daemon": {
-  "state": "PENDING-ACTIVATION (not resident yet)",
-  "last_heartbeat": "2026-12-13 05:25 JST health-file OK, then STALE (team briefing)",
-  "blocker": "actor pepper secret + cron activation (anicca-ops workers/ingest HANDOFF)"
+  "state": "UNKNOWN",
+  "last_heartbeat": null
  },
  "interventions": {
   "shadow_events_recorded": null,
-  "shadow_events_note": "unmeasured: daemon not resident; hourly 60s samples only",
-  "replies_sent": 0,
-  "silence_gate": "ON — opt-in registry empty; silence for every non-opted-in author; crisis language never a reply target",
-  "real_outcomes_measured": 0
+  "replies_sent": null,
+  "real_outcomes_measured": null
  },
  "predictions": {
   "registry_open": 5,
-  "registry_resolved_recent": 5,
+  "registry_resolved_recent": null,
   "sim_gate_preregistrations": 1,
-  "source": "anicca-ops files/twin-prediction-registry-v3-2026-12-13.md + team/metrics/SIM-GATE-LEDGER.jsonl (Issue #799)"
+  "source": "Prediction registry and preregistration counts"
  },
- "method": "60s live sample of Bluesky Jetstream (app.bsky.feed.post), English posts, distress keyword heuristic bsky-jetstream-shadow-heuristic-v0 (anicca-ops workers/ingest). Counts only; no raw text/DID/handle stored."
+ "method": "60s sample of English Bluesky posts with a keyword heuristic. Counts only. No raw text, DID or handle stored."
 }
