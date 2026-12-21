@@ -14,7 +14,7 @@ Apply the same restrictions to the intervention, twin, simulation and marketplac
 
 The simulation audit feed retains the latest preregistration time and seven counts. Omit individual synthetic profiles, candidate text, examples and intervention records.
 
-Show activity coverage and quota coverage independently against the same positive team size. Retain a measured zero. A missing, negative or out-of-range reading makes only that reading unknown. A missing or future collection time invalidates both readings.
+Count only self-reported activity in the two hours ending at collection. Exclude future records and keep earlier valid reports for the same worker. Show activity coverage and quota coverage independently against the same positive team size. Retain a measured zero. A missing, negative or out-of-range reading makes only that reading unknown. A missing or future collection time invalidates both readings.
 
 Use the simulation and twin snapshots’ own observation times. A newer intervention sample cannot refresh the twin timestamp. Show STALE after two hours, preserve the observation time, and mark missing or future timestamps as unknown. An old or unknown twin observation cannot establish a running daemon.
 
