@@ -2,41 +2,32 @@
  "updated_at": "2026-12-21 23:03 JST",
  "updated_at_iso": "2026-12-21T23:03:16.974446+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
- "status": "RUNNING",
- "status_reason": "Jetstream sampler connected and counted live posts this run.",
+ "status": "SAMPLED",
+ "status_reason": "One Jetstream sample. Continuous operation is unverified.",
  "jetstream_sample": {
-  "sampled_at_jst": "2026-12-21 23:03 JST",
   "window_seconds": 62,
   "messages_seen": 4627,
   "posts_seen": 2895,
   "en_posts_seen": 1901,
   "distress_signals": 3,
-  "signals_per_min": 2.92,
-  "dukkha_weight_sum": 1.8,
-  "dukkha_per_min": 1.75,
-  "by_class": {
-   "health_fear": 2,
-   "clinging_to_person": 1
-  },
-  "crisis_flagged": 0
+  "signals_per_min": 2.92
  },
+ "channel_view": null,
+ "channel_view_updated_at_iso": null,
  "daemon": {
-  "state": "PENDING-ACTIVATION (not resident yet)",
-  "last_heartbeat": "2026-12-13 05:25 JST health-file OK, then STALE (team briefing)",
-  "blocker": "actor pepper secret + cron activation (anicca-ops workers/ingest HANDOFF)"
+  "state": "UNKNOWN",
+  "last_heartbeat": null
  },
  "interventions": {
   "shadow_events_recorded": null,
-  "shadow_events_note": "unmeasured: daemon not resident; hourly 60s samples only",
-  "replies_sent": 0,
-  "silence_gate": "ON — opt-in registry empty; silence for every non-opted-in author; crisis language never a reply target",
-  "real_outcomes_measured": 0
+  "replies_sent": null,
+  "real_outcomes_measured": null
  },
  "predictions": {
   "registry_open": 5,
-  "registry_resolved_recent": 5,
+  "registry_resolved_recent": null,
   "sim_gate_preregistrations": 1,
-  "source": "anicca-ops files/twin-prediction-registry-v3-2026-12-13.md + team/metrics/SIM-GATE-LEDGER.jsonl (Issue #799)"
+  "source": null
  },
- "method": "60s live sample of Bluesky Jetstream (app.bsky.feed.post), English posts, distress keyword heuristic bsky-jetstream-shadow-heuristic-v0 (anicca-ops workers/ingest). Counts only; no raw text/DID/handle stored."
+ "method": null
 }
