@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-21 16:54 JST",
+  "updated_at": "2026-12-21 19:54 JST",
   "month": "2026-12",
   "currency": "USD",
   "sources_line": "Stripe, RevenueCat, Capafy notices, Coconala, Base chain, receipts",
@@ -269,7 +269,7 @@
         "all_time": 162.69,
         "pending": 0,
         "status": "booked",
-        "note": "Status: SUNSET 2026-11-10: display only. Dec sales $9.99 (12-04); payout confirmed $23.20 pending $0 (held). 16:54 JST.",
+        "note": "Status: SUNSET 2026-11-10: display only. Dec sales $9.99 (12-04); payout confirmed $23.20 pending $0 (held). 19:54 JST.",
         "net_sales_usd": 120.58,
         "paid_out_usd": 0,
         "dashboard_7d_usd": 39.96,
@@ -719,8 +719,8 @@
   },
   "coverage_note": "Status: 34 platforms, 68 social (summary), 6 apps+funnels (ASC 2026-12-20T21:40:26Z held), rankings/TikTok/LinkedIn latest batches, funnel n=12; Dec costs $467.41 partial.",
   "currency_note": "USD only. This file contains no non-USD currency amounts.",
-  "coverage_status_1line": "Status: live serving 2026-12-21 13:54 JST at frame start (13:54 version landed, verified); GitHub main sanitized structure; Dec $9.99/$467.41/-$457.42; MRR $12.34.",
-  "daily_change_1line": "Status: 16:54 Dec 21: Dec $9.99/$467.41/-$457.42 held; RC $12.341 new 437 active 485 (15:55 obs); TikTok 2026-12-21 16:04 JST totals (4,142); revenue held.",
+  "coverage_status_1line": "Status: live serving 2026-12-21 16:54 JST at frame start (16:54 version landed, verified); GitHub main sanitized structure; Dec $9.99/$467.41/-$457.42; MRR $12.34.",
+  "daily_change_1line": "Status: 19:54 Dec 21: Dec $9.99/$467.41/-$457.42 held; RC $12.341 new 448 active 496 (19:57 obs); TikTok 2026-12-21 16:04 JST totals (4,142); revenue held.",
   "daily_trend_note": "Yesterday to today: Rev $31.81 unchanged; costs $1,617.13, profit -$1,585.32; SEO 5/7; GEO 0; IG 2/3 x6, monk 1/3, app2 missing, Threads 77 unconfirmed, LinkedIn 2/3.",
   "apps_breakdown": [
     {
@@ -731,7 +731,7 @@
       "units": 4,
       "proceeds_usd": 0,
       "period": "2026-12-13 to 2026-12-19 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 144, units 4, Proceeds $0; ASC 28d units 23; active paid subs 4 (ASC 2026-12-04). RevenueCat registrations include server-registered rows. 16:54 JST."
+      "note": "Status: ASC last7d imp 144, units 4, Proceeds $0; ASC 28d units 23; active paid subs 4 (ASC 2026-12-04). RevenueCat registrations include server-registered rows. 19:54 JST."
     },
     {
       "app": "Honne (iOS)",
@@ -741,7 +741,7 @@
       "units": 7,
       "proceeds_usd": 0,
       "period": "2026-12-13 to 2026-12-19 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 253, units 7, Proceeds $0; ASC 28d units 21; active paid subs 2 (ASC 2026-12-04). 16:54 JST."
+      "note": "Status: ASC last7d imp 253, units 7, Proceeds $0; ASC 28d units 21; active paid subs 2 (ASC 2026-12-04). 19:54 JST."
     },
     {
       "app": "Dhamma Quotes (iOS)",
@@ -751,7 +751,7 @@
       "units": 5,
       "proceeds_usd": 0,
       "period": "2026-12-13 to 2026-12-19 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 238, units 5, Proceeds $0; ASC 28d units 12; No subscription-state rows. 16:54 JST."
+      "note": "Status: ASC last7d imp 238, units 5, Proceeds $0; ASC 28d units 12; No subscription-state rows. 19:54 JST."
     },
     {
       "app": "For Better Sleep - Sleep Reset (iOS)",
@@ -761,7 +761,7 @@
       "units": 1,
       "proceeds_usd": 0,
       "period": "2026-12-13 to 2026-12-19 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 34, units 1, Proceeds $0; ASC 28d units 3; active paid subs 0 (ASC 2026-12-04). 16:54 JST."
+      "note": "Status: ASC last7d imp 34, units 1, Proceeds $0; ASC 28d units 3; active paid subs 0 (ASC 2026-12-04). 19:54 JST."
     },
     {
       "app": "Thankful - Gratitude Journal (iOS)",
@@ -771,7 +771,7 @@
       "units": 0,
       "proceeds_usd": 0,
       "period": "2026-12-13 to 2026-12-19 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 69, units 0, Proceeds $0; ASC 28d units 2; No subscription-state rows. 16:54 JST."
+      "note": "Status: ASC last7d imp 69, units 0, Proceeds $0; ASC 28d units 2; No subscription-state rows. 19:54 JST."
     },
     {
       "app": "STUDIO CHERIE (iOS)",
@@ -781,7 +781,7 @@
       "units": 1,
       "proceeds_usd": 0,
       "period": "2026-12-13 to 2026-12-19 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 68, units 1, Proceeds $0; ASC 28d units 2; No subscription-state rows. 16:54 JST."
+      "note": "Status: ASC last7d imp 68, units 1, Proceeds $0; ASC 28d units 2; No subscription-state rows. 19:54 JST."
     }
   ],
   "self_vs_winner": [
@@ -827,13 +827,13 @@
     "impressions": 806,
     "units": 18,
     "proceeds_usd": 0,
-    "note": "Status: 6-app total impressions 806, units 18 (ASC first downloads only), Proceeds $0 (apps-metrics-latest 2026-12-20T21:40:26Z). 16:54 JST."
+    "note": "Status: 6-app total impressions 806, units 18 (ASC first downloads only), Proceeds $0 (apps-metrics-latest 2026-12-20T21:40:26Z). 19:54 JST."
   },
   "rankings": {
     "note": "Measured ranks only. out = not in the measured result set.",
     "seo": {
       "engine": "Google (search snapshot)",
-      "measured_at": "2026-12-21 16:01 JST",
+      "measured_at": "2026-12-21 16:58 JST",
       "anicca_in_top": 1,
       "queries_total": 7,
       "rows": [
@@ -898,7 +898,7 @@
     },
     "aso": {
       "source": "iTunes Search API, top 200 per keyword",
-      "measured_at": "2026-12-21 16:55 JST",
+      "measured_at": "2026-12-21 19:55 JST",
       "us": [
         {
           "keyword": "affirmation",
@@ -964,13 +964,13 @@
       "jp": [
         {
           "keyword": "アファメーション",
-          "anicca": 183,
+          "anicca": 95,
           "winner_position": 5,
           "top1": "アファメーションで引き寄せる「セルフノート」"
         },
         {
           "keyword": "自己肯定感",
-          "anicca": 63,
+          "anicca": 103,
           "winner_position": "out",
           "top1": "全肯定オネエ"
         },
@@ -989,18 +989,18 @@
         {
           "keyword": "感謝",
           "anicca": "out",
-          "winner_position": 16,
+          "winner_position": 18,
           "top1": "AIジャーナリング・感情日記 - Daybloom"
         },
         {
           "keyword": "モチベーション",
           "anicca": "out",
-          "winner_position": 26,
+          "winner_position": 22,
           "top1": "Motivation - 今日の名言"
         },
         {
           "keyword": "マインドフルネス",
-          "anicca": 181,
+          "anicca": "out",
           "winner_position": "out",
           "top1": "Upmind - 自律神経・瞑想・マインドフルネス・睡眠"
         }
