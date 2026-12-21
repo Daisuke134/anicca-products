@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-21 10:54 JST",
+  "updated_at": "2026-12-21 13:54 JST",
   "month": "2026-12",
   "currency": "USD",
   "sources_line": "Stripe, RevenueCat, Capafy notices, Coconala, Base chain, receipts",
@@ -31,8 +31,8 @@
     {
       "key": "cost",
       "label": "Observed payment notices (current month)",
-      "usd": 455.95,
-      "source": "December MUFG-debit company-confirmed costs: GROK XAI $113.49 + CODIA $174.00 + RunPod $74.49 + HUMANS& $10.59 + OpenRouter $56.20 + Postiz $5.92 + General Intelligence $21.26 (cost-ledger 2026-12-07 + Gmail MUFG sweep 2026-12-12, team rate). Partial: other payment routes unmeasured.",
+      "usd": 467.41,
+      "source": "December MUFG-debit company-confirmed costs: GROK XAI $113.49 + CODIA $174.00 + RunPod $74.49 + HUMANS& $10.59 + OpenRouter $56.20 + Postiz $5.92 + General Intelligence $21.26 + COMMANDCODE.AI $11.46 (cost-ledger + Gmail MUFG sweeps to 2026-12-21). Partial: other routes unmeasured.",
       "pct": null
     },
     {
@@ -45,9 +45,9 @@
     {
       "key": "gp",
       "label": "Profit this month",
-      "usd": -445.96,
-      "source": "December measured revenue $9.99 minus December company-confirmed costs $455.95 (partial; other routes unmeasured).",
-      "pct": -4464
+      "usd": -457.42,
+      "source": "December measured revenue $9.99 minus December company-confirmed costs $467.41 (partial; other routes unmeasured).",
+      "pct": -4579
     },
     {
       "key": "gpl",
@@ -59,9 +59,9 @@
     {
       "key": "margin",
       "label": "Margin",
-      "pct": -4464,
-      "source": "December gross -$445.96 / revenue $9.99 (partial measured set).",
-      "usd": -445.96
+      "pct": -4579,
+      "source": "December gross -$457.42 / revenue $9.99 (partial measured set).",
+      "usd": -457.42
     },
     {
       "key": "mrr",
@@ -112,9 +112,9 @@
     {
       "month": "2026-12 (to date)",
       "revenue_usd": 9.99,
-      "cost_usd": 455.95,
-      "gross_profit_usd": -445.96,
-      "source": "December measured partial: Capafy $9.99 revenue; MUFG-debit company-confirmed costs $455.95 (Gmail sweep 2026-12-12). Other routes unmeasured."
+      "cost_usd": 467.41,
+      "gross_profit_usd": -457.42,
+      "source": "December measured partial: Capafy $9.99 revenue; MUFG-debit company-confirmed costs $467.41 (incl. COMMANDCODE.AI $11.46 on 2026-12-21). Other routes unmeasured."
     }
   ],
   "streams": [],
@@ -157,11 +157,16 @@
       "item": "General Intelligence (Cofounder)",
       "usd": 21.26,
       "source": "MUFG debit 2026-12-08 (Gmail sweep 2026-12-12)"
+    },
+    {
+      "item": "COMMANDCODE.AI",
+      "usd": 11.46,
+      "source": "MUFG debit 2026-12-21 (Gmail MUFG notice, cost-ledger 2026-12-21)"
     }
   ],
   "costs_month_total": {
-    "usd": 455.95,
-    "source": "December MUFG-debit company-confirmed costs (partial; other routes unmeasured), Gmail sweep 2026-12-12"
+    "usd": 467.41,
+    "source": "December MUFG-debit company-confirmed costs (partial; other routes unmeasured), Gmail sweeps to 2026-12-21"
   },
   "active_costs": [],
   "notices_unpaid": [
@@ -175,8 +180,8 @@
   ],
   "reconciliation_complete": false,
   "gross_profit_detail": {
-    "usd": -445.96,
-    "source": "December measured revenue $9.99 minus company-confirmed costs $455.95 (partial). November corrected: $61.78 - $1,672.26 = -$1,610.48 (Issue #699)."
+    "usd": -457.42,
+    "source": "December measured revenue $9.99 minus company-confirmed costs $467.41 (partial). November corrected: $61.78 - $1,672.26 = -$1,610.48 (Issue #699)."
   },
   "wallets": [],
   "balances": [],
@@ -264,7 +269,7 @@
         "all_time": 162.69,
         "pending": 0,
         "status": "booked",
-        "note": "Status: SUNSET 2026-11-10: display only. Dec sales $9.99 (12-04); payout confirmed $23.20 pending $0 (held). 10:54 JST.",
+        "note": "Status: SUNSET 2026-11-10: display only. Dec sales $9.99 (12-04); payout confirmed $23.20 pending $0 (held). 13:54 JST.",
         "net_sales_usd": 120.58,
         "paid_out_usd": 0,
         "dashboard_7d_usd": 39.96,
@@ -687,7 +692,7 @@
     ],
     "mrr_split": {
       "revenuecat": 12.34,
-      "capafy": 0,
+      "capafy": 0.0,
       "stripe": null,
       "stripe_active_subscriptions": null,
       "total": 12.34
@@ -712,10 +717,10 @@
     "all_time_usd": 2223.84,
     "trend_note": "Trend totals are the booked monthly series (2026-09 $459.67, 2026-10 $244.64, 2026-11 $61.78). Capafy October statement $83.78 is shown on the Capafy platform row on a dashboard basis and is not ad..."
   },
-  "coverage_note": "Status: 34 platforms, 68 social, 6 apps+funnels (ASC 2026-12-20T21:40:26Z held), rankings/TikTok/LinkedIn latest batches, funnel n=12, wallet synced; Dec costs $455.95 partial (totals held).",
+  "coverage_note": "Status: 34 platforms, 68 social (summary), 6 apps+funnels (ASC 2026-12-20T21:40:26Z held), rankings/TikTok/LinkedIn latest batches, funnel n=12; Dec costs $467.41 partial.",
   "currency_note": "USD only. This file contains no non-USD currency amounts.",
-  "coverage_status_1line": "Status: live serving 2026-12-21 07:54 JST at frame start (07:54 version landed, verified this frame); GitHub main 07:54; Dec $9.99/$455.95/-$445.96; MRR $12.34.",
-  "daily_change_1line": "Status: 10:54 Dec 21: ASO JP affirmation 181->133; TikTok census NEW 10:05 JST totals (4,142) buddha recovered; RC $12.341 new 414 active 462; Dec $9.99/$455.95/-$445.96 held.",
+  "coverage_status_1line": "Status: live serving 2026-12-21 10:54 JST at frame start (10:54 version landed, verified); GitHub main sanitized structure; Dec $9.99/$467.41/-$457.42; MRR $12.34.",
+  "daily_change_1line": "Status: 13:54 Dec 21: Dec costs +COMMANDCODE $11.46 to $467.41, gross -$457.42; RC $12.341 new 430 active 478; TikTok 2026-12-21 14:03 JST totals (4,142); revenue $9.99 held.",
   "daily_trend_note": "Yesterday to today: Rev $31.81 unchanged; costs $1,617.13, profit -$1,585.32; SEO 5/7; GEO 0; IG 2/3 x6, monk 1/3, app2 missing, Threads 77 unconfirmed, LinkedIn 2/3.",
   "apps_breakdown": [
     {
@@ -726,7 +731,7 @@
       "units": 4,
       "proceeds_usd": 0,
       "period": "2026-12-13 to 2026-12-19 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 144, units 4, Proceeds $0; ASC 28d units 23; active paid subs 4 (ASC 2026-12-04). RevenueCat registrations include server-registered rows. 10:54 JST."
+      "note": "Status: ASC last7d imp 144, units 4, Proceeds $0; ASC 28d units 23; active paid subs 4 (ASC 2026-12-04). RevenueCat registrations include server-registered rows. 13:54 JST."
     },
     {
       "app": "Honne (iOS)",
@@ -736,7 +741,7 @@
       "units": 7,
       "proceeds_usd": 0,
       "period": "2026-12-13 to 2026-12-19 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 253, units 7, Proceeds $0; ASC 28d units 21; active paid subs 2 (ASC 2026-12-04). 10:54 JST."
+      "note": "Status: ASC last7d imp 253, units 7, Proceeds $0; ASC 28d units 21; active paid subs 2 (ASC 2026-12-04). 13:54 JST."
     },
     {
       "app": "Dhamma Quotes (iOS)",
@@ -746,7 +751,7 @@
       "units": 5,
       "proceeds_usd": 0,
       "period": "2026-12-13 to 2026-12-19 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 238, units 5, Proceeds $0; ASC 28d units 12; No subscription-state rows. 10:54 JST."
+      "note": "Status: ASC last7d imp 238, units 5, Proceeds $0; ASC 28d units 12; No subscription-state rows. 13:54 JST."
     },
     {
       "app": "For Better Sleep - Sleep Reset (iOS)",
@@ -756,7 +761,7 @@
       "units": 1,
       "proceeds_usd": 0,
       "period": "2026-12-13 to 2026-12-19 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 34, units 1, Proceeds $0; ASC 28d units 3; active paid subs 0 (ASC 2026-12-04). 10:54 JST."
+      "note": "Status: ASC last7d imp 34, units 1, Proceeds $0; ASC 28d units 3; active paid subs 0 (ASC 2026-12-04). 13:54 JST."
     },
     {
       "app": "Thankful - Gratitude Journal (iOS)",
@@ -766,7 +771,7 @@
       "units": 0,
       "proceeds_usd": 0,
       "period": "2026-12-13 to 2026-12-19 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 69, units 0, Proceeds $0; ASC 28d units 2; No subscription-state rows. 10:54 JST."
+      "note": "Status: ASC last7d imp 69, units 0, Proceeds $0; ASC 28d units 2; No subscription-state rows. 13:54 JST."
     },
     {
       "app": "STUDIO CHERIE (iOS)",
@@ -776,7 +781,7 @@
       "units": 1,
       "proceeds_usd": 0,
       "period": "2026-12-13 to 2026-12-19 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 68, units 1, Proceeds $0; ASC 28d units 2; No subscription-state rows. 10:54 JST."
+      "note": "Status: ASC last7d imp 68, units 1, Proceeds $0; ASC 28d units 2; No subscription-state rows. 13:54 JST."
     }
   ],
   "self_vs_winner": [
@@ -822,13 +827,13 @@
     "impressions": 806,
     "units": 18,
     "proceeds_usd": 0,
-    "note": "Status: 6-app total impressions 806, units 18 (ASC first downloads only), Proceeds $0 (apps-metrics-latest 2026-12-20T21:40:26Z). 10:54 JST."
+    "note": "Status: 6-app total impressions 806, units 18 (ASC first downloads only), Proceeds $0 (apps-metrics-latest 2026-12-20T21:40:26Z). 13:54 JST."
   },
   "rankings": {
     "note": "Measured ranks only. out = not in the measured result set.",
     "seo": {
       "engine": "Google (search snapshot)",
-      "measured_at": "2026-12-21 10:02 JST",
+      "measured_at": "2026-12-21 14:00 JST",
       "anicca_in_top": 1,
       "queries_total": 7,
       "rows": [
@@ -877,10 +882,10 @@
       ],
       "bing": {
         "engine": "Bing (script, top 30)",
-        "measured_at": "2026-12-21 10:58 JST",
+        "measured_at": "2026-12-21 13:58 JST",
         "anicca_in_top": 0,
         "queries_total": 7,
-        "happierhuman": "happierhuman: none in top 30 (ledger 2026-12-21 10:58 JST); anicca 0/7"
+        "happierhuman": "happierhuman: none in top 30 (ledger 2026-12-21 13:58 JST); anicca 0/7"
       },
       "gsc": {
         "period": "28-day window ending 2026-11-05",
@@ -893,7 +898,7 @@
     },
     "aso": {
       "source": "iTunes Search API, top 200 per keyword",
-      "measured_at": "2026-12-21 10:55 JST",
+      "measured_at": "2026-12-21 13:55 JST",
       "us": [
         {
           "keyword": "affirmation",
@@ -940,7 +945,7 @@
         {
           "keyword": "gratitude",
           "anicca": "out",
-          "winner_position": 5,
+          "winner_position": 4,
           "top1": "Gratitude Plus – Journal"
         },
         {
@@ -959,7 +964,7 @@
       "jp": [
         {
           "keyword": "アファメーション",
-          "anicca": 133,
+          "anicca": 183,
           "winner_position": 5,
           "top1": "アファメーションで引き寄せる「セルフノート」"
         },
@@ -985,7 +990,7 @@
           "keyword": "感謝",
           "anicca": "out",
           "winner_position": 18,
-          "top1": "AIジャーナリング・感情日記 - Daybloom"
+          "top1": "3つの感謝日記"
         },
         {
           "keyword": "モチベーション",
@@ -64586,7 +64591,7 @@
       "funnel": {
         "app_environment": "production",
         "app_id": "ai.anicca.app.ios",
-        "basis": null,
+        "basis": "distinct_id cohort: users whose first app_opened under app_environment=production on a physical device fell in 2026-11-04..2026-11-10; steps counted through 2026-11-11. Steps are cohort reach in design order. This section is the in-app portion of the single fixed funnel (anicca-ops files/full-funnel-spec-and-data-2026-11-12.md v3 + v4 addendum) and carries exactly the same numbers as app_funnels version 2 in data.json: same window, same recount, same counting definition.",
         "caveats": [
           "Cohort (12) is a different count from App Store Connect first-time downloads (1) in the same window: the cohort includes TestFlight, reinstall and earlier-install users whose first production open fell in the window. Never quote the cohort as new users.",
           "Notification permission is a result breakdown, not a gate: all 12 cohort users completed onboarding regardless of allowed / denied / skipped."
@@ -64621,83 +64626,83 @@
             "distinct_users": 12,
             "exit_rate_pct": null,
             "label": "Install / first open (app_opened)",
-            "pct_of_first_open": 100,
+            "pct_of_first_open": 100.0,
             "status": "measured",
             "step_id": "first_open",
             "note": "Mixpanel first-open cohort = 100 (normalized). App Store Connect first-time downloads are a separate system (1 in this window) and are not the cohort base."
           },
           {
-            "continuation_rate_pct": 100,
+            "continuation_rate_pct": 100.0,
             "distinct_users": 12,
-            "exit_rate_pct": 0,
+            "exit_rate_pct": 0.0,
             "label": "Onboarding start (onboarding_started)",
-            "pct_of_first_open": 100,
+            "pct_of_first_open": 100.0,
             "status": "measured",
             "step_id": "onboarding_started"
           },
           {
-            "continuation_rate_pct": 100,
+            "continuation_rate_pct": 100.0,
             "distinct_users": 12,
-            "exit_rate_pct": 0,
+            "exit_rate_pct": 0.0,
             "label": "Goal (screen: onboarding.goal)",
-            "pct_of_first_open": 100,
+            "pct_of_first_open": 100.0,
             "status": "measured",
             "step_id": "goal"
           },
           {
-            "continuation_rate_pct": 100,
+            "continuation_rate_pct": 100.0,
             "distinct_users": 12,
-            "exit_rate_pct": 0,
+            "exit_rate_pct": 0.0,
             "label": "Plan reveal / first affirmation (screen: onboarding.plan_reveal in builds 816-818, onboarding.first_affirmation in builds 820-822; same step, screen_id renamed between builds)",
-            "pct_of_first_open": 100,
+            "pct_of_first_open": 100.0,
             "status": "measured",
             "step_id": "plan_reveal",
             "note": "Both build generations merged under the fixed counting: 12/12. The old section's 17-user figure for this step was a single-generation instrumentation gap, not exits."
           },
           {
-            "continuation_rate_pct": 100,
+            "continuation_rate_pct": 100.0,
             "distinct_users": 12,
-            "exit_rate_pct": 0,
+            "exit_rate_pct": 0.0,
             "label": "Notification times / reminder schedule (screens: onboarding.nudge_times + onboarding.reminder_schedule)",
-            "pct_of_first_open": 100,
+            "pct_of_first_open": 100.0,
             "status": "measured",
             "step_id": "nudge_times",
             "note": "Union of both build generations' screens for the same step."
           },
           {
-            "continuation_rate_pct": 100,
+            "continuation_rate_pct": 100.0,
             "distinct_users": 12,
-            "exit_rate_pct": 0,
+            "exit_rate_pct": 0.0,
             "label": "Notifications screen (screen: onboarding.notifications)",
-            "pct_of_first_open": 100,
+            "pct_of_first_open": 100.0,
             "status": "measured",
             "step_id": "screen_notifications"
           },
           {
-            "continuation_rate_pct": 100,
+            "continuation_rate_pct": 100.0,
             "distinct_users": 12,
-            "exit_rate_pct": 0,
+            "exit_rate_pct": 0.0,
             "label": "Notification permission (notification_permission_result)",
-            "pct_of_first_open": 100,
+            "pct_of_first_open": 100.0,
             "status": "measured",
             "step_id": "notification_permission",
             "note": "Reached the permission step: 12. First result per user: allowed 2 (16.7% of cohort), denied 9, skipped 1. The pre-fix 8.0% allowed figure used the contaminated n=25 cohort and is retired."
           },
           {
-            "continuation_rate_pct": 100,
+            "continuation_rate_pct": 100.0,
             "distinct_users": 12,
-            "exit_rate_pct": 0,
+            "exit_rate_pct": 0.0,
             "label": "Onboarding completed (onboarding_completed)",
-            "pct_of_first_open": 100,
+            "pct_of_first_open": 100.0,
             "status": "measured",
             "step_id": "onboarding_completed"
           },
           {
-            "continuation_rate_pct": 100,
+            "continuation_rate_pct": 100.0,
             "distinct_users": 12,
-            "exit_rate_pct": 0,
+            "exit_rate_pct": 0.0,
             "label": "First affirmation viewed (first value experience)",
-            "pct_of_first_open": 100,
+            "pct_of_first_open": 100.0,
             "status": "measured",
             "step_id": "first_affirmation_viewed"
           },
@@ -64711,9 +64716,9 @@
             "step_id": "paywall_view"
           },
           {
-            "continuation_rate_pct": 10,
+            "continuation_rate_pct": 10.0,
             "distinct_users": 1,
-            "exit_rate_pct": 90,
+            "exit_rate_pct": 90.0,
             "label": "Purchase start (purchase_started)",
             "pct_of_first_open": 8.3,
             "status": "measured",
@@ -64721,11 +64726,11 @@
             "note": "Continuation/exit computed against the paywall step (1 of 10)."
           },
           {
-            "continuation_rate_pct": 0,
+            "continuation_rate_pct": 0.0,
             "distinct_users": 0,
-            "exit_rate_pct": 100,
+            "exit_rate_pct": 100.0,
             "label": "Purchase completed / new paid subscriptions (window)",
-            "pct_of_first_open": 0,
+            "pct_of_first_open": 0.0,
             "status": "measured",
             "step_id": "purchase_completed",
             "note": "0 confirmed by App Store Connect + RevenueCat. The 98 client purchase_completed events in Mixpanel carry no app/environment properties (legacy/test rows) and are excluded under the fixed counting definition (funnel_eval F5 reads purchase_result result=success only)."
@@ -64735,7 +64740,7 @@
             "distinct_users": 0,
             "exit_rate_pct": null,
             "label": "Trial starts (window)",
-            "pct_of_first_open": 0,
+            "pct_of_first_open": 0.0,
             "status": "measured",
             "step_id": "trial_starts",
             "note": "RevenueCat: 0 trial starts in the window."
@@ -64745,7 +64750,7 @@
             "distinct_users": 0,
             "exit_rate_pct": null,
             "label": "Review prompt shown (rating_store_review_requested)",
-            "pct_of_first_open": 0,
+            "pct_of_first_open": 0.0,
             "status": "measured",
             "step_id": "review_prompt_shown",
             "note": "Measured zero: no rating prompt event fired anywhere in the 2026-11-04..2026-11-11 export (all apps, all environments). The prompt sits after the value experience by design (ReviewPromptPolicy), parallel to the paywall rather than nested under the purchase steps; listed last for that reason."
@@ -65053,7 +65058,7 @@
   "store_funnel_updated_at": "2026-11-11 13:53 JST",
   "app_funnels": {
     "version": 2,
-    "built_from": null,
+    "built_from": "ASC analytics snapshot (window 2026-11-04..11-10) + Mixpanel Raw Export recount 2026-11-12 (production + physical devices only; fixed cohort) + Postiz analytics:post per-post views + Instagram official account-insights + RevenueCat API v2. Full record: anicca-ops files/funnel-fix-2026-11-12.md",
     "standard_shape": [
       "sns_views (per surface/account)",
       "sns_to_store (ct campaign)",
@@ -65077,11 +65082,280 @@
       "In-app cohort counting rules (fixed): app_environment=production only, virtual device models (iPhone99,x) and simulator excluded. Tool: tools/measurement/funnel_cohort.py.",
       "Steps that cannot be measured yet are shown as unmeasured with the reason and the receiver that will fill them, never estimated."
     ],
+    "sns_entries": [
+      {
+        "platform": "TikTok",
+        "account": "anicca_buddha",
+        "target_app": "Anicca",
+        "ct": "tt_buddha",
+        "posts_published": 19,
+        "posts_measured": 8,
+        "views": 5727,
+        "status": "measured",
+        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
+        "note": "partial: analytics returned for 8 of 19 posts"
+      },
+      {
+        "platform": "TikTok",
+        "account": "anicca.jp",
+        "target_app": "Anicca",
+        "ct": "tt_jp",
+        "posts_published": 18,
+        "posts_measured": 18,
+        "views": 12999,
+        "status": "measured",
+        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post"
+      },
+      {
+        "platform": "TikTok",
+        "account": "anicca.jp4",
+        "target_app": "Anicca",
+        "ct": "tt_jp4",
+        "posts_published": 17,
+        "posts_measured": 15,
+        "views": 16323,
+        "status": "measured",
+        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
+        "note": "partial: 15 of 17 posts"
+      },
+      {
+        "platform": "TikTok",
+        "account": "anicca.jpx",
+        "target_app": "Anicca",
+        "ct": null,
+        "posts_published": 16,
+        "posts_measured": 16,
+        "views": 13508,
+        "status": "measured",
+        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
+        "note": "no ct assigned in the 2026-11-12 ct table"
+      },
+      {
+        "platform": "TikTok",
+        "account": "anicca.he",
+        "target_app": "Anicca",
+        "ct": "tt_he",
+        "posts_published": 16,
+        "posts_measured": 11,
+        "views": 8851,
+        "status": "measured",
+        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
+        "note": "partial: 11 of 16 posts"
+      },
+      {
+        "platform": "TikTok",
+        "account": "anicca_slideshow",
+        "target_app": "Anicca",
+        "ct": "tt_slide",
+        "posts_published": 16,
+        "posts_measured": 15,
+        "views": 3123,
+        "status": "measured",
+        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
+        "note": "partial: 15 of 16 posts"
+      },
+      {
+        "platform": "TikTok",
+        "account": "aniccaaffirmation",
+        "target_app": "Anicca",
+        "ct": "tt_aff",
+        "posts_published": 21,
+        "posts_measured": 19,
+        "views": 2579,
+        "status": "measured",
+        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
+        "note": "partial: 19 of 21 posts"
+      },
+      {
+        "platform": "TikTok",
+        "account": "aniccaen2",
+        "target_app": "Anicca",
+        "ct": null,
+        "posts_published": 16,
+        "posts_measured": 16,
+        "views": 2624,
+        "status": "measured",
+        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
+        "note": "no ct assigned in the 2026-11-12 ct table"
+      },
+      {
+        "platform": "TikTok",
+        "account": "monk_anicca",
+        "target_app": "Anicca",
+        "ct": "tt_cem",
+        "posts_published": 14,
+        "posts_measured": 14,
+        "views": 1578,
+        "status": "measured",
+        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
+        "note": "monk lane; posting ended by owner decision 2026-11-12"
+      },
+      {
+        "platform": "TikTok",
+        "account": "obou_anicca",
+        "target_app": "Anicca",
+        "ct": null,
+        "posts_published": 16,
+        "posts_measured": 15,
+        "views": 2,
+        "status": "measured",
+        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
+        "note": "partial: 15 of 16 posts"
+      },
+      {
+        "platform": "TikTok",
+        "account": "honnevideo",
+        "target_app": "Honne",
+        "ct": "tt_honnev",
+        "posts_published": 17,
+        "posts_measured": 17,
+        "views": 37592,
+        "status": "measured",
+        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post"
+      },
+      {
+        "platform": "TikTok",
+        "account": "honne_reveal",
+        "target_app": "Honne",
+        "ct": "tt_honner",
+        "posts_published": 17,
+        "posts_measured": 17,
+        "views": 2429,
+        "status": "measured",
+        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post"
+      },
+      {
+        "platform": "Instagram",
+        "account": "anicca.en",
+        "target_app": "Anicca",
+        "ct": "ig_en",
+        "posts_published": null,
+        "posts_measured": null,
+        "views": 238,
+        "status": "measured",
+        "note": "official account-insights Views in window (all posts)"
+      },
+      {
+        "platform": "Instagram",
+        "account": "anicca.jp.videos",
+        "target_app": "Anicca",
+        "ct": "ig_jpv",
+        "posts_published": null,
+        "posts_measured": null,
+        "views": 148,
+        "status": "measured",
+        "note": "official account-insights Views in window (all posts)"
+      },
+      {
+        "platform": "Instagram",
+        "account": "monk.mujo",
+        "target_app": "Anicca",
+        "ct": "ig_monk",
+        "posts_published": null,
+        "posts_measured": null,
+        "views": 707,
+        "status": "measured",
+        "note": "official account-insights Views in window; monk lane, posting ended 2026-11-12"
+      },
+      {
+        "platform": "Instagram",
+        "account": "obou.anicca",
+        "target_app": "Anicca",
+        "ct": null,
+        "posts_published": null,
+        "posts_measured": null,
+        "views": 3,
+        "status": "measured",
+        "note": "official account-insights Views in window"
+      },
+      {
+        "platform": "Instagram",
+        "account": "honnehonyaku",
+        "target_app": "Honne",
+        "ct": "ig_honne",
+        "posts_published": null,
+        "posts_measured": null,
+        "views": 8,
+        "status": "measured",
+        "note": "official account-insights Views in window (all posts)"
+      },
+      {
+        "platform": "YouTube",
+        "account": "@anicca-affirmation-video",
+        "target_app": "Anicca",
+        "ct": null,
+        "posts_published": 18,
+        "posts_measured": 18,
+        "views": 52,
+        "status": "measured",
+        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post"
+      },
+      {
+        "platform": "YouTube",
+        "account": "@anicca-ai",
+        "target_app": "Anicca",
+        "ct": null,
+        "posts_published": 6,
+        "posts_measured": 5,
+        "views": 6,
+        "status": "measured",
+        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
+        "note": "partial: 5 of 6 posts"
+      },
+      {
+        "platform": "X",
+        "account": "diceai0",
+        "target_app": "Anicca",
+        "ct": null,
+        "posts_published": 6,
+        "posts_measured": 4,
+        "views": 566,
+        "status": "measured",
+        "views_definition": "cumulative views of posts published in the window, read 2026-11-12 via Postiz analytics:post",
+        "note": "Impressions; partial: 4 of 6 posts; company account, shown under Anicca"
+      },
+      {
+        "platform": "LinkedIn",
+        "account": "daisuke-narita",
+        "target_app": "Anicca",
+        "ct": null,
+        "posts_published": 21,
+        "posts_measured": 0,
+        "views": null,
+        "status": "unmeasured",
+        "note": "unmeasured: Postiz analytics:post returns empty arrays for LinkedIn; alternative official route (LinkedIn post analytics) not connected"
+      },
+      {
+        "platform": "Blog",
+        "account": "aniccaai.com/blog",
+        "target_app": "Anicca",
+        "ct": "web_blog",
+        "posts_published": null,
+        "posts_measured": null,
+        "views": null,
+        "status": "unmeasured",
+        "note": "unmeasured: no official page-view route connected; tracked instead by per-article ct (web_blog_YYYYMMDD_slug) into ASC campaign reports once links are placed"
+      }
+    ],
     "link_step": {
       "step_id": "sns_to_store",
       "label": "SNS view -> store arrival (per ct campaign)",
       "status": "unmeasured",
-      "reason": null
+      "reason": "ct links are not placed yet (Issue #40; placement is blocked in another lane). Receiver built first, per the owner's rule: ASC Analytics campaign (ct) aggregation is defined and the ct table is fixed (anicca-ops team-outbox/muse/ct-links-2026-11-12.md, pt=93486075). From the first window after placement, store impressions/downloads join the chain per account.",
+      "ct_values": [
+        "ig_en",
+        "ig_jpv",
+        "ig_honne",
+        "tt_buddha",
+        "tt_aff",
+        "tt_slide",
+        "tt_jp",
+        "tt_jp4",
+        "tt_he",
+        "tt_honnev",
+        "tt_honner",
+        "web_blog"
+      ]
     },
     "apps": [
       {
@@ -65095,7 +65369,7 @@
             "window": "2026-11-04 to 2026-11-10",
             "status": "measured",
             "value": 334,
-            "pct_of_impressions": 100
+            "pct_of_impressions": 100.0
           },
           {
             "step_id": "page_views",
@@ -65123,7 +65397,7 @@
             "window": "2026-11-04 to 2026-11-10",
             "status": "measured",
             "value": 12,
-            "pct_of_first_open": 100,
+            "pct_of_first_open": 100.0,
             "note": "Distinct physical-device users whose first production app_opened fell in the window (steps counted through 2026-11-11). A different count from store downloads: it includes TestFlight/reinstall/earlier-install users. Virtual devices (iPhone99,x) and simulator excluded."
           },
           {
@@ -65133,7 +65407,7 @@
             "window": "2026-11-04 to 2026-11-10",
             "status": "measured",
             "value": 12,
-            "pct_of_first_open": 100
+            "pct_of_first_open": 100.0
           },
           {
             "step_id": "screen_goal",
@@ -65142,7 +65416,7 @@
             "window": "2026-11-04 to 2026-11-10",
             "status": "measured",
             "value": 12,
-            "pct_of_first_open": 100
+            "pct_of_first_open": 100.0
           },
           {
             "step_id": "screen_plan_step",
@@ -65151,7 +65425,7 @@
             "window": "2026-11-04 to 2026-11-10",
             "status": "measured",
             "value": 12,
-            "pct_of_first_open": 100
+            "pct_of_first_open": 100.0
           },
           {
             "step_id": "screen_reminder_step",
@@ -65160,7 +65434,7 @@
             "window": "2026-11-04 to 2026-11-10",
             "status": "measured",
             "value": 12,
-            "pct_of_first_open": 100
+            "pct_of_first_open": 100.0
           },
           {
             "step_id": "screen_notifications",
@@ -65169,7 +65443,7 @@
             "window": "2026-11-04 to 2026-11-10",
             "status": "measured",
             "value": 12,
-            "pct_of_first_open": 100
+            "pct_of_first_open": 100.0
           },
           {
             "step_id": "notification_allowed",
@@ -65188,7 +65462,7 @@
             "window": "2026-11-04 to 2026-11-10",
             "status": "measured",
             "value": 12,
-            "pct_of_first_open": 100
+            "pct_of_first_open": 100.0
           },
           {
             "step_id": "review_prompt_shown",
@@ -65274,7 +65548,7 @@
             "window": "2026-11-04 to 2026-11-10",
             "status": "measured",
             "value": 147,
-            "pct_of_impressions": 100
+            "pct_of_impressions": 100.0
           },
           {
             "step_id": "page_views",
@@ -65292,7 +65566,7 @@
             "window": "2026-11-04 to 2026-11-10",
             "status": "measured",
             "value": 0,
-            "pct_of_impressions": 0
+            "pct_of_impressions": 0.0
           },
           {
             "step_id": "first_open",
@@ -65341,7 +65615,7 @@
             "window": "2026-11-04 to 2026-11-10",
             "status": "measured",
             "value": 210,
-            "pct_of_impressions": 100
+            "pct_of_impressions": 100.0
           },
           {
             "step_id": "page_views",
@@ -65408,7 +65682,7 @@
             "window": "2026-11-04 to 2026-11-10",
             "status": "measured",
             "value": 112,
-            "pct_of_impressions": 100
+            "pct_of_impressions": 100.0
           },
           {
             "step_id": "page_views",
@@ -65417,7 +65691,7 @@
             "window": "2026-11-04 to 2026-11-10",
             "status": "measured",
             "value": 0,
-            "pct_of_impressions": 0
+            "pct_of_impressions": 0.0
           },
           {
             "step_id": "downloads",
@@ -65426,7 +65700,7 @@
             "window": "2026-11-04 to 2026-11-10",
             "status": "measured",
             "value": 0,
-            "pct_of_impressions": 0
+            "pct_of_impressions": 0.0
           },
           {
             "step_id": "first_open",
@@ -65475,7 +65749,7 @@
             "window": "2026-11-04 to 2026-11-10",
             "status": "measured",
             "value": 111,
-            "pct_of_impressions": 100
+            "pct_of_impressions": 100.0
           },
           {
             "step_id": "page_views",
@@ -65493,7 +65767,7 @@
             "window": "2026-11-04 to 2026-11-10",
             "status": "measured",
             "value": 0,
-            "pct_of_impressions": 0
+            "pct_of_impressions": 0.0
           },
           {
             "step_id": "first_open",
@@ -65542,7 +65816,7 @@
             "window": "2026-11-04 to 2026-11-10",
             "status": "measured",
             "value": 108,
-            "pct_of_impressions": 100
+            "pct_of_impressions": 100.0
           },
           {
             "step_id": "page_views",
