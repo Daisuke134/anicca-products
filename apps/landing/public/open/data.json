@@ -11,7 +11,7 @@
       "key": "rev7",
       "label": "Revenue (7d)",
       "usd": 0,
-      "source": "cfo/revenue_facts.py: REVENUE-BY-SOURCE paid + 検収済み・入金予定 rows, USD via dated ECB",
+      "source": null,
       "pct": null
     },
     {
@@ -73,7 +73,7 @@
       "key": "run",
       "label": "Active costs / month",
       "usd": null,
-      "source": "FORWARD-LOOKING list, not actuals: sum of 継続中 rows in finance/COST-CUTS.md incl. rent; 解約済み and amounts データなし excluded",
+      "source": null,
       "pct": null,
       "pending": "Coverage incomplete; company revenue and profit are not established."
     },
@@ -708,7 +708,7 @@
       "source": "MUFG via Moneytree (BANK-BALANCE.md), total only",
       "basis": "Bank total; no debt on record"
     },
-    "all_time_source": "cfo/revenue_facts.py booked revenue (paid + accepted) + RevenueCat App Store lifetime gross; as of 2026-11-21 21:31 JST",
+    "all_time_source": null,
     "all_time_usd": 2223.84,
     "trend_note": "Trend totals are the booked monthly series (2026-09 $459.67, 2026-10 $244.64, 2026-11 $61.78). Capafy October statement $83.78 is shown on the Capafy platform row on a dashboard basis and is not ad..."
   },
@@ -66136,7 +66136,7 @@
           "note": "Scoped to across-game family · Talp card + human ceiling + copying check required"
         }
       ],
-      "source": "Canonical: files/model-eval-results-2026-11-12.md",
+      "source": null,
       "source_as_of": "2026-11-13"
     },
     "eval": {
@@ -66207,15 +66207,13 @@
       "app_funnels",
       "app_store_analytics",
       "apps_breakdown",
-      "handoffs",
       "naive",
       "one_flesh",
       "product_analytics",
       "rankings",
       "self_vs_winner",
       "social_accounts",
-      "store_funnel",
-      "wallet_outlook"
+      "store_funnel"
     ],
     "note": "updated_at + MRR re-verified on the box; revenue/cost/GP and the app/social/winner sections are carried from the last full build (2026-12-07 13:49 JST) because their external builder is offline."
   }
