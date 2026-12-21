@@ -15,28 +15,4 @@ th:first-child{text-align:left}thead{background:#eff5f2}small{display:block;marg
 <table id="counts"></table>
 <small>Current availability, user reach and benefit remain unknown from these records. <a href="team.json">Aggregate data</a></small>
 </main>
-<script>
-const stamp = document.getElementById('stamp');
-const counts = document.getElementById('counts');
-const stages = {received:'Received', monitored:'Monitoring', reported:'Self-reports', implemented:'Implementation',
-  verified:'Verification', integrated:'Integration', distributed:'Distribution', measured:'Measurement'};
-fetch('team.json', {cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
-  const match = /^(\d{4}-\d\d-\d\d) (\d\d:\d\d) JST$/.exec(data?.built_at);
-  const at = match ? Date.parse(match[1]+'T'+match[2]+':00+09:00') : NaN;
-  const days = Object.keys(data?.days || {}).sort();
-  if (!Number.isFinite(at) || at>Date.now() || !days.length || days.length>2 ||
-      days.some(day=>!/^\d{4}-\d\d-\d\d$/.test(day))) throw Error();
-  const mark = () => {
-    const left = at+7200000-Date.now();
-    stamp.textContent = (left<0?'STALE · ':'')+'Last record '+data.built_at;
-    if(left>=0) setTimeout(mark,left+1);
-  };
-  mark();
-  const head = days.map(day=>'<th>'+day+'</th>').join('');
-  counts.innerHTML = '<thead><tr><th>Stage</th>'+head+'</tr></thead><tbody>'+
-    Object.entries(stages).map(([key,label])=>'<tr><th>'+label+'</th>'+days.map(day=>{
-      const n = data.days[day]?.[key];
-      return '<td>'+(Number.isSafeInteger(n)&&n>0?n:'—')+'</td>';
-    }).join('')+'</tr>').join('')+'</tbody>';
-}).catch(()=>{stamp.textContent='Unknown · records unavailable';});
-</script></html>
+<script src="/open/team/activity.js"></script></html>
