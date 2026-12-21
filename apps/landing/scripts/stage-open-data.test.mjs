@@ -110,3 +110,14 @@ test('publishing blocks individual records even when refresh jobs restore old sc
   assert.doesNotMatch(JSON.stringify(publicDashboard('token-survival.json',{agents:privateRows,guard_actions:['PRIVATE']})), /PRIVATE/);
   assert.throws(()=>publicDashboard('team/team.json',{owners:privateRows}));
 });
+
+test('legacy training exports are projected before deployment, including nested records', async () => {
+  const {publicDashboard} = await import('./stage-open-data.mjs');
+  const result = publicDashboard('training-feed.json', {
+    recent_training_rows:[{training_id:'PRIVATE',public_artifact_url:'PRIVATE'}], source_ledgers:['PRIVATE'],
+    totals:{training_rows:23,notes:'PRIVATE'}, platforms:[{platform:'bluesky',name:'PRIVATE',
+      latest_ts_jst:'PRIVATE',account:'PRIVATE',measured_reactions:5,ontology_connection:'PRIVATE'}]});
+  assert.equal(result.totals.training_rows,23);
+  assert.equal(result.platforms[0].measured_reactions,5);
+  assert.doesNotMatch(JSON.stringify(result),/PRIVATE|recent_training_rows|latest_ts_jst/);
+});

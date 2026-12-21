@@ -109,6 +109,25 @@ export function publicDashboard(name, data) {
     const {updated_at_iso, agents_total, activity_count, hp_measured_count} = data;
     return {updated_at_iso, agents_total, activity_count, hp_measured_count};
   }
+  if (name === 'training-feed.json') {
+    const names = new Map(Object.entries({x:'X (Twitter)',bluesky:'Bluesky',instagram:'Instagram',
+      threads:'Threads',reddit:'Reddit',youtube:'YouTube',twitch:'Twitch',tiktok:'TikTok',
+      mastodon:'Mastodon','jigokuhen-jp':'Jigokuhen (大喜利地獄変)'}));
+    const counts = (row,keys) => Object.fromEntries(keys.map(key =>
+      [key,Number.isSafeInteger(row?.[key]) && row[key]>=0 ? row[key] : null]));
+    const totals = counts(data.totals, ['training_rows','live_rows','measured_reactions',
+      'platforms_tracked','platforms_with_live_closed_loop']);
+    const platforms = data.platforms.filter(row => names.has(row.platform)).map(row => ({
+      platform:row.platform,name:names.get(row.platform),
+      ...counts(row,['live_interventions_logged','measured_reactions','total_training_rows'])
+    }));
+    const time = Date.parse(data.updated_at_iso);
+    return {
+      updated_at:Number.isFinite(time) ? new Date(time+32400000).toISOString().slice(0,16).replace('T',' ')+' JST' : null,
+      updated_at_iso:Number.isFinite(time) ? new Date(time).toISOString() : null,
+      totals,platforms
+    };
+  }
   if (name === 'team/team.json') {
     const {built_at, days} = data;
     if (!/^\d{4}-\d\d-\d\d \d\d:\d\d JST$/.test(built_at) || !days || !Object.keys(days).length ||
@@ -133,7 +152,7 @@ export function publicDashboard(name, data) {
 
 export function projectPublicFiles(root) {
   for (const name of ['data.json','metrics.json','costs.json','company-score.json','usage-snapshot.json',
-    'claims-snapshot.json','life.json','company-todo.json','token-survival.json','team/team.json']) {
+    'claims-snapshot.json','life.json','company-todo.json','token-survival.json','team/team.json','training-feed.json']) {
     const file=join(root,name);
     if (!existsSync(file)) continue;
     const original=JSON.parse(readFileSync(file,'utf8'));
