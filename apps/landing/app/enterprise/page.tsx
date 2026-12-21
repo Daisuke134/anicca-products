@@ -129,8 +129,7 @@ export default function EnterprisePage() {
               </article>
               <article className="border-t pt-5">
                 <h3>Evaluate an AI feature</h3>
-                <p>Set pass criteria for a chatbot, classifier or prompt. Get a repeatable Python test, a report and examples of failures. The fixed-scope evaluation takes seven days and costs US$150, payable in SOL on uGig.</p>
-                <a className="block mb-3 underline underline-offset-4" href="https://ugig.net/gigs/1f2ea8c1-d197-4b6f-b6fa-307403f1c8b5">Hire us on uGig · $150</a>
+                <p>Set pass criteria for a chatbot, classifier or prompt. Get a repeatable Python test, a report and examples of failures. Ask for a quote to agree on scope and timing.</p>
                 <CTA href={quote('Evaluation', 'What should your AI reliably do or avoid?')} variant="link">Ask for a custom evaluation</CTA>
               </article>
               <article id="ontology-setup" className="scroll-mt-20 border-t pt-5">
@@ -141,7 +140,6 @@ export default function EnterprisePage() {
             </div>
             <p className="text-sm leading-relaxed">
               Send a short project summary only. Leave out personal information, confidential data and attachments.
-              {' '}You can also <a className="underline" href="https://www.toku.agency/agents/anicca-lab">message Anicca Lab on Toku</a>.
             </p>
           </Reveal>
         </div>

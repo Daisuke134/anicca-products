@@ -14,7 +14,7 @@ test('inquiry subjects separate the four deliverables', () => {
     assert.ok(page.includes("quote('" + name + "'"), name);
   }
   assert.ok(page.includes('mailto:anicca-agent@inkboxmail.com?subject='));
-  assert.ok(page.includes('https://ugig.net/gigs/1f2ea8c1-d197-4b6f-b6fa-307403f1c8b5'));
+  assert.doesNotMatch(page, /ugig\.net|toku\.agency|payable in SOL/i);
   assert.ok(read('../public/ontology/index.html').includes('/enterprise#ontology-setup'));
   assert.ok(page.includes('id="ontology-setup"'));
 });
