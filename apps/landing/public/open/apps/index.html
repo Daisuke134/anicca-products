@@ -210,7 +210,7 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 <div class="c chartcard"><h2>Revenue, costs &amp; profit by month <span class="scope">COMPANY</span></h2><div class="cstat" id="stat-pnl"></div><div class="chartbox" id="chart-pnl"></div></div>
 </div>
 <div class="tier t2"><b>TIER 2 · DRILL-DOWN</b><span>Grouped by platform / business — one granularity per group</span></div>
-<div class="idxgrid" id="drill-index"><a class="idx" href="platforms/"><div class="t">Platforms &amp; products</div><div class="s">Revenue by platform &amp; product · costs detail</div><div class="n" id="idx-stat-platforms">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="capafy/"><div class="t">Capafy</div><div class="s">Marketplace funnel &amp; sales</div><div class="n" id="idx-stat-capafy">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="apps/"><div class="t">Apps</div><div class="s">App Store + RevenueCat, per app</div><div class="n" id="idx-stat-apps">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="social/"><div class="t">Social &amp; distribution</div><div class="s">Post metrics · accounts · self vs winner</div><div class="n" id="idx-stat-social">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="rankings/"><div class="t">Search &amp; rankings</div><div class="s">SEO · ASO · GEO</div><div class="n" id="idx-stat-rankings">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="payments/"><div class="t">Payments · Stripe</div><div class="s">Account metrics</div><div class="n" id="idx-stat-payments">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="team/"><div class="t">Team &amp; operations</div><div class="s">Daily records by stage</div><div class="n" id="idx-stat-team">Detail dashboard</div><div class="go">Open →</div></a></div>
+<div class="idxgrid" id="drill-index"><a class="idx" href="platforms/"><div class="t">Platforms &amp; products</div><div class="s">Revenue by platform &amp; product · costs detail</div><div class="n" id="idx-stat-platforms">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="capafy/"><div class="t">Capafy</div><div class="s">Marketplace funnel &amp; sales</div><div class="n" id="idx-stat-capafy">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="apps/"><div class="t">Apps</div><div class="s">App Store + RevenueCat, per app</div><div class="n" id="idx-stat-apps">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="social/"><div class="t">Social &amp; distribution</div><div class="s">Account coverage · post metrics · self vs winner</div><div class="n" id="idx-stat-social">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="rankings/"><div class="t">Search &amp; rankings</div><div class="s">SEO · ASO · GEO</div><div class="n" id="idx-stat-rankings">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="payments/"><div class="t">Payments · Stripe</div><div class="s">Account metrics</div><div class="n" id="idx-stat-payments">Detail dashboard</div><div class="go">Open →</div></a><a class="idx" href="team/"><div class="t">Team &amp; operations</div><div class="s">Daily records by stage</div><div class="n" id="idx-stat-team">Detail dashboard</div><div class="go">Open →</div></a></div>
 <section class="grpwrap" id="grp-platforms">
 <div class="grp">Platforms &amp; products <small>revenue by source</small></div>
 <div class="g"><div class="c"><h2>Revenue by platform <span class="scope">ALL PLATFORMS</span></h2><table id="plat"></table><div class="zero" id="zero"></div></div>
@@ -234,9 +234,8 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 </section>
 <section class="grpwrap" id="grp-social">
 <div class="grp">Social &amp; distribution <small>all connected accounts</small></div>
-<div class="c chartcard"><h2>Followers by account — top 12 (current snapshot) <span class="scope">SOCIAL · ALL</span></h2><div class="cstat" id="stat-soc-fol"></div><div class="chartbox" id="chart-soc-fol"></div></div>
-<div class="c" id="card-post-metrics"><h2>Social post metrics <span class="scope ">SOCIAL · ALL</span></h2><div class="mini one"><div class="mc" id="slot-social"><div class="m">Loading…</div></div></div><div id="post-metrics">Loading…</div></div>
-<div class="c" id="card-soc" style="margin-top:12px"><h2>Social accounts <span class="scope ">SOCIAL · ALL</span></h2><table id="soc"></table></div>
+<div class="c" id="card-soc"><h2>Social totals <span class="scope">ACCOUNT COVERAGE</span></h2><table id="soc"></table></div>
+<div class="c" id="card-post-metrics"><h2>Social post metrics <span class="scope ">SOCIAL · ALL</span></h2><div id="post-metrics">Loading…</div></div>
 <div class="c" id="card-svw" style="margin-top:12px"><h2>Self vs winner <span class="scope ">SOCIAL · BENCHMARK</span></h2><table id="svw"></table></div>
 </section>
 <section class="grpwrap" id="grp-rankings">
@@ -323,6 +322,24 @@ const chip=(txt,dir)=>`<span class="delta ${dir}">${txt}</span>`;
 const provChip=(p,label)=>{if(p==null||!isFinite(p))return '';const dir=p>0.05?'up':p<-0.05?'down':'flat';return chip(`${p>0.05?'▲':p<-0.05?'▼':'■'} ${Math.abs(p).toFixed(1)}% ${label}`,dir)};
 const usdChip=(delta,label)=>{if(delta==null||!isFinite(delta))return '';const dir=delta>0.005?'up':delta<-0.005?'down':'flat';return chip(`${delta>0.005?'▲':delta<-0.005?'▼':'■'} ${U(Math.abs(delta))} ${label}`,dir)};
 const mc=(id,label,value,extra,note)=>{const el=$(id);if(el)el.innerHTML=`<h3>${label}</h3><div class="v">${value}</div>${extra||''}<div class="n">${note||''}</div>`};
+const renderSocialSummary=summary=>{
+ const index=$('idx-stat-social'),table=$('soc');
+ if(!Number.isInteger(summary?.accounts)||summary.accounts<0){
+  index.textContent='Account coverage unavailable';
+  table.innerHTML='<tr><td>Account coverage unavailable</td></tr>';
+  return;
+ }
+ const metrics=[['followers','Followers'],['posts','Posts'],['likes','Likes'],['comments','Comments'],['impressions_7d','Impressions (7 days)']];
+ const rows=metrics.map(([key,label])=>{
+  const metric=summary[key],n=metric?.measured;
+  const measured=Number.isInteger(n)&&n>=0&&n<=summary.accounts?n:null;
+  const total=measured>0&&Number.isFinite(metric.total)?NN(metric.total):'—';
+  return {label,total,coverage:NN(measured)+'/'+NN(summary.accounts)};
+ });
+ index.textContent=rows[0].total+' followers · '+rows[0].coverage+' accounts measured';
+ table.innerHTML='<thead><tr><th>Metric</th><th class="r">Total</th><th class="r">Accounts measured</th></tr></thead><tbody>'+
+  rows.map(row=>`<tr><td>${row.label}</td><td class="r">${row.total}</td><td class="r">${row.coverage}</td></tr>`).join('')+'</tbody>';
+};
 const renderPostMetrics=feed=>{
  if(!feed||!Array.isArray(feed.platforms))return '<div class="m">Postiz post metrics have not been collected.</div>';
  const platforms=feed.platforms,coverage=feed.coverage||{},window=feed.query_window||{};
@@ -388,8 +405,7 @@ const loadData=()=>fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{
  const A2=d.app_store_analytics;let instVal=null,instSeries=[],instNote='App Store Connect analytics not collected yet';
  if(A2&&Array.isArray(A2.apps)&&A2.apps.length&&A2.summary&&A2.summary.downloads){const byDate={};A2.apps.forEach(app=>{(app.daily||[]).forEach(r=>{const ft=r.downloads?r.downloads.first_time:null;if(ft!=null)byDate[r.date]=(byDate[r.date]||0)+ft;else if(!(r.date in byDate))byDate[r.date]=null})});instSeries=Object.keys(byDate).sort().map(k=>byDate[k]);instVal=A2.summary.downloads.first_time;instNote=`${esc(A2.period.start_date)} – ${esc(A2.period.end_date)} · App Store Connect · first-time downloads only (auto-update ${NN(A2.summary.downloads.auto_update)} events excluded)`}
  mc('slot-inst','App installs (first-time downloads)',instVal==null?'<span class="m">no data</span>':NN(instVal),spark(instSeries,'#2f5d8a'),instNote);
- const sa=Array.isArray(d.social_accounts)?d.social_accounts:[],sumF=f=>{const vs=sa.map(a=>a[f]).filter(v=>v!=null);return{sum:vs.reduce((a,b)=>a+b,0),n:vs.length}},lk=sumF('likes'),cm=sumF('comments'),fw=sumF('followers');
- mc('slot-social','Social likes, '+sa.length+' accounts',NN(lk.sum),'',`Measured ${lk.n}/${sa.length} accounts · comments ${NN(cm.sum)} (${cm.n} measured) · followers ${NN(fw.sum)} (${fw.n} measured) · per-account detail below`);
+ renderSocialSummary(d.social_summary);
  const R=d.rankings;let rankVal='<span class="m">no data</span>',rankNote='';
  if(R){let bestJp=null,bestKw='';((R.aso&&R.aso.jp)||[]).forEach(r=>{if(typeof r.anicca==='number'&&(bestJp==null||r.anicca<bestJp)){bestJp=r.anicca;bestKw=r.keyword}});rankVal=R.seo?`${R.seo.anicca_in_top}/${R.seo.queries_total}`:'—';rankNote=`SEO queries in top results · ASO JP best ${bestJp==null?'out':'#'+bestJp+(bestKw?' ('+esc(bestKw)+')':'')} · ASO US all out of top 200 · GEO recommended ${R.geo?R.geo.recommended:0}/${R.geo?R.geo.recommended_of:0}, cited ${R.geo?R.geo.cited:0}/${R.geo?R.geo.cited_of:0} · measured ${esc(R.seo?R.seo.measured_at:'')}`}
  mc('slot-rank','Search & AI visibility',rankVal,'',rankNote);
@@ -424,8 +440,6 @@ const loadData=()=>fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{
   content+='<div class="m">Download rows are reported events, not Sales and Trends proceeds. Unique counts stay on source rows because dimension rows are not added into an overall unique total. Missing app-days are not zero; see the reported coverage before comparing totals.</div>';
   $('asc-analytics').innerHTML=content;
  }else{$('asc-analytics').textContent='App Store Connect analytics not collected yet.'}
- const N=v=>v==null?'<span class="m">—</span>':esc(v);
- if(d.social_accounts&&d.social_accounts.length){$('soc').innerHTML='<tr><th>Account</th><th class="r">Followers</th><th class="r">Posts</th><th class="r">Likes</th><th class="r">Comments</th><th>Latest post</th></tr>'+d.social_accounts.map(a=>`<tr><td><b>${esc(a.account)}</b>${a.note?'<div class="m" style="font-size:11px">'+tr(a.note,110)+'</div>':''}</td><td class="r">${N(a.followers)}</td><td class="r">${N(a.posts)}</td><td class="r">${N(a.likes)}</td><td class="r">${N(a.comments)}</td><td>${a.latest_post?`<a href="${esc(a.latest_post)}" target="_blank" rel="noopener">open</a>`:'<span class="m">—</span>'}</td></tr>`).join('')}else{$('card-soc').style.display='none'}
  if(d.self_vs_winner&&d.self_vs_winner.length){$('svw').innerHTML='<tr><th>Matchup</th><th>Self</th><th>Winner</th><th>Gap</th></tr>'+d.self_vs_winner.map(a=>`<tr><td><b>${esc(a.pair)}</b></td><td>${esc(a.self)}</td><td>${esc(a.winner)}</td><td class="m" style="font-size:11.5px">${tr(a.gap,240)}</td></tr>`).join('')}else{$('card-svw').style.display='none'}
  if(d.rankings){const R=d.rankings,P=v=>v==='out'?'<span class="m">out</span>':esc(v);
  const t=(h,rows)=>`<div style="margin-top:10px"><b style="font-size:12.5px">${h}</b></div><table>${rows}</table>`;let h='';
@@ -705,23 +719,10 @@ function dataCharts(d){
   o2.tooltip={trigger:"item",backgroundColor:"#fff",borderColor:"#e3ded4",borderWidth:1,extraCssText:"box-shadow:0 10px 28px rgba(16,24,40,.14);border-radius:10px;padding:10px 12px;",textStyle:{color:INK,fontSize:12},formatter:function(p){return p.name+": "+money(p.value)}};
   mkChart("chart-plat-all",o2);
  }
- /* Followers by social account (snapshot, top 12) */
- var soc=(d.social_accounts||[]).filter(function(a){return typeof a.followers==="number"&&a.followers>0}).sort(function(a,b){return a.followers-b.followers}).slice(-12);
- if(soc.length){
-  var o3=baseOpt(); o3.grid={left:6,right:16,top:10,bottom:2,containLabel:true};
-  o3.xAxis={type:"value",splitLine:{lineStyle:{color:"#edeae3"}},axisLabel:{color:MUT,fontSize:11}};
-  o3.yAxis={type:"category",data:soc.map(function(a){return a.account}),axisLine:{show:false},axisTick:{show:false},axisLabel:{color:MUT,fontSize:11}};
-  o3.series=[{name:"Followers",type:"bar",data:soc.map(function(a){return a.followers}),itemStyle:{color:BLUE,borderRadius:[0,4,4,0]},barMaxWidth:18}];
-  o3.tooltip={trigger:"item",backgroundColor:"#fff",borderColor:"#e3ded4",borderWidth:1,extraCssText:"box-shadow:0 10px 28px rgba(16,24,40,.14);border-radius:10px;padding:10px 12px;",textStyle:{color:INK,fontSize:12},formatter:function(p){return p.name+": "+num(p.value)+" followers"}};
-  mkChart("chart-soc-fol",o3);
- }
  /* Drill-down index stats */
  function setIdx(id,text){setStat(id,text)}
  var kpi={}; (d.kpis||[]).forEach(function(k){kpi[k.key]=k});
  if(plats.length)setIdx("idx-stat-platforms",plats.length+" platforms \u00b7 "+(money(kpi.revm?kpi.revm.usd:null)||"")+" revenue this month");
- var socAll=d.social_accounts||[];
- if(socAll.length){var f=0,fc=0;socAll.forEach(function(a){if(typeof a.followers==="number"){f+=a.followers;fc++}});
-  setIdx("idx-stat-social",socAll.length+" accounts \u00b7 "+num(f)+" followers ("+fc+" measured)");}
  var rk=d.rankings||((d.summary||{}).rankings_snapshot)||{};
  if(rk.seo||rk.geo)setIdx("idx-stat-rankings","SEO in top "+((rk.seo||{}).anicca_in_top||"\u2014")+"/"+((rk.seo||{}).queries_total||7)+" \u00b7 GEO recommended "+((rk.geo||{}).recommended||0)+"/"+((rk.geo||{}).recommended_of||8));
  var stripe=plats.filter(function(p){return /^Stripe/.test(p.platform||"")})[0];
