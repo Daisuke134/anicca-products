@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {checkGraph, checkScore} from './check-aggregate-exports.mjs';
+import {fileURLToPath} from 'node:url';
+import {checkGraph, checkScore, graphFile} from './check-aggregate-exports.mjs';
+
+const snapshot = () => readFileSync(graphFile(fileURLToPath(new URL('../public/open/ontology-graph.json',import.meta.url))));
 
 test('only validated time and score leave the scorecard', () => {
   const score = {generated_at:'2026-12-21T02:00:00Z', overall:0};
@@ -12,7 +15,7 @@ test('only validated time and score leave the scorecard', () => {
 });
 
 test('public graph preserves counts and excludes individual details', () => {
-  const data = JSON.parse(readFileSync(new URL('../public/open/ontology-graph.json',import.meta.url)));
+  const data = JSON.parse(snapshot());
   checkGraph(data);
   for (const change of [g=>g.nodes[0].name='PRIVATE',g=>g.nodes[0].detail='PRIVATE',
     g=>g.edges[0].to='PRIVATE',g=>g.edges[0].count++,g=>g.platforms[0].id='PRIVATE',
@@ -51,14 +54,14 @@ test('a named graph can only reuse a checked public aggregate with its original 
 });
 
 test('the graph validator rejects future observations on every input path', () => {
-  const data = JSON.parse(readFileSync(new URL('../public/open/ontology-graph.json',import.meta.url)));
+  const data = JSON.parse(snapshot());
   data.updated_at = '2999-01-01 09:00 JST';
   data.updated_at_iso = '2999-01-01T00:00:00Z';
   assert.throws(() => checkGraph(data));
 });
 
 test('platform groups cannot exceed the graph totals', () => {
-  const data = JSON.parse(readFileSync(new URL('../public/open/ontology-graph.json',import.meta.url)));
+  const data = JSON.parse(snapshot());
   const row = data.platforms[0];
   const channels = row.channels;
   row.channels = (data.totals.objects_by_type.Channel ?? 0) + 1;
@@ -75,7 +78,6 @@ test('packaged graph reaches the original export URL only after validation', asy
   const {tmpdir} = await import('node:os');
   const {join} = await import('node:path');
   const {execFileSync} = await import('node:child_process');
-  const {fileURLToPath} = await import('node:url');
   const script = fileURLToPath(new URL('./check-aggregate-exports.mjs', import.meta.url));
   const root = mkdtempSync(join(tmpdir(),'open-graph-'));
   t.after(() => rmSync(root,{recursive:true,force:true}));
@@ -84,7 +86,7 @@ test('packaged graph reaches the original export URL only after validation', asy
   const child = join(url,'aggregate.json');
   const run = flag => execFileSync(process.execPath,[script,dir,flag],{stdio:'pipe'});
   mkdirSync(url,{recursive:true});
-  const data = readFileSync(new URL('../public/open/ontology-graph.json/aggregate.json', import.meta.url));
+  const data = snapshot();
   writeFileSync(child,data);
   run('--stage-graph');
   assert.deepEqual(readFileSync(child),data);
