@@ -94,6 +94,14 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         } else {
             completionHandler([.alert, .sound])
         }
+        // T1212-0945: a foreground presentation is a delivery we can see, so it
+        // enters this person's 7-day template window. Fire-and-forget.
+        let content = notification.request.content
+        Task { @MainActor in
+            NotificationScheduler.shared.recordDeliveredTemplate(
+                NotificationScheduler.shared.templateId(for: content)
+            )
+        }
     }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
@@ -104,8 +112,16 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         Task { @MainActor in
             // PostHog notification_opened: same property keys as the server-side
             // notification_sent (delivery_id, slot, lang …) so sent→opened joins.
+            // T1212-0945 adds the app build ($app_version/$app_build) and the
+            // stable template_id, and records the template in the 7-day window.
             // Fire-and-forget: never blocks the deep link or the completion handler.
-            NotificationOpenedTracker.capture(response)
+            NotificationOpenedTracker.capture(
+                response,
+                appVersion: AppConfig.appVersion,
+                appBuild: AppConfig.appBuild
+            )
+            let scheduler = NotificationScheduler.shared
+            scheduler.recordDeliveredTemplate(scheduler.templateId(for: content))
             QuoteNavigationCoordinator.shared.request(quoteID: quoteID, alertBody: alertBody)
             completionHandler()
         }
