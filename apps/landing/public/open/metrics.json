@@ -101634,7 +101634,7 @@
        },
        {
         "chartable": true,
-        "display_name": "",
+        "display_name": "SleepReset iOS (App Store)",
         "is_total": false,
         "tabulable": true
        }
@@ -101642,10 +101642,10 @@
       "periods": [],
       "summary": {
        "average": {
-        "": {
+        "Total": {
          "ARR": 0.0
         },
-        "Total": {
+        "SleepReset iOS (App Store)": {
          "ARR": 0.0
         }
        }
@@ -108090,7 +108090,7 @@
        },
        {
         "chartable": true,
-        "display_name": "",
+        "display_name": "SleepReset iOS (App Store)",
         "is_total": false,
         "tabulable": true
        }
@@ -108098,10 +108098,10 @@
       "periods": [],
       "summary": {
        "average": {
-        "": {
+        "Total": {
          "MRR": 0.0
         },
-        "Total": {
+        "SleepReset iOS (App Store)": {
          "MRR": 0.0
         }
        }
