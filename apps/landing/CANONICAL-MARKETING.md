@@ -45,7 +45,7 @@ The Japanese /let-go/ guide illustrates how the comparison works with fictional 
 
 Keep the dated first readout apart from the calculator. Unknown player counts and effect sizes stay unknown. Use Gallup's complete 2025 worldwide results as context only, never as a game baseline.
 
-Only official pages with the direct game link add the game_link_click event to the existing GA4 installation. Report by page and session source where available. This counts outbound link clicks, never starts, unique players or benefit. Do not add player IDs, ratings, simulation results or example selections to the event.
+Only official pages with the direct game link add the game_link_click event to the existing GA4 installation. Send the same click independently to the first-party hit function with only the event name and event kind, omitting credentials and referrer. Read events.game_link_click from stats. Missing counts are unknown. Never add these counts to GA4. Report by page and session source where available in GA4. This counts outbound link clicks, never starts, unique players or benefit. Do not add player IDs, ratings, simulation results or example selections to the event.
 
 ## Stream replay and activity
 

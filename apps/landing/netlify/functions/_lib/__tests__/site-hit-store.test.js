@@ -200,3 +200,9 @@ test('recordHit persists via store', async () => {
   assert.equal(pub.total_pageviews, 1);
   assert.match(pub.note, /No cookies/);
 });
+
+test('game clicks count once without a pageview', () => {
+  const state = applyHit(emptyState(), normalizeHit({t:'event',event:'game_link_click'}));
+  assert.equal(state.events.game_link_click, 1);
+  assert.equal(state.total_pageviews, 0);
+});

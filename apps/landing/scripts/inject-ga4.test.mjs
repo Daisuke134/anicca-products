@@ -30,10 +30,12 @@ test("only the direct river link emits a click, without game or example data", (
   assert.ok(!injectGaIntoHtml('<head></head>').includes('game_link_click'));
   let onClick;
   const events = [];
+  const hits = [];
   const document = {addEventListener(type, fn) { if(type==="click") onClick=fn; }};
   runInNewContext(page.match(/<script id="river-click">([\s\S]+?)<\/script>/)[1], {
-    document, gtag: (...args) => events.push(args)
+    document, fetch: async (url, opts) => hits.push([url, JSON.parse(opts.body), opts.credentials, opts.referrerPolicy, opts.keepalive, opts.method]), gtag: (...args) => events.push(args)
   });
   for (const target of [null, {href:"https://example.org/"}, {href}]) onClick({target:{closest:()=>target}});
+  assert.deepEqual(hits, [["/.netlify/functions/hit", {t:"event",event:"game_link_click"}, "omit", "no-referrer", true, "POST"]]);
   assert.deepEqual(events, [["event","game_link_click"]]);
 });
