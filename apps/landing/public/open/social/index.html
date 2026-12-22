@@ -191,7 +191,7 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 .subnav .sep{color:#cfc8bb}
 @media(max-width:900px){.chartrow{grid-template-columns:1fr}.idxgrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.idxgrid{grid-template-columns:1fr}}
-</style><style id="page-css">.tier,#road10k,#cards,#card-monthly,#drill-index,#top-charts,details.howcount{display:none}.grpwrap{display:none}#grp-social{display:block}</style></head><body><div class="w">
+</style><style id="page-css">.tier,#road10k,#cards,#card-monthly,#drill-index,#top-charts,details.howcount{display:none}.grpwrap{display:none}#grp-social{display:block}</style><script src="/open/channel-coverage.js"></script></head><body><div class="w">
 <div class="subnav"><a href="/open/">← Company totals</a><span class="sep">·</span><a href="platforms/">Platforms</a><span class="sep">·</span><a href="capafy/">Capafy</a><span class="sep">·</span><a href="apps/">Apps</a><span class="sep">·</span><b>Social</b><span class="sep">·</span><a href="rankings/">Rankings</a><span class="sep">·</span><a href="payments/">Payments</a><span class="sep">·</span><a href="team/">Team</a></div>
 <h1>Anicca Open Dashboard</h1><div class="sub">An AI-run company. Every number we can measure, in one place. Tier 1 is company totals only; Tier 2 groups each platform and business at its own granularity. Each metric has one canonical value. Company totals are unknown where coverage is incomplete. USD unless labelled. <span id="upd"></span></div>
 <div class="c" id="status"></div>
@@ -233,7 +233,35 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 <div class="c" id="card-anicca-product-analytics" style="margin-top:12px"><h2>Anicca screen funnel <span class="scope ">APP · ANICCA iOS</span></h2><div id="anicca-product-analytics" aria-live="polite">Loading…</div></div>
 </section>
 <section class="grpwrap" id="grp-social">
-<div class="grp">Social &amp; distribution <small>all connected accounts</small></div>
+<div class="grp">Social &amp; distribution <small>measurement coverage</small></div>
+<section class="c" id="channel-panel">
+<style>
+#channel-panel{margin-bottom:16px;padding:20px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#channel-panel .ch-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#channel-panel h2{font:500 clamp(24px,4vw,36px)/1.1 var(--serif);letter-spacing:-.03em;margin:0}
+#channel-panel select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px}
+.ch-row{display:grid;grid-template-columns:minmax(82px,1.3fr) minmax(0,4fr) minmax(42px,1fr) minmax(43px,1fr);gap:8px;align-items:center;padding:9px 0;font-size:clamp(12px,2vw,15px);text-align:right}
+.ch-row span:first-child{text-align:left}
+.ch-row.ch-head{font-size:11px;color:var(--ink2);border-bottom:1px solid var(--line)}
+.ch-track{background:var(--line2);border-radius:3px;height:10px;overflow:hidden}
+.ch-track i{width:0;display:block;background:#177860;height:100%}
+.ch-unknown{background:repeating-linear-gradient(120deg,var(--line),var(--line) 2px,transparent 2px,transparent 5px)}
+#channel-panel p{font-size:13px;line-height:1.55;color:var(--ink2);margin:12px 0}
+#channel-panel .ch-audit{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+#channel-panel summary{cursor:pointer;font-weight:600}
+</style>
+<div class="ch-top"><h2>What can we measure?</h2><label>Metric <select id="channel-key"><option value="views">Views</option><option value="likes">Likes</option><option value="replies">Replies</option><option value="reposts">Reposts</option></select></label></div>
+<p>Bars show the share of sampled posts with a reading. Totals include measured posts only. A dash means unavailable. Zero means a measured count of zero.</p>
+<div class="ch-row ch-head"><span>Channel</span><span>Coverage</span><span>Read</span><span>Sum</span></div>
+<div id="channel-chart" aria-live="polite">Waiting for Postiz data…</div>
+<p>Postiz sample · <span id="channel-time">—</span> · <a href="/open/metrics.json">Source</a></p>
+<div class="ch-audit"><b id="audit-value">—</b> pathways fully connected · <span id="audit-date">—</span> · <a href="/open/ontology-graph.json">Audit</a></div>
+<p>Each pathway needs a prediction, a decision, delivery evidence and a measured outcome. A channel may have several pathways.</p>
+<details open><summary>Beyond the Postiz sample</summary>
+<p><b>Bluesky</b> · <span id="sky-value">—</span>. This measures the public feed. Anicca’s reach is unknown here.</p>
+<p><b>Comedy</b> · <span id="comedy-value">—</span>.</p>
+<p><b>Twitch, Let Go, iOS and live events</b> · This dashboard has no comparable evidence yet of reduced distress or a greater ability to let go. Views and votes cannot establish that effect.</p>
+</details></section>
 <div class="c" id="card-soc"><h2>Social totals <span class="scope">ACCOUNT COVERAGE</span></h2><table id="soc"></table></div>
 <div class="c" id="card-post-metrics"><h2>Social post metrics <span class="scope ">SOCIAL · ALL</span></h2><div id="post-metrics">Loading…</div></div>
 <div class="c" id="card-svw" style="margin-top:12px"><h2>Self vs winner <span class="scope ">SOCIAL · BENCHMARK</span></h2><table id="svw"></table></div>
@@ -485,6 +513,7 @@ const loadPortfolio=()=>fetch('metrics.json?v='+Date.now()).then(r=>{if(!r.ok)th
  $('portfolio-businesses').innerHTML=businesses.length?businesses.map(b=>`<article class="portfolio-item"><h3>${esc(b.name||'Unnamed business')}</h3><div class="m">Status as of snapshot: ${show(b.status)}</div><div>Revenue MTD ${U(b.revenue_mtd)} · MRR ${U(b.mrr)}</div><div class="m">${show(b.metric)}: ${show(b.metric_value)}</div><div class="m">Next: ${show(b.next)}</div></article>`).join(''):'<div class="m">No business rows in this snapshot.</div>';
  $('portfolio-gaps').innerHTML=gaps.length?gaps.map(g=>`<li><b>${esc(g.item||'Unspecified gap')}</b><div class="m">${show(g.why)}</div></li>`).join(''):'<li class="m">No metric gaps listed in this snapshot.</li>';
  $('post-metrics').innerHTML=renderPostMetrics(d.post_metrics);
+ if(typeof drawChannels==='function') drawChannels(d.post_metrics);
  $('stripe-metrics').innerHTML=renderStripeMetrics(d.stripe_metrics);
  const rc=d.revenuecat_charts;
  if(!rc||!Array.isArray(rc.projects)){$('revenuecat-charts').innerHTML='<div class="m">RevenueCat chart source has not been collected.</div>';return}
@@ -528,7 +557,7 @@ const loadPortfolio=()=>fetch('metrics.json?v='+Date.now()).then(r=>{if(!r.ok)th
   return `<section class="rc-project"><h3>${esc(project.name||'Unnamed project')}</h3>${content}<div class="rc-summary">${cards}</div>${failed}<details class="rc-details"><summary>Daily RevenueCat charts (${Object.keys(charts).length})</summary>${details}</details></section>`;
  }).join('');
  $('revenuecat-charts').innerHTML=`<div class="m">${esc(rc.source||'RevenueCat Charts API')} · last checked ${esc(rc.observed_at||'unknown')} · <a href="${esc(rc.source_docs||'https://www.revenuecat.com/docs/api-v2/charts-and-metrics')}" target="_blank" rel="noopener">source definition</a></div>${projects||'<div class="m">No project rows reported.</div>'}`;
-}).catch(()=>{$('silent-failures').innerHTML='<p class="status-red">Portfolio metrics unavailable; failures and TODO state are unknown.</p>';$('portfolio-snapshot').textContent='Portfolio snapshot unavailable';$('portfolio-summary').innerHTML='';$('portfolio-businesses').textContent='';$('portfolio-gaps').innerHTML='';});
+}).catch(()=>{if(typeof drawChannels==='function') drawChannels(null);$('silent-failures').innerHTML='<p class="status-red">Portfolio metrics unavailable; failures and TODO state are unknown.</p>';$('portfolio-snapshot').textContent='Portfolio snapshot unavailable';$('portfolio-summary').innerHTML='';$('portfolio-businesses').textContent='';$('portfolio-gaps').innerHTML='';});
 loadPortfolio();
 if(typeof setInterval==='function')setInterval(loadPortfolio,REFRESH_MS);
 

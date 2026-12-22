@@ -200,7 +200,7 @@ a.idx .go{color:var(--accent-deep);font-size:12.5px;font-weight:600;margin-top:3
 .ofl{color:var(--mut);font-size:12px}.ofv{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
 .ofn{font-size:11px;color:var(--faint);line-height:1.45;padding-bottom:3px}
 @media(max-width:600px){:is(#card-rankings,#card-transparency,#card-ontology,#card-token-survival,#card-twin-loop) h2 .scope{display:block;float:none;margin:3px 0 0;white-space:normal;overflow-wrap:anywhere}}
-</style><link rel="stylesheet" href="/open/world.css"><link rel="stylesheet" href="/open/signals.css"></head><body><div class="w">
+</style><link rel="stylesheet" href="/open/world.css"><link rel="stylesheet" href="/open/signals.css"><script src="/open/channel-coverage.js"></script></head><body><div class="w">
 <h1>Anicca Open Dashboard</h1>
 <section id="team-progress" class="c" lang="en" aria-labelledby="team-progress-title" style="margin:12px 0 20px;padding:15px 0 9px;overflow-wrap:anywhere">
   <h2 id="team-progress-title">Team work and decisions <span class="scope">TEAM PROGRESS</span></h2>
@@ -363,7 +363,7 @@ function openCardObservation(stamp){
     var flow='<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">'
       +flowBox('① Distress signals (dukkha)',(js.signals_per_min!=null?js.signals_per_min+'/min':'Not measured'),'Bluesky Jetstream observations<br>Weighted rate '+(js.dukkha_per_min!=null?js.dukkha_per_min+'/min':'—')+' · crisis '+(js.crisis_flagged!=null?js.crisis_flagged:'—'),'#ef4444')+arrow
       +flowBox('② Simulation','270 twins','Preregistration for the unified twin population<br>MiroFish: three backtests only (November 14, 2026)<br>OASIS: not deployed (adapter wired)','#818cf8')+arrow
-      +flowBox('③ Intervention',(iv.replies_sent!=null?iv.replies_sent+' replies':'—'),'Actual replies (silence gate on)<br>Fully connected surfaces '+t.fully_connected_surfaces+'/30 (0%)','#f59e0b')+arrow
+      +flowBox('③ Intervention',(iv.replies_sent!=null?iv.replies_sent+' replies':'—'),'Actual replies (silence gate on)<br>Fully connected surfaces '+auditRatio(t),'#f59e0b')+arrow
       +flowBox('④ Response','176 / 259','measured / total responses<br>disconnected 83','#22c55e')+arrow
       +flowBox('⑤ Measured difference → learning','0 calibration pairs','Resolved pairs for calibration<br>Largest remaining gap','#38bdf8')
       +'</div>';
@@ -381,7 +381,7 @@ function openCardObservation(stamp){
       +kpi(t.objects,'Objects','#38bdf8')+kpi(t.links,'Links','#a78bfa')
       +kpi(fr.fresh+'<span style="font-size:13px"> / '+totalObs+'</span>','Fresh observations','#22c55e')
       +kpi(fr.disconnected,'disconnected','#ef4444')
-      +kpi(t.fully_connected_surfaces+'<span style="font-size:13px"> / 30</span>','Fully connected surfaces (0%)','#f59e0b')
+      +kpi(auditRatio(t),'Fully connected surfaces','#f59e0b')
       +kpi(stale?'STOPPED':'RUNNING','Updated '+esc(d.updated_at),stale?'#ef4444':'#22c55e')
       +'</div>'+flow+bar+btns
       +'<div style="font-size:11px;opacity:.85;margin:4px 0">'+legend+' · Hover over a node for details. Larger dots are hubs (Stimulus ×276 / Response ×259 / MetricObservation ×240 / Blocker ×60).</div>'
