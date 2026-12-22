@@ -10,9 +10,13 @@
 #   a support tool, not a medical treatment.
 #   Download: https://apps.apple.com/app/id6755129214
 #   Pricing: Free to download, with optional in-app purchases.
-#   The U.S. App Store lists Annual Premium at $59.99 and Lifetime at
-#   $149.99 (checked December 19, 2026). Check the Apple purchase screen
-#   for current plans, prices and eligibility.
+#   U.S. App Store: weekly $6.99 or $7.99 (separate products), monthly $14.99,
+#   annual $59.99, or one-time lifetime $149.99.
+#   Japan App Store: weekly ¥1,300, monthly ¥1,500, annual ¥6,000,
+#   or one-time lifetime ¥15,000.
+#   These are App Store prices for new purchases, checked December 21, 2026.
+#   No introductory free trial is currently configured. Check the Apple purchase
+#   screen for the plans and prices offered to you before confirming.
 #   Other products: Honne (iPhone, reads the feeling behind a text message and
 #   drafts a reply), Thankful (iPhone, a simple gratitude app), Daily Dhamma
 #   (iPhone, Dhammapada verses and mindfulness reminders), Sleep Reset
