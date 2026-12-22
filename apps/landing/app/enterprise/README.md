@@ -8,6 +8,6 @@ For a paid comparison of two models against a baseline, link to the existing Man
 
 ## Paid services in the product catalog
 
-The [Japanese homepage](https://aniccaai.com/ja) links to the English [catalog](https://aniccaai.com/products/). In `public/products/index.html`, separate paid services from the nine products. Link the simulation and optional consent-based test to [/enterprise#simulation-diagnostic](/enterprise#simulation-diagnostic). Label the [Japanese ManagerBench comparison](/managerbench/ja#compare) in Japanese. Keep quote forms and pricing on the destination pages.
+The [Japanese homepage](https://aniccaai.com/ja) links to the English [catalog](https://aniccaai.com/products/). In `public/products/index.html`, separate paid services from the nine products. Link the simulation and optional consent-based test to [/enterprise#simulation-diagnostic](https://aniccaai.com/enterprise#simulation-diagnostic). Label the [Japanese ManagerBench comparison](https://aniccaai.com/managerbench/ja#compare) in Japanese. Keep quote forms and pricing on the destination pages.
 
 [Braintrust pricing](https://www.braintrust.dev/pricing) separates free AI evaluation tools from custom enterprise pricing with a contact link. No public quote conversion figure was available for this layout. Trial two catalog links only. Monitor existing inquiry counts by service, without attributing inquiries to the catalog or treating them as sales.

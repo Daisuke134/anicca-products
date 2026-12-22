@@ -12,3 +12,12 @@ test('products page lists AI Monk Database as a free public tool',()=>{
  assert.match(card,/<p class="price">Free<\/p>/);
  assert.match(card,/href="\/ai-monk-database"/);
 });
+
+test('paid services lead to scoped quotes separately from free software',()=>{
+ const services=page.match(/<h2>Paid services for teams<\/h2>([\s\S]*?)<h2>/)?.[1];
+ assert.ok(services,'dedicated paid services section');
+ assert.match(services,/optional live test.*consent/i);
+ assert.match(services,/href="\/enterprise#simulation-diagnostic">[^<]*quote/i);
+ assert.match(services,/href="\/managerbench\/ja#compare">[^<]*見積もり/);
+ assert.doesNotMatch(services,/mailto:|\bfree\b/i);
+});
