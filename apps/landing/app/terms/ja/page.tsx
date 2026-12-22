@@ -49,12 +49,19 @@ export default function TermsJA() {
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">2. サービス概要</h2>
       <p className="mt-3 text-muted-foreground">
-        本サービスは、通知およびアプリ内コンテンツを通じて行動変容を支援するものです。医療・心理・法律その他の専門的助言を提供するものではありません。
+        アニッチャは通知、アプリ内コンテンツ、AIとの会話を通じて日々の目標を支援します。回答や目標をもとに、あなたに合わせて返信することがあります。
+        AIの返信には誤りや不足があり得ます。本サービスは医療機器や緊急時の相談窓口ではなく、医療・心理・法律その他の専門的助言を提供するものではありません。
+      </p>
+      <p className="mt-3 text-muted-foreground">
+        AIチャットには、メッセージや会話の背景情報を当方のサーバー経由でAIモデルの提供元に送ることへの同意が必要です。
+        音声送信に同意しなくてもテキストチャットを使えます。研究への参加は任意です。
+        送信する情報、同意の取り消し、削除の請求については<a className="underline" href="/privacy/ja">プライバシーポリシー</a>をご覧ください。
       </p>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">3. アカウント</h2>
       <p className="mt-3 text-muted-foreground">
-        本サービスはサインインなしでも利用できます。Sign in with Apple を利用する場合、端末およびアカウントの管理はユーザーの責任で行うものとします。
+        テキストチャットはサインインなしでも使えます。音声通話が利用できる場合、通話にはAppleでのサインイン、OpenAIへの音声送信に対する別の同意、マイクの使用許可が必要です。
+        サインインする場合は、ご自身で端末とアカウントを安全に管理してください。
       </p>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">4. 課金（iOS）</h2>
@@ -103,7 +110,7 @@ export default function TermsJA() {
         <a href="/about/ja" className="underline">Aniccaについて →</a>
       </p>
 
-      <p className="mt-12 text-right text-sm text-muted-foreground">最終更新日: 2026年1月26日</p>
+      <p className="mt-12 text-right text-sm text-muted-foreground">最終更新日: <time dateTime="2026-12-23">2026年12月23日</time></p>
     </main>
   );
 }
