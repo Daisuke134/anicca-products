@@ -21,7 +21,11 @@ export function detectBlogLang(rawLang: unknown, title: string): string {
   return /[\u3040-\u30ff\u4e00-\u9fff]/.test(title) ? "ja" : "en";
 }
 
-
+export function blogReadingLength(lang: string, post: { word_count?: number; character_count?: number }): string | null {
+  const count = lang === "ja" ? (post.character_count ?? post.word_count) : post.word_count;
+  if (count == null || !Number.isSafeInteger(count) || count < 0) return null;
+  return `${count.toLocaleString()} ${lang === "ja" ? "文字" : "words"}`;
+}
 
 function dateFromRunId(runId: string): string {
   const day = runId.slice(0, 8);
