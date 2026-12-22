@@ -17,3 +17,9 @@ test('the historical snapshot is distinct from the example and global estimates'
  assert.match(page,/id="observed"[\s\S]*?未計測[\s\S]*?算出不可[\s\S]*?id="compare"/)
  assert.match(page,/gallup.com\/analytics\/349280/)
 })
+test('the guide separates the optional pond reflection from adult evaluation',()=>{
+ const page=readFileSync(new URL('../public/let-go/index.html',import.meta.url),'utf8')
+ assert.match(page,/日本語・英語/)
+ assert.match(page,/次の章へ · 月の池 →[\s\S]*?6面[\s\S]*?送信も保存もしません/)
+ assert.match(page,/振り返り[\s\S]*?別の評価に参加する（英語）[\s\S]*?18歳以上/)
+})

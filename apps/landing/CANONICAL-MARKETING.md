@@ -60,3 +60,7 @@ The three email links, visible addresses and purchase FAQ on `/data` use the sam
 ## Blog article length
 
 The shared `/blog/[slug]` page shows a reading length only when the article supplies a valid count. Keep the existing Japanese character-count preference and word-count fallback, and use the word count for other languages. If the count is missing or invalid, omit both the length and its separator. Preserve the article, date, project and citations.
+
+## Let Go
+
+The static guide at `public/let-go/index.html` follows the [game specification](https://github.com/Daisuke134/anicca-ops/blob/main/games/let-go/README.md). Show the Japanese and English entry labels, distinguish the optional English evaluation from the unsaved pond reflection, and keep the observed snapshot separate from the fictional example.
