@@ -9,6 +9,13 @@ import { upsertRefreshToken } from '../../services/auth/refreshStore.js';
 const router = express.Router();
 const logger = baseLogger.withContext('AppleAuth');
 
+// Database errors can embed account values in the message, detail and stack.
+function failureCategory(error) {
+  if (error?.code === '23505') return 'unique_violation';
+  if (error?.code === '23502') return 'not_null_violation';
+  return 'other';
+}
+
 const appleAuthSchema = z.object({
   identity_token: z.string(),
   nonce: z.string(),
@@ -76,7 +83,7 @@ router.post('/', async (req, res) => {
         userAgent: req.get('user-agent') || null
       });
     } catch (e) {
-      logger.error('Failed to persist refresh token', e);
+      logger.error('Failed to persist refresh token', failureCategory(e));
       return res.status(500).json({ error: 'failed_to_issue_token' });
     }
 
@@ -91,7 +98,7 @@ router.post('/', async (req, res) => {
       refreshToken: rt
     });
   } catch (error) {
-    logger.error('Apple auth error', error);
+    logger.error('Apple auth error', failureCategory(error));
     return res.status(500).json({ error: 'internal_error' });
   }
 });
