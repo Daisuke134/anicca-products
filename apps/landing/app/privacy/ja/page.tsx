@@ -60,6 +60,8 @@ export default function PrivacyJA() {
         <li>アプリの利用状況（例：オンボーディング進捗、ペイウォール表示、通知の反応などのイベント）</li>
         <li>サブスクリプション状態（App Store / RevenueCat により管理される情報）</li>
         <li>サポート対応（問い合わせメール等）</li>
+        <li>オンボーディングとチャットで入力するツインデータ（睡眠、朝のつらさ、圧倒される頻度、頼れる人、ルーティン、5問の性格回答、目標の文章）。仮名のアカウントに紐づけて保存し、返事のパーソナライズにのみ利用します。</li>
+        <li>アニッチャへのチャットメッセージ、返答に必要な直近の会話、および返信。メッセージは当方のサーバーを経由し、返信を生成するために第三者の大規模言語モデル事業者へ送信されます。</li>
       </ul>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">4. 主な取得方法</h2>
@@ -90,11 +92,15 @@ export default function PrivacyJA() {
         <li>Mixpanel（プロダクト分析）</li>
         <li>Singular（モバイル計測/アトリビューション）</li>
         <li>Railway等（APIホスティング、運用ログ）</li>
+        <li>大規模言語モデル事業者（AIチャット）：チャット利用時、メッセージ・直近の会話・ツインデータが当方のサーバーを経由して第三者のAIモデル事業者に送信され、返信が生成されます。名前・年齢・性別は送信しません（第8項参照）。</li>
       </ul>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">8. 取得しない情報</h2>
       <p className="mt-3 text-muted-foreground">
         本サービスは、HealthKitデータ、モーション/アクティビティデータ、スクリーンタイムデータにはアクセスしません。
+      </p>
+      <p className="mt-3 text-muted-foreground">
+        名前・年齢・性別：オンボーディングで入力した場合も端末の中だけに保存され、当方のサーバーやAIモデル事業者には送信しません。アプリを削除すると消去されます。
       </p>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">9. 保存期間と削除</h2>
@@ -141,7 +147,7 @@ export default function PrivacyJA() {
         <a href="/about/ja" className="underline">Aniccaについて →</a>
       </p>
 
-      <p className="mt-12 text-right text-sm text-muted-foreground">最終更新日: 2026年10月9日</p>
+      <p className="mt-12 text-right text-sm text-muted-foreground">最終更新日: 2026年12月6日</p>
     </main>
   );
 }
