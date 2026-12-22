@@ -99,15 +99,27 @@ jobs:
           for attempt in 1 2 3; do
             echo "Checking latest main ($attempt/3)"
             git fetch --depth=1 origin main
-            git switch --detach FETCH_HEAD
+            base=$(git rev-parse FETCH_HEAD)
+            git switch --detach "$base"
             python3 ../ops/team/scripts/open/stage_open_feeds.py ../metrics.json "$public"
             git add -- "${files[@]}"
             git diff --cached --quiet -- "${files[@]}" && { echo "no change"; exit 0; }
             git commit --only -m "open: refresh verified public observations" -- "${files[@]}"
-            if git push origin HEAD:main; then
-              echo "changed=true" >> "$GITHUB_OUTPUT"
-              exit 0
+            pending=$(git rev-parse HEAD)
+            if ! git push origin HEAD:main; then
+              git fetch --depth=1 origin main
+              remote=$(git rev-parse FETCH_HEAD)
+              if [[ "$remote" == "$base" ]]; then
+                echo "Push failed and main did not advance" >&2
+                exit 1
+              fi
+              if [[ "$remote" != "$pending" ]]; then
+                echo "Concurrent main update; rechecking observations"
+                continue
+              fi
             fi
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
           done
           echo "Open publication failed after 3 attempts" >&2
           exit 1
