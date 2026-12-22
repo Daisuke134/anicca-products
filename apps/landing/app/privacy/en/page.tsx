@@ -84,7 +84,7 @@ export default function PrivacyEN() {
       <h2 className="mt-10 text-xl font-semibold text-foreground">5. Purpose of Use</h2>
       <ul className="mt-3 list-disc pl-6 text-foreground space-y-2">
         <li>Provide and improve the Service</li>
-        <li>Use your messages and, where available, relevant profile information to tailor replies. Live calls and optional research have separate controls, described below.</li>
+        <li>Features that use your profile can tailor replies to your answers and goals. Live calls and optional research have separate controls, described below.</li>
         <li>Deliver notifications you opt into and measure engagement to improve them</li>
         <li>Manage subscriptions and entitlement status</li>
         <li>Analytics, debugging, and security measures</li>
@@ -102,18 +102,18 @@ export default function PrivacyEN() {
         <li>Mixpanel (product analytics)</li>
         <li>Singular (mobile measurement/attribution)</li>
         <li>Railway / hosting providers (API hosting and operational logs)</li>
-        <li>AI providers. When you agree to AI chat, our server may forward your message, recent conversation and relevant profile information to an AI provider to generate a reply. We exclude the name, age and gender fields from your setup profile when sending chat requests. Anything you type in a message can be sent as part of that message.</li>
+        <li>AI providers. With your consent, the app sends your message, language and recent conversation to our server for text chat. Our server may pass them to an AI provider to generate a reply. Your profile syncs separately. Features that use your profile may also send relevant details to the provider. We exclude the name, age and gender fields from your setup profile when sending chat requests. Anything you type in a message can be sent as part of that message.</li>
       </ul>
 
       <h3 className="mt-6 text-lg font-semibold text-foreground">Live voice calls, where available</h3>
       <p className="mt-3 text-muted-foreground">
-        Calls require Sign in with Apple, your consent to send audio and microphone access on your iPhone.
+        In addition to consent for AI chat, calls require Sign in with Apple, separate consent to send audio and microphone access on your iPhone.
         During a call, your microphone audio streams to OpenAI to generate replies. The camera stays off.
         Ask anyone nearby for permission if the microphone might pick up their voice.
       </p>
       <p className="mt-3 text-muted-foreground">
         Ending a call leaves consent in place. While consent and microphone access are valid, tapping the phone icon may start another call without a prompt.
-        Choose “Withdraw live-audio consent” on the call screen to stop the call and require fresh consent next time.
+        Choosing “Withdraw live-audio consent” on the call screen stops the call on this device immediately. The app needs a connection to update your account. Once updated, your next call requires fresh consent.
         You can also change microphone access in iPhone Settings.
       </p>
 
@@ -129,7 +129,7 @@ export default function PrivacyEN() {
         also contributes to the hash. Research records exclude your name and the text of your messages and goals.
       </p>
       <p className="mt-3 text-muted-foreground">
-        Turn research off in the app menu to stop new research records on this device. The app discards pending reports and queues requests
+        Turning research off in the app menu stops new research records on this device for the current account or guest only. It leaves other accounts on this device unchanged. The app discards pending reports for that account or guest and queues requests
         to stop research use of past records for IDs still on this device. Sending a request requires a connection and the same account or guest identity.
         You may be unable to rejoin. Withdrawing consent does not automatically delete past records. To request deletion, see section 11.
       </p>

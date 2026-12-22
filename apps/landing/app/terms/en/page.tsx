@@ -58,7 +58,7 @@ export default function TermsEN() {
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">2. Service Overview</h2>
       <p className="mt-3 text-muted-foreground">
-        Anicca supports everyday goals with notifications, in-app content and AI conversations. Your answers and goals can help personalize replies.
+        Anicca supports everyday goals with notifications, in-app content and AI conversations. Features that use your profile can tailor replies to your answers and goals.
         AI replies can be wrong or incomplete. The Service is not a medical device or an emergency service and does not provide medical,
         psychological, legal or other professional advice.
       </p>
@@ -70,8 +70,7 @@ export default function TermsEN() {
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">3. Accounts</h2>
       <p className="mt-3 text-muted-foreground">
-        You can use text chat without signing in. Where live voice calls are available, they require Sign in with Apple,
-        separate consent to send audio to OpenAI and permission to use your microphone. If you sign in, you are responsible for keeping your device and account secure.
+        You can use text chat without signing in. In addition to consent for AI chat, you need Sign in with Apple, separate consent to send audio to OpenAI and microphone access for live calls where available. If you sign in, you are responsible for keeping your device and account secure.
       </p>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">4. Subscriptions and Billing (iOS)</h2>

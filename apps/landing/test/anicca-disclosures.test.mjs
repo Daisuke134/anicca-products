@@ -19,6 +19,11 @@ for (const lang of ['en', 'ja']) {
       : /some versions.{0,100}goal.{0,60}hash/i.test(copy));
     assert.ok(ja ? copy.includes('自動的には削除されません') : copy.includes('does not automatically delete'));
     assert.doesNotMatch(copy, /選択肢だけ|完全に匿名|only choice IDs|fully anonymous/i);
+    for (const phrase of ja
+      ? ['メッセージ、言語、直近の会話', 'プロフィールは別途同期', '同じ端末の別のアカウント', 'この端末での通話がすぐに止まります', 'アカウントへの反映には通信が必要']
+      : ['message, language and recent conversation', 'profile syncs separately', 'other accounts on this device', 'stops the call on this device', 'connection to update your account']) {
+      assert.ok(copy.includes(phrase), phrase);
+    }
   });
 
   test(`${lang} terms explain guest chat and call requirements and link to the matching policy`, () => {
@@ -26,6 +31,8 @@ for (const lang of ['en', 'ja']) {
     for (const phrase of ja ? ['サインインなし', 'Apple', 'マイク', '研究', '緊急'] :
       ['without signing in', 'Apple', 'microphone', 'research', 'emergency']) assert.ok(terms.includes(phrase), phrase);
     for (const source of [privacy, terms]) {
+      assert.ok(source.includes(ja ? 'AIチャットへの同意に加え' : 'In addition to consent for AI chat'));
+      assert.ok(source.includes(ja ? 'プロフィールを利用する機能では' : 'Features that use your profile'));
       assert.ok(source.includes('export const metadata'));
       const date = source.match(/<time dateTime="([\d-]+)">/)?.[1];
       assert.ok(date);

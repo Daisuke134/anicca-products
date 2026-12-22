@@ -49,7 +49,7 @@ export default function TermsJA() {
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">2. サービス概要</h2>
       <p className="mt-3 text-muted-foreground">
-        アニッチャは通知、アプリ内コンテンツ、AIとの会話を通じて日々の目標を支援します。回答や目標をもとに、あなたに合わせて返信することがあります。
+        アニッチャは通知、アプリ内コンテンツ、AIとの会話を通じて日々の目標を支援します。プロフィールを利用する機能では、回答や目標に合わせて返信することがあります。
         AIの返信には誤りや不足があり得ます。本サービスは医療機器や緊急時の相談窓口ではなく、医療・心理・法律その他の専門的助言を提供するものではありません。
       </p>
       <p className="mt-3 text-muted-foreground">
@@ -60,7 +60,7 @@ export default function TermsJA() {
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">3. アカウント</h2>
       <p className="mt-3 text-muted-foreground">
-        テキストチャットはサインインなしでも使えます。音声通話が利用できる場合、通話にはAppleでのサインイン、OpenAIへの音声送信に対する別の同意、マイクの使用許可が必要です。
+        テキストチャットはサインインなしでも使えます。音声通話が利用できる場合、通話にはAIチャットへの同意に加え、Appleでのサインイン、音声をOpenAIに送ることへの同意、マイクの使用許可が必要です。
         サインインする場合は、ご自身で端末とアカウントを安全に管理してください。
       </p>
 
