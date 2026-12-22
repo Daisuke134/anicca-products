@@ -1,6 +1,8 @@
 # BOARD-PUB
 
-→ Daisuke134/anicca-ops team/OPEN-PAGE-V2.md「公開チーム集計」
+→ Daisuke134/anicca-ops team/OPEN-PAGE-V2.md「公開チーム集計」「公開済みの項目別更新」
+
+既存の `open-metrics.yml` は main の前回公開値に対して検証済みの提供元別集計と新しい工程集計だけを反映する。会計時刻を保持し、元のボード・個別記録を公開しない。変更がある場合の配信は既存の `netlify-deploy.yml` に限定する。
 
 Only the generation time and numeric overall score are public in company-score.json.
 
