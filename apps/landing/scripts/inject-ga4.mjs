@@ -32,7 +32,13 @@ export function injectGaIntoHtml(html) {
   const game = 'https://anicca-let-go.successfulaloes64.chatgpt.site/';
   if (html.includes('href="' + game + '"') && !html.includes('id="river-click"')) {
     const listener = `<script id="river-click">document.addEventListener("click",function(e){
-      if(e.target.closest("a")?.href==="${game}" && typeof gtag==="function") gtag("event","game_link_click");
+      if(e.target.closest("a")?.href!=="${game}") return;
+      const event="game_link_click";
+      if(typeof fetch==="function") fetch("/.netlify/functions/hit",{
+        method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,
+        body:JSON.stringify({t:"event",event})
+      }).catch(()=>{});
+      if(typeof gtag==="function") gtag("event",event);
     });</script>`;
     html = html.replace(/<\/body>/i, listener + '</body>');
   }

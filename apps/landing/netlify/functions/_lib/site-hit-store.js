@@ -18,6 +18,7 @@ const ALLOWED_EVENTS = new Set([
   'result_view',
   'checkout_click',
   'checkout_success',
+  'game_link_click',
   'app_store_click',
   'line_sticker_click',
 ]);
