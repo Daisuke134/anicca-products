@@ -93,3 +93,22 @@ test("AEO pages state the current product truth: no Manager model serves the pro
     assert.ok(!/cures? (anxiety|depression|adhd|ocd)/i.test(text), `${p.slug} medical cure claim`);
   }
 });
+
+test("Anicca comparison tables and FAQs defer purchase terms to Apple", async () => {
+  const { ANICCA_FACTS, ALTERNATIVE_PAGES, USE_PAGES, MODEL_PAGES } = await import(compiled(new URL("../lib/aeo/index.ts", import.meta.url)));
+  const { price } = ANICCA_FACTS;
+  assert.match(price, /free to download/i);
+  assert.match(price, /optional in-app purchases/i);
+  assert.match(price, /Apple purchase screen.*before/i);
+  assert.doesNotMatch(price, /\$\d|monthly is not offered|free trial/i);
+  for (const page of [...USE_PAGES, ...MODEL_PAGES]) {
+    for (const { a } of page.faq) {
+      if (/free to download/i.test(a)) assert.equal(a, price, page.slug);
+    }
+  }
+  for (const page of ALTERNATIVE_PAGES) {
+    const faq = page.faq.find(({ q }) => /Anicca (?:free|cost)/i.test(q));
+    assert.ok(faq?.a.startsWith(price), page.slug);
+    assert.doesNotMatch(faq.a, /\$\d|monthly is not offered|free trial/i, page.slug);
+  }
+});

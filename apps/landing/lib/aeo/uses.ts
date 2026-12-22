@@ -63,7 +63,7 @@ export const USE_PAGES: UsePage[] = [
       },
       {
         q: "Is Anicca free?",
-        a: `Anicca is free to download. ${ANICCA_FACTS.price}`,
+        a: ANICCA_FACTS.price,
       },
     ],
     relatedUses: ["phone-addiction-interrupt", "overthinking-at-night", "anxiety-spiral-interrupt"],
@@ -108,7 +108,7 @@ export const USE_PAGES: UsePage[] = [
       },
       {
         q: "Is Anicca free?",
-        a: `Anicca is free to download. ${ANICCA_FACTS.price}`,
+        a: ANICCA_FACTS.price,
       },
     ],
     relatedUses: ["rumination-interrupt", "anxiety-spiral-interrupt", "stop-doomscrolling"],
@@ -198,7 +198,7 @@ export const USE_PAGES: UsePage[] = [
       },
       {
         q: "Is Anicca free?",
-        a: `Anicca is free to download. ${ANICCA_FACTS.price}`,
+        a: ANICCA_FACTS.price,
       },
     ],
     relatedUses: ["stop-doomscrolling", "adhd-focus-nudge", "procrastination-nudge"],
@@ -240,7 +240,7 @@ export const USE_PAGES: UsePage[] = [
       },
       {
         q: "Is Anicca free?",
-        a: `Anicca is free to download. ${ANICCA_FACTS.price}`,
+        a: ANICCA_FACTS.price,
       },
     ],
     relatedUses: ["procrastination-nudge", "adhd-focus-nudge", "morning-anxiety"],
@@ -285,7 +285,7 @@ export const USE_PAGES: UsePage[] = [
       },
       {
         q: "Is Anicca free?",
-        a: `Anicca is free to download. ${ANICCA_FACTS.price}`,
+        a: ANICCA_FACTS.price,
       },
     ],
     relatedUses: ["procrastination-nudge", "phone-addiction-interrupt", "stress-at-work-reset"],
@@ -372,7 +372,7 @@ export const USE_PAGES: UsePage[] = [
       },
       {
         q: "Is Anicca free?",
-        a: `Anicca is free to download. ${ANICCA_FACTS.price}`,
+        a: ANICCA_FACTS.price,
       },
     ],
     relatedUses: ["adhd-focus-nudge", "phone-addiction-interrupt", "stress-at-work-reset"],
@@ -462,7 +462,7 @@ export const USE_PAGES: UsePage[] = [
       },
       {
         q: "Is Anicca free?",
-        a: `Anicca is free to download. ${ANICCA_FACTS.price}`,
+        a: ANICCA_FACTS.price,
       },
     ],
     relatedUses: ["rumination-interrupt", "stress-at-work-reset", "anxiety-spiral-interrupt"],
@@ -507,7 +507,7 @@ export const USE_PAGES: UsePage[] = [
       },
       {
         q: "Is Anicca free?",
-        a: `Anicca is free to download. ${ANICCA_FACTS.price}`,
+        a: ANICCA_FACTS.price,
       },
     ],
     relatedUses: ["anxiety-spiral-interrupt", "self-criticism-interrupt", "morning-anxiety"],
