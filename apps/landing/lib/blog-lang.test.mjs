@@ -28,3 +28,15 @@ test("the article renderer resolves language via detectBlogLang, never a hard en
     "article element uses the detected language",
   );
 });
+
+test("article lengths omit unrecorded counts and keep the localized units", async () => {
+  const { compiled } = await import("../test/helpers/render-module.mjs");
+  const { blogReadingLength } = await import(compiled(join(ROOT, "lib", "blog-posts.ts")));
+  assert.equal(blogReadingLength("en", {}), null);
+  assert.equal(blogReadingLength("ja", {}), null);
+  assert.equal(blogReadingLength("en", { character_count: 42 }), null);
+  assert.equal(blogReadingLength("en", { word_count: -1 }), null);
+  assert.equal(blogReadingLength("en", { word_count: 42 }), "42 words");
+  assert.equal(blogReadingLength("ja", { character_count: 81, word_count: 42 }), "81 文字");
+  assert.equal(blogReadingLength("ja", { word_count: 42 }), "42 文字");
+});
