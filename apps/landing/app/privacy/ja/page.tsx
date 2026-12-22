@@ -57,6 +57,8 @@ export default function PrivacyJA() {
         <li>デバイス識別子（identifierForVendor / device-id 等）</li>
         <li>Sign in with Apple を利用する場合のアカウント情報（Appleのユーザー識別子。メール/氏名は提供された場合のみ）</li>
         <li>アプリ内の設定・嗜好（例：選択した問題、言語設定など）</li>
+        <li>AIチャットで送ったメッセージ、直近の会話、アニッチャの返信</li>
+        <li>プロフィール（ツイン）の作成・更新に使う情報。睡眠、朝の過ごし方、気分、頼れる人、生活リズム、性格に関する回答や、面談で入力した目標などが含まれる場合があります。</li>
         <li>アプリの利用状況（例：オンボーディング進捗、ペイウォール表示、通知の反応などのイベント）</li>
         <li>サブスクリプション状態（App Store / RevenueCat により管理される情報）</li>
         <li>サポート対応（問い合わせメール等）</li>
@@ -73,6 +75,7 @@ export default function PrivacyJA() {
       <h2 className="mt-10 text-xl font-semibold text-foreground">5. 利用目的</h2>
       <ul className="mt-3 list-disc pl-6 text-foreground space-y-2">
         <li>本サービスの提供・改善</li>
+        <li>プロフィールを利用する機能では、回答や目標に合わせて返信を作ります。音声通話と研究参加はそれぞれ別に設定できます。</li>
         <li>ユーザーが許可した通知の配信と、改善のための利用状況分析</li>
         <li>サブスクリプション状態の管理</li>
         <li>不具合解析、セキュリティ対策</li>
@@ -90,7 +93,35 @@ export default function PrivacyJA() {
         <li>Mixpanel（プロダクト分析）</li>
         <li>Singular（モバイル計測/アトリビューション）</li>
         <li>Railway等（APIホスティング、運用ログ）</li>
+        <li>AIモデルの提供元。AIチャットに同意すると、通常のテキストチャットではメッセージ、言語、直近の会話を当方のサーバーに送ります。返信を作るため、当方からAIモデルの提供元にこれらを送る場合があります。プロフィールは別途同期します。プロフィールを利用する機能では、関連する情報も提供元に送る場合があります。初期設定の氏名・年齢・性別の欄はチャットの送信項目から除外します。ご自身でメッセージに書いた情報は、その一部として送信されます。</li>
       </ul>
+
+      <h3 className="mt-6 text-lg font-semibold text-foreground">音声通話が利用できる場合</h3>
+      <p className="mt-3 text-muted-foreground">
+        通話にはAIチャットへの同意に加え、Appleでのサインイン、音声送信への同意、iPhoneのマイク使用許可が必要です。
+        通話中は、返答を作るためにマイクの音声をOpenAIにリアルタイムで送ります。カメラは使いません。
+        周りの人の声が入る場合は、事前にその方の同意を得てください。
+      </p>
+      <p className="mt-3 text-muted-foreground">
+        通話を終了しても同意は残ります。同意とマイクの許可が有効な間は、電話アイコンを押すと確認画面なしで通話が始まることがあります。
+        通話画面の「音声送信への同意を取り消す」を押すと、この端末での通話がすぐに止まります。アカウントへの反映には通信が必要です。反映後の通話には改めて同意が必要です。
+        マイクの許可はiPhoneの設定でも変更できます。
+      </p>
+
+      <h2 className="mt-10 text-xl font-semibold text-foreground">7. 研究への参加（任意）</h2>
+      <p className="mt-3 text-muted-foreground">
+        研究参加は初期設定ではオフです。参加しなくてもアプリを使えます。参加すると、アニッチャが返信するか返信しないかを決めた後の反応を調べます。
+        記録の対象は、返信の表示、通知の配信や開封、あなたの返信や目標に向けた行動の完了、返信を読んだ後の気持ちの変化についてご自身で送った評価などです。
+      </p>
+      <p className="mt-3 text-muted-foreground">
+        アプリはこれらの出来事をIDで結び、種類、時刻、同意状況、会話回数、アプリの版、応答の選び方、回答と会話回数から計算した符号（ハッシュ）を送ります。
+        一部のバージョンでは、面談で入力した目標などの自由記述もハッシュの計算に使います。研究記録には氏名やメッセージ・目標の本文を含めません。
+      </p>
+      <p className="mt-3 text-muted-foreground">
+        アプリのメニューで研究参加をオフにすると、この端末で使用中のアカウントまたはゲストについて、新しい研究記録を止め、未送信の通常の研究記録を破棄します。同じ端末の別のアカウントには影響しません。
+        端末に残るIDについては、過去の記録の研究利用を止める申請が送信待ちになります。送信には通信環境と同じアカウントまたはゲストの識別情報が必要です。
+        再参加できない場合があります。同意を取り消しても過去の記録は自動的には削除されません。削除を請求する場合は第11項をご覧ください。
+      </p>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">8. 取得しない情報</h2>
       <p className="mt-3 text-muted-foreground">
@@ -99,7 +130,9 @@ export default function PrivacyJA() {
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">9. 保存期間と削除</h2>
       <ul className="mt-3 list-disc pl-6 text-foreground space-y-2">
-        <li>端末内の識別子：アプリ削除時にリセットされます（IDFVの挙動）</li>
+        <li>ゲストの識別子や直近のチャット履歴は端末に保存します。プロフィールは、本人を区別するための符号に紐づけてサーバーに保存する場合があります。</li>
+        <li>通話と利用上限を管理するため、アカウントごとに同意の状態、同意文の版、更新時刻、通話ID、通話の処理状況を記録します。音声送信への同意を取り消しても、これらの記録は自動的には削除されません。</li>
+        <li>研究記録の送信待ちは端末でアカウント・ゲスト別に保存します。サーバーでは受信した記録を本人ごとの符号に紐づけます。撤回を受け付けると、その符号に紐づく記録を研究集計から除外します。</li>
         <li>認証トークン（存在する場合）：端末内に保存され、ログアウトまたは無効化時に削除されます</li>
         <li>サポート履歴：対応および記録のため合理的な期間保管します</li>
       </ul>
@@ -141,7 +174,7 @@ export default function PrivacyJA() {
         <a href="/about/ja" className="underline">Aniccaについて →</a>
       </p>
 
-      <p className="mt-12 text-right text-sm text-muted-foreground">最終更新日: 2026年10月9日</p>
+      <p className="mt-12 text-right text-sm text-muted-foreground">最終更新日: <time dateTime="2026-12-23">2026年12月23日</time></p>
     </main>
   );
 }

@@ -36,20 +36,12 @@ export const metadata: Metadata = {
   },
 };
 
-// GEO (2026-11-30): G-DATES parity — the audit warned "Date only in
-// structured data" (page audit 81/100, google_ai 17/20). This page
-// already shows its real revision date ("Last Updated: October 25,
-// 2026") as plain text; the WebPage node below carries that same
-// real date (2026-10-25, the terms' own stated revision date —
-// not bumped, because the terms text did not change today), and
-// the visible line now carries it in a <time dateTime> element so
-// crawlers can read it and it matches the structured data.
 const TERMS_PAGE_LD = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: 'Terms of Use | Anicca',
   url: 'https://aniccaai.com/terms/en',
-  dateModified: '2026-10-25',
+  dateModified: '2026-12-23',
 };
 
 export default function TermsEN() {
@@ -66,14 +58,19 @@ export default function TermsEN() {
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">2. Service Overview</h2>
       <p className="mt-3 text-muted-foreground">
-        Anicca provides notifications and in-app content to support behavior change. The Service is not a medical device and does not provide medical,
-        psychological, legal, or other professional advice.
+        Anicca supports everyday goals with notifications, in-app content and AI conversations. Features that use your profile can tailor replies to your answers and goals.
+        AI replies can be wrong or incomplete. The Service is not a medical device or an emergency service and does not provide medical,
+        psychological, legal or other professional advice.
+      </p>
+      <p className="mt-3 text-muted-foreground">
+        AI chat requires your consent to send messages and context through our server to an AI provider. You can use text chat without agreeing
+        to send audio. Joining research is optional. See our <a className="underline" href="/privacy/en">Privacy Policy</a> for what we send,
+        how to withdraw consent and how to request deletion.
       </p>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">3. Accounts</h2>
       <p className="mt-3 text-muted-foreground">
-        You may use the Service without signing in. If you choose to sign in with Apple, you are responsible for maintaining the security of your device and
-        account.
+        You can use text chat without signing in. In addition to consent for AI chat, you need Sign in with Apple, separate consent to send audio to OpenAI and microphone access for live calls where available. If you sign in, you are responsible for keeping your device and account secure.
       </p>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">4. Subscriptions and Billing (iOS)</h2>
@@ -129,7 +126,7 @@ export default function TermsEN() {
         <a href="/about" className="underline">About Anicca →</a>
       </p>
 
-      <p className="mt-12 text-right text-sm text-muted-foreground">Last Updated: <time dateTime="2026-10-25">October 25, 2026</time></p>
+      <p className="mt-12 text-right text-sm text-muted-foreground">Last Updated: <time dateTime="2026-12-23">December 23, 2026</time></p>
     </main>
   );
 }

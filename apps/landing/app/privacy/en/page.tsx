@@ -36,20 +36,12 @@ export const metadata: Metadata = {
   },
 };
 
-// GEO (2026-11-30): G-DATES parity — the audit warned "Date only in
-// structured data" (page audit 83/100, google_ai 17/20). This page
-// already shows its real revision date ("Last Updated: October 25,
-// 2026") as plain text; the WebPage node below carries that same
-// real date (2026-10-25, the policy's own stated revision date —
-// not bumped, because the policy text did not change today), and
-// the visible line now carries it in a <time dateTime> element so
-// crawlers can read it and it matches the structured data.
 const PRIVACY_PAGE_LD = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: 'Privacy Policy | Anicca',
   url: 'https://aniccaai.com/privacy/en',
-  dateModified: '2026-10-25',
+  dateModified: '2026-12-23',
 };
 
 export default function PrivacyEN() {
@@ -74,6 +66,8 @@ export default function PrivacyEN() {
         <li>Device identifiers (e.g., identifierForVendor / device-id) used for basic functionality and fraud/abuse prevention</li>
         <li>Optional account information from Sign in with Apple (Apple user identifier; email/name only if provided)</li>
         <li>In-app settings and preferences (e.g., selected problems, language preference)</li>
+        <li>Messages you send, recent conversation and replies in AI chat.</li>
+        <li>When you set up or update your personal profile (your “twin”), it may include your answers about sleep, mornings, mood, support, routines and personality, and goals you enter in an interview.</li>
         <li>App usage/analytics events (e.g., onboarding progress, paywall events, notification interactions)</li>
         <li>Subscription status information (managed via App Store / RevenueCat)</li>
         <li>Support communications (e.g., emails you send to our support address)</li>
@@ -90,6 +84,7 @@ export default function PrivacyEN() {
       <h2 className="mt-10 text-xl font-semibold text-foreground">5. Purpose of Use</h2>
       <ul className="mt-3 list-disc pl-6 text-foreground space-y-2">
         <li>Provide and improve the Service</li>
+        <li>Features that use your profile can tailor replies to your answers and goals. Live calls and optional research have separate controls, described below.</li>
         <li>Deliver notifications you opt into and measure engagement to improve them</li>
         <li>Manage subscriptions and entitlement status</li>
         <li>Analytics, debugging, and security measures</li>
@@ -107,7 +102,37 @@ export default function PrivacyEN() {
         <li>Mixpanel (product analytics)</li>
         <li>Singular (mobile measurement/attribution)</li>
         <li>Railway / hosting providers (API hosting and operational logs)</li>
+        <li>AI providers. With your consent, the app sends your message, language and recent conversation to our server for text chat. Our server may pass them to an AI provider to generate a reply. Your profile syncs separately. Features that use your profile may also send relevant details to the provider. We exclude the name, age and gender fields from your setup profile when sending chat requests. Anything you type in a message can be sent as part of that message.</li>
       </ul>
+
+      <h3 className="mt-6 text-lg font-semibold text-foreground">Live voice calls, where available</h3>
+      <p className="mt-3 text-muted-foreground">
+        In addition to consent for AI chat, calls require Sign in with Apple, separate consent to send audio and microphone access on your iPhone.
+        During a call, your microphone audio streams to OpenAI to generate replies. The camera stays off.
+        Ask anyone nearby for permission if the microphone might pick up their voice.
+      </p>
+      <p className="mt-3 text-muted-foreground">
+        Ending a call leaves consent in place. While consent and microphone access are valid, tapping the phone icon may start another call without a prompt.
+        Choosing “Withdraw live-audio consent” on the call screen stops the call on this device immediately. The app needs a connection to update your account. Once updated, your next call requires fresh consent.
+        You can also change microphone access in iPhone Settings.
+      </p>
+
+      <h2 className="mt-10 text-xl font-semibold text-foreground">7. Optional research</h2>
+      <p className="mt-3 text-muted-foreground">
+        Research is off by default. You can use the app without joining. If you opt in, we study when Anicca responds or chooses to stay silent
+        and what happens next. We may record when the app displays a reply or delivers a notification, and whether you open the notification, reply or complete a step.
+        You can also send an optional rating of how you felt after a reply.
+      </p>
+      <p className="mt-3 text-muted-foreground">
+        The app links these events using IDs. It sends event types, times, consent status, turn counts, app version, how a response was selected
+        and a hash (a code calculated from your answers and turn count). In some versions, text you enter in an interview, such as a goal,
+        also contributes to the hash. Research records exclude your name and the text of your messages and goals.
+      </p>
+      <p className="mt-3 text-muted-foreground">
+        Turning research off in the app menu stops new research records on this device for the current account or guest only. It leaves other accounts on this device unchanged. The app discards pending reports for that account or guest and queues requests
+        to stop research use of past records for IDs still on this device. Sending a request requires a connection and the same account or guest identity.
+        You may be unable to rejoin. Withdrawing consent does not automatically delete past records. To request deletion, see section 11.
+      </p>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">8. Data We Do Not Collect</h2>
       <p className="mt-3 text-muted-foreground">
@@ -116,7 +141,9 @@ export default function PrivacyEN() {
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">9. Retention Period and Deletion</h2>
       <ul className="mt-3 list-disc pl-6 text-foreground space-y-2">
-        <li>Identifiers on device: Reset when the app is deleted (IDFV behavior)</li>
+        <li>The app stores a guest identifier and recent chat history on your device. It can save your profile on our server under a coded identifier.</li>
+        <li>To manage calls and usage limits, we record the consent status, notice version, update time, call ID and call status for your account. Withdrawing audio consent does not automatically delete these records.</li>
+        <li>The app keeps pending research uploads separately for each account or guest on the device. Our server links received records to a coded identifier. Once a withdrawal is recorded, we exclude that identity’s records from research counts.</li>
         <li>Authentication tokens (if any): Stored on device and deleted upon logout or invalidation</li>
         <li>Support history: Stored for a reasonable period to respond and maintain records</li>
       </ul>
@@ -161,7 +188,7 @@ export default function PrivacyEN() {
         <a href="/about" className="underline">About Anicca →</a>
       </p>
 
-      <p className="mt-12 text-right text-sm text-muted-foreground">Last Updated: <time dateTime="2026-10-25">October 25, 2026</time></p>
+      <p className="mt-12 text-right text-sm text-muted-foreground">Last Updated: <time dateTime="2026-12-23">December 23, 2026</time></p>
     </main>
   );
 }
