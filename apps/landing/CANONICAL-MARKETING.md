@@ -8,7 +8,7 @@ The post-deploy smoke checks the actual HTML and any legacy page chunk using the
 
 Use the same purchase guidance as the service description across product cards, machine-readable summaries and comparison pages. Distinguish the free download from optional purchases. Describe annual and lifetime amounts as U.S. App Store listings. Direct readers to the Apple purchase screen for current options and eligibility. Avoid a single asserted weekly price or a claim that monthly plans are unavailable.
 
-The creator brief at `/anicca-mobile` uses the same purchase guidance as `/products/`. Its offer and FAQ follow the [U.S. App Store listing](https://apps.apple.com/us/app/id6755129214) for minimum iOS compatibility (16.6 or later). Keep the existing tracked App Store links.
+The creator brief at `/anicca-mobile` uses the same purchase guidance as `/products/`. Its offer and FAQ follow the [U.S. App Store listing](https://apps.apple.com/us/app/id6755129214) for minimum iOS compatibility (16.6 or later). Use the [U.S. listing title and canonical URL](https://apps.apple.com/us/app/anicca-nudges-streaks/id6755129214) for the FAQ, video search prompt and store links. Preserve the app ID and tracking parameters.
 
 ## Manager homepage publication
 
