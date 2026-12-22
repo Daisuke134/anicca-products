@@ -18,3 +18,10 @@ test('distinguish sample coverage, missing values and observed zero',()=>{
   assert.equal(read(13,1).percent,null);
   assert.equal(read(0,null).percent,0);
 });
+
+test('include new public platforms and keep unmeasured channels',()=>{
+  const labels = vm.runInNewContext(src+'\n;channelLabels')([{platform:'Mastodon'},{platform:'tiktok'}]);
+  assert.equal(labels.get('mastodon'),'Mastodon');
+  assert.equal(labels.get('tiktok'),'TikTok');
+  assert.equal(labels.get('twitch'),'Twitch');
+});

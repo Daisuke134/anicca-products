@@ -35,16 +35,25 @@ if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded
   refresh();
   setInterval(refresh, 15*60*1000);
 });
+function channelLabels(rows) {
+  const names = {instagram:'Instagram',tiktok:'TikTok',x:'X',youtube:'YouTube',linkedin:'LinkedIn','linkedin-page':'LinkedIn Page',bluesky:'Bluesky',twitch:'Twitch'};
+  const labels = new Map(Object.entries(names));
+  for (const {platform} of rows) {
+    if (typeof platform === 'string' && platform.trim() && !labels.has(platform.toLowerCase()))
+      labels.set(platform.toLowerCase(), platform);
+  }
+  return labels;
+}
 function drawChannels(feed) {
   const chart = document.getElementById('channel-chart');
   const select = document.getElementById('channel-key');
   const rows = Array.isArray(feed?.platforms) ? feed.platforms : [];
-  const names = {instagram:'Instagram',tiktok:'TikTok',x:'X',youtube:'YouTube',linkedin:'LinkedIn','linkedin-page':'LinkedIn Page',bluesky:'Bluesky',twitch:'Twitch'};
+  const names = channelLabels(rows);
   const data = new Map(rows.map(r=>[String(r.platform).toLowerCase(),r]));
   document.getElementById('channel-time').textContent = feed?.observed_at || 'No sample timestamp';
   function draw() {
     chart.replaceChildren();
-    for (const [id,name] of Object.entries(names)) {
+    for (const [id,name] of names) {
       const result = measure(data.get(id)||{},select.value);
       const line = document.createElement('div');
       line.className = 'ch-row';
