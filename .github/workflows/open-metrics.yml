@@ -4,6 +4,9 @@ name: open-metrics
 # metrics.json from anicca-ops team files (read via deploy key secret
 # ANICCA_OPS_DEPLOY_KEY) + read-only RevenueCat / Postiz / Stripe.
 # Secrets are used only on schedule / workflow_dispatch (never pull_request).
+# RevenueCat の売上系列は、登録済みのアプリと同期間の数値が一致する場合のみ
+# 欠けた表示名を復元する。確認できない候補は公開せず、前回値を維持する。
+# 認証情報は既存の収集ステップ内に限定し、他の集計は独立して進める。
 on:
   schedule: [{cron: "10 */3 * * *"}]
   workflow_dispatch: {}
