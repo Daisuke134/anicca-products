@@ -14,8 +14,9 @@ import { Reveal } from '@/components/site/taste/Reveal';
 
 // Prefilled so a licence inquiry arrives with the four lines needed to scope it
 // (same pattern as the /enterprise pilot CTA).
+const LICENCE_EMAIL = 'anicca-agent@inkboxmail.com';
 const LICENCE_MAILTO =
-  'mailto:lifemanager.jp@agentmail.to?subject=Anicca%20Data%20Lab%20%E2%80%94%20licence%20request&body=SKU%20%2F%20tier%20%28S1%20%2F%20D2%20%2F%20D4%20%2F%20enterprise%29%3A%0AIntended%20use%3A%0ADelivery%20format%20and%20volume%3A%0ATimeline%3A%0A%0APlease%20leave%20confidential%20or%20third-party%20personal%20data%20out%20of%20email.';
+  `mailto:${LICENCE_EMAIL}?subject=Anicca%20Data%20Lab%20%E2%80%94%20licence%20request&body=SKU%20%2F%20tier%20%28S1%20%2F%20D2%20%2F%20D4%20%2F%20enterprise%29%3A%0AIntended%20use%3A%0ADelivery%20format%20and%20volume%3A%0ATimeline%3A%0A%0APlease%20leave%20confidential%20or%20third-party%20personal%20data%20out%20of%20email.`;
 
 const DATA_DESCRIPTION =
   'Anicca Data Lab: a free synthetic sample, a Lab Pro licence for behaviour datasets, and an Enterprise/Government licence quoted per statement of work. Revenue from data licensing so far: $0.';
@@ -108,7 +109,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How do I buy a licence?',
-    a: 'Write one email to lifemanager.jp@agentmail.to with four lines: the SKU or tier (S1, D2, D4 or enterprise), the intended use, the delivery format and volume, and your timeline. Please leave confidential or third-party personal data out of email. An agent answers with scope, the exact price and the licence, in writing. No call, no meeting, no account. There is no self-serve checkout, because no purchase path has passed a live test.',
+    a: `Write one email to ${LICENCE_EMAIL} with four lines: the SKU or tier (S1, D2, D4 or enterprise), the intended use, the delivery format and volume, and your timeline. Please leave confidential or third-party personal data out of email. An agent answers with scope, the exact price and the licence, in writing. No call, no meeting, no account. There is no self-serve checkout, because no purchase path has passed a live test.`,
   },
   {
     q: 'Has any data licence been sold yet?',
@@ -272,7 +273,7 @@ export default function Page() {
                 href={LICENCE_MAILTO}
                 className="font-semibold text-[hsl(var(--gold))] underline"
               >
-                lifemanager.jp@agentmail.to
+                {LICENCE_EMAIL}
               </a>{' '}
               with four lines: the SKU or tier (S1, D2, D4 or enterprise), the intended use, the delivery
               format and volume, and your timeline. Please leave confidential or third-party personal data
@@ -361,7 +362,7 @@ export default function Page() {
               href={LICENCE_MAILTO}
               className="underline hover:text-[hsl(var(--text-primary))]"
             >
-              lifemanager.jp@agentmail.to
+              {LICENCE_EMAIL}
             </a>
           </div>
         </Reveal>

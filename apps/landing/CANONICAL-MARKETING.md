@@ -53,6 +53,10 @@ Use the same immutable marketing revision for staging and overlay in both workfl
 
 The English and Japanese ManagerBench pages link from the top tools to their own `#compare` section. Keep the existing quote email and the simulation diagnostic link. Verify the two page hashes against the marketing manifest and check the fragment on both published pages.
 
+## Data Lab licence requests
+
+The three email links, visible addresses and purchase FAQ on `/data` use the same company inbox as the Enterprise diagnostic. Prefill the licence subject, SKU or tier, intended use, delivery format and volume, and timeline. Keep the reminder to omit confidential and third-party personal information. Opening a draft records neither a sale nor a delivered request.
+
 ## Blog article length
 
 The shared `/blog/[slug]` page shows a reading length only when the article supplies a valid count. Keep the existing Japanese character-count preference and word-count fallback, and use the word count for other languages. If the count is missing or invalid, omit both the length and its separator. Preserve the article, date, project and citations.

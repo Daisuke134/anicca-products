@@ -44,3 +44,20 @@ test('the live test is an optional diagnostic quote with the same three fields',
 test('the separate model comparison links to the existing ManagerBench quote section', () => {
   assert.match(page, /href="\/managerbench#compare"[^>]*>\s*Request a comparison quote/);
 });
+
+test('Data Lab licence links and FAQ use the Enterprise inbox and keep the four request fields', () => {
+  const data = read('../app/data/page.tsx');
+  const company = new URL(page.match(/'([^']*mailto:[^']+\?subject=Paid%20Simulation%20Diagnostic[^']*)'/)[1]).pathname;
+  assert.equal(data.match(/const LICENCE_EMAIL = '([^']+)'/)?.[1], company);
+  assert.equal(data.match(/href=\{LICENCE_MAILTO\}/g)?.length, 3);
+  assert.equal(data.match(/\{LICENCE_EMAIL\}/g)?.length, 4);
+  assert.ok(data.includes('Write one email to ${LICENCE_EMAIL}'));
+  const link = new URL(data.match(/const LICENCE_MAILTO =\s*`([^`]+)`/)[1].replace('${LICENCE_EMAIL}', company));
+  assert.equal(link.protocol, 'mailto:');
+  assert.equal(link.pathname, company);
+  assert.equal(link.searchParams.get('subject'), 'Anicca Data Lab — licence request');
+  assert.deepEqual(link.searchParams.get('body').split('\n'), [
+    'SKU / tier (S1 / D2 / D4 / enterprise):', 'Intended use:', 'Delivery format and volume:', 'Timeline:', '',
+    'Please leave confidential or third-party personal data out of email.',
+  ]);
+});
