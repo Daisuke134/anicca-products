@@ -47,6 +47,10 @@ Keep the dated first readout apart from the calculator. Unknown player counts an
 
 Only official pages with the direct game link add the game_link_click event to the existing GA4 installation. Report by page and session source where available. This counts outbound link clicks, never starts, unique players or benefit. Do not add player IDs, ratings, simulation results or example selections to the event.
 
+## Stream replay and activity
+
+The Japanese and English homepages label the full recording as a replay. Keep the broadcast status and both channel links independent of the recording. Deploy the same reviewed source in preview and production. Verify the rendered links after the overlay. For the team activity view, stage only the two-day counts and their timestamp from the existing public projection. Keep individual assignments, private evidence and identifiers out of the public tree.
+
 ## Japanese stream reflection
 
 Use the same immutable marketing revision for staging and overlay in both workflows. Only /ja offers the optional ten-minute reflection after the stream links. Preserve its isolated inline sandbox and its network restrictions through the final instrumentation pass. The reflection must generate no analytics events or persistent records. Keep the sole implementation in the canonical marketing package.
