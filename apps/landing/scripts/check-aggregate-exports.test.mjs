@@ -105,3 +105,14 @@ test('packaged graph reaches the original export URL only after validation', asy
   assert.deepEqual(readFileSync(url),data);
   run('--emit-graph');
 });
+
+test('response observations stay aggregated by type', () => {
+  const data = JSON.parse(snapshot());
+  const type = 'HAS_OBSERVATION';
+  data.edges.push({from:'hub:Response', to:'hub:MetricObservation', type, count:1});
+  data.totals.links++;
+  data.totals.links_by_type[type] = (data.totals.links_by_type[type] ?? 0) + 1;
+  checkGraph(data);
+  data.edges.at(-1).from = 'hub:Agent';
+  assert.throws(() => checkGraph(data));
+});

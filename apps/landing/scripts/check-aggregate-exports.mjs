@@ -4,7 +4,7 @@ import {basename, dirname, join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 const types = new Set('Company Product Platform Channel Agent Being Tool Modality RevenueStream Stimulus Response MetricObservation Blocker'.split(' '));
-const relations = new Set('OWNS BLOCKED_BY MEASURED_BY DISTRIBUTES_ON OPERATED_BY MONETIZES_VIA USES_MODALITY TARGETS DELIVERS_VIA AUTHORED_BY ELICITED OBSERVED_ON'.split(' '));
+const relations = new Set('OWNS BLOCKED_BY MEASURED_BY DISTRIBUTES_ON OPERATED_BY MONETIZES_VIA USES_MODALITY TARGETS DELIVERS_VIA AUTHORED_BY ELICITED OBSERVED_ON HAS_OBSERVATION'.split(' '));
 const kinds = new Set('marketplace social analytics messaging publishing payments hosting email chain app_store scheduler'.split(' '));
 const states = new Set(['live','browser_only','not_applicable','disconnected']);
 const keys = (data, list) => assert.deepEqual(Object.keys(data).sort(), list.split(' ').sort());
@@ -47,6 +47,8 @@ export function checkGraph(data) {
   for (const edge of data.edges) {
     keys(edge,'from to type count');
     assert(ids.has(edge.from) && ids.has(edge.to) && relations.has(edge.type));
+    if (edge.type === 'HAS_OBSERVATION')
+      assert(edge.from === 'hub:Response' && edge.to === 'hub:MetricObservation');
     count(edge.count);
     byRelation[edge.type] = (byRelation[edge.type] ?? 0) + edge.count;
     links += edge.count;
