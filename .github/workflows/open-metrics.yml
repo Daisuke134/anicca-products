@@ -40,7 +40,7 @@ jobs:
           python3 ops/team/scripts/open/test_stripe_metrics_export.py
       - name: Test public feed retention and coverage
         working-directory: ops/team/scripts/open
-        run: python3 -m unittest test_stage_open_feeds test_revenuecat_coverage
+        run: python3 -m unittest test_stage_open_feeds test_revenuecat_coverage test_read_revenuecat_mac
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -75,7 +75,7 @@ jobs:
           REVENUECAT_SLEEP_RESET_API_KEY: ${{ secrets.REVENUECAT_SLEEP_RESET_API_KEY }}
         run: |
           python3 apps/landing/scripts/open/collect_revenuecat_charts.py --output "$RUNNER_TEMP/revenuecat-charts.pending"
-          mv "$RUNNER_TEMP/revenuecat-charts.pending" "$RUNNER_TEMP/revenuecat-charts.json"
+          python3 ../ops/team/scripts/open/read_revenuecat_mac.py --ci apps/landing/public/open/metrics.json "$RUNNER_TEMP/revenuecat-charts.pending" "$RUNNER_TEMP/revenuecat-charts.json"
       - name: Collect Stripe read-only metrics
         continue-on-error: true
         env:
