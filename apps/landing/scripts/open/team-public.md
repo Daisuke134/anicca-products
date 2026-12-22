@@ -12,6 +12,8 @@ Check the next scheduled publication against the Git tree and public URL. A clea
 
 The public snapshot excludes household forecasts, individual scheduled charges, internal file references and campaign identifiers from the acquisition funnel. Keep aggregate accounting totals and measured funnel totals. Apply the same projection to newly staged snapshots. The ranking and transparency labels must wrap within the card at 320 CSS pixels.
 
+For a partial metrics.json refresh, check that each changed source is newer. Run the coverage comparison in anicca-ops team/scripts/open/check_revenuecat_coverage.py against the served baseline before replacing RevenueCat charts. Preserve app segmentation and previously observed series. Keep the accounting source time and MRR history unchanged when refreshing only the chart, Postiz and Stripe sections. Show the export time separately. Unavailable sources stay unavailable.
+
 Apply the internal path filter to nested keys and values, including relative accounting and file references. Preserve external URLs with public path segments. Do not list excluded sections as preserved when refreshing a snapshot.
 
 Apply the same restrictions to the intervention, twin, simulation and marketplace snapshots. Only report the timestamp and simulation counts for transparency. Marketplace output includes the timestamp, the number of rows in the listing sample and separately reported platform counts. Keep accounts, individual listings, candidate text and operational notes out of these feeds. Treat missing counts as unknown.
