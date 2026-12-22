@@ -26,7 +26,7 @@ const FAQS = [
   {
     question: 'Where can I download Anicca, and what does it need?',
     answer:
-      'Anicca is free to download on the App Store - search "Daily Affirmations Anicca" - and needs iOS 16.6 or later. The direct App Store link is apps.apple.com/us/app/daily-affirmations-anicca/id6755129214.',
+      'Anicca is free to download on the App Store - search "Anicca: Nudges & Streaks" - and needs iOS 16.6 or later. The direct App Store link is apps.apple.com/us/app/anicca-nudges-streaks/id6755129214.',
   },
 ] as const;
 
@@ -109,10 +109,10 @@ export default function Page() {
         </p>
         <p className="mt-6">
           <Link
-            href="https://apps.apple.com/us/app/daily-affirmations-anicca/id6755129214?pt=93486075&mt=8&ct=anicca_mobile"
+            href="https://apps.apple.com/us/app/anicca-nudges-streaks/id6755129214?pt=93486075&mt=8&ct=anicca_mobile"
             className="underline"
           >
-            App Store: apps.apple.com/us/app/daily-affirmations-anicca/id6755129214
+            App Store: apps.apple.com/us/app/anicca-nudges-streaks/id6755129214
           </Link>
         </p>
       </header>
@@ -293,16 +293,16 @@ export default function Page() {
           <li>iOS 16.6+</li>
           <li>Free to download, with optional in-app purchases. The U.S. App Store lists Annual Premium at $59.99 and Lifetime at $149.99 (checked December 19, 2026). Check the Apple purchase screen for current plans, prices and eligibility.</li>
           <li>
-            CTA in video: "Search 'Daily Affirmations Anicca' on the App
+            CTA in video: "Search 'Anicca: Nudges &amp; Streaks' on the App
             Store" or "Link in bio"
           </li>
           <li>
             Direct link:{' '}
             <Link
-              href="https://apps.apple.com/us/app/daily-affirmations-anicca/id6755129214?pt=93486075&mt=8&ct=anicca_mobile"
+              href="https://apps.apple.com/us/app/anicca-nudges-streaks/id6755129214?pt=93486075&mt=8&ct=anicca_mobile"
               className="underline"
             >
-              apps.apple.com/us/app/daily-affirmations-anicca/id6755129214
+              apps.apple.com/us/app/anicca-nudges-streaks/id6755129214
             </Link>
           </li>
         </ul>

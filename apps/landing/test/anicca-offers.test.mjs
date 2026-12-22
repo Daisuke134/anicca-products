@@ -51,3 +51,11 @@ test('mobile creator brief matches the catalog offer and App Store compatibility
   assert.match(page, /iOS 16\.6 or later/);
   assert.match(page, /iOS 16\.6\+/);
 });
+
+test('creator search prompts and tracked links point to the current U.S. listing', () => {
+  const page = readFileSync(new URL('../app/anicca-mobile/page.tsx', import.meta.url), 'utf8');
+  const listing = 'apps.apple.com/us/app/anicca-nudges-streaks/id6755129214';
+  assert.equal(page.replaceAll('&amp;', '&').match(/search ["']Anicca: Nudges & Streaks["']/gi)?.length, 2);
+  assert.equal(page.split(listing).length - 1, 5);
+  assert.equal(page.split(`href="https://${listing}?pt=93486075&mt=8&ct=anicca_mobile"`).length - 1, 2);
+});
