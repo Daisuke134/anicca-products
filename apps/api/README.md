@@ -40,6 +40,10 @@ For **new databases**, migrations run automatically via `prisma migrate deploy`.
 
 ## API Endpoints
 
+### Apple sign-in (`POST /api/auth/apple`)
+
+On sign-in or refresh-token storage failure, log only the operation and a fixed error category. Never log exception details, SQL, or account identifiers. Keep the existing HTTP 500 responses (`internal_error` and `failed_to_issue_token`, respectively).
+
 ### Mobile API (`/api/mobile/`)
 - `/profile` - User profile CRUD
 - `/entitlement` - Subscription status
