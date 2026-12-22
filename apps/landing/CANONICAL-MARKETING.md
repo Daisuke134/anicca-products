@@ -57,7 +57,7 @@ Use the same immutable marketing revision for staging and overlay in both workfl
 
 ## ManagerBench quote navigation
 
-The English and Japanese ManagerBench pages link from the top tools to their own `#compare` section. Keep the existing quote email and the simulation diagnostic link. Verify the two page hashes against the marketing manifest and check the fragment on both published pages.
+The English and Japanese ManagerBench pages link from the top tools to their own `#compare` section. Keep the quote email and the simulation diagnostic link. Show a copyable email address and localized subject that match the mail link. Check the chart labels, scores and bars for horizontal overflow down to 160 CSS pixels (a 320px phone at 200% zoom). Verify the two page hashes against the marketing manifest and check the fragment on both published pages.
 
 ## Data Lab licence requests
 
