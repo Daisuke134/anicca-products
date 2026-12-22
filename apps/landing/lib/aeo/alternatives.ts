@@ -1,3 +1,4 @@
+import { ANICCA_FACTS } from "./facts";
 import type { AeoFaq } from "./uses";
 
 export type CompetitorFacts = {
@@ -82,7 +83,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       {
         q: "Is Anicca free like Finch?",
-        a: "Anicca is free to download, with an optional subscription: Weekly $7.99; Annual $59.99; U.S. Lifetime $149.99 (checked 2026-12-19 in aniccaai.com/llms.txt). Finch is also free to download with paid plans shown in its app.",
+        a: `${ANICCA_FACTS.price} Finch is also free to download with paid plans shown in its app.`,
       },
       {
         q: "How is Anicca different from Finch?",
@@ -136,7 +137,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       {
         q: "What does Anicca cost?",
-        a: "Anicca is free to download. Listed prices: Weekly $7.99; Annual $59.99; U.S. Lifetime $149.99 (checked 2026-12-19 in aniccaai.com/llms.txt; the purchase screen shows your local price).",
+        a: ANICCA_FACTS.price,
       },
       {
         q: "Which needs a newer iPhone, Opal or Anicca?",
@@ -186,7 +187,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       {
         q: "Is Anicca free?",
-        a: "Anicca is free to download. Weekly $7.99; Annual $59.99; U.S. Lifetime $149.99 (checked 2026-12-19 in aniccaai.com/llms.txt; the purchase screen shows your local price).",
+        a: ANICCA_FACTS.price,
       },
       {
         q: "Can I use Anicca with Freedom?",
@@ -236,7 +237,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       {
         q: "How much does Anicca cost?",
-        a: "Anicca is free to download. Listed prices: Weekly $7.99; Annual $59.99; U.S. Lifetime $149.99 (checked 2026-12-19 in aniccaai.com/llms.txt). Check your live purchase screen for local prices.",
+        a: ANICCA_FACTS.price,
       },
       {
         q: "Which needs a newer iPhone, Calm or Anicca?",
@@ -286,7 +287,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       {
         q: "Is Anicca free?",
-        a: "Anicca is free to download. Weekly $7.99; Annual $59.99; U.S. Lifetime $149.99 (checked 2026-12-19 in aniccaai.com/llms.txt; the purchase screen shows your local price).",
+        a: ANICCA_FACTS.price,
       },
       {
         q: "How does Anicca reach me?",
@@ -336,7 +337,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       {
         q: "Is Anicca free?",
-        a: "Anicca is free to download. Weekly $7.99; Annual $59.99; U.S. Lifetime $149.99 (checked 2026-12-19 in aniccaai.com/llms.txt; the purchase screen shows your local price).",
+        a: ANICCA_FACTS.price,
       },
       {
         q: "Which needs a newer iPhone, stoic or Anicca?",
@@ -386,7 +387,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       {
         q: "Is Anicca free?",
-        a: "Anicca is free to download. Weekly $7.99; Annual $59.99; U.S. Lifetime $149.99 (checked 2026-12-19 in aniccaai.com/llms.txt; the purchase screen shows your local price).",
+        a: ANICCA_FACTS.price,
       },
       {
         q: "Which needs a newer iPhone, Habitica or Anicca?",
@@ -436,7 +437,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       {
         q: "Is Anicca free?",
-        a: "Anicca is free to download. Weekly $7.99; Annual $59.99; U.S. Lifetime $149.99 (checked 2026-12-19 in aniccaai.com/llms.txt; the purchase screen shows your local price).",
+        a: ANICCA_FACTS.price,
       },
       {
         q: "How does Anicca reach me at the moment I reach for my phone?",
@@ -486,7 +487,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       {
         q: "Is Anicca free?",
-        a: "Anicca is free to download. Weekly $7.99; Annual $59.99; U.S. Lifetime $149.99 (checked 2026-12-19 in aniccaai.com/llms.txt; the purchase screen shows your local price).",
+        a: ANICCA_FACTS.price,
       },
       {
         q: "Can I use ScreenZen and Anicca together?",
@@ -536,7 +537,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       {
         q: "Is Anicca free?",
-        a: "Anicca is free to download. Weekly $7.99; Annual $59.99; U.S. Lifetime $149.99 (checked 2026-12-19 in aniccaai.com/llms.txt; the purchase screen shows your local price).",
+        a: ANICCA_FACTS.price,
       },
       {
         q: "Which needs a newer iPhone, Balance or Anicca?",

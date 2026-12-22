@@ -4,7 +4,6 @@ export const APP_STORE_APP_ID = "6755129214";
 
 // Facts below were re-checked on 2026-12-20 (JST):
 // - App Store listing via iTunes Lookup API (apps.apple.com id6755129214)
-// - aniccaai.com/llms.txt (pricing, checked 2026-12-19)
 // - aniccaai.com/affirmation-app (Lock Screen widget copy)
 // - Daisuke134/anicca main: apps/mobile/anicca-ios/AniccaWidget/* (widgets + Live Activity)
 // Nothing here may claim a Manager model is serving the product today.
@@ -19,7 +18,7 @@ export const ANICCA_FACTS = {
   whatItIs:
     "An iPhone self-care app. The current App Store release sends one short, personal line at a time that the user picks, chosen from the user's answers, with daily check-ins and chat. No streaks.",
   price:
-    "Free to download. Listed prices: Weekly $7.99; Annual $59.99; U.S. Lifetime $149.99 (checked 2026-12-19 in aniccaai.com/llms.txt; the live purchase screen shows your local price and terms).",
+    "Anicca is free to download with optional in-app purchases. Check the Apple purchase screen for available plans, local prices and terms before you confirm a purchase.",
   timing:
     "Picks one short line from your onboarding answers and delivers it by notification at a time you pick, with daily check-ins and chat. Simulation-driven choice is what comes next; no Manager model serves the product today.",
   widgets:
