@@ -1,0 +1,9 @@
+# Aniccaのチャット・通話・研究利用の説明
+
+日英のプライバシーポリシーと利用規約で、入力内容の行き先と、利用者が何を止められるかを示す。[旧案](https://github.com/Daisuke134/anicca-products/pull/1045)から、毎回の全プロフィール送信や端末削除による全消去の保証は採用しない。料金、権限、送信処理は変えない。
+
+- [iOS 2055のチャット](https://github.com/Daisuke134/anicca/blob/6d5a9fce1487f338d259cb8206b7ede0038e9e7e/apps/mobile/anicca-ios/aniccaios/V13/ChatClient.swift#L192-L202)とプロフィール同期を区別する。テキストのゲスト利用、AIへの送信同意、自由入力、直近の会話、回答に応じた個別化、AI出力の限界を説明する。
+- [音声通話](https://github.com/Daisuke134/anicca/blob/6d5a9fce1487f338d259cb8206b7ede0038e9e7e/apps/mobile/anicca-ios/aniccaios/V13/VoiceDuet.swift#L358-L371)は提供時の条件を記す。Appleでのサインイン、マイク許可と別途の同意、OpenAIへの音声送信、周囲の人への配慮、通話終了と同意撤回の違い、記録の用途を示す。
+- [研究記録](https://github.com/Daisuke134/anicca/blob/6d5a9fce1487f338d259cb8206b7ede0038e9e7e/apps/mobile/anicca-ios/aniccaios/V13/DecisionRecorder.swift#L91-L126)は初期オフ。判断と通知、任意の感想、識別子、端末の送信待ちと撤回の範囲を記す。研究記録に本文は含まれないが、[面談の目標](https://github.com/Daisuke134/anicca/blob/6d5a9fce1487f338d259cb8206b7ede0038e9e7e/apps/mobile/anicca-ios/aniccaios/V13/InterviewView.swift#L242-L253)もハッシュの計算に使う版がある。[選択肢限定の変更](https://github.com/Daisuke134/anicca/pull/10281)を全員に適用済みとは扱わない。
+
+検査は `node --test apps/landing/test/anicca-disclosures.test.mjs`。両言語の要点、撤回と削除の区別、規約から同言語のポリシーへのリンク、表示と構造化データの改定日を確認する。実際の配信状況、提供元の保持設定、サーバー上の保存期間や全消去はこの変更では検証しない。
