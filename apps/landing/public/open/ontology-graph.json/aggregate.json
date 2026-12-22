@@ -1,42 +1,42 @@
 {
- "updated_at": "2026-12-21 09:07 JST",
- "updated_at_iso": "2026-12-21T09:07:00+09:00",
+ "updated_at": "2026-12-22 13:33 JST",
+ "updated_at_iso": "2026-12-22T13:33:00+09:00",
  "totals": {
-  "objects": 1107,
-  "links": 2262,
+  "objects": 1682,
+  "links": 2974,
   "objects_by_type": {
    "Agent": 14,
    "Being": 4,
-   "Blocker": 56,
-   "Channel": 80,
+   "Blocker": 63,
+   "Channel": 83,
    "Company": 1,
-   "MetricObservation": 265,
+   "MetricObservation": 569,
    "Modality": 2,
-   "Platform": 76,
+   "Platform": 79,
    "Product": 13,
-   "Response": 275,
+   "Response": 404,
    "RevenueStream": 23,
-   "Stimulus": 292,
+   "Stimulus": 421,
    "Tool": 6
   },
   "links_by_type": {
    "OWNS": 13,
-   "BLOCKED_BY": 230,
-   "MEASURED_BY": 265,
-   "DISTRIBUTES_ON": 56,
-   "OPERATED_BY": 97,
+   "BLOCKED_BY": 243,
+   "MEASURED_BY": 569,
+   "DISTRIBUTES_ON": 59,
+   "OPERATED_BY": 100,
    "MONETIZES_VIA": 27,
-   "USES_MODALITY": 292,
+   "USES_MODALITY": 294,
    "TARGETS": 292,
-   "DELIVERS_VIA": 277,
+   "DELIVERS_VIA": 406,
    "AUTHORED_BY": 163,
-   "ELICITED": 275,
-   "OBSERVED_ON": 275
+   "ELICITED": 404,
+   "OBSERVED_ON": 404
   },
   "observations_by_freshness": {
-   "fresh": 161,
-   "disconnected": 93,
-   "stale": 11
+   "fresh": 277,
+   "disconnected": 99,
+   "stale": 193
   },
   "integrity_errors": 0,
   "dangling_links": 0,
@@ -61,16 +61,16 @@
   {
    "id": "hub:Blocker",
    "type": "Blocker",
-   "name": "Blocker ×56",
+   "name": "Blocker ×63",
    "status": "hub",
-   "count": 56
+   "count": 63
   },
   {
    "id": "hub:Channel",
    "type": "Channel",
-   "name": "Channel ×80",
+   "name": "Channel ×83",
    "status": "hub",
-   "count": 80
+   "count": 83
   },
   {
    "id": "hub:Company",
@@ -82,9 +82,9 @@
   {
    "id": "hub:MetricObservation",
    "type": "MetricObservation",
-   "name": "MetricObservation ×265",
+   "name": "MetricObservation ×569",
    "status": "hub",
-   "count": 265
+   "count": 569
   },
   {
    "id": "hub:Modality",
@@ -96,9 +96,9 @@
   {
    "id": "hub:Platform",
    "type": "Platform",
-   "name": "Platform ×76",
+   "name": "Platform ×79",
    "status": "hub",
-   "count": 76
+   "count": 79
   },
   {
    "id": "hub:Product",
@@ -110,9 +110,9 @@
   {
    "id": "hub:Response",
    "type": "Response",
-   "name": "Response ×275",
+   "name": "Response ×404",
    "status": "hub",
-   "count": 275
+   "count": 404
   },
   {
    "id": "hub:RevenueStream",
@@ -124,9 +124,9 @@
   {
    "id": "hub:Stimulus",
    "type": "Stimulus",
-   "name": "Stimulus ×292",
+   "name": "Stimulus ×421",
    "status": "hub",
-   "count": 292
+   "count": 421
   },
   {
    "id": "hub:Tool",
@@ -147,7 +147,7 @@
    "from": "hub:Channel",
    "to": "hub:Agent",
    "type": "OPERATED_BY",
-   "count": 50
+   "count": 53
   },
   {
    "from": "hub:Channel",
@@ -159,7 +159,7 @@
    "from": "hub:Channel",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
-   "count": 158
+   "count": 275
   },
   {
    "from": "hub:Company",
@@ -183,7 +183,7 @@
    "from": "hub:MetricObservation",
    "to": "hub:Blocker",
    "type": "BLOCKED_BY",
-   "count": 93
+   "count": 99
   },
   {
    "from": "hub:Platform",
@@ -195,7 +195,7 @@
    "from": "hub:Platform",
    "to": "hub:Blocker",
    "type": "BLOCKED_BY",
-   "count": 32
+   "count": 40
   },
   {
    "from": "hub:Platform",
@@ -213,7 +213,7 @@
    "from": "hub:Product",
    "to": "hub:Channel",
    "type": "DISTRIBUTES_ON",
-   "count": 56
+   "count": 59
   },
   {
    "from": "hub:Product",
@@ -237,7 +237,13 @@
    "from": "hub:Response",
    "to": "hub:Channel",
    "type": "OBSERVED_ON",
-   "count": 275
+   "count": 404
+  },
+  {
+   "from": "hub:Response",
+   "to": "hub:MetricObservation",
+   "type": "MEASURED_BY",
+   "count": 187
   },
   {
    "from": "hub:RevenueStream",
@@ -249,7 +255,7 @@
    "from": "hub:RevenueStream",
    "to": "hub:Blocker",
    "type": "BLOCKED_BY",
-   "count": 18
+   "count": 17
   },
   {
    "from": "hub:RevenueStream",
@@ -273,19 +279,19 @@
    "from": "hub:Stimulus",
    "to": "hub:Channel",
    "type": "DELIVERS_VIA",
-   "count": 277
+   "count": 406
   },
   {
    "from": "hub:Stimulus",
    "to": "hub:Modality",
    "type": "USES_MODALITY",
-   "count": 292
+   "count": 294
   },
   {
    "from": "hub:Stimulus",
    "to": "hub:Response",
    "type": "ELICITED",
-   "count": 275
+   "count": 404
   }
  ],
  "platforms": [
@@ -309,11 +315,11 @@
    "platforms": 4,
    "channels": 0,
    "observations": 42,
-   "fresh": 39,
-   "stale": 0,
+   "fresh": 31,
+   "stale": 8,
    "disconnected": 3,
    "unknown": 0,
-   "fresh_rate": 0.929
+   "fresh_rate": 0.738
   },
   {
    "name": "app_store ×1",
@@ -322,11 +328,11 @@
    "platforms": 1,
    "channels": 1,
    "observations": 2,
-   "fresh": 0,
-   "stale": 2,
+   "fresh": 2,
+   "stale": 0,
    "disconnected": 0,
    "unknown": 0,
-   "fresh_rate": 0.0
+   "fresh_rate": 1.0
   },
   {
    "name": "chain ×1",
@@ -335,11 +341,11 @@
    "platforms": 1,
    "channels": 0,
    "observations": 3,
-   "fresh": 1,
-   "stale": 2,
+   "fresh": 3,
+   "stale": 0,
    "disconnected": 0,
    "unknown": 0,
-   "fresh_rate": 0.333
+   "fresh_rate": 1.0
   },
   {
    "name": "email ×2",
@@ -387,11 +393,11 @@
    "platforms": 41,
    "channels": 21,
    "observations": 37,
-   "fresh": 0,
-   "stale": 4,
-   "disconnected": 33,
+   "fresh": 6,
+   "stale": 0,
+   "disconnected": 31,
    "unknown": 0,
-   "fresh_rate": 0.0
+   "fresh_rate": 0.162
   },
   {
    "name": "marketplace ×1",
@@ -452,11 +458,11 @@
    "platforms": 1,
    "channels": 0,
    "observations": 4,
-   "fresh": 2,
-   "stale": 2,
+   "fresh": 4,
+   "stale": 0,
    "disconnected": 0,
    "unknown": 0,
-   "fresh_rate": 0.5
+   "fresh_rate": 1.0
   },
   {
    "name": "publishing ×2",
@@ -485,17 +491,30 @@
    "fresh_rate": 1.0
   },
   {
-   "name": "social ×13",
+   "name": "social ×2",
+   "kind": "social",
+   "connection_status": "disconnected",
+   "platforms": 2,
+   "channels": 2,
+   "observations": 6,
+   "fresh": 0,
+   "stale": 0,
+   "disconnected": 6,
+   "unknown": 0,
+   "fresh_rate": 0.0
+  },
+  {
+   "name": "social ×14",
    "kind": "social",
    "connection_status": "live",
-   "platforms": 13,
-   "channels": 46,
-   "observations": 132,
-   "fresh": 92,
-   "stale": 0,
-   "disconnected": 40,
+   "platforms": 14,
+   "channels": 47,
+   "observations": 430,
+   "fresh": 203,
+   "stale": 185,
+   "disconnected": 42,
    "unknown": 0,
-   "fresh_rate": 0.697
+   "fresh_rate": 0.472
   }
  ]
 }
