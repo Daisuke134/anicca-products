@@ -35,6 +35,9 @@ jobs:
         run: |
           python3 ops/team/scripts/open/test_collect_stripe_metrics.py
           python3 ops/team/scripts/open/test_stripe_metrics_export.py
+      - name: Test public feed retention and coverage
+        working-directory: ops/team/scripts/open
+        run: python3 -m unittest test_stage_open_feeds test_revenuecat_coverage
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -51,8 +54,15 @@ jobs:
           OPEN_TEAM_DIR: "${{ github.workspace }}/ops/team"
           OPEN_MARKETING_DIR: "${{ github.workspace }}/ops/marketing"
           POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
-        run: python3 team/scripts/fill_post_metrics.py
+        run: |
+          if ! python3 team/scripts/fill_post_metrics.py || git diff --quiet -- team/metrics/post-metrics.json; then
+            echo "::warning::No new Postiz collection"
+            if test -f team/metrics/post-metrics.json; then
+              mv team/metrics/post-metrics.json "$RUNNER_TEMP/unused-post-metrics.json"
+            fi
+          fi
       - name: Collect RevenueCat daily charts
+        continue-on-error: true
         working-directory: site
         env:
           REVENUECAT_ANICCA_API_KEY: ${{ secrets.REVENUECAT_ANICCA_API_KEY }}
@@ -60,11 +70,16 @@ jobs:
           REVENUECAT_DHAMMA_API_KEY: ${{ secrets.REVENUECAT_DHAMMA_API_KEY }}
           REVENUECAT_THANKFUL_API_KEY: ${{ secrets.REVENUECAT_THANKFUL_API_KEY }}
           REVENUECAT_SLEEP_RESET_API_KEY: ${{ secrets.REVENUECAT_SLEEP_RESET_API_KEY }}
-        run: python3 apps/landing/scripts/open/collect_revenuecat_charts.py --output "$RUNNER_TEMP/revenuecat-charts.json"
+        run: |
+          python3 apps/landing/scripts/open/collect_revenuecat_charts.py --output "$RUNNER_TEMP/revenuecat-charts.pending"
+          mv "$RUNNER_TEMP/revenuecat-charts.pending" "$RUNNER_TEMP/revenuecat-charts.json"
       - name: Collect Stripe read-only metrics
+        continue-on-error: true
         env:
           OPEN_STRIPE_READ_KEY: ${{ secrets.OPEN_STRIPE_READ_KEY }}
-        run: python3 ops/team/scripts/open/collect_stripe_metrics.py --output "$RUNNER_TEMP/stripe-metrics.json"
+        run: |
+          python3 ops/team/scripts/open/collect_stripe_metrics.py --output "$RUNNER_TEMP/stripe-metrics.pending"
+          mv "$RUNNER_TEMP/stripe-metrics.pending" "$RUNNER_TEMP/stripe-metrics.json"
       - name: Build sanitized metrics.json
         env:
           OPEN_TEAM_DIR: "${{ github.workspace }}/ops/team"
@@ -73,34 +88,42 @@ jobs:
           OPEN_STRIPE_METRICS: "${{ runner.temp }}/stripe-metrics.json"
         run: |
           python3 ops/team/scripts/open/build_open_metrics.py metrics.json
-          python3 -c "import datetime as dt,json;d=json.load(open('metrics.json'));assert d['contract_work']['platforms'] and d['businesses'] and 'agents' not in d and 'loops' not in d;p=d['post_metrics'];assert p['status']!='unavailable' and p['observed_at'],'Postiz collection missing';age=dt.datetime.now(dt.timezone.utc)-dt.datetime.fromisoformat(p['observed_at']).astimezone(dt.timezone.utc);assert dt.timedelta(0)<=age<dt.timedelta(hours=6),f'Postiz feed stale: {age}';r=d['revenuecat_charts'];assert r['observed_at'] and len(r['projects'])==5;assert any(c.get('status')=='observed' for p in r['projects'] for c in p.get('charts',{}).values()), 'RevenueCat returned no observed chart data'"
       - name: Publish if changed
+        id: publish
         working-directory: site
         run: |
           set -euo pipefail
-          cp ../metrics.json apps/landing/public/open/metrics.json
-          git add apps/landing/public/open/metrics.json
-          git diff --cached --quiet -- apps/landing/public/open/metrics.json && { echo "no change"; exit 0; }
+          public=apps/landing/public/open
+          files=("$public/metrics.json" "$public/team/team.json")
           git config user.name "anicca-open-bot"; git config user.email "anicca-open-bot@users.noreply.github.com"
-          git commit --only -m "open: refresh metrics.json $(TZ=Asia/Tokyo date '+%F %H:%M JST')" -- apps/landing/public/open/metrics.json
           for attempt in 1 2 3; do
-            git fetch origin main
-            if ! git rebase FETCH_HEAD; then
-              git rebase --abort || true
-              echo "refusing to overwrite a conflicting metrics.json update" >&2
-              exit 1
+            echo "Checking latest main ($attempt/3)"
+            git fetch --depth=1 origin main
+            base=$(git rev-parse FETCH_HEAD)
+            git switch --detach "$base"
+            python3 ../ops/team/scripts/open/stage_open_feeds.py ../metrics.json "$public"
+            git add -- "${files[@]}"
+            git diff --cached --quiet -- "${files[@]}" && { echo "no change"; exit 0; }
+            git commit --only -m "open: refresh verified public observations" -- "${files[@]}"
+            pending=$(git rev-parse HEAD)
+            if ! git push origin HEAD:main; then
+              git fetch --depth=1 origin main
+              remote=$(git rev-parse FETCH_HEAD)
+              if [[ "$remote" == "$base" ]]; then
+                echo "Push failed and main did not advance" >&2
+                exit 1
+              fi
+              if [[ "$remote" != "$pending" ]]; then
+                echo "Concurrent main update; rechecking observations"
+                continue
+              fi
             fi
-            if git push origin HEAD:main; then
-              echo "published metrics.json"
-              exit 0
-            fi
-            if [ "$attempt" -lt 3 ]; then
-              echo "Products main advanced during metrics publication; retrying against latest main ($attempt/3)"
-            fi
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
           done
-          echo "metrics.json push did not succeed after 3 attempts" >&2
+          echo "Open publication failed after 3 attempts" >&2
           exit 1
       - name: Deploy dashboard (GITHUB_TOKEN pushes do not trigger push workflows)
-        if: success()
+        if: steps.publish.outputs.changed == 'true'
         env: {GH_TOKEN: "${{ github.token }}"}
         run: gh workflow run netlify-deploy.yml -R "$GITHUB_REPOSITORY" --ref main
