@@ -135,6 +135,15 @@ export default function EnterprisePage() {
                 Quote with optional live test
               </CTA>
             </div>
+            <div className="mt-3 break-words text-sm leading-relaxed text-[hsl(var(--text-secondary))]">
+              <p>If the links don&apos;t open, email <strong>anicca-agent@inkboxmail.com</strong> with the matching subject.</p>
+              <dl className="mt-2 grid gap-x-4 sm:grid-cols-[auto_1fr]">
+                <dt>Simulation only</dt>
+                <dd className="font-medium">Paid Simulation Diagnostic</dd>
+                <dt>Simulation with live test</dt>
+                <dd className="font-medium">Paid Intervention Inquiry</dd>
+              </dl>
+            </div>
             <p className="mt-3 text-sm text-[hsl(var(--text-secondary))]">
               A short project summary is enough. Do not attach customer data or include personal or confidential information.
             </p>
