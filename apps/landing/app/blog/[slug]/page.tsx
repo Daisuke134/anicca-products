@@ -10,7 +10,7 @@ import { buildLineStickerShareMetadata } from "../../../lib/line-sticker-share-m
 import { buildArticleJsonLd } from "../../../lib/article-jsonld.mjs";
 import { articleFaq, isJapanese } from "../../../lib/article-faq.mjs";
 import { BUSINESSES, businessOf } from "../../../lib/blog-business.mjs";
-import { loadAllBlogPosts, detectBlogLang } from "../../../lib/blog-posts";
+import { loadAllBlogPosts, detectBlogLang, blogReadingLength } from "../../../lib/blog-posts";
 import { resolveArticleAttribution } from "../../../lib/article-attribution";
 import type { ArticleAttribution } from "../../../lib/article-attribution";
 
@@ -22,7 +22,7 @@ type ResearchPost = {
   date: string;
   project: string;
   n_papers_cited: number;
-  word_count: number;
+  word_count?: number;
   character_count?: number;
   markdown: string;
   description?: string;
@@ -166,9 +166,7 @@ export default function ResearchPostPage({ params }: { params: { slug: string } 
     .sort((a, b) => Number(b.lang === ownLang) - Number(a.lang === ownLang))
     .slice(0, 6);
   const attribution = resolveArticleAttribution(post.attribution);
-  const readingLength = ownLang === "ja"
-    ? `${(post.character_count ?? post.word_count).toLocaleString()} 文字`
-    : `${post.word_count.toLocaleString()} words`;
+  const readingLength = blogReadingLength(ownLang, post);
 
   return (
     <main className="bg-cream">
@@ -201,7 +199,7 @@ export default function ResearchPostPage({ params }: { params: { slug: string } 
         </nav>
 
         <p className="mt-12 font-mono-ui text-[11px] uppercase tracking-[0.22em] text-mist">
-          {post.date} · {post.project} · {readingLength}
+          {post.date} · {post.project}{readingLength && ` · ${readingLength}`}
           {post.n_papers_cited > 0 && ` · ${post.n_papers_cited} ${post.n_papers_cited === 1 ? "citation" : "citations"}`}
         </p>
 
