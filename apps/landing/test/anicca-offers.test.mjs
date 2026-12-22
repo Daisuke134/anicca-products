@@ -14,7 +14,7 @@ test('Anicca subscription copy does not promise an introductory trial', () => {
         `app/${slug}/page.tsx`, `data/research/${slug}.json`,
       ]),
     'data/research/lock-screen-affirmation-widget-iphone.json',
-    'app/tokushoho/page.tsx', 'app/faq/page.tsx',
+    'app/anicca-mobile/page.tsx', 'app/tokushoho/page.tsx', 'app/faq/page.tsx',
     'app/affirmation-app/page.tsx', 'app/affirmation-app/ja/page.tsx',
     ...['', 'ja/'].flatMap(locale => [
       `app/${locale}best-affirmation-apps/page.tsx`,
@@ -40,4 +40,14 @@ test('catalog summaries distinguish listings from available purchase options', (
     assert.doesNotMatch(line, /\$7\.99|monthly is not offered|月額プランはありません/i, path);
     assert.match(line, /Apple purchase screen|Appleの購入画面/, path);
   }
+});
+
+test('mobile creator brief matches the catalog offer and App Store compatibility', () => {
+  const page = readFileSync(new URL('../app/anicca-mobile/page.tsx', import.meta.url), 'utf8');
+  const catalog = readFileSync(new URL('../public/products/index.html', import.meta.url), 'utf8');
+  const offer = catalog.match(/<p class="note">(Free to download, with optional in-app purchases\.[^<]+)<\/p>/)?.[1];
+  assert.ok(offer && page.includes(offer), 'use the published Anicca catalog offer');
+  assert.doesNotMatch(page, /\$(?:9|49)\.99|iOS 15/);
+  assert.match(page, /iOS 16\.6 or later/);
+  assert.match(page, /iOS 16\.6\+/);
 });
