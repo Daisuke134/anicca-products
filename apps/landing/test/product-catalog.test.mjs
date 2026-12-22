@@ -18,6 +18,6 @@ test('paid services lead to scoped quotes separately from free software',()=>{
  assert.ok(services,'dedicated paid services section');
  assert.match(services,/optional live test.*consent/i);
  assert.match(services,/href="\/enterprise#simulation-diagnostic">[^<]*quote/i);
- assert.match(services,/href="\/managerbench\/ja#compare">[^<]*見積もり/);
+ assert.match(services,/class="btn" href="\/managerbench#compare">[^<]*quote.*\s+<p class="note">.*href="\/managerbench\/ja#compare">[^<]*見積もり/);
  assert.doesNotMatch(services,/mailto:|\bfree\b/i);
 });
