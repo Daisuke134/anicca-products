@@ -61,3 +61,13 @@ test('Data Lab licence links and FAQ use the Enterprise inbox and keep the four 
     'Please leave confidential or third-party personal data out of email.',
   ]);
 });
+
+test('buyers can copy the address and subjects without opening a mail app', () => {
+  const section = page.split('id="simulation-diagnostic"')[1].split('</Section>')[0];
+  const text = section.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  for (const [offer, label] of [['DIAGNOSTIC', 'Simulation only'], ['INTERVENTION', 'Simulation with live test']]) {
+    const link = new URL(page.match(new RegExp(`const ${offer}_MAILTO =\\s*'([^']+)'`))[1]);
+    assert.ok(text.includes(link.pathname), 'visible company address');
+    assert.ok(text.includes(`${label} ${link.searchParams.get('subject')}`), label);
+  }
+});
