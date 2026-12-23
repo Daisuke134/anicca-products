@@ -6,6 +6,8 @@ Both email links request the same three fields and use the same company mailbox.
 
 For a paid comparison of two models against a baseline, link to the existing ManagerBench quote section at /managerbench#compare. Keep the four-week financial-crime pilot separate. An inquiry records interest only. It does not place an order or authorize a live test.
 
+When buyers select the paid comparison in the inquiry form or open `/inquiry?offer=comparison`, show a bilingual example covering the decision, target population, current baseline and desired timing above the question box. Let it wrap on small screens and stay visible while typing. Switching away restores the original message A/B example without changing the buyer’s text or the submission fields.
+
 ## Paid services in the product catalog
 
 The [Japanese homepage](https://aniccaai.com/ja) links to the English [catalog](https://aniccaai.com/products/). In `public/products/index.html`, separate paid services from the nine products. Link the simulation and optional consent-based test to [/enterprise#simulation-diagnostic](https://aniccaai.com/enterprise#simulation-diagnostic). Use the [English ManagerBench quote](https://aniccaai.com/managerbench#compare) as the main comparison button and place a smaller [Japanese quote link](https://aniccaai.com/managerbench/ja#compare) below it. Keep quote forms and pricing on the destination pages.

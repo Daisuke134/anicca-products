@@ -71,3 +71,15 @@ test('buyers can copy the address and subjects without opening a mail app', () =
     assert.ok(text.includes(`${label} ${link.searchParams.get('subject')}`), label);
   }
 });
+
+test('only the comparison shows a bilingual four-part example above the question box', () => {
+  const form = read('../app/inquiry/InquiryForm.tsx');
+  assert.ok(form.includes("const isComparison = offer === 'comparison'"));
+  const label = form.split('htmlFor="question"')[1].split('</label>')[0];
+  const example = label.match(/isComparison && \(([\s\S]*?)\)\}/)?.[1];
+  assert.ok(example);
+  for (const field of ['Decision', 'Target population', 'Current baseline', 'Desired timing', '判断', '対象集団', '現行基準', '希望時期']) {
+    assert.ok(example.includes(field), field);
+  }
+  assert.match(form, /placeholder=\{isComparison \? undefined : 'Example: Does message A or message B .*メッセージAとB/);
+});
