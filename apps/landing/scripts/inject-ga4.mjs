@@ -43,6 +43,22 @@ export function injectGaIntoHtml(html) {
     html = html.replace(/<\/body>/i, listener + '</body>');
   }
   if (html.includes(GA_MEASUREMENT_ID)) return html;
+  // Checkout returns contain a download credential. Never load GA on that visit.
+  if (html.includes('id="sale"') && html.includes('let_go_offline')) {
+    const tag = `<script id="let-go-analytics">(()=>{
+      const query=new URLSearchParams(location.search);
+      if(query.has("session_id")||query.has("success"))return;
+      window.dataLayer=window.dataLayer||[];
+      window.gtag=function(){window.dataLayer.push(arguments)};
+      window.gtag("js",new Date());
+      window.gtag("config","${GA_MEASUREMENT_ID}");
+      const script=document.createElement("script");
+      script.async=true;
+      script.src="https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}";
+      document.head.appendChild(script);
+    })()</script>`;
+    return html.replace(/<\/head>/i, tag + "</head>");
+  }
   if (/<\/head>/i.test(html)) return html.replace(/<\/head>/i, `${GA_SNIPPET}</head>`);
   if (/<\/body>/i.test(html)) return html.replace(/<\/body>/i, `${GA_SNIPPET}</body>`);
   return html;
