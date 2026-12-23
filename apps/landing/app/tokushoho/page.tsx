@@ -125,6 +125,13 @@ export default function TokushohoPage() {
       <p className="mt-4 text-muted-foreground">
         以下は、ウェブサイト上で提供する買い切りデジタルコンテンツに関する表記です。
       </p>
+      <h3 className="mt-8 font-semibold"><a href="/let-go/" className="underline">Let Go お持ち帰り版</a></h3>
+      <p className="mt-2 text-muted-foreground">
+        ゲームと7日分のカード1セット。税込500円、買い切り。PC版Chrome、WebGL 2対応環境が必要です。
+        購入手続き完了時にクレジットカード（Stripe）で決済し、直後に完了画面からZIPをダウンロードできます。
+        通信費はお客様負担です。個人利用限定です。お客様都合の取消・返品はできません。不具合時は全額返金します。
+        再取得・不具合は上記メールアドレスに購入日時と購入時のメールアドレスをご連絡ください。
+      </p>
       <dl className="mt-8 space-y-6">
         <div>
           <dt className="font-semibold text-foreground">商品名</dt>
