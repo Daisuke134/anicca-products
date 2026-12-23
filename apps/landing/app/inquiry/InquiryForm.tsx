@@ -29,6 +29,7 @@ type Result = { ok: true; intervention_id: string } | { ok: false };
 
 export default function InquiryForm() {
   const [offer, setOffer] = useState('diagnostic');
+  const isComparison = offer === 'comparison';
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [contact, setContact] = useState('');
@@ -181,6 +182,14 @@ export default function InquiryForm() {
       <div>
         <label className="block text-sm font-medium text-[hsl(var(--text-primary))]" htmlFor="question">
           One question you want to test / 検証したい問い *
+          {isComparison && (
+            <span className="mt-2 block font-normal text-[hsl(var(--text-secondary))]">
+              “Which requests from new subscribers should we prioritize? We answer them in the order they arrive.
+              We’d like to compare options by the end of next month.”
+              <br />
+              「新規契約者からの問い合わせに、今は受付順で対応しています。どれを優先すべきか、来月末までに比較したいです。」
+            </span>
+          )}
         </label>
         <textarea
           id="question"
@@ -190,7 +199,7 @@ export default function InquiryForm() {
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           className="mt-2 w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--surface))] px-3 py-2 text-base text-[hsl(var(--text-primary))]"
-          placeholder="Example: Does message A or message B make more people reply? / 例：メッセージAとBでは、どちらがより多く返信されるか。"
+          placeholder={isComparison ? undefined : 'Example: Does message A or message B make more people reply? / 例：メッセージAとBでは、どちらがより多く返信されるか。'}
         />
         <p className="mt-1 text-xs text-[hsl(var(--text-secondary))]">
           Do not attach or paste customer data, personal data or confidential information. / 顧客データ・個人情報・機密情報は書き込まないでください。
