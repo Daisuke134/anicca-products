@@ -78,7 +78,7 @@ test('only the comparison shows a bilingual four-part example above the question
   const label = form.split('htmlFor="question"')[1].split('</label>')[0];
   const example = label.match(/isComparison && \(([\s\S]*?)\)\}/)?.[1];
   assert.ok(example);
-  for (const field of ['Decision', 'Target population', 'Current baseline', 'Desired timing', '判断', '対象集団', '現行基準', '希望時期']) {
+  for (const field of ['prioritize', 'new subscribers', 'order they arrive', 'end of next month', '優先', '新規契約者', '受付順', '来月末']) {
     assert.ok(example.includes(field), field);
   }
   assert.match(form, /placeholder=\{isComparison \? undefined : 'Example: Does message A or message B .*メッセージAとB/);

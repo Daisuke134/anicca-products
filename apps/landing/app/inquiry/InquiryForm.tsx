@@ -184,10 +184,10 @@ export default function InquiryForm() {
           One question you want to test / 検証したい問い *
           {isComparison && (
             <span className="mt-2 block font-normal text-[hsl(var(--text-secondary))]">
-              Example — Decision: Which support tickets should we prioritize? Target population: new subscribers.
-              Current baseline: first come, first served. Desired timing: by the end of next month.
+              “Which requests from new subscribers should we prioritize? We answer them in the order they arrive.
+              We’d like to compare options by the end of next month.”
               <br />
-              例：判断は「どの問い合わせを優先するか」。対象集団は新規契約者。現行基準は受付順。希望時期は来月末まで。
+              「新規契約者からの問い合わせに、今は受付順で対応しています。どれを優先すべきか、来月末までに比較したいです。」
             </span>
           )}
         </label>
