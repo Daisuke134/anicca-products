@@ -25,3 +25,17 @@ test('完了時は再購入を防ぎ、注文を検証する関数にだけ渡�
  assert.equal(el.download.href,'/.netlify/functions/let-go-download?session_id=cs_live_ABC123')
  assert.ok(el.buy.hidden)
 })
+
+import {injectGaIntoHtml} from '../scripts/inject-ga4.mjs'
+test('本番の注文画面では外部解析を読み込まず無料版の計測は残す',()=>{
+ const page=injectGaIntoHtml(html)
+ assert.doesNotMatch(page,/<script[^>]* src="https:\/\/www.googletagmanager/)
+ const js=page.match(/<script id="let-go-analytics">([\s\S]*?)<\/script>/)[1]
+ for(const search of ['?success=1&session_id=cs_live_ABC','?session_id=x','?success=1','?utm_source=x']){
+  const loaded=[]
+  const context={location:{search},URLSearchParams,document:{createElement:()=>({}),head:{appendChild:s=>loaded.push(s.src)}}}
+  context.window=context
+  runInNewContext(js,context)
+  assert.equal(loaded.length,search.includes('utm')?1:0)
+ }
+})
