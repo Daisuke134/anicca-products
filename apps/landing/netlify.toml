@@ -331,3 +331,18 @@
   from = "/anicca-aside/privacy"
   to = "/aside/privacy/"
   status = 301
+
+# Old client-work / services URLs had no page. Send them to the enterprise quote page
+# (2026-12-23, T1222-1740-OWN-SITE-CLIENT-WORK). Keep this block identical in both
+# netlify.toml files.
+[[redirects]]
+  from = "/services"
+  to = "/enterprise"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/client-work"
+  to = "/enterprise"
+  status = 301
+  force = true

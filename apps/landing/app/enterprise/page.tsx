@@ -134,6 +134,12 @@ export default function EnterprisePage() {
               <CTA href={INTERVENTION_MAILTO} variant="link">
                 Quote with optional live test
               </CTA>
+              <a href="/inquiry?offer=diagnostic" className="text-sm underline underline-offset-4">
+                Use the online quote form (simulation only)
+              </a>
+              <a href="/inquiry?offer=intervention" className="text-sm underline underline-offset-4">
+                Use the online quote form (with optional live test)
+              </a>
             </div>
             <div className="mt-3 break-words text-sm leading-relaxed text-[hsl(var(--text-secondary))]">
               <p>If the links don&apos;t open, email <strong>anicca-agent@inkboxmail.com</strong> with the matching subject.</p>
@@ -240,6 +246,9 @@ export default function EnterprisePage() {
               <CTA href={PILOT_MAILTO} variant="link">
                 Request the pilot spec (prefilled email)
               </CTA>
+              <p className="mt-2 text-sm">
+                Or <a href="/inquiry?offer=pilot" className="underline underline-offset-4">use the online quote form</a> for the pilot.
+              </p>
               <p className="mt-4 text-sm text-[hsl(var(--text-secondary))]">
                 Model card: huggingface.co/anicca-agent/manager-v0. Anicca is a research lab in Tokyo (The Simulation Company).{' '}
                 <a href="/about" className="underline underline-offset-4 hover:text-[hsl(var(--text-primary))]">
