@@ -8,6 +8,7 @@ const { isAttributionTokenForLang } = require('../../lib/checkout-attribution.cj
 const { AI_MONK_BOOK_PRODUCT, getAiMonkBook } = require('./_lib/ai-monk-books.js');
 const { LM_OPS_GUIDE_PRODUCT, getLmOpsGuide } = require('./_lib/lm-ops-guide.js');
 
+const game = require('./_lib/let-go.js');
 const STRIPE_API_VERSION = '2026-04-22.dahlia';
 
 async function checkoutHandler(event, dependencies = {}) {
@@ -25,6 +26,7 @@ async function checkoutHandler(event, dependencies = {}) {
   const isWriter = body.product === 'writer_article' || body.product === 'writer_archive';
   const isAiMonkBook = body.product === AI_MONK_BOOK_PRODUCT;
   const isLmOpsGuide = body.product === LM_OPS_GUIDE_PRODUCT;
+  const isGame = body.product === game.product;
   let params;
 
   if (isWriter) {
@@ -59,6 +61,26 @@ async function checkoutHandler(event, dependencies = {}) {
       'metadata[book_sku]': book.sku,
       'metadata[lang]': book.language,
       customer_creation: 'always',
+    });
+  } else if (isGame) {
+    if (body.lang !== 'jp' || (body.mode && body.mode !== 'payment')) {
+      return { statusCode: 400, body: 'invalid game edition or mode' };
+    }
+    if (!stripeKey) return { statusCode: 500, body: 'missing config' };
+    if (!await game.readArchive(event, dependencies)) return { statusCode: 503, body: 'game unavailable' };
+    params = new URLSearchParams({
+      mode: 'payment',
+      'payment_method_types[0]': 'card',
+      'custom_text[submit][message]': 'PC版Chrome・WebGL 2用。決済直後にZIPを保存してください。お客様都合の返品・取消不可。不具合は全額返金。',
+      'line_items[0][price_data][currency]': game.currency,
+      'line_items[0][price_data][unit_amount]': String(game.amount),
+      'line_items[0][price_data][product_data][name]': 'Anicca Let Go オフライン版 ＋ 7日分の振り返りカード',
+      'line_items[0][quantity]': '1',
+      success_url: 'https://aniccaai.com/let-go/?success=1&session_id={CHECKOUT_SESSION_ID}',
+      cancel_url: 'https://aniccaai.com/let-go/?cancel=1',
+      'metadata[product]': game.product,
+      'metadata[sku]': game.sku,
+      'metadata[lang]': 'jp',
     });
   } else if (isLmOpsGuide) {
     if ((body.mode && body.mode !== 'payment') || (body.lang && body.lang !== 'ja')) {
@@ -122,7 +144,7 @@ async function checkoutHandler(event, dependencies = {}) {
     Authorization: 'Basic ' + Buffer.from(stripeKey + ':').toString('base64'),
     'Content-Type': 'application/x-www-form-urlencoded',
   };
-  if (isWriter || isAiMonkBook || isLmOpsGuide) headers['Stripe-Version'] = STRIPE_API_VERSION;
+  if (isWriter || isAiMonkBook || isLmOpsGuide || isGame) headers['Stripe-Version'] = STRIPE_API_VERSION;
   const stripeResponse = await fetchImpl('https://api.stripe.com/v1/checkout/sessions', {
     method: 'POST',
     headers,
@@ -130,7 +152,7 @@ async function checkoutHandler(event, dependencies = {}) {
   });
   const data = await stripeResponse.json();
   if (!stripeResponse.ok) {
-    if (isAiMonkBook || isLmOpsGuide) return { statusCode: 502, body: 'checkout unavailable' };
+    if (isAiMonkBook || isLmOpsGuide || isGame) return { statusCode: 502, body: 'checkout unavailable' };
     return { statusCode: stripeResponse.status, body: JSON.stringify(data) };
   }
   return {

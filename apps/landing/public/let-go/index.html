@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>指を離した、そのあとに。｜Anicca</title>
 <meta name="description" content="小鳥と川を渡るゲームで、考えから少し離れられるか。30秒待つ場合との比較を、図と架空の数値で試せます。">
 <link rel="canonical" href="https://aniccaai.com/let-go/">
@@ -8,12 +8,45 @@
 *{box-sizing:border-box}body{margin:auto;background:#faf9f4;color:#203932;font:17px/1.85 system-ui,sans-serif}main,nav,footer{width:min(92%,880px);margin:auto}nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav,footer{padding:24px 0;font-size:14px}nav strong{letter-spacing:.2em}a{color:#195846;text-underline-offset:.25em}header{background:#182e2c;color:white;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1fr 42%}header div{padding:clamp(24px,5vw,50px)}header img{width:100%;height:100%;object-fit:cover;min-height:0;max-height:580px}h1,h2{font:500 clamp(28px,4vw,42px)/1.5 "Hiragino Mincho ProN","Yu Mincho",serif;margin:.45em 0;letter-spacing:-.04em}h1{font-size:clamp(34px,5vw,52px)}small{font-size:14px}header small{color:#f1c298}.cta{display:inline-block;background:#ffdfbe;color:#132821;padding:12px 22px;border-radius:50px;text-decoration:none;font-weight:650}section{padding:44px 0;border-bottom:1px solid #ced9cf}section>small{letter-spacing:.15em;color:#47645c}.flow{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:10px;margin:24px 0}.flow>*{background:#e6efe9;padding:15px 7px;border-radius:12px}.flow strong{grid-column:1/-1;background:#24473c;color:white}.flow span{font-weight:600}.flow small{display:block;font-weight:400}.lab{background:#fff;border:1px solid #d6dfd7;padding:clamp(17px,4vw,36px);border-radius:20px}.lab p{margin:.5em 0}label{display:block;margin:20px 0}select{font:inherit;color:inherit;border:1px solid #9dbbb0;border-radius:8px;padding:7px 12px;background:white}output{display:block;padding:18px;background:#f8e9d8;border-radius:12px}output b{font-size:38px;line-height:1.3;font-variant-numeric:tabular-nums;display:block}ol{padding-left:1.45em}li{margin:12px 0}li::marker{color:#96603e;font-weight:600}
 @media(max-width:660px){header{display:flex;flex-direction:column-reverse}header img{height:235px;object-position:50% 46%}section{padding:32px 0}body{font-size:16px}.flow small{font-size:13px}.line{gap:6px}}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:20px 0}.stats div{padding:16px;border:1px solid #ced9cf;border-radius:15px;background:white}.stats dt{font-size:14px}.stats dd{margin:0;font-size:clamp(23px,4vw,34px);font-weight:600}.bars div{display:grid;grid-template-columns:5em 1fr 3em;gap:6px;align-items:center;font-size:16px;margin:10px 0}.bars i{display:block;background:#e4e7df;border-radius:5px;overflow:hidden}.bars i:before{content:"";display:block;background:#377968;height:14px;width:var(--pct)}.bars b{text-align:right}
-</style></head><body>
+button.cta{border:none;cursor:pointer;font:inherit;font-weight:bold}button:disabled{opacity:.55}.cta[hidden]{display:none}header a+ a{display:inline-block;margin:10px;color:#ffdfbe}#order{background:#f7ecdf;padding:24px;border-radius:18px;margin:18px 0}#edition .cta,#order .cta{background:#24473c;color:white}#edition{scroll-margin-top:24px}</style></head><body>
 <nav><a href="/ja#let-go"><strong>ANICCA</strong></a><a href="#compare">比較を試す ↓</a></nav>
-<main><header><div><small>THE WORLD YOU CANNOT KEEP</small><h1>指を離した、<br>そのあとに。</h1>
+<main><div id="order" role="status" hidden><p id="message"></p><a hidden class="cta" id="download">購入を確認してZIPを保存</a><p><small>取得できない場合は再購入せず、購入時のメールアドレスと購入日時を添えて <a href="mailto:keiodaisuke@gmail.com">販売者へご連絡ください</a>。カード番号は不要です。</small></p></div><header><div><small>THE WORLD YOU CANNOT KEEP</small><h1>指を離した、<br>そのあとに。</h1>
 <p>画面を長押しすると、小鳥が近づく。輪が満ちたところで手をゆるめると、花びらが川に道をつくる。三度くり返すうちに、指の力はどう変わるでしょう。</p>
-<a class="cta" referrerpolicy="no-referrer" href="https://anicca-let-go.successfulaloes64.chatgpt.site/">ゲームを遊ぶ</a><p><small>日本語・英語（ブラウザの言語に合わせて表示）<br>登録不要。スペースキーでも遊べます。</small></p></div>
+<a class="cta" referrerpolicy="no-referrer" href="https://anicca-let-go.successfulaloes64.chatgpt.site/">無料で遊ぶ</a><a href="#edition">手元に残す · 500円</a><p><small>日本語・英語（ブラウザの言語に合わせて表示）<br>登録不要。スペースキーでも遊べます。</small></p></div>
 <img alt="夕日の中で鳥居の向こうへ続く花びらの道" src="/home/let-go.jpg" width="720" height="1280"></header>
+<section id="edition"><small>LET GO　／　お持ち帰り版</small>
+<h2>ゲームを閉じたあとも、<br>一日ひとつ、手放す練習。</h2>
+<p>「返事はまだかな」と、またスマホを手に取る。そのとき、何を確かめたかったんだろう。そんな日常の一瞬を振り返る、印刷できる日本語のカードを7日分添えました。</p>
+<p>川と月の池の全6面を含む無料版と同じゲームを、ネットにつながず遊べます。研究参加機能は含みません。購入前にこのPCで無料版の動作をお試しください。</p>
+<p><strong>1セット 500円（税込）・買い切り</strong>　自動更新なし<br>
+<small>PC版Chrome・WebGL 2対応環境向け。個人利用限定。カード決済の直後にZIPを保存し、展開して Let-Go.html を開きます。通信費はお客様負担です。お客様都合の返品・取消はできません。不具合時は全額返金します。再取得は購入日時と購入時のメールアドレスで <a href="mailto:keiodaisuke@gmail.com">お問い合わせ</a> ください。<a href="/tokushoho">特定商取引法に基づく表記</a></small></p>
+<button class="cta" id="buy">500円で購入手続きへ</button></section>
+<script id="sale">
+const byId=id=>document.getElementById(id)
+const buy=byId('buy'),download=byId('download'),params=new URLSearchParams(location.search)
+function notice(text){byId('order').hidden=false;byId('message').textContent=text}
+if(params.has('success')||params.has('session_id')){
+ const id=params.get('session_id')
+ history.replaceState(null,'','/let-go/')
+ buy.hidden=true
+ if(params.get('success')==='1'&&/^cs_live_[a-zA-Z0-9]+$/.test(id)){
+  download.href='/.netlify/functions/let-go-download?session_id='+id
+  download.hidden=false
+  notice('この画面を閉じる前に保存してください。ZIPを展開すると、ゲームと7日分のカードがあります。')
+ }else notice('注文を照合できません。お支払い済みの場合はお問い合わせください。')
+}else if(params.has('cancel')) notice('購入手続きを中断しました。引き続き無料で遊べます。')
+buy.onclick=async()=>{
+ if(buy.disabled)return
+ buy.disabled=true
+ try{
+  const res=await fetch('/.netlify/functions/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({product:'let_go_offline',lang:'jp'})})
+  if(!res.ok)throw Error()
+  const data=await res.json()
+  if(!data.url?.startsWith('https://checkout.stripe.com/'))throw Error()
+  location.href=data.url
+ }catch{buy.disabled=false;buy.textContent='接続できませんでした。もう一度試す'}
+}
+</script>
 <section><small>01　体験</small><h2>小鳥をつなぎとめたくなったら。</h2>
 <p>握っていても花びらは散ります。指を離して初めて、景色が動きます。変わっていくものをそのまま保とうとするとき、自分がどれほど力を入れているか。そこに気づくことが、このゲームの狙いです。</p>
 <h3>返信を待つ夜、何度も画面を見てしまう。</h3>
