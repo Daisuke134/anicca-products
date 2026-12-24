@@ -203,7 +203,7 @@ async function handle(event, opts) {
     try { const cached = await store.get(cacheKey); if (cached) return htmlResponse(200, cached, { 'X-Contract-Lang': lang, 'X-Contract-Lang-Cache': 'hit' }); } catch (e) {}
   }
 
-  const key = env.HONNE_LLM_KEY || env.OPENROUTER_API_KEY;
+  const key = env.OPENROUTER_API_KEY || env.HONNE_LLM_KEY;
   const parts = splitParts(source);
   const slots = collectSlots(parts);
   let result = { out: {}, missing: slots.map((_, i) => String(i)) };
