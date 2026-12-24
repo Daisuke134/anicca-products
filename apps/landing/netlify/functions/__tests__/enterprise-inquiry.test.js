@@ -121,6 +121,10 @@ test('each offer maps to the subject the company inquiry counter reads', () => {
       intervention: 'Paid Intervention Inquiry',
       pilot: 'ManagerBench Enterprise Pilot',
       comparison: 'ManagerBench Paid Comparison',
+      contract_entry: 'Contract Work Request: Entry',
+      contract_build: 'Contract Work Request: Build',
+      contract_support: 'Contract Work Request: Monthly Support',
+      contract_option: 'Contract Work Request: Option',
     },
   );
 });
@@ -160,4 +164,49 @@ test('an inquiry is refused when storage is unavailable and only POST/GET count 
   assert.equal(res.statusCode, 503);
   assert.equal((await handle({ httpMethod: 'DELETE' })).statusCode, 405);
   assert.equal((await handle({ httpMethod: 'GET', queryStringParameters: {} })).statusCode, 400);
+});
+
+test('general contract-work offers are accepted, stored with their own subjects, and the count stays PII-free', async () => {
+  const expected = {
+    contract_entry: 'Contract Work Request: Entry',
+    contract_build: 'Contract Work Request: Build',
+    contract_support: 'Contract Work Request: Monthly Support',
+    contract_option: 'Contract Work Request: Option',
+  };
+  const store = memoryStore();
+  const calls = [];
+  const fakeFetch = async (url, init) => {
+    calls.push({ url, body: JSON.parse(init.body) });
+    return { ok: true, status: 200 };
+  };
+  await withEnv({ RESEND_API_KEY: 're_test', RESEND_FROM_EMAIL: 'Anicca <hello@example.test>', SLACK_BOT_TOKEN: '' }, async () => {
+    for (const [offer, subject] of Object.entries(expected)) {
+      assert.equal(OFFERS[offer].subject, subject);
+      const res = await handle(
+        post({ ...GOOD, offer, question: 'INTERNAL UNIT TEST: automate invoice transcription', website: '' }),
+        { getStore: () => store, connectLambda: () => {}, fetch: fakeFetch },
+      );
+      assert.equal(res.statusCode, 200, offer);
+      const body = JSON.parse(res.body);
+      assert.equal(body.subject, subject);
+      assert.equal(body.stored, true);
+    }
+    const stored = store.entries().filter(([key]) => key.startsWith('inquiries/')).map(([, v]) => v);
+    assert.equal(stored.length, 4);
+    assert.ok(stored.every((r) => r.source === 'aniccaai.com/contract'));
+    const mails = calls.filter((c) => c.url === 'https://api.resend.com/emails').map((c) => c.body.subject);
+    assert.deepEqual(mails.sort(), Object.values(expected).sort());
+
+    const count = await handle(
+      { httpMethod: 'GET', queryStringParameters: { action: 'count' } },
+      { getStore: () => store, connectLambda: () => {} },
+    );
+    assert.deepEqual(JSON.parse(count.body), { ok: true, count: 4 });
+  });
+});
+
+test('existing diagnostic offers keep their source and subjects', () => {
+  const { record } = normalize(GOOD);
+  assert.equal(record.source, 'aniccaai.com/inquiry');
+  assert.equal(record.subject, 'Paid Simulation Diagnostic');
 });

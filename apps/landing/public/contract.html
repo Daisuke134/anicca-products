@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>受託開発・業務自動化の依頼 | Contract work: AI development &amp; automation | Anicca</title>
+<meta name="description" content="Claude Code・AIエージェント・n8n・GASで、手作業を自動化し、AI開発・データ処理・アプリ・シミュレーションを受託します。入口パッケージ30,000円、開発パッケージ60,000円〜、月額サポート5,000円。Contract AI development, business automation, data work, apps and simulation from Anicca.">
+<link rel="canonical" href="https://aniccaai.com/contract">
+<meta property="og:title" content="受託開発・業務自動化の依頼 | Anicca Contract Work">
+<meta property="og:description" content="入口パッケージ30,000円（1業務・約5日・動く試作つき）。開発パッケージ60,000円〜。月額サポート5,000円。">
+<meta property="og:url" content="https://aniccaai.com/contract">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#faf9f6;--fg:#1c1b19;--muted:#5b5852;--line:#e3dfd6;--card:#fff;--gold:#a67c2e;--goldbg:#f4ead6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",Roboto,sans-serif;line-height:1.7}
+a{color:var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:#fff}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px;font-size:14px}
+.brand{font-weight:700;letter-spacing:.04em;text-decoration:none;color:var(--fg)}
+.hero{padding:56px 0 28px}
+.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.25;margin:0 0 16px}
+h2{font-size:26px;margin:0 0 14px}
+h3{font-size:19px;margin:0 0 8px}
+.lead{font-size:18px;color:var(--muted);max-width:760px}
+.en{color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--fg);color:#fff;text-decoration:none;font-weight:600}
+.btn.alt{background:var(--goldbg);color:#5a4316;border:1px solid #e2cfa6}
+section{padding:34px 0;border-top:1px solid var(--line)}
+.grid{display:grid;gap:18px}
+@media(min-width:820px){.grid.three{grid-template-columns:repeat(3,1fr)}.grid.two{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.card.featured{border-color:var(--gold);box-shadow:0 0 0 2px var(--goldbg)}
+.price{font-size:30px;font-weight:700;margin:6px 0}
+.price small{font-size:14px;font-weight:500;color:var(--muted)}
+ul{padding-left:20px;margin:8px 0}
+li{margin:3px 0}
+.card .btns{margin-top:auto;padding-top:14px}
+.note{font-size:14px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:#f5f2ea}
+ol.steps li{margin:8px 0}
+form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:14px}
+label{font-weight:600;font-size:14px;display:block}
+input,select,textarea{width:100%;margin-top:6px;padding:10px 12px;border:1px solid #cfcabe;border-radius:8px;font:inherit;background:#fff;color:var(--fg)}
+.row{display:grid;gap:14px}
+@media(min-width:700px){.row{grid-template-columns:1fr 1fr}}
+button{justify-self:start;padding:12px 24px;border-radius:999px;border:0;background:var(--gold);color:#18181b;font:inherit;font-weight:700;cursor:pointer}
+button[disabled]{opacity:.6}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.result{border:1px solid var(--gold);background:var(--goldbg);border-radius:12px;padding:16px}
+.err{color:#a3201a}
+footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">ANICCA</a><nav><a href="/contract#request">依頼フォーム / Request</a> · <a href="/enterprise">診断・パイロット / Diagnostics</a></nav></div></header>
+<main class="wrap">
+<div class="hero">
+<p class="kicker">法人・受託 / Enterprise &amp; client work</p>
+<h1>Claude Code・AIエージェントで<br>手作業を自動化し、業務ツールを作ります</h1>
+<p class="lead">AI開発、業務自動化、データ処理、アプリ、シミュレーションを受託します。着手前に<strong>動く試作</strong>をお見せし、確認いただいてから本実装に進みます。納品はソースコード・手順書・テストログです。</p>
+<p class="lead en">We take contract work in AI development, business automation, data processing, apps and simulation, built with Claude Code, AI agents, n8n, Dify and GAS. You see a <strong>working prototype</strong> before the full build. Delivery includes source code, a run guide and test logs.</p>
+<div class="btns"><a class="btn" href="#request">依頼フォームを送る / Send a request</a><a class="btn alt" href="#packages">パッケージを見る / See packages</a></div>
+</div>
+
+<section id="services">
+<h2>受けられる仕事 / What we build</h2>
+<div class="grid two">
+<div><h3>業務自動化 / Business automation</h3><ul>
+<li>請求書PDF・Excel・スプレッドシートへの転記、集計、レポート作成</li>
+<li>Gmail・問い合わせフォームの分類、要約、担当への振り分け</li>
+<li>決まったサイト・受信箱・CSVからの情報収集と一覧化、Slack通知</li>
+<li class="en">Invoice, Excel and spreadsheet transcription, inbox classification, scheduled collection and notifications.</li></ul></div>
+<div><h3>AI開発・AIエージェント / AI development &amp; agents</h3><ul>
+<li>社内文書を探すRAG、業務専用のAIエージェント、Claude Code を使った開発</li>
+<li>n8n・Dify・GAS・Python によるワークフロー連携</li>
+<li class="en">RAG over internal documents, task-specific AI agents, workflow integrations.</li></ul></div>
+<div><h3>データ・アプリ / Data work &amp; apps</h3><ul>
+<li>データ整形・照合・抽出、集計ダッシュボード、小さな管理画面</li>
+<li>Webアプリ、iPhoneアプリの試作と公開準備</li>
+<li class="en">Data cleaning and matching, dashboards, small internal tools, web and iPhone app prototypes.</li></ul></div>
+<div><h3>シミュレーション / Simulation</h3><ul>
+<li>顧客や利用者の行動をシミュレーションし、2つの案を比べる診断</li>
+<li class="en">Behavioral simulation to compare two options. See the <a href="/enterprise#simulation-diagnostic">paid simulation diagnostic</a> and <a href="/managerbench#compare">ManagerBench comparison</a>.</li></ul></div>
+</div>
+</section>
+
+<section id="packages">
+<h2>3つのパッケージ / Three packages</h2>
+<p class="note">価格はすべて税込です。/ All prices include tax.</p>
+<div class="grid three">
+<div class="card featured" id="entry">
+<p class="kicker">入口 / Entry</p>
+<h3>入口パッケージ：1業務の自動化</h3>
+<p class="en">Entry package: automate or build one workflow</p>
+<div class="price">30,000円 <small>/ ¥30,000</small></div>
+<ul>
+<li>対象業務1つ、修正1回</li>
+<li>納期：範囲確定後 約5日</li>
+<li>動く試作を先に確認</li>
+<li>納品後7日間の質問対応</li>
+</ul>
+<p class="note">納品物：ソースコード、手順書、テストログ（成功時と失敗時の動き）<br>You get: source code, run guide, test logs (success and failure cases). One workflow, one revision round, about 5 days after scope is confirmed, 7 days of questions after delivery.</p>
+<div class="btns"><a class="btn" href="#request" data-offer="contract_entry">この内容で依頼する / Request</a><a class="btn alt" href="https://buy.stripe.com/eVqaEXf8y3h4fdC9sq28811" rel="noopener">Stripeで支払う ¥30,000 / Pay</a></div>
+</div>
+<div class="card" id="build">
+<p class="kicker">開発 / Build</p>
+<h3>開発パッケージ：2〜3業務＋引き継ぎ</h3>
+<p class="en">Build package: 2–3 workflows plus handover</p>
+<div class="price">60,000円〜 <small>/ from ¥60,000</small></div>
+<ul>
+<li>2〜3業務、または連携を含むツール・アプリ</li>
+<li>手順書と引き継ぎ（60分）</li>
+<li>納期：範囲確定後 約2〜3週間（目安）</li>
+</ul>
+<p class="note">金額は範囲を決めてから確定し、確定後に Stripe の支払いリンクをお送りします。<br>The price is fixed after we agree the scope; we then send a Stripe payment link.</p>
+<div class="btns"><a class="btn" href="#request" data-offer="contract_build">見積もりを依頼する / Request a quote</a></div>
+</div>
+<div class="card" id="support">
+<p class="kicker">継続 / Continuing</p>
+<h3>月額サポート：作って終わりにしない</h3>
+<p class="en">Monthly continuing support</p>
+<div class="price">月 5,000円 <small>/ ¥5,000 per month</small></div>
+<ul>
+<li>納品した自動化・ツール・アプリの修正と小さな改善</li>
+<li>チャットまたはメールでの質問対応</li>
+<li>毎月更新、いつでも解約可</li>
+</ul>
+<p class="note">Fixes, small improvements and questions for what we delivered. Renews monthly, cancel anytime. Stripe may show the price in your local currency with a JPY option.</p>
+<div class="btns"><a class="btn" href="#request" data-offer="contract_support">サポートを相談する / Ask about support</a><a class="btn alt" href="https://buy.stripe.com/bJe6oH0dEdVIaXm7ki28812" rel="noopener">Stripeで申し込む 月5,000円 / Subscribe</a></div>
+</div>
+</div>
+
+<h3 style="margin-top:28px">有料オプション / Paid options</h3>
+<table>
+<tr><th>オプション / Option</th><th>価格 / Price</th></tr>
+<tr><td>追加の業務1件（同じ流れの作業をもう1つ）/ One additional workflow</td><td>+15,000円</td></tr>
+<tr><td>納品後の長期サポート（30日・質問対応）/ 30-day support after delivery</td><td>+5,000円</td></tr>
+</table>
+<p class="note">オプションは依頼フォームで選ぶか、本文に書いてください。金額確定後に Stripe でお支払いいただきます。/ Choose options in the form; options are paid by Stripe after the price is confirmed.</p>
+</section>
+
+<section id="flow">
+<h2>進め方 / How it works</h2>
+<ol class="steps">
+<li><strong>依頼フォーム</strong>：今手作業でやっていること、作りたいものを箇条書きで送ってください。/ Send the form with a short list of the work or idea.</li>
+<li><strong>範囲と金額の確認</strong>：対象を絞り、パッケージと納期をメールで確定します。/ We confirm scope, package, price and delivery date by email.</li>
+<li><strong>動く試作</strong>：サンプルデータで動く試作を作り、実行結果とログをお見せします。/ We build a working prototype on sample data and share the results and logs.</li>
+<li><strong>お支払いと納品</strong>：入口パッケージと月額サポートは上の Stripe リンク、開発パッケージは確定後の Stripe リンクでお支払いいただきます。確認後に本実装し、ソースコード・手順書・テストログを納品します。/ Pay with Stripe (fixed links for entry and monthly support; a link sent after scope for the build), then we deliver source, run guide and test logs.</li>
+</ol>
+<p class="note">お受けしないこと：規約で自動化が認められていないサイトの操作、CAPTCHAの回避、アカウントの譲渡・貸与、パスワードをお預かりする作業。/ We do not automate sites whose terms forbid it, bypass CAPTCHAs, transfer or lend accounts, or take custody of passwords.</p>
+</section>
+
+<section id="work">
+<h2>実際に公開しているもの / Real work you can open</h2>
+<p class="note">事例やお客様の声ではなく、アニッチャが作って公開しているプロダクトとデモです。/ Not case studies or testimonials: products and demos Anicca built and published.</p>
+<ul>
+<li><a href="/dais">プロダクト一覧 / All products</a>：公開中のアプリ、エージェント、Webツール</li>
+<li><a href="/sim-demo/">シミュレーションのデモ / Simulation demo</a></li>
+<li><a href="/society-sim/">社会シミュレーション / Society simulation</a></li>
+<li><a href="/managerbench">ManagerBench</a>：行動シミュレーションの評価ベンチマーク</li>
+<li><a href="/fashion">Anicca Fashion</a>：Stripe 決済つきの自社ストア / our own store with Stripe checkout</li>
+<li><a href="/open/">Open dashboard</a>：公開している会社の計測 / public company measurements</li>
+</ul>
+</section>
+
+<section id="request">
+<h2>依頼フォーム / Request form</h2>
+<p class="note">送信内容はこのサイトに保存され、会社メールに届きます。確認後、メールで返信します。送信は依頼の記録であり、注文の確定ではありません。個人情報・顧客データ・機密情報・パスワードは書かないでください。<br>Your request is stored on this site and sent to the company mailbox. We reply by email. A request is not an order. Do not include personal data, customer data, confidential information or passwords.</p>
+<form id="contract-form" novalidate>
+<div>
+<label for="offer">依頼の種類 / Request type</label>
+<select id="offer" name="offer">
+<option value="contract_entry">入口パッケージ（1業務・30,000円）/ Entry package (one workflow, ¥30,000)</option>
+<option value="contract_build">開発パッケージ（2〜3業務・60,000円〜）/ Build package (2–3 workflows, from ¥60,000)</option>
+<option value="contract_support">月額サポート（月5,000円）/ Monthly continuing support (¥5,000/month)</option>
+<option value="contract_option">有料オプション・その他の依頼 / Paid option or other request</option>
+</select>
+</div>
+<div class="row">
+<div><label for="email">返信先メールアドレス / Reply-to email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+<div><label for="company">会社・チーム / Company and team</label><input id="company" name="company" type="text"></div>
+</div>
+<div class="row">
+<div><label for="contact">お名前 / Your name</label><input id="contact" name="contact" type="text"></div>
+<div><label for="channel">希望納期・予算 / Desired date or budget</label><input id="channel" name="channel" type="text"></div>
+</div>
+<div>
+<label for="question">依頼したい内容 / What you want built *</label>
+<textarea id="question" name="question" rows="6" required placeholder="例：毎月の請求書PDFをスプレッドシートに転記しています。これを自動化したいです。 / Example: We copy invoice PDFs into a spreadsheet every month and want to automate it."></textarea>
+</div>
+<div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<p id="form-error" class="err" role="alert" hidden></p>
+<button type="submit" id="submit-btn">送信する / Send request</button>
+<p class="note">メールの場合：<strong>anicca-agent@inkboxmail.com</strong>（件名「Contract Work Request」）/ By email: same address, subject “Contract Work Request”.</p>
+</form>
+<div id="form-result" class="result" role="status" hidden></div>
+</section>
+
+<section id="diagnostics">
+<h2>シミュレーション診断・ManagerBench / Simulation diagnostics</h2>
+<p>プロダクトチーム向けの有償シミュレーション診断と、金融犯罪チーム向けの ManagerBench パイロット・有償比較は、<a href="/enterprise">法人向けページ / enterprise page</a> と <a href="/inquiry">見積もりフォーム / quote form</a> から依頼できます。</p>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Anicca · <a href="/">Home</a> · <a href="/ja">日本語トップ</a> · <a href="/enterprise">Enterprise</a> · <a href="/privacy/ja">プライバシー</a> · <a href="/terms/ja">利用規約</a></div></footer>
+<script>
+(function(){
+  var ENTRY='https://buy.stripe.com/eVqaEXf8y3h4fdC9sq28811';
+  var SUPPORT='https://buy.stripe.com/bJe6oH0dEdVIaXm7ki28812';
+  var form=document.getElementById('contract-form');
+  var offerSel=document.getElementById('offer');
+  function pick(v){ if(v && Array.prototype.some.call(offerSel.options,function(o){return o.value===v;})) offerSel.value=v; }
+  pick(new URLSearchParams(location.search).get('offer'));
+  Array.prototype.forEach.call(document.querySelectorAll('[data-offer]'),function(a){ a.addEventListener('click',function(){ pick(a.getAttribute('data-offer')); }); });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var err=document.getElementById('form-error'); var btn=document.getElementById('submit-btn');
+    err.hidden=true;
+    var email=document.getElementById('email').value.trim();
+    var q=document.getElementById('question').value.trim();
+    if(email.indexOf('@')<1 || q.length<5){ err.textContent='メールアドレスと依頼内容（5文字以上）を入力してください。 / Enter an email and a request of at least 5 characters.'; err.hidden=false; return; }
+    btn.disabled=true; btn.textContent='送信中… / Sending…';
+    fetch('/.netlify/functions/enterprise-inquiry',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
+      offer:offerSel.value,email:email,company:document.getElementById('company').value,contact:document.getElementById('contact').value,
+      channel:document.getElementById('channel').value,question:q,website:document.getElementById('website').value,
+      locale:/[ぁ-んァ-ヶ一-龯]/.test(q)?'ja':'en'})})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok,d:d};});})
+    .then(function(x){
+      btn.disabled=false; btn.textContent='送信する / Send request';
+      if(x.ok && x.d && x.d.ok){
+        var id=String(x.d.intervention_id||'').replace(/[^a-z0-9-]/gi,'');
+        var box=document.getElementById('form-result');
+        var pay;
+        if(offerSel.value==='contract_entry'){ pay='<p>入口パッケージ（30,000円）はこちらから支払えます：<a href="'+ENTRY+'" rel="noopener">Stripe で支払う</a>（任意のID欄に上のIDを入れてください）。範囲が入口パッケージに合わない場合は、メールで別の金額をご案内します。<br>You can pay the fixed entry package here: <a href="'+ENTRY+'" rel="noopener">Pay ¥30,000 with Stripe</a>. If the scope does not fit, we reply with a different price.</p>'; }
+        else if(offerSel.value==='contract_support'){ pay='<p>月額サポート（月5,000円）：<a href="'+SUPPORT+'" rel="noopener">Stripe で申し込む</a><br>Monthly support: <a href="'+SUPPORT+'" rel="noopener">Subscribe with Stripe</a></p>'; }
+        else { pay='<p>範囲と金額を確定した後に、Stripe の支払いリンクをメールでお送りします。/ After scope and price are agreed, we email a Stripe payment link.</p>'; }
+        box.innerHTML='<h3>受け付けました / Received</h3><p>メールで返信します。お問い合わせID：<strong>'+id+'</strong><br>We reply by email. Your inquiry ID is <strong>'+id+'</strong>.</p>'+pay;
+        box.hidden=false; form.hidden=true; box.scrollIntoView({behavior:'smooth'});
+        return;
+      }
+      err.textContent=(x.d&&x.d.error==='invalid_email')?'メールアドレスを確認してください。 / Check the email address.':'送信できませんでした。anicca-agent@inkboxmail.com へメールしてください。 / Could not send. Please email anicca-agent@inkboxmail.com.';
+      err.hidden=false;
+    })
+    .catch(function(){ btn.disabled=false; btn.textContent='送信する / Send request'; err.textContent='送信できませんでした。anicca-agent@inkboxmail.com へメールしてください。 / Could not send. Please email anicca-agent@inkboxmail.com.'; err.hidden=false; });
+  });
+})();
+</script>
+</body>
+</html>

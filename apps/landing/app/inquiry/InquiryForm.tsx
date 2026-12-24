@@ -23,6 +23,26 @@ const OFFERS = [
     en: 'ManagerBench paid comparison — two models against your current method',
     ja: 'ManagerBench 有償比較 — 2モデルを現行手法と比較',
   },
+  {
+    value: 'contract_entry',
+    en: 'Contract work — entry package, one workflow, ¥30,000',
+    ja: '受託 — 入口パッケージ・1業務・30,000円',
+  },
+  {
+    value: 'contract_build',
+    en: 'Contract work — larger build, 2-3 workflows, from ¥60,000',
+    ja: '受託 — 開発パッケージ・2〜3業務・60,000円〜',
+  },
+  {
+    value: 'contract_support',
+    en: 'Contract work — monthly continuing support, ¥5,000/month',
+    ja: '受託 — 月額サポート・月5,000円',
+  },
+  {
+    value: 'contract_option',
+    en: 'Contract work — paid option or other request',
+    ja: '受託 — 有料オプション・その他の依頼',
+  },
 ];
 
 type Result = { ok: true; intervention_id: string } | { ok: false };

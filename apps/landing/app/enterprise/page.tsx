@@ -109,6 +109,32 @@ export default function EnterprisePage() {
       />
 
       <Section>
+        <div id="contract-work" className="mx-auto max-w-[60rem]">
+          <Reveal>
+            <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[hsl(var(--gold))]">Contract work / 受託</p>
+            <h2 className="mt-3 font-display text-2xl font-semibold text-[hsl(var(--text-primary))]">
+              AI development, automation, data, apps and simulation
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[hsl(var(--text-secondary))]">
+              Need a workflow automated or a tool built? The contract intake lists three packages: an entry package
+              for one workflow (¥30,000, about 5 days, working prototype first), a larger build (from ¥60,000), and
+              monthly continuing support (¥5,000/month). Payment is by Anicca&apos;s own Stripe checkout.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-[hsl(var(--text-secondary))]">
+              AI開発・業務自動化・データ処理・アプリ・シミュレーションの受託は、入口パッケージ（1業務・30,000円）、開発パッケージ（60,000円〜）、
+              月額サポート（月5,000円）から選べます。
+            </p>
+            <p className="mt-4">
+              <a href="/contract" className="underline underline-offset-4">
+                See contract packages and send a request / 受託パッケージと依頼フォーム
+              </a>
+            </p>
+          </Reveal>
+          <div className="mt-10 border-t border-[hsl(var(--border))]" />
+        </div>
+      </Section>
+
+      <Section>
         <div id="simulation-diagnostic" className="mx-auto max-w-[60rem] scroll-mt-24">
           <Reveal>
             <h2 className="font-display text-2xl font-semibold text-[hsl(var(--text-primary))]">

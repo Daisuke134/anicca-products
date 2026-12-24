@@ -85,6 +85,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { linkContractInTree } from "./link-contract-home.mjs";
 
 export const RSS_LINK =
   '<link rel="alternate" type="application/rss+xml" title="Anicca Articles" href="https://aniccaai.com/feed.xml">';
@@ -405,6 +406,9 @@ export function injectGeoHomeIntoTree(root) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const root = process.argv[2] || "out";
   const { scanned, injected } = injectGeoHomeIntoTree(root);
+  // 2026-12-24: after the GEO pass, link the homepage Enterprise / 法人・受託 cards to /contract.
+  const contract = linkContractInTree(root);
+  console.log("link-contract-home: scanned " + contract.scanned + " homepage files, linked /contract in " + contract.changed + ".");
   console.log(
     `inject-geo-home: scanned ${scanned} homepage files under ${root}, injected GEO head parity into ${injected}.`,
   );
