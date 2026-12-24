@@ -1,0 +1,126 @@
+name: Open monthly provenance scrub (#1584)
+
+# One-shot / on-demand repair: replace every monthly source/note in the public
+# /open snapshot with a fixed company-aggregate label (fail closed, #1584).
+# Numeric monthly aggregates are asserted unchanged. Commits to main, then
+# dispatches netlify-deploy.yml (GITHUB_TOKEN pushes do not trigger push workflows).
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/open-monthly-provenance.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: open-monthly-provenance
+  cancel-in-progress: false
+
+jobs:
+  scrub:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Fail-closed monthly provenance scrub
+        id: scrub
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re, sys
+          path = pathlib.Path('apps/landing/public/open/data.json')
+          original = path.read_text(encoding='utf-8')
+          data = json.loads(original)
+          LABEL = 'Company aggregate; itemized transactions withheld'
+
+          def monthly_rows(value):
+              if not isinstance(value, list):
+                  return []
+              return [inside(row, True) for row in value if isinstance(row, dict)]
+
+          def inside(value, in_row):
+              if isinstance(value, list):
+                  return [inside(item, in_row) for item in value]
+              if isinstance(value, dict):
+                  out = {}
+                  for key, child in value.items():
+                      if key == 'monthly':
+                          out[key] = monthly_rows(child)
+                      elif in_row and key in ('source', 'note'):
+                          out[key] = LABEL if isinstance(child, str) else None
+                      else:
+                          out[key] = inside(child, in_row)
+                  return out
+              return value
+
+          def scrub(value):
+              if isinstance(value, list):
+                  return [scrub(item) for item in value]
+              if isinstance(value, dict):
+                  return {key: (monthly_rows(child) if key == 'monthly' else scrub(child))
+                          for key, child in value.items()}
+              return value
+
+          out = scrub(data)
+          if scrub(out) != out:
+              sys.exit('scrub is not idempotent')
+          for before, after in zip(data.get('monthly', []), out.get('monthly', [])):
+              for key in ('month', 'revenue_usd', 'cost_usd', 'gross_profit_usd'):
+                  if before.get(key) != after.get(key):
+                      sys.exit('monthly aggregate changed: ' + key)
+          monthly_blob = json.dumps(out.get('monthly', []), ensure_ascii=False)
+          if re.search(r'[0-9a-f]{16}', monthly_blob) or 'MUFG' in monthly_blob or 'receipt' in monthly_blob.lower():
+              sys.exit('monthly provenance still carries itemized detail')
+          for row in out.get('monthly', []):
+              if row.get('source') != LABEL:
+                  sys.exit('monthly source is not fail-closed')
+          blob = json.dumps(out, ensure_ascii=False, indent=1)
+          changed = blob != original
+          if changed:
+              path.write_text(blob, encoding='utf-8')
+          print('monthly rows:', len(out.get('monthly', [])), 'changed:', changed)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as fh:
+              fh.write('changed=' + ('true' if changed else 'false') + '\n')
+          PY
+
+      - name: Commit scrubbed data.json
+        if: steps.scrub.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "anicca-open-bot"
+          git config user.email "anicca-open-bot@users.noreply.github.com"
+          git add apps/landing/public/open/data.json
+          git commit -m "open: withhold itemized monthly provenance from public data.json (#1584)"
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin main
+            if ! git rebase FETCH_HEAD; then
+              git rebase --abort || true
+              echo "refusing to overwrite a conflicting data.json update" >&2
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              echo "pushed scrubbed data.json"
+              exit 0
+            fi
+          done
+          echo "data.json push did not succeed after 3 attempts" >&2
+          exit 1
+
+      - name: Deploy scrubbed snapshot to production
+        if: steps.scrub.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/netlify-deploy.yml/dispatches" \
+            -d '{"ref":"main"}'
+          echo "dispatched netlify-deploy.yml on main"
