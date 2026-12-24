@@ -14,7 +14,7 @@ const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const SOURCE_URL = 'https://aniccaai.com/contract.html';
 const CHUNKS = 4;
 const JP = /[\u3040-\u30ff\u3400-\u9fff]/;
-const VERSION = 'v1';
+const VERSION = 'v2'; // v2 (2026-12-24): protect markup/JS syntax, retry untranslated Japanese, keep yen prices
 const DIAG = { finish: [], errors: [] };
 
 function splitParts(html) {
@@ -65,7 +65,7 @@ function systemPrompt(lang, name) {
     'Return ONLY a JSON object with exactly the same keys, each value translated into ' + name + ' (language code ' + lang + '). Rules: ' +
     'write natural business language; when a segment gives the same message in Japanese and English (for example "A / B"), output that message only once, in the target language; ' +
     'keep brand and product names (Anicca, ANICCA, Claude Code, n8n, Dify, GAS, Stripe, ManagerBench, Slack, Gmail, Excel), URLs, email addresses, numbers and prices unchanged; ' +
-    'keep HTML entities such as &amp;, tags such as <a ...>, </a>, <br>, <strong>, </strong>, and backslash escapes exactly as they are; ' +
+    'tokens like [[0]], [[1]] stand for markup or code; copy every such token unchanged and keep it in the same position relative to the text around it; ' +
     'keep leading punctuation such as ":" or "：" if present; if a value is only a brand name, keep it; do not add commentary.';
 }
 
@@ -103,16 +103,80 @@ async function callModel(fetchImpl, key, lang, name, obj) {
 
 async function translateAll(fetchImpl, key, lang, name, slots) {
   const out = {};
-  let pending = slots.map((s, i) => String(i)).filter((k) => slots[Number(k)].kind !== 'drop');
-  for (let round = 0; round < 2 && pending.length; round++) {
+  const prot = slots.map((s) => protect(s.kind === 'drop' ? '' : (s.src || s.raw)));
+  const idx = slots.map((s, i) => String(i)).filter((k) => slots[Number(k)].kind !== 'drop');
+  let pending = idx;
+  for (let round = 0; round < 3 && pending.length; round++) {
     const n = round === 0 ? CHUNKS : 2;
     const chunks = Array.from({ length: n }, () => ({}));
-    pending.forEach((k, i) => { const sl = slots[Number(k)]; chunks[i % n][k] = sl.kind === 'drop' ? '' : (sl.src || sl.raw); });
+    pending.forEach((k, i) => { chunks[i % n][k] = prot[Number(k)].masked; });
     const rs = await Promise.allSettled(chunks.filter((c) => Object.keys(c).length).map((c) => callModel(fetchImpl, key, lang, name, c)));
-    for (const r of rs) { if (r.status === 'rejected') DIAG.errors.push(String(r.reason && r.reason.name || 'rejected')); if (r.status === 'fulfilled') for (const [k, v] of Object.entries(r.value)) if (typeof v === 'string' && v.trim()) out[k] = v; }
-    pending = slots.map((s, i) => String(i)).filter((k) => slots[Number(k)].kind !== 'drop' && !(k in out));
+    for (const r of rs) {
+      if (r.status === 'rejected') DIAG.errors.push(String(r.reason && r.reason.name || 'rejected'));
+      if (r.status !== 'fulfilled') continue;
+      for (const [k, v] of Object.entries(r.value)) {
+        const i = Number(k);
+        if (!/^\d+$/.test(k) || !slots[i] || typeof v !== 'string' || !v.trim()) continue;
+        const restored = unprotect(v, prot[i].toks, prot[i].masked);
+        if (restored === null) { DIAG.errors.push('tokens_' + k); continue; }
+        out[k] = fixCurrency(slots[i], restored);
+      }
+    }
+    pending = idx.filter((k) => !(k in out) || looksUntranslated(slots[Number(k)], out[k], lang));
   }
-  return { out, missing: pending };
+  const missing = idx.filter((k) => !(k in out));
+  return { out, missing };
+}
+
+
+// v2: markup, quotes and escapes inside a segment are replaced by [[n]] tokens before the model sees
+// them and restored afterwards. A translation that drops, duplicates or reorders tokens is rejected,
+// so inline HTML and the JavaScript string boundaries of the request form cannot be broken.
+const PROTECT_RE = /<[^<>]*>|\\"|\\'|&[a-zA-Z#0-9]+;|"/g;
+function protect(text) {
+  const toks = [];
+  const masked = String(text).replace(PROTECT_RE, (m) => { toks.push(m); return '[[' + (toks.length - 1) + ']]'; });
+  return { masked, toks };
+}
+function unprotect(masked, toks, maskedSrc) {
+  let found = [...String(masked).matchAll(/\[\[(\d+)\]\]/g)].map((m) => Number(m[1]));
+  let str = String(masked);
+  const ms0 = String(maskedSrc || '');
+  const lastTok = '[[' + (toks.length - 1) + ']]';
+  // Repair a missing boundary token by putting it back at the boundary; any other loss is rejected.
+  if (toks.length && found.length === toks.length - 1) {
+    if (ms0.startsWith('[[0]]') && !found.includes(0) && found.every((n, i) => n === i + 1)) str = '[[0]]' + str.trimStart();
+    else if (ms0.endsWith(lastTok) && !found.includes(toks.length - 1) && found.every((n, i) => n === i)) str = str.trimEnd() + lastTok;
+    found = [...str.matchAll(/\[\[(\d+)\]\]/g)].map((m) => Number(m[1]));
+  }
+  if (found.length !== toks.length) return null;
+  for (let i = 0; i < toks.length; i++) if (found[i] !== i) return null;
+  // Boundary tokens (a quote or tag at the very start or end of a segment) must stay at that boundary,
+  // otherwise e.g. href="' + ENTRY + '" loses its closing quote and the payment link breaks.
+  const ms = String(maskedSrc || '');
+  const last = '[[' + (toks.length - 1) + ']]';
+  if (toks.length && ms.startsWith('[[0]]') && !/^\s*\[\[0\]\]/.test(str)) return null;
+  if (toks.length && ms.endsWith(last) && !str.trimEnd().endsWith(last)) return null;
+  return str.replace(/\[\[(\d+)\]\]/g, (_, n) => toks[Number(n)]);
+}
+const KANA_NOT_DOT = /[\u3040-\u30fa\u30fc-\u30ff]/;
+const CJK_LANGS = /^(zh|ja)/;
+const NAV_LABELS = new Set(['日本語', '简体中文', '繁體中文']); // language switcher labels stay in their own language
+function looksUntranslated(slot, v, lang) {
+  const src = (slot.src || slot.raw).trim();
+  if (NAV_LABELS.has(src)) return false;
+  if (!JP.test(src)) return false;
+  const t = String(v).trim();
+  if (t === src || t === slot.raw.trim()) return true;
+  if (!CJK_LANGS.test(lang) && KANA_NOT_DOT.test(t)) return true;
+  return false;
+}
+// Prices on /contract are yen. Some languages (seen for Dutch) rewrite 円/¥ as €, which changes the price.
+// Put the yen sign back instead of dropping the translation.
+function fixCurrency(slot, v) {
+  const src = slot.src || slot.raw;
+  if (!/[円¥]/.test(src) || /[€£]/.test(src)) return v;
+  return String(v).replace(/€\s?(?=\d)/g, '¥').replace(/(\d)\s?€/g, '$1 ¥').replace(/\bEUR\s?(?=\d)/g, '¥');
 }
 
 function escapeText(v) { return v.replace(/<(?!\/?(a|strong|br|em|b)\b)/gi, '&lt;'); }
@@ -228,14 +292,18 @@ async function handle(event, opts) {
   h = h.replace('</head>', '<meta name="x-generated-language" content="' + lang + '">\n<style>.en,p.lead.en{display:none}</style>\n</head>');
   h = addNav(h, lang);
   h = h.replace('</body>', '<!-- generated at request time from https://aniccaai.com/contract into ' + lang + ' by ' + MODEL + '; slots ' + done + '/' + slots.length + '; source ' + hash + ' -->\n</body>');
-  if (store) { try { await store.set(cacheKey, h); } catch (e) {} }
-  return htmlResponse(200, h, { 'X-Contract-Lang': lang, 'X-Contract-Lang-Cache': 'miss', 'X-Contract-Lang-Slots': done + '/' + slots.length });
+  const leftJP = slots.filter((sl, i) => sl.kind !== 'drop' && looksUntranslated(sl, typeof result.out[i] === 'string' ? result.out[i] : (sl.src || sl.raw), lang)).length;
+  if (store && leftJP === 0) { try { await store.set(cacheKey, h); } catch (e) {} }
+  return htmlResponse(200, h, { 'X-Contract-Lang': lang, 'X-Contract-Lang-Cache': leftJP === 0 ? 'miss' : 'miss-partial', 'X-Contract-Lang-Slots': done + '/' + slots.length, 'X-Contract-Lang-Left': String(leftJP) });
 }
 
 exports.handle = handle;
 exports.collectSlots = collectSlots;
 exports.splitParts = splitParts;
 exports.scriptStats = scriptStats;
+exports.protect = protect;
+exports.unprotect = unprotect;
+exports.looksUntranslated = looksUntranslated;
 
 exports.handler = async (event) => {
   let store = null;

@@ -29,9 +29,41 @@ const REPLACEMENTS = [
   ['<a href="/enterprise">法人</a>', '<a href="/contract">法人・受託</a>'],
 ];
 
+// 2026-12-24 23:42 JST: the contract card sits near the bottom of the homepage, so buyers had to
+// scroll past the whole page. Put the paid entry offer (one workflow, ¥30,000, working prototype
+// first) in the top navigation as well. Idempotent: skipped once the nav already links /contract.
+const NAV_LINKS = [
+  ['<a href="/blog">Articles</a>', '<a href="/contract" data-nav-contract>Contract work · ¥30,000</a><a href="/blog">Articles</a>'],
+  ['<a href="/blog">記事</a>', '<a href="/contract" data-nav-contract>受託開発 · 30,000円</a><a href="/blog">記事</a>'],
+];
+
 export function linkContractFromHomepage(html) {
   let out = html;
   for (const [from, to] of REPLACEMENTS) out = out.split(from).join(to);
+  if (!out.includes('data-nav-contract')) {
+    for (const [from, to] of NAV_LINKS) {
+      const navStart = out.indexOf('<nav>');
+      const navEnd = out.indexOf('</nav>', navStart);
+      if (navStart < 0 || navEnd < 0) continue;
+      const nav = out.slice(navStart, navEnd);
+      if (!nav.includes(from)) continue;
+      out = out.slice(0, navStart) + nav.replace(from, to) + out.slice(navEnd);
+      break;
+    }
+  }
+  // Mobile hides every nav link except the language switch (nav a:not(.lang){display:none} under
+  // 780px), so also add one visible line under the hero links. It uses the existing .dashboard style.
+  if (!out.includes('data-hero-contract')) {
+    const hero = [
+      ['<a class="down" href="#surfaces">From chat to live comedy <span aria-hidden="true">↓</span></a>',
+       '<a class="dashboard" href="/contract" data-hero-contract>Companies: automate one workflow with Claude Code, ¥30,000, working prototype first <span aria-hidden="true">→</span></a>\n'],
+      ['<a class="down" href="#surfaces">チャットから舞台まで <span aria-hidden="true">↓</span></a>',
+       '<a class="dashboard" href="/contract" data-hero-contract>法人の方へ：Claude Codeで1業務を自動化、30,000円、動く試作を先に確認 <span aria-hidden="true">→</span></a>\n'],
+    ];
+    for (const [from, to] of hero) {
+      if (out.includes(from)) { out = out.replace(from, to + from); break; }
+    }
+  }
   return out;
 }
 
