@@ -15,6 +15,7 @@ const SOURCE_URL = 'https://aniccaai.com/contract.html';
 const CHUNKS = 4;
 const JP = /[\u3040-\u30ff\u3400-\u9fff]/;
 const VERSION = 'v1';
+const DIAG = { finish: [], errors: [] };
 
 function splitParts(html) {
   return html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->|<[^>]+>)/g);
@@ -93,8 +94,9 @@ async function callModel(fetchImpl, key, lang, name, obj) {
       body: JSON.stringify({ model: MODEL, reasoning: { enabled: false }, max_tokens: 8000, response_format: { type: 'json_object' },
         messages: [{ role: 'system', content: systemPrompt(lang, name) }, { role: 'user', content: JSON.stringify(obj) }] }),
     });
-    if (!res.ok) throw new Error('upstream_' + res.status);
+    if (!res.ok) { DIAG.errors.push('upstream_' + res.status); throw new Error('upstream_' + res.status); }
     const d = await res.json();
+    DIAG.finish.push(d.choices && d.choices[0] && d.choices[0].finish_reason);
     return parseObjects(d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content);
   } finally { clearTimeout(timer); }
 }
@@ -107,7 +109,7 @@ async function translateAll(fetchImpl, key, lang, name, slots) {
     const chunks = Array.from({ length: n }, () => ({}));
     pending.forEach((k, i) => { const sl = slots[Number(k)]; chunks[i % n][k] = sl.kind === 'drop' ? '' : (sl.src || sl.raw); });
     const rs = await Promise.allSettled(chunks.filter((c) => Object.keys(c).length).map((c) => callModel(fetchImpl, key, lang, name, c)));
-    for (const r of rs) if (r.status === 'fulfilled') for (const [k, v] of Object.entries(r.value)) if (typeof v === 'string' && v.trim()) out[k] = v;
+    for (const r of rs) { if (r.status === 'rejected') DIAG.errors.push(String(r.reason && r.reason.name || 'rejected')); if (r.status === 'fulfilled') for (const [k, v] of Object.entries(r.value)) if (typeof v === 'string' && v.trim()) out[k] = v; }
     pending = slots.map((s, i) => String(i)).filter((k) => slots[Number(k)].kind !== 'drop' && !(k in out));
   }
   return { out, missing: pending };
@@ -205,7 +207,7 @@ async function handle(event, opts) {
   const parts = splitParts(source);
   const slots = collectSlots(parts);
   let result = { out: {}, missing: slots.map((_, i) => String(i)) };
-  if (key) { try { result = await translateAll(fetchImpl, key, lang, langName(lang), slots); } catch (e) {} }
+  if (key) { try { result = await translateAll(fetchImpl, key, lang, langName(lang), slots); } catch (e) { DIAG.errors.push('translate_' + (e && e.name)); } }
 
   const translatable = slots.filter((s) => s.kind !== 'drop').length;
   const done = translatable - result.missing.length;
@@ -215,7 +217,7 @@ async function handle(event, opts) {
   if (!ok) {
     let h = addNav(source.replace('</head>', alternates + '\n</head>'), '');
     h = h.replace('<main class="wrap">', '<main class="wrap"><p class="note" role="status">This page is shown in Japanese and English because the ' + langName(lang) + ' version could not be generated right now.</p>');
-    return htmlResponse(503, h, { 'X-Contract-Lang': 'fallback', 'Cache-Control': 'no-store', 'Retry-After': '60' });
+    return htmlResponse(503, h, { 'X-Contract-Lang': 'fallback', 'X-Contract-Lang-Diag': ['key=' + (key ? 'set' : 'missing'), 'slots=' + slots.length, 'translatable=' + translatable, 'done=' + done, 'changed=' + changed, 'finish=' + DIAG.finish.join('/'), 'errors=' + DIAG.errors.join('/')].join(';'), 'Cache-Control': 'no-store', 'Retry-After': '60' });
   }
 
   let h = rebuild(parts, slots, result.out);
