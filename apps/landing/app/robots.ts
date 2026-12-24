@@ -44,6 +44,6 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "*", allow: "/" },
       { userAgent: AI_CRAWLERS, allow: "/" },
     ],
-    sitemap: "https://aniccaai.com/sitemap.xml",
+    sitemap: ["https://aniccaai.com/sitemap.xml", "https://aniccaai.com/sitemap-contract.xml"],
   };
 }
