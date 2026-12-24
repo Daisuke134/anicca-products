@@ -189,6 +189,13 @@ footer{padding:30px 0;border-top:1px solid var(--line);font-size:14px;color:var(
 <li><a href="/fashion">Anicca Fashion</a>：Stripe 決済つきの自社ストア / our own store with Stripe checkout</li>
 <li><a href="/open/">Open dashboard</a>：公開している会社の計測 / public company measurements</li>
 </ul>
+<h3 style="margin-top:28px">動く試作の実測例 / Working prototype examples</h3>
+<p class="note">見積もりの前に、依頼内容に合わせて動く試作とテストを作り、実行結果をお見せします。下は社内の納品記録に残る試作を 2026-12-25 に再実行した実測値です（顧客名は出していません）。 / Before quoting we build a working prototype and tests for the request and show the results. These are re-run measurements from 2026-12-25 on prototypes kept in our delivery records (client names omitted).</p>
+<ul>
+<li>Instagram Direct の自動応答：カタログにない価格は答えず、購入や値引きの相談は担当者へ引き継ぎ、配信停止（opt-out）、Meta webhook の署名検証、重複メッセージの排除つき — <strong>pytest: 54 passed</strong></li>
+<li>WhatsApp と WordPress の住所カバレッジ判定〜契約：KML/KMZ の地図判定、プラン案内、契約、スプレッドシート記録、Meta webhook の署名検証、n8n 連携 — <strong>pytest: 107 passed</strong></li>
+<li>コード・見積のレビューツール：セキュリティ、タイムアウト、ログ、個人情報などの規則を検査して報告書を出力 — <strong>pytest: 57 passed</strong></li>
+</ul>
 </section>
 
 <section id="request">
