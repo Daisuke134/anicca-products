@@ -1,0 +1,58 @@
+name: loop-observability-watchdog
+# Public repo Actions are free. Private anicca-ops Actions are blocked by billing.
+# Every 30 minutes, check every company loop and write the report back to anicca-ops.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: loop-observability-watchdog
+  cancel-in-progress: false
+jobs:
+  watchdog:
+    if: github.repository == 'Daisuke134/anicca-products'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: products
+          fetch-depth: 0
+      - name: Fetch anicca-ops with deploy key
+        env:
+          OPS_KEY: ${{ secrets.ANICCA_OPS_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$OPS_KEY" > ~/.ssh/anicca_ops && chmod 600 ~/.ssh/anicca_ops
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/anicca_ops -o IdentitiesOnly=yes"
+          git clone -q --filter=blob:none git@github.com:Daisuke134/anicca-ops.git ops
+          git -C ops config core.sshCommand "$GIT_SSH_COMMAND"
+      - name: Run company loop watchdog and refresh live board
+        env:
+          ANICCA_OPS_REPO: ${{ github.workspace }}/ops
+          ANICCA_PRODUCTS_REPO: ${{ github.workspace }}/products
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 ops/team/observability/scripts/check_all_loops.py --write --repair-board
+      - name: Commit report to anicca-ops
+        working-directory: ops
+        run: |
+          set -euo pipefail
+          git config user.name "loop-observability-watchdog"
+          git config user.email "loop-observability@anicca.ai"
+          git add team/observability team/LIVE-BOARD.md
+          if git diff --cached --quiet; then
+            echo "unchanged"
+            exit 0
+          fi
+          git commit -m "observability: company loop watchdog [skip ci]"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 4
+          done
+          exit 1
