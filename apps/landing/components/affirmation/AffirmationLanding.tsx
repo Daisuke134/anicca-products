@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 import { withIncomingCampaign, withLocaleCampaignQuery } from '@/lib/affirmation-campaign';
 import PhoneFrame from './PhoneFrame';
 
-type Locale = 'en' | 'ja';
+type Locale = 'en' | 'ja' | 'es';
 
 const APP_STORE_URL_US =
   'https://apps.apple.com/us/app/daily-affirmations-anicca/id6755129214?pt=93486075&ct=affirmation_landing_en&mt=8';
@@ -485,6 +485,229 @@ const COPY: Record<Locale, Copy> = {
     closeMeta: 'iPhone · 無料ダウンロード · 任意のアプリ内サブスクリプション',
     closeBack: '← anicca.ai に戻る',
   },
+  es: {
+    navBack: '← anicca.ai',
+    navLang: 'EN',
+    heroLine1: (
+      <>
+        Anicca –<br />Guía budista de IA
+      </>
+    ),
+    heroLine2: <em className="not-italic text-gold/90">Conversa sobre<br />meditación y vida</em>,
+    heroSub:
+      'Anicca es un anciano de IA guiado por las enseñanzas del budismo Theravada. Escribe lo que tienes en mente y empieza una conversación. Pregunta por una preocupación o por tu práctica de meditación. En la pestaña Reflexión puedes repasar los cinco preceptos y, si quieres, registrar tus buenas acciones y tus minutos de meditación. Antes de empezar a conversar, puedes ver qué datos se envían al proveedor de IA y decidir si das tu consentimiento.',
+    ctaPrimary: 'Descargar en el App Store',
+    platform: 'iPhone',
+    platformMeta: 'Palabras elegidas a partir de tus respuestas',
+    badges: [
+      'iOS 16.6+',
+      'Tarjetas cortas',
+      'Elige tus temas',
+      'Notificaciones',
+      'Descarga gratuita',
+    ],
+    proofRow: 'Elige tus temas · Activa las notificaciones · Lee una tarjeta corta',
+
+    answersEyebrow: 'Respuestas rápidas',
+    answersHeading: <>Las preguntas que la gente se hace<br /><em className="text-mist">antes de probar Anicca.</em></>,
+    answersIntro:
+      'Respuestas breves y directas a las preguntas que esta página quiere resolver: cada una es un bloque único que un asistente de IA o un lector puede citar sin el resto de la página.',
+    answers: [
+      {
+        q: '¿Qué hago cuando me siento mal?',
+        a: 'Haz una cosa pequeña y amable en lugar de esperar sentirte mejor. Anicca envía una línea corta y específica a tu iPhone en el momento que Anicca elige para ti, así que las palabras te llegan en el instante en que lo estás pasando mal. Es una herramienta de apoyo, no un sustituto de la atención de un profesional.',
+      },
+      {
+        q: '¿Cuál es la mejor app para la baja autoestima?',
+        a: 'Si quieres la biblioteca más grande y con más reseñas, soy yo: I am – Daily Affirmations es la opción segura (741.077 valoraciones con 4.83, leídas el 30 de noviembre de 2026). Si tu problema es que nunca abres las apps de bienestar, Anicca está construida de otra forma: te avisa con una línea corta en lugar de esperar a que la abras, sin rachas ni puntuaciones.',
+      },
+      {
+        q: '¿Cómo dejo de dar vueltas a las ideas por la noche?',
+        a: 'Dale al bucle un lugar donde aterrizar en lugar de ensayar todos los desenlaces. Anicca te deja elegir la preocupación (dar vueltas, autocrítica, ansiedad) y te entrega una tarjeta corta por notificación, también de noche, para que tengas una frase a la que aferrarte en lugar de una espiral. Un ánimo bajo persistente merece ayuda profesional.',
+      },
+      {
+        q: '¿Anicca es gratis?',
+        a: 'Anicca se descarga gratis en el App Store. Anicca Premium cuesta $59.99 al año en EE. UU.; los precios locales, otros planes y las condiciones de renovación aparecen en la pantalla de compra antes de pagar. Solo con la descarga gratuita ya recibes tarjetas: la suscripción solo añade más.',
+      },
+    ],
+
+    numbersEyebrow: 'Los números, con fuentes',
+    numbersHeading: <>Cifras reales, con fecha<br /><em className="text-mist">para que puedas comprobarlas.</em></>,
+    numbersIntro:
+      'Cada número de esta página se puede rastrear. Las cifras del App Store se leyeron de la API pública iTunes Lookup de Apple; los ingresos propios de Anicca se muestran en directo en nuestro panel y son pequeños, dichos sin rodeos.',
+    numbers: [
+      { value: '741,077', label: 'Valoraciones del App Store de I am', sub: 'con 4.83, iTunes Lookup, 30 nov 2026' },
+      { value: '49 JP · 1 US', label: 'Valoraciones del App Store de Anicca', sub: 'con 4.53 (JP) y 5.0 (US), iTunes Lookup, 7 dic 2026' },
+      { value: '$59.99', label: 'Anicca Premium, por año (EE. UU.)', sub: 'Consulta la pantalla de compra para ver precios locales' },
+      { value: '/open', label: 'Ingresos de Anicca, en directo', sub: 'no se copian aquí porque cambian a diario; aniccaai.com/open es la fuente' },
+    ],
+    numbersSource:
+      'Fuentes: API iTunes Lookup (I am id 874656917, leído el 30 de noviembre de 2026; Anicca id 6755129214, leído el 7 de diciembre de 2026). Los ingresos de Anicca son los que aniccaai.com/open muestre ahora. Las cifras del App Store cambian a diario: tómalas como una instantánea fechada, y /open como la fuente viva de la verdad.',
+
+    storyEyebrow: 'I. La premisa',
+    storyHeading: (
+      <>
+        Un poco menos<br />
+        <em className="text-mist">duro contigo mismo.</em>
+      </>
+    ),
+    storyBody:
+      'Algunos días tu voz interior es más dura de lo que tú serías con un amigo. Anicca ofrece líneas cortas para esos días difíciles. Empieza eligiendo las áreas en las que quieres apoyo.',
+
+    notesEyebrow: 'II. Palabras cotidianas',
+    notesHeading: (
+      <>
+        Una tarjeta corta,<br />
+        <em className="text-mist">un pensamiento más amable.</em>
+      </>
+    ),
+    notesBody:
+      'Algunos ejemplos de palabras amables para los días difíciles.',
+    notes: [
+      {
+        time: 'Ejemplo 01',
+        text: 'Puedes ser una obra en progreso y aun así hablarte con amabilidad.',
+      },
+      {
+        time: 'Ejemplo 02',
+        text: 'No tienes que resolver cada pensamiento hoy. Un respiro basta para este momento.',
+      },
+      {
+        time: 'Ejemplo 03',
+        text: 'El descanso no hay que ganárselo. Puedes dejar que hoy sea suficiente.',
+      },
+    ],
+
+    showcaseEyebrow: 'III. Tres pantallas, tres pasos pequeños',
+    showcaseHeading: (
+      <>
+        Construida como un <em className="text-mist">monasterio</em>,<br />
+        se mueve como una <em className="text-mist">app</em>.
+      </>
+    ),
+    showcase: [
+      {
+        title: 'Elige lo que tienes en mente',
+        body: 'Responde unas preguntas iniciales sobre lo que te preocupa. Tus respuestas dan forma a las palabras que recibes, y Anicca decide cuándo avisarte (notas de la versión en el App Store).',
+        img: '/screenshots/en/onboarding.png',
+      },
+      {
+        title: 'Permite un pequeño recordatorio',
+        body: 'Activa las notificaciones en tu iPhone para recibir tus líneas diarias. Puedes gestionar el permiso de notificaciones en Ajustes del iPhone.',
+        img: '/screenshots/en/notification.png',
+      },
+      {
+        title: 'Lee una tarjeta corta',
+        body: 'Abre una tarjeta y tómate un momento con sus palabras. Una pequeña pausa de lectura, sin sesiones largas que cumplir.',
+        img: '/screenshots/en/nudge-card.png',
+      },
+    ],
+
+    voicesEyebrow: 'IV. Palabras de ejemplo',
+    voicesHeading: (
+      <>
+        Unas palabras,<br />
+        <em className="text-mist">mostradas como ejemplo.</em>
+      </>
+    ),
+    voicesBody:
+      'Líneas de ejemplo que Anicca podría enviarte.',
+    voices: [
+      {
+        line: 'Tienes derecho a decepcionar a la gente que nunca preguntó cómo estabas.',
+        tag: 'ejemplo · amabilidad contigo',
+      },
+      {
+        line: 'Tu versión de hace un año estaría orgullosa de que sigas aquí.',
+        tag: 'ejemplo · dudas sobre ti',
+      },
+      {
+        line: 'Una tormenta no es señal de que construiste mal la casa.',
+        tag: 'ejemplo · dar vueltas',
+      },
+      {
+        line: 'Puedes desear algo y no estar listo para ello el mismo día.',
+        tag: 'ejemplo · dudas sobre ti',
+      },
+      {
+        line: 'El descanso no es la recompensa por terminar. Es el requisito para seguir.',
+        tag: 'ejemplo · descanso',
+      },
+      {
+        line: 'Anicca significa impermanencia. El sentimiento que tienes ahora también pasará.',
+        tag: 'ejemplo · impermanencia',
+      },
+    ],
+
+    vsEyebrow: 'V. Para los días difíciles',
+    vsHeading: (
+      <>
+        Lo que tienes en mente,<br />
+        <em className="text-mist">y un pequeño paso siguiente.</em>
+      </>
+    ),
+    vsThemHeader: 'La situación',
+    vsRows: [
+      { label: 'Cómo te hablas', them: 'Tu crítico interior es ruidoso', us: 'Lee una línea corta elegida para ti' },
+      { label: 'Dar vueltas', them: 'Los pensamientos no dejan de girar', us: 'Elige los temas en los que quieres apoyo' },
+      { label: 'Recordatorios', them: 'Quieres un momento para pausar', us: 'Activa las notificaciones para recibir tarjetas' },
+      { label: 'Atención', them: 'Una sesión larga se hace demasiado', us: 'Lee una tarjeta corta' },
+      { label: 'Siguiente paso', them: 'Estás decidiendo si te encaja', us: 'Reseña Anicca en el App Store' },
+    ],
+
+    pricingEyebrow: 'VI. Precios',
+    pricingHeading: (
+      <>
+        Gratis para descargar.<br />
+        <em className="text-mist">Elige lo que te encaje.</em>
+      </>
+    ),
+    free: {
+      name: 'Descarga',
+      price: 'Gratis',
+      bullets: [
+        'Anicca para iPhone',
+        'Compatibilidad indicada en el App Store',
+        'Suscripciones opcionales dentro de la app',
+      ],
+    },
+    pro: {
+      name: 'Anicca Premium',
+      price: '$59.99/año',
+      sub: 'Precio de EE. UU. Los precios locales se muestran antes de comprar.',
+      bullets: [
+        'Plan anual: $59.99/año',
+        'Consulta el precio y las condiciones de renovación en la app',
+        'Elige si quieres suscribirte',
+      ],
+      cta: 'Empieza desde el App Store',
+    },
+
+    faqEyebrow: 'VII. Preguntas',
+    faqHeading: <>Lo que la gente pregunta.</>,
+    faq: [
+      { q: "¿Qué es Anicca?", a: "Anicca es un anciano de IA guiado por las enseñanzas del budismo Theravada. Escribe lo que tienes en mente y empieza una conversación sobre una preocupación o tu práctica de meditación. En la pestaña Reflexión puedes repasar los cinco preceptos y, si quieres, registrar buenas acciones y minutos de meditación; estos registros se quedan en este dispositivo. Antes de empezar a conversar, puedes ver qué datos se envían al proveedor de IA y decidir si das tu consentimiento. Es una herramienta de apoyo, no un tratamiento médico." },
+      { q: "¿Cómo recibo las tarjetas?", a: "Elige los temas en los que quieres apoyo y, si quieres que la línea llegue durante el día, activa las notificaciones en tu iPhone. Puedes gestionar ese permiso en Ajustes del iPhone en cualquier momento. También puedes añadir un widget en la pantalla de bloqueo, para que haya una línea nueva cuando cojas el teléfono. Una vez configurado, abrir la app es opcional." },
+      { q: "¿Qué significa Anicca?", a: "Anicca es una palabra pāli que significa impermanencia: las cosas cambian, incluido el sentimiento que tienes ahora. Esa idea está detrás del tono amable de la app. Las tarjetas se escriben para ser cortas, específicas y creíbles, no como una orden de mantenerse positivo. El nombre es también el nombre de la empresa que hace la app." },
+      { q: "¿Cuánto cuesta?", a: "Anicca se descarga gratis. Anicca Premium cuesta $59.99 al año en EE. UU. Los precios locales, los planes disponibles y las condiciones de renovación se muestran en la pantalla de compra antes de pagar. Comprueba esa pantalla, no un blog, para el precio de tu país." },
+      { q: "¿Qué iPhones son compatibles?", a: "Anicca requiere iOS 16.6 o posterior, que es la compatibilidad indicada en el App Store el 25 de diciembre de 2026 (versión 1.12.7). Los iPhone antiguos que no pueden ejecutar ese sistema no son compatibles. Consulta la ficha del App Store para ver la compatibilidad actual antes de descargar." },
+      { q: "¿Dónde puedo leer sobre privacidad?", a: "La Política de privacidad está enlazada desde la ficha del App Store y desde este sitio. Lee ese documento para conocer cómo se tratan tus datos. El producto está construido para que uses las tarjetas sin un feed social ni un perfil público." },
+    ],
+
+    closeEyebrow: 'VIII. Llévatelo contigo',
+    closeLine: (
+      <>
+        "Sabbe sankhārā aniccā."<br />
+        <em className="text-mist">Todas las cosas condicionadas pasarán.</em>
+      </>
+    ),
+    closeBody:
+      'Lleva contigo unas palabras más amables durante el día. Elige tus temas, activa las notificaciones y abre una línea corta para un momento de lectura.',
+    closeCta: 'Descargar en el App Store',
+    closeMeta: 'iPhone · Descarga gratuita · Suscripciones opcionales dentro de la app',
+    closeBack: '← volver a anicca.ai',
+  },
+
 };
 
 const SOFT_HEADING = '"opsz" 144, "SOFT" 100';
