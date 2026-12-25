@@ -1393,9 +1393,14 @@ export default function AffirmationLanding({ locale }: { locale: Locale }) {
   }, []);
 
   const t = COPY[locale];
-  const otherLocale = locale === 'en' ? 'ja' : 'en';
-  const baseOtherPath = otherLocale === 'en' ? '/affirmation-app' : '/affirmation-app/ja';
-  const otherPath = withLocaleCampaignQuery(baseOtherPath, incomingCt);
+  const localePaths: Record<Locale, string> = {
+    en: '/affirmation-app',
+    ja: '/affirmation-app/ja',
+    es: '/affirmation-app/es',
+    fr: '/affirmation-app/fr',
+    de: '/affirmation-app/de',
+    pt: '/affirmation-app/pt',
+  };
   const baseAppStoreUrl = locale === 'ja' ? APP_STORE_URL_JP : APP_STORE_URL_US;
   const appStoreUrl = withIncomingCampaign(baseAppStoreUrl, incomingCt);
   const badgeSrc = locale === 'en' ? '/app-store-badge-en.svg' : '/app-store-badge-ja.svg';
@@ -1414,12 +1419,18 @@ export default function AffirmationLanding({ locale }: { locale: Locale }) {
               {t.navBack}
             </Link>
             <p className="font-soft text-[14px] italic text-ink">anicca</p>
-            <Link
-              href={otherPath}
-              className="font-mono-ui text-[11px] uppercase tracking-[0.22em] text-mist hover:text-ink"
-            >
-              {t.navLang}
-            </Link>
+            <nav aria-label="Language switcher" className="flex items-center gap-3">
+              {(Object.keys(localePaths) as Locale[]).map((loc) => (
+                <Link
+                  key={loc}
+                  href={withLocaleCampaignQuery(localePaths[loc], incomingCt)}
+                  aria-current={loc === locale ? 'page' : undefined}
+                  className={`font-mono-ui text-[11px] uppercase tracking-[0.22em] ${loc === locale ? 'text-ink' : 'text-mist hover:text-ink'}`}
+                >
+                  {loc}
+                </Link>
+              ))}
+            </nav>
           </div>
         </header>
 
