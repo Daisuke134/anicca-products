@@ -2,9 +2,9 @@ import AffirmationLanding from '@/components/affirmation/AffirmationLanding';
 import JsonLd from '@/components/JsonLd';
 
 export const metadata = {
-  title: "Anicca Daily Affirmations for iPhone — Short Cards, Free Download",
+  title: "Anicca – Buddhist AI Guide for iPhone | Chat about meditation and life",
   description:
-    "Anicca aims to reach the right person at the right time by the right means, using simulation. The free iPhone app today (current App Store release) picks words from your answers and notifies you at a time Anicca decides. Simulation-driven choice is still to come.",
+    "Anicca is an AI elder guided by Theravada Buddhist teachings. Chat about meditation and life, and use the Reflection tab to review the five precepts and record good deeds and meditation minutes. Free on the App Store.",
   alternates: {
     canonical: 'https://aniccaai.com/affirmation-app',
     languages: {
@@ -33,8 +33,8 @@ const SAME_AS = [
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'Anicca – Daily Affirmations',
-  alternateName: 'Daily Affirmations - Anicca',
+  name: 'Anicca – Buddhist AI Guide',
+  alternateName: 'Anicca',
   applicationCategory: 'HealthApplication',
   operatingSystem: 'iOS 16.6+',
   url: 'https://aniccaai.com/affirmation-app',
@@ -57,7 +57,7 @@ const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: "What is Anicca?", acceptedAnswer: { '@type': 'Answer', text: "Anicca aims at simulation-based intervention: reaching the right person, at the right time, by the right means. The iPhone app today (current App Store release) picks a short line for you from your answers to a few opening questions and notifies you at a time Anicca decides. Choosing who, when and by what means with simulation is what comes next. It is a support tool, not a medical treatment." } },
+    { '@type': 'Question', name: "What is Anicca?", acceptedAnswer: { '@type': 'Answer', text: "Anicca is an AI elder guided by Theravada Buddhist teachings. Write what is on your mind and start a conversation about a worry or your meditation practice. In the Reflection tab you can review the five precepts and, if you want, record good deeds and minutes of meditation; these records stay on this device. Before you start chatting, you can see what data is sent to the AI provider and choose whether to give consent. It is a support tool, not a medical treatment." } },
     { '@type': 'Question', name: "How do I receive cards?", acceptedAnswer: { '@type': 'Answer', text: "Choose the topics you want support with, then allow notifications on your iPhone if you want the line to arrive during the day. You can manage that permission in iPhone Settings at any time. You can also add a Lock Screen widget so a new line is there when you pick up the phone. Opening the app is optional once that is set." } },
     { '@type': 'Question', name: "What does Anicca mean?", acceptedAnswer: { '@type': 'Answer', text: "Anicca is a Pāli word for impermanence: things change, including the feeling you are in right now. That idea sits behind the app's gentle tone. The cards are written to be short, specific and believable, not as a command to stay positive. The name is also the name of the company that makes the app." } },
     { '@type': 'Question', name: "How much does it cost?", acceptedAnswer: { '@type': 'Answer', text: "Anicca is free to download. Anicca Premium is $59.99/year in the US. Local prices, available plans, and renewal terms are shown on the purchase screen before you pay. Check that screen, not a blog post, for the price in your country." } },
