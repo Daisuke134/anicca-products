@@ -60,6 +60,9 @@ commit-msg:
 pre-push:
   parallel: true
   commands:
+    astryx-design:
+      run: python3 design/astryx/gate.py
+      fail_text: "UI change does not use Astryx (https://github.com/Daisuke134/anicca/blob/main/DESIGN.md)"
     no-push-to-protected:
       run: |
         while read -r l ls remote rs; do
