@@ -194,3 +194,34 @@ test("appends a WebSite node with freshness when the homepage lacks one (2026-12
   assert.ok(out.includes('<img src="/home/mascot.png" alt="Anicca mascot">'));
   assert.equal(injectGeoHomeIntoHtml(out), out);
 });
+
+import { mkdtempSync, writeFileSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+test("final EN/JA homepage exports retire the contract offer, retain primary links and never modify /contract", () => {
+  const root = mkdtempSync(join(tmpdir(), "brand-home-"));
+  const enPromo = '<a href="/contract" data-nav-contract>Contract work · ¥30,000</a><a class="dashboard" href="/contract" data-hero-contract>Companies: automate one workflow with Claude Code, ¥30,000, working prototype first <span aria-hidden="true">→</span></a><p>Contract work: AI development, business automation, data work, apps and simulation. Entry package ¥30,000 for one workflow, with a working prototype first. Paid simulation diagnostics and the ManagerBench pilot are linked from the same page.</p><a href="/contract">See contract packages and request work</a><a href="/contract">Enterprise</a>';
+  const jaPromo = '<a href="/contract" data-nav-contract>受託開発 · 30,000円</a><a class="dashboard" href="/contract" data-hero-contract>法人の方へ：Claude Codeで1業務を自動化、30,000円、動く試作を先に確認 <span aria-hidden="true">→</span></a><p>AI開発・業務自動化・データ処理・アプリ・シミュレーションを受託します。入口パッケージは1業務30,000円、動く試作を先に確認できます。有償シミュレーション診断とManagerBenchパイロットも同じページから依頼できます。</p><a href="/contract">受託パッケージと依頼フォームを見る</a><a href="/contract">法人・受託</a>';
+  const primary = '<a href="https://apps.apple.com/app/id6755129214">App Store</a><a href="/open/">Dashboard</a><a href="#surfaces">Interventions</a><a href="/blog">Articles</a>';
+  try {
+    for (const [file, lang, promo] of [["index.html","en",enPromo],["en.html","en",enPromo],["ja.html","ja",jaPromo]]) writeFileSync(join(root,file), '<html lang="'+lang+'"><head></head><body><h1>End suffering.</h1>'+primary+promo+'</body></html>');
+    const contract = '<html><body>Claude Code ¥30,000 /contract</body></html>';
+    writeFileSync(join(root,"contract.html"),contract);
+    const cli = fileURLToPath(new URL("./inject-geo-home.mjs", import.meta.url));
+    const run = () => spawnSync(process.execPath,[cli,root],{encoding:"utf8"});
+    const first = run(); assert.equal(first.status,0,first.stderr);
+    const files = ["index.html","en.html","ja.html"];
+    const after = files.map(file=>readFileSync(join(root,file),"utf8"));
+    for (const html of after) {
+      assert.doesNotMatch(html,/href="\/contract"|data-(?:hero|nav)-contract|Claude Code|¥30,000|30,000円/);
+      for (const href of ["https://apps.apple.com/app/id6755129214","/open/","#surfaces","/blog","/enterprise"]) assert.ok(html.includes('href="'+href+'"'),href);
+      assert.match(html,/<h1>End suffering\.<\/h1>/);
+    }
+    assert.equal(readFileSync(join(root,"contract.html"),"utf8"),contract);
+    const second = run(); assert.equal(second.status,0,second.stderr);
+    assert.deepEqual(files.map(file=>readFileSync(join(root,file),"utf8")),after);
+  } finally { rmSync(root,{recursive:true,force:true}); }
+});
