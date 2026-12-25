@@ -48,7 +48,7 @@ jobs:
             ${{ runner.os }}-nextjs-
       - run: npm ci
       - name: Verify canonical marketing revision, sitemap and AEO pages
-        run: node --test test/marketing-pin.test.mjs test/sitemap-canonical.test.mjs test/aeo-pages.test.mjs
+        run: node --test test/marketing-pin.test.mjs test/sitemap-canonical.test.mjs test/aeo-pages.test.mjs scripts/inject-geo-home.test.mjs
       - name: Stage canonical app registry and icons before build
         working-directory: apps/landing
         env:

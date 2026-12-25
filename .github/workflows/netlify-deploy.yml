@@ -283,7 +283,9 @@ jobs:
       # Apply that head parity to the homepage documents only, idempotently.
       - name: Inject GEO head parity into the homepage
         working-directory: apps/landing
-        run: node scripts/inject-geo-home.mjs out
+        run: |
+          node --test scripts/inject-geo-home.test.mjs
+          node scripts/inject-geo-home.mjs out
 
       - name: Check published article bodies, illustrations and Open snapshots
         working-directory: apps/landing
