@@ -1,5 +1,9 @@
+import os
+import subprocess
+import sys
 import unittest
 from io import BytesIO
+from pathlib import Path
 from unittest.mock import Mock, patch
 import publish as p
 
@@ -9,6 +13,16 @@ OLD_REV = "a" * 40
 
 def row(key):
     return dict(id=key, site_id="site", state="ready", locked=False, published_at="now")
+
+
+class Design(unittest.TestCase):
+    def test_ui_change_uses_astryx(self):
+        """Every screen uses Astryx, Meta's design system: Daisuke134/anicca DESIGN.md."""
+        if os.environ.get("GITHUB_ACTIONS") == "true" and os.environ.get("GITHUB_EVENT_NAME") != "pull_request":
+            self.skipTest("checked on the pull request, never in the way of a deploy")
+        root = Path(__file__).resolve().parents[2]
+        done = subprocess.run([sys.executable, "design/astryx/gate.py"], cwd=root, capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, f"\n{done.stdout}{done.stderr}")
 
 
 class Ownership(unittest.TestCase):

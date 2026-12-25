@@ -1,0 +1,13 @@
+{
+  "first_enforced_pr": 1283,
+  "scripts_that_draw": ["apps/landing/public/*", "apps/landing/netlify/functions/*"],
+  "kinds_with_a_row": [],
+  "ignore": [
+    "*/anicca.tokens.css", "*/anicca-web.tokens.css",
+    "*/emails/*", "*email*.html", "*mail.html", "*newsletter*.html",
+    "*/node_modules/*", "*/vendor/*", "archive/*", "*/.next/*", "*/out/*", "*/build/*",
+    "*Tests/*", "*UITests/*", "*/tests/*", "*/test/*", "*/__tests__/*", "*.test.*", "*/fixtures/*",
+    "docs/*", "*/docs/*", "*/evidence/*", "*/references/*", ".claude/skills/*", ".agents/skills/*", "openclaw-skills/*", "skills/*",
+    "videos/*", "*/videos/*", "*/remotion/*"
+  ]
+}
