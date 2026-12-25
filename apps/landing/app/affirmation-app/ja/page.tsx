@@ -4,7 +4,7 @@ import JsonLd from '@/components/JsonLd';
 export const metadata = {
   title: "アニッチャ AI長老（Anicca）｜仏教の智慧にふれるチャットと瞑想の振り返り",
   description:
-    "「瞑想、しばらく休んでしまった」。そのひと言から、AI長老のアニッチャと話してみませんか。アニッチャは、テーラワーダ仏教の教えをもとに対話するAI長老です。
+    "「瞑想、しばらく休んでしまった」。そのひと言から、AI長老のアニッチャと話してみませんか。アニッチャは、テーラワーダ仏教の教えをもとに対話するAI長老です。",
   alternates: {
     canonical: 'https://aniccaai.com/affirmation-app/ja',
     languages: {
