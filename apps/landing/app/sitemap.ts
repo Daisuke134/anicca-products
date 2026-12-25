@@ -26,6 +26,7 @@ const STATIC_PATHS = [
   "/affirmation-app/ja",
   "/affirmation-app/es",
   "/affirmation-app/fr",
+  "/affirmation-app/de",
   "/affirmation-app/ja/shindan",
   "/affirmation-app/en/quiz",
   "/affirmation-app/en/quiz/burnout",
