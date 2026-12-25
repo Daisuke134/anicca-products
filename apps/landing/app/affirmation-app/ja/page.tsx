@@ -2,9 +2,9 @@ import AffirmationLanding from '@/components/affirmation/AffirmationLanding';
 import JsonLd from '@/components/JsonLd';
 
 export const metadata = {
-  title: "Anicca｜シミュレーションで介入する。まずは無料のiPhoneアプリから",
+  title: "アニッチャ AI長老（Anicca）｜仏教の智慧にふれるチャットと瞑想の振り返り",
   description:
-    "Aniccaは、シミュレーションで適切な人に適切なタイミング・手段で介入することをめざします。いまの無料iPhoneアプリ（現在のApp Store版）は、回答をもとに言葉を選び、アニッチャが決めたタイミングで通知します。シミュレーションで選ぶ部分はこれからです。",
+    "「瞑想、しばらく休んでしまった」。そのひと言から、AI長老のアニッチャと話してみませんか。アニッチャは、テーラワーダ仏教の教えをもとに対話するAI長老です。
   alternates: {
     canonical: 'https://aniccaai.com/affirmation-app/ja',
     languages: {
@@ -26,7 +26,7 @@ const APP_STORE_URL_JP = 'https://apps.apple.com/jp/app/id6755129214';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'Daily Affirmations - Anicca',
+  name: 'アニッチャ AI長老（Anicca）',
   applicationCategory: 'HealthApplication',
   operatingSystem: 'iOS 16.6+',
   inLanguage: 'ja',
@@ -42,7 +42,7 @@ const faqLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: [
-    { '@type': 'Question', name: "Aniccaとは？", acceptedAnswer: { '@type': 'Answer', text: "Aniccaは、シミュレーションにもとづいて、適切な人に、適切なタイミングと手段で介入することをめざしています。いまのiPhoneアプリ（現在のApp Store版）は、最初の質問への回答をもとに短い言葉を選び、アニッチャが決めたタイミングで通知します。シミュレーションで「誰に・いつ・どの手段で」を選ぶ部分は、これからです。医療ではなく、日常のサポートの道具です。" } },
+    { '@type': 'Question', name: "Aniccaとは？", acceptedAnswer: { '@type': 'Answer', text: "アニッチャは、テーラワーダ仏教の教えをもとに対話するAI長老です。気になっていることや瞑想の実践について話せます。葉のマークの「振り返り」タブでは、五戒を一つずつ見直し、善行の回数と瞑想の分数を日ごとに記録できます。記録はこの端末にだけ残ります。チャットを始める前に、AIに送る情報を確認して同意できます。医療の代わりではなく、日常のサポートの道具です。" } },
     { '@type': 'Question', name: "カードはどう受け取りますか？", acceptedAnswer: { '@type': 'Answer', text: "支えが欲しいテーマを選び、日中に届けてほしい場合はiPhoneで通知を許可します。許可は「設定」でいつでも変えられます。ロック画面にウィジェットを置けば、スマホを手に取ったときに新しい一行がそこにあります。設定したあとは、アプリを開かなくても使えます。" } },
     { '@type': 'Question', name: "Aniccaの意味は？", acceptedAnswer: { '@type': 'Answer', text: "パーリ語で「無常」、物事は移り変わるという意味です。今いる感情も含めて、です。アプリのやさしい言葉の背景にある考え方です。カードは、前向きでいろという命令ではなく、短く、具体的で、信じられる一文になるように書いています。社名も同じ言葉です。" } },
     { '@type': 'Question', name: "料金は？", acceptedAnswer: { '@type': 'Answer', text: "ダウンロードは無料です。Anicca Premiumは米国価格で年額 $59.99です。利用できるプラン、地域ごとの料金、更新条件は、支払う前の購入画面で確認できます。国ごとの価格は、記事ではなく、その画面を見てください。" } },
