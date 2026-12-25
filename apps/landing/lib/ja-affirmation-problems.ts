@@ -676,7 +676,7 @@ export const JA_AFFIRMATION_PROBLEMS: JaAffirmationProblem[] = [
   },
 {
   slug: 'overthinking',
-  title: '考えすぎのアファメーション｜ループと戦わず、ほどく言葉',
+  title: '考えすぎが止まらないときのアファメーション10選｜2分でできるループほどき',
   shortTitle: '考えすぎのアファメーション',
   metaDescription: '考えすぎのループと戦うのではなく、そっと中断するための短い日本語アファメーション集。アニッチャは、決めた時間や必要な瞬間に一行を届ける、ダウンロード無料の iPhone アプリです。ストリークはありません。',
   h1: '考えすぎのアファメーション',
@@ -1531,7 +1531,7 @@ export const JA_AFFIRMATION_PROBLEMS: JaAffirmationProblem[] = [
 },
 {
   slug: 'stress',
-  title: 'ストレスのためのアファメーション｜重い日に読む静かな言葉',
+  title: 'ストレスを溜めやすい日のアファメーション10選｜2分の呼吸リセットと心のクセ診断',
   shortTitle: 'ストレスのアファメーション',
   metaDescription: 'ストレスがたまったときに、ゆっくりした呼吸と一緒に使える短く信じられるアファメーション。アニッチャはダウンロード無料の iPhone アプリで、ストリークはありません。',
   h1: 'ストレスのためのアファメーション',
@@ -2614,7 +2614,7 @@ export const JA_AFFIRMATION_PROBLEMS: JaAffirmationProblem[] = [
 },
 {
   slug: 'depression',
-  title: 'うつのアファメーション｜重くて空っぽな日に寄り添う言葉',
+  title: 'うつのアファメーション10選｜重い日の2分練習と無料の心のクセ診断',
   shortTitle: 'うつのアファメーション',
   metaDescription: '気分が沈んで空っぽに感じるときの、短く正直な日本語アファメーション集と、重い日のための小さな練習。アニッチャは、決めた時間にやさしい一行を届ける、ダウンロード無料の iPhone アプリです。支援のための道具であり、医療的な治療ではありません。',
   h1: 'うつのアファメーション',
