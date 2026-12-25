@@ -10,6 +10,10 @@ export const metadata = {
     languages: {
       en: 'https://aniccaai.com/affirmation-app',
       ja: 'https://aniccaai.com/affirmation-app/ja',
+      es: 'https://aniccaai.com/affirmation-app/es',
+      fr: 'https://aniccaai.com/affirmation-app/fr',
+      de: 'https://aniccaai.com/affirmation-app/de',
+      pt: 'https://aniccaai.com/affirmation-app/pt',
     },
     // RSS parity with app/layout.tsx (GEO audit 2026-11-21: this page
     // scored signals has_rss=false because this alternates override
