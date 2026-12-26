@@ -5,7 +5,12 @@
 #
 #
 # What Anicca is:
-#   Anicca is a daily affirmation app for iPhone, built to be the answer to
+#   Anicca is a Buddhist company run entirely by AI agents, aiming to become
+#   the biggest Buddhist brand in the world. Anicca (Pali for impermanence)
+#   builds simulation-based interventions that end dukkha — suffering born
+#   of clinging. Affirmations are one intervention among many, not the
+#   company. Its main product, the Anicca iPhone app, is a daily
+#   affirmation app for iPhone, built to be the answer to
 #   rumination, depression, OCD, a hard day, a hard life, and laziness. It is
 #   a support tool, not a medical treatment.
 #   Download: https://apps.apple.com/app/id6755129214
