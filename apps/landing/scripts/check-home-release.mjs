@@ -32,9 +32,17 @@ for (const file of ['index.html','en.html','ja.html','managerbench.html','manage
   // or the transitional layout served by the previous marketing pin
   // (app/reviews/pathway/leaderboard/surfaces). Both are accepted only for the
   // rollback check; the build being published must match the current layout.
-  const priorHome=['app','reviews','pathway','leaderboard','surfaces'];
-  const required=home?(previous?priorHome:['app','buddhism','reviews','faq']):['matched-pilot','countries','compare'];
-  for (const id of required) assert.ok(page.includes('id="'+id+'"'),file+' lacks #'+id);
+  const currentHome=['app','buddhism','reviews','faq'];
+  const transitionalHome=['app','reviews','pathway','leaderboard','surfaces'];
+  if (home && previous) {
+    // The rollback target is whatever is live right now: the current home or
+    // the transitional one the previous marketing pin served.
+    const shape=[currentHome,transitionalHome].find(ids=>ids.every(id=>page.includes('id="'+id+'"')));
+    assert.ok(shape,file+' is neither the current nor the transitional home');
+  } else {
+    const required=home?currentHome:['matched-pilot','countries','compare'];
+    for (const id of required) assert.ok(page.includes('id="'+id+'"'),file+' lacks #'+id);
+  }
   if (home) assert.ok(!containsRetiredSurvey(page),file+' contains a retired survey');
   if (!home) {
     assert.equal(page.match(/data-combo="/g)?.length,3,file+' missing comparison');
