@@ -5,6 +5,10 @@ name: open-data
 on:
   schedule:
     - cron: "17 * * * *"
+  # GitHub has not started this schedule once. These three do get started, so follow them.
+  workflow_run:
+    workflows: [heartbeat-check, open-metrics, daily-log-append]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: write
