@@ -29,6 +29,26 @@ export const GA_SNIPPET =
 const SKIP_FILE = /^(google[0-9a-f]+\.html|.*verification.*\.html)$/i;
 
 export function injectGaIntoHtml(html) {
+  // Only carry a fixed README marker to local quote links. Never copy the query.
+  if (html.includes('href="/inquiry?offer=') && !html.includes('id="inquiry-origin"')) {
+    const marker = `<script id="inquiry-origin">(()=>{
+      const query=new URLSearchParams(location.search);
+      const single=key=>query.getAll(key).length===1?query.get(key):null;
+      if(single("utm_source")!=="github"||single("utm_medium")!=="referral"||single("utm_campaign")!=="paid_services")return;
+      const content=single("utm_content");
+      const hash=content==="readme_en"?"#gh_main":content==="managerbench"?"#gh_bench":"";
+      if(!hash)return;
+      function markLinks(){
+        for(const a of document.querySelectorAll('a[href^="/inquiry?offer="]')){
+          const href=a.getAttribute("href");
+          if(/^\\/inquiry\\?offer=(diagnostic|intervention|pilot|comparison)$/.test(href))a.setAttribute("href",href+hash);
+        }
+      }
+      addEventListener("pageshow",markLinks);
+      addEventListener("click",markLinks,true);
+    })()</script>`;
+    html = html.replace(/<\/body>/i, marker + "</body>");
+  }
   const game = 'https://anicca-let-go.successfulaloes64.chatgpt.site/';
   if (html.includes('href="' + game + '"') && !html.includes('id="river-click"')) {
     const listener = `<script id="river-click">document.addEventListener("click",function(e){
