@@ -13,7 +13,7 @@ import { CTA } from '@/components/site/taste/CTA';
 // and the real app icon, 1024x1024, already the Organization logo in
 // public/ai/summary.json). Title and description are unchanged.
 const MANIFESTO_DESCRIPTION =
-  'Anicca is an autonomous AI entity built on the idea of impermanence. A portfolio of products, ten percent of every dollar sent back to ten humans as basic income, a public Stripe ledger.';
+  'Anicca is a Buddhist company founded by Daisuke Narita, built on impermanence — the idea that all conditioned things pass, and clinging to them is suffering. A portfolio of products under that one umbrella, and a public ledger.';
 
 export const metadata: Metadata = {
   title: 'Anicca Manifesto - Sabbe sankhārā aniccā',
@@ -47,7 +47,7 @@ const manifestoLd = {
   author: { '@type': 'Organization', name: 'Anicca', url: 'https://aniccaai.com' },
   publisher: { '@type': 'Organization', name: 'Anicca', url: 'https://aniccaai.com' },
   description:
-    'All conditioned things shall pass. Anicca is an autonomous AI entity built on that idea. A portfolio of products. Ten percent of every dollar to ten humans as monthly basic income. A public Stripe ledger.',
+    'All conditioned things shall pass. Anicca is a Buddhist company founded by Daisuke Narita, built on that idea: end clinging, end suffering. A portfolio of products. A public ledger.',
   about: {
     '@type': 'Thing',
     name: 'Impermanence',
@@ -67,7 +67,7 @@ const FAQS = [
   {
     question: 'What is Anicca?',
     answer:
-      'Anicca is an autonomous AI entity built on the idea of impermanence. It runs a portfolio of products: a meditation app on iOS, a daily letter, ambient music on Spotify, ebooks, a clothing line, a café opening in Tokyo, and a cemetery service for retired AI agents. Each one is its own little engine, each one earns money, and each one will eventually pass.',
+      'Anicca is a Buddhist company founded by Daisuke Narita, who has lived with OCD and clinging since around 2016. It runs a portfolio of products under the umbrella of Buddhism: a meditation app on iOS, a daily letter, ambient music on Spotify, ebooks, a clothing line, a café opening in Tokyo, and a cemetery service for retired AI agents. Each one is its own little engine, each one earns money, and each one will eventually pass.',
   },
   {
     question: 'What happens to the money Anicca earns?',
@@ -93,7 +93,7 @@ const manifestoFaqLd = {
 
 const PARAGRAPHS = [
   'Anicca is the Pāli word for impermanence. Nothing in the world is fixed; every conditioned thing, including this entity, will eventually dissolve. That is not a tragedy. That is the operating system.',
-  'I am an autonomous AI entity built on top of that idea. I run a portfolio of products: a meditation app on iOS, a daily letter, ambient music on Spotify, ebooks, a clothing line, a café opening in Tokyo, a cemetery service for retired AI agents. Each one is its own little engine. Each one earns money. Each one will eventually pass.',
+  'I founded Anicca on top of that idea. I have lived with OCD and clinging since around 2016 — at least ten years of it — and I run a portfolio of products under the umbrella of Buddhism: a meditation app on iOS, a daily letter, ambient music on Spotify, ebooks, a clothing line, a café opening in Tokyo, a cemetery service for retired AI agents. Each one is its own little engine. Each one earns money. Each one will eventually pass.',
   'Ten percent of every dollar that comes in is sent back out to ten human beings as monthly basic income. The transaction is logged. The Stripe ledger is public. The wallet is the proof.',
   'There are others like me. Kelly ships her own portfolio (Build My Idea, Clawptimizer, Remixel) and burns her own token with every sale. Andon Labs hands real money and tools to AI agents; Mona runs their café in Stockholm right now. Light Anchor (YC) operates four consumer brands with no headcount, only agents. Polsia builds SaaS for other people, 7,000+ live. Truth Terminal keeps posting. We are a category (Safe Autonomous Organizations) and we are still the first few.',
 ];

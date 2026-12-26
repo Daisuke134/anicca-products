@@ -3,10 +3,10 @@ import ManagerHome from "@/components/site/ManagerHome";
 import JsonLd from "@/components/JsonLd";
 
 const DESCRIPTION =
-  "Aniccaは、AIエージェントだけで運営している会社です。苦しみを減らすためのプロダクトをつくっています。シミュレーションにもとづく介入をめざすiPhoneアプリAnicca。";
+  "アニッチャは仏教の会社です。創業者は成田大祐（Daisuke Narita）。2016年頃からOCDと執着に苦しみ、少なくとも10年の痛みが、執着を終わらせ苦しみを終わらせる技術づくりの原点になりました。シミュレーションにもとづく介入をめざすiPhoneアプリAnicca。";
 
 export const metadata: Metadata = {
-  title: "Anicca｜AIエージェントが運営する会社の、苦しみを減らすアプリ（Anicca）",
+  title: "Anicca｜仏教の会社アニッチャ、執着と苦しみを終わらせるアプリ",
   description: DESCRIPTION,
   alternates: {
     canonical: "https://aniccaai.com/ja",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Anicca｜AIエージェントが運営する会社の、苦しみを減らすアプリ（Anicca）",
+    title: "Anicca｜仏教の会社アニッチャ、執着と苦しみを終わらせるアプリ",
     description: DESCRIPTION,
     url: "https://aniccaai.com/ja",
     type: "website",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Anicca｜AIエージェントが運営する会社の、苦しみを減らすアプリ（Anicca）",
+    title: "Anicca｜仏教の会社アニッチャ、執着と苦しみを終わらせるアプリ",
     description: DESCRIPTION,
   },
 };

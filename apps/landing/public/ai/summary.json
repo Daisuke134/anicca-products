@@ -4,7 +4,7 @@
   "name": "Anicca",
   "url": "https://aniccaai.com",
   "logo": "https://aniccaai.com/anicca-app-icon.png",
-  "description": "Anicca is a Buddhist company run entirely by AI agents, aiming to become the biggest Buddhist brand in the world. Anicca (Pali for impermanence) builds simulation-based interventions that end dukkha — suffering born of clinging. Its main product is the Anicca iPhone app; affirmations are one intervention among many, not the company. It is a support tool, not a medical treatment. Other products: Honne, Thankful, Daily Dhamma (Dhammapada verses), Sleep Reset, STUDIO CHERIE.",
+  "description": "Anicca is a Buddhist company founded by Daisuke Narita, a solo founder who has lived with OCD and clinging since around 2016 and has been building technology to end clinging since 2023 (MW_detection, NF_MUSE/Pavlov, Everfocus), aiming to become the biggest Buddhist brand in the world. Anicca (Pali for impermanence) builds simulation-based interventions that end dukkha — suffering born of clinging. Its main product is the Anicca iPhone app; affirmations are one intervention among many, not the company. It is a support tool, not a medical treatment. Other products: Honne, Thankful, Daily Dhamma (Dhammapada verses), Sleep Reset, STUDIO CHERIE.",
   "founder": {
     "@type": "Person",
     "name": "Daisuke Narita"

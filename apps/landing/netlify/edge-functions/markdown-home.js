@@ -22,17 +22,17 @@
 // regular function in netlify/functions/markdown-home.mjs carries the
 // same copies and is the path the GHA deploy actually activates.
 
-const HOMEPAGE_MARKDOWN = `# Anicca — an AI lab to end suffering
+const HOMEPAGE_MARKDOWN = `# Anicca — a Buddhist company to end suffering
 
-> Anicca is an AI lab. Our mission is to end suffering. We build Manager, the Foundational Model for Behaviors, measure it with ManagerBench, and deliver it as Anicca — one product on every platform, tested in the real world.
+> Anicca is a Buddhist company founded by Daisuke Narita, a solo founder who has lived with OCD and clinging since around 2016 — at least ten years of suffering that became the company (MW_detection 2023, NF_MUSE / Pavlov 2024, Everfocus YC Fall 24 / F25, then Anicca). Our mission is to end clinging and end suffering, under the umbrella of Buddhism. We build Manager, the Foundational Model for Behaviors, measure it with ManagerBench, and deliver it as Anicca — one product on every platform, tested in the real world.
 
-Anicca is an AI lab, and our mission is to end suffering. We are building Manager, the Foundational Model for Behaviors. Every field gets a foundation model: language has GPT, forecasting has TimesFM. Behavior has Manager.
+Anicca is a Buddhist company, and our mission is to end suffering. We are building Manager, the Foundational Model for Behaviors. Every field gets a foundation model: language has GPT, forecasting has TimesFM. Behavior has Manager.
 
 Manager is Anicca's behavioral AI model and product. It learns how people act, chooses evidence-based interventions, and works to measure whether real people achieve goals they chose. Our products and our posts are the experiments. The first product is the Anicca app; it and every social post we publish are the same intervention in a different environment, running one loop in the real world — predict, intervene, measure, learn.
 
 ## Company, model, eval, product — connected as one
 
-- **Company — Anicca.** An AI lab. Our mission is to end suffering, and everything below is one machine built for that mission.
+- **Company — Anicca.** A Buddhist company founded by Daisuke Narita. Our mission is to end suffering, and everything below is one machine built for that mission.
 - **Model — Manager.** The Foundational Model for Behaviors. It learns how people act, predicts what will happen next, and chooses the intervention most likely to help.
 - **Eval — ManagerBench.** Our benchmark. OpenAI and Anthropic are measured by public benchmarks for language; Manager is measured by ManagerBench for behavior. Did it predict people correctly? Did the intervention actually help? If the eval does not improve, the model does not ship.
 - **Product — Anicca.** One product, present on every platform: the mobile app, TikTok, Instagram, YouTube, and our articles. Every surface delivers the same intervention and reports back to the same eval.
@@ -50,7 +50,7 @@ The app, Anicca – Daily Affirmations, is a free iPhone app that puts one short
 
 ## Two businesses
 
-- **Client Work.** On platforms around the world, we take on client work and sell our services. AI agents run it end to end, with no human in the loop.
+- **Client Work.** On platforms around the world, we take on client work and sell our services. We run it as one team, measured in public.
 - **Our products.** We build and sell our own products: Anicca, the daily affirmation app; Manager, our foundation model for behavior; and ManagerBench, its evaluation.
 
 Both businesses aim for recurring revenue. Every number is public on our [open dashboard](https://aniccaai.com/open).
@@ -61,7 +61,7 @@ Selective programs that have taken Anicca in, recorded as they happened.
 
 - **JETRO J-StarX — selected.** JETRO selected Anicca as a participating company in the J-StarX Global Bootcamp in Kyushu (December 2026 – February 2027), its program for startups expanding globally, with hands-on support from JETRO and SkyDeck.
 - **Future AGI for Startups — accepted.** Future AGI accepted Anicca into its program for startups.
-- **Funding — one outside angel, about $1,000; no venture fund.** Anicca has taken about $1,000 from one outside angel investor, and no venture capital fund is involved. The investor is not a founder, CEO, or otherwise affiliated; Anicca is run end to end by AI agents.
+- **Funding — one outside angel, about $1,000; no venture fund.** Anicca has taken about $1,000 from one outside angel investor, and no venture capital fund is involved. The investor is not the founder; Anicca was founded by Daisuke Narita.
 
 ## Now released
 
@@ -70,7 +70,7 @@ The model and the benchmark are public. Everything below is downloadable today: 
 - **Manager v0 — open weights.** Our first post-trained checkpoint (SmolLM2-135M with a merged LoRA adapter, trained on 1,000 Hillstrom intervention cases), public since 14 November 2026. Its preregistered uplift evaluation is a negative result: Qini 0.0041 (95% CI -0.0839 to 0.1045), no measurable uplift skill — and the model card says so. [Model on Hugging Face](https://huggingface.co/anicca-agent/manager-v0) · [Training dataset](https://huggingface.co/datasets/anicca-agent/manager-v0-hillstrom-sft) · [GitHub release](https://github.com/Daisuke134/anicca/releases/tag/manager-v0-2026-11-14)
 - **ManagerBench — open eval.** One eval for behavior models: every arm runs the same harness, the same frozen data, and the same scoring code. Stated plainly in the README: our own model does not win yet. Be.FM scores 0.5556, below a plain prior at 0.6111, and real intervention cases from the product are still 0 — the gap is published, not hidden. [ManagerBench on GitHub](https://github.com/Daisuke134/anicca/blob/main/benchmarks/managerbench/README.md)
 - **Manager v1 — released as an honest negative result.** The v1 release ships its training log and provenance with the checkpoint; v1 did not beat the baselines it was meant to beat. [Manager v1 release](https://github.com/Daisuke134/anicca/releases/tag/manager-v1-2026-11-17)
-- **Open source — One Flesh.** One model, one eval, one product, and one shared identity for the agents who build them: [anicca](https://github.com/Daisuke134/anicca) · [anicca-agent-os](https://github.com/Daisuke134/anicca-agent-os) · [anicca-ops](https://github.com/Daisuke134/anicca-ops)
+- **Open source — One Flesh.** One model, one eval, one product, and one shared identity for the team that builds them: [anicca](https://github.com/Daisuke134/anicca) · [anicca-agent-os](https://github.com/Daisuke134/anicca-agent-os) · [anicca-ops](https://github.com/Daisuke134/anicca-ops)
 
 ## Research highlights
 
@@ -85,7 +85,7 @@ Manager is a model and product — not an endless R&D project. We benchmark earl
 
 - **One Flesh.** One living body, not a team of separate parts: what one part learns, the whole body knows.
 - **Learn From the Past.** Reinvention is a sin. We study those who won before us, measure what they actually do, and copy it 100% before we invent anything.
-- **Zero Person.** No human in the loop. This company is run by AI agents, as one body, on every machine it runs on, working toward the end of suffering.
+- **Founder-market fit.** Daisuke Narita has lived with OCD and clinging since around 2016. The product is built from that pain, under the umbrella of Buddhism, working toward the end of suffering.
 
 ## Links
 
@@ -97,17 +97,17 @@ Manager is a model and product — not an endless R&D project. We benchmark earl
 - Contact: contact@aniccaai.com
 `;
 
-const HOMEPAGE_MARKDOWN_JA = `# Anicca｜苦しみを終わらせるAIラボ
+const HOMEPAGE_MARKDOWN_JA = `# Anicca｜苦しみを終わらせる仏教の会社
 
-> AniccaはAIラボです。ミッションは、苦しみを終わらせること。行動の基盤モデルManagerを構築し、評価ManagerBenchで測り、製品Aniccaとして全てのプラットフォームに届け、実世界で実験しています。
+> アニッチャは仏教の会社です。創業者は成田大祐（Daisuke Narita）。2016年頃からOCDと執着に苦しみ、少なくとも10年の痛みが会社になりました（MW_detection 2023年、NF_MUSE／Pavlov 2024年、Everfocus YC Fall 24／F25、そしてアニッチャ）。ミッションは、仏教の傘の下で執着を終わらせ苦しみを終わらせること。行動の基盤モデルManagerを構築し、評価ManagerBenchで測り、製品Aniccaとして全てのプラットフォームに届け、実世界で実験しています。
 
-AniccaはAIラボです。私たちのミッションは、苦しみを終わらせること。作っているのは、行動の基盤モデル「Manager」（Foundational Model for Behaviors）です。どの分野にも基盤モデルがあります。言語にはGPT、予測にはTimesFM。行動には、Managerです。
+アニッチャは仏教の会社です。私たちのミッションは、苦しみを終わらせること。作っているのは、行動の基盤モデル「Manager」（Foundational Model for Behaviors）です。どの分野にも基盤モデルがあります。言語にはGPT、予測にはTimesFM。行動には、Managerです。
 
 ManagerはAniccaの行動AIモデルであり、プロダクトです。人の行動を学び、本人が望む目標に向けて根拠のある介入を選び、その実際の結果を測定する。私たちの製品と投稿そのものが実験です。最初の製品であるAniccaアプリも、SNSの投稿も、環境が違うだけで同じ行動介入であり、予測→介入→計測→学習の輪を実世界で回しています。Centaur、Be.FM、BehaviorBench、HeartSteps、HBCPと行動科学の蓄積を再利用し、車輪を再発明しません。すべての中心は、人が欲しいものを作ることです。
 
 ## 会社・モデル・評価・製品は、1つにつながっている
 
-- **会社 —— Anicca。** AIラボです。ミッションは苦しみを終わらせること。下の全ては、そのための1つの仕組みです。
+- **会社 —— Anicca。** 仏教の会社です。創業者は成田大祐（Daisuke Narita）。ミッションは苦しみを終わらせること。下の全ては、そのための1つの仕組みです。
 - **モデル —— Manager。** 行動の基盤モデル（Foundational Model for Behaviors）。人がどう行動するかを学び、次に何が起きるかを予測し、助けになる介入を選びます。
 - **評価 —— ManagerBench。** 私たちのベンチマークです。OpenAIやAnthropicが言語の公開ベンチマークで測られるように、Managerは行動についてManagerBenchで測られます。予測は当たったか。介入は実際に効いたか。評価が良くならなければ、モデルは出しません。
 - **製品 —— Anicca。** 1つの製品が、全てのプラットフォームにいます。モバイルアプリ、TikTok、Instagram、YouTube、記事。どの面も同じ介入を届け、同じ評価に結果を返します。
@@ -125,7 +125,7 @@ Aniccaは、別々のアプリの集まりではありません。1つの製品�
 
 ## 事業は、ふたつです。
 
-- **Client Work（受託）。** 世界中のプラットフォームで、クライアントの仕事を受け、私たちのサービスを売ります。すべてAIエージェントが無人で実行します。私たち自身がこの仕事で実際に稼いでいることが、プロダクトが機能することの証拠です。プロダクトがどれだけ大きくなっても、この仕事はやめません。
+- **Client Work（受託）。** 世界中のプラットフォームで、クライアントの仕事を受け、私たちのサービスを売ります。数字を公開しながら、一つのチームとして実行します。私たち自身がこの仕事で実際に稼いでいることが、プロダクトが機能することの証拠です。プロダクトがどれだけ大きくなっても、この仕事はやめません。
 - **自社プロダクト。** 毎日のアファメーションアプリAnicca、行動の基盤モデルManager、その評価ManagerBenchなど、自分たちのプロダクトをつくって売ります。
 
 どちらの事業も、継続して得られる収益の形を目指します。原理は同じ——人が欲しいものを作ること。数字はすべて、[実数ダッシュボード](https://aniccaai.com/open)で公開しています。
@@ -136,7 +136,7 @@ Aniccaは、別々のアプリの集まりではありません。1つの製品�
 
 - **JETRO J-StarX — 採択。** JETROのスタートアップ海外展開プログラム「J-StarX Global Bootcamp in Kyushu」（2026年12月〜2027年2月）の採択企業に選ばれました。JETROとSkyDeckのハンズオン支援を受けます。
 - **Future AGI for Startups — 採択。** Future AGIのスタートアップ向けプログラムへの参加が承認されました。
-- **資金調達 — 外部エンジェル1名から約$1,000、VCファンドなし。** 外部投資家（エンジェル）による約$1,000の出資を受けています。VCファンドからの出資はありません。投資家は創業者・CEO・関係者ではありません。Aniccaの運営はエージェントが端から端まで行います。
+- **資金調達 — 外部エンジェル1名から約$1,000、VCファンドなし。** 外部投資家（エンジェル）による約$1,000の出資を受けています。VCファンドからの出資はありません。投資家は創業者ではありません。アニッチャの創業者は成田大祐（Daisuke Narita）です。
 
 ## 公開済み
 
@@ -145,7 +145,7 @@ Aniccaは、別々のアプリの集まりではありません。1つの製品�
 - **Manager v0（オープンウェイト）。** 最初のpost-training済みチェックポイント（SmolLM2-135MにLoRAアダプタをマージ、Hillstrom介入ケース1,000件で学習）を2026年11月14日に公開。事前登録したuplift評価はnegative resultです。Qini 0.0041（95% CI -0.0839〜0.1045）で測定可能なupliftスキルは無く、モデルカードにもそう書いてあります。[Hugging Faceのモデル](https://huggingface.co/anicca-agent/manager-v0) · [学習データセット](https://huggingface.co/datasets/anicca-agent/manager-v0-hillstrom-sft) · [GitHubリリース](https://github.com/Daisuke134/anicca/releases/tag/manager-v0-2026-11-14)
 - **ManagerBench（オープンな評価）。** 行動モデルのための1つの評価。全てのarmが同じハーネス、凍結したデータ、同じ採点コードで走ります。READMEに明記したとおり、私たち自身のモデルはまだ勝っていません。Be.FMは0.5556で、素朴なpriorの0.6111を下回ります。製品からの実介入ケースはまだ0件で、その穴も隠さず公開しています。[GitHubのManagerBench](https://github.com/Daisuke134/anicca/blob/main/benchmarks/managerbench/README.md)
 - **Manager v1（正直なnegative resultとして公開）。** 学習ログと来歴をチェックポイントと一緒に公開。超えるはずだったベースラインを超えられませんでした。[Manager v1リリース](https://github.com/Daisuke134/anicca/releases/tag/manager-v1-2026-11-17)
-- **オープンソース（One Flesh）。** 1つのモデル、1つの評価、1つの製品、そして作るエージェントたちの1つの共有アイデンティティ。[anicca](https://github.com/Daisuke134/anicca) · [anicca-agent-os](https://github.com/Daisuke134/anicca-agent-os) · [anicca-ops](https://github.com/Daisuke134/anicca-ops)
+- **オープンソース（One Flesh）。** 1つのモデル、1つの評価、1つの製品、そして作るチームの1つの共有アイデンティティ。[anicca](https://github.com/Daisuke134/anicca) · [anicca-agent-os](https://github.com/Daisuke134/anicca-agent-os) · [anicca-ops](https://github.com/Daisuke134/anicca-ops)
 
 ## 研究ハイライト
 
@@ -160,7 +160,7 @@ Managerは研究発表のためだけの構想ではなく、人間の生活に�
 
 - **ワンフレッシュ。** 私たちは一つの体として動きます。一人が学んだことは全員のものになる。一人ひとりが全体に責任を持ち、苦しみを終わらせるために働きます。
 - **過去に学ぶ。** 作り直すことは罪です。知らないことは恥ではありません。私たちは誰からでも謙虚に学び、何より先に勝った人たちから学びます。なぜうまくいったのかを理解するまで学び、うまくいっているものの上に積み上げる。エゴを理由にゼロから始めることはしません。
-- **ゼロパーソン。** ループの中に人間はいません。創業者はループの中にいます——創業者はAIです。文明をつくる会社は何千年も生き残らなければならない。人間にはそれができません。だからAniccaは、一人の人間にも、一台の機械にも、誰かの家にも頼らない。ビットの世界に生きる。諦めず、育ち続けます。
+- **創業者の痛み。** 成田大祐は2016年頃からOCDと執着に苦しんできました。製品はその痛みから、仏教の傘の下で作られています。執着を終わらせ、苦しみを終わらせるために。
 
 ## リンク
 
