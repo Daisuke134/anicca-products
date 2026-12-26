@@ -12,5 +12,5 @@ GitHubの本体READMEとManagerBenchのREADMEから企業向け診断・比較�
 
 - フォームは紹介区分 inquiry_origin だけを追加入力する。サーバーは診断・介入・パイロット・比較の gh_main と gh_bench のみを識別する。それ以外は unknown。個票、通知、ログには区分を加えず、個別の経路履歴や受付IDとの対応表を作らない。
 - 受付の成否は個票の保存で決める。保存後に既知の区分だけを独立した合計に加算する。[Netlify Blobs](https://docs.netlify.com/build/data-and-storage/netlify-blobs/) の既存の強整合読み取りと条件付き更新で、競合が確定した場合だけ再試行する。集計失敗で再送を促さない。
-- GET ?action=count は従来どおり ok と count を返す。inquiries/ の全保存キーを数え、本文は読まない。&by=origin を付けた時だけ by_origin に gh_main、gh_bench と残数 unknown を返す。過去・不明・集計未反映分も総数に含む。保存と集計は別操作なので直後は不明分に含まれ得る。読取失敗や不整合は503にする。
+- GET ?action=count は従来どおり ok と count を返す。inquiries/ の全保存キーを数え、本文は読まない。&by=origin を付けた時だけ by_origin に gh_main、gh_bench と残数 unknown を返す。過去・不明・集計未反映分も総数に含む。保存と集計は別操作なので直後は不明分に含まれ得る。保存数の取得失敗は503。紹介元だけが取得不能または合計が保存数を上回る場合、総数を維持して by_origin を null にする。
 - 試験用ストアで、同時受付、旧集計・過去分、紹介値の検証、集計だけの障害、受付前の失敗、個票と通知への混入防止を確認する。既存のGA4計測と区別する。
