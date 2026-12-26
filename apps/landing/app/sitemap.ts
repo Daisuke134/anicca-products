@@ -16,7 +16,26 @@ const BASE_URL = "https://aniccaai.com";
 
 // Static top-level pages. Paths must exist (no 404s). No trailing-slash
 // duplicates of redirect-only aliases.
+const ELDER_PATHS = [
+  "/affirmation-app/elder/",
+  "/affirmation-app/elder/second-arrow/",
+  "/affirmation-app/elder/already-broken/",
+  "/affirmation-app/elder/lute-string/",
+  "/affirmation-app/elder/leave-the-raft/",
+  "/affirmation-app/elder/handful-of-leaves/",
+  "/affirmation-app/elder/hot-coal/",
+  "/affirmation-app/elder/bedtime-scroll/",
+  "/ja/affirmation-app/elder/",
+  "/ja/affirmation-app/elder/second-arrow/",
+  "/ja/affirmation-app/elder/already-broken/",
+  "/ja/affirmation-app/elder/lute-string/",
+  "/ja/affirmation-app/elder/leave-the-raft/",
+  "/ja/affirmation-app/elder/handful-of-leaves/",
+  "/ja/affirmation-app/elder/hot-coal/",
+  "/ja/affirmation-app/elder/bedtime-scroll/",
+];
 const STATIC_PATHS = [
+  ...ELDER_PATHS,
   "/products/",
   "/blog",
   "/buddhism/", // Buddhist pillar: dukkha, clinging (upādāna), hard day (2026-12-26)
@@ -175,7 +194,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // GB-336 (2026-12-20): the AEO hubs and pages (/uses, /alternatives, /models)
   // add 27 fixed URLs, so the budget moved from 199 to 249. Reserve all fixed
   // routes first, then use remaining slots for recent articles.
-  const SITEMAP_LIMIT = 249;
+  const SITEMAP_LIMIT = 249 + ELDER_PATHS.length;
   const slots = Math.max(0, SITEMAP_LIMIT - primary.length);
   const articles = blogEntries.filter(entry => !/-experiment-[a-f0-9]{12}$/.test(entry.url)).filter(unique);
   return [...primary, ...articles.slice(0, slots)];

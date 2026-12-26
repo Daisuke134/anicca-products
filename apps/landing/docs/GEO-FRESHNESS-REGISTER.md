@@ -23,6 +23,14 @@ Source of every number on these pages must be `team/PROOF-NUMBERS.md` (anicca-op
 | 14 | /open/faq | dashboard FAQ (new) | 2026-11-29 | 2027-02-27 | New page (commit 5c8af56) | open/dashboard lane |
 | 15 | /ai-monk-database | database hub | 2026-11-29 | 2027-02-27 | Question-first intro (commit 5c8af56) | article publish lane |
 
+## 長老の話の日英ページ
+
+[反すうについてのGasshoの記事](https://gassho.info/blog-page/a-buddhist-view-of-rumination-when-thinking-becomes-clinging-ja/)のように、一つの悩みを一つのページで扱う。自社の日本語の検索調査で、考えが頭から離れない時の候補10件中4件が同サイトだった。これは候補に現れた回数で、クリックや購入の実績は分からない。Aniccaでは、身近な場面、アプリのAI長老の台詞、原典との関係、今日できる実践、アプリへのリンク1件の順にする。
+
+- 英語は `/affirmation-app/elder/`、日本語は `/ja/affirmation-app/elder/` の下に置く。両方の目次と、二本の矢、割れたコップ、弦、いかだ、葉、熱い炭、就寝前のスマホを先行掲載する。目次と記事の各URLは言語別に自己参照し、他言語の対応ページとも相互に結ぶ。
+- 公開済みURLの枠249件を保ち、長老の話で増えた固定URL分だけ別に数える。公開先で先行14記事の本文、HTTP 200、サイトマップを確認してから残り14話を加える。各段階でサイトマップと `llms.txt` の掲載対象を揃える。
+- 検索表示・引用、ページへの流入、ストアへの遷移、初回ダウンロードは別の値として追う。記事を読んだ人の苦しみが減ったかは、この数値だけでは分からない。
+
 ## How to use this register (GEO improvement loop)
 
 1. Each hourly GEO run: pick the most-overdue row, or one whose Next due is within 14 days.
