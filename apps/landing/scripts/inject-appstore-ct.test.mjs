@@ -26,9 +26,9 @@ function fakeLink(href) {
   };
 }
 
-function runRuntime(search, links) {
+function runRuntime(search, links, path = "/en") {
   const body = RUNTIME_SCRIPT.replace(/^<script[^>]*>/, "").replace(/<\/script>$/, "");
-  const window = { location: { search, href: "https://aniccaai.com/en", origin: "https://aniccaai.com" } };
+  const window = { location: { search, href: "https://aniccaai.com" + path, origin: "https://aniccaai.com" } };
   runInNewContext(body, {
     window,
     document: { querySelectorAll: () => links },
@@ -101,6 +101,22 @@ test("incoming ct overrides the campaign and follows the visitor into /affirmati
   assert.equal(jaPage, "/ja?ct=probe-20261115");
   assert.equal(developer, "https://apps.apple.com/us/developer/daisuke-narita/id1852117244");
   assert.equal(blog, "/blog");
+});
+
+test("the last homepage rewrite keeps the overlay campaign rules", () => {
+  const hrefs = ["https://apps.apple.com/app/id6755129214?ct=home_en", "/ja"];
+  for (const ct of ["a".repeat(31), "a%00b", "a%1Fb", "a%7Fb", "%20"]) {
+    for (const path of ["/", "/en", "/ja", "/ja/"]) {
+      assert.deepEqual(runRuntime("?ct=" + ct, hrefs.map(fakeLink), path), hrefs);
+    }
+  }
+  const other = "x".repeat(31);
+  const [untouched] = runRuntime("?ct=" + other, hrefs.map(fakeLink), "/article");
+  assert.equal(new URL(untouched).searchParams.get("ct"), other);
+  const valid = "v".repeat(30);
+  const [store, lang] = runRuntime("?ct=%20" + valid + "%20", hrefs.map(fakeLink));
+  assert.equal(new URL(store).searchParams.get("ct"), valid);
+  assert.equal(lang, "/ja?ct=" + valid);
 });
 
 test("no incoming ct means the served campaign stays exactly as built", () => {
