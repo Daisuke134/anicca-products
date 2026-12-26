@@ -16,6 +16,13 @@ const BASE_URL = "https://aniccaai.com";
 
 // Static top-level pages. Paths must exist (no 404s). No trailing-slash
 // duplicates of redirect-only aliases.
+// elder teachings: 21 stories x JA/EN (gap-seo/elder-21; publish gate: owner approval)
+const ELDER_SLUGS = ["already-broken", "anger-guest", "bedtime-scroll", "bee", "begin-again", "blind-turtle", "butterfly", "handful-of-leaves", "hot-coal", "leave-the-raft", "lute-string", "next-branch", "one-drop", "one-person-metta", "one-step", "own-boat", "praise-blame-wind", "second-arrow", "shadow-ease", "the-mirror", "yesterday-words"];
+for (const slug of ELDER_SLUGS) {
+  paths.push(`/affirmation-app/elder/${slug}/`);
+  paths.push(`/ja/affirmation-app/elder/${slug}/`);
+}
+
 const STATIC_PATHS = [
   "/products/",
   "/blog",
