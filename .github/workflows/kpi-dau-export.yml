@@ -1,0 +1,29 @@
+# Aggregate-only DAU for the Anicca iPhone app from the Mixpanel Raw Event Export.
+# Backup read path: the shared box credential is export/query 401/403, and the Mac SDK read is not reachable from the box.
+# Output is counts only (artifact dau-export-aggregate). It never prints or stores IDs or the credential.
+name: kpi-dau-export
+on:
+  workflow_dispatch:
+  schedule:
+    # 17:40 JST = 00:40 PST, after the PT day closes at 17:00 JST. Backup at 20:40 JST.
+    - cron: "40 8 * * *"
+    - cron: "40 11 * * *"
+permissions:
+  contents: read
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aggregate daily active users (counts only)
+        env:
+          MIXPANEL_SERVICE_ACCOUNT: ${{ secrets.MIXPANEL_SERVICE_ACCOUNT }}
+          MIXPANEL_PROJECT_ID: ${{ vars.MIXPANEL_PROJECT_ID }}
+          MIXPANEL_SERVER: ${{ vars.MIXPANEL_SERVER }}
+        run: python3 scripts/kpi/dau_export_aggregate.py dau-export-aggregate.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dau-export-aggregate
+          path: dau-export-aggregate.json
+          retention-days: 30
