@@ -1,5 +1,4 @@
-type Browser = {
-  location: { hash: string };
+type Browser = Window & {
   gtag?: (command: string, event: string, fields: Record<string, string>) => void;
 };
 
@@ -8,13 +7,13 @@ export function inquiryOrigin(hash: string) {
 }
 
 // A saved quote and its email notification have separate outcomes.
-export function trackReceipt(browser: Browser, result: { ok?: boolean; stored?: boolean }, offer: string) {
+export function trackReceipt(browser: Browser, result: { ok?: boolean; stored?: boolean }, offer: string,
+                             origin: ReturnType<typeof inquiryOrigin>) {
   if (result.ok !== true || result.stored !== true) return;
   if (!['diagnostic', 'intervention', 'pilot', 'comparison'].includes(offer)) return;
   try {
-    const hash = browser.location.hash;
     browser.gtag?.('event', 'inquiry_stored', {
-      inquiry_origin: inquiryOrigin(hash),
+      inquiry_origin: origin === 'gh_main' || origin === 'gh_bench' ? origin : 'unknown',
       inquiry_offer: offer,
       page_location: 'https://aniccaai.com/inquiry',
       page_referrer: '',

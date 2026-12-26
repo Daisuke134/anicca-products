@@ -77,12 +77,13 @@ export default function InquiryForm() {
     }
     setStatus('sending');
     try {
+      const origin = inquiryOrigin(window.location.hash);
       const res = await fetch('/.netlify/functions/enterprise-inquiry', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           offer,
-          inquiry_origin: inquiryOrigin(window.location.hash),
+          inquiry_origin: origin,
           email,
           company,
           contact,
@@ -96,7 +97,7 @@ export default function InquiryForm() {
       if (res.ok && data.ok) {
         setStatus('sent');
         setResultId(String(data.intervention_id || ''));
-        trackReceipt(window, data, offer);
+        trackReceipt(window, data, offer, origin);
         return;
       }
       setStatus('error');
