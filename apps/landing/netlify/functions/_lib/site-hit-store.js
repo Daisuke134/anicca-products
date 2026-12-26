@@ -147,11 +147,35 @@ function normalizeHit(input) {
     return null;
   }
 
-  return { kind, path, utm_source, utm_medium, utm_campaign, ref, event, type, ct };
+  const hit = { kind, path, utm_source, utm_medium, utm_campaign, ref, event, type, ct };
+  // Check raw values before accepting paths that sanitizePath would collapse.
+  if (kind === 'event' && input.event === 'app_store_click' && Object.keys(input).length === 4) {
+    if (input.type === 'home_en' && (input.path === '/' || input.path === '/en')) hit.homeLang = 'en';
+    if (input.type === 'home_ja' && input.path === '/ja') hit.homeLang = 'ja';
+  }
+  return hit;
 }
 
-function applyHit(state, hit) {
+function recentHomeClicks(clicks, now) {
+  const recent = {};
+  if (!clicks) return recent;
+  const first = new Date(now.getTime() - 30 * 86400000).toISOString().slice(0, 10);
+  const today = now.toISOString().slice(0, 10);
+  for (const [day, counts] of Object.entries(clicks)) {
+    if (day < first || day > today || !/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+    for (const lang of ['ja', 'en']) {
+      if (Number.isSafeInteger(counts?.[lang]) && counts[lang] > 0) {
+        (recent[day] ??= {})[lang] = counts[lang];
+      }
+    }
+  }
+  return recent;
+}
+
+function applyHit(state, hit, now = new Date(), receivedAt = now) {
   const next = state && typeof state === 'object' ? state : emptyState();
+  next.updated_at = now.toISOString();
+  next.home_store_clicks = recentHomeClicks(next.home_store_clicks, now);
   if (!next.paths) next.paths = {};
   if (!next.events) next.events = {};
   if (!next.events_by_campaign) next.events_by_campaign = {};
@@ -168,6 +192,10 @@ function applyHit(state, hit) {
     bumpBoundedMap(entry.ct, hit.ct, MAX_ATTR_VALUES);
   } else {
     bumpEvent(next, hit.event);
+    if (hit.homeLang) {
+      const day = receivedAt.toISOString().slice(0, 10);
+      bumpMap(next.home_store_clicks[day] ??= {}, hit.homeLang);
+    }
     // Also keep bare name totals for funnel math.
     const bare = hit.event.split(':')[0];
     if (bare !== hit.event) bumpEvent(next, bare);
@@ -178,7 +206,6 @@ function applyHit(state, hit) {
     );
   }
 
-  next.updated_at = new Date().toISOString();
   return next;
 }
 
@@ -193,10 +220,11 @@ async function saveCounters(store, state) {
 }
 
 async function recordHit(store, rawInput) {
+  const receivedAt = new Date();
   const hit = normalizeHit(rawInput || {});
   if (!hit) return { ok: false, reason: 'bad_payload' };
   const current = await loadCounters(store);
-  const next = applyHit(current, hit);
+  const next = applyHit(current, hit, new Date(), receivedAt);
   await saveCounters(store, next);
   return { ok: true, hit, state: next };
 }
@@ -208,6 +236,7 @@ function publicStats(state) {
     paths: src.paths || {},
     events: src.events || {},
     events_by_campaign: src.events_by_campaign || {},
+    home_store_clicks: recentHomeClicks(src.home_store_clicks, new Date()),
     updated_at: src.updated_at || null,
     note: 'Aggregate counts only. No cookies, IPs, or personal data stored.',
   };

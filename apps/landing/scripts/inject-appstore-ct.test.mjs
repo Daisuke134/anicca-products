@@ -107,3 +107,70 @@ test("no incoming ct means the served campaign stays exactly as built", () => {
   const links = [fakeLink("https://apps.apple.com/app/id6755129214?ct=home_en")];
   assert.deepEqual(runRuntime("", links), ["https://apps.apple.com/app/id6755129214?ct=home_en"]);
 });
+
+function clickStore(pathname, fallbackCt, fetch, href = "https://apps.apple.com/app/id6755129214", search = "") {
+  const html = injectHtml(PAGE_EN, { fallbackCt });
+  assert.equal(injectHtml(html, { fallbackCt }), html);
+  const link = fakeLink(href);
+  const listeners = [];
+  const document = {
+    querySelectorAll: () => [link],
+    addEventListener(name, listener) {
+      if (name === "click") listeners.push(listener);
+    },
+  };
+  for (const [, script] of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)) {
+    runInNewContext(script, {
+      window: { location: new URL("https://aniccaai.com" + pathname + search) },
+      document, fetch, URL, URLSearchParams,
+    });
+  }
+  const before = link.href;
+  let prevented = false;
+  for (const listener of listeners) {
+    listener({ target: { closest: () => link }, preventDefault() { prevented = true; } });
+  }
+  assert.equal(prevented, false);
+  assert.equal(link.href, before);
+  return link.href;
+}
+
+test("static homes send one fixed, anonymous event while Apple keeps the incoming campaign", () => {
+  for (const pathname of ["/", "/en", "/en/", "/ja", "/ja/"]) {
+    const type = pathname.startsWith("/ja") ? "home_ja" : "home_en";
+    const requests = [];
+    const href = clickStore(pathname, type, async (...args) => requests.push(args),
+      "https://apps.apple.com/jp/app/anicca/id6755129214", "?ct=private");
+    assert.equal(new URL(href).searchParams.get("ct"), "private");
+    assert.equal(requests.length, 1);
+    const [[endpoint, options]] = requests;
+    assert.equal(endpoint, "/.netlify/functions/hit");
+    assert.equal(options.method, "POST");
+    assert.equal(options.keepalive, true);
+    assert.equal(options.credentials, "omit");
+    assert.equal(options.referrerPolicy, "no-referrer");
+    assert.deepEqual(JSON.parse(options.body), {
+      t: "event", event: "app_store_click", path: pathname.replace(/\/$/, "") || "/", type,
+    });
+  }
+});
+
+test("other pages, hosts and apps never count as home clicks", () => {
+  let calls = 0;
+  const fetch = async () => { calls++; };
+  clickStore("/en", null, fetch);
+  clickStore("/affirmation-app", "home_en", fetch);
+  for (const href of [
+    "http://apps.apple.com/app/id6755129214", "https://apps.apple.com.example.org/app/id6755129214",
+    "https://apps.apple.com/app/id67551292140", "https://apps.apple.com/developer/id6755129214",
+    "https://apps.apple.com/app/id123?ct=id6755129214",
+  ]) clickStore("/", "home_en", fetch, href);
+  assert.equal(calls, 0);
+});
+
+test("without incoming ct even failed tracking leaves the direct Apple link usable", () => {
+  let calls = 0;
+  function fail() { calls++; throw new Error("offline"); }
+  for (const fetch of [undefined, fail, async () => fail()]) clickStore("/", "home_en", fetch);
+  assert.equal(calls, 2);
+});

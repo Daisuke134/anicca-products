@@ -206,3 +206,47 @@ test('game clicks count once without a pageview', () => {
   assert.equal(state.events.game_link_click, 1);
   assert.equal(state.total_pageviews, 0);
 });
+
+test('home store clicks use sparse UTC days and expire even without another click', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-31T23:59:59Z') });
+  const store = memoryStore({ events: { app_store_click: 5 } });
+  const click = { t: 'event', event: 'app_store_click', type: 'home_en', path: '/' };
+  await recordHit(store, click);
+  await recordHit(store, { ...click, path: '/en' });
+  t.mock.timers.tick(1000);
+  await recordHit(store, { ...click, path: '/ja', type: 'home_ja' });
+  const state = store.snapshot();
+  assert.equal(state.events.app_store_click, 8);
+  assert.deepEqual(publicStats(state).home_store_clicks, {
+    '2026-12-31': { en: 2 }, '2027-01-01': { ja: 1 },
+  });
+  t.mock.timers.tick(30 * 86400000);
+  assert.deepEqual(publicStats(state).home_store_clicks, { '2027-01-01': { ja: 1 } });
+  await recordHit(store, { t: 'pageview', path: '/' });
+  assert.deepEqual(store.snapshot().home_store_clicks, { '2027-01-01': { ja: 1 } });
+});
+
+test('only exact home click payloads count toward the daily map', () => {
+  const state = emptyState();
+  const click = { t: 'event', event: 'app_store_click', path: '/ja', type: 'home_ja' };
+  for (const patch of [{ path: '/' }, { path: '/en' }, { path: '/ja?x=1' }, { path: '/blog' },
+    { type: 'home_en' }, { type: ' home_ja' }, { event: 'game_link_click' }, { ct: 'other' },
+    { type: 'anything' }, { day: '2026-12-01' }, { t: 'pageview' }]) {
+    applyHit(state, normalizeHit({ ...click, ...patch }));
+  }
+  assert.deepEqual(publicStats(state).home_store_clicks, {});
+  assert.equal(state.events['app_store_click:other'], 1);
+});
+
+test('a click received before UTC midnight preserves the next day already in storage', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-31T23:59:59Z') });
+  const store = memoryStore();
+  store.get = async () => {
+    t.mock.timers.tick(1000);
+    return { home_store_clicks: { '2027-01-01': { ja: 1 } } };
+  };
+  await recordHit(store, { t: 'event', event: 'app_store_click', type: 'home_en', path: '/' });
+  assert.deepEqual(publicStats(store.snapshot()).home_store_clicks, {
+    '2026-12-31': { en: 1 }, '2027-01-01': { ja: 1 },
+  });
+});

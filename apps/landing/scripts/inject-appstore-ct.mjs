@@ -13,8 +13,7 @@
 //      still attributable;
 //   2. a small inline script lets an incoming ?ct= override that campaign and follow the visitor
 //      into /en, /ja and /affirmation-app.
-// It changes URLs only. No copy, layout, or destination changes, and pages that already carry a
-// campaign query (the Next.js export, which does its own client rewrite) are left untouched.
+// Static homes also count Anicca store clicks. Next.js pages handle their own tracking.
 import { readdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -85,11 +84,38 @@ export function addFallbackCampaign(html, ct) {
   return html.replace(APP_STORE_HREF, (match, href) => `href="${addCampaignToHref(href, ct)}"`);
 }
 
+// Serialized into static HTML. Keep this independent of the optional campaign rewrite.
+function trackHomeStoreClicks() {
+  let path = window.location.pathname;
+  if (path === "/en/" || path === "/ja/") path = path.slice(0, -1);
+  if (!["/", "/en", "/ja"].includes(path)) return;
+  const type = path === "/ja" ? "home_ja" : "home_en";
+  document.addEventListener("click", (event) => {
+    try {
+      const link = event.target.closest("a[href]");
+      if (!link) return;
+      const url = new URL(link.href);
+      if (url.origin !== "https://apps.apple.com" ||
+          !/^\/(?:[a-z]{2}\/)?app\/(?:[^/]+\/)?id6755129214\/?$/.test(url.pathname)) return;
+      fetch("/.netlify/functions/hit", {
+        method: "POST", credentials: "omit", referrerPolicy: "no-referrer", keepalive: true,
+        body: JSON.stringify({ t: "event", event: "app_store_click", path, type }),
+      }).catch(() => {});
+    } catch {
+      // The browser follows the original link even when measurement is unavailable.
+    }
+  });
+}
+
 // The inline rewrite goes last in the body so the page's own links are already parsed.
-export function injectRuntime(html) {
-  if (html.includes(RUNTIME_MARKER)) return html;
-  if (/<\/body>/i.test(html)) return html.replace(/<\/body>/i, `${RUNTIME_SCRIPT}</body>`);
-  return `${html}${RUNTIME_SCRIPT}`;
+export function injectRuntime(html, home = false) {
+  let scripts = html.includes(RUNTIME_MARKER) ? "" : RUNTIME_SCRIPT;
+  if (home && !html.includes("data-home-store-click")) {
+    scripts += `<script data-home-store-click>(${trackHomeStoreClicks})();</script>`;
+  }
+  if (!scripts) return html;
+  if (/<\/body>/i.test(html)) return html.replace(/<\/body>/i, `${scripts}</body>`);
+  return html + scripts;
 }
 
 function* walkHtml(dir) {
@@ -104,7 +130,7 @@ export function injectHtml(html, { fallbackCt = null } = {}) {
   if (!html.includes("apps.apple.com")) return html;
   if (NEXT_PAGE.test(html)) return html;
   const attributed = fallbackCt ? addFallbackCampaign(html, fallbackCt) : html;
-  return injectRuntime(attributed);
+  return injectRuntime(attributed, fallbackCt === "home_en" || fallbackCt === "home_ja");
 }
 
 export function injectTree(root, { write = true } = {}) {
