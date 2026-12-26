@@ -8,13 +8,8 @@ import {spawnSync} from 'node:child_process';
 
 const checker = fileURLToPath(new URL('./check-home-release.mjs', import.meta.url));
 const combo = '<figure data-combo="sample"></figure>'.repeat(3);
-const home = name => {
-  const ja = name === 'ja';
-  return '<nav id="pathway"><a href="#model">Manager</a><a id="leaderboard" href="' +
-    (ja ? '/managerbench/ja' : '/managerbench') + '">ManagerBench ' +
-    (ja ? 'モデルを比較する' : 'Explore ManagerBench') +
-    '</a><a href="#surfaces">Anicca</a></nav><div id="surfaces"></div><div id="model"></div>';
-};
+const home = () => '<main id="app"><a class="store" href="https://apps.apple.com/app/id6755129214">Anicca</a></main>' +
+  '<section id="buddhism"></section><section id="reviews"></section><section id="faq"></section>';
 const common = '<div id="matched-pilot"></div>' + combo;
 const article = '<div id="countries"></div><div id="compare"></div>';
 
@@ -60,13 +55,21 @@ test('rejects an embedded comparison even when the card is present', t => {
   assert.match(result.stderr, /ja.html still contains comparison details/);
 });
 
-test('only the pinned rollback revision may use the previous comparison layout', t => {
-  const prior = '0638a5c485ee1074d516d29231a71bade1c248d4';
-  const previous = () => '<nav id="pathway"></nav><div id="leaderboard"></div><div id="surfaces"></div>' + common;
-  const check = fixture(t, previous, ['--prior-revision', prior]);
+test('only rollback may use the transitional home and neither version may contain the survey', t => {
+  // verify-live-home.sh binds the actual revision before calling the page checker.
+  const prior = ['--prior-revision', 'a'.repeat(40)];
+  const previous = () => '<main id="app"></main><section id="reviews"></section>' +
+    '<nav id="pathway"></nav><div id="leaderboard"></div><div id="surfaces"></div>';
+  const check = fixture(t, previous, prior);
   assert.equal(check('en', '').status, 0);
   assert.equal(check('ja', '<div id="survey"></div>').status, 1);
   assert.equal(fixture(t, previous)('ja', '').status, 1);
-  assert.equal(fixture(t, previous, ['--prior-revision', 'a'.repeat(40)])('ja', '').status, 1);
-  assert.equal(fixture(t, home, ['--prior-revision', 'a'.repeat(40)])('ja', '').status, 0);
+  assert.equal(fixture(t, home, prior)('ja', '').status, 0);
+  const obsolete = () => '<nav id="pathway"></nav><div id="leaderboard"></div><div id="surfaces"></div>' + common;
+  assert.equal(fixture(t, obsolete, prior)('ja', '').status, 1);
+});
+
+test('never accept a missing app link on the new home', t => {
+  const check = fixture(t, () => home().replace('class="store"', ''));
+  assert.match(check('en', '').stderr, /index.html lacks install CTA/);
 });
