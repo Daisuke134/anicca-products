@@ -8,21 +8,7 @@ const {
   publicStats,
 } = require('../site-hit-store');
 
-function memoryStore(seed) {
-  let data = seed || null;
-  return {
-    async get(_key, opts) {
-      if (!data) return null;
-      return opts && opts.type === 'json' ? structuredClone(data) : data;
-    },
-    async setJSON(_key, value) {
-      data = structuredClone(value);
-    },
-    snapshot() {
-      return structuredClone(data);
-    },
-  };
-}
+const memoryStore = require('./memory-store');
 
 test('normalizeHit accepts pageviews with attribution', () => {
   const hit = normalizeHit({
@@ -240,13 +226,42 @@ test('only exact home click payloads count toward the daily map', () => {
 
 test('a click received before UTC midnight preserves the next day already in storage', async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-31T23:59:59Z') });
-  const store = memoryStore();
-  store.get = async () => {
-    t.mock.timers.tick(1000);
-    return { home_store_clicks: { '2027-01-01': { ja: 1 } } };
-  };
-  await recordHit(store, { t: 'event', event: 'app_store_click', type: 'home_en', path: '/' });
+  const store = memoryStore({ home_store_clicks: { '2027-01-01': { ja: 1 } } });
+  const pending = recordHit(store, { t: 'event', event: 'app_store_click', type: 'home_en', path: '/' });
+  t.mock.timers.tick(1000);
+  await pending;
   assert.deepEqual(publicStats(store.snapshot()).home_store_clicks, {
     '2026-12-31': { en: 1 }, '2027-01-01': { ja: 1 },
   });
+});
+
+test('concurrent locale clicks keep both daily and total counts', async () => {
+  const store = memoryStore();
+  await Promise.all(['en', 'ja'].map(lang => recordHit(store, {
+    t: 'event', event: 'app_store_click', path: '/' + lang, type: 'home_' + lang,
+  })));
+  const state = store.snapshot();
+  assert.equal(state.events.app_store_click, 2);
+  assert.deepEqual(Object.values(state.home_store_clicks), [{ en: 1, ja: 1 }]);
+});
+
+test('retry only confirmed conflicts, at most three attempts', async () => {
+  for (const failure of ['conflict', 'no etag', 'read', 'write']) {
+    let reads = 0, writes = 0;
+    const store = {
+      async getWithMetadata() {
+        reads++;
+        if (failure === 'read') throw new Error('offline');
+        return { data: emptyState(), etag: failure === 'no etag' ? undefined : 'v1' };
+      },
+      async setJSON() {
+        writes++;
+        if (failure === 'write') throw new Error('result unknown');
+        return { modified: false };
+      },
+    };
+    await assert.rejects(recordHit(store, { t: 'pageview', path: '/' }));
+    assert.equal(reads, failure === 'conflict' ? 3 : 1, failure);
+    assert.equal(writes, { conflict: 3, 'no etag': 0, read: 0, write: 1 }[failure], failure);
+  }
 });

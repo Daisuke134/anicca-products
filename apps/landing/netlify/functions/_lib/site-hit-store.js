@@ -179,25 +179,73 @@ function recentHomeClicks(clicks, now) {
   return recentClicks(clicks, now, ['ja', 'en']);
 }
 
+// A timed-out PUT may already have committed. The SDK retries thrown fetches,
+// 429 and 5xx, and assumes conditional writes succeeded on any non-412.
+// Signal a network error without retries and check it after the SDK returns.
+// Keep that flag local to this call, including when callers share a store.
+function openCounterStore(getStore) {
+  async function request(method, args) {
+    let failed = false;
+    const store = getStore({
+      name: 'site-stats',
+      async fetch(url, options) {
+        try {
+          const response = await fetch(url, options);
+          if (response.ok || response.status === (method === 'setJSON' ? 412 : 404)) return response;
+        } catch {
+          // Never turn a lost response into another increment.
+        }
+        failed = true;
+        return Response.error();
+      },
+    });
+    const result = await store[method](...args);
+    if (failed) throw new Error('Counter request failed');
+    return result;
+  }
+  return {
+    get: (...args) => request('get', args),
+    getWithMetadata: (...args) => request('getWithMetadata', args),
+    setJSON: (...args) => request('setJSON', args),
+  };
+}
+
+async function readLatest(store, key, method) {
+  try {
+    return await store[method](key, { type: 'json', consistency: 'strong' });
+  } catch (error) {
+    // Classic connectLambda only supplies the standard edge URL.
+    if (error?.name !== 'BlobsConsistencyError') throw error;
+    return store[method](key, { type: 'json' });
+  }
+}
+
+async function updateCounter(store, key, increment) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const row = await readLatest(store, key, 'getWithMetadata');
+    if (row !== null && !row?.etag) throw new Error('Counter version unavailable');
+    const next = increment(row?.data);
+    const condition = row === null ? { onlyIfNew: true } : { onlyIfMatch: row.etag };
+    const result = await store.setJSON(key, next, condition);
+    if (result?.modified === true) return next;
+    if (result?.modified !== false) throw new Error('Counter write unconfirmed');
+  }
+  throw new Error('Counter write conflict');
+}
+
 // Only the redirect handler can update this separate key. Never retain unregistered input.
 async function loadAniccaRedirects(store) {
-  let raw;
-  try {
-    raw = await store.get(REDIRECT_KEY, { type: 'json', consistency: 'strong' });
-  } catch (error) {
-    // Classic connectLambda on Blobs 8.2 only supplies the standard edge URL.
-    if (error?.name !== 'BlobsConsistencyError') throw error;
-    raw = await store.get(REDIRECT_KEY, { type: 'json' });
-  }
-  return recentClicks(raw, new Date(), REDIRECT_CODES);
+  return recentClicks(await readLatest(store, REDIRECT_KEY, 'get'), new Date(), REDIRECT_CODES);
 }
 
 async function recordAniccaRedirect(store, ct, receivedAt) {
   const key = createHash('sha256').update(ct).digest('hex');
-  const days = await loadAniccaRedirects(store);
   const day = receivedAt.toISOString().slice(0, 10);
-  bumpMap(days[day] ??= {}, REDIRECT_CODES.has(key) ? key : 'other');
-  await store.setJSON(REDIRECT_KEY, days);
+  await updateCounter(store, REDIRECT_KEY, raw => {
+    const days = recentClicks(raw, new Date(), REDIRECT_CODES);
+    bumpMap(days[day] ??= {}, REDIRECT_CODES.has(key) ? key : 'other');
+    return days;
+  });
 }
 
 function applyHit(state, hit, now = new Date(), receivedAt = now) {
@@ -243,17 +291,12 @@ async function loadCounters(store) {
   return data && typeof data === 'object' ? data : emptyState();
 }
 
-async function saveCounters(store, state) {
-  await store.setJSON(COUNTERS_KEY, state);
-}
-
 async function recordHit(store, rawInput) {
   const receivedAt = new Date();
   const hit = normalizeHit(rawInput || {});
   if (!hit) return { ok: false, reason: 'bad_payload' };
-  const current = await loadCounters(store);
-  const next = applyHit(current, hit, new Date(), receivedAt);
-  await saveCounters(store, next);
+  const next = await updateCounter(store, COUNTERS_KEY, state =>
+    applyHit(state, hit, new Date(), receivedAt));
   return { ok: true, hit, state: next };
 }
 
@@ -279,7 +322,7 @@ module.exports = {
   normalizeHit,
   applyHit,
   loadCounters,
-  saveCounters,
+  openCounterStore,
   recordHit,
   recordAniccaRedirect,
   loadAniccaRedirects,
