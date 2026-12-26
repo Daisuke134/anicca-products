@@ -6,6 +6,7 @@ import Link from "next/link";
 const KEY_LINKS: [string, string][] = [
   ["/open", "Open dashboard: live revenue, costs, profit and metrics"],
   ["/products/", "Products: ebooks and software by Anicca (buy via Stripe)"],
+  ["https://whop.com/anicca-ac43/ai-monk-database-free-sample/", "Free sample: AI Monk Database on Whop ($0, Buddhist monk creators)"],
   ["/affirmation-app", "Anicca: daily affirmation app for iPhone"],
   ["/best-affirmation-apps", "Best affirmation apps compared"],
   ["/guides/", "Guides"],
