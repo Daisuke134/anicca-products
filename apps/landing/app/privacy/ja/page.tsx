@@ -60,6 +60,7 @@ export default function PrivacyJA() {
         <li>AIチャットで送ったメッセージ、直近の会話、アニッチャの返信</li>
         <li>プロフィール（ツイン）の作成・更新に使う情報。睡眠、朝の過ごし方、気分、頼れる人、生活リズム、性格に関する回答や、面談で入力した目標などが含まれる場合があります。</li>
         <li>アプリの利用状況（例：オンボーディング進捗、ペイウォール表示、通知の反応などのイベント）</li>
+        <li>バージョン1.13.0から：行った修行の種類、長老の問いに押した答え（気がかり、瞑想の経験、日中いる場所など）、五戒のうち守れたと答えた数。どの戒が難しかったかは送信しません。すべての利用者から取得し、アプリの改善に使います。</li>
         <li>サブスクリプション状態（App Store / RevenueCat により管理される情報）</li>
         <li>サポート対応（問い合わせメール等）</li>
       </ul>
@@ -110,7 +111,8 @@ export default function PrivacyJA() {
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">7. 研究への参加（任意）</h2>
       <p className="mt-3 text-muted-foreground">
-        研究参加は初期設定ではオフです。参加しなくてもアプリを使えます。参加すると、アニッチャが返信するか返信しないかを決めた後の反応を調べます。
+        バージョン1.13.0以降に研究参加の仕組みと設定はなく、新しい研究記録を送信しません。この項は、それより前のバージョンについての説明です。
+        前のバージョンでは、研究参加は初期設定ではオフです。参加しなくてもアプリを使えます。参加すると、アニッチャが返信するか返信しないかを決めた後の反応を調べます。
         記録の対象は、返信の表示、通知の配信や開封、あなたの返信や目標に向けた行動の完了、返信を読んだ後の気持ちの変化についてご自身で送った評価などです。
       </p>
       <p className="mt-3 text-muted-foreground">
@@ -174,7 +176,7 @@ export default function PrivacyJA() {
         <a href="/about/ja" className="underline">Aniccaについて →</a>
       </p>
 
-      <p className="mt-12 text-right text-sm text-muted-foreground">最終更新日: <time dateTime="2026-12-23">2026年12月23日</time></p>
+      <p className="mt-12 text-right text-sm text-muted-foreground">最終更新日: <time dateTime="2026-12-26">2026年12月26日</time></p>
     </main>
   );
 }
