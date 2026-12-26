@@ -1,0 +1,38 @@
+# For Daisuke134/anicca-products: .github/workflows/open-data.yml
+# Keeps the public page fresh without a pull request or a deploy.
+# It writes a single file to its own branch, which the page reads.
+name: open-data
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: open-data
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Daisuke134/anicca-ops
+          ssh-key: ${{ secrets.ANICCA_OPS_DEPLOY_KEY }}
+          path: ops
+          filter: blob:none
+          sparse-checkout: team
+      - name: Make the public copy (stops if anything private is in it)
+        working-directory: ops
+        run: |
+          python3 team/scripts/company_page.py refresh
+          python3 team/scripts/company_page.py public "$RUNNER_TEMP/company.json"
+      - name: Put it on the open-data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir out && cp "$RUNNER_TEMP/company.json" out/ && cd out
+          git init -q -b open-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add company.json && git commit -qm "Update the open page data"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" open-data

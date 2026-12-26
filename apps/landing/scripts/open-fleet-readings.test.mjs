@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 
-const source = readFileSync(new URL('../public/open/index.html', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../public/open/ledger/index.html', import.meta.url), 'utf8');
 const card = source.slice(source.indexOf('<div class="tier" id="token-band"')).split('</script>')[0];
 const code = card.split('<script>')[1];
 const stamp = '2026-12-15T12:00:00+09:00';
@@ -61,8 +61,8 @@ async function observedCards(simulation, twin, minutes) {
     Date:class extends Date {static now(){return Date.parse(stamp) + minutes*60000;}},
     setInterval(){},
     fetch:async url=>{
-      const data = url.startsWith('transparency.') ? simulation :
-        url.startsWith('twin-dashboard.') ? twin : {updated_at_iso:new Date(Date.parse(stamp)+minutes*60000).toISOString()};
+      const data = url.startsWith('../transparency.') ? simulation :
+        url.startsWith('../twin-dashboard.') ? twin : {updated_at_iso:new Date(Date.parse(stamp)+minutes*60000).toISOString()};
       return {ok:!!data,json:async()=>data};
     }
   });

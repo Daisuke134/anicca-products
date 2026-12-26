@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
 
-const html = await readFile(new URL('../../public/open/index.html', import.meta.url), 'utf8');
+const html = await readFile(new URL('../../public/open/ledger/index.html', import.meta.url), 'utf8');
 
 test('RevenueCat cards resolve provider summaries by their source measure name', () => {
   const match = html.match(/const rcSummary=(.*?);\s*const rcUnit=/s);

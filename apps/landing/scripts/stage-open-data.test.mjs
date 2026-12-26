@@ -270,7 +270,7 @@ test('simulation audit exposes only named counts and observation time', async t 
 });
 
 test('dashboard source labels only reference public feeds', () => {
-  const html=readFileSync(new URL('../public/open/index.html',import.meta.url),'utf8');
+  const html=readFileSync(new URL('../public/open/ledger/index.html',import.meta.url),'utf8');
   const labels=html.match(/<p [^>]*>[^<]*Sources?: [^<]*<\/p>/g);
   assert.ok(labels?.length);
   assert.ok(!labels.some(s=>/anicca-ops|\bteam\/|\.py\b/.test(s)));

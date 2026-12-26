@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
 
-const html = await readFile(new URL('../../public/open/index.html', import.meta.url), 'utf8');
+const html = await readFile(new URL('../../public/open/ledger/index.html', import.meta.url), 'utf8');
 
 function renderer(name, expression, context = {}) {
   const match = html.match(expression);

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
 
-const html = await readFile(new URL('../../public/open/index.html', import.meta.url), 'utf8');
+const html = await readFile(new URL('../../public/open/ledger/index.html', import.meta.url), 'utf8');
 const fixture = JSON.parse(await readFile(new URL('./fixtures/public-follow-up.json', import.meta.url)));
 const portfolioScripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .map(match => match[1]).filter(source => source.includes('const loadPortfolio='));

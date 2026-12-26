@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-const html = readFileSync(new URL('../public/open/index.html', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../public/open/ledger/index.html', import.meta.url), 'utf8');
 const data = JSON.parse(readFileSync(new URL('../public/open/data.json', import.meta.url), 'utf8'));
 const capafyData = JSON.parse(readFileSync(new URL('../public/open/capafy.json', import.meta.url), 'utf8'));
 const portfolioSnapshot = JSON.parse(readFileSync(new URL('../public/open/metrics.json', import.meta.url), 'utf8'));
@@ -237,7 +237,7 @@ test('shows Capafy account observations with their collection time', async () =>
     ],
     impressions: [{ name: 'search', count: 12384 }]
   } } };
-  vm.runInNewContext(code, { document, fetch: async url => ({ ok: true, json: async () => url.startsWith('capafy.json') ? capafy : data }), Date, URLSearchParams });
+  vm.runInNewContext(code, { document, fetch: async url => ({ ok: true, json: async () => url.startsWith('../capafy.json') ? capafy : data }), Date, URLSearchParams });
   await new Promise(resolve => setImmediate(resolve));
   assert.ok(elements.has('capafy-activity'), 'Capafy observation is rendered');
   const rendered = elements.get('capafy-activity').innerHTML;
@@ -297,7 +297,7 @@ test('shows Capafy Developer Overview beside the separate traffic feed and prese
   };
   vm.runInNewContext(code, {
     document,
-    fetch: async url => ({ ok: true, json: async () => url.startsWith('capafy.json') ? capafy : data }),
+    fetch: async url => ({ ok: true, json: async () => url.startsWith('../capafy.json') ? capafy : data }),
     Date,
     Intl,
     URLSearchParams,
@@ -337,7 +337,7 @@ test('reports unavailable Capafy data rather than hiding the section', async () 
     return elements.get(id);
   } };
   vm.runInNewContext(code, { document, fetch: async url => {
-    if (url.startsWith('capafy.json')) throw new Error('offline');
+    if (url.startsWith('../capafy.json')) throw new Error('offline');
     return { ok: true, json: async () => data };
   }, Date, URLSearchParams });
   await new Promise(resolve => setImmediate(resolve));
@@ -368,7 +368,7 @@ test('renders platform and ASC summaries as labelled mobile cards with fresh sou
     return elements.get(id);
   } };
   vm.runInNewContext(code, { document, fetch: async url => {
-    if (url.startsWith('capafy.json')) throw new Error('not needed for this test');
+    if (url.startsWith('../capafy.json')) throw new Error('not needed for this test');
     return { ok: true, json: async () => fixture };
   }, Date, Intl, URLSearchParams });
   await new Promise(resolve => setImmediate(resolve));
