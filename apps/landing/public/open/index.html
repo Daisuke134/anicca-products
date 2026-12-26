@@ -31,13 +31,17 @@ nav a[aria-current]{background:#2f6b4c;color:#fffaf0}
 .dn{list-style:none;margin:14px 0 0;padding:0}.dn li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--l);font-weight:700}.dn em{font-style:normal;color:var(--g);font-weight:900}.dn small{display:block;font-weight:500;font-size:15px}
 .lg a{color:#ffe2b0;display:inline-block;padding:6px 0}.lf .done{background:var(--g);color:var(--p)}.lf details{margin-top:8px}.lf summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:700;color:var(--g)}.lf p{margin:0 0 4px;font-size:16px}
 nav button{flex:none;min-height:44px;padding:0 14px;margin-left:auto;border-radius:99px;font-weight:700;border:2px solid var(--l)}.ht h1{color:var(--ink)}.lf>div{scroll-margin-top:70px}:lang(en) .lf li{grid-template-columns:68px minmax(0,1fr)}:lang(en) .rd li{grid-template-columns:92px minmax(0,1fr)!important}:lang(en) .rd i{width:92px!important}:lang(en) .rd li:not(:last-child)::before{left:45px!important}footer{padding-top:46px}footer a{display:inline-block;padding:8px 0}
+#evaluation-link:not([hidden]){display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+#methods article{border-top:2px solid var(--g);padding-top:var(--spacing-4)}
+#methods .q{color:var(--t)}
 </style></head><body>
 <nav><div><a href="#now" data-ja="今">Now</a><a href="#work" data-ja="仕事">Work</a><a href="#road" data-ja="道">Road</a><a href="#law" data-ja="法律">Legal</a><a href="#how" data-ja="しくみ">How</a><button type="button" id="lang" lang="ja">日本語</button></div></nav>
 <div class="v on" id="v-now"><section class="hero"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--s1)"/><stop offset="1" stop-color="var(--s2)"/></linearGradient></defs><rect width="1200" height="600" fill="url(#sky)"/><circle cx="400" cy="290" r="58" fill="var(--sun)"/><path d="M0 400Q180 300 330 370T640 330T980 360T1200 310V600H0Z" fill="var(--m1)"/><path d="M430 470Q620 420 735 132Q748 108 764 132Q880 420 1120 480L1120 600H430Z" fill="var(--m2)"/><path d="M764 132Q880 420 1120 480L1120 600H800Q820 340 750 118Q757 118 764 132Z" fill="#0b2a1a" opacity=".16"/><path d="M0 450Q250 370 520 450T1200 430V600H0Z" fill="var(--m3)"/><path d="M0 520Q300 455 640 520T1200 500V600H0Z" fill="var(--m4)"/><path d="M430 548C560 560 700 520 640 478S560 430 660 410S790 380 735 330S690 280 742 250S765 190 749 136" fill="none" stroke="var(--path)" stroke-width="13" stroke-linecap="round" stroke-dasharray="2 24"/><path d="M749 134V72" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M751 74q26-12 52 2t50 0v40q-24 12-50 0t-52 0Z" fill="#e2573f"/><g class="lb"><text x="802" y="103" text-anchor="middle" style="font-size:16px;stroke:none;fill:#fff" data-ja="執着の終わり">No clinging</text><text x="672" y="262" text-anchor="end" data-ja="仏教のDuolingo">A daily practice</text><text x="722" y="442" data-ja="楽になる人">Lighter hearts</text><text x="470" y="520" data-ja="いま、ここ">We are here</text></g><g transform="translate(348 428)"><ellipse cx="44" cy="126" rx="44" ry="8" fill="#0b2a1a" opacity=".25"/><path d="M12 74Q44 52 76 74L84 124H4Z" fill="#c9803a"/><path d="M50 62L76 74L84 124H62Z" fill="#a8632a"/><ellipse cx="44" cy="50" rx="32" ry="34" fill="#fffdf7"/><path d="M44 16q-15-15-20-3q9 9 20 3q11 6 20-3q-5-12-20 3" fill="#ec7863"/><path d="M26 48q5 5 11 0M51 48q5 5 11 0M39 61q5 4 10 0" fill="none" stroke="#2f3a33" stroke-width="3.4" stroke-linecap="round"/></g></svg>
 <div class="ht"><h1 data-ja="この世から、苦しみを終わらせる">Ending suffering in this world</h1><p data-ja="苦しみのもとは、執着です。だから、執着そのものを終わらせます。人だけでなく、生きとし生けるもの、すべての。">Suffering comes from clinging, so we work to end clinging itself, for every living being.</p></div></section>
 <main><p class="q" id="at"></p>
 <section style="padding-top:22px"><h2 data-ja="会社の今">Where we are</h2><p data-ja="Aniccaは、AIたちが動かす仏教の会社です。だれでも、会社の今をここで見られます。">Anicca is a Buddhist company run by AI agents. Anyone can see where we are here.</p><p id="sum"></p><div class="ar" id="tiles"></div></section>
-<section><h2 data-ja="苦しみは、減っている？">Is suffering going down?</h2><p data-ja="まだ、わかりません。楽になったかを、誰にも聞けていないからです。下の数字は、道が合っているかを見る目印です。目的ではありません。">We do not know yet, because we have not asked anyone whether they feel lighter. The numbers below only tell us if we are on the right road. They are not the purpose.</p><div class="nu" id="nums"></div></section></main></div>
+<section><h2 data-ja="苦しみは、減っている？">Is suffering going down?</h2><p data-ja="まだ、わかりません。下の数字は活動の記録です。苦しみが減ったかを知るには、本人の声が必要です。">We don’t know yet. These numbers show our activity. To understand whether we’re helping, we need to hear from people themselves.</p><a href="#evaluation" id="evaluation-link" data-ja="評価方法を見る ↓" hidden>How we check ↓</a><div class="nu" id="nums"></div></section>
+<section id="evaluation" aria-labelledby="method-title" hidden><h2 id="method-title"></h2><div class="lf" id="methods"></div></section></main></div>
 <div class="v" id="v-work"><main><section><h2 data-ja="だれが、何をしている？">Who is doing what</h2><p id="left"></p><div class="lf" id="jobs"></div></section>
 <section><h2 data-ja="働いているAI">The agents</h2><ul class="lw" id="who"></ul></section></main></div>
 <div class="v" id="v-road"><main><section><h2 data-ja="執着が終わるまでの道">The road to the end of clinging</h2><ol class="st rd" id="path"></ol></section></main></div>
@@ -47,9 +51,9 @@ nav button{flex:none;min-height:44px;padding:0 14px;margin-left:auto;border-radi
 <main><footer><a href="https://apps.apple.com/app/id6755129214" data-ja="アプリを見る（App Store）">See the app in the App Store</a><br><a href="/open/benchmarks/" data-ja="研究の点数">Research benchmarks</a><br><a href="mailto:founders@aniccaai.com">founders@aniccaai.com</a></footer></main>
 <script>
 const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let D,ja=/(^|&)lang=ja/.test(location.search.slice(1))||(!/lang=en/.test(location.search)&&/^ja/i.test(navigator.language));
-const T=s=>ja?s:(D.en[s]??s),S={now:['いま','Now'],wait:['待ち','Waiting'],next:['次','Next'],done:['済み','Done']},L={a:['動いている','Working'],s:['少し止まっている','Quiet'],d:['止まっている','Stopped']};
-const t=(a,b)=>ja?a:b,tag=s=>`<span class="${s}">${S[s][ja?0:1]}</span>`,item=(s,n,x)=>`<li>${tag(s)}<div>${e(T(n))}<small>${x}</small></div></li>`,row=([n,w,s])=>item(s,n,w.map((x,i)=>i?t('次 ','then ')+e(T(x)):e(T(x))).join(t('、',', ')));
+let D,guide,ja=/(^|&)lang=ja/.test(location.search.slice(1))||(!/lang=en/.test(location.search)&&/^ja/i.test(navigator.language));
+const T=s=>ja?s:(D.en[s]??s),S={now:['いま','Now'],wait:['待ち','Waiting'],next:['まだ','Not yet'],free:['空き','Open'],done:['済み','Done']},L={a:['動いている','Working'],s:['少し止まっている','Quiet'],d:['止まっている','Stopped']};
+const t=(a,b)=>ja?a:b,tag=s=>Object.hasOwn(S,s)?`<span class="${s}">${S[s][ja?0:1]}</span>`:`<span>${t("未確認","Unknown")}</span>`,item=(s,n,x)=>`<li>${tag(s)}<div>${e(T(n))}<small>${x}</small></div></li>`,row=([n,w,s])=>item(s,n,w.map((x,i)=>i?t('次 ','then ')+e(T(x)):e(T(x))).join(t('、',', ')));
 
 document.querySelectorAll('[data-ja]').forEach(n=>n.dataset.en=n.innerHTML);
 function draw(){
@@ -57,12 +61,19 @@ function draw(){
   document.querySelectorAll('[data-ja]').forEach(n=>n.innerHTML=ja?e(n.dataset.ja):n.dataset.en);
   $('lang').textContent=ja?'English':'日本語';$('lang').lang=ja?'en':'ja';
   if(!D)return;
+  $('evaluation').hidden=$('evaluation-link').hidden=!guide;
+  if(guide){
+    const local=s=>ja?s:guide.en[s];
+    $('method-title').textContent=local(guide.eval.h);
+    $('methods').innerHTML=guide.eval.l.map(([topic,method,limit])=>
+      `<article><h3>${e(local(topic))}</h3><p>${e(local(method))}</p><p class="q">${e(local(limit))}</p></article>`).join('');
+  }
   $('at').textContent=t(`${D.at}（日本時間）の情報`,`Information as of ${D.at}, Japan time`);
   const A=D.groups.flatMap(g=>g.l),c=s=>A.filter(x=>x[2]==s).length,all=D.groups.reduce((n,g)=>n+g.all,0),done=D.groups.reduce((n,g)=>n+g.done,0),shown=D.groups.map((g,i)=>[g,i]).filter(([g])=>g.l.length);
   $('sum').innerHTML=t(`終わりが${done}、残りが${all-done}。箱を押すと、くわしく見られます。`,`${done} done, ${all-done} left. Tap a box to see more.`);
   $('tiles').innerHTML=D.groups.map((g,i)=>`<a href="#${g.l.length?'g'+i:'work'}"><h3>${e(T(g.h))}</h3><i><u style="width:${g.done/g.all*100}%"></u></i><p><b>${g.done} / ${g.all}</b> ${t('終わり','done')}</p></a>`).join('');
   $('nums').innerHTML=D.numbers.map(n=>{const u=typeof n.goal=='number'?T(n.unit):'',sp=ja?'':' ',f=v=>typeof v=='number'?v.toLocaleString('en')+sp+u:T(v);return`<div><b>${e(T(n.name))}</b>${n.now===null?`<strong class="w">${e(T(n.text))}</strong>`:`<strong>${e(n.now.toLocaleString('en'))}</strong>${e(T(n.unit))}`}<i>${n.now&&n.goal>0?`<u style="width:${Math.min(100,n.now/n.goal*100)}%"></u>`:''}</i><p>${t('目標：','Goal: ')}${e(f(n.goal))}${t('（',' (')}${e(T(n.by))}${t('）',')')}</p><p class="q">${t(`${n.at} に確認`,`Checked ${n.at}`)}</p></div>`}).join('');
-  $('left').innerHTML=t(`<b>残りは${all-done}個。</b>どの仕事にも、する人がいます。お金と法律の仕事は、数だけ出しています。`,`<b>${all-done} left.</b> Every task has someone on it. For funding and legal work we show only the count.`);
+  $('left').innerHTML=t(`<b>残りは${all-done}個。</b>一覧で担当を募っている仕事は${c('free')}個です。お金と法律の仕事は、数だけ出しています。`,`<b>${all-done} left.</b> ${c('free')} listed tasks are open. For funding and legal work we show only the count.`);
   $('jobs').innerHTML=shown.map(([g,i])=>{const o=g.l.filter(x=>x[2]!='done'),d=g.l.filter(x=>x[2]=='done');return`<div id="g${i}"><h3>${e(T(g.h))}</h3><ul>${o.map(row).join('')}</ul>${d.length?`<details><summary>${t(`終わった${d.length}個を見る`,`Show ${d.length} done`)}</summary><ul>${d.map(row).join('')}</ul></details>`:''}</div>`}).join('');
   $('who').innerHTML=D.who.map(([n,s])=>`<li class="lw${s}"><b>${e(T(n))}</b>${L[s][ja?0:1]}</li>`).join('');
   $('gname').textContent=T(D.goal.name);$('goal').innerHTML=D.goal.l.map(([x,k])=>`<li>${tag(k?'done':'next')}<div>${e(T(x))}</div></li>`).join('');
@@ -80,6 +91,12 @@ $('lang').onclick=()=>{ja=!ja;draw()};draw();
 /* The hourly copy comes first; the file shipped with the page is the reserve. The newer one wins. */
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const LIVE='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/company.json';
-const load=()=>Promise.all([get(LIVE),get('company.json')]).then(x=>{x=x.filter(Boolean).sort((a,b)=>a.at<b.at?1:-1);if(x[0]){D=x[0];draw()}else if(!D)$('at').textContent=t('いま、数字を読めません。少したってから開いてください。','We cannot read the numbers right now. Please try again later.')});
+const load=()=>Promise.all([get(LIVE),get('company.json')]).then(x=>{x=x.filter(Boolean).sort((a,b)=>a.at<b.at?1:-1);if(x[0]){
+    const first=!guide;
+    D=x[0];
+    guide=x.find(d=>d.eval?.l?.length===3 && [d.eval.h,...d.eval.l.flat()].every(s=>typeof s==='string'&&d.en?.[s]));
+    draw();
+    if(first&&guide&&location.hash==='#evaluation')go();
+  }else if(!D)$('at').textContent=t('いま、数字を読めません。少したってから開いてください。','We cannot read the numbers right now. Please try again later.')});
 load();setInterval(load,600000);
 </script></body></html>
