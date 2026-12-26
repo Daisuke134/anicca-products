@@ -212,6 +212,46 @@ test('home store clicks use sparse UTC days and expire even without another clic
   assert.deepEqual(store.snapshot().home_store_clicks, { '2027-01-01': { ja: 1 } });
 });
 
+test('elder story and index clicks count once, separately from home and redirects', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-31T23:59:59Z') });
+  const store = memoryStore();
+  const click = { t: 'event', event: 'app_store_click' };
+  const story = { ...click, path: '/ja/affirmation-app/elder/second-arrow/', type: 'seo_elder-st-08-ja' };
+  const pending = recordHit(store, story);
+  t.mock.timers.tick(1000);
+  await pending;
+  await recordHit(store, { ...click, path: '/affirmation-app/elder/', type: 'seo_elder_index_en' });
+  await recordHit(store, { ...click, path: '/ja', type: 'home_ja' });
+  const stats = publicStats(store.snapshot());
+  assert.equal(stats.events.app_store_click, 3);
+  assert.equal(stats.total_pageviews, 0);
+  assert.deepEqual(stats.elder_store_clicks, {
+    '2026-12-31': { 'seo_elder-st-08-ja': 1 }, '2027-01-01': { seo_elder_index_en: 1 },
+  });
+  assert.deepEqual(stats.home_store_clicks, { '2027-01-01': { ja: 1 } });
+  assert.equal(store.snapshot('anicca-store-redirects'), null);
+  t.mock.timers.tick(30 * 86400000);
+  const retained = { '2027-01-01': { seo_elder_index_en: 1 } };
+  assert.deepEqual(publicStats(store.snapshot()).elder_store_clicks, retained);
+  await recordHit(store, { t: 'pageview', path: '/' });
+  assert.deepEqual(store.snapshot().elder_store_clicks, retained);
+});
+
+test('elder attribution requires the exact four raw fields and a matching source', () => {
+  const state = emptyState();
+  const click = { t: 'event', event: 'app_store_click', path: '/ja/affirmation-app/elder/', type: 'seo_elder_index_ja' };
+  for (const patch of [
+    { path: click.path.slice(0, -1) }, { path: click.path + '?src=extra' }, { path: '/' },
+    { path: '/ja/affirmation-app/elder/second-arrow/' }, { type: 'seo_elder_index_en' },
+    { type: ' ' + click.type }, { type: null }, { path: undefined }, { ct: 'other' },
+    { t: 'pageview' }, { event: 'game_link_click' }, { event: ' app_store_click' },
+  ]) {
+    applyHit(state, normalizeHit({ ...click, ...patch }));
+  }
+  assert.deepEqual(publicStats(state).elder_store_clicks, {});
+  assert.equal(state.events['app_store_click:other'], 1);
+});
+
 test('only exact home click payloads count toward the daily map', () => {
   const state = emptyState();
   const click = { t: 'event', event: 'app_store_click', path: '/ja', type: 'home_ja' };

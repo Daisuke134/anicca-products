@@ -17,6 +17,7 @@
 import { readdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import elderSources from "../netlify/functions/_lib/elder-sources.js";
 
 export const PROVIDER_TOKEN = "93486075";
 export const MOUNT_PARAM = "8";
@@ -45,7 +46,8 @@ export const RUNTIME_SCRIPT =
   `<script ${RUNTIME_MARKER}>(function(){try{` +
   `var ct=(new URLSearchParams(window.location.search).get("ct")||"").trim();` +
   `if(!ct)return;` +
-  `if((ct.length>30||/[\\x00-\\x1f\\x7f]/.test(ct))&&["/","/en","/en/","/ja","/ja/"].includes(new URL(window.location.href).pathname))return;` +
+  `var current=new URL(window.location.href).pathname;` +
+  `if((ct.length>30||/[\\x00-\\x1f\\x7f]/.test(ct))&&(["/","/en","/en/","/ja","/ja/"].includes(current)||current.includes("/affirmation-app/elder/")))return;` +
   `var pathways=${JSON.stringify(Object.fromEntries(CAMPAIGN_PATHS.map((p) => [p, 1])))};` +
   `var links=document.querySelectorAll("a[href]");` +
   `for(var i=0;i<links.length;i++){var link=links[i];var raw=link.getAttribute("href");if(!raw)continue;` +
@@ -86,11 +88,16 @@ export function addFallbackCampaign(html, ct) {
 }
 
 // Serialized into static HTML. Keep this independent of the optional campaign rewrite.
-function trackHomeStoreClicks() {
+function trackStoreClicks(route, source) {
   let path = window.location.pathname;
-  if (path === "/en/" || path === "/ja/") path = path.slice(0, -1);
-  if (!["/", "/en", "/ja"].includes(path)) return;
-  const type = path === "/ja" ? "home_ja" : "home_en";
+  if (source) {
+    if (path !== route && path !== route.slice(0, -1)) return;
+    path = route;
+  } else {
+    if (path === "/en/" || path === "/ja/") path = path.slice(0, -1);
+    if (!["/", "/en", "/ja"].includes(path)) return;
+  }
+  const type = source || (path === "/ja" ? "home_ja" : "home_en");
   document.addEventListener("click", (event) => {
     try {
       const link = event.target.closest("a[href]");
@@ -98,6 +105,7 @@ function trackHomeStoreClicks() {
       const url = new URL(link.href);
       if (url.origin !== "https://apps.apple.com" ||
           !/^\/(?:[a-z]{2}\/)?app\/(?:[^/]+\/)?id6755129214\/?$/.test(url.pathname)) return;
+      if (source && url.searchParams.get("src") !== source) return;
       fetch("/.netlify/functions/hit", {
         method: "POST", credentials: "omit", referrerPolicy: "no-referrer", keepalive: true,
         body: JSON.stringify({ t: "event", event: "app_store_click", path, type }),
@@ -109,10 +117,13 @@ function trackHomeStoreClicks() {
 }
 
 // The inline rewrite goes last in the body so the page's own links are already parsed.
-export function injectRuntime(html, home = false) {
+export function injectRuntime(html, home = false, elder = null) {
   let scripts = html.includes(RUNTIME_MARKER) ? "" : RUNTIME_SCRIPT;
   if (home && !html.includes("data-home-store-click")) {
-    scripts += `<script data-home-store-click>(${trackHomeStoreClicks})();</script>`;
+    scripts += `<script data-home-store-click>(${trackStoreClicks})();</script>`;
+  }
+  if (elder && !html.includes("data-elder-store-click")) {
+    scripts += `<script data-elder-store-click>(${trackStoreClicks})(...${JSON.stringify(elder)});</script>`;
   }
   if (!scripts) return html;
   if (/<\/body>/i.test(html)) return html.replace(/<\/body>/i, `${scripts}</body>`);
@@ -127,9 +138,18 @@ function* walkHtml(dir) {
   }
 }
 
-export function injectHtml(html, { fallbackCt = null } = {}) {
+export function injectHtml(html, { fallbackCt = null, route = null } = {}) {
   if (!html.includes("apps.apple.com")) return html;
   if (NEXT_PAGE.test(html)) return html;
+  const source = elderSources.get(route);
+  if (source) {
+    const href = "https://apps.apple.com/app/id6755129214?src=" + source;
+    const link = 'href="' + href + '"';
+    if (html.includes(link)) {
+      const campaign = href + "&pt=" + PROVIDER_TOKEN + "&ct=elder_web&mt=" + MOUNT_PARAM;
+      return injectRuntime(html.replace(link, 'href="' + campaign + '"'), false, [route, source]);
+    }
+  }
   const attributed = fallbackCt ? addFallbackCampaign(html, fallbackCt) : html;
   return injectRuntime(attributed, fallbackCt === "home_en" || fallbackCt === "home_ja");
 }
@@ -140,10 +160,10 @@ export function injectTree(root, { write = true } = {}) {
   for (const file of walkHtml(root)) {
     scanned += 1;
     const before = readFileSync(file, "utf-8");
-    const fallbackCt = path.dirname(path.relative(root, file)) === "."
-      ? HOMEPAGE_CAMPAIGNS.get(path.basename(file)) ?? null
-      : null;
-    const after = injectHtml(before, { fallbackCt });
+    const relative = path.relative(root, file).split(path.sep).join("/");
+    const fallbackCt = HOMEPAGE_CAMPAIGNS.get(relative);
+    const route = relative.endsWith("/index.html") ? "/" + relative.replace(/index\.html$/, "") : null;
+    const after = injectHtml(before, { fallbackCt, route });
     if (after !== before) {
       if (write) writeFileSync(file, after);
       injected += 1;
