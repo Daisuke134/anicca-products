@@ -83,6 +83,13 @@ export default function Page() {
           ))}
         </ul>
       </nav>
+      <footer style={{ maxWidth: 960, margin: "0 auto", padding: "0 16px 48px", lineHeight: 1.75 }}>
+        <p>
+          Creator tools on Capafy: start free with{" "}
+          <a href="https://capafy.ai/agent/7095835081">Free Clip Map</a> (US$0.00), then win the opening with{" "}
+          <a href="https://capafy.ai/agent/8123079349">Hook Lab</a>.
+        </p>
+      </footer>
     </>
   );
 }
