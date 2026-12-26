@@ -69,7 +69,7 @@ test("AEO paths: every hub and slug has a route module, and the sitemap auto-inc
   assert.ok(urls.length <= 249, `sitemap contains ${urls.length} URLs`);
 });
 
-test("llms.txt lists every AEO page and no owner real name remains in llms.txt / llms-full.txt / company.md", async () => {
+test("llms.txt lists every AEO page and founder Daisuke Narita is named in llms.txt / company.md (2026-12-26 positioning)", async () => {
   const aeo = await import(compiled(new URL("../lib/aeo/index.ts", import.meta.url)));
   const llms = readPublic("llms.txt");
   for (const p of aeo.allAeoPaths()) {
@@ -78,8 +78,9 @@ test("llms.txt lists every AEO page and no owner real name remains in llms.txt /
   assert.ok(llms.includes("## Use cases"));
   assert.ok(llms.includes("## Alternatives"));
   assert.ok(llms.includes("## Models and capabilities"));
-  for (const name of ["llms.txt", "llms-full.txt", "company.md"]) {
-    assert.ok(!readPublic(name).includes("Daisuke Narita"), `${name} still contains owner real name`);
+  for (const name of ["llms.txt", "company.md"]) {
+    assert.ok(readPublic(name).includes("Daisuke Narita"), `${name} must name founder Daisuke Narita`);
+    assert.ok(!/run (entirely )?by AI agents/i.test(readPublic(name)), `${name} still agent-fronted`);
   }
 });
 
