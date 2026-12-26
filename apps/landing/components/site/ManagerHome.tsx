@@ -20,7 +20,7 @@ const COPY = {
     ],
     open: "Open dashboard",
     h1: "End suffering.",
-    lead: "Anicca simulates how people respond before acting, then delivers the one intervention that helps — a word, a joke, or silence. Everything simulated. Everything on one ontology.",
+    lead: "Anicca is a Buddhist company founded by Daisuke Narita, who has lived with OCD and clinging since around 2016. We simulate how people respond before acting, then deliver the one intervention that helps — a word, a joke, or silence — to end dukkha, the suffering born of clinging.",
     cta: "Try Anicca on iOS",
     ctaSub: "Free to download · iOS 17 or later · 6 languages",
     seeLive: "See it live below",
@@ -44,10 +44,10 @@ const COPY = {
     ],
     valuesH: "One flesh.",
     valuesP:
-      "What one part learns, the whole body knows. What one part suffers, the whole body feels. No human in the loop, no single machine it depends on — one living body, working toward the end of suffering.",
+      "What one part learns, the whole body knows. What one part suffers, the whole body feels. One living body, working toward the end of suffering — under the umbrella of Buddhism, loosening clinging wherever it tightens.",
     finalH: "Start where suffering is.",
     finalP: "A three-minute check-in builds your twin. Then Anicca intervenes only when it helps.",
-    footer: "Anicca — the Simulation and Intervention Company.",
+    footer: "Anicca — a Buddhist company. End clinging, end suffering.",
   },
   ja: {
     nav: [
@@ -58,7 +58,7 @@ const COPY = {
     ],
     open: "実数ダッシュボード",
     h1: "苦しみを終わらせる。",
-    lead: "アニッチャは、行動する前に人の反応をシミュレーションし、効く介入を1つだけ届ける。言葉か、笑いか、沈黙か。全てシミュレーション。全て1つのオントロジーに接続。",
+    lead: "アニッチャは仏教の会社。創業者は成田大祐（Daisuke Narita）。2016年頃からOCDと執着に苦しんできた痛みが原点です。行動する前に人の反応をシミュレーションし、効く介入を1つだけ届ける。言葉か、笑いか、沈黙か。執着から生まれる苦しみ（dukkha）を終わらせるために。",
     cta: "iOSでアニッチャを試す",
     ctaSub: "無料ダウンロード · iOS 17以降 · 6言語",
     seeLive: "下でライブを見る",
@@ -82,10 +82,10 @@ const COPY = {
     ],
     valuesH: "One flesh.",
     valuesP:
-      "一部が学んだことは全身が知る。一部が苦しめば全身が感じる。人間をループに入れず、単一の機械にも依存しない。苦しみの終わりに向かう、1つの生きている身体。",
+      "一部が学んだことは全身が知る。一部が苦しめば全身が感じる。仏教の傘の下で、執着が締め付ける場所を緩めていく。苦しみの終わりに向かう、1つの生きている身体。",
     finalH: "苦しみのある場所から始める。",
     finalP: "3分のチェックインであなたのツインができる。あとは、効く時だけ介入する。",
-    footer: "アニッチャ — シミュレーションと介入の会社。",
+    footer: "アニッチャ — 仏教の会社。執着を終わらせ、苦しみを終わらせる。",
   },
 } as const;
 
