@@ -374,7 +374,7 @@ export const CAPAFY_FOOTER =
 
 export function ensureCapafyFooter(html) {
   if (/<html[^>]+lang="ja"/i.test(html)) return html;
-  if (html.includes("capafy.ai/agent/7095835081")) return html;
+  if (html.includes("capafy.ai/agent/8123079349")) return html;
   if (!/<\/body>/i.test(html)) return html;
   return html.replace(/<\/body>/i, `${CAPAFY_FOOTER}</body>`);
 }
