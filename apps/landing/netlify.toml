@@ -347,6 +347,34 @@
   status = 301
   force = true
 
+# 2026-12-26: letting-go / hard-day / ocd intent paths measured 404 by the AEO loop
+# (team/growth/aeo-seo-aso-flywheel). /letting-go-of-clinging/ is live with the
+# App Store funnel; the legacy short paths now route to the live pages. /buddhism
+# without the trailing slash fell through to 404. (RULE DUOLINGO-FOR-BUDDHISM-LOCK-IN, @fo)
+[[redirects]]
+  from = "/letting-go"
+  to = "/letting-go-of-clinging/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/hard-days"
+  to = "/affirmation-app/a/affirmations-for-a-hard-day"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ocd"
+  to = "/affirmation-app/a/affirmations-for-ocd"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/buddhism"
+  to = "/buddhism/"
+  status = 301
+  force = true
+
 # 2026-12-24: /contract/<lang> is generated at request time in the visitor's language
 # from the published Japanese/English /contract page (netlify/functions/contract-lang.js).
 [[redirects]]
