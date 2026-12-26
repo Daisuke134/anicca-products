@@ -1,4 +1,6 @@
 const { makeMarketingGoHandler, makePostHogCapture, makeSupabasePersist } = require("./_lib/marketing-go");
+const { connectLambda, getStore } = require("@netlify/blobs");
+const { recordAniccaRedirect } = require("./_lib/site-hit-store");
 
 const PRODUCTS = {
   ai: {
@@ -26,5 +28,9 @@ exports.handler = async (event) => {
     providerToken: providerToken || "",
     persist: makeSupabasePersist({ url: supabaseUrl, serviceKey }),
     capturePostHog: makePostHogCapture(),
+    recordRedirect: async (ct, receivedAt) => {
+      if (event.blobs) connectLambda(event);
+      await recordAniccaRedirect(getStore("site-stats"), ct, receivedAt);
+    },
   })(event);
 };

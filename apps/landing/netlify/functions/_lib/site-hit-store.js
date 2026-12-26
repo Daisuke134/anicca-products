@@ -1,7 +1,10 @@
 // Cookieless first-party aggregate counters for aniccaai.com.
 // No IPs, no cookies, no user ids — path/event tallies only.
 
+const { createHash } = require('node:crypto');
 const COUNTERS_KEY = 'counters';
+const REDIRECT_KEY = 'anicca-store-redirects';
+const REDIRECT_CODES = new Set([...require('./anicca-redirect-codes.json'), 'other']);
 const MAX_PATH_LEN = 180;
 const MAX_ATTR_LEN = 64;
 const MAX_ATTR_VALUES = 200;
@@ -156,20 +159,45 @@ function normalizeHit(input) {
   return hit;
 }
 
-function recentHomeClicks(clicks, now) {
+function recentClicks(clicks, now, keys) {
   const recent = {};
   if (!clicks) return recent;
   const first = new Date(now.getTime() - 30 * 86400000).toISOString().slice(0, 10);
   const today = now.toISOString().slice(0, 10);
   for (const [day, counts] of Object.entries(clicks)) {
     if (day < first || day > today || !/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
-    for (const lang of ['ja', 'en']) {
-      if (Number.isSafeInteger(counts?.[lang]) && counts[lang] > 0) {
-        (recent[day] ??= {})[lang] = counts[lang];
+    for (const key of keys) {
+      if (Number.isSafeInteger(counts?.[key]) && counts[key] > 0) {
+        (recent[day] ??= {})[key] = counts[key];
       }
     }
   }
   return recent;
+}
+
+function recentHomeClicks(clicks, now) {
+  return recentClicks(clicks, now, ['ja', 'en']);
+}
+
+// Only the redirect handler can update this separate key. Never retain unregistered input.
+async function loadAniccaRedirects(store) {
+  let raw;
+  try {
+    raw = await store.get(REDIRECT_KEY, { type: 'json', consistency: 'strong' });
+  } catch (error) {
+    // Classic connectLambda on Blobs 8.2 only supplies the standard edge URL.
+    if (error?.name !== 'BlobsConsistencyError') throw error;
+    raw = await store.get(REDIRECT_KEY, { type: 'json' });
+  }
+  return recentClicks(raw, new Date(), REDIRECT_CODES);
+}
+
+async function recordAniccaRedirect(store, ct, receivedAt) {
+  const key = createHash('sha256').update(ct).digest('hex');
+  const days = await loadAniccaRedirects(store);
+  const day = receivedAt.toISOString().slice(0, 10);
+  bumpMap(days[day] ??= {}, REDIRECT_CODES.has(key) ? key : 'other');
+  await store.setJSON(REDIRECT_KEY, days);
 }
 
 function applyHit(state, hit, now = new Date(), receivedAt = now) {
@@ -253,5 +281,7 @@ module.exports = {
   loadCounters,
   saveCounters,
   recordHit,
+  recordAniccaRedirect,
+  loadAniccaRedirects,
   publicStats,
 };
