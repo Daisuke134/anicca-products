@@ -418,3 +418,22 @@ Pay per call with x402: no account or API key. An unpaid GET returns HTTP 402 wi
 - https://aniccaai.com/llms-apps.txt
 - [AI discovery files](https://aniccaai.com/.well-known/ai.txt): https://aniccaai.com/ai/summary.json, https://aniccaai.com/ai/faq.json, https://aniccaai.com/ai/service.json
 - [Full-text companion](https://aniccaai.com/llms-full.txt)
+
+## Stories from Anicca, the AI elder
+
+- [Elder stories](https://aniccaai.com/affirmation-app/elder/)
+- [The second arrow is yours not to shoot](https://aniccaai.com/affirmation-app/elder/second-arrow/)
+- [The glass is already broken](https://aniccaai.com/affirmation-app/elder/already-broken/)
+- [A lute string too tight will snap](https://aniccaai.com/affirmation-app/elder/lute-string/)
+- [Leave the raft on the shore](https://aniccaai.com/affirmation-app/elder/leave-the-raft/)
+- [A handful of leaves is enough](https://aniccaai.com/affirmation-app/elder/handful-of-leaves/)
+- [The hot coal: words you are about to throw](https://aniccaai.com/affirmation-app/elder/hot-coal/)
+- [Bedtime scrolling and the place to rest](https://aniccaai.com/affirmation-app/elder/bedtime-scroll/)
+- [長老の話](https://aniccaai.com/ja/affirmation-app/elder/)
+- [二本目の矢は、射なくていい](https://aniccaai.com/ja/affirmation-app/elder/second-arrow/)
+- [コップはもう割れている](https://aniccaai.com/ja/affirmation-app/elder/already-broken/)
+- [張りすぎた弦は切れる](https://aniccaai.com/ja/affirmation-app/elder/lute-string/)
+- [重くなった考えを、岸に置く](https://aniccaai.com/ja/affirmation-app/elder/leave-the-raft/)
+- [苦しみを終わらせるのに要るのは、手の中の葉だけ](https://aniccaai.com/ja/affirmation-app/elder/handful-of-leaves/)
+- [言い返す前に: 熱い炭は自分の手を焼く](https://aniccaai.com/ja/affirmation-app/elder/hot-coal/)
+- [寝る前のスマホに休む場所はない](https://aniccaai.com/ja/affirmation-app/elder/bedtime-scroll/)
