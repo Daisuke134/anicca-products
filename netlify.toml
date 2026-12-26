@@ -397,12 +397,6 @@
   status = 301
   force = true
 
-[[redirects]]
-  from = "/buddhism"
-  to = "/buddhism/"
-  status = 301
-  force = true
-
 # 2026-12-24: /contract/<lang> is generated at request time in the visitor's language
 # from the published Japanese/English /contract page (netlify/functions/contract-lang.js).
 [[redirects]]
