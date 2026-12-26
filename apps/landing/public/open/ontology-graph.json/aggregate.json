@@ -1,43 +1,43 @@
 {
- "updated_at": "2026-12-26 16:23 JST",
- "updated_at_iso": "2026-12-26T16:23:00+09:00",
+ "updated_at": "2026-12-26 17:56 JST",
+ "updated_at_iso": "2026-12-26T17:56:00+09:00",
  "totals": {
-  "objects": 2208,
-  "links": 3554,
+  "objects": 2216,
+  "links": 3562,
   "objects_by_type": {
    "Agent": 14,
    "Being": 4,
    "Blocker": 67,
    "Channel": 83,
    "Company": 1,
-   "MetricObservation": 933,
+   "MetricObservation": 940,
    "Modality": 2,
    "Platform": 77,
    "Product": 13,
    "Response": 476,
    "RevenueStream": 23,
-   "Stimulus": 509,
+   "Stimulus": 510,
    "Tool": 6
   },
   "links_by_type": {
    "OWNS": 13,
    "BLOCKED_BY": 232,
-   "MEASURED_BY": 933,
+   "MEASURED_BY": 940,
    "DISTRIBUTES_ON": 59,
    "OPERATED_BY": 100,
    "MONETIZES_VIA": 27,
    "USES_MODALITY": 294,
    "TARGETS": 292,
-   "DELIVERS_VIA": 483,
+   "DELIVERS_VIA": 484,
    "AUTHORED_BY": 163,
    "ELICITED": 476,
    "OBSERVED_ON": 476,
    "HAS_OBSERVATION": 6
   },
   "observations_by_freshness": {
-   "fresh": 155,
+   "fresh": 171,
    "disconnected": 99,
-   "stale": 499,
+   "stale": 490,
    "unknown": 180
   },
   "integrity_errors": 0,
@@ -84,9 +84,9 @@
   {
    "id": "hub:MetricObservation",
    "type": "MetricObservation",
-   "name": "MetricObservation ×933",
+   "name": "MetricObservation ×940",
    "status": "hub",
-   "count": 933
+   "count": 940
   },
   {
    "id": "hub:Modality",
@@ -126,9 +126,9 @@
   {
    "id": "hub:Stimulus",
    "type": "Stimulus",
-   "name": "Stimulus ×509",
+   "name": "Stimulus ×510",
    "status": "hub",
-   "count": 509
+   "count": 510
   },
   {
    "id": "hub:Tool",
@@ -221,7 +221,7 @@
    "from": "hub:Product",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
-   "count": 53
+   "count": 60
   },
   {
    "from": "hub:Product",
@@ -287,7 +287,7 @@
    "from": "hub:Stimulus",
    "to": "hub:Channel",
    "type": "DELIVERS_VIA",
-   "count": 483
+   "count": 484
   },
   {
    "from": "hub:Stimulus",
@@ -322,12 +322,12 @@
    "connection_status": "live",
    "platforms": 4,
    "channels": 0,
-   "observations": 59,
-   "fresh": 8,
-   "stale": 48,
+   "observations": 66,
+   "fresh": 24,
+   "stale": 39,
    "disconnected": 3,
    "unknown": 0,
-   "fresh_rate": 0.136
+   "fresh_rate": 0.364
   },
   {
    "name": "app_store ×1",
