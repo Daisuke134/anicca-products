@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import JsonLd from '@/components/JsonLd';
 import { ManifestoHero, Section, Reveal } from '@/components/site/taste';
 import { buildCheckoutRequest } from '@/lib/checkout-attribution';
+import { trackEvent } from '@/lib/site-hit';
 
 const achanBookLd = {
   '@context': 'https://schema.org',
@@ -68,6 +69,7 @@ export default function AchanPage() {
   async function handleBuy() {
     const ctrl = new AbortController();
     try {
+      trackEvent('checkout_click', { ct: 'ebook_achan_jp_checkout' });
       const r = await fetch('/.netlify/functions/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

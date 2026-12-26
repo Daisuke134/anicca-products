@@ -74,6 +74,17 @@ test('monk, achan, letter, and tegami use the shared campaign-aware checkout req
   }
 });
 
+test('ebook buttons count a checkout click per edition before checkout, excluding the letter', () => {
+  for (const [page, tag] of [['achan', 'ebook_achan_jp_checkout'], ['monk', 'ebook_monk_en_checkout']]) {
+    const source = fs.readFileSync(path.join(landingRoot, `app/${page}/page.tsx`), 'utf8');
+    const handler = source.slice(source.indexOf('async function handle' + (page === 'achan' ? 'Buy' : 'Checkout')),
+      source.indexOf("fetch('/.netlify/functions/checkout'"));
+    assert.equal(source.match(/trackEvent\('checkout_click'/g)?.length, 1, page);
+    assert.ok(handler.includes(`trackEvent('checkout_click', { ct: '${tag}' })`), page);
+    if (page === 'monk') assert.match(handler, /if \(product === 'ebook' && mode === 'payment'\)\s*\{?\s*trackEvent/);
+  }
+});
+
 test('English ebook keeps the one-time server price and carries its attribution token', async () => {
   const token = TOKEN_EN;
   const params = await createCheckout({ lang: 'en', product: 'ebook', attribution_token: token });

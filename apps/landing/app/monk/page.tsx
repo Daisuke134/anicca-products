@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import JsonLd from '@/components/JsonLd';
 import { ManifestoHero, Section, Reveal } from '@/components/site/taste';
 import { buildCheckoutRequest } from '@/lib/checkout-attribution';
+import { trackEvent } from '@/lib/site-hit';
 
 const monkBookLd = {
   '@context': 'https://schema.org',
@@ -101,6 +102,9 @@ export default function MonkPage() {
   async function handleCheckout(product: 'ebook' | 'letter', mode: 'payment' | 'subscription') {
     const ctrl = new AbortController();
     try {
+      if (product === 'ebook' && mode === 'payment') {
+        trackEvent('checkout_click', { ct: 'ebook_monk_en_checkout' });
+      }
       const r = await fetch('/.netlify/functions/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
