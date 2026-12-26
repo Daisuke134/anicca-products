@@ -3,19 +3,19 @@ const assert = require('node:assert/strict');
 const { handle, normalize, messageText, OFFERS } = require('../enterprise-inquiry.js');
 
 function memoryStore() {
+  const store = require('../_lib/__tests__/memory-store')();
   const data = new Map();
   return {
-    async setJSON(key, value) {
-      data.set(key, structuredClone(value));
+    ...store,
+    async setJSON(key, value, opts) {
+      const result = await store.setJSON(key, value, opts);
+      if (result.modified) data.set(key, structuredClone(value));
+      return result;
     },
-    async get(key, opts) {
-      if (!data.has(key)) return null;
-      const value = data.get(key);
-      return opts && opts.type === 'json' ? structuredClone(value) : value;
+    async list({ prefix }) {
+      return { blobs: [...data.keys()].filter(key => key.startsWith(prefix)).map(key => ({ key })) };
     },
-    entries() {
-      return Array.from(data.entries());
-    },
+    entries() { return Array.from(data.entries()); },
   };
 }
 
@@ -86,7 +86,7 @@ test('POST stores the inquiry and sends the exact counter subject to the company
   await withEnv(
     { RESEND_API_KEY: 're_test', RESEND_FROM_EMAIL: 'Anicca <hello@example.test>', SLACK_BOT_TOKEN: 'xoxb-test' },
     async () => {
-      const res = await handle(post({ ...GOOD, website: '' }), {
+      const res = await handle(post({ ...GOOD, website: '', inquiry_origin: 'gh_bench' }), {
         getStore: () => store,
         connectLambda: () => {},
         fetch: fakeFetch,
@@ -105,6 +105,7 @@ test('POST stores the inquiry and sends the exact counter subject to the company
       assert.equal(mail.body.reply_to, 'buyer@example.com');
       assert.ok(mail.body.text.includes(body.intervention_id));
 
+      assert.doesNotMatch(JSON.stringify(calls.map(c => c.body)), /gh_bench|inquiry_origin/);
       const stored = store.entries().find(([key]) => key.startsWith('inquiries/'));
       assert.ok(stored);
       assert.equal(stored[1].intervention_id, body.intervention_id);
@@ -209,4 +210,60 @@ test('existing diagnostic offers keep their source and subjects', () => {
   const { record } = normalize(GOOD);
   assert.equal(record.source, 'aniccaai.com/inquiry');
   assert.equal(record.subject, 'Paid Simulation Diagnostic');
+});
+
+function fixture(store) {
+  const deps = { getStore: () => store, connectLambda() {}, fetch: async () => ({ ok: false }) };
+  return {
+    submit: origin => handle(post({ ...GOOD, inquiry_origin: origin }), deps),
+    async count() {
+      const result = await handle({ httpMethod: 'GET', queryStringParameters: { action: 'count', by: 'origin' } }, deps);
+      return JSON.parse(result.body);
+    },
+  };
+}
+
+test('parallel saves retain both origins, past and untrusted input stay unknown', async () => {
+  const store = memoryStore();
+  await store.setJSON('inquiries/ent-0000000000000000.json', {});
+  await store.setJSON('index/summary.json', { count: 99 });
+  const { submit, count } = fixture(store);
+  const both = await Promise.all([submit('gh_main'), submit('gh_bench')]);
+  assert.ok(both.every(res => res.statusCode === 200));
+  for (const value of ['https://invalid.test/private', ['gh_main'], 'unknown']) await submit(value);
+  assert.deepEqual(await count(), { ok: true, count: 6, by_origin: { gh_main: 1, gh_bench: 1, unknown: 4 } });
+  for (const [key, row] of store.entries()) {
+    if (key.startsWith('inquiries/')) assert.doesNotMatch(JSON.stringify(row), /gh_main|gh_bench|inquiry_origin|invalid.test/);
+    else assert.doesNotMatch(JSON.stringify(row), /ent-|invalid.test|@|question/);
+  }
+});
+
+test('counter failure never rejects a saved inquiry and missing attribution stays unknown', async () => {
+  const store = memoryStore();
+  const write = store.setJSON;
+  store.setJSON = (key, ...args) => {
+    if (!key.startsWith('inquiries/')) throw Error('index down');
+    return write(key, ...args);
+  };
+  const { submit, count } = fixture(store);
+  const res = await submit('gh_main');
+  assert.equal(JSON.parse(res.body).stored, true);
+  assert.deepEqual(await count(), { ok: true, count: 1, by_origin: { gh_main: 0, gh_bench: 0, unknown: 1 } });
+});
+
+test('unavailable or impossible attribution preserves total, list failure never reports zero', async () => {
+  const store = memoryStore();
+  const { submit, count } = fixture(store);
+  await submit('gh_main');
+  const read = store.get;
+  store.get = async () => undefined;
+  assert.deepEqual(await count(), { ok: true, count: 1, by_origin: null });
+  store.get = read;
+  store.list = async () => ({ blobs: [] });
+  assert.deepEqual(await count(), { ok: true, count: 0, by_origin: null });
+  store.get = async () => { throw Error('read failed'); };
+  store.list = async () => ({ blobs: [{ key: 'inquiries/ent-0000000000000000.json' }] });
+  assert.deepEqual(await count(), { ok: true, count: 1, by_origin: null });
+  store.list = async () => { throw Error('list failed'); };
+  assert.equal((await count()).ok, false);
 });

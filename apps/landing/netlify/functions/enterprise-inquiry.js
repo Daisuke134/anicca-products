@@ -1,4 +1,4 @@
-// Enterprise quote inquiry — POST { offer, email, company, question, contact, channel, locale }
+// Enterprise quote inquiry — POST { offer, email, company, question, contact, channel, locale, inquiry_origin }
 //
 // One form for the quote requests that until now only had mailto links on /enterprise.
 // Each accepted inquiry is:
@@ -10,15 +10,15 @@
 //   3. posted to Slack as a short notice when SLACK_BOT_TOKEN is configured.
 // An inquiry records interest only. It does not place an order or authorize a live test.
 //
-// GET ?action=count returns only how many inquiries are stored (no PII), so the public
-// endpoint can be verified from outside without reading anyone's message.
+// GET ?action=count counts saved keys. &by=origin adds anonymous totals only.
 "use strict";
 
 const crypto = require("node:crypto");
+const { openCounterStore, updateCounter, readLatest } = require("./_lib/site-hit-store");
 
 const STORE_NAME = "enterprise-inquiries";
 const PREFIX = "inquiries/";
-const SUMMARY_KEY = "index/summary.json";
+const ORIGINS = "index/origins.json";
 const COMPANY_EMAIL = "anicca-agent@inkboxmail.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -140,34 +140,55 @@ function openStore(event, deps = {}) {
   return getStoreImpl(STORE_NAME);
 }
 
-async function saveToBlobs(event, record, deps) {
+function originCounts(row) {
+  if (row === null) return { gh_main: 0, gh_bench: 0 };
+  const { gh_main, gh_bench } = row;
+  if (![gh_main, gh_bench].every(n => Number.isSafeInteger(n) && n >= 0)) throw Error("Invalid counts");
+  return { gh_main, gh_bench };
+}
+
+async function saveToBlobs(event, record, origin, deps) {
   try {
     const store = openStore(event, deps);
     await store.setJSON(`${PREFIX}${record.intervention_id}.json`, record);
-    let summary = null;
-    try {
-      summary = await store.get(SUMMARY_KEY, { type: "json" });
-    } catch {
-      /* first write */
-    }
-    await store.setJSON(SUMMARY_KEY, {
-      count: Number((summary && summary.count) || 0) + 1,
-      updated_at: new Date().toISOString(),
-    });
-    return true;
   } catch {
     return false;
   }
+  // Never link a referral to an individual record or reject an already stored inquiry.
+  if (!OFFERS[record.offer].source && (origin === "gh_main" || origin === "gh_bench")) {
+    try {
+      const counters = openCounterStore(deps.getStore || loadBlobs().getStore, STORE_NAME);
+      await updateCounter(counters, ORIGINS, row => {
+        const totals = originCounts(row ?? null);
+        totals[origin]++;
+        return totals;
+      });
+    } catch {
+      // Unattributed saves remain in the denominator.
+    }
+  }
+  return true;
 }
 
 async function countStored(event, deps) {
+  let store, count;
   try {
-    const store = openStore(event, deps);
-    const summary = await store.get(SUMMARY_KEY, { type: "json" });
-    return Number((summary && summary.count) || 0);
+    store = openStore(event, deps);
+    const { blobs } = await store.list({ prefix: PREFIX });
+    if (!Array.isArray(blobs)) return null;
+    count = blobs.length;
   } catch {
     return null;
   }
+  if (event.queryStringParameters.by !== "origin") return { count };
+  try {
+    const totals = originCounts(await readLatest(store, ORIGINS, "get"));
+    const unknown = count - totals.gh_main - totals.gh_bench;
+    if (unknown >= 0) return { count, by_origin: { ...totals, unknown } };
+  } catch {
+    // An unavailable breakdown does not invalidate the count of stored keys.
+  }
+  return { count, by_origin: null };
 }
 
 async function sendEmail(record, fetchImpl = fetch) {
@@ -223,9 +244,9 @@ async function handle(event, deps = {}) {
   if (event.httpMethod === "GET") {
     const action = (event.queryStringParameters || {}).action;
     if (action !== "count") return json(400, { ok: false, error: "unknown_action" });
-    const count = await countStored(event, deps);
-    if (count === null) return json(503, { ok: false, error: "store_unavailable" });
-    return json(200, { ok: true, count });
+    const summary = await countStored(event, deps);
+    if (summary === null) return json(503, { ok: false, error: "store_unavailable" });
+    return json(200, { ok: true, ...summary });
   }
 
   if (event.httpMethod !== "POST") return json(405, { ok: false, error: "method_not_allowed" });
@@ -240,7 +261,7 @@ async function handle(event, deps = {}) {
   if (!normalized.ok) return json(400, { ok: false, error: normalized.error });
   const record = normalized.record;
 
-  const stored = await saveToBlobs(event, record, deps);
+  const stored = await saveToBlobs(event, record, input.inquiry_origin, deps);
   if (!stored) return json(503, { ok: false, error: "store_unavailable" });
 
   const send = deps.fetch || fetch;

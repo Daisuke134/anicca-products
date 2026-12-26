@@ -51,3 +51,9 @@ test('the real handler counts a saved quote with failed email but no spam or fai
   assert.equal(saved.stored, true);
   assert.equal(events, 1);
 });
+
+test('the form and analytics share a fixed origin without arbitrary fragment data', async () => {
+  const { inquiryOrigin } = await import('./receipt.ts');
+  assert.deepEqual(['#gh_main', '#gh_bench', '#gh_main?other', ''].map(inquiryOrigin),
+    ['gh_main', 'gh_bench', 'unknown', 'unknown']);
+});

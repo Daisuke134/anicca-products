@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { trackReceipt } from './receipt';
+import { inquiryOrigin, trackReceipt } from './receipt';
 
 const OFFERS = [
   {
@@ -82,6 +82,7 @@ export default function InquiryForm() {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           offer,
+          inquiry_origin: inquiryOrigin(window.location.hash),
           email,
           company,
           contact,
