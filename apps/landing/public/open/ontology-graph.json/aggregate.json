@@ -1,8 +1,8 @@
 {
- "updated_at": "2026-12-24 04:01 JST",
- "updated_at_iso": "2026-12-24T04:01:00+09:00",
+ "updated_at": "2026-12-26 16:23 JST",
+ "updated_at_iso": "2026-12-26T16:23:00+09:00",
  "totals": {
-  "objects": 2210,
+  "objects": 2208,
   "links": 3554,
   "objects_by_type": {
    "Agent": 14,
@@ -10,19 +10,19 @@
    "Blocker": 67,
    "Channel": 83,
    "Company": 1,
-   "MetricObservation": 935,
+   "MetricObservation": 933,
    "Modality": 2,
-   "Platform": 78,
+   "Platform": 77,
    "Product": 13,
-   "Response": 475,
+   "Response": 476,
    "RevenueStream": 23,
    "Stimulus": 509,
    "Tool": 6
   },
   "links_by_type": {
    "OWNS": 13,
-   "BLOCKED_BY": 233,
-   "MEASURED_BY": 935,
+   "BLOCKED_BY": 232,
+   "MEASURED_BY": 933,
    "DISTRIBUTES_ON": 59,
    "OPERATED_BY": 100,
    "MONETIZES_VIA": 27,
@@ -30,14 +30,14 @@
    "TARGETS": 292,
    "DELIVERS_VIA": 483,
    "AUTHORED_BY": 163,
-   "ELICITED": 475,
-   "OBSERVED_ON": 475,
-   "HAS_OBSERVATION": 5
+   "ELICITED": 476,
+   "OBSERVED_ON": 476,
+   "HAS_OBSERVATION": 6
   },
   "observations_by_freshness": {
-   "fresh": 204,
+   "fresh": 155,
    "disconnected": 99,
-   "stale": 452,
+   "stale": 499,
    "unknown": 180
   },
   "integrity_errors": 0,
@@ -84,9 +84,9 @@
   {
    "id": "hub:MetricObservation",
    "type": "MetricObservation",
-   "name": "MetricObservation ×935",
+   "name": "MetricObservation ×933",
    "status": "hub",
-   "count": 935
+   "count": 933
   },
   {
    "id": "hub:Modality",
@@ -98,9 +98,9 @@
   {
    "id": "hub:Platform",
    "type": "Platform",
-   "name": "Platform ×78",
+   "name": "Platform ×77",
    "status": "hub",
-   "count": 78
+   "count": 77
   },
   {
    "id": "hub:Product",
@@ -112,9 +112,9 @@
   {
    "id": "hub:Response",
    "type": "Response",
-   "name": "Response ×475",
+   "name": "Response ×476",
    "status": "hub",
-   "count": 475
+   "count": 476
   },
   {
    "id": "hub:RevenueStream",
@@ -203,7 +203,7 @@
    "from": "hub:Platform",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
-   "count": 156
+   "count": 153
   },
   {
    "from": "hub:Product",
@@ -233,25 +233,25 @@
    "from": "hub:Response",
    "to": "hub:Blocker",
    "type": "BLOCKED_BY",
-   "count": 69
+   "count": 68
   },
   {
    "from": "hub:Response",
    "to": "hub:Channel",
    "type": "OBSERVED_ON",
-   "count": 475
+   "count": 476
   },
   {
    "from": "hub:Response",
    "to": "hub:MetricObservation",
    "type": "HAS_OBSERVATION",
-   "count": 5
+   "count": 6
   },
   {
    "from": "hub:Response",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
-   "count": 400
+   "count": 401
   },
   {
    "from": "hub:RevenueStream",
@@ -299,7 +299,7 @@
    "from": "hub:Stimulus",
    "to": "hub:Response",
    "type": "ELICITED",
-   "count": 475
+   "count": 476
   }
  ],
  "platforms": [
@@ -323,11 +323,11 @@
    "platforms": 4,
    "channels": 0,
    "observations": 59,
-   "fresh": 25,
-   "stale": 31,
+   "fresh": 8,
+   "stale": 48,
    "disconnected": 3,
    "unknown": 0,
-   "fresh_rate": 0.424
+   "fresh_rate": 0.136
   },
   {
    "name": "app_store ×1",
@@ -395,10 +395,10 @@
    "fresh_rate": null
   },
   {
-   "name": "marketplace ×40",
+   "name": "marketplace ×39",
    "kind": "marketplace",
    "connection_status": "browser_only",
-   "platforms": 40,
+   "platforms": 39,
    "channels": 21,
    "observations": 37,
    "fresh": 0,
@@ -491,12 +491,12 @@
    "connection_status": "live",
    "platforms": 1,
    "channels": 0,
-   "observations": 135,
-   "fresh": 134,
-   "stale": 1,
+   "observations": 134,
+   "fresh": 131,
+   "stale": 3,
    "disconnected": 0,
    "unknown": 0,
-   "fresh_rate": 0.993
+   "fresh_rate": 0.978
   },
   {
    "name": "social ×2",
@@ -517,12 +517,12 @@
    "connection_status": "live",
    "platforms": 14,
    "channels": 47,
-   "observations": 643,
-   "fresh": 25,
-   "stale": 396,
+   "observations": 644,
+   "fresh": 1,
+   "stale": 421,
    "disconnected": 42,
    "unknown": 180,
-   "fresh_rate": 0.039
+   "fresh_rate": 0.002
   }
  ]
 }
