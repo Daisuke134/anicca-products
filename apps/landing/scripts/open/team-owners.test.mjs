@@ -13,7 +13,7 @@ const teamHtmlPath = path.resolve(here, '../../public/open/team/index.html');
 const builderPath = path.resolve(here, 'build_team_owners.py');
 
 test('dashboard and team detail share the latest record, age and missing state', async () => {
-  const dashboard = readFileSync(path.resolve(here, '../../public/open/index.html'), 'utf8');
+  const dashboard = readFileSync(path.resolve(here, '../../public/open/ledger/index.html'), 'utf8');
   const card = dashboard.split('<section id="team-progress"')[1].split('</section>')[0];
   for (const page of [card, readFileSync(teamHtmlPath, 'utf8')]) {
     assert.match(page, /src="\/open\/team\/activity.js"/);

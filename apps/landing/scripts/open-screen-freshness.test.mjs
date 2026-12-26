@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-const html=readFileSync(new URL('../public/open/index.html',import.meta.url),'utf8');
+const html=readFileSync(new URL('../public/open/ledger/index.html',import.meta.url),'utf8');
 const appsHtml=readFileSync(new URL('../public/open/apps/index.html',import.meta.url),'utf8');
 function render(source,a,preview){
   const host={};
