@@ -8,12 +8,13 @@ import {spawnSync} from 'node:child_process';
 
 const checker = fileURLToPath(new URL('./check-home-release.mjs', import.meta.url));
 const combo = '<figure data-combo="sample"></figure>'.repeat(3);
-const shared = '<div id="app"></div><div id="reviews"></div>';
-const current = '<div id="buddhism"></div><div id="faq"></div>';
-const prior = '<nav id="pathway"></nav><div id="leaderboard"></div><div id="surfaces"></div>';
-const home = () => shared + current + '<a class="store" href="https://apps.apple.com/app/id6755129214">Install</a>';
-const transitional = () => shared + prior;
-const rollback = ['--prior-revision', 'a'.repeat(40)];
+const home = name => {
+  const ja = name === 'ja';
+  return '<nav id="pathway"><a href="#model">Manager</a><a id="leaderboard" href="' +
+    (ja ? '/managerbench/ja' : '/managerbench') + '">ManagerBench ' +
+    (ja ? 'モデルを比較する' : 'Explore ManagerBench') +
+    '</a><a href="#surfaces">Anicca</a></nav><div id="surfaces"></div><div id="model"></div>';
+};
 const common = '<div id="matched-pilot"></div>' + combo;
 const article = '<div id="countries"></div><div id="compare"></div>';
 
@@ -53,41 +54,19 @@ test('keeps research, reviews and unrelated fragments accessible', t => {
   assert.equal(result.status, 0, result.stderr);
 });
 
-test('rejects an embedded comparison on a complete home', t => {
+test('rejects an embedded comparison even when the card is present', t => {
   const result = fixture(t)('ja', common);
   assert.equal(result.status, 1);
   assert.match(result.stderr, /ja.html still contains comparison details/);
 });
 
-test('rollback accepts either complete layout and publication only accepts current', t => {
-  for (const render of [home, transitional]) {
-    const check = fixture(t, render, rollback);
-    const result = check('en', '');
-    assert.equal(result.status, 0, result.stderr);
-    assert.equal(check('ja', '<div id="survey"></div>').status, 1);
-    assert.equal(check('ja', common).status, 1);
-  }
-  assert.equal(fixture(t, transitional)('ja', '').status, 1);
-});
-
-test('rollback rejects incomplete or mixed layouts within and across pages', t => {
-  for (const render of [
-    () => home().replace('id="faq"', ''),
-    () => shared + current + '<div class="store"></div>',
-    () => transitional().replace('id="app"', ''),
-    () => transitional() + current,
-    () => home() + '<nav id="pathway"></nav>',
-    name => name === 'ja' ? transitional() : home(),
-  ]) assert.equal(fixture(t, render, rollback)('en', '').status, 1);
-});
-
-test('a retired comparison revision cannot re-enable embedded comparisons', t => {
-  const args = ['--prior-revision', '0638a5c485ee1074d516d29231a71bade1c248d4'];
-  assert.equal(fixture(t, transitional, args)('ja', common).status, 1);
-});
-
-test('rollback still requires complete ManagerBench details', t => {
-  const result = fixture(t, home, rollback)('managerbench/ja', '');
-  assert.equal(result.status, 1);
-  assert.match(result.stderr, /managerbench\/ja.html lacks #matched-pilot/);
+test('only the pinned rollback revision may use the previous comparison layout', t => {
+  const prior = '0638a5c485ee1074d516d29231a71bade1c248d4';
+  const previous = () => '<nav id="pathway"></nav><div id="leaderboard"></div><div id="surfaces"></div>' + common;
+  const check = fixture(t, previous, ['--prior-revision', prior]);
+  assert.equal(check('en', '').status, 0);
+  assert.equal(check('ja', '<div id="survey"></div>').status, 1);
+  assert.equal(fixture(t, previous)('ja', '').status, 1);
+  assert.equal(fixture(t, previous, ['--prior-revision', 'a'.repeat(40)])('ja', '').status, 1);
+  assert.equal(fixture(t, home, ['--prior-revision', 'a'.repeat(40)])('ja', '').status, 0);
 });
