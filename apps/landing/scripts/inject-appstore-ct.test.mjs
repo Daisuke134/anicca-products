@@ -1,11 +1,17 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { runInNewContext } from "node:vm";
+import { mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { tmpdir } from "node:os";
 import {
   addCampaignToHref,
   addFallbackCampaign,
   injectHtml,
   injectRuntime,
+  injectTreeVerified,
+  PROVIDER_TOKEN,
+  MOUNT_PARAM,
   RUNTIME_MARKER,
   RUNTIME_SCRIPT,
 } from "./inject-appstore-ct.mjs";
@@ -127,6 +133,10 @@ test("no incoming ct means the served campaign stays exactly as built", () => {
 function clickStore(pathname, fallbackCt, fetch, href = "https://apps.apple.com/app/id6755129214", search = "") {
   const html = injectHtml(PAGE_EN, { fallbackCt });
   assert.equal(injectHtml(html, { fallbackCt }), html);
+  return clickPage(html, pathname, fetch, href, search);
+}
+
+function clickPage(html, pathname, fetch, href, search = "") {
   const link = fakeLink(href);
   const listeners = [];
   const document = {
@@ -135,7 +145,7 @@ function clickStore(pathname, fallbackCt, fetch, href = "https://apps.apple.com/
       if (name === "click") listeners.push(listener);
     },
   };
-  for (const [, script] of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)) {
+  for (const [, script] of html.matchAll(/<script data-(?:app-store-ct|home-store-click|elder-store-click)>([\s\S]*?)<\/script>/g)) {
     runInNewContext(script, {
       window: { location: new URL("https://aniccaai.com" + pathname + search) },
       document, fetch, URL, URLSearchParams,
@@ -189,4 +199,69 @@ test("without incoming ct even failed tracking leaves the direct Apple link usab
   function fail() { calls++; throw new Error("offline"); }
   for (const fetch of [undefined, fail, async () => fail()]) clickStore("/", "home_en", fetch);
   assert.equal(calls, 2);
+});
+
+test("each published elder page keeps its source and shares one Apple campaign", () => {
+  const root = mkdtempSync(join(tmpdir(), "elder-clicks-"));
+  try {
+    const sources = new Map();
+    for (const prefix of ["", "ja/"]) {
+      const dir = prefix + "affirmation-app/elder/";
+      const original = new URL("../public/" + dir, import.meta.url);
+      const slugs = readdirSync(original, { withFileTypes: true }).filter(entry => entry.isDirectory());
+      assert.ok(slugs.length > 0);
+      for (const slug of ["", ...slugs.map(entry => entry.name + "/")]) {
+        const source = readFileSync(new URL(slug + "index.html", original), "utf8");
+        const filename = join(root, dir, slug, "index.html");
+        mkdirSync(dirname(filename), { recursive: true });
+        writeFileSync(filename, source);
+        sources.set("/" + dir + slug, { filename, src: source.match(/\?src=(seo_elder[^"]+)"/)[1] });
+      }
+    }
+    assert.equal(injectTreeVerified(root).injected, sources.size);
+    for (const [route, { filename, src }] of sources) {
+      const html = readFileSync(filename, "utf8");
+      const href = html.match(/class="cta" href="([^"]+)"/)[1];
+      assert.deepEqual(Object.fromEntries(new URL(href).searchParams), {
+        src, pt: PROVIDER_TOKEN, mt: MOUNT_PARAM, ct: "elder_web",
+      }, route);
+      const calls = [];
+      const final = clickPage(html, route, async (...args) => calls.push(args), href, "?ct=known_inbound&private=secret");
+      assert.equal(new URL(final).searchParams.get("ct"), "known_inbound");
+      const noSlash = clickPage(html, route.slice(0, -1), undefined, href, "?ct=" + "x".repeat(31));
+      assert.equal(new URL(noSlash).searchParams.get("ct"), "elder_web", route);
+      assert.equal(calls.length, 1);
+      const [endpoint, opts] = calls[0];
+      assert.equal(endpoint, "/.netlify/functions/hit");
+      assert.deepEqual(JSON.parse(opts.body), { t: "event", event: "app_store_click", path: route, type: src });
+      assert.equal(opts.credentials, "omit");
+      assert.equal(opts.referrerPolicy, "no-referrer");
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test("the elder fallback is limited to the matching page and exact plain source", () => {
+  const route = "/ja/affirmation-app/elder/second-arrow/";
+  const base = "https://apps.apple.com/app/id6755129214?src=seo_elder-st-08-ja";
+  const page = href => '<body><a href="' + href + '">Anicca</a></body>';
+  for (const href of [base + "&ct=old", base + "&x=other", base.replace("08", "01"), base.replace("6755129214", "123")]) {
+    const html = injectHtml(page(href), { route });
+    assert.ok(html.includes('href="' + href + '"'));
+    assert.ok(!html.includes("data-elder-store-click"));
+  }
+  assert.ok(!injectHtml(page(base), { route: "/ja/not-elder/" }).includes("elder_web"));
+  const html = injectHtml(page(base), { route });
+  const href = html.match(/href="([^"]+)"/)[1];
+  let count = 0;
+  const fail = () => { count++; throw new Error("offline"); };
+  for (const search of ["", "?ct=%0A", "?ct=" + "x".repeat(31)]) {
+    const final = clickPage(html, route, fail, href, search);
+    assert.equal(new URL(final).searchParams.get("ct"), "elder_web");
+  }
+  assert.equal(count, 3);
+  for (const wrong of [href.replace("08", "01"), href.replace("6755129214", "123")]) clickPage(html, route, fail, wrong);
+  clickPage(html, "/ja/", fail, href);
+  assert.equal(count, 3);
 });

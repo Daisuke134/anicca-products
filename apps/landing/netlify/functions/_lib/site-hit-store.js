@@ -2,6 +2,8 @@
 // No IPs, no cookies, no user ids — path/event tallies only.
 
 const { createHash } = require('node:crypto');
+const ELDER_SOURCES = require('./elder-sources');
+const ELDER_TYPES = [...ELDER_SOURCES.values()];
 const COUNTERS_KEY = 'counters';
 const REDIRECT_KEY = 'anicca-store-redirects';
 const REDIRECT_CODES = new Set([...require('./anicca-redirect-codes.json'), 'other']);
@@ -155,6 +157,8 @@ function normalizeHit(input) {
   if (kind === 'event' && input.event === 'app_store_click' && Object.keys(input).length === 4) {
     if (input.type === 'home_en' && (input.path === '/' || input.path === '/en')) hit.homeLang = 'en';
     if (input.type === 'home_ja' && input.path === '/ja') hit.homeLang = 'ja';
+    const source = ELDER_SOURCES.get(input.path);
+    if (source && source === input.type) hit.elderSource = source;
   }
   return hit;
 }
@@ -252,6 +256,7 @@ function applyHit(state, hit, now = new Date(), receivedAt = now) {
   const next = state && typeof state === 'object' ? state : emptyState();
   next.updated_at = now.toISOString();
   next.home_store_clicks = recentHomeClicks(next.home_store_clicks, now);
+  next.elder_store_clicks = recentClicks(next.elder_store_clicks, now, ELDER_TYPES);
   if (!next.paths) next.paths = {};
   if (!next.events) next.events = {};
   if (!next.events_by_campaign) next.events_by_campaign = {};
@@ -268,9 +273,10 @@ function applyHit(state, hit, now = new Date(), receivedAt = now) {
     bumpBoundedMap(entry.ct, hit.ct, MAX_ATTR_VALUES);
   } else {
     bumpEvent(next, hit.event);
-    if (hit.homeLang) {
+    if (hit.homeLang || hit.elderSource) {
       const day = receivedAt.toISOString().slice(0, 10);
-      bumpMap(next.home_store_clicks[day] ??= {}, hit.homeLang);
+      const days = hit.homeLang ? next.home_store_clicks : next.elder_store_clicks;
+      bumpMap(days[day] ??= {}, hit.homeLang || hit.elderSource);
     }
     // Also keep bare name totals for funnel math.
     const bare = hit.event.split(':')[0];
@@ -308,6 +314,7 @@ function publicStats(state) {
     events: src.events || {},
     events_by_campaign: src.events_by_campaign || {},
     home_store_clicks: recentHomeClicks(src.home_store_clicks, new Date()),
+    elder_store_clicks: recentClicks(src.elder_store_clicks, new Date(), ELDER_TYPES),
     updated_at: src.updated_at || null,
     note: 'Aggregate counts only. No cookies, IPs, or personal data stored.',
   };
