@@ -25,6 +25,56 @@ function event(token, method = "GET", queryStringParameters) {
   return result;
 }
 
+test("redirect counter records only successful human Anicca GETs at receipt time", async () => {
+  const before = "2026-12-25T23:59:59.999Z";
+  let time = before;
+  const writes = [];
+  const handler = makeMarketingGoHandler({
+    products: { ...products, ho: { ...products.ho, slug: "honne" } },
+    providerToken: "123456",
+    now: () => time,
+    persist: async () => {},
+    capturePostHog: async ({ properties }) => {
+      time = "2026-12-26T00:00:00.000Z";
+      if (properties.ct === "fail") throw new Error("unavailable");
+    },
+    recordRedirect: async (...args) => writes.push(args),
+  });
+  for (const [request, status] of [
+    [event("anicca", "GET", { ct: "Link_A" }), 302],
+    [event("anicca", "GET", { ct: "fail" }), 503],
+    [event("anicca", "GET", { diagnostic: "1" }), 302],
+    [event("anicca", "GET", { check: "1" }), 302],
+    [event("anicca", "HEAD"), 302],
+    [event("other/anicca"), 302],
+    [event("anicca", "POST"), 405],
+    [event("honne"), 302],
+    [event("ai_abcdefghijklmnopqrst"), 302],
+    [goEvent("curl/8"), 302],
+    [goEvent(BROWSER_UA + " AniccaCheck"), 302],
+  ]) assert.equal((await handler(request)).statusCode, status);
+  assert.deepEqual(writes, [["Link_A", new Date(before)]]);
+});
+
+test("additional counter failure or delay preserves the redirect", { timeout: 1000 }, async () => {
+  let calls = 0;
+  const handler = makeMarketingGoHandler({
+    products,
+    persist: async () => {},
+    capturePostHog: async () => {},
+    recordRedirect: async () => {
+      if (++calls === 1) throw new Error("unavailable");
+      return new Promise(() => {});
+    },
+  });
+  for (let i = 0; i < 2; i++) {
+    const response = await handler(event("anicca"));
+    assert.equal(response.statusCode, 302);
+    assert.equal(new URL(response.headers.location).searchParams.get("ct"), "anicca_go_direct");
+  }
+  assert.equal(calls, 2);
+});
+
 test("persists a minimal click receipt before redirecting an app campaign", async () => {
   const writes = [];
   const handler = makeMarketingGoHandler({

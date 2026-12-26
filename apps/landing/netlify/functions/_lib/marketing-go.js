@@ -90,6 +90,7 @@ function makeMarketingGoHandler({
   providerToken,
   persist,
   capturePostHog,
+  recordRedirect,
   distinctId = randomUUID,
   now = () => new Date().toISOString(),
   receiptId = randomUUID,
@@ -104,6 +105,7 @@ function makeMarketingGoHandler({
     if (event.httpMethod !== "GET" && !(appProduct && event.httpMethod === "HEAD"))
       return { statusCode: 405, headers: { allow: "GET" }, body: "Method Not Allowed" };
     if (appProduct) {
+      const receivedAt = new Date(now());
       // Links shared without ?ct= (bios, copied URLs, old posts) must still reach the
       // App Store instead of dying on HTTP 400. Attribute them to a default campaign.
       const requestedCt = String(event.queryStringParameters?.ct ?? "").trim();
@@ -142,6 +144,21 @@ function makeMarketingGoHandler({
       location.searchParams.set("ct", ct);
       location.searchParams.set("pt", configuredProviderToken);
       location.searchParams.set("mt", appProduct.mediaType || "8");
+      if (recordRedirect && human && appProduct.slug === "anicca" && event.httpMethod === "GET"
+          && (event.path === "/go/anicca" || event.path === "/go/anicca/")
+          && event.queryStringParameters?.diagnostic !== "1") {
+        let timer;
+        try {
+          await Promise.race([
+            recordRedirect(ct, receivedAt),
+            new Promise((resolve) => { timer = setTimeout(resolve, 250); }),
+          ]);
+        } catch {
+          // Optional analytics must never prevent an App Store redirect.
+        } finally {
+          clearTimeout(timer);
+        }
+      }
       return { statusCode: 302, headers: { location: location.toString(), "cache-control": "no-store" }, body: "" };
     }
     const match = TOKEN.exec(token);

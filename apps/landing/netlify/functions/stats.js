@@ -1,7 +1,7 @@
 // GET /.netlify/functions/stats — aggregate site counters (no personal data).
 // If STATS_KEY env is set, require ?key=…; otherwise return public aggregates.
 const { connectLambda, getStore } = require('@netlify/blobs');
-const { loadCounters, publicStats } = require('./_lib/site-hit-store');
+const { loadCounters, publicStats, loadAniccaRedirects } = require('./_lib/site-hit-store');
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -16,6 +16,20 @@ function openStore(event, getStoreImpl, connectImpl) {
     // ignore — getStore will throw if context is still missing
   }
   return getStoreImpl('site-stats');
+}
+
+async function optionalRedirectStats(store) {
+  let timer;
+  try {
+    return await Promise.race([
+      loadAniccaRedirects(store),
+      new Promise(resolve => { timer = setTimeout(resolve, 250); }),
+    ]);
+  } catch {
+    return undefined;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function statsHandler(event, dependencies = {}) {
@@ -52,8 +66,15 @@ async function statsHandler(event, dependencies = {}) {
     };
   }
 
-  const state = await loadCounters(store);
+  const [state, redirects] = await Promise.all([
+    loadCounters(store),
+    optionalRedirectStats(store),
+  ]);
   const body = publicStats(state);
+  if (redirects) {
+    body.anicca_redirect_codes = require('./_lib/anicca-redirect-codes.json');
+    body.anicca_redirect_clicks = redirects;
+  }
   return {
     statusCode: 200,
     headers: { ...CORS, 'Content-Type': 'application/json' },
