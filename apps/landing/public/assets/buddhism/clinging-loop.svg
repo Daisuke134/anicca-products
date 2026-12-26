@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="The clinging loop: craving, clinging, dukkha — and where it loosens">
+  <rect width="1200" height="630" fill="#f9f6f0"/>
+  <text x="600" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="44" fill="#222">The clinging loop — and where it loosens</text>
+  <g font-family="Georgia,serif" font-size="30" fill="#222" text-anchor="middle">
+    <circle cx="300" cy="300" r="120" fill="#efe6d4" stroke="#8b7d62" stroke-width="3"/>
+    <text x="300" y="290">taṇhā</text><text x="300" y="330" font-size="22" fill="#6b6358">craving</text>
+    <circle cx="600" cy="300" r="120" fill="#e8dcc3" stroke="#8b7d62" stroke-width="3"/>
+    <text x="600" y="290">upādāna</text><text x="600" y="330" font-size="22" fill="#6b6358">clinging</text>
+    <circle cx="900" cy="300" r="120" fill="#dfd0ae" stroke="#8b7d62" stroke-width="3"/>
+    <text x="900" y="290">dukkha</text><text x="900" y="330" font-size="22" fill="#6b6358">suffering</text>
+  </g>
+  <g stroke="#5b4f3a" stroke-width="4" fill="#5b4f3a">
+    <line x1="425" y1="300" x2="468" y2="300"/><polygon points="468,288 492,300 468,312"/>
+    <line x1="725" y1="300" x2="768" y2="300"/><polygon points="768,288 792,300 768,312"/>
+  </g>
+  <text x="600" y="510" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#5b4f3a">Seeing anicca (impermanence) loosens the grip: this, too, is passing.</text>
+  <text x="600" y="565" text-anchor="middle" font-family="Georgia,serif" font-size="20" fill="#6b6358">Anicca — the Buddhist company · aniccaai.com/buddhism/</text>
+</svg>
