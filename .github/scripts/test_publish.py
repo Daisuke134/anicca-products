@@ -1,4 +1,5 @@
 import os
+import re
 import subprocess
 import sys
 import unittest
@@ -13,6 +14,22 @@ OLD_REV = "a" * 40
 
 def row(key):
     return dict(id=key, site_id="site", state="ready", locked=False, published_at="now")
+
+
+class LiveCheck(unittest.TestCase):
+    def test_every_open_file_the_live_check_needs_is_in_this_build(self):
+        """The live check restores the old site when a file is missing, so find that out before the merge."""
+        root = Path(__file__).resolve().parents[2]
+        script = (root / ".github/scripts/verify-live-home.sh").read_text()
+        public = root / "apps/landing/public"
+        page = public / "open/index.html"
+        dashboard = re.search(r"fetch (/open/\S*) dashboard\.html", script).group(1)
+        dashboard = (public / dashboard.strip("/") / "index.html").read_text()
+        for wanted in re.findall(r"grep -Fq \"([^\"]+)\" \"\$work/open\.html\"", script):
+            self.assertIn(wanted, page.read_text())
+        for asset in re.search(r"for asset in ([^;]+);", script).group(1).split():
+            self.assertIn(f"/open/{asset}", dashboard)
+            self.assertTrue((public / "open" / asset).exists(), asset)
 
 
 class Design(unittest.TestCase):
