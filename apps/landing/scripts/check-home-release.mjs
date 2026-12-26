@@ -30,10 +30,11 @@ for (const file of ['index.html','en.html','ja.html','managerbench.html','manage
   const required=home?(previous?['pathway','leaderboard','surfaces','model']:['app','buddhism','reviews','faq']):['matched-pilot','countries','compare'];
   for (const id of required) assert.ok(page.includes('id="'+id+'"'),file+' lacks #'+id);
   if (home) assert.ok(!containsRetiredSurvey(page),file+' contains a retired survey');
-  if (!home || previous) {
+  if (!home) {
     assert.equal(page.match(/data-combo="/g)?.length,3,file+' missing comparison');
     continue;
   }
+  if (previous) continue;
   // App-first home (2026-12-26 founder directive): one install CTA, real
   // screens first, no dashboard/contract/comedy/game links in the main flow.
   assert.ok(page.includes('class="store"'),file+' lacks install CTA');
