@@ -75,16 +75,16 @@ jobs:
           WORKSPACE=$(ls -d ios/*.xcworkspace | head -1)
           SCHEME=$(basename "$WORKSPACE" .xcworkspace)
           echo "Workspace: $WORKSPACE Scheme: $SCHEME"
+          # No development certificate here: a fresh runner would create one every time until the team hits
+          # Apple's limit. Export signs with the team's cloud-managed distribution certificate.
           xcodebuild archive \
             -workspace "$WORKSPACE" \
             -scheme "$SCHEME" \
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath "$PWD/build/DailyDhamma.xcarchive" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$KEY_PATH" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            CODE_SIGN_STYLE=Automatic CODE_SIGN_IDENTITY=- AD_HOC_CODE_SIGNING_ALLOWED=YES \
+            DEVELOPMENT_TEAM=S5U8UH3JLJ \
             MARKETING_VERSION=${{ inputs.marketing_version }} \
             CURRENT_PROJECT_VERSION=${BUILD_NUMBER} \
             2>&1 | tee archive.log | tail -30
