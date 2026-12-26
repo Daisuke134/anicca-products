@@ -41,6 +41,10 @@ for suffix in '' '/'; do
 done
 # Files introduced with this release cannot be required on a prior deployment.
 if (( $# == 0 )); then
+  for file in home/app-1130-{ja,en}-{1,2,3}.webp assets/buddhism/anicca-web.tokens.css; do
+    fetch "/$file" home-file
+    cmp "apps/landing/public/$file" "$work/home-file"
+  done
   # /open/ is the one clear page since #1297; the old dashboard (and its
   # world/signals assets) lives at /open/ledger/.
   fetch /open/ open.html

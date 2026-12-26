@@ -51,6 +51,7 @@ for (const file of ['index.html','en.html','ja.html','managerbench.html','manage
   if (previous) continue;
   // App-first home (2026-12-26 founder directive): one install CTA, real
   // screens first, no dashboard/contract/comedy/game links in the main flow.
+  assert.doesNotMatch(page,/data-bench=|data-combo=|aria-controls="home-|id="matched-pilot"/,file+' still contains comparison details');
   assert.ok(page.includes('class="store"'),file+' lacks install CTA');
   assert.doesNotMatch(page,/Explore our work|Play Let Go|intervention dashboard|From chat to live comedy|data-hero-contract/,file+' still carries scattered home links');
 }

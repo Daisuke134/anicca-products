@@ -45,6 +45,7 @@ export const RUNTIME_SCRIPT =
   `<script ${RUNTIME_MARKER}>(function(){try{` +
   `var ct=(new URLSearchParams(window.location.search).get("ct")||"").trim();` +
   `if(!ct)return;` +
+  `if((ct.length>30||/[\\x00-\\x1f\\x7f]/.test(ct))&&["/","/en","/en/","/ja","/ja/"].includes(new URL(window.location.href).pathname))return;` +
   `var pathways=${JSON.stringify(Object.fromEntries(CAMPAIGN_PATHS.map((p) => [p, 1])))};` +
   `var links=document.querySelectorAll("a[href]");` +
   `for(var i=0;i<links.length;i++){var link=links[i];var raw=link.getAttribute("href");if(!raw)continue;` +
