@@ -1652,7 +1652,7 @@
     {
       "id": "product-remaining-source-a1e2e7e29044",
       "title": "amzn.to public offer route",
-      "url": "https://amzn.to/3NHKLhi",
+      "url": "https://www.amazon.it/dp/B0GSVTVNQ2",
       "source_type": "public discovery hub or redirect metadata; offer attribution only",
       "checked_at": "2026-10-23",
       "captured_at": "2026-10-23T16:12:48.926978+00:00",
@@ -1700,7 +1700,7 @@
     {
       "id": "product-remaining-source-c97e147082bc",
       "title": "amzn.to public offer route",
-      "url": "https://amzn.to/40JvoaN",
+      "url": "https://www.amazon.es/dp/B0FJDNSFS4",
       "source_type": "public discovery hub or redirect metadata; offer attribution only",
       "checked_at": "2026-10-23",
       "captured_at": "2026-10-23T16:12:49.285656+00:00",
@@ -5903,7 +5903,7 @@
           "observation_id": "remaining-yun-kai-permesso",
           "attribution": "Observed public Instagram bio link and, where needed, public discovery hub or redirect metadata establish an offer route. Authorship, legal ownership, paid commission and revenue remain unverified.",
           "discovery_urls": [
-            "https://amzn.to/3NHKLhi"
+            "https://www.amazon.it/dp/B0GSVTVNQ2"
           ],
           "notes": "Copertina flessibile da 14,99 €; productTitle and ASIN matched. Profile links and public pages establish an offer route; authorship, legal ownership and paid orders are not established. Health/wellbeing benefits and seller identity statements are not independently verified. Reviews, readers, audience, list prices and discounts are not sales or revenue.",
           "paid_orders": null,
@@ -11699,7 +11699,7 @@
           "observation_id": "remaining-ananda-sufrimiento",
           "attribution": "Observed public Instagram bio link and, where needed, public discovery hub or redirect metadata establish an offer route. Authorship, legal ownership, paid commission and revenue remain unverified.",
           "discovery_urls": [
-            "https://amzn.to/40JvoaN"
+            "https://www.amazon.es/dp/B0FJDNSFS4"
           ],
           "notes": "Kindle from 8,65 €; paperback from 12,99 €; ASIN matched. Profile links and public pages establish an offer route; authorship, legal ownership and paid orders are not established. Health/wellbeing benefits and seller identity statements are not independently verified. Reviews, readers, audience, list prices and discounts are not sales or revenue.",
           "paid_orders": null,
