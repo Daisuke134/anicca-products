@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { trackReceipt } from './receipt';
 
 const OFFERS = [
   {
@@ -45,7 +46,7 @@ const OFFERS = [
   },
 ];
 
-type Result = { ok: true; intervention_id: string } | { ok: false };
+type Result = { ok: true; stored: boolean; intervention_id: string } | { ok: false };
 
 export default function InquiryForm() {
   const [offer, setOffer] = useState('diagnostic');
@@ -94,6 +95,7 @@ export default function InquiryForm() {
       if (res.ok && data.ok) {
         setStatus('sent');
         setResultId(String(data.intervention_id || ''));
+        trackReceipt(window, data, offer);
         return;
       }
       setStatus('error');
