@@ -362,6 +362,23 @@ export function ensureMascotAlt(html) {
   });
 }
 
+// Capafy footer parity (2026-12-26): the EN homepage footer carried the
+// Free Clip Map -> Hook Lab entry until the marketing overlay pin moved
+// to 8a46496b (a3ec31cd6), whose static home dropped it. Restore the same
+// wording/links post-build, EN only, idempotently.
+export const CAPAFY_FOOTER =
+  '<footer style="max-width:960px;margin:0 auto;padding:24px 16px 48px;line-height:1.75">' +
+  "<p>Creator tools on Capafy: start free with " +
+  '<a href="https://capafy.ai/agent/7095835081">Free Clip Map</a> (US$0.00), ' +
+  'then win the opening with <a href="https://capafy.ai/agent/8123079349">Hook Lab</a>.</p></footer>';
+
+export function ensureCapafyFooter(html) {
+  if (/<html[^>]+lang="ja"/i.test(html)) return html;
+  if (html.includes("capafy.ai/agent/7095835081")) return html;
+  if (!/<\/body>/i.test(html)) return html;
+  return html.replace(/<\/body>/i, `${CAPAFY_FOOTER}</body>`);
+}
+
 export function injectGeoHomeIntoHtml(html) {
   let out = normalizeJaBrandTitle(html);
   if (/<\/head>/i.test(out)) {
@@ -383,6 +400,7 @@ export function injectGeoHomeIntoHtml(html) {
   out = ensureMascotAlt(out);
   out = ensureEntityGraph(out);
   out = ensureVideoObjects(out);
+  out = ensureCapafyFooter(out);
   return out;
 }
 
