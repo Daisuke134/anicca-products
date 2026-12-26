@@ -43,7 +43,7 @@ nav button{flex:none;min-height:44px;padding:0 14px;margin-left:auto;border-radi
 <section><h2 data-ja="苦しみは、減っている？">Is suffering going down?</h2><p data-ja="まだ、わかりません。下の数字は活動の記録です。苦しみが減ったかを知るには、本人の声が必要です。">We don’t know yet. These numbers show our activity. To understand whether we’re helping, we need to hear from people themselves.</p><a href="#evaluation" id="evaluation-link" data-ja="評価方法を見る ↓" hidden>How we check ↓</a><div class="nu" id="nums"></div></section>
 <section id="evaluation" aria-labelledby="method-title" hidden><h2 id="method-title"></h2><div class="lf" id="methods"></div></section></main></div>
 <div class="v" id="v-work"><main><section><h2 data-ja="だれが、何をしている？">Who is doing what</h2><p id="left"></p><div class="lf" id="jobs"></div></section>
-<section><h2 data-ja="働いているAI">The agents</h2><ul class="lw" id="who"></ul></section></main></div>
+<section hidden id="agents"><h2 data-ja="働いているAI">The agents</h2><ul class="lw" id="who"></ul></section></main></div>
 <div class="v" id="v-road"><main><section><h2 data-ja="執着が終わるまでの道">The road to the end of clinging</h2><ol class="st rd" id="path"></ol></section></main></div>
 <div class="v" id="v-law"><main><section class="lf"><div><h2 data-ja="法律と約束">Legal and promises</h2><ul id="laws"></ul><p class="q"><a href="/tokushoho" data-ja="販売者の表示（特定商取引法）">Seller information (Japanese)</a> · <a href="/terms" data-ja="規約">Terms</a> · <a href="/privacy" data-ja="プライバシー">Privacy</a></p></div></section></main></div>
 <div class="v" id="v-how"><main><section><h2 id="gname"></h2><p data-ja="アプリのほかの、いまのゴールです。8つ全部できたら終わりです。">Our current goal outside the app. It is done when all eight checks pass.</p><div class="lf"><ul id="goal"></ul></div></section>
@@ -75,6 +75,7 @@ function draw(){
   $('nums').innerHTML=D.numbers.map(n=>{const u=typeof n.goal=='number'?T(n.unit):'',sp=ja?'':' ',f=v=>typeof v=='number'?v.toLocaleString('en')+sp+u:T(v);return`<div><b>${e(T(n.name))}</b>${n.now===null?`<strong class="w">${e(T(n.text))}</strong>`:`<strong>${e(n.now.toLocaleString('en'))}</strong>${e(T(n.unit))}`}<i>${n.now&&n.goal>0?`<u style="width:${Math.min(100,n.now/n.goal*100)}%"></u>`:''}</i><p>${t('目標：','Goal: ')}${e(f(n.goal))}${t('（',' (')}${e(T(n.by))}${t('）',')')}</p><p class="q">${t(`${n.at} に確認`,`Checked ${n.at}`)}</p></div>`}).join('');
   $('left').innerHTML=t(`<b>残りは${all-done}個。</b>一覧で担当を募っている仕事は${c('free')}個です。お金と法律の仕事は、数だけ出しています。`,`<b>${all-done} left.</b> ${c('free')} listed tasks are open. For funding and legal work we show only the count.`);
   $('jobs').innerHTML=shown.map(([g,i])=>{const o=g.l.filter(x=>x[2]!='done'),d=g.l.filter(x=>x[2]=='done');return`<div id="g${i}"><h3>${e(T(g.h))}</h3><ul>${o.map(row).join('')}</ul>${d.length?`<details><summary>${t(`終わった${d.length}個を見る`,`Show ${d.length} done`)}</summary><ul>${d.map(row).join('')}</ul></details>`:''}</div>`}).join('');
+  $('agents').hidden=!D.who.length;
   $('who').innerHTML=D.who.map(([n,s])=>`<li class="lw${s}"><b>${e(T(n))}</b>${L[s][ja?0:1]}</li>`).join('');
   $('gname').textContent=T(D.goal.name);$('goal').innerHTML=D.goal.l.map(([x,k])=>`<li>${tag(k?'done':'next')}<div>${e(T(x))}</div></li>`).join('');
   $('path').innerHTML=D.road.map(([w,x,h],i)=>`<li class="${i?'':'n'}"><i>${e(T(w))}</i><div><b>${e(T(x))}</b><p>${e(T(h))}</p></div></li>`).join('');

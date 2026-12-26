@@ -46,13 +46,22 @@ test('an updated explanation is translated and escaped, and extra fields stay pr
 test('unclaimed work and new states do not interrupt the rest of the dashboard', async () => {
   const live = structuredClone(fallback);
   live.at = '2099-01-02';
+  live.who = [];
   live.groups[0].l.push(['sample', [], 'free'], ['another', [], 'future']);
   const nodes = await render(live);
   assert.match(nodes.jobs.innerHTML, />Open</);
   assert.match(nodes.jobs.innerHTML, />Unknown</);
   assert.ok(nodes.wire.innerHTML);
+  assert.equal(nodes.agents.hidden, true);
   assert.doesNotMatch(nodes.left.innerHTML, /Every task has someone/);
   nodes.lang.onclick();
   assert.match(nodes.jobs.innerHTML, />空き</);
   assert.match(nodes.jobs.innerHTML, />未確認</);
+});
+
+test('when a live agent is present the agent section is visible', async () => {
+  const live = {...fallback, at:'2099-01-02', who:[['Sample','a']]};
+  const nodes = await render(live);
+  assert.equal(nodes.agents.hidden, false);
+  assert.match(nodes.who.innerHTML, /Sample/);
 });
