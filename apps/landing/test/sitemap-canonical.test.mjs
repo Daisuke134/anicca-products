@@ -23,7 +23,7 @@ test('The elder sitemap and language links match the published batch', async () 
     .filter(entry => entry.isDirectory()).map(entry => entry.name + '/').sort();
   const slugs = stories('');
   const first = 'second-arrow already-broken lute-string leave-the-raft handful-of-leaves hot-coal bedtime-scroll'.split(' ');
-  assert.ok(slugs.length === 7 || slugs.length === 21);
+  assert.equal(slugs.length, 21);
   for (const slug of first) assert.ok(slugs.includes(slug + '/'));
   assert.deepEqual(stories('ja/'), slugs);
   const expected = [];
