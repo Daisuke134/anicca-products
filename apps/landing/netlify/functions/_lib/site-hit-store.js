@@ -183,11 +183,11 @@ function recentHomeClicks(clicks, now) {
 // 429 and 5xx, and assumes conditional writes succeeded on any non-412.
 // Signal a network error without retries and check it after the SDK returns.
 // Keep that flag local to this call, including when callers share a store.
-function openCounterStore(getStore) {
+function openCounterStore(getStore, name = 'site-stats') {
   async function request(method, args) {
     let failed = false;
     const store = getStore({
-      name: 'site-stats',
+      name,
       async fetch(url, options) {
         try {
           const response = await fetch(url, options);
@@ -323,6 +323,8 @@ module.exports = {
   applyHit,
   loadCounters,
   openCounterStore,
+  updateCounter,
+  readLatest,
   recordHit,
   recordAniccaRedirect,
   loadAniccaRedirects,
