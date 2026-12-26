@@ -21,7 +21,7 @@ permissions:
   contents: write
   actions: read
 concurrency:
-  group: ebook-articles
+  group: ebook-articles-${{ github.event.schedule || inputs.hour }}
   cancel-in-progress: false
 jobs:
   candidate:
