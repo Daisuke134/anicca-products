@@ -19,6 +19,8 @@ const BASE_URL = "https://aniccaai.com";
 const STATIC_PATHS = [
   "/products/",
   "/blog",
+  "/buddhism/", // Buddhist pillar: dukkha, clinging (upādāna), hard day (2026-12-26)
+  "/letting-go-of-clinging/", // clinging/obsession intent landing (2026-12-26)
   "/affirmation-app",
   "/best-affirmation-apps",
   "/ja/best-affirmation-apps-for-morning-anxiety",
