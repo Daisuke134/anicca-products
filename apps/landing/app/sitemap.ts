@@ -22,6 +22,10 @@ for (const slug of ELDER_SLUGS) {
   paths.push(`/affirmation-app/elder/${slug}/`);
   paths.push(`/ja/affirmation-app/elder/${slug}/`);
 }
+paths.push(`/affirmation-app/elder/`);
+paths.push(`/ja/affirmation-app/elder/`);
+if (false) {
+}
 
 const STATIC_PATHS = [
   "/products/",
