@@ -23,27 +23,30 @@ function containsRetiredSurvey(page) {
 
 const out=process.argv[2] || 'out';
 // verify-live-home.sh verifies the live revision before checking a rollback target.
-const previous = process.argv[3] === '--prior-revision';
+const rollback = process.argv[3] === '--prior-revision';
+const current = ['buddhism', 'faq'];
+const transitional = ['pathway', 'leaderboard', 'surfaces'];
+let firstLegacy;
 for (const file of ['index.html','en.html','ja.html','managerbench.html','managerbench/ja.html']) {
   const page=readFileSync(join(out,file),'utf8');
-  const home=!file.startsWith('managerbench');
-  // The rollback target is the release that is live right now. Since the
-  // 2026-12-26 app-first home it is either that layout (app/buddhism/reviews/faq)
-  // or the transitional layout served by the previous marketing pin
-  // (app/reviews/pathway/leaderboard/surfaces). Both are accepted only for the
-  // rollback check; the build being published must match the current layout.
-  const priorHome=['app','reviews','pathway','leaderboard','surfaces'];
-  const required=home?(previous?priorHome:['app','buddhism','reviews','faq']):['matched-pilot','countries','compare'];
-  for (const id of required) assert.ok(page.includes('id="'+id+'"'),file+' lacks #'+id);
-  if (home) assert.ok(!containsRetiredSurvey(page),file+' contains a retired survey');
-  if (!home) {
+  const hasId = id => page.includes('id="'+id+'"');
+  if (file.startsWith('managerbench')) {
+    for (const id of ['matched-pilot','countries','compare']) assert.ok(hasId(id),file+' lacks #'+id);
     assert.equal(page.match(/data-combo="/g)?.length,3,file+' missing comparison');
     continue;
   }
-  if (previous) continue;
-  // App-first home (2026-12-26 founder directive): one install CTA, real
-  // screens first, no dashboard/contract/comedy/game links in the main flow.
-  assert.ok(page.includes('class="store"'),file+' lacks install CTA');
+  assert.ok(!containsRetiredSurvey(page),file+' contains a retired survey');
+  // Both supported layouts now keep comparisons on ManagerBench. No older SHA is exempt.
+  assert.doesNotMatch(page,/data-bench=|data-combo=|aria-controls="home-|id="matched-pilot"/,file+' still contains comparison details');
+  const legacy = rollback && transitional.some(hasId);
+  const required = legacy ? transitional : current;
+  const excluded = legacy ? current : transitional;
+  for (const id of ['app','reviews',...required]) assert.ok(hasId(id),file+' lacks #'+id);
+  assert.ok(!excluded.some(hasId),file+' mixes home layouts');
+  firstLegacy ??= legacy;
+  assert.equal(firstLegacy,legacy,file+' differs from the other home pages');
+  if (legacy) continue;
+  assert.match(page,/<a\b[^>]*\sclass="store"[^>]*>/i,file+' lacks install CTA');
   assert.doesNotMatch(page,/Explore our work|Play Let Go|intervention dashboard|From chat to live comedy|data-hero-contract/,file+' still carries scattered home links');
 }
 console.log('Both home locales and both ManagerBench pages passed the publication check.');
