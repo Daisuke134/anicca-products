@@ -1,3 +1,4 @@
+import { linkContractFromHomepage } from "./link-contract-home.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
@@ -194,3 +195,21 @@ test("appends a WebSite node with freshness when the homepage lacks one (2026-12
   assert.ok(out.includes('<img src="/home/mascot.png" alt="Anicca mascot">'));
   assert.equal(injectGeoHomeIntoHtml(out), out);
 });
+
+for (const [lang, label, enterprise] of [["en", "Articles", "Enterprise"], ["ja", "記事", "法人"]]) {
+  const nav = `<nav><a href="/blog">${label}</a></nav>`;
+  test(`${lang} app home keeps article navigation without contract offers`, () => {
+    const home = nav + '<section id="app"><a class="store">App Store</a></section>' +
+      '<section id="buddhism"></section><section id="reviews"></section><section id="faq"></section>';
+    assert.equal(linkContractFromHomepage(home), home);
+  });
+
+  test(`${lang} legacy home keeps contract navigation and footer link`, () => {
+    const legacy = nav + `<footer><a href="/enterprise">${enterprise}</a></footer>`;
+    const out = linkContractFromHomepage(legacy);
+    assert.match(out, /<nav><a href="\/contract" data-nav-contract>[^<]*30,000/);
+    assert.ok(out.includes(`<a href="/blog">${label}</a>`));
+    assert.match(out, /<footer><a href="\/contract">/);
+    assert.equal(linkContractFromHomepage(out), out);
+  });
+}

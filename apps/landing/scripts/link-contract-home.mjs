@@ -38,6 +38,8 @@ const NAV_LINKS = [
 ];
 
 export function linkContractFromHomepage(html) {
+  // The app layout in check-home-release.mjs shares the old Articles link, not its enterprise offer.
+  if (["app", "buddhism", "reviews", "faq"].every(id => html.includes(`id="${id}"`))) return html;
   let out = html;
   for (const [from, to] of REPLACEMENTS) out = out.split(from).join(to);
   if (!out.includes('data-nav-contract')) {
