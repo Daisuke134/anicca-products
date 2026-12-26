@@ -28,19 +28,16 @@ const previous = process.argv[3] === '--prior-revision' &&
 for (const file of ['index.html','en.html','ja.html','managerbench.html','managerbench/ja.html']) {
   const page=readFileSync(join(out,file),'utf8');
   const home=!file.startsWith('managerbench');
-  const required=home?['pathway','leaderboard','surfaces',previous ? 'matched-pilot' : 'model']:['matched-pilot','countries','compare'];
+  const required=home?(previous?['pathway','leaderboard','surfaces','matched-pilot']:['app','buddhism','reviews','faq']):['matched-pilot','countries','compare'];
   for (const id of required) assert.ok(page.includes('id="'+id+'"'),file+' lacks #'+id);
   if (home) assert.ok(!containsRetiredSurvey(page),file+' contains a retired survey');
   if (!home || previous) {
     assert.equal(page.match(/data-combo="/g)?.length,3,file+' missing comparison');
     continue;
   }
-  const route=file==='ja.html'?'/managerbench/ja':'/managerbench';
-  const pathway=page.match(/<nav\b[^>]*\sid="pathway"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
-  const cards=[...pathway.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
-  assert.deepEqual(cards.map(c=>c[1].match(/\shref="([^"]+)"/)?.[1]),['#model',route,'#surfaces'],file+' wrong card links');
-  assert.match(cards[1][1],/\sid="leaderboard"/,file+' missing comparison anchor');
-  assert.ok(cards[1][2].includes('ManagerBench') && cards[1][2].includes(file==='ja.html'?'モデルを比較する':'Explore ManagerBench'), file+' missing comparison label');
-  assert.doesNotMatch(page,/data-bench=|data-combo=|aria-controls="home-|id="matched-pilot"/,file+' still contains comparison details');
+  // App-first home (2026-12-26 founder directive): one install CTA, real
+  // screens first, no dashboard/contract/comedy/game links in the main flow.
+  assert.ok(page.includes('class="store"'),file+' lacks install CTA');
+  assert.doesNotMatch(page,/Explore our work|Play Let Go|intervention dashboard|From chat to live comedy|data-hero-contract/,file+' still carries scattered home links');
 }
 console.log('Both home locales and both ManagerBench pages passed the publication check.');
