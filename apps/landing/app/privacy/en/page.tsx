@@ -41,7 +41,7 @@ const PRIVACY_PAGE_LD = {
   '@type': 'WebPage',
   name: 'Privacy Policy | Anicca',
   url: 'https://aniccaai.com/privacy/en',
-  dateModified: '2026-12-23',
+  dateModified: '2026-12-26',
 };
 
 export default function PrivacyEN() {
@@ -69,6 +69,7 @@ export default function PrivacyEN() {
         <li>Messages you send, recent conversation and replies in AI chat.</li>
         <li>When you set up or update your personal profile (your “twin”), it may include your answers about sleep, mornings, mood, support, routines and personality, and goals you enter in an interview.</li>
         <li>App usage/analytics events (e.g., onboarding progress, paywall events, notification interactions)</li>
+        <li>From version 1.13.0: the practices you do, the answers you tap when the elder asks (such as what is on your mind, your meditation experience and where you spend your days) and how many of the five precepts you marked as kept. We do not send which precept you found hard. This is collected for everyone and used to improve the app.</li>
         <li>Subscription status information (managed via App Store / RevenueCat)</li>
         <li>Support communications (e.g., emails you send to our support address)</li>
       </ul>
@@ -119,7 +120,8 @@ export default function PrivacyEN() {
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">7. Optional research</h2>
       <p className="mt-3 text-muted-foreground">
-        Research is off by default. You can use the app without joining. If you opt in, we study when Anicca responds or chooses to stay silent
+        Version 1.13.0 and later have no research program or switch, and send no new research records. This section covers earlier versions.
+        In those versions, research is off by default. You can use the app without joining. If you opt in, we study when Anicca responds or chooses to stay silent
         and what happens next. We may record when the app displays a reply or delivers a notification, and whether you open the notification, reply or complete a step.
         You can also send an optional rating of how you felt after a reply.
       </p>
@@ -188,7 +190,7 @@ export default function PrivacyEN() {
         <a href="/about" className="underline">About Anicca →</a>
       </p>
 
-      <p className="mt-12 text-right text-sm text-muted-foreground">Last Updated: <time dateTime="2026-12-23">December 23, 2026</time></p>
+      <p className="mt-12 text-right text-sm text-muted-foreground">Last Updated: <time dateTime="2026-12-26">December 26, 2026</time></p>
     </main>
   );
 }
