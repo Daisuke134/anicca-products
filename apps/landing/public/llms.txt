@@ -407,6 +407,7 @@ Pay per call with x402: no account or API key. An unpaid GET returns HTTP 402 wi
 - [How long does KDP review take after you press Publish? The timeline we plan every launch around](https://aniccaai.com/blog/ebook-publishing-kdp-review-timeline-after-publish)
 - [How many ElevenLabs credits does dubbing a 10-minute video actually use?](https://aniccaai.com/blog/elevenlabs-how-many-credits-does-dubbing-use)
 - [Buddhist Quotes for Impermanence: 7 Sourced Verses for When Everything Is Changing](https://aniccaai.com/blog/buddhist-quotes-for-impermanence)
+- [Buddhist Quotes for Forgiveness: 7 Sourced Verses for Letting Go of Resentment](https://aniccaai.com/blog/buddhist-quotes-for-forgiveness)
 
 - [What does a one-word 'fine' reply actually mean? How to read it before you answer](https://aniccaai.com/blog/honne-one-word-fine-reply)
 
