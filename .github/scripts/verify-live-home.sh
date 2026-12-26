@@ -41,7 +41,11 @@ for suffix in '' '/'; do
 done
 # Files introduced with this release cannot be required on a prior deployment.
 if (( $# == 0 )); then
-  fetch /open/ dashboard.html
+  # /open/ is the one clear page since #1297; the old dashboard (and its
+  # world/signals assets) lives at /open/ledger/.
+  fetch /open/ open.html
+  grep -Fq "anicca-web.tokens.css" "$work/open.html"
+  fetch /open/ledger/ dashboard.html
   for asset in world.js world.css signals.js signals.css; do
     grep -Fq "/open/$asset" "$work/dashboard.html"
     fetch "/open/$asset" "$asset"
