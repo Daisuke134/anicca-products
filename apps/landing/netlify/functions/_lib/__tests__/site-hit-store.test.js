@@ -237,6 +237,30 @@ test('elder story and index clicks count once, separately from home and redirect
   assert.deepEqual(store.snapshot().elder_store_clicks, retained);
 });
 
+test('ebook checkouts require the published article, destination and redirect on the UTC receipt day', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-31T23:59:59Z') });
+  const token = article => article.markdown.match(/\/go\/(e[ej]_[a-z2-7]{20})\)/)[1];
+  const ja = token(require('../../../../data/research/ebook-ja-2026-12-17-02.json'));
+  const en = token(require('../../../../data/research/ebook-en-2026-12-22-01.json'));
+  const click = { t: 'event', event: 'checkout_click', utm_source: 'social', utm_medium: 'owned_redirect',
+    path: '/achan', ct: 'ebook_achan_jp_checkout', utm_campaign: ja };
+  const store = memoryStore();
+  const pending = recordHit(store, click);
+  t.mock.timers.tick(1000);
+  await pending;
+  await recordHit(store, { ...click, path: '/monk/', ct: 'ebook_monk_en_checkout', utm_campaign: en });
+  for (const change of [{ path: '/achan?x' }, { path: '/monk' }, { ct: 'ebook_monk_en_checkout' },
+    { utm_campaign: en }, { utm_campaign: ja + ' ' }, { utm_source: ' social' },
+    { utm_medium: '' }, { event: 'checkout_success' }, { t: 'pageview' }]) {
+    await recordHit(store, { ...click, ...change });
+  }
+  const state = store.snapshot();
+  assert.deepEqual(state.ebook_checkout_clicks, { '2026-12-31': { [ja]: 1 }, '2027-01-01': { [en]: 1 } });
+  t.mock.timers.tick(30 * 86400000);
+  Object.assign(state.ebook_checkout_clicks['2027-01-01'], { [ja]: 1.5, other: 2 });
+  assert.deepEqual(publicStats(state).ebook_checkout_clicks, { '2027-01-01': { [en]: 1 } });
+});
+
 test('elder attribution requires the exact four raw fields and a matching source', () => {
   const state = emptyState();
   const click = { t: 'event', event: 'app_store_click', path: '/ja/affirmation-app/elder/', type: 'seo_elder_index_ja' };
