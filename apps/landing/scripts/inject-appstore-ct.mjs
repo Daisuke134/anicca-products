@@ -40,6 +40,7 @@ const SKIP_FILE = /^(google[0-9a-f]+\.html|.*verification.*\.html)$/i;
 // A Next.js export page hydrates its own CTAs (AffirmationLanding.tsx); injecting there as well
 // would only fight the component for the same attribute.
 const NEXT_PAGE = /\/_next\//;
+const ELDER_PATH = /^(?:\/ja)?\/affirmation-app\/elder(?:\/|$)/;
 const APP_STORE_HREF = /href="(https:\/\/apps\.apple\.com[^"]*)"/g;
 
 export const RUNTIME_SCRIPT =
@@ -47,7 +48,7 @@ export const RUNTIME_SCRIPT =
   `var ct=(new URLSearchParams(window.location.search).get("ct")||"").trim();` +
   `if(!ct)return;` +
   `var current=new URL(window.location.href).pathname;` +
-  `if((ct.length>30||/[\\x00-\\x1f\\x7f]/.test(ct))&&(["/","/en","/en/","/ja","/ja/"].includes(current)||current.includes("/affirmation-app/elder/")))return;` +
+  `if((ct.length>30||/[\\x00-\\x1f\\x7f]/.test(ct))&&(["/","/en","/en/","/ja","/ja/"].includes(current)||${ELDER_PATH.toString()}.test(current)))return;` +
   `var pathways=${JSON.stringify(Object.fromEntries(CAMPAIGN_PATHS.map((p) => [p, 1])))};` +
   `var links=document.querySelectorAll("a[href]");` +
   `for(var i=0;i<links.length;i++){var link=links[i];var raw=link.getAttribute("href");if(!raw)continue;` +

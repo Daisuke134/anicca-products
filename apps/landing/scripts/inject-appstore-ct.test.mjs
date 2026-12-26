@@ -228,6 +228,8 @@ test("each published elder page keeps its source and shares one Apple campaign",
       const calls = [];
       const final = clickPage(html, route, async (...args) => calls.push(args), href, "?ct=known_inbound&private=secret");
       assert.equal(new URL(final).searchParams.get("ct"), "known_inbound");
+      const noSlash = clickPage(html, route.slice(0, -1), undefined, href, "?ct=" + "x".repeat(31));
+      assert.equal(new URL(noSlash).searchParams.get("ct"), "elder_web", route);
       assert.equal(calls.length, 1);
       const [endpoint, opts] = calls[0];
       assert.equal(endpoint, "/.netlify/functions/hit");
