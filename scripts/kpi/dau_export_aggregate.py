@@ -41,7 +41,7 @@ def main() -> int:
     q = urllib.parse.urlencode({
         "project_id": project,
         "from_date": (first - timedelta(days=1)).isoformat(),
-        "to_date": (today_pt + timedelta(days=1)).isoformat(),
+        "to_date": datetime.now(timezone.utc).date().isoformat(),
         "event": json.dumps(sorted(USED)),
     })
     url = f"https://{server}.mixpanel.com/api/2.0/export?{q}"
@@ -53,7 +53,8 @@ def main() -> int:
         resp = urllib.request.urlopen(req, timeout=300)
         body = resp.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
-        print(f"Mixpanel Export API HTTP {e.code}", file=sys.stderr)
+        detail = e.read().decode("utf-8", "replace")[:300]
+        print(f"Mixpanel Export API HTTP {e.code}: {detail}", file=sys.stderr)
         return 3
     users = defaultdict(set)
     flagged = defaultdict(set)
