@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="520" viewBox="0 0 880 520" role="img" aria-label="Diagram: the panic cycle from Clark 1986 — a body sensation is read as catastrophe, fear rises, sensations intensify, and the reading seems confirmed; the exit is a different reading of the same sensation">
+<rect width="880" height="520" fill="#FFF9F0"/>
+<text x="40" y="52" font-family="Georgia,serif" font-size="25" fill="#222">The panic cycle — and its exit</text>
+<g font-family="Georgia,serif" font-size="19" fill="#12202E">
+<rect x="270" y="80" width="340" height="58" rx="14" fill="#F5EFE2" stroke="#B4552D" stroke-width="2"/><text x="440" y="117" text-anchor="middle">1. A body sensation appears</text>
+<rect x="240" y="168" width="400" height="58" rx="14" fill="#F5EFE2" stroke="#B4552D" stroke-width="2"/><text x="440" y="205" text-anchor="middle">2. It is read as catastrophe</text>
+<rect x="270" y="256" width="340" height="58" rx="14" fill="#F5EFE2" stroke="#B4552D" stroke-width="2"/><text x="440" y="293" text-anchor="middle">3. Fear and sensations intensify</text>
+<rect x="215" y="344" width="450" height="58" rx="14" fill="#F5EFE2" stroke="#B4552D" stroke-width="2"/><text x="440" y="381" text-anchor="middle">4. The stronger sensations seem to confirm it</text>
+<rect x="165" y="432" width="550" height="58" rx="14" fill="#DCE8D8" stroke="#4A7A3F" stroke-width="2"/><text x="440" y="469" text-anchor="middle">Exit: read the same sensation as a wave that peaks and falls</text>
+</g>
+<text x="40" y="512" font-family="Georgia,serif" font-size="14" fill="#777">After Clark (1986), A cognitive approach to panic, Behaviour Research and Therapy 24(4), 461-470.</text>
+</svg>

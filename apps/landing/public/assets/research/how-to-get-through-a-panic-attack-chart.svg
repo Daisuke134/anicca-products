@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="460" viewBox="0 0 880 460" role="img" aria-label="Bar chart: share of patients with clinically significant reduction in panic severity after capnometry-assisted respiratory training, 68 percent at post-treatment, 79 percent at 2 months, 93 percent at 12 months, Meuret et al 2008, n=37">
+<rect width="880" height="460" fill="#FFF9F0"/>
+<text x="40" y="52" font-family="Georgia,serif" font-size="25" fill="#222">Slow-breathing training: gains grew after treatment ended</text>
+<text x="40" y="82" font-family="Georgia,serif" font-size="16" fill="#555">Patients with a clinically significant reduction in panic severity (%, Meuret et al. 2008, n = 37)</text>
+<line x1="90" y1="360" x2="820" y2="360" stroke="#999" stroke-width="1.5"/>
+<rect x="170" y="176" width="130" height="184" fill="#B4552D"/>
+<rect x="375" y="146" width="130" height="214" fill="#C97A3D"/>
+<rect x="580" y="108" width="130" height="252" fill="#D9903F"/>
+<text x="235" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#222">68%</text>
+<text x="440" y="128" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#222">79%</text>
+<text x="645" y="90" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#222">93%</text>
+<text x="235" y="392" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#333">Post-treatment</text>
+<text x="440" y="392" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#333">2 months</text>
+<text x="645" y="392" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#333">12 months</text>
+<text x="40" y="432" font-family="Georgia,serif" font-size="14" fill="#777">Source: Meuret et al. 2008 (summarised in Meuret et al. 2010). Small preliminary RCT against wait-list; not an in-the-moment fix.</text>
+</svg>
