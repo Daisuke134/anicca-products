@@ -1,10 +1,28 @@
 {
- "updated_at": "2026-12-27 04:03 JST",
- "updated_at_iso": "2026-12-27T04:03:43.563184+09:00",
+ "updated_at": "2026-12-27 05:03 JST",
+ "updated_at_iso": "2026-12-27T05:03:19.645389+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
- "status": "STOPPED",
- "status_reason": "Jetstream sampler failed this run; see cron log.",
- "jetstream_sample": null,
+ "status": "RUNNING",
+ "status_reason": "Jetstream sampler connected and counted live posts this run.",
+ "jetstream_sample": {
+  "sampled_at_jst": "2026-12-27 05:03 JST",
+  "window_seconds": 72,
+  "messages_seen": 4159,
+  "posts_seen": 2428,
+  "en_posts_seen": 1912,
+  "distress_signals": 7,
+  "signals_per_min": 5.82,
+  "dukkha_weight_sum": 4.2,
+  "dukkha_per_min": 3.49,
+  "by_class": {
+   "aversion": 2,
+   "clinging_to_person": 2,
+   "rumination": 1,
+   "health_fear": 1,
+   "craving": 1
+  },
+  "crisis_flagged": 0
+ },
  "daemon": {
   "state": "PENDING-ACTIVATION (not resident yet)",
   "last_heartbeat": "2026-12-13 05:25 JST health-file OK, then STALE (team briefing)",
