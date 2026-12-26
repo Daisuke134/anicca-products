@@ -5,6 +5,10 @@ name: open-data
 on:
   schedule:
     - cron: "17 * * * *"
+  # GitHub has not started this schedule once. The heartbeat does run on time, so follow it.
+  workflow_run:
+    workflows: [heartbeat-check]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: write
