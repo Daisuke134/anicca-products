@@ -32,18 +32,22 @@ export function injectGaIntoHtml(html) {
   // Only carry a fixed README marker to local quote links. Never copy the query.
   if (html.includes('href="/inquiry?offer=') && !html.includes('id="inquiry-origin"')) {
     const marker = `<script id="inquiry-origin">(()=>{
-      const query=new URLSearchParams(location.search);
-      const single=key=>query.getAll(key).length===1?query.get(key):null;
-      if(single("utm_source")!=="github"||single("utm_medium")!=="referral"||single("utm_campaign")!=="paid_services")return;
-      const content=single("utm_content");
-      const hash=content==="readme_en"?"#gh_main":content==="managerbench"?"#gh_bench":"";
-      if(!hash)return;
       function markLinks(){
+        const query=new URLSearchParams(location.search);
+        const single=key=>query.getAll(key).length===1?query.get(key):null;
+        const github=single("utm_source")==="github"&&single("utm_medium")==="referral"&&single("utm_campaign")==="paid_services";
+        const content=github&&single("utm_content");
+        const hash=content==="readme_en"?"#gh_main":content==="managerbench"?"#gh_bench":"";
         for(const a of document.querySelectorAll('a[href^="/inquiry?offer="]')){
           const href=a.getAttribute("href");
-          if(/^\\/inquiry\\?offer=(diagnostic|intervention|pilot|comparison)$/.test(href))a.setAttribute("href",href+hash);
+          const match=href.match(/^(\\/inquiry\\?offer=(diagnostic|intervention|pilot|comparison))(?:#gh_(?:main|bench))?$/);
+          if(!match)continue;
+          const path=match[2]==="comparison"?"/managerbench":"/enterprise";
+          const next=match[1]+(location.pathname===path||location.pathname===path+"/"?hash:"");
+          if(next!==href)a.setAttribute("href",next);
         }
       }
+      addEventListener("popstate",markLinks);
       addEventListener("pageshow",markLinks);
       addEventListener("click",markLinks,true);
     })()</script>`;
