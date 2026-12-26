@@ -1,41 +1,41 @@
 {
- "updated_at": "2026-12-27 01:45 JST",
- "updated_at_iso": "2026-12-27T01:45:00+09:00",
+ "updated_at": "2026-12-27 02:45 JST",
+ "updated_at_iso": "2026-12-27T02:45:00+09:00",
  "totals": {
-  "objects": 2389,
-  "links": 3740,
+  "objects": 2399,
+  "links": 3750,
   "objects_by_type": {
    "Agent": 14,
    "Being": 4,
    "Blocker": 69,
    "Channel": 83,
    "Company": 1,
-   "MetricObservation": 1105,
+   "MetricObservation": 1113,
    "Modality": 2,
    "Platform": 72,
    "Product": 13,
    "Response": 476,
    "RevenueStream": 23,
-   "Stimulus": 521,
+   "Stimulus": 523,
    "Tool": 6
   },
   "links_by_type": {
    "OWNS": 13,
    "BLOCKED_BY": 234,
-   "MEASURED_BY": 1105,
+   "MEASURED_BY": 1113,
    "DISTRIBUTES_ON": 59,
    "OPERATED_BY": 100,
    "MONETIZES_VIA": 27,
    "USES_MODALITY": 294,
    "TARGETS": 292,
-   "DELIVERS_VIA": 495,
+   "DELIVERS_VIA": 497,
    "AUTHORED_BY": 163,
    "ELICITED": 476,
    "OBSERVED_ON": 476,
    "HAS_OBSERVATION": 6
   },
   "observations_by_freshness": {
-   "fresh": 282,
+   "fresh": 290,
    "disconnected": 99,
    "stale": 544,
    "unknown": 180
@@ -84,9 +84,9 @@
   {
    "id": "hub:MetricObservation",
    "type": "MetricObservation",
-   "name": "MetricObservation ×1105",
+   "name": "MetricObservation ×1113",
    "status": "hub",
-   "count": 1105
+   "count": 1113
   },
   {
    "id": "hub:Modality",
@@ -126,9 +126,9 @@
   {
    "id": "hub:Stimulus",
    "type": "Stimulus",
-   "name": "Stimulus ×521",
+   "name": "Stimulus ×523",
    "status": "hub",
-   "count": 521
+   "count": 523
   },
   {
    "id": "hub:Tool",
@@ -203,7 +203,7 @@
    "from": "hub:Platform",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
-   "count": 318
+   "count": 326
   },
   {
    "from": "hub:Product",
@@ -287,7 +287,7 @@
    "from": "hub:Stimulus",
    "to": "hub:Channel",
    "type": "DELIVERS_VIA",
-   "count": 495
+   "count": 497
   },
   {
    "from": "hub:Stimulus",
