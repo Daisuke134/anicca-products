@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-26 17:56 JST",
- "updated_at_iso": "2026-12-26T17:56:00+09:00",
+ "updated_at": "2026-12-26 19:03 JST",
+ "updated_at_iso": "2026-12-26T19:03:00+09:00",
  "totals": {
-  "objects": 2216,
-  "links": 3562,
+  "objects": 2218,
+  "links": 3564,
   "objects_by_type": {
    "Agent": 14,
    "Being": 4,
@@ -16,7 +16,7 @@
    "Product": 13,
    "Response": 476,
    "RevenueStream": 23,
-   "Stimulus": 510,
+   "Stimulus": 512,
    "Tool": 6
   },
   "links_by_type": {
@@ -28,7 +28,7 @@
    "MONETIZES_VIA": 27,
    "USES_MODALITY": 294,
    "TARGETS": 292,
-   "DELIVERS_VIA": 484,
+   "DELIVERS_VIA": 486,
    "AUTHORED_BY": 163,
    "ELICITED": 476,
    "OBSERVED_ON": 476,
@@ -126,9 +126,9 @@
   {
    "id": "hub:Stimulus",
    "type": "Stimulus",
-   "name": "Stimulus ×510",
+   "name": "Stimulus ×512",
    "status": "hub",
-   "count": 510
+   "count": 512
   },
   {
    "id": "hub:Tool",
@@ -287,7 +287,7 @@
    "from": "hub:Stimulus",
    "to": "hub:Channel",
    "type": "DELIVERS_VIA",
-   "count": 484
+   "count": 486
   },
   {
    "from": "hub:Stimulus",
