@@ -27,7 +27,7 @@ const previous = process.argv[3] === '--prior-revision';
 for (const file of ['index.html','en.html','ja.html','managerbench.html','managerbench/ja.html']) {
   const page=readFileSync(join(out,file),'utf8');
   const home=!file.startsWith('managerbench');
-  const required=home?(previous?['pathway','leaderboard','surfaces','matched-pilot']:['app','buddhism','reviews','faq']):['matched-pilot','countries','compare'];
+  const required=home?(previous?['pathway','leaderboard','surfaces','model']:['app','buddhism','reviews','faq']):['matched-pilot','countries','compare'];
   for (const id of required) assert.ok(page.includes('id="'+id+'"'),file+' lacks #'+id);
   if (home) assert.ok(!containsRetiredSurvey(page),file+' contains a retired survey');
   if (!home || previous) {
