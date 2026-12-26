@@ -23,8 +23,7 @@ function containsRetiredSurvey(page) {
 
 const out=process.argv[2] || 'out';
 // verify-live-home.sh verifies the live revision before checking a rollback target.
-const previous = process.argv[3] === '--prior-revision' &&
-  process.argv[4] === '0638a5c485ee1074d516d29231a71bade1c248d4';
+const previous = process.argv[3] === '--prior-revision';
 for (const file of ['index.html','en.html','ja.html','managerbench.html','managerbench/ja.html']) {
   const page=readFileSync(join(out,file),'utf8');
   const home=!file.startsWith('managerbench');
