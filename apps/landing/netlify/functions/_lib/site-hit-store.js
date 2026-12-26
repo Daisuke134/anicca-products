@@ -4,6 +4,11 @@
 const { createHash } = require('node:crypto');
 const ELDER_SOURCES = require('./elder-sources');
 const ELDER_TYPES = [...ELDER_SOURCES.values()];
+const EBOOK_CHECKOUTS = new Map([
+  ['ej_5joqufxxcelouyz7i3zi', { path: '/achan', ct: 'ebook_achan_jp_checkout' }],
+  ['ee_sfyjaptusaxuuatu566x', { path: '/monk', ct: 'ebook_monk_en_checkout' }],
+]);
+const EBOOK_CODES = [...EBOOK_CHECKOUTS.keys()];
 const COUNTERS_KEY = 'counters';
 const REDIRECT_KEY = 'anicca-store-redirects';
 const REDIRECT_CODES = new Set([...require('./anicca-redirect-codes.json'), 'other']);
@@ -160,6 +165,13 @@ function normalizeHit(input) {
     const source = ELDER_SOURCES.get(input.path);
     if (source && source === input.type) hit.elderSource = source;
   }
+  if (kind === 'event' && input.event === 'checkout_click' &&
+      input.utm_source === 'social' && input.utm_medium === 'owned_redirect') {
+    const book = EBOOK_CHECKOUTS.get(input.utm_campaign);
+    if (book && input.ct === book.ct && (input.path === book.path || input.path === book.path + '/')) {
+      hit.ebookCode = input.utm_campaign;
+    }
+  }
   return hit;
 }
 
@@ -257,6 +269,7 @@ function applyHit(state, hit, now = new Date(), receivedAt = now) {
   next.updated_at = now.toISOString();
   next.home_store_clicks = recentHomeClicks(next.home_store_clicks, now);
   next.elder_store_clicks = recentClicks(next.elder_store_clicks, now, ELDER_TYPES);
+  next.ebook_checkout_clicks = recentClicks(next.ebook_checkout_clicks, now, EBOOK_CODES);
   if (!next.paths) next.paths = {};
   if (!next.events) next.events = {};
   if (!next.events_by_campaign) next.events_by_campaign = {};
@@ -273,6 +286,10 @@ function applyHit(state, hit, now = new Date(), receivedAt = now) {
     bumpBoundedMap(entry.ct, hit.ct, MAX_ATTR_VALUES);
   } else {
     bumpEvent(next, hit.event);
+    if (hit.ebookCode) {
+      const day = receivedAt.toISOString().slice(0, 10);
+      bumpMap(next.ebook_checkout_clicks[day] ??= {}, hit.ebookCode);
+    }
     if (hit.homeLang || hit.elderSource) {
       const day = receivedAt.toISOString().slice(0, 10);
       const days = hit.homeLang ? next.home_store_clicks : next.elder_store_clicks;
@@ -315,6 +332,7 @@ function publicStats(state) {
     events_by_campaign: src.events_by_campaign || {},
     home_store_clicks: recentHomeClicks(src.home_store_clicks, new Date()),
     elder_store_clicks: recentClicks(src.elder_store_clicks, new Date(), ELDER_TYPES),
+    ebook_checkout_clicks: recentClicks(src.ebook_checkout_clicks, new Date(), EBOOK_CODES),
     updated_at: src.updated_at || null,
     note: 'Aggregate counts only. No cookies, IPs, or personal data stored.',
   };
