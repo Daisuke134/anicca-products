@@ -1,7 +1,7 @@
 // POST|GET /.netlify/functions/hit — cookieless pageview / named-event counter.
 // Body or query: { t: 'pageview'|'event', path, event?, type?, utm_source?, utm_medium?, utm_campaign?, ref?, ct? }
 const { connectLambda, getStore } = require('@netlify/blobs');
-const { recordHit } = require('./_lib/site-hit-store');
+const { openCounterStore, recordHit } = require('./_lib/site-hit-store');
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -39,7 +39,7 @@ function openStore(event, getStoreImpl, connectImpl) {
   } catch {
     // ignore — getStore will throw a clearer error if context is still missing
   }
-  return getStoreImpl('site-stats');
+  return openCounterStore(getStoreImpl);
 }
 
 async function hitHandler(event, dependencies = {}) {
@@ -52,9 +52,10 @@ async function hitHandler(event, dependencies = {}) {
 
   const getStoreImpl = dependencies.getStore || getStore;
   const connectImpl = dependencies.connectLambda || connectLambda;
-  let store;
+  let result;
   try {
-    store = openStore(event, getStoreImpl, connectImpl);
+    const store = openStore(event, getStoreImpl, connectImpl);
+    result = await recordHit(store, parseInput(event));
   } catch {
     return {
       statusCode: 503,
@@ -63,7 +64,6 @@ async function hitHandler(event, dependencies = {}) {
     };
   }
 
-  const result = await recordHit(store, parseInput(event));
   if (!result.ok) {
     return {
       statusCode: 400,
