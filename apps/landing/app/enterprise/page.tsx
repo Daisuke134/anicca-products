@@ -128,6 +128,14 @@ export default function EnterprisePage() {
               <a href="/contract" className="underline underline-offset-4">
                 See contract packages and send a request / 受託パッケージと依頼フォーム
               </a>
+              {" · "}
+              <a
+                href="https://buy.stripe.com/eVqaEXf8y3h4fdC9sq28811"
+                rel="noopener"
+                className="underline underline-offset-4"
+              >
+                Pay for the ¥30,000 entry package on Stripe / 入口パッケージをStripeで支払う
+              </a>
             </p>
           </Reveal>
           <div className="mt-10 border-t border-[hsl(var(--border))]" />
