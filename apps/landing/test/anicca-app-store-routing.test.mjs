@@ -65,3 +65,16 @@ test('language-prefixed affirmation links redirect to the canonical pages', () =
     /canonical: 'https:\/\/aniccaai\.com\/affirmation-app\/ja'/,
   );
 });
+
+test('fashion has its own Anicca campaign and keeps all three product checkouts', () => {
+  const page = read('app/fashion/page.tsx');
+  const links = [...page.matchAll(/href="(https:\/\/apps\.apple\.com\/[^"]+)"/g)];
+  assert.equal(links.length, 1);
+  const target = new URL(links[0][1]);
+  assert.equal(target.pathname, '/app/id6755129214');
+  assert.deepEqual(Object.fromEntries(target.searchParams), {
+    pt: '93486075', ct: 'fashion_elder_en', mt: '8',
+  });
+  assert.equal([...page.matchAll(/buy_url: 'https:\/\/buy\.stripe\.com\//g)].length, 3);
+  assert.match(page, /href=\{it\.buy_url\}/);
+});
