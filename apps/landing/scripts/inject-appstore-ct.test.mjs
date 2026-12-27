@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import {
   addCampaignToHref,
   addFallbackCampaign,
+  HOMEPAGE_CAMPAIGNS,
   injectHtml,
   injectRuntime,
   injectTreeVerified,
@@ -72,6 +73,22 @@ test("EN homepage pages get home_en, JA gets home_ja", () => {
     const html = addFallbackCampaign(PAGE_EN, ct);
     assert.match(html, new RegExp(`ct=${ct}`), `${file} must carry ${ct}`);
     assert.match(html, /pt=93486075/);
+  }
+});
+
+const banner = '<meta name="apple-itunes-app" content="app-id=6755129214">';
+
+test("only Anicca homes and registered elder pages advertise the app in Safari", () => {
+  const page = PAGE_EN.replace("<html>", "<html><head></head>");
+  for (const file of ["index.html", "en.html", "ja.html"]) {
+    const options = { fallbackCt: HOMEPAGE_CAMPAIGNS.get(file) };
+    const html = injectHtml(page, options);
+    assert.ok(html.includes(`<head>${banner}</head>`), file);
+    assert.equal(injectHtml(html, options), html);
+    assert.doesNotMatch(injectHtml(page.replace("6755129214", "6759667221"), options), /apple-itunes-app/);
+  }
+  for (const route of ["/blog/old/", "/clients/", "/affirmation-app/elder/unknown/"]) {
+    assert.doesNotMatch(injectHtml(page, { route }), /apple-itunes-app/);
   }
 });
 
@@ -221,6 +238,8 @@ test("each published elder page keeps its source and shares one Apple campaign",
     assert.equal(injectTreeVerified(root).injected, sources.size);
     for (const [route, { filename, src }] of sources) {
       const html = readFileSync(filename, "utf8");
+      assert.ok(html.split("</head>")[0].includes(banner), route);
+      assert.equal(html.match(/apple-itunes-app/g)?.length, 1, route);
       const href = html.match(/class="cta" href="([^"]+)"/)[1];
       assert.deepEqual(Object.fromEntries(new URL(href).searchParams), {
         src, pt: PROVIDER_TOKEN, mt: MOUNT_PARAM, ct: "elder_web",
