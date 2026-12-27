@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Anicca · Enterprise Digital Twin — 反応シミュレーション</title>
+<meta name="description" content="企業のペルソナセットで施策への反応をシミュレーションし、何もしない場合と比較します。実在個人の意見ではありません。" />
+<style>
+  :root{
+    --bg:#0b1020; --panel:#131a2e; --panel2:#1a2340; --ink:#e8ecf6; --muted:#93a0bf;
+    --accent:#5b8cff; --accent2:#7ef0c6; --warn:#ffb454; --bad:#ff6b81; --good:#54d29a;
+    --line:#26304d; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:linear-gradient(180deg,#0b1020,#0b1020 60%,#0d1528);color:var(--ink);
+    font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.55}
+  a{color:var(--accent)}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
+  header h1{font-size:clamp(22px,3.4vw,34px);margin:0 0 6px;letter-spacing:.2px}
+  header .sub{color:var(--muted);margin:0 0 4px}
+  .badge{display:inline-block;font-size:12px;color:#081224;background:var(--accent2);font-weight:700;
+    padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+  .disc{font-size:12.5px;color:var(--warn);background:#2a2010;border:1px solid #4a3a15;border-radius:10px;padding:10px 12px;margin-top:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .card h2{font-size:15px;margin:0 0 10px;color:var(--ink)}
+  .card h2 .hint{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px}
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
+  select,textarea,input{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);
+    border-radius:9px;padding:9px 10px;font:inherit;font-size:14px}
+  textarea{min-height:64px;resize:vertical}
+  .cand{border:1px dashed var(--line);border-radius:10px;padding:10px;margin-bottom:10px;background:#101830}
+  .cand .row{display:flex;gap:8px;align-items:center}
+  .cand input.name{flex:0 0 34%}
+  .cand .del{margin-left:auto;background:#2a1620;border:1px solid #52222f;color:var(--bad);border-radius:8px;
+    width:30px;height:30px;cursor:pointer;font-size:16px;line-height:1}
+  .cand textarea{margin-top:8px;min-height:70px}
+  .btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;
+    font-size:15px;cursor:pointer;margin-top:6px}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:600}
+  .btn:disabled{opacity:.5;cursor:progress}
+  .personas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+  #out{margin-top:22px}
+  .reco{background:linear-gradient(135deg,#132b22,#13203a);border:1px solid #245c46;border-radius:var(--radius);padding:18px;margin-bottom:18px}
+  .reco .win{font-size:12px;color:var(--accent2);font-weight:700;letter-spacing:.4px}
+  .reco h3{margin:6px 0;font-size:20px}
+  .reco .kpi{display:flex;gap:22px;flex-wrap:wrap;margin:10px 0}
+  .reco .kpi div{font-size:13px;color:var(--muted)}
+  .reco .kpi b{display:block;font-size:22px;color:var(--ink)}
+  .reco .uplift{color:var(--good);font-weight:700}
+  .rationale{font-size:14px;color:#cdd6ea;background:#0f1a14;border-left:3px solid var(--accent2);padding:9px 12px;border-radius:6px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12.5px}
+  .rank1{color:var(--accent2);font-weight:700}
+  .bar{height:8px;border-radius:5px;background:#1f2946;overflow:hidden;min-width:80px}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .perpersona{margin-top:18px}
+  .pp{display:grid;grid-template-columns:1.4fr 1fr auto;gap:10px;align-items:center;font-size:13.5px;padding:7px 0;border-bottom:1px solid #1c2540}
+  .v-pos{color:var(--good)} .v-neu{color:var(--warn)} .v-neg{color:var(--bad)}
+  .why{color:var(--muted);font-size:12.5px}
+  .feat{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .feat span{font-size:11.5px;background:#12203a;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:#b9c6e6}
+  footer{margin-top:40px;color:#5c6684;font-size:12px;text-align:center}
+  .err{color:var(--bad);font-size:13.5px;margin-top:10px}
+  .spinner{display:inline-block;width:14px;height:14px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:8px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Enterprise Digital Twin <span class="badge">仮説検証用デモ</span></h1>
+    <p class="sub">各ペルソナの反応をシミュレーションします。何もしない場合を上回り、単独で首位になった案だけを検証候補として推奨します。</p>
+    <div class="disc">⚠ <span id="disc-ja"></span></div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. ペルソナセット <span class="hint">誰に届けるか</span></h2>
+      <label for="pset">プリセットから選ぶ</label>
+      <select id="pset"></select>
+      <div class="personas" id="personaChips"></div>
+      <label for="psetJson" style="margin-top:16px">または架空のペルソナを貼り付け（JSON・任意）</label>
+      <p class="hint">個人情報は入力しないでください。公開デモはブラウザ内で計算します。</p>
+      <textarea id="psetJson" placeholder='{"personas":[{"id":"p1","label":"30代女性・共働き","segment_share":0.5,"state":{"fatigue":70,"mood":45,"trust":55},"weights":{"clarity":0.25,"value":0.2,"ease":0.2,"emotional_fit":0.15,"trust":0.1,"novelty":0.05,"urgency":0.05},"threshold":58}]}'></textarea>
+    </div>
+
+    <div class="card">
+      <h2>2. 施策案 <span class="hint">2〜4個を比較</span></h2>
+      <p class="hint">例文の導入社数・実績・認証などは、すべて架空の設定です。</p>
+      <div id="cands"></div>
+      <button class="btn ghost" id="addCand" type="button">＋ 施策案を追加</button>
+      <div style="margin-top:14px">
+        <button class="btn" id="run" type="button">反応をシミュレーション</button>
+      </div>
+      <div class="err" id="err"></div>
+    </div>
+  </div>
+
+  <div id="out"></div>
+
+  <footer>
+    Anicca · 7つの特徴を使う簡易モデルです。結果は仮説であり、実在の個人の反応・意見ではありません。
+  </footer>
+</div>
+
+<script>
+// Enterprise Digital Twin — pure, dependency-free simulation engine.
+//
+// WHAT IT IS. A company picks (or uploads) a persona set — a heterogeneous
+// population with attributes, state and trait weights — and gives 1..N
+// candidate interventions (a subject line, a push, a message, a CTA). The engine
+// simulates each persona's reaction on a transparent behavioural model, then
+// ranks the candidates by segment-weighted expected positive share and returns
+// the recommended intervention with a reason.
+//
+// HONESTY. This default model is a LABELLED HEURISTIC (`backend: "heuristic"`):
+// transparent, deterministic, good for relative ranking and hypothesis
+// generation. It is NOT calibrated to any company's real customers. It becomes
+// decision-grade only when the caller supplies outcomes (`calibrate()`) or runs
+// the optional Manager LLM rail (labelled `hypothesis: true`). Nothing here is
+// presented as measured customer data.
+//
+// DESIGN NOTE. The 7 response FEATURES are all "higher is better" perceptions of
+// a stimulus (clarity, value, trust, ease, novelty, emotional_fit, urgency).
+// Weights sum to 1 per persona so a reaction is on the same 0..100 scale for
+// every persona. State (fatigue, mood, trust) modulates how much each feature
+// matters, so the same intervention lands differently on a tired vs fresh twin.
+
+const FEATURES = [
+  "clarity",
+  "value",
+  "trust",
+  "ease",
+  "novelty",
+  "emotional_fit",
+  "urgency",
+];
+
+const FEATURE_LABEL_JA = {
+  clarity: "分かりやすさ",
+  value: "価値・ベネフィット",
+  trust: "信頼・裏付け",
+  ease: "手軽さ",
+  novelty: "新しさ",
+  emotional_fit: "気持ちへの寄り添い",
+  urgency: "今やる理由",
+};
+
+const DISCLAIMER_JA =
+  "これはシミュレーションであり、実在の個人の反応・意見ではありません。既定モデルは透明なヒューリスティックで、貴社の実データで校正されるまでは意思決定の参考（意思決定グレードではない）です。";
+const DISCLAIMER_EN =
+  "This is a simulation, not the reaction or opinion of real individuals. The default model is a transparent heuristic; until calibrated to your real outcome data it is directional, not decision-grade.";
+
+const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+const round1 = (x) => Math.round(x * 10) / 10;
+
+// ---- Persona presets -------------------------------------------------------
+// Each persona: segment_share (populations sum ~1), attributes, state 0..100,
+// weights over FEATURES (sum 1), threshold (reaction >= threshold => "positive").
+const PRESETS = {
+  saas_jp: {
+    id: "saas_jp",
+    label: "B2B SaaS・日本のビジネスパーソン",
+    market: "JP B2B",
+    personas: [
+      p("saas_jp_busy_manager", "40代・多忙な管理職", 0.28, { role: "manager", locale: "ja", age_band: "40-49" },
+        { fatigue: 75, mood: 45, trust: 60 }, { clarity: 0.22, value: 0.24, trust: 0.16, ease: 0.18, novelty: 0.04, emotional_fit: 0.06, urgency: 0.10 }, 60),
+      p("saas_jp_it_buyer", "30代・情シス購買担当", 0.22, { role: "it_buyer", locale: "ja", age_band: "30-39" },
+        { fatigue: 55, mood: 55, trust: 45 }, { clarity: 0.16, value: 0.20, trust: 0.26, ease: 0.12, novelty: 0.08, emotional_fit: 0.04, urgency: 0.14 }, 62),
+      p("saas_jp_ops_user", "20代・現場オペレーター", 0.30, { role: "operator", locale: "ja", age_band: "20-29" },
+        { fatigue: 65, mood: 50, trust: 55 }, { clarity: 0.22, value: 0.14, trust: 0.12, ease: 0.26, novelty: 0.10, emotional_fit: 0.06, urgency: 0.10 }, 55),
+      p("saas_jp_skeptic", "50代・懐疑的な決裁者", 0.20, { role: "exec", locale: "ja", age_band: "50-59" },
+        { fatigue: 45, mood: 55, trust: 30 }, { clarity: 0.14, value: 0.22, trust: 0.32, ease: 0.08, novelty: 0.04, emotional_fit: 0.04, urgency: 0.16 }, 66),
+    ],
+  },
+  genz_tiktok: {
+    id: "genz_tiktok",
+    label: "Gen-Z・TikTok/ショート動画の視聴者",
+    market: "Consumer social",
+    personas: [
+      p("genz_f_student", "10代後半・女子学生", 0.30, { role: "student", locale: "ja", age_band: "16-19" },
+        { fatigue: 60, mood: 55, trust: 50 }, { clarity: 0.14, value: 0.10, trust: 0.08, ease: 0.22, novelty: 0.30, emotional_fit: 0.12, urgency: 0.04 }, 55),
+      p("genz_m_student", "10代後半・男子学生", 0.26, { role: "student", locale: "ja", age_band: "16-19" },
+        { fatigue: 50, mood: 60, trust: 50 }, { clarity: 0.12, value: 0.10, trust: 0.06, ease: 0.20, novelty: 0.34, emotional_fit: 0.06, urgency: 0.12 }, 57),
+      p("genz_f_worker", "20代前半・社会人", 0.24, { role: "worker", locale: "ja", age_band: "20-24" },
+        { fatigue: 70, mood: 45, trust: 52 }, { clarity: 0.16, value: 0.14, trust: 0.10, ease: 0.24, novelty: 0.20, emotional_fit: 0.10, urgency: 0.06 }, 56),
+      p("genz_lurker", "20代前半・ROM専", 0.20, { role: "lurker", locale: "ja", age_band: "20-24" },
+        { fatigue: 55, mood: 50, trust: 55 }, { clarity: 0.18, value: 0.08, trust: 0.10, ease: 0.16, novelty: 0.24, emotional_fit: 0.18, urgency: 0.06 }, 52),
+    ],
+  },
+  app_store_en: {
+    id: "app_store_en",
+    label: "App Store・英語圏のアプリ閲覧者",
+    market: "Consumer app (EN)",
+    personas: [
+      p("app_selfcare", "30s・self-care seeker", 0.32, { role: "consumer", locale: "en", age_band: "30-39" },
+        { fatigue: 65, mood: 45, trust: 55 }, { clarity: 0.14, value: 0.18, trust: 0.14, ease: 0.20, novelty: 0.08, emotional_fit: 0.18, urgency: 0.08 }, 57),
+      p("app_productivity", "20s-30s・productivity nerd", 0.28, { role: "prosumer", locale: "en", age_band: "25-34" },
+        { fatigue: 55, mood: 55, trust: 50 }, { clarity: 0.18, value: 0.24, trust: 0.10, ease: 0.16, novelty: 0.14, emotional_fit: 0.04, urgency: 0.14 }, 59),
+      p("app_price_sensitive", "all・price-sensitive", 0.24, { role: "consumer", locale: "en", age_band: "all" },
+        { fatigue: 50, mood: 50, trust: 45 }, { clarity: 0.16, value: 0.22, trust: 0.10, ease: 0.24, novelty: 0.06, emotional_fit: 0.06, urgency: 0.16 }, 60),
+      p("app_skeptic", "all・privacy/QA skeptic", 0.16, { role: "skeptic", locale: "en", age_band: "all" },
+        { fatigue: 40, mood: 55, trust: 28 }, { clarity: 0.12, value: 0.16, trust: 0.36, ease: 0.12, novelty: 0.06, emotional_fit: 0.04, urgency: 0.14 }, 65),
+    ],
+  },
+  enterprise_it: {
+    id: "enterprise_it",
+    label: "Enterprise IT・調達委員会",
+    market: "Enterprise",
+    personas: [
+      p("ent_ciso", "CISO・セキュリティ", 0.22, { role: "ciso", locale: "en", age_band: "45-54" },
+        { fatigue: 50, mood: 55, trust: 40 }, { clarity: 0.14, value: 0.16, trust: 0.36, ease: 0.06, novelty: 0.04, emotional_fit: 0.04, urgency: 0.20 }, 68),
+      p("ent_dev", "Staff engineer", 0.34, { role: "engineer", locale: "en", age_band: "28-40" },
+        { fatigue: 65, mood: 55, trust: 55 }, { clarity: 0.22, value: 0.18, trust: 0.16, ease: 0.22, novelty: 0.12, emotional_fit: 0.02, urgency: 0.08 }, 56),
+      p("ent_procurement", "Procurement", 0.24, { role: "procurement", locale: "en", age_band: "35-50" },
+        { fatigue: 45, mood: 55, trust: 45 }, { clarity: 0.20, value: 0.24, trust: 0.24, ease: 0.10, novelty: 0.02, emotional_fit: 0.02, urgency: 0.18 }, 62),
+      p("ent_power_user", "Power user / champion", 0.20, { role: "champion", locale: "en", age_band: "30-45" },
+        { fatigue: 55, mood: 60, trust: 60 }, { clarity: 0.18, value: 0.26, trust: 0.10, ease: 0.20, novelty: 0.14, emotional_fit: 0.04, urgency: 0.08 }, 54),
+    ],
+  },
+};
+
+function p(id, label, share, attributes, state, weights, threshold) {
+  return { id, label, segment_share: share, attributes, state, weights, threshold };
+}
+
+// ---- Feature derivation from plain text (heuristic, documented) -----------
+// A caller may pass explicit `features` and bypass this. Otherwise we score the
+// text on the 7 perceptions with simple, inspectable rules.
+const NUM_RE = /\d/;
+const JA_RE = /[\u3040-\u30ff\u4e00-\u9fff]/;
+
+function deriveFeatures(text, kind) {
+  const t = String(text || "");
+  const tl = t.toLowerCase();
+  const ja = JA_RE.test(t);
+  const firstLine = t.trim().split("\n")[0] || "";
+  const words = t.trim().split(/\s+/).filter(Boolean).length;
+  const len = t.length;
+  const hasNum = NUM_RE.test(t);
+  const hasHype = /(!!+|絶対|必ず|無料で永久|instant|guaranteed|100%|奇跡|miracle)/.test(tl);
+  // Proof must be a real evidence signal, never a bare number — and hype voids it,
+  // so "100% guaranteed miracle" cannot cash in the trust/value credit of proof.
+  const hasProof = !hasHype && /(実績|結果|評価|レビュー|お客様の声|導入企業|case study|research|study|verified|proven|rating|reviews?|\d[\d,]*\s*(users|customers|people|社|人))/i.test(t);
+  const shouty = /!!+|？？|！！/.test(t) || (firstLine.length > 8 && firstLine === firstLine.toUpperCase() && /[A-Z]{6,}/.test(firstLine));
+  const hasEase = /(1分|ワンタップ|3ステップ|シンプル|かんたん|簡単|すぐ|one tap|one click|quick|simple|in \d+\s*(min|sec|step)|2 ?分|5 ?分)/.test(tl);
+  const hasEmpathy = /(あなた|一緒|大丈夫|寄り添|わかる|わかります|we|you|together|calm|gently|no pressure|understand)/.test(tl);
+  const hasUrgency = /(今日|今すぐ|限定|締切|最後|today|now|limited|deadline|last chance|this week)/.test(tl);
+  const hasQuestion = t.trim().endsWith("?") || t.includes("？");
+
+  // clarity: short first line + not too long + concrete; shoutiness hurts
+  let clarity = 50 + (firstLine.length <= 60 ? 14 : firstLine.length <= 100 ? 6 : -8)
+    + (hasNum ? 8 : 0) + (words <= 80 ? 6 : -6) + (hasQuestion ? 4 : 0) - (shouty ? 16 : 0);
+  clarity = clamp(clarity, 0, 100);
+
+  const value = clamp(
+    48 + (hasNum ? 10 : 0) + (hasProof ? 14 : 0) + (/(の削減|時短|節約|save|faster|grow|increase|reduce|効率|収益|revenue)/.test(tl) ? 12 : 0)
+      - (len > 400 ? 6 : 0) - (hasHype ? 10 : 0),
+    0, 100
+  );
+
+  const trust = clamp(50 + (hasProof ? 22 : 0) - (hasHype ? 22 : 0) - (shouty ? 8 : 0) + (/(privacy-first|security|SOC2|GDPR|暗号化|安全)/i.test(t) ? 10 : 0), 0, 100);
+
+  const ease = clamp(52 + (hasEase ? 20 : 0) + (kind === "push" ? 4 : 0) - (len > 300 ? 14 : 0) - (words > 120 ? 8 : 0), 0, 100);
+
+  const novelty = clamp(55 + (/(新|初|唯一|only|first|never-before|new)/.test(tl) ? 14 : 0) - (/(定番|いつも|classic|same)/.test(tl) ? 8 : 0), 0, 100);
+
+  const emotional_fit = clamp(48 + (hasEmpathy ? 20 : 0) + (hasHype ? -8 : 0), 0, 100);
+
+  const urgency = clamp(46 + (hasUrgency ? 22 : 0) + (hasNum ? 4 : 0), 0, 100);
+
+  return { clarity, value, trust, ease, novelty, emotional_fit, urgency, lang: ja ? "ja" : "en" };
+}
+
+// ---- Core simulation -------------------------------------------------------
+function simulatePersona(persona, features) {
+  const w = persona.weights;
+  const st = persona.state;
+  // base weighted perception (weights sum to 1 -> 0..100)
+  let reaction = 0;
+  for (const f of FEATURES) reaction += (w[f] || 0) * features[f];
+
+  // state modulation: what matters shifts when the persona is tired / low / low-trust
+  const fatigue = st.fatigue ?? 50;
+  const mood = st.mood ?? 50;
+  const trustState = st.trust ?? 50;
+
+  if (fatigue > 60) reaction -= (fatigue - 60) * 0.12 * (1 - features.ease / 100);
+  if (mood < 45) reaction -= (45 - mood) * 0.14 * (1 - features.emotional_fit / 100);
+  if (trustState < 50) reaction -= (50 - trustState) * 0.18 * (1 - features.trust / 100);
+  if (mood > 60 && features.novelty > 60) reaction += 2; // fresh + happy can surprise up
+
+  reaction = clamp(reaction, 0, 100);
+  const threshold = persona.threshold ?? 58;
+  // smooth positive probability with a logistic around the threshold
+  const pPositive = 1 / (1 + Math.exp(-(reaction - threshold) / 8));
+  const verdict = reaction >= threshold + 8 ? "positive" : reaction >= threshold - 8 ? "neutral" : "negative";
+
+  return {
+    id: persona.id,
+    label: persona.label,
+    attributes: persona.attributes,
+    state: st,
+    reaction: round1(reaction),
+    p_positive: Math.round(pPositive * 100) / 100,
+    verdict,
+    why: whyLine(persona, features, reaction, verdict),
+  };
+}
+
+function whyLine(persona, features, reaction, verdict) {
+  const ranked = FEATURES.slice().sort((a, b) => (persona.weights[b] || 0) * features[b] - (persona.weights[a] || 0) * features[a]);
+  const strong = ranked[0];
+  const weak = ranked[ranked.length - 1];
+  const dir = verdict === "positive" ? "刺さる" : verdict === "neutral" ? "微妙" : "刺さらない";
+  return `${FEATURE_LABEL_JA[strong]}で${dir}（${FEATURE_LABEL_JA[weak]}が弱点）。`;
+}
+
+function simulateCandidate(personaSet, candidate, opts = {}) {
+  const features = candidate.features === undefined ? deriveFeatures(candidate.text, candidate.kind) : candidate.features;
+  if (!FEATURES.every((f) => Number.isFinite(features?.[f]) && features[f] >= 0 && features[f] <= 100)) {
+    throw new Error("all seven feature scores must be finite numbers in [0, 100]");
+  }
+  const perPersona = personaSet.personas.map((per) => simulatePersona(per, features));
+  const share = personaSet.personas.map((per) => per.segment_share ?? 1 / personaSet.personas.length);
+  const totalShare = share.reduce((a, b) => a + b, 0) || 1;
+
+  const meanReaction = round1(perPersona.reduce((a, r, i) => a + r.reaction * share[i], 0) / totalShare);
+  const positiveShare = Math.round(
+    (perPersona.reduce((a, r, i) => a + r.p_positive * share[i], 0) / totalShare) * 100
+  ) / 100;
+  if (!Number.isFinite(positiveShare) || !Number.isFinite(meanReaction)) {
+    throw new Error("simulated scores must be finite");
+  }
+  const nPositive = perPersona.filter((r) => r.verdict === "positive").length;
+  const nNegative = perPersona.filter((r) => r.verdict === "negative").length;
+  const best = perPersona.reduce((a, b) => (b.reaction > a.reaction ? b : a));
+  const worst = perPersona.reduce((a, b) => (b.reaction < a.reaction ? b : a));
+
+  return {
+    id: candidate.id,
+    label: candidate.label || candidate.id,
+    kind: candidate.kind || "message",
+    text: candidate.text || "",
+    features: Object.fromEntries(FEATURES.map((f) => [f, Math.round(features[f])])),
+    backend: candidate.features ? "explicit" : "heuristic",
+    hypothesis: !!opts.hypothesis,
+    per_persona: perPersona,
+    panel: {
+      mean_reaction: meanReaction,
+      positive_share: positiveShare,
+      n_positive: nPositive,
+      n_negative: nNegative,
+      n_personas: perPersona.length,
+      best_persona: { id: best.id, label: best.label, reaction: best.reaction },
+      worst_persona: { id: worst.id, label: worst.label, reaction: worst.reaction },
+    },
+  };
+}
+
+// ---- Rank + recommend -----------------------------------------------------
+function rankInterventions(personaSet, candidates, opts = {}) {
+  const baseline =
+    opts.baseline ||
+    { id: "none", label: "何もしない（現状維持）", kind: "none", features: { clarity: 20, value: 20, trust: 50, ease: 100, novelty: 20, emotional_fit: 20, urgency: 10 } };
+  const baseSim = simulateCandidate(personaSet, baseline, opts);
+  const scored = candidates.map((c) => simulateCandidate(personaSet, c, opts));
+  scored.sort((a, b) => b.panel.positive_share - a.panel.positive_share);
+  const best = scored[0];
+  const abstention = !best || best.panel.positive_share <= baseSim.panel.positive_share
+    ? "no_uplift"
+    : scored[1]?.panel.positive_share === best.panel.positive_share ? "tie" : null;
+
+  return {
+    persona_set: { id: personaSet.id, label: personaSet.label, n_personas: personaSet.personas.length },
+    baseline: { id: baseSim.id, positive_share: baseSim.panel.positive_share, mean_reaction: baseSim.panel.mean_reaction },
+    ranked: scored.map((s, i) => ({
+      rank: i + 1,
+      id: s.id,
+      label: s.label,
+      positive_share: s.panel.positive_share,
+      mean_reaction: s.panel.mean_reaction,
+      uplift_vs_baseline_pts: Math.round((s.panel.positive_share - baseSim.panel.positive_share) * 1000) / 10,
+    })),
+    recommendation: abstention ? null : recommend(personaSet, best, baseSim),
+    abstention_reason: abstention,
+    best_candidate: best || null,
+    disclaimer_ja: DISCLAIMER_JA,
+    disclaimer_en: DISCLAIMER_EN,
+  };
+}
+
+function recommend(personaSet, best, baseline) {
+  const f = best.features;
+  const top = FEATURES.slice().sort((a, b) => f[b] - f[a]);
+  const weakPersona = best.panel.worst_persona;
+  const strongPersona = best.panel.best_persona;
+  return {
+    intervention_id: best.id,
+    label: best.label,
+    expected_positive_share: best.panel.positive_share,
+    uplift_vs_baseline_pts: Math.round((best.panel.positive_share - baseline.panel.positive_share) * 1000) / 10,
+    mean_reaction: best.panel.mean_reaction,
+    strongest_persona: strongPersona,
+    weakest_persona: weakPersona,
+    drivers: top.slice(0, 2).map((k) => ({ feature: k, label: FEATURE_LABEL_JA[k], score: f[k] })),
+    fix_first: top[top.length - 1],
+    rationale_ja:
+      `「${best.label}」が最も広く刺さる（期待ポジティブ率 ${Math.round(best.panel.positive_share * 100)}%）。` +
+      `強みは${FEATURE_LABEL_JA[top[0]]}と${FEATURE_LABEL_JA[top[1]]}。` +
+      `最も弱いのは${weakPersona.label}（反応 ${weakPersona.reaction}）。` +
+      `次に改善するなら${FEATURE_LABEL_JA[top[top.length - 1]]}を上げると下位セグメントが動く。`,
+  };
+}
+
+// ---- Optional calibration hook -------------------------------------------
+// Given observed outcomes [{intervention_id, positive_share_actual}], report a
+// single additive offset so future absolute numbers can be corrected. Fit only
+// on data the caller owns; never invent outcomes.
+function calibrate(simulated, actual) {
+  const pairs = simulated
+    .map((s) => ({ sim: s.positive_share, act: actual[s.id] }))
+    .filter((x) => typeof x.act === "number");
+  if (!pairs.length) return { n: 0, offset: null, note: "no paired outcomes" };
+  const offset = pairs.reduce((a, x) => a + (x.act - x.sim), 0) / pairs.length;
+  return {
+    n: pairs.length,
+    offset: Math.round(offset * 1000) / 1000,
+    note: pairs.length < 20 ? "small sample; treat offset as a rough shift, not calibrated" : "offset fit on paired outcomes",
+  };
+}
+
+// ---- Persona-set validation (for uploaded sets) ---------------------------
+function normalizePersonaSet(raw) {
+  if (!raw || typeof raw !== "object") throw new Error("persona set must be an object");
+  const personas = Array.isArray(raw.personas) ? raw.personas : null;
+  if (!personas || personas.length < 1) throw new Error("persona set needs >=1 persona");
+  if (personas.length > 50) throw new Error("max 50 personas");
+  const out = personas.map((per, i) => {
+    if (!per || typeof per !== "object") throw new Error(`persona ${i} invalid`);
+    const weights = {};
+    let wsum = 0;
+    for (const f of FEATURES) {
+      const v = Number(per.weights?.[f] ?? 0);
+      if (!Number.isFinite(v) || v < 0) throw new Error(`persona ${i} weight ${f} invalid`);
+      weights[f] = v;
+      wsum += v;
+    }
+    if (wsum <= 0) throw new Error(`persona ${i} has no positive weights`);
+    for (const f of FEATURES) weights[f] = weights[f] / wsum;
+    return {
+      id: String(per.id || `p${i}`),
+      label: String(per.label || per.id || `persona ${i}`),
+      segment_share: clamp(Number(per.segment_share ?? 1 / personas.length), 0, 1),
+      attributes: per.attributes && typeof per.attributes === "object" ? per.attributes : {},
+      state: {
+        fatigue: clamp(Number(per.state?.fatigue ?? 50), 0, 100),
+        mood: clamp(Number(per.state?.mood ?? 50), 0, 100),
+        trust: clamp(Number(per.state?.trust ?? 50), 0, 100),
+      },
+      weights,
+      threshold: clamp(Number(per.threshold ?? 58), 0, 100),
+    };
+  });
+  return { id: String(raw.id || "custom"), label: String(raw.label || "カスタム・ペルソナセット"), personas: out };
+}
+
+function getPersonaSet(id) {
+  const preset = PRESETS[id];
+  if (!preset) throw new Error(`unknown persona set ${id}`);
+  return normalizePersonaSet(preset);
+}
+
+const TwinEngine = {
+  FEATURES,
+  FEATURE_LABEL_JA,
+  PRESETS,
+  DISCLAIMER_JA,
+  DISCLAIMER_EN,
+  deriveFeatures,
+  simulatePersona,
+  simulateCandidate,
+  rankInterventions,
+  calibrate,
+  normalizePersonaSet,
+  getPersonaSet,
+};
+
+
+
+window.TwinEngine = {
+  FEATURES, FEATURE_LABEL_JA, PRESETS, DISCLAIMER_JA, DISCLAIMER_EN,
+  deriveFeatures, simulatePersona, simulateCandidate, rankInterventions,
+  calibrate, normalizePersonaSet, getPersonaSet,
+};
+</script>
+<script>
+(function(){
+  const E = window.TwinEngine;
+  const $ = (s)=>document.querySelector(s);
+  document.getElementById("disc-ja").textContent = E.DISCLAIMER_JA;
+
+  const psetSel = $("#pset");
+  Object.values(E.PRESETS).forEach(p=>{
+    const o=document.createElement("option"); o.value=p.id; o.textContent=`${p.label}（${p.personas.length}人）`;
+    psetSel.appendChild(o);
+  });
+
+  const SAMPLES = {
+    saas_jp: [
+      {label:"案A: 数字で価値", text:"経理の月次締めを3日→1日に短縮。導入企業200社、平均時短40時間。今すぐ無料トライアル。"},
+      {label:"案B: 曖昧", text:"業務効率を最大化する次世代ソリューションで生産性を革新します。"},
+      {label:"案C: 寄り添い+手軽", text:"請求書の締め作業、1分で設定。あなたのチームの夜を少し楽にする自動化。今週限定で無料。"}
+    ],
+    genz_tiktok: [
+      {label:"案A: 新しさ", text:"新しい朝ルーティン、30秒で完成。今すぐ試して、あなたの1日を変えてみて。"},
+      {label:"案B: 説明過多", text:"本アプリケーションは科学的根拠に基づく習慣形成支援システムであり多角的機能を提供します。"}
+    ],
+    app_store_en: [
+      {label:"案A: gentle", text:"Calm your 2am mind in 3 steps. 10,000 people sleep better — gently, no pressure, one tap."},
+      {label:"案B: hype", text:"AMAZING APP!!! 100% guaranteed miracle — absolutely must download now!!!"}
+    ],
+    enterprise_it: [
+      {label:"案A: 調達向け", text:"SOC2準拠、データは暗号化。導入企業200社、セキュリティ審査は平均3日。担当者向けに無料PoC。"},
+      {label:"案B: 技術者向け", text:"1コマンドで導入。GitHubで公開、ドキュメント完備、すぐ試せる。今週限定のベータ。"}
+    ]
+  };
+
+  function renderChips(){
+    const id = psetSel.value; const set = E.getPersonaSet(id);
+    $("#personaChips").innerHTML = set.personas.map(p=>`<span class="chip">${p.label} · ${Math.round(p.segment_share*100)}%</span>`).join("");
+  }
+
+  let candSeq = 0;
+  function addCand(label, text){
+    candSeq++;
+    const el = document.createElement("div"); el.className="cand";
+    el.innerHTML = `<div class="row"><input class="name" value="${label?esc(label):'案'+candSeq}"><button class="del" type="button" title="削除">×</button></div>
+      <textarea placeholder="施策の本文（メール/プッシュ/広告コピー/CTA など）">${text?esc(text):''}</textarea>`;
+    el.querySelector(".del").addEventListener("click",()=>{ el.remove();});
+    $("#cands").appendChild(el);
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+  function loadSamples(){
+    $("#cands").innerHTML = "";
+    const s = SAMPLES[psetSel.value] || SAMPLES.saas_jp;
+    s.forEach(c=>addCand(c.label,c.text));
+  }
+
+  psetSel.addEventListener("change", ()=>{ renderChips(); $("#psetJson").value=""; loadSamples(); });
+
+  $("#addCand").addEventListener("click", ()=>addCand());
+
+  function collect(){
+    const cands = [...document.querySelectorAll("#cands .cand")].map(el=>({
+      label: el.querySelector("input.name").value.trim(),
+      text: el.querySelector("textarea").value.trim(),
+    })).filter(c=>c.text.length>0);
+    let persona_set = null;
+    const js = $("#psetJson").value.trim();
+    if(js){ persona_set = JSON.parse(js); }
+    return { persona_set_id: psetSel.value, persona_set, candidates: cands };
+  }
+
+  async function run(){
+    $("#err").textContent=""; $("#out").innerHTML="";
+    let body;
+    try{ body = collect(); }catch(e){ $("#err").textContent = "JSONの形式が正しくありません: "+e.message; return; }
+    if(body.candidates.length===0){ $("#err").textContent="施策案の本文を1つ以上入力してください。"; return; }
+    const btn=$("#run"); btn.disabled=true; const prev=btn.textContent; btn.innerHTML='<span class="spinner"></span>シミュレーション中…';
+
+    let data;
+    try{
+      // Public demos and local files keep candidate text and persona data in the browser.
+      data = null;
+      if(["http:", "https:"].includes(location.protocol) && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)){
+        try{
+          const r = await fetch("/api/simulate",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+          if(r.ok){ data = await r.json(); }
+        }catch(_e){ /* no backend on this host — fall through to inlined engine */ }
+      }
+      if(!data){
+        const ps = body.persona_set ? E.normalizePersonaSet(body.persona_set) : E.getPersonaSet(body.persona_set_id);
+        const cands = body.candidates.map((c,i)=>({id:"cand"+(i+1),label:c.label,text:c.text}));
+        data = E.rankInterventions(ps, cands);
+      }
+    }catch(e){ $("#err").textContent="実行に失敗しました: "+e.message; btn.disabled=false; btn.textContent=prev; return; }
+
+    render(data);
+    btn.disabled=false; btn.textContent=prev;
+  }
+
+  function render(data){
+    const r = data.recommendation;
+    const rows = data.ranked.map(x=>`<tr>
+      ${r ? `<td class="${x.rank===1?'rank1':''}">#${x.rank}</td>` : ""}
+      <td>${esc(x.label)}</td>
+      <td><div class="bar"><i style="width:${Math.round(x.positive_share*100)}%"></i></div></td>
+      <td>${Math.round(x.positive_share*100)}%</td>
+      <td>${x.uplift_vs_baseline_pts>=0?'<span class="uplift">+':'<span>'}${x.uplift_vs_baseline_pts}</span></td>
+    </tr>`).join("");
+
+    const bestSim = data.best_candidate;
+    const pp = bestSim.per_persona.map(p=>`<div class="pp">
+      <div><b>${esc(p.label)}</b><div class="why">${esc(p.why)}</div></div>
+      <div><div class="bar"><i style="width:${p.reaction}%"></i></div></div>
+      <div class="v-${p.verdict==='positive'?'pos':p.verdict==='neutral'?'neu':'neg'}">${p.reaction} · ${p.verdict}</div>
+    </div>`).join("");
+
+    const feats = Object.entries(bestSim.features).map(([k,v])=>`<span>${E.FEATURE_LABEL_JA[k]} ${v}</span>`).join("");
+
+    $("#out").innerHTML = `
+      ${r ? `<div class="reco">
+        <div class="win">推奨介入 · ENTERPRISE DIGITAL TWIN</div>
+        <h3>「${esc(r.label)}」を推奨</h3>
+        <div class="kpi">
+          <div>期待ポジティブ率<b>${Math.round(r.expected_positive_share*100)}%</b></div>
+          <div>ベースライン比<b class="uplift">+${r.uplift_vs_baseline_pts}pt</b></div>
+          <div>平均反応<b>${r.mean_reaction}</b></div>
+          <div>最も刺さるセグメント<b style="font-size:15px">${esc(r.strongest_persona.label)}</b></div>
+          <div>最も弱いセグメント<b style="font-size:15px">${esc(r.weakest_persona.label)}</b></div>
+        </div>
+        <div class="rationale">${esc(r.rationale_ja)}</div>
+        <div class="feat">${feats}</div>
+      </div>` : `<div class="card">
+        <h2>今回は見送り</h2>
+        <p>${data.abstention_reason === "tie" ? "最高のポジティブ率が同率のため、1案に絞れません。" : "何もしない場合のポジティブ率を上回る案がありません。"}</p>
+        <p>何もしない場合の予測値は ${Math.round(data.baseline.positive_share*100)}% です。</p>
+      </div>`}
+      <div class="card">
+        <h2>施策案の比較 <span class="hint">ポジティブ率 = セグメント構成で重み付け</span></h2>
+        <table>
+          <thead><tr>${r ? "<th>順位</th>" : ""}<th>施策</th><th>ポジティブ率</th><th>%</th><th>ベースライン比</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      ${r ? `<div class="card perpersona">
+        <h2>推奨施策へのペルソナ別反応 <span class="hint">${esc(bestSim.label)}</span></h2>
+        ${pp}
+      </div>` : ""}
+      <div class="disc">⚠ ${esc(data.disclaimer_ja)}</div>
+    `;
+    $("#out").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  $("#run").addEventListener("click", run);
+
+  // initial
+  renderChips(); loadSamples();
+})();
+</script>
+</body>
+</html>
