@@ -33,7 +33,7 @@
 
 const HOMEPAGE_MARKDOWN = `# Anicca — a Buddhist company to end suffering
 
-> Anicca is a Buddhist company founded by Daisuke Narita, a solo founder who has lived with OCD and clinging since around 2016 — at least ten years of suffering that became the company (MW_detection 2023, NF_MUSE / Pavlov 2024, Everfocus YC Fall 24 / F25, then Anicca). Our mission is to end clinging and end suffering, under the umbrella of Buddhism. We build Manager, the Foundational Model for Behaviors, measure it with ManagerBench, and deliver it as Anicca — one product on every platform, tested in the real world.
+> Anicca is a Buddhist company founded by Daisuke Narita, a solo founder who has lived with OCD and clinging since around 2016 — at least ten years of suffering that became the company (MW_detection 2023, NF_MUSE / Pavlov 2024, Everfocus, then Anicca). Our mission is to end clinging and end suffering, under the umbrella of Buddhism. We build Manager, the Foundational Model for Behaviors, measure it with ManagerBench, and deliver it as Anicca — one product on every platform, tested in the real world.
 
 Anicca is a Buddhist company, and our mission is to end suffering. We are building Manager, the Foundational Model for Behaviors. Every field gets a foundation model: language has GPT, forecasting has TimesFM. Behavior has Manager.
 
@@ -108,7 +108,7 @@ Manager is a model and product — not an endless R&D project. We benchmark earl
 
 const HOMEPAGE_MARKDOWN_JA = `# Anicca｜苦しみを終わらせる仏教の会社
 
-> アニッチャは仏教の会社です。創業者は成田大祐（Daisuke Narita）。2016年頃からOCDと執着に苦しみ、少なくとも10年の痛みが会社になりました（MW_detection 2023年、NF_MUSE／Pavlov 2024年、Everfocus YC Fall 24／F25、そしてアニッチャ）。ミッションは、仏教の傘の下で執着を終わらせ苦しみを終わらせること。行動の基盤モデルManagerを構築し、評価ManagerBenchで測り、製品Aniccaとして全てのプラットフォームに届け、実世界で実験しています。
+> アニッチャは仏教の会社です。創業者は成田大祐（Daisuke Narita）。2016年頃からOCDと執着に苦しみ、少なくとも10年の痛みが会社になりました（MW_detection 2023年、NF_MUSE／Pavlov 2024年、Everfocus、そしてアニッチャ）。ミッションは、仏教の傘の下で執着を終わらせ苦しみを終わらせること。行動の基盤モデルManagerを構築し、評価ManagerBenchで測り、製品Aniccaとして全てのプラットフォームに届け、実世界で実験しています。
 
 アニッチャは仏教の会社です。私たちのミッションは、苦しみを終わらせること。作っているのは、行動の基盤モデル「Manager」（Foundational Model for Behaviors）です。どの分野にも基盤モデルがあります。言語にはGPT、予測にはTimesFM。行動には、Managerです。
 

@@ -2,6 +2,7 @@
 // both representations (HTML served through the function, and Markdown for
 // `Accept: text/markdown`). Wording source: team/PROOF-NUMBERS.md #14.
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 import handler, { withBackingCard } from '../markdown-home.mjs';
@@ -72,4 +73,20 @@ test('Markdown homepage lists the funding line', async () => {
 test('JA Markdown homepage lists the funding line', async () => {
   const { body } = await callHandler('https://aniccaai.com/ja', 'text/markdown');
   assert.ok(body.includes('外部投資家（エンジェル）による約$1,000の出資'));
+});
+
+test('project names do not claim accelerator batches in the public text and Markdown responses', async () => {
+  const pages = [
+    '../../edge-functions/markdown-home.js',
+    '../../../public/llms.txt',
+    '../../../public/llms-full.txt',
+    '../../../public/company.md',
+  ];
+  const sources = pages.map(path => readFileSync(new URL(path, import.meta.url), 'utf8'));
+  for (const path of ['/', '/ja']) {
+    const { body } = await callHandler('https://aniccaai.com' + path, 'text/markdown');
+    assert.match(body, /Everfocus/);
+    sources.push(body);
+  }
+  for (const source of sources) assert.doesNotMatch(source, /Everfocus[\s(（]*YC\b/i);
 });
