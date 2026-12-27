@@ -42,6 +42,13 @@ Source of every number on these pages must be `team/PROOF-NUMBERS.md` (anicca-op
 - この比較ページだけは、流入時に `?ct=` が付いても自社の固定値と比較先3社の本来のURLを保つ。ホームと長老の記事では引き続き流入元を引き継ぐ。
 - 日英のトップとは別に、配信後のHTML、ストアID、比較先、`llms.txt`、`sitemap.xml` を点検する。
 
+## 悩み別の案内・比較・モデルの説明
+
+- [悩み別の12ページ](https://aniccaai.com/uses/)・[他アプリとの比較10ページ](https://aniccaai.com/alternatives/)・[モデルの説明3ページ](https://aniccaai.com/models/)で、[米国App StoreのAnicca](https://apps.apple.com/us/app/id6755129214)と同じAI長老の実践を案内する。話、気づきの鐘、短い瞑想など、ページの問いに合う一歩を示す。旧アプリの通知だけの説明、選べない手順、医療効果の保証、比較先の体験談の流用を避ける。
+- [比較案内の既存方式](https://aniccaai.com/buddhist-meditation-app/)に合わせ、何ができるか、できないこと、利用条件とApp Storeへの道順を簡潔に示す。比較先の確認日を保持する。価格と購入の可否は購入画面を優先する。
+- 既存の短縮経路 `/go/anicca` を使うページでは、[既存のクリック処理](../components/SiteHitTracker.tsx)でApple直行と同様に1クリックを1回数える。既存の `ct` を引き継ぎ、他サイトへのリンクと紛らわしいパスは含めない。ページ別の集計は上限を保ち、旧上限を超えた後も新規ページを観測する。
+- 公開後に25ページの本文と遷移先を確認する。公開後7日間で `alt_*`、`uses_*`、`models_*` のページ上のクリックと転送要求を別々に見る。転送には自動アクセスも含まれ得る。クリック、転送、ストアでの初回ダウンロード、利用者の変化はそれぞれ別の指標とする。
+
 ## How to use this register (GEO improvement loop)
 
 1. Each hourly GEO run: pick the most-overdue row, or one whose Next due is within 14 days.
