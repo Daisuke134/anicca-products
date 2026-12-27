@@ -65,3 +65,9 @@ LinkedIn個人の `li_post` は12/26 UTCに[公開先](https://www.linkedin.com/
 - [Nikeのアプリ紹介](https://www.nike.com/nike-app)は使い道の説明にダウンロード方法を添える。[AirAsiaの事例](https://www.appsflyer.com/customers/airasia/)では閲覧中の内容に合わせた案内で総インストールが5%増えた。仏教衣料での同じ効果は確認できない。現ページに合わせる点だけを採り、入口1か所で試す。
 - Next.jsの既存の [SiteHitTracker](../components/SiteHitTracker.tsx) で、Apple直行1本の `ct=fashion_elder_en` を [集計](../netlify/functions/_lib/site-hit-store.js) の `app_store_click:fashion_elder_en` に分ける。第二の送信処理や外部SDKは追加しない。通信できなくてもリンクは開く。
 - 公開後に本文、既存の3つの購入先、AppleのアプリIDと `pt`・`ct`・`mt` を照合する。自動確認で人のクリックを増やさない。集計開始後はクリック増分と[Appleの初回DL](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/)を別に読む。5人の初回DLに届かないなど表示されない値は欠測のままにする。
+
+## 日本語の悩み別記事からAI長老を試す
+
+[不安の記事](https://aniccaai.com/affirmation-app/ja/a/affirmations-for-anxiety-relief)をはじめ、日本語の悩み別記事では、まずアプリなしで無料で読める言葉と、今試せる一歩を伝える。[比較記事](https://aniccaai.com/alternatives/headspace)と同様に、アプリでできることを説明してから日本のApp Storeに直接案内する。上記のAirAsiaの事例からは閲覧内容に合わせる方法だけを使う。この読者層での効果は未確認。
+
+本文・紹介文・FAQ・構造化データを[日本](https://apps.apple.com/jp/app/id6755129214)と[米国](https://apps.apple.com/us/app/id6755129214)のストアに合わせる。AI長老の録音の法話、ボタンで選ぶ実践、iOS 16.6以降、無料ダウンロードと任意のアプリ内購入を区別する。指定時刻に記事の一行が届くとは案内しない。検索タイトル、URL、無料の言葉、記事ごとの既存の計測値は維持する。全記事の文とリンクをローカルで照合し、試験のクリックは送らない。公開後は記事からのストア遷移とAppleで確認できる初回ダウンロードを別々に扱い、非表示を0件にしない。
