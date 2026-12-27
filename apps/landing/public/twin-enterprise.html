@@ -604,6 +604,7 @@ window.TwinEngine = {
     let body;
     try{ body = collect(); }catch(e){ $("#err").textContent = "JSONの形式が正しくありません: "+e.message; return; }
     if(body.candidates.length===0){ $("#err").textContent="施策案の本文を1つ以上入力してください。"; return; }
+    if(body.candidates.length>8){ $("#err").textContent="一度に比較できる施策案は8件までです。"; return; }
     const btn=$("#run"); btn.disabled=true; const prev=btn.textContent; btn.textContent="シミュレーション中…";
 
     let data;
