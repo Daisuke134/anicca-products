@@ -33,6 +33,14 @@ Source of every number on these pages must be `team/PROOF-NUMBERS.md` (anicca-op
 - 公開済みURLの枠249件を保ち、長老の話で増えた固定URL分だけ別に数える。[先行7話の配備](https://github.com/Daisuke134/anicca-products/actions/runs/51997593292)で日英14記事と目次2件の本文、HTTP 200、サイトマップと `llms.txt` への収録を確認した。次の14話を加えた後も先行14記事の本文を維持し、[英語](https://aniccaai.com/affirmation-app/elder/)・[日本語](https://aniccaai.com/ja/affirmation-app/elder/)で42記事と目次2件を同じ基準で照合する。
 - 検索表示・引用、ページへの流入、ストアへの遷移、初回ダウンロードは別の値として追う。記事を読んだ人の苦しみが減ったかは、この数値だけでは分からない。
 
+## 仏教の瞑想アプリを探している人への案内
+
+[公開条件と元原稿](https://github.com/Daisuke134/anicca-ops/blob/4b89e1615d24a3b735d9aa8ba43a94eda7ddae49/team/growth/site-old-app-2026-12-27/README.md)。英語の `/buddhist-meditation-app/` は、選び方を先に示し、運営元を明かしてから4つのiPhoneアプリの使い方を比べる。紹介内容とリンクは各アプリの米国App Store掲載情報を根拠とする。Aniccaは長老が時間帯に合う実践を一つ提案する。座る時間は段階的に延びる。過去の料金、音声録音機能、他商品の販売枠を載せない。実際の表示と構造化データを一致させる。
+
+- 末尾スラッシュつきの正規URLをサイトマップに一度だけ含める。既存の総数上限と長老の記事を維持する。
+- このページからのiPhoneリンクに `ct=buddhist_app_page`、`/llms.txt` の公式アプリ紹介には `ct=llms_txt` を使う。既存の共有元と混ぜない。ストアへの直リンクに対するWeb転送数は報告しない。
+- 日英のトップとは別に、配信後のHTML、ストアID、比較先、`llms.txt`、`sitemap.xml` を点検する。
+
 ## How to use this register (GEO improvement loop)
 
 1. Each hourly GEO run: pick the most-overdue row, or one whose Next due is within 14 days.
