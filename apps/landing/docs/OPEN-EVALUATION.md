@@ -4,6 +4,10 @@
 
 `/twin-enterprise` は架空の条件から施策を比較する独立したデモ。公開物は検証済みの `public/twin-enterprise.html` を使う。計算はブラウザ内で完結し、入力を送信しない。現状維持を上回る単独首位だけを検証候補として示す。首位が同率、または現状維持以下なら見送り理由と比較表を表示する。実在の利用者の反応や改善実績として扱わない。
 
+デモの末尾から、希望する人だけが [法人向け有償診断の見積もり](/inquiry?offer=diagnostic#twin_enterprise) に進める。リンクは固定し、入力・比較結果を渡さない。リンクを開くだけでは問い合わせに数えない。
+
+見積もりの保存に成功したときだけ、既存の匿名集計 `?action=count&by=origin` で `twin_enterprise` を区別する。個票や通知には流入元を残さない。従来の `gh_main` と `gh_bench` の件数を保ち、流入元を特定できない分は `unknown` に残す。内訳が読めない場合は `by_origin: null` とする。件数が示すのは保存された問い合わせであり、企業数・受注数・入金額は別に確認する。
+
 ## 公開ページの評価欄
 
 目的は、AIの試験、投稿の反応、本人が感じた変化を分けて読めることです。文言の正本は `anicca-ops/team/company-page/open/README.md` と、同リポジトリの `team/scripts/company_page.py public` が公開用に選ぶ `eval` です。
