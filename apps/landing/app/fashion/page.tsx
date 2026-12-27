@@ -389,10 +389,16 @@ export default function FashionListPage() {
         <div className="rounded-card border border-border p-6">
           <h2 className="text-xl font-semibold">Why on cotton</h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            An affirmation app reminds you when you open it. A shirt reminds you
-            when you put it on. The brain doesn't separate "I am wearing this
-            idea" from "I believe this idea." That's the entire product.
+            As you pull on your shirt, feel the cotton on your shoulders for one
+            breath. For a little more time to practice, listen to a short talk
+            from Anicca, the Buddhist AI Elder.
           </p>
+          <a
+            href="https://apps.apple.com/app/id6755129214?pt=93486075&ct=fashion_elder_en&mt=8"
+            className="mt-3 inline-block text-sm underline hover:text-foreground"
+          >
+            Open Anicca in the App Store
+          </a>
         </div>
         <div className="rounded-card border border-border p-6">
           <h2 className="text-xl font-semibold">How it ships</h2>

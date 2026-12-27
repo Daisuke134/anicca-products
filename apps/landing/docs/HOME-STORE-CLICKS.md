@@ -53,3 +53,11 @@ LinkedIn個人の `li_post` は12/26 UTCに[公開先](https://www.linkedin.com/
 ホームなどの累計とアプリへの転送には、それぞれ従来の集計キーを使う。複数の関数が同じ集計を読むと、後から書いた関数が先の加算を消す。そこで [Netlify Blobs の条件付き書き込み](https://docs.netlify.com/build/data-and-storage/netlify-blobs/#set) で、初回はキーが存在しない場合、以後は読んだ版（ETag）が一致した場合だけ保存する。競合が確定した場合に限り、受信時刻と入力は変えずに再取得して加算し直す。試行は最初を含めて最大3回。版が不明な既存データの上書きや、通信結果が不明な加算のやり直しはしない。SDKの待機付き再試行を避け、保存を確認できないときは `/hit` から従来の障害応答（503）を返す。
 
 同時に届いた別々のコード、同じコード、日英の押下を隔離した集計で照合する。通常の転送は計測に失敗しても250ミリ秒を超えて待たない。対象の判定、保存する情報、31暦日の範囲、公開集計の形式は変えない。失われた過去の記録は足し戻さない。
+
+## 服からAI長老を試す
+
+[服の販売ページ](https://aniccaai.com/fashion)の「Why on cotton」で、着る時にできる一呼吸の実践を示し、同じ説明からAniccaのiPhone版に進めるようにする。購入先3本と価格は変えない。
+
+- [Nikeのアプリ紹介](https://www.nike.com/nike-app)は使い道の説明にダウンロード方法を添える。[AirAsiaの事例](https://www.appsflyer.com/customers/airasia/)では閲覧中の内容に合わせた案内で総インストールが5%増えた。仏教衣料での同じ効果は確認できない。現ページに合わせる点だけを採り、入口1か所で試す。
+- Next.jsの既存の [SiteHitTracker](../components/SiteHitTracker.tsx) で、Apple直行1本の `ct=fashion_elder_en` を [集計](../netlify/functions/_lib/site-hit-store.js) の `app_store_click:fashion_elder_en` に分ける。第二の送信処理や外部SDKは追加しない。通信できなくてもリンクは開く。
+- 公開後に本文、既存の3つの購入先、AppleのアプリIDと `pt`・`ct`・`mt` を照合する。自動確認で人のクリックを増やさない。集計開始後はクリック増分と[Appleの初回DL](https://developer.apple.com/help/app-store-connect-analytics/acquisition/campaign-links/)を別に読む。5人の初回DLに届かないなど表示されない値は欠測のままにする。
