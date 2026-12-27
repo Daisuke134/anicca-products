@@ -59,3 +59,15 @@ test('creator search prompts and tracked links point to the current U.S. listing
   assert.equal(page.split(listing).length - 1, 5);
   assert.equal(page.split(`href="https://${listing}?pt=93486075&mt=8&ct=anicca_mobile"`).length - 1, 2);
 });
+
+test('Anicca directory links both web story indexes alongside the tracked app listing', () => {
+  const directory = readFileSync(new URL('../public/llms-apps.txt', import.meta.url), 'utf8');
+  const entry = directory.split('\n').find(line => line.startsWith('- [Anicca](https://aniccaai.com/affirmation-app-faq)'));
+  assert.ok(entry?.includes('id6755129214?pt=93486075&mt=8&ct=llms_apps'));
+  for (const [language, prefix] of [['English', ''], ['Japanese', 'ja/']]) {
+    const url = `https://aniccaai.com/${prefix}affirmation-app/elder/`;
+    assert.ok(entry.includes(`[${language}](${url})`), language);
+    assert.equal(directory.split(url).length - 1, 1);
+  }
+  assert.match(entry, /21 stories .*website.*AI elder video scripts/i);
+});
