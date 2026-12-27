@@ -143,6 +143,11 @@ export function injectHtml(html, { fallbackCt = null, route = null } = {}) {
   if (!html.includes("apps.apple.com")) return html;
   if (NEXT_PAGE.test(html)) return html;
   const source = elderSources.get(route);
+  const home = fallbackCt === "home_en" || fallbackCt === "home_ja";
+  if ((home || source) && /href="https:\/\/apps\.apple\.com\/app\/id6755129214[?"]/.test(html)
+      && !/name=["']apple-itunes-app["']/i.test(html)) {
+    html = html.replace(/<\/head>/i, '<meta name="apple-itunes-app" content="app-id=6755129214"></head>');
+  }
   if (source) {
     const href = "https://apps.apple.com/app/id6755129214?src=" + source;
     const link = 'href="' + href + '"';
@@ -152,7 +157,7 @@ export function injectHtml(html, { fallbackCt = null, route = null } = {}) {
     }
   }
   const attributed = fallbackCt ? addFallbackCampaign(html, fallbackCt) : html;
-  return injectRuntime(attributed, fallbackCt === "home_en" || fallbackCt === "home_ja");
+  return injectRuntime(attributed, home);
 }
 
 export function injectTree(root, { write = true } = {}) {
