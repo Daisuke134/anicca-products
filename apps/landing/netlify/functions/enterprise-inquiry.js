@@ -141,10 +141,11 @@ function openStore(event, deps = {}) {
 }
 
 function originCounts(row) {
-  if (row === null) return { gh_main: 0, gh_bench: 0 };
-  const { gh_main, gh_bench } = row;
-  if (![gh_main, gh_bench].every(n => Number.isSafeInteger(n) && n >= 0)) throw Error("Invalid counts");
-  return { gh_main, gh_bench };
+  if (row === null) return { gh_main: 0, gh_bench: 0, twin_enterprise: 0 };
+  // Existing indexes predate the demo. Only an absent field defaults to zero.
+  const { gh_main, gh_bench, twin_enterprise = 0 } = row;
+  if (![gh_main, gh_bench, twin_enterprise].every(n => Number.isSafeInteger(n) && n >= 0)) throw Error("Invalid counts");
+  return { gh_main, gh_bench, twin_enterprise };
 }
 
 async function saveToBlobs(event, record, origin, deps) {
@@ -155,7 +156,7 @@ async function saveToBlobs(event, record, origin, deps) {
     return false;
   }
   // Never link a referral to an individual record or reject an already stored inquiry.
-  if (!OFFERS[record.offer].source && (origin === "gh_main" || origin === "gh_bench")) {
+  if (!OFFERS[record.offer].source && ["gh_main", "gh_bench", "twin_enterprise"].includes(origin)) {
     try {
       const counters = openCounterStore(deps.getStore || loadBlobs().getStore, STORE_NAME);
       await updateCounter(counters, ORIGINS, row => {
@@ -183,7 +184,7 @@ async function countStored(event, deps) {
   if (event.queryStringParameters.by !== "origin") return { count };
   try {
     const totals = originCounts(await readLatest(store, ORIGINS, "get"));
-    const unknown = count - totals.gh_main - totals.gh_bench;
+    const unknown = count - totals.gh_main - totals.gh_bench - totals.twin_enterprise;
     if (unknown >= 0) return { count, by_origin: { ...totals, unknown } };
   } catch {
     // An unavailable breakdown does not invalidate the count of stored keys.

@@ -3,6 +3,7 @@ type Browser = Window & {
 };
 
 export function inquiryOrigin(hash: string) {
+  if (hash === '#twin_enterprise') return 'twin_enterprise';
   return hash === '#gh_main' ? 'gh_main' : hash === '#gh_bench' ? 'gh_bench' : 'unknown';
 }
 
@@ -13,7 +14,7 @@ export function trackReceipt(browser: Browser, result: { ok?: boolean; stored?: 
   if (!['diagnostic', 'intervention', 'pilot', 'comparison'].includes(offer)) return;
   try {
     browser.gtag?.('event', 'inquiry_stored', {
-      inquiry_origin: origin === 'gh_main' || origin === 'gh_bench' ? origin : 'unknown',
+      inquiry_origin: origin === 'gh_main' || origin === 'gh_bench' || origin === 'twin_enterprise' ? origin : 'unknown',
       inquiry_offer: offer,
       page_location: 'https://aniccaai.com/inquiry',
       page_referrer: '',

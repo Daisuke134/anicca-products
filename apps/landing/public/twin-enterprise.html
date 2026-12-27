@@ -79,6 +79,7 @@
   .pp{display:grid;grid-template-columns:minmax(0, 1fr) 22% 9em;padding-block:var(--spacing-3);border-top:var(--border-width) solid var(--color-border)}
   .pp span{text-align:end}
   footer{padding-top:var(--spacing-4)}
+  footer a{display:inline-flex;align-items:center;min-height:var(--anicca-size-touch);color:var(--color-text-accent)}
   @media(max-width:52rem){
     .grid{grid-template-columns:minmax(0,1fr);gap:var(--spacing-4)}
     .wrap{padding:var(--spacing-4)}
@@ -130,7 +131,11 @@
     </section>
   </div>
   <section id="out" tabindex="-1" aria-label="比較結果"></section>
-  <footer>Anicca · 7つの特徴を使った仮説検証用のデモです。メッセージの配信は行いません。</footer>
+  <footer>
+    <p>Anicca · 7つの特徴を使った仮説検証用のデモです。メッセージの配信は行いません。</p>
+    <a href="/inquiry?offer=diagnostic#twin_enterprise" referrerpolicy="no-referrer">法人向け有償診断の見積もりを相談する</a>
+    <p>入力した内容と比較結果はフォームに引き継ぎません。</p>
+  </footer>
 </main>
 
 <script>

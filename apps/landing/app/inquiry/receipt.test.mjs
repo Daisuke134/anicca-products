@@ -1,6 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { inquiryOrigin, trackReceipt } from './receipt.ts';
+
+test('the public demo links to a diagnostic without transferring inputs', () => {
+  const html = readFileSync(new URL('../../public/twin-enterprise.html', import.meta.url), 'utf8');
+  const links = [...html.matchAll(/<a\s[^>]*href="([^"]+)"/g)];
+  assert.deepEqual(links.map(match => match[1]), ['/inquiry?offer=diagnostic#twin_enterprise']);
+});
+
+test('the demo has its own fixed origin only after storage', () => {
+  const calls = [];
+  const browser = { gtag: (...args) => calls.push(args) };
+  const origin = inquiryOrigin('#twin_enterprise');
+  assert.equal(origin, 'twin_enterprise');
+  assert.equal(inquiryOrigin('#twin_enterprise?extra'), 'unknown');
+  trackReceipt(browser, { ok: true }, 'diagnostic', origin);
+  trackReceipt(browser, { ok: true, stored: true }, 'diagnostic', origin);
+  assert.deepEqual(calls.map(c => c[2].inquiry_origin), ['twin_enterprise']);
+});
 
 test('one event per stored quote, even if notification failed, without arbitrary data', () => {
   const calls = [];

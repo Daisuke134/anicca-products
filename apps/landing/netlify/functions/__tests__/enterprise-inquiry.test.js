@@ -223,19 +223,30 @@ function fixture(store) {
   };
 }
 
-test('parallel saves retain both origins, past and untrusted input stay unknown', async () => {
+test('parallel saves retain all origins, past and untrusted input stay unknown', async () => {
   const store = memoryStore();
   await store.setJSON('inquiries/ent-0000000000000000.json', {});
   await store.setJSON('index/summary.json', { count: 99 });
   const { submit, count } = fixture(store);
-  const both = await Promise.all([submit('gh_main'), submit('gh_bench')]);
-  assert.ok(both.every(res => res.statusCode === 200));
+  const saves = await Promise.all([submit('gh_main'), submit('gh_bench'), submit('twin_enterprise')]);
+  assert.ok(saves.every(res => res.statusCode === 200));
   for (const value of ['https://invalid.test/private', ['gh_main'], 'unknown']) await submit(value);
-  assert.deepEqual(await count(), { ok: true, count: 6, by_origin: { gh_main: 1, gh_bench: 1, unknown: 4 } });
+  assert.deepEqual(await count(), { ok: true, count: 7, by_origin: { gh_main: 1, gh_bench: 1, twin_enterprise: 1, unknown: 4 } });
   for (const [key, row] of store.entries()) {
-    if (key.startsWith('inquiries/')) assert.doesNotMatch(JSON.stringify(row), /gh_main|gh_bench|inquiry_origin|invalid.test/);
+    if (key.startsWith('inquiries/')) assert.doesNotMatch(JSON.stringify(row), /gh_main|gh_bench|twin_enterprise|inquiry_origin|invalid.test/);
     else assert.doesNotMatch(JSON.stringify(row), /ent-|invalid.test|@|question/);
   }
+});
+
+test('a legacy index preserves prior totals and a corrupt demo count is unavailable', async () => {
+  const store = memoryStore();
+  const { count, submit } = fixture(store);
+  await store.setJSON('inquiries/ent-0000000000000000.json', {});
+  await store.setJSON('index/origins.json', { gh_main: 1, gh_bench: 0 });
+  await submit('twin_enterprise');
+  assert.deepEqual(await count(), { ok: true, count: 2, by_origin: { gh_main: 1, gh_bench: 0, twin_enterprise: 1, unknown: 0 } });
+  await store.setJSON('index/origins.json', { gh_main: 1, gh_bench: 0, twin_enterprise: null });
+  assert.deepEqual(await count(), { ok: true, count: 2, by_origin: null });
 });
 
 test('counter failure never rejects a saved inquiry and missing attribution stays unknown', async () => {
@@ -248,7 +259,7 @@ test('counter failure never rejects a saved inquiry and missing attribution stay
   const { submit, count } = fixture(store);
   const res = await submit('gh_main');
   assert.equal(JSON.parse(res.body).stored, true);
-  assert.deepEqual(await count(), { ok: true, count: 1, by_origin: { gh_main: 0, gh_bench: 0, unknown: 1 } });
+  assert.deepEqual(await count(), { ok: true, count: 1, by_origin: { gh_main: 0, gh_bench: 0, twin_enterprise: 0, unknown: 1 } });
 });
 
 test('unavailable or impossible attribution preserves total, list failure never reports zero', async () => {
