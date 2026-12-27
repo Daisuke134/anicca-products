@@ -69,17 +69,17 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
     description:
       "Looking for a Finch alternative? Compare Finch (self-care pet, checked 2026-12-20) with Anicca and other options, and pick the one that fits how you actually use your phone.",
     answer:
-      "Finch is a self-care pet app: you care for a virtual pet by completing self-care exercises chosen for you (App Store listing; 4.95 from 786,975 ratings, version 3.73.250, checked 2026-12-20). If you want a gamified pet and a huge community, Finch is the proven pick. Anicca is a different shape: one short, personal line by notification at a time you pick, chosen from your answers, with daily check-ins and chat.",
+      "Finch is a self-care pet app: you care for a virtual pet by completing self-care exercises chosen for you (App Store listing; 4.95 from 786,975 ratings, version 3.73.250, checked 2026-12-20). If you want a gamified pet and a huge community, Finch is the proven pick. Anicca is a different shape: an AI elder who offers one short Buddhist practice that fits the hour: a talk, an awareness bell, a sit or a kind deed.",
     bestForCompetitor:
       "Pick Finch if you like gamified self-care, a pet to care for, and a large community of people doing the same exercises.",
     bestForAnicca:
-      "Pick Anicca if you will not open another self-care app: it sends one short, personal line at the time you chose, and there is no pet or streak to keep.",
+      "Pick Anicca if you want a teacher rather than a pet: an AI elder who speaks first, tells one short story and offers one practice for the hour.",
     aniccaLimits:
-      "Anicca is a support tool, not a medical treatment. It is new and small (1 App Store rating on 2026-12-20, version 1.12.4), has no pet or community features, and no Manager model serves the product today.",
+      "Anicca is a support tool, not a medical treatment. It is new and small (1 App Store rating on 2026-12-27, version 1.13.0), has no community features, and no Manager model serves the product today.",
     faq: [
       {
         q: "Is Anicca a good Finch alternative?",
-        a: "It depends what you want from Finch. For a self-care pet, gamified exercises and a large community, Finch fits better. If what you want is one short line at the moment you chose, without opening an app, Anicca is built for that.",
+        a: "It depends what you want from Finch. For a self-care pet, gamified exercises and a large community, Finch fits better. If you want a short daily Buddhist practice with someone who speaks first, Anicca is built for that.",
       },
       {
         q: "Is Anicca free like Finch?",
@@ -87,11 +87,11 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       {
         q: "How is Anicca different from Finch?",
-        a: "Finch is a pet-and-exercise app. Anicca sends one short, personal line at a time picked from your onboarding answers, with daily check-ins and chat, no streaks, and a Lock Screen widget.",
+        a: "In Finch you care for a pet by completing exercises. In Anicca an AI elder teaches: short talks from Theravada Buddhist teachings, awareness bells, meditation from 1 minute, kind deeds and the five precepts. A water jar fills a little on each day you practice.",
       },
       {
         q: "Does Anicca have widgets?",
-        a: "A Lock Screen widget is listed on the Anicca product page, and the iOS source on main includes Home and Lock Screen widgets, a Live Activity, and an iOS 18 Control Widget (checked 2026-12-20).",
+        a: "Yes. Home Screen and Lock Screen widgets show today’s noticing, good deeds and your days of practice. Walking meditation also shows your time on the Lock Screen (checked in the iOS source, 2026-12-27).",
       },
     ],
     relatedAlternatives: ["stoic", "habitica", "headspace"],
@@ -119,17 +119,17 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
     description:
       "Looking for an Opal alternative? Compare Opal (screen-time control, checked 2026-12-20) with Anicca and blocker apps, and pick what fits your phone habit.",
     answer:
-      "Opal is a screen-time control app for blocking distracting apps and focusing (App Store listing; 4.72 from 93,329 ratings, version 4.28, checked 2026-12-20). If you want an app blocker, Opal is built for that. Anicca does not block apps: it sends one short, personal line by notification at a time you pick, chosen from your answers, with daily check-ins and chat.",
+      "Opal is a screen-time control app for blocking distracting apps and focusing (App Store listing; 4.72 from 93,329 ratings, version 4.28, checked 2026-12-20). If you want an app blocker, Opal is built for that. Anicca does not block apps. It is an AI elder who offers one short Buddhist practice that fits the hour: a talk, an awareness bell, a sit or a kind deed.",
     bestForCompetitor:
       "Pick Opal if your main problem is time in distracting apps and you want blocking and screen-time controls.",
     bestForAnicca:
-      "Pick Anicca if the phone habit is fed by a thought loop or mood dip and you want one sentence in front of it at a time you chose. Pair either with Screen Time limits if you need blocking.",
+      "Pick Anicca if the phone habit is fed by a thought loop or a low mood and you want to practice noticing it. Pair it with Screen Time limits if you need blocking.",
     aniccaLimits:
-      "Anicca is a support tool, not a medical treatment. It does not block apps or track screen time; it is one line by notification and a Lock Screen widget. No Manager model serves the product today.",
+      "Anicca is a support tool, not a medical treatment. It does not block apps or track screen time. No Manager model serves the product today.",
     faq: [
       {
         q: "Is Anicca a good Opal alternative?",
-        a: "Only if you are looking for support at the moment you pick up the phone rather than app blocking. Opal blocks distracting apps; Anicca sends one short line at a time you chose. They solve different problems.",
+        a: "Only if you want to train noticing rather than block apps. Opal blocks distracting apps; Anicca rings an awareness bell and offers short practices. They solve different problems.",
       },
       {
         q: "Does Anicca block apps like Opal?",
@@ -169,21 +169,21 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
     description:
       "Looking for a Freedom alternative? Compare Freedom (app and website blocker, checked 2026-12-20) with Anicca and other screen-time tools.",
     answer:
-      "Freedom is an app and website blocker for focus and screen-time habits (App Store listing; 4.46 from 6,266 ratings, version 7.21.1, checked 2026-12-20). If you want blocking across devices, Freedom is built for that. Anicca does not block: it sends one short, personal line by notification at a time you pick, chosen from your answers, with daily check-ins and chat.",
+      "Freedom is an app and website blocker for focus and screen-time habits (App Store listing; 4.46 from 6,266 ratings, version 7.21.1, checked 2026-12-20). If you want blocking across devices, Freedom is built for that. Anicca does not block. It is an AI elder who offers one short Buddhist practice that fits the hour: a talk, an awareness bell, a sit or a kind deed.",
     bestForCompetitor:
       "Pick Freedom if you want to block distracting apps and websites on a schedule and need that friction.",
     bestForAnicca:
-      "Pick Anicca if you want a short, specific sentence at the moment you chose and no blocking. You can pair it with Freedom or Screen Time if blocking helps.",
+      "Pick Anicca if you want to practice noticing the pull, with no blocking. You can pair it with Freedom or Screen Time if blocking helps.",
     aniccaLimits:
-      "Anicca is a support tool, not a medical treatment. It does not block apps or websites. It is one line by notification and a Lock Screen widget; no Manager model serves the product today.",
+      "Anicca is a support tool, not a medical treatment. It does not block apps or websites, and no Manager model serves the product today.",
     faq: [
       {
         q: "Is Anicca a good Freedom alternative?",
-        a: "Not if you need blocking. Freedom blocks apps and websites; Anicca sends one short line at a time you picked. If your goal is support in the moment, Anicca fits; if it is friction, Freedom fits.",
+        a: "Not if you need blocking. Freedom blocks apps and websites; Anicca is a short daily practice with an AI elder. If your goal is friction, Freedom fits. If it is noticing the pull itself, Anicca fits.",
       },
       {
         q: "Does Anicca block websites or apps?",
-        a: "No. Anicca does not block anything. It is an iPhone self-care app that sends one short, personal line at a time picked from your onboarding answers, with daily check-ins and chat.",
+        a: "No. Anicca does not block anything. It is a daily Buddhist practice for iPhone: short talks, awareness bells, meditation and kind deeds.",
       },
       {
         q: "Is Anicca free?",
@@ -191,7 +191,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       {
         q: "Can I use Anicca with Freedom?",
-        a: "Yes. Freedom adds blocking when you want it; Anicca adds one short line at the time you chose. Nothing in Anicca conflicts with a blocker.",
+        a: "Yes. Freedom adds blocking when you want it; Anicca adds a bell and a short practice. Nothing in Anicca conflicts with a blocker.",
       },
     ],
     relatedAlternatives: ["opal", "one-sec", "screenzen"],
@@ -219,21 +219,21 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
     description:
       "Looking for a Calm alternative? Compare Calm (sleep, meditation and relaxation, checked 2026-12-20) with Anicca and other options for quiet moments.",
     answer:
-      "Calm is a sleep, meditation and relaxation app with guided sessions, sleep sounds and mindfulness programs (App Store listing; 4.77 from 2,001,386 ratings, version 7.8, checked 2026-12-20). If you want a large library of guided sessions and sleep stories, Calm is the established pick. Anicca is deliberately smaller: one short, personal line by notification at a time you pick, chosen from your answers.",
+      "Calm is a sleep, meditation and relaxation app with guided sessions, sleep sounds and mindfulness programs (App Store listing; 4.77 from 2,001,386 ratings, version 7.8, checked 2026-12-20). If you want a large library of guided sessions and sleep stories, Calm is the established pick. Anicca is deliberately smaller: an AI elder who offers one short Buddhist practice that fits the hour: a talk, an awareness bell, a sit or a kind deed.",
     bestForCompetitor:
       "Pick Calm if you want guided meditations, sleep stories, music and a big content library to choose from.",
     bestForAnicca:
-      "Pick Anicca if a library is what overwhelms you and you want one sentence at the time you chose, with no session to start and no streaks.",
+      "Pick Anicca if a library is what overwhelms you: an AI elder offers one thing that fits the hour, from one minute, so you do not have to choose.",
     aniccaLimits:
-      "Anicca is a support tool, not a medical treatment. It has no guided audio, sleep stories or meditation library; it sends one short line at a time. No Manager model serves the product today.",
+      "Anicca is a support tool, not a medical treatment. It has no sleep stories, music or large meditation library. No Manager model serves the product today.",
     faq: [
       {
         q: "Is Anicca a good Calm alternative?",
-        a: "If you want sleep stories, guided meditations and music, Calm fits better. If you want one short line by notification at the time you chose, Anicca is built for that.",
+        a: "If you want sleep stories, music and a large library, Calm fits better. If choosing is the hard part and you want one short Buddhist practice a day, Anicca is built for that.",
       },
       {
         q: "Does Anicca have guided meditations or sleep sounds?",
-        a: "No. Anicca has one short, personal line at a time picked from your onboarding answers, delivered by notification, with daily check-ins and chat. There is no audio library.",
+        a: "It has meditation from 1 to 60 minutes, with bells at the start and end and short words from the elder, and short spoken talks. Sits of up to 15 minutes are free. It has no sleep sounds, sleep stories or music.",
       },
       {
         q: "How much does Anicca cost?",
@@ -269,21 +269,21 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
     description:
       "Looking for a Headspace alternative? Compare Headspace (guided meditation and sleep, checked 2026-12-20) with Anicca and other options for a calmer minute.",
     answer:
-      "Headspace is a guided meditation and mindfulness app with expert-led courses and sleep exercises (App Store listing; 4.84 from 973,667 ratings, version 8.45.0, checked 2026-12-20). If you want structured courses and guided audio, Headspace is the proven pick. Anicca is different: one short, personal line by notification at a time you pick, chosen from your answers, with daily check-ins and chat.",
+      "Headspace is a guided meditation and mindfulness app with expert-led courses and sleep exercises (App Store listing; 4.84 from 973,667 ratings, version 8.45.0, checked 2026-12-20). If you want structured courses and guided audio, Headspace is the proven pick. Anicca is different: an AI elder who offers one short Buddhist practice that fits the hour: a talk, an awareness bell, a sit or a kind deed.",
     bestForCompetitor:
       "Pick Headspace if you want guided courses, expert-led audio and a structured mindfulness practice.",
     bestForAnicca:
-      "Pick Anicca if you want one short line at the time you chose without sitting through a session, and no streaks.",
+      "Pick Anicca if you want one short Buddhist teaching and practice a day, offered by an AI elder who speaks first, instead of choosing a course.",
     aniccaLimits:
-      "Anicca is a support tool, not a medical treatment. It has no guided audio or course library. No Manager model serves the product today.",
+      "Anicca is a support tool, not a medical treatment. It has no course library and no human teachers: the elder and its voice are AI. No Manager model serves the product today.",
     faq: [
       {
         q: "Is Anicca a good Headspace alternative?",
-        a: "If you want structured mindfulness courses and guided meditations, Headspace fits better. If you want one sentence by notification at a time you chose, Anicca is built for that.",
+        a: "If you want structured courses led by human experts, Headspace fits better. If you want a short daily practice from Theravada Buddhist teachings, with nothing to choose, Anicca is built for that.",
       },
       {
         q: "Does Anicca offer guided meditation?",
-        a: "No. Anicca sends one short, personal line at a time picked from your onboarding answers, with daily check-ins and chat. It is one line, not a session.",
+        a: "Yes, in a simple form: 1 to 60 minutes with bells at the start and end and short words from the elder. Sits of up to 15 minutes are free. There is no course library.",
       },
       {
         q: "Is Anicca free?",
@@ -291,7 +291,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       {
         q: "How does Anicca reach me?",
-        a: "By notification at a time you pick, and by a Lock Screen widget listed on the Anicca product page. The current release sends one short line at a time chosen from your answers.",
+        a: "By awareness bells: a short word during the day, such as “Are you aware right now?”. When you open the app, the elder already has one thing ready for that hour.",
       },
     ],
     relatedAlternatives: ["calm", "balance", "stoic"],
@@ -319,21 +319,21 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
     description:
       "Looking for a stoic alternative? Compare the stoic journaling app (checked 2026-12-20) with Anicca and other ways to shape a calmer day.",
     answer:
-      "stoic is a journaling app that helps you prepare for the morning and reflect on the evening (App Store listing; 4.81 from 36,546 ratings, version 2026.25, checked 2026-12-20). If you want a journal and prompts, stoic fits well. Anicca sends one short, personal line by notification at a time you pick, chosen from your answers, with daily check-ins and chat.",
+      "stoic is a journaling app that helps you prepare for the morning and reflect on the evening (App Store listing; 4.81 from 36,546 ratings, version 2026.25, checked 2026-12-20). If you want a journal and prompts, stoic fits well. Anicca is an AI elder who offers one short Buddhist practice that fits the hour: a talk, an awareness bell, a sit or a kind deed.",
     bestForCompetitor:
       "Pick stoic if you want to write, reflect and use structured morning/evening journal prompts.",
     bestForAnicca:
-      "Pick Anicca if writing is not going to happen and you want one short sentence sent to you at the time you chose.",
+      "Pick Anicca if writing is not going to happen: the elder speaks first, and you answer by tapping and by practicing.",
     aniccaLimits:
-      "Anicca is a support tool, not a medical treatment. It is not a journal and has no writing prompts; it is one line by notification and a Lock Screen widget. No Manager model serves the product today.",
+      "Anicca is a support tool, not a medical treatment. It is not a journal and has no writing prompts. No Manager model serves the product today.",
     faq: [
       {
         q: "Is Anicca a good stoic alternative?",
-        a: "If you want a daily journal and prompts, stoic fits better. If writing daily is the part you never do, Anicca sends you one short line instead of asking for an entry.",
+        a: "If you want a daily journal and prompts, stoic fits better. If writing daily is the part you never do, Anicca gives you a short talk, a bell and a short sit instead of asking for an entry.",
       },
       {
         q: "Does Anicca have journaling?",
-        a: "No. Anicca is not a journal. It sends one short, personal line at a time picked from your onboarding answers, with daily check-ins and chat.",
+        a: "No. Anicca is not a journal. At night the elder looks back on the day with you through the five precepts, and you answer by tapping.",
       },
       {
         q: "Is Anicca free?",
@@ -369,21 +369,21 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
     description:
       "Looking for a Habitica alternative? Compare Habitica (gamified task manager, checked 2026-12-20) with Anicca and other habit apps.",
     answer:
-      "Habitica is a habit-building and productivity app that gamifies tasks with retro RPG elements (App Store listing; 4.35 from 3,861 ratings, version 4.1.1, checked 2026-12-20). If you want a game layer on habits and lists, Habitica is built for that. Anicca is not a task manager: it sends one short, personal line at a time you pick, chosen from your answers, no streaks.",
+      "Habitica is a habit-building and productivity app that gamifies tasks with retro RPG elements (App Store listing; 4.35 from 3,861 ratings, version 4.1.1, checked 2026-12-20). If you want a game layer on habits and lists, Habitica is built for that. Anicca is not a task manager. It is an AI elder who offers one short Buddhist practice that fits the hour: a talk, an awareness bell, a sit or a kind deed.",
     bestForCompetitor:
       "Pick Habitica if gamification keeps you logging habits and tasks and you enjoy the RPG framing.",
     bestForAnicca:
-      "Pick Anicca if you bounce off streaks and trackers and want one short line at the time you chose with nothing to maintain.",
+      "Pick Anicca if you want one small practice a day rather than a list of habits to manage.",
     aniccaLimits:
-      "Anicca is a support tool, not a medical treatment. It does not hold tasks, habits or chores and has no game mechanics. No Manager model serves the product today.",
+      "Anicca is a support tool, not a medical treatment. It does not hold your tasks, habits or chores. No Manager model serves the product today.",
     faq: [
       {
         q: "Is Anicca a good Habitica alternative?",
-        a: "Only if you are not looking for a task manager. Habitica gamifies habits and to-dos; Anicca sends one short line at a time you chose and has no lists or streaks.",
+        a: "Only if you are not looking for a task manager. Habitica gamifies habits and to-dos; Anicca gives you one Buddhist practice for the hour and has no lists.",
       },
       {
         q: "Does Anicca track habits?",
-        a: "No. Anicca does not track habits or scores. It sends one short, personal line at a time picked from your onboarding answers, with daily check-ins and chat.",
+        a: "Only your practice in the app: noticing, minutes of sitting, good deeds and the five precepts. A water jar fills a little on each day you practice. It does not track other habits.",
       },
       {
         q: "Is Anicca free?",
@@ -419,21 +419,21 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
     description:
       "Looking for a one sec alternative? Compare one sec (a short pause before distracting apps, checked 2026-12-20) with Anicca and other screen-time tools.",
     answer:
-      "one sec adds a short pause before distracting apps so you can choose whether to open them (App Store listing; 4.83 from 24,049 ratings, version 6.1.6, checked 2026-12-20). If you want friction at the moment you tap a distracting app, one sec is the specialist. Anicca does not pause apps; it sends one short, personal line at a time you pick, chosen from your answers.",
+      "one sec adds a short pause before distracting apps so you can choose whether to open them (App Store listing; 4.83 from 24,049 ratings, version 6.1.6, checked 2026-12-20). If you want friction at the moment you tap a distracting app, one sec is the specialist. Anicca does not pause apps. It is an AI elder who offers one short Buddhist practice that fits the hour: a talk, an awareness bell, a sit or a kind deed.",
     bestForCompetitor:
       "Pick one sec if the automatic reach is the problem and a deliberate pause before opening the app breaks it.",
     bestForAnicca:
-      "Pick Anicca if you want a short sentence at the moment you reach, without changing how your apps open. They can be used together.",
+      "Pick Anicca if you want to train the noticing itself, without changing how your apps open. They can be used together.",
     aniccaLimits:
       "Anicca is a support tool, not a medical treatment. It does not pause or block apps, and it cannot intercept the tap. No Manager model serves the product today.",
     faq: [
       {
         q: "Is Anicca a good one sec alternative?",
-        a: "They do different jobs. one sec inserts a pause before distracting apps open; Anicca sends one short line at the time you chose. If you want friction, one sec fits; if you want a sentence in the moment, Anicca fits.",
+        a: "They do different jobs. one sec inserts a pause before distracting apps open; Anicca rings a bell during the day and offers short practices. If you want friction at the tap, one sec fits; if you want to notice the pull, Anicca fits.",
       },
       {
         q: "Does Anicca pause apps like one sec?",
-        a: "No. Anicca does not intercept app opening. It sends one short, personal line by notification at a time you pick, chosen from your onboarding answers, with daily check-ins and chat.",
+        a: "No. Anicca does not intercept app opening. It rings an awareness bell during the day, and an AI elder offers one short practice when you open it.",
       },
       {
         q: "Is Anicca free?",
@@ -441,7 +441,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       {
         q: "How does Anicca reach me at the moment I reach for my phone?",
-        a: "By notification at the time you chose and by a Lock Screen widget listed on the Anicca product page, so one line is visible before you unlock.",
+        a: "It cannot see that moment. It rings awareness bells during the day, so that noticing becomes familiar and you catch more of the reaches yourself.",
       },
     ],
     relatedAlternatives: ["opal", "screenzen", "freedom"],
@@ -469,21 +469,21 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
     description:
       "Looking for a ScreenZen alternative? Compare ScreenZen (delays and scroll interruptions, checked 2026-12-20) with Anicca and other screen-time apps.",
     answer:
-      "ScreenZen is a screen-time control app that delays opening distracting apps and interrupts scrolling (App Store listing; 4.86 from 56,973 ratings, version 4.0.0, checked 2026-12-20). If you want delays and interruptions built into the apps themselves, ScreenZen is built for that. Anicca does not change how apps open; it sends one short, personal line at a time you pick, chosen from your answers.",
+      "ScreenZen is a screen-time control app that delays opening distracting apps and interrupts scrolling (App Store listing; 4.86 from 56,973 ratings, version 4.0.0, checked 2026-12-20). If you want delays and interruptions built into the apps themselves, ScreenZen is built for that. Anicca does not change how apps open. It is an AI elder who offers one short Buddhist practice that fits the hour: a talk, an awareness bell, a sit or a kind deed.",
     bestForCompetitor:
       "Pick ScreenZen if you want app delays and scroll interruptions and a range of strategies to cut screen time.",
     bestForAnicca:
-      "Pick Anicca if what you need at the moment is a short sentence rather than a delay, or use both: ScreenZen for friction, Anicca for the line.",
+      "Pick Anicca if you want to practice noticing rather than add a delay, or use both: ScreenZen for friction, Anicca for the practice.",
     aniccaLimits:
       "Anicca is a support tool, not a medical treatment. It does not delay, block or interrupt other apps. No Manager model serves the product today.",
     faq: [
       {
         q: "Is Anicca a good ScreenZen alternative?",
-        a: "Not if you need delays and scroll interruptions. ScreenZen does that. Anicca sends one short line at a time you chose. They address different halves of the phone habit.",
+        a: "Not if you need delays and scroll interruptions. ScreenZen does that. Anicca trains noticing with bells and short sits. They address different halves of the phone habit.",
       },
       {
         q: "Does Anicca interrupt scrolling?",
-        a: "No. Anicca does not touch other apps. It sends one short, personal line by notification at a time you pick, chosen from your onboarding answers, with daily check-ins and chat.",
+        a: "No. Anicca does not touch other apps. It rings an awareness bell during the day and offers one short practice when you open it.",
       },
       {
         q: "Is Anicca free?",
@@ -491,7 +491,7 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
       },
       {
         q: "Can I use ScreenZen and Anicca together?",
-        a: "Yes. ScreenZen adds friction to opening apps; Anicca puts one line in front of you at the time you chose. They do not conflict.",
+        a: "Yes. ScreenZen adds friction to opening apps; Anicca adds a bell and a short practice. They do not conflict.",
       },
     ],
     relatedAlternatives: ["opal", "one-sec", "freedom"],
@@ -519,21 +519,21 @@ export const ALTERNATIVE_PAGES: AlternativePage[] = [
     description:
       "Looking for a Balance alternative? Compare Balance (personalized guided meditation, checked 2026-12-20) with Anicca and other quiet-moment apps.",
     answer:
-      "Balance is a personalized guided meditation program for stress and sleep (App Store listing; 4.88 from 120,926 ratings, version 1.217.0, checked 2026-12-20). If you want guided meditation sessions tailored to your answers, Balance is a strong pick. Anicca is not a meditation course: it sends one short, personal line by notification at a time you pick, chosen from your answers.",
+      "Balance is a personalized guided meditation program for stress and sleep (App Store listing; 4.88 from 120,926 ratings, version 1.217.0, checked 2026-12-20). If you want guided meditation sessions tailored to your answers, Balance is a strong pick. Anicca is not a course. It is an AI elder who offers one short Buddhist practice that fits the hour: a talk, an awareness bell, a sit or a kind deed.",
     bestForCompetitor:
       "Pick Balance if you want guided meditation sessions and a program that adapts to your meditation experience and goals.",
     bestForAnicca:
-      "Pick Anicca if you want one short line at the time you chose and no session to sit through, with daily check-ins and chat.",
+      "Pick Anicca if you want a short daily practice from Buddhist teachings, with an AI elder who chooses what fits the hour.",
     aniccaLimits:
-      "Anicca is a support tool, not a medical treatment. It has no guided audio or meditation program. No Manager model serves the product today.",
+      "Anicca is a support tool, not a medical treatment. It has no guided program tailored session by session. No Manager model serves the product today.",
     faq: [
       {
         q: "Is Anicca a good Balance alternative?",
-        a: "If you want guided meditation sessions, Balance fits better. If you want one sentence by notification at a time you chose, Anicca is built for that.",
+        a: "If you want guided sessions tailored to your answers, Balance fits better. If you want one short Buddhist teaching and practice a day, Anicca is built for that.",
       },
       {
         q: "Does Anicca have meditation audio?",
-        a: "No. Anicca sends one short, personal line at a time picked from your onboarding answers, with daily check-ins and chat. There is no audio library.",
+        a: "Yes, simply: 1 to 60 minutes with bells at the start and end and short words from the elder, plus short spoken talks. Sits of up to 15 minutes are free.",
       },
       {
         q: "Is Anicca free?",

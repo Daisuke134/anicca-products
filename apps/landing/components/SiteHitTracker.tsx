@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { ctFromHref, trackEvent, trackPageview } from '@/lib/site-hit';
+import { ctFromHref, isAppStoreLink, trackEvent, trackPageview } from '@/lib/site-hit';
 
 export default function SiteHitTracker() {
   const pathname = usePathname();
@@ -34,7 +34,7 @@ export default function SiteHitTracker() {
         const articleSlug = path.slice('/blog/'.length);
         trackEvent('line_sticker_click', { type: productId, ct: articleSlug, path });
       }
-      if (!/apps\.apple\.com/i.test(href)) return;
+      if (!isAppStoreLink(href)) return;
       trackEvent('app_store_click', { ct: ctFromHref(href) });
     }
     document.addEventListener('click', onClick, true);

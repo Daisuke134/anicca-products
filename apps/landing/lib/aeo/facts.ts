@@ -1,36 +1,35 @@
-export const AEO_CHECKED = "2026-12-20";
+export const AEO_CHECKED = "2026-12-27";
 
 export const APP_STORE_APP_ID = "6755129214";
 
-// Facts below were re-checked on 2026-12-20 (JST):
+// Facts below were re-checked on 2026-12-27 (JST):
 // - App Store listing via iTunes Lookup API (apps.apple.com id6755129214)
-// - aniccaai.com/affirmation-app (Lock Screen widget copy)
-// - Daisuke134/anicca main: apps/mobile/anicca-ios/AniccaWidget/* (widgets + Live Activity)
+// - Daisuke134/anicca main: apps/mobile/anicca-ios/AniccaWidget/* and aniccaios/V13/Elder/*
 // Nothing here may claim a Manager model is serving the product today.
 export const ANICCA_FACTS = {
-  name: "Anicca: Nudges & Streaks",
-  version: "1.12.4",
-  versionDate: "2026-12-15",
+  name: "Anicca – Buddhist AI Elder",
+  version: "1.13.0",
+  versionDate: "2026-12-27",
   rating: 5.0,
   ratingCount: 1,
   minOs: "iOS 16.6+",
   appStoreUrl: `https://apps.apple.com/app/id${APP_STORE_APP_ID}`,
   whatItIs:
-    "An iPhone self-care app. The current App Store release sends one short, personal line at a time that the user picks, chosen from the user's answers, with daily check-ins and chat. No streaks.",
+    "A daily Buddhist practice for iPhone, led by an AI elder who speaks first. Short talks from Theravada Buddhist teachings, awareness bells, meditation from 1 to 60 minutes, walking meditation, kind deeds and the five precepts. Sits of up to 15 minutes are free.",
   price:
     "Anicca is free to download with optional in-app purchases. Check the Apple purchase screen for available plans, local prices and terms before you confirm a purchase.",
   timing:
-    "Picks one short line from your onboarding answers and delivers it by notification at a time you pick, with daily check-ins and chat. Simulation-driven choice is what comes next; no Manager model serves the product today.",
+    "Awareness bells arrive by notification during the day. When you open the app, the elder already has one practice that fits the hour. It takes today’s practice into account, and no Manager model serves the product today.",
   widgets:
-    "Lock Screen widget (listed on the Anicca product page). The iOS source on main includes Home and Lock Screen widgets, a Live Activity, and an iOS 18 Control Widget (checked 2026-12-20).",
-  platforms: "iPhone only, iOS 16.6 or later (App Store listing, checked 2026-12-20).",
+    "Home Screen and Lock Screen widgets show today’s noticing, good deeds and your days of practice. Walking meditation shows your time on the Lock Screen (iOS source and App Store listing, checked 2026-12-27).",
+  platforms: "iPhone only, iOS 16.6 or later (App Store listing, checked 2026-12-27).",
   privacy:
-    "Name, age and gender stay on your device per the App Store release notes for 1.12.1; raw behavior data is private and not sold (company.md).",
+    "You can see what the elder remembers and delete it from the device. The app collects how you use it and the answers you tap, to improve it (App Store listing, checked 2026-12-27).",
   limits:
-    "Anicca is a support tool, not a medical treatment or a diagnosis. It is new and small: 1 App Store rating on 2026-12-20 (version 1.12.4). No Manager model serves the product today, and simulation-driven choice is not shipped yet.",
+    "Anicca is a support tool, not a medical treatment or a diagnosis. The elder and its voice are AI. It is new and small: 1 US App Store rating on 2026-12-27 (version 1.13.0). No Manager model serves the product today.",
 } as const;
 
 export const USE_SCREENSHOT = {
-  src: "/screenshots/en/nudge-card.png",
-  alt: "Anicca iPhone screenshot: a short card with one line",
+  src: "/screenshots/en/elder-store-1.jpg",
+  alt: "Anicca on the App Store: the AI elder sits by a cracked glass and says: But to me, this glass is already broken.",
 };

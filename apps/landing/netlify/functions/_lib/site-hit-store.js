@@ -15,7 +15,7 @@ const REDIRECT_CODES = new Set([...require('./anicca-redirect-codes.json'), 'oth
 const MAX_PATH_LEN = 180;
 const MAX_ATTR_LEN = 64;
 const MAX_ATTR_VALUES = 200;
-const MAX_PATHS = 400;
+const MAX_PATHS = 2000;
 const MAX_EVENTS = 200;
 
 const ALLOWED_EVENTS = new Set([

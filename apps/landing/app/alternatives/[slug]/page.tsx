@@ -11,6 +11,7 @@ import {
   aeoJsonLd,
 } from "@/components/aeo/AeoShared";
 import {
+  AEO_CHECKED,
   ANICCA_FACTS,
   allAlternativeSlugs,
   findAlternativePage,
@@ -59,7 +60,7 @@ export default function AlternativeDetailPage({ params }: PageProps) {
     ["Privacy", ANICCA_FACTS.privacy, page.privacy],
     [
       `Listed facts (checked ${page.checked})`,
-      `Version ${ANICCA_FACTS.version} (${ANICCA_FACTS.versionDate}), ${ANICCA_FACTS.rating} from ${ANICCA_FACTS.ratingCount} rating, ${ANICCA_FACTS.minOs} — US App Store listing.`,
+      `Version ${ANICCA_FACTS.version} (${ANICCA_FACTS.versionDate}, checked ${AEO_CHECKED}), ${ANICCA_FACTS.rating} from ${ANICCA_FACTS.ratingCount} rating, ${ANICCA_FACTS.minOs} — US App Store listing.`,
       `${page.seller}, version ${page.version}, updated ${page.updated}, ${page.rating} from ${page.ratingCount.toLocaleString("en-US")} ratings, ${page.minOs} — US App Store listing.`,
     ],
   ];

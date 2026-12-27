@@ -72,7 +72,7 @@ export default function ModelsHubPage() {
             </li>
           </ul>
         </section>
-        <CheckedLine checked="2026-12-20" />
+        <CheckedLine checked="2026-12-27" />
       </AeoMain>
     </>
   );

@@ -107,3 +107,15 @@ export function ctFromHref(href: string): string | undefined {
     return undefined;
   }
 }
+
+export function isAppStoreLink(href: string): boolean {
+  try {
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://aniccaai.com';
+    const url = new URL(href, origin);
+    if (url.origin === 'https://apps.apple.com') return true;
+    return (url.origin === origin || url.origin === 'https://aniccaai.com')
+      && (url.pathname === '/go/anicca' || url.pathname === '/go/anicca/');
+  } catch {
+    return false;
+  }
+}
