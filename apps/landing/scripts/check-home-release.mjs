@@ -49,6 +49,7 @@ for (const file of ['index.html','en.html','ja.html','managerbench.html','manage
     continue;
   }
   if (previous) continue;
+  assert.doesNotMatch(page, /\bid\s*=\s*["']version-note["']/i, file+' still has the prerelease version-note');
   // App-first home (2026-12-26 founder directive): one install CTA, real
   // screens first, no dashboard/contract/comedy/game links in the main flow.
   assert.doesNotMatch(page,/data-bench=|data-combo=|aria-controls="home-|id="matched-pilot"/,file+' still contains comparison details');

@@ -42,6 +42,16 @@ for (const [page, label, fragment] of [
   });
 }
 
+test('old App Store notice is accepted only when verifying a rollback target', t => {
+  const note = '<p class="sub" id="version-note">Preview of Anicca 1.13.0.</p>';
+  const check = fixture(t);
+  const result = check('ja', note);
+  assert.equal(result.status, 1, result.stderr);
+  assert.match(result.stderr, /ja.html.*version-note/);
+  const prior = fixture(t, home, ['--prior-revision'])('ja', note);
+  assert.equal(prior.status, 0, prior.stderr);
+});
+
 test('keeps research, reviews and unrelated fragments accessible', t => {
   const result = fixture(t)('en', '<a href="#survey-methods">World Values Survey</a>' +
     '<div class="questionnaire-methods">Seven days of data</div>' +

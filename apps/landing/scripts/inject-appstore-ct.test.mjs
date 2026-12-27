@@ -45,6 +45,21 @@ function runRuntime(search, links, path = "/en") {
   return links.map((link) => link.href);
 }
 
+test("the iPhone guide preserves its own campaign and the other apps' original links", () => {
+  const route = "/buddhist-meditation-app/";
+  const source = readFileSync(new URL("../public" + route + "index.html", import.meta.url), "utf8");
+  const exportHtml = injectHtml(source, { route });
+  const urls = (html) => Array.from(html.matchAll(/href="(https:\/\/apps\.apple\.com\/[^"]+)"/g),
+    ([, raw]) => raw.replaceAll("&amp;", "&"));
+  const original = urls(source);
+  assert.equal(original.length, 5);
+  for (const query of ["", "?ct=from_social"]) {
+    const links = urls(exportHtml).map(fakeLink);
+    if (exportHtml.includes(RUNTIME_MARKER)) runRuntime(query, links, route);
+    assert.deepEqual(links.map((a) => a.href), original);
+  }
+});
+
 test("homepage CTA gains the locale campaign and Apple's provider token", () => {
   const href = addCampaignToHref("https://apps.apple.com/app/id6755129214", "home_en");
   const url = new URL(href);
