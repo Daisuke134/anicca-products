@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<rect width="1200" height="560" fill="#ffffff"/>
+<text x="60" y="60" font-family="sans-serif" font-size="36" font-weight="bold" fill="#14213d">Seconds for a slow reader (5 words/sec) to finish the hook line</text>
+<text x="60" y="148" font-family="sans-serif" font-size="30" fill="#222">6-word line</text><rect x="330" y="110" width="380" height="52" fill="#2a9d8f"/><text x="725" y="148" font-family="sans-serif" font-size="30" fill="#222">1.2 s</text><text x="60" y="258" font-family="sans-serif" font-size="30" fill="#222">7-word line</text><rect x="330" y="220" width="443" height="52" fill="#2a9d8f"/><text x="788" y="258" font-family="sans-serif" font-size="30" fill="#222">1.4 s</text><text x="60" y="368" font-family="sans-serif" font-size="30" fill="#222">10-word line</text><rect x="330" y="330" width="633" height="52" fill="#e76f51"/><text x="978" y="368" font-family="sans-serif" font-size="30" fill="#222">2.0 s</text>
+<line x1="868" y1="90" x2="868" y2="460" stroke="#14213d" stroke-width="4" stroke-dasharray="10 8"/>
+<text x="718" y="510" font-family="sans-serif" font-size="28" fill="#14213d">1.7 s average mobile attention window</text>
+</svg>
