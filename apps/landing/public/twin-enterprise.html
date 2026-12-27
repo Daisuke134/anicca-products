@@ -5,108 +5,133 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Anicca · Enterprise Digital Twin — 反応シミュレーション</title>
 <meta name="description" content="企業のペルソナセットで施策への反応をシミュレーションし、何もしない場合と比較します。実在個人の意見ではありません。" />
+<link rel="stylesheet" href="data:text/css;base64,LyogR2VuZXJhdGVkIGJ5IGRlc2lnbi9hc3RyeXgvYnVpbGQubWpzIGZyb20gdGhlbWUvYW5pY2NhLXdlYi5tanMuIERvIG5vdCBlZGl0LgogKiBGb3Igc2NyZWVucyB0aGF0IGFyZSBub3QgUmVhY3Q6IGxpbmsgdGhpcyBmaWxlLCB0aGVuIHVzZSB2YXIoLS1jb2xvci3igKYpLCB2YXIoLS1zcGFjaW5nLeKApiksCiAqIHZhcigtLXJhZGl1cy3igKYpIGFuZCB2YXIoLS10ZXh0LeKApikuIFJlYWN0IHNjcmVlbnMgdXNlIGRpc3QvYW5pY2NhLXdlYi5jc3Mgd2l0aCBBc3RyeXggY29tcG9uZW50cy4gKi8KOnJvb3QgewogIGNvbG9yLXNjaGVtZTogbGlnaHQgZGFyazsKICAtLWNvbG9yLWFjY2VudDogI0U2QTIzQzsKICAtLWNvbG9yLWFjY2VudC1tdXRlZDogbGlnaHQtZGFyaygjRkJFOUNCLCAjNDQzMjFBKTsKICAtLWNvbG9yLW9uLWFjY2VudDogIzFGMjEyQjsKICAtLWNvbG9yLW5ldXRyYWw6IGxpZ2h0LWRhcmsoIzAwMDAwMDBGLCAjZmZmZmZmMUEpOwogIC0tY29sb3ItYmFja2dyb3VuZC1zdXJmYWNlOiBsaWdodC1kYXJrKCNGRkZGRkYsICMxQTI0MUQpOwogIC0tY29sb3ItYmFja2dyb3VuZC1ib2R5OiBsaWdodC1kYXJrKCNGRUY5RjEsICMxMjFBMTUpOwogIC0tY29sb3Itb3ZlcmxheTogbGlnaHQtZGFyaygjMDAwMDAwODAsICMwMDAwMDBDQyk7CiAgLS1jb2xvci1vdmVybGF5LWhvdmVyOiBsaWdodC1kYXJrKCMwMDAwMDAwRCwgI2ZmZmZmZjBEKTsKICAtLWNvbG9yLW92ZXJsYXktcHJlc3NlZDogbGlnaHQtZGFyaygjMDAwMDAwMUEsICNmZmZmZmYxQSk7CiAgLS1jb2xvci1iYWNrZ3JvdW5kLW11dGVkOiBsaWdodC1kYXJrKCNGNkYwRTUsICMxQTI0MUQpOwogIC0tY29sb3ItdGV4dC1wcmltYXJ5OiBsaWdodC1kYXJrKCMxRjIxMkIsICNGMUY0RUMpOwogIC0tY29sb3ItdGV4dC1zZWNvbmRhcnk6IGxpZ2h0LWRhcmsoIzYwNjM3MCwgI0E5QjBBNik7CiAgLS1jb2xvci10ZXh0LWRpc2FibGVkOiBsaWdodC1kYXJrKCM5MTkxOTEsICM1MjUyNTIpOwogIC0tY29sb3ItdGV4dC1hY2NlbnQ6IGxpZ2h0LWRhcmsoIzhBNEYxMiwgI0YwQkM2Qik7CiAgLS1jb2xvci1vbi1kYXJrOiAjZmZmZmZmOwogIC0tY29sb3Itb24tbGlnaHQ6ICMxMTExMTE7CiAgLS1jb2xvci1pY29uLWFjY2VudDogbGlnaHQtZGFyaygjOEE0RjEyLCAjRjBCQzZCKTsKICAtLWNvbG9yLWljb24tcHJpbWFyeTogbGlnaHQtZGFyaygjMUYyMTJCLCAjRjFGNEVDKTsKICAtLWNvbG9yLWljb24tc2Vjb25kYXJ5OiBsaWdodC1kYXJrKCM2MDYzNzAsICNBOUIwQTYpOwogIC0tY29sb3ItaWNvbi1kaXNhYmxlZDogbGlnaHQtZGFyaygjOTE5MTkxLCAjNTI1MjUyKTsKICAtLWNvbG9yLWJhY2tncm91bmQtY2FyZDogbGlnaHQtZGFyaygjRkZGRkZGLCAjMUYyQTIyKTsKICAtLWNvbG9yLWJhY2tncm91bmQtcG9wb3ZlcjogbGlnaHQtZGFyaygjRkZGRkZGLCAjMUYyQTIyKTsKICAtLWNvbG9yLWJhY2tncm91bmQtaW52ZXJ0ZWQ6IGxpZ2h0LWRhcmsoIzFCM0IyQiwgI0YxRjRFQyk7CiAgLS1jb2xvci1iYWNrZ3JvdW5kLWVycm9yLWludmVydGVkOiBsaWdodC1kYXJrKCNhZjEzMjAsICNiZTRlNDkpOwogIC0tY29sb3ItaW5mbzogbGlnaHQtZGFyaygjMDA3NGUyLCAjNmQ5Y2ZlKTsKICAtLWNvbG9yLWluZm8tbXV0ZWQ6IGxpZ2h0LWRhcmsoI2I5ZDdmZiwgIzg4YmNmZjNEKTsKICAtLWNvbG9yLW9uLWluZm86IGxpZ2h0LWRhcmsoI2ZmZmZmZiwgIzExMTExMSk7CiAgLS1jb2xvci1zdWNjZXNzOiBsaWdodC1kYXJrKCMxOTgxMDAsICM2NGFmNGMpOwogIC0tY29sb3Itc3VjY2Vzcy1tdXRlZDogbGlnaHQtZGFyaygjYmNlMGJiLCAjOTBjYTkwM0QpOwogIC0tY29sb3Itb24tc3VjY2VzczogbGlnaHQtZGFyaygjZmZmZmZmLCAjMTExMTExKTsKICAtLWNvbG9yLWVycm9yOiBsaWdodC1kYXJrKCNjOTMwM2EsICNmZjcwNWQpOwogIC0tY29sb3ItZXJyb3ItbXV0ZWQ6IGxpZ2h0LWRhcmsoI2ZmYzRiZSwgI2ZmOTg5MDNEKTsKICAtLWNvbG9yLW9uLWVycm9yOiBsaWdodC1kYXJrKCNmZmZmZmYsICMxMTExMTEpOwogIC0tY29sb3Itd2FybmluZzogI2ZmY2UyZjsKICAtLWNvbG9yLXdhcm5pbmctbXV0ZWQ6IGxpZ2h0LWRhcmsoI2ZhZTE5ZSwgI2UyYjYyMzNEKTsKICAtLWNvbG9yLW9uLXdhcm5pbmc6ICMxMTExMTE7CiAgLS1jb2xvci10ZXh0LWluZm86IGxpZ2h0LWRhcmsoIzAwNjdjZSwgI2ExY2FmZik7CiAgLS1jb2xvci10ZXh0LXN1Y2Nlc3M6IGxpZ2h0LWRhcmsoIzJmN2QzMywgIzkwY2E5MCk7CiAgLS1jb2xvci10ZXh0LXdhcm5pbmc6IGxpZ2h0LWRhcmsoIzgzNjcwMCwgI2VlYzQ0OCk7CiAgLS1jb2xvci10ZXh0LWVycm9yOiBsaWdodC1kYXJrKCNjMDI2MmMsICNmZmFlYTcpOwogIC0tY29sb3ItaWNvbi1pbmZvOiBsaWdodC1kYXJrKCMwMDY3Y2UsICNhMWNhZmYpOwogIC0tY29sb3ItaWNvbi1zdWNjZXNzOiBsaWdodC1kYXJrKCMyZjdkMzMsICM5MGNhOTApOwogIC0tY29sb3ItaWNvbi13YXJuaW5nOiBsaWdodC1kYXJrKCM4MzY3MDAsICNlZWM0NDgpOwogIC0tY29sb3ItaWNvbi1lcnJvcjogbGlnaHQtZGFyaygjYzAyNjJjLCAjZmZhZWE3KTsKICAtLWNvbG9yLWJvcmRlci1pbmZvOiBsaWdodC1kYXJrKCMwMDY3Y2UsICNhMWNhZmYpOwogIC0tY29sb3ItYm9yZGVyLXN1Y2Nlc3M6IGxpZ2h0LWRhcmsoIzJmN2QzMywgIzkwY2E5MCk7CiAgLS1jb2xvci1ib3JkZXItd2FybmluZzogbGlnaHQtZGFyaygjODM2NzAwLCAjZWVjNDQ4KTsKICAtLWNvbG9yLWJvcmRlci1lcnJvcjogbGlnaHQtZGFyaygjYzAyNjJjLCAjZmZhZWE3KTsKICAtLWNvbG9yLW9uLWluZm8tbXV0ZWQ6IGxpZ2h0LWRhcmsoIzAwMzk3OCwgI2ExY2FmZik7CiAgLS1jb2xvci1vbi1zdWNjZXNzLW11dGVkOiBsaWdodC1kYXJrKCMwMDQ5MGIsICM5MGNhOTApOwogIC0tY29sb3Itb24td2FybmluZy1tdXRlZDogbGlnaHQtZGFyaygjNGIzOTAwLCAjZWVjNDQ4KTsKICAtLWNvbG9yLW9uLWVycm9yLW11dGVkOiBsaWdodC1kYXJrKCM3NjAwMGMsICNmZmFlYTcpOwogIC0tY29sb3ItYm9yZGVyOiBsaWdodC1kYXJrKCMxRjIxMkIxRiwgI0ZGRkZGRjFGKTsKICAtLWNvbG9yLWJvcmRlci1lbXBoYXNpemVkOiBsaWdodC1kYXJrKCMxRjIxMkIzMywgI0ZGRkZGRjMzKTsKICAtLWNvbG9yLWJvcmRlci1jb250cm9sOiBsaWdodC1kYXJrKCM4NTgwNzUsICM3RThBODApOwogIC0tY29sb3Itc2tlbGV0b246IGxpZ2h0LWRhcmsoI2Q0ZDRkNCwgIzUyNTI1Mik7CiAgLS1jb2xvci10cmFjazogbGlnaHQtZGFyaygjYzZjNmM2LCAjNWU1ZTVlKTsKICAtLWNvbG9yLXNoYWRvdzogbGlnaHQtZGFyaygjMDAwMDAwMUEsICMwMDAwMDA0RCk7CiAgLS1jb2xvci10aW50LWhvdmVyOiBsaWdodC1kYXJrKCMwMDAwMDAsICNmZmZmZmYpOwogIC0tY29sb3ItYmFja2dyb3VuZC1ibHVlOiBsaWdodC1kYXJrKCNiOWQ3ZmYsICMyNTNjNWEpOwogIC0tY29sb3ItYm9yZGVyLWJsdWU6IGxpZ2h0LWRhcmsoI2ExY2FmZiwgIzVhYTBmOCk7CiAgLS1jb2xvci1pY29uLWJsdWU6IGxpZ2h0LWRhcmsoIzAwMzk3OCwgIzg4YmNmZik7CiAgLS1jb2xvci10ZXh0LWJsdWU6IGxpZ2h0LWRhcmsoIzAwMzk3OCwgI2ExY2FmZik7CiAgLS1jb2xvci1iYWNrZ3JvdW5kLWN5YW46IGxpZ2h0LWRhcmsoIzlhZTJmNCwgIzI3NDA0Nik7CiAgLS1jb2xvci1ib3JkZXItY3lhbjogbGlnaHQtZGFyaygjODVkNWU5LCAjNDlhZGM0KTsKICAtLWNvbG9yLWljb24tY3lhbjogbGlnaHQtZGFyaygjMDA0MzUxLCAjNzFjN2RkKTsKICAtLWNvbG9yLXRleHQtY3lhbjogbGlnaHQtZGFyaygjMDA0MzUxLCAjODVkNWU5KTsKICAtLWNvbG9yLWJhY2tncm91bmQtZ3JheTogbGlnaHQtZGFyaygjZTJlMmUyLCAjMzAzMDMwKTsKICAtLWNvbG9yLWJvcmRlci1ncmF5OiBsaWdodC1kYXJrKCNkNGQ0ZDQsICMyNjI2MjYpOwogIC0tY29sb3ItaWNvbi1ncmF5OiBsaWdodC1kYXJrKCM0NzQ3NDcsICM5ZTllOWUpOwogIC0tY29sb3ItdGV4dC1ncmF5OiBsaWdodC1kYXJrKCMxYjFiMWIsICNkNGQ0ZDQpOwogIC0tY29sb3ItYmFja2dyb3VuZC1ncmVlbjogbGlnaHQtZGFyaygjYmNlMGJiLCAjMmI0MjJiKTsKICAtLWNvbG9yLWJvcmRlci1ncmVlbjogbGlnaHQtZGFyaygjYWFkNGE5LCAjNmFiMjZiKTsKICAtLWNvbG9yLWljb24tZ3JlZW46IGxpZ2h0LWRhcmsoIzAwNDkwYiwgIzkwY2E5MCk7CiAgLS1jb2xvci10ZXh0LWdyZWVuOiBsaWdodC1kYXJrKCMwMDQ5MGIsICM5MGNhOTApOwogIC0tY29sb3ItYmFja2dyb3VuZC1vcmFuZ2U6IGxpZ2h0LWRhcmsoI2ZmYzdhMSwgIzUwMzQyNCk7CiAgLS1jb2xvci1ib3JkZXItb3JhbmdlOiBsaWdodC1kYXJrKCNmZmM3YTEsICNkZjg0M2YpOwogIC0tY29sb3ItaWNvbi1vcmFuZ2U6IGxpZ2h0LWRhcmsoIzYyMjcwMCwgI2ZmOWU1NSk7CiAgLS1jb2xvci10ZXh0LW9yYW5nZTogbGlnaHQtZGFyaygjNjIyNzAwLCAjZmZiMzdlKTsKICAtLWNvbG9yLWJhY2tncm91bmQtcGluazogbGlnaHQtZGFyaygjZmZjMGQ3LCAjNTcyYjNkKTsKICAtLWNvbG9yLWJvcmRlci1waW5rOiBsaWdodC1kYXJrKCNmZmMwZDcsICNmYzc4YjEpOwogIC0tY29sb3ItaWNvbi1waW5rOiBsaWdodC1kYXJrKCM3MDAwM2YsICNmZDkyYmQpOwogIC0tY29sb3ItdGV4dC1waW5rOiBsaWdodC1kYXJrKCM3MDAwM2YsICNmZmE5Y2EpOwogIC0tY29sb3ItYmFja2dyb3VuZC1wdXJwbGU6IGxpZ2h0LWRhcmsoI2Y3ZDVmZiwgIzRhMmY1MSk7CiAgLS1jb2xvci1ib3JkZXItcHVycGxlOiBsaWdodC1kYXJrKCNmM2JmZmYsICNkODg1ZWIpOwogIC0tY29sb3ItaWNvbi1wdXJwbGU6IGxpZ2h0LWRhcmsoIzVjMGU2YywgI2U0OTZmNik7CiAgLS1jb2xvci10ZXh0LXB1cnBsZTogbGlnaHQtZGFyaygjNWMwZTZjLCAjZWFhY2Y4KTsKICAtLWNvbG9yLWJhY2tncm91bmQtcmVkOiBsaWdodC1kYXJrKCNmZmM0YmUsICM1YjJiMjgpOwogIC0tY29sb3ItYm9yZGVyLXJlZDogbGlnaHQtZGFyaygjZmZhZWE3LCAjZmE2NzYyKTsKICAtLWNvbG9yLWljb24tcmVkOiBsaWdodC1kYXJrKCM3NjAwMGMsICNmZjk4OTApOwogIC0tY29sb3ItdGV4dC1yZWQ6IGxpZ2h0LWRhcmsoIzc2MDAwYywgI2ZmYWVhNyk7CiAgLS1jb2xvci1iYWNrZ3JvdW5kLXRlYWw6IGxpZ2h0LWRhcmsoI2E5ZTJkNiwgIzI4NDEzYyk7CiAgLS1jb2xvci1ib3JkZXItdGVhbDogbGlnaHQtZGFyaygjOTBkN2M4LCAjNGZiMWEwKTsKICAtLWNvbG9yLWljb24tdGVhbDogbGlnaHQtZGFyaygjMDA0NjNkLCAjODFjOWJiKTsKICAtLWNvbG9yLXRleHQtdGVhbDogbGlnaHQtZGFyaygjMDA0NjNkLCAjOTBkN2M4KTsKICAtLWNvbG9yLWJhY2tncm91bmQteWVsbG93OiBsaWdodC1kYXJrKCNmYWUxOWUsICM0NTNhMWMpOwogIC0tY29sb3ItYm9yZGVyLXllbGxvdzogbGlnaHQtZGFyaygjZTNjMzZjLCAjYzI5OTAwKTsKICAtLWNvbG9yLWljb24teWVsbG93OiBsaWdodC1kYXJrKCM0YjM5MDAsICNlMmI2MjMpOwogIC0tY29sb3ItdGV4dC15ZWxsb3c6IGxpZ2h0LWRhcmsoIzRiMzkwMCwgI2VlYzQ0OCk7CiAgLS1zcGFjaW5nLTA6IDByZW07CiAgLS1zcGFjaW5nLTAtNTogMC4xMjVyZW07CiAgLS1zcGFjaW5nLTE6IDAuMjVyZW07CiAgLS1zcGFjaW5nLTEtNTogMC4zNzVyZW07CiAgLS1zcGFjaW5nLTI6IDAuNXJlbTsKICAtLXNwYWNpbmctMzogMC43NXJlbTsKICAtLXNwYWNpbmctNDogMXJlbTsKICAtLXNwYWNpbmctNTogMS4yNXJlbTsKICAtLXNwYWNpbmctNjogMS41cmVtOwogIC0tc3BhY2luZy03OiAxLjc1cmVtOwogIC0tc3BhY2luZy04OiAycmVtOwogIC0tc3BhY2luZy05OiAyLjI1cmVtOwogIC0tc3BhY2luZy0xMDogMi41cmVtOwogIC0tc3BhY2luZy0xMTogMi43NXJlbTsKICAtLXNwYWNpbmctMTI6IDNyZW07CiAgLS1zaXplLWVsZW1lbnQtc206IDI4cHg7CiAgLS1zaXplLWVsZW1lbnQtbWQ6IDMycHg7CiAgLS1zaXplLWVsZW1lbnQtbGc6IDM2cHg7CiAgLS1ib3JkZXItd2lkdGg6IDFweDsKICAtLWZvY3VzLW91dGxpbmUtd2lkdGg6IDJweDsKICAtLWZvY3VzLW91dGxpbmUtc3R5bGU6IHNvbGlkOwogIC0tZm9jdXMtb3V0bGluZS1jb2xvcjogbGlnaHQtZGFyaygjQjA2ODFBLCAjRjBCQzZCKTsKICAtLWZvY3VzLW91dGxpbmUtb2Zmc2V0OiAzcHg7CiAgLS1yYWRpdXMtbm9uZTogMHB4OwogIC0tcmFkaXVzLWlubmVyOiA4cHg7CiAgLS1yYWRpdXMtZWxlbWVudDogMTJweDsKICAtLXJhZGl1cy1jb250YWluZXI6IDE2cHg7CiAgLS1yYWRpdXMtcGFnZTogMS43NXJlbTsKICAtLXJhZGl1cy1jaGF0OiAyOHB4OwogIC0tcmFkaXVzLWZ1bGw6IDk5OTlweDsKICAtLXJhZGl1cy1kYXRhLWtleTogMnB4OwogIC0tc2hhZG93LWxvdzogMCAycHggNHB4IGxpZ2h0LWRhcmsob2tsY2goMCAwIDAgLyA1JSksIG9rbGNoKDAgMCAwIC8gMjUlKSksIDAgNHB4IDhweCBsaWdodC1kYXJrKG9rbGNoKDAgMCAwIC8gMTAlKSwgb2tsY2goMCAwIDAgLyA0MCUpKSwgaW5zZXQgMCAwIDAgMXB4IGxpZ2h0LWRhcmsodHJhbnNwYXJlbnQsIG9rbGNoKDEgMCAwIC8gOCUpKTsKICAtLXNoYWRvdy1tZWQ6IDAgMnB4IDRweCBsaWdodC1kYXJrKG9rbGNoKDAgMCAwIC8gNSUpLCBva2xjaCgwIDAgMCAvIDM1JSkpLCAwIDRweCAxMnB4IGxpZ2h0LWRhcmsob2tsY2goMCAwIDAgLyAxMCUpLCBva2xjaCgwIDAgMCAvIDUwJSkpLCBpbnNldCAwIDAgMCAxcHggbGlnaHQtZGFyayh0cmFuc3BhcmVudCwgb2tsY2goMSAwIDAgLyAxMiUpKTsKICAtLXNoYWRvdy1oaWdoOiAwIDRweCA2cHggbGlnaHQtZGFyayhva2xjaCgwIDAgMCAvIDEwJSksIG9rbGNoKDAgMCAwIC8gNTAlKSksIDAgMTJweCAyNHB4IGxpZ2h0LWRhcmsob2tsY2goMCAwIDAgLyAxNSUpLCBva2xjaCgwIDAgMCAvIDcwJSkpLCBpbnNldCAwIDAgMCAxcHggbGlnaHQtZGFyayh0cmFuc3BhcmVudCwgb2tsY2goMSAwIDAgLyAxNSUpKTsKICAtLXNoYWRvdy1pbnNldC1ob3ZlcjogaW5zZXQgMHB4IDBweCAwcHggMnB4ICNCMDY4MUE0RDsKICAtLXNoYWRvdy1pbnNldC1zZWxlY3RlZDogaW5zZXQgMHB4IDBweCAwcHggMnB4ICNCMDY4MUE4MDsKICAtLXNoYWRvdy1pbnNldC1zdWNjZXNzOiBpbnNldCAwcHggMHB4IDBweCAycHggIzJmN2QzMzREOwogIC0tc2hhZG93LWluc2V0LXdhcm5pbmc6IGluc2V0IDBweCAwcHggMHB4IDJweCAjZjhkMzZhNEQ7CiAgLS1zaGFkb3ctaW5zZXQtZXJyb3I6IGluc2V0IDBweCAwcHggMHB4IDJweCAjZGU0NzQ1NEQ7CiAgLS1kdXJhdGlvbi1mYXN0LW1pbjogOTVtczsKICAtLWR1cmF0aW9uLWZhc3Q6IDEyNW1zOwogIC0tZHVyYXRpb24tZmFzdC1tYXg6IDE2NW1zOwogIC0tZHVyYXRpb24tbWVkaXVtLW1pbjogMjI1bXM7CiAgLS1kdXJhdGlvbi1tZWRpdW06IDMwMG1zOwogIC0tZHVyYXRpb24tbWVkaXVtLW1heDogNDAwbXM7CiAgLS1kdXJhdGlvbi1zbG93LW1pbjogNTI1bXM7CiAgLS1kdXJhdGlvbi1zbG93OiA3MDBtczsKICAtLWR1cmF0aW9uLXNsb3ctbWF4OiA5MzVtczsKICAtLWR1cmF0aW9uLWV4aXQ6IDEyNW1zOwogIC0tZWFzZS1zdGFuZGFyZDogY3ViaWMtYmV6aWVyKDAuMjQsIDEsIDAuNCwgMSk7CiAgLS1lYXNlLWVudHJhbmNlOiBjdWJpYy1iZXppZXIoMC4yNCwgMSwgMC40LCAxKTsKICAtLWVhc2UtbW92ZTogY3ViaWMtYmV6aWVyKDAuMjQsIDEsIDAuNCwgMSk7CiAgLS1lYXNlLWV4aXQ6IGN1YmljLWJlemllcigwLjMsIDAsIDAuNiwgMC42KTsKICAtLWZvbnQtZmFtaWx5LWJvZHk6IC1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgIlNGIFBybyBEaXNwbGF5IiwgSW50ZXIsICJIaXJhZ2lubyBTYW5zIiwgIk5vdG8gU2FucyBKUCIsIHN5c3RlbS11aSwgc2Fucy1zZXJpZjsKICAtLWZvbnQtZmFtaWx5LWNvZGU6IHVpLW1vbm9zcGFjZSwgIlNGIE1vbm8iLCBNb25hY28sIENvbnNvbGFzLCAiTGliZXJhdGlvbiBNb25vIiwgIkNvdXJpZXIgTmV3IiwgbW9ub3NwYWNlOwogIC0tZm9udC1mYW1pbHktaGVhZGluZzogR2VvcmdpYSwgIkhpcmFnaW5vIE1pbmNobyBQcm9OIiwgIk5vdG8gU2VyaWYgSlAiLCAiVGltZXMgTmV3IFJvbWFuIiwgc2VyaWY7CiAgLS1mb250LXNpemUtNHhzOiAwLjMxMjVyZW07CiAgLS1mb250LXNpemUtM3hzOiAwLjQzNzVyZW07CiAgLS1mb250LXNpemUtMnhzOiAwLjVyZW07CiAgLS1mb250LXNpemUteHM6IDAuNjI1cmVtOwogIC0tZm9udC1zaXplLXNtOiAwLjgxMjVyZW07CiAgLS1mb250LXNpemUtYmFzZTogMXJlbTsKICAtLWZvbnQtc2l6ZS1sZzogMS4yNXJlbTsKICAtLWZvbnQtc2l6ZS14bDogMS41NjI1cmVtOwogIC0tZm9udC1zaXplLTJ4bDogMS45Mzc1cmVtOwogIC0tZm9udC1zaXplLTN4bDogMi40Mzc1cmVtOwogIC0tZm9udC1zaXplLTR4bDogMy4wNjI1cmVtOwogIC0tZm9udC1zaXplLTV4bDogMy44MTI1cmVtOwogIC0tZm9udC13ZWlnaHQtbm9ybWFsOiA0MDA7CiAgLS1mb250LXdlaWdodC1tZWRpdW06IDUwMDsKICAtLWZvbnQtd2VpZ2h0LXNlbWlib2xkOiA2MDA7CiAgLS1mb250LXdlaWdodC1ib2xkOiA3MDA7CiAgLS10ZXh0LWhlYWRpbmctMS1zaXplOiAxLjkzNzVyZW07CiAgLS10ZXh0LWhlYWRpbmctMS13ZWlnaHQ6IDYwMDsKICAtLXRleHQtaGVhZGluZy0xLWxlYWRpbmc6IDEuNDE5NDsKICAtLXRleHQtaGVhZGluZy0yLXNpemU6IDEuNTYyNXJlbTsKICAtLXRleHQtaGVhZGluZy0yLXdlaWdodDogNjAwOwogIC0tdGV4dC1oZWFkaW5nLTItbGVhZGluZzogMS40NDsKICAtLXRleHQtaGVhZGluZy0zLXNpemU6IDEuMjVyZW07CiAgLS10ZXh0LWhlYWRpbmctMy13ZWlnaHQ6IDYwMDsKICAtLXRleHQtaGVhZGluZy0zLWxlYWRpbmc6IDEuNDsKICAtLXRleHQtaGVhZGluZy00LXNpemU6IDFyZW07CiAgLS10ZXh0LWhlYWRpbmctNC13ZWlnaHQ6IDYwMDsKICAtLXRleHQtaGVhZGluZy00LWxlYWRpbmc6IDEuNTsKICAtLXRleHQtaGVhZGluZy01LXNpemU6IDAuODEyNXJlbTsKICAtLXRleHQtaGVhZGluZy01LXdlaWdodDogNjAwOwogIC0tdGV4dC1oZWFkaW5nLTUtbGVhZGluZzogMS41Mzg1OwogIC0tdGV4dC1oZWFkaW5nLTYtc2l6ZTogMC42MjVyZW07CiAgLS10ZXh0LWhlYWRpbmctNi13ZWlnaHQ6IDYwMDsKICAtLXRleHQtaGVhZGluZy02LWxlYWRpbmc6IDEuNjsKICAtLXRleHQtYm9keS1zaXplOiAxcmVtOwogIC0tdGV4dC1ib2R5LXdlaWdodDogNDAwOwogIC0tdGV4dC1ib2R5LWxlYWRpbmc6IDEuNTsKICAtLXRleHQtbGFyZ2Utc2l6ZTogMS4yNXJlbTsKICAtLXRleHQtbGFyZ2Utd2VpZ2h0OiA2MDA7CiAgLS10ZXh0LWxhcmdlLWxlYWRpbmc6IDEuNDsKICAtLXRleHQtbGFiZWwtc2l6ZTogMXJlbTsKICAtLXRleHQtbGFiZWwtd2VpZ2h0OiA1MDA7CiAgLS10ZXh0LWxhYmVsLWxlYWRpbmc6IDEuNTsKICAtLXRleHQtY29kZS1zaXplOiAxcmVtOwogIC0tdGV4dC1jb2RlLXdlaWdodDogNDAwOwogIC0tdGV4dC1jb2RlLWxlYWRpbmc6IDEuNTsKICAtLXRleHQtc3VwcG9ydGluZy1zaXplOiAwLjgxMjVyZW07CiAgLS10ZXh0LXN1cHBvcnRpbmctd2VpZ2h0OiA0MDA7CiAgLS10ZXh0LXN1cHBvcnRpbmctbGVhZGluZzogMS41Mzg1OwogIC0tdGV4dC1kaXNwbGF5LTEtc2l6ZTogMy44MTI1cmVtOwogIC0tdGV4dC1kaXNwbGF5LTEtd2VpZ2h0OiA0MDA7CiAgLS10ZXh0LWRpc3BsYXktMS1sZWFkaW5nOiAxLjI0NTk7CiAgLS10ZXh0LWRpc3BsYXktMi1zaXplOiAzLjA2MjVyZW07CiAgLS10ZXh0LWRpc3BsYXktMi13ZWlnaHQ6IDQwMDsKICAtLXRleHQtZGlzcGxheS0yLWxlYWRpbmc6IDEuMjI0NTsKICAtLXRleHQtZGlzcGxheS0zLXNpemU6IDIuNDM3NXJlbTsKICAtLXRleHQtZGlzcGxheS0zLXdlaWdodDogNDAwOwogIC0tdGV4dC1kaXNwbGF5LTMtbGVhZGluZzogMS4yMzA4OwogIC0tY29sb3ItZGF0YS1jYXRlZ29yaWNhbC1ibHVlOiBsaWdodC1kYXJrKCMxZTgxZjAsICM1YWEwZjgpOwogIC0tY29sb3ItZGF0YS1jYXRlZ29yaWNhbC1vcmFuZ2U6IGxpZ2h0LWRhcmsoI2Q5NzAwMCwgI2ViOTM1Mik7CiAgLS1jb2xvci1kYXRhLWNhdGVnb3JpY2FsLXB1cnBsZTogbGlnaHQtZGFyaygjOWYzY2I1LCAjYjg3MGM5KTsKICAtLWNvbG9yLWRhdGEtY2F0ZWdvcmljYWwtZ3JlZW46IGxpZ2h0LWRhcmsoIzRhOTg0YywgIzg1YmI4NSk7CiAgLS1jb2xvci1kYXRhLWNhdGVnb3JpY2FsLXBpbms6IGxpZ2h0LWRhcmsoI2UyNTc5NiwgI2ZkOTJiZCk7CiAgLS1jb2xvci1kYXRhLWNhdGVnb3JpY2FsLWN5YW46IGxpZ2h0LWRhcmsoIzAwODU5ZCwgIzM1YTBiNyk7CiAgLS1jb2xvci1kYXRhLWNhdGVnb3JpY2FsLXJlZDogbGlnaHQtZGFyaygjZWQ1NzUzLCAjZWU3MzZjKTsKICAtLWNvbG9yLWRhdGEtY2F0ZWdvcmljYWwtdGVhbDogbGlnaHQtZGFyaygjMDA5OTg2LCAjNGZiMWEwKTsKICAtLWNvbG9yLWRhdGEtY2F0ZWdvcmljYWwtYnJvd246IGxpZ2h0LWRhcmsoIzllNTUwMCwgI2M2N2UzNSk7CiAgLS1jb2xvci1kYXRhLWNhdGVnb3JpY2FsLWluZGlnbzogbGlnaHQtZGFyaygjN2I4MGZhLCAjYThiMmZmKTsKICAtLWNvbG9yLWRhdGEtbmV1dHJhbDogbGlnaHQtZGFyaygjODQ4NDg0LCAjOWU5ZTllKTsKICAtLWNvbG9yLWRhdGEtYmx1ZS01OiBsaWdodC1kYXJrKCMwMDQ1OGMsICMyYjQ4NmMpOwogIC0tY29sb3ItZGF0YS1ibHVlLTQ6IGxpZ2h0LWRhcmsoIzAwNjdjZSwgIzM0NmJiMSk7CiAgLS1jb2xvci1kYXRhLWJsdWUtMzogbGlnaHQtZGFyaygjMzQ4ZmZkLCAjNGE5MmViKTsKICAtLWNvbG9yLWRhdGEtYmx1ZS0yOiAjODhiY2ZmOwogIC0tY29sb3ItZGF0YS1ibHVlLTE6ICNkMGU1ZmY7CiAgLS1jb2xvci1kYXRhLXNoYW1yb2NrLTU6IGxpZ2h0LWRhcmsoIzBiNTYxNSwgIzM0NGUzNCk7CiAgLS1jb2xvci1kYXRhLXNoYW1yb2NrLTQ6IGxpZ2h0LWRhcmsoIzJmN2QzMywgIzQ5Nzg0OSk7CiAgLS1jb2xvci1kYXRhLXNoYW1yb2NrLTM6IGxpZ2h0LWRhcmsoIzU5YTU1YiwgIzY1YTI2Nik7CiAgLS1jb2xvci1kYXRhLXNoYW1yb2NrLTI6IGxpZ2h0LWRhcmsoIzkwY2E5MCwgIzk3Yzg5Nyk7CiAgLS1jb2xvci1kYXRhLXNoYW1yb2NrLTE6IGxpZ2h0LWRhcmsoI2NiZWVjYSwgI2NlZWNjZSk7CiAgLS1jb2xvci1kYXRhLW9yYW5nZS01OiBsaWdodC1kYXJrKCM3MzMxMDAsICM2MDNkMmEpOwogIC0tY29sb3ItZGF0YS1vcmFuZ2UtNDogbGlnaHQtZGFyaygjYTU0ZjAwLCAjOWI1NjI3KTsKICAtLWNvbG9yLWRhdGEtb3JhbmdlLTM6IGxpZ2h0LWRhcmsoI2Q5NzAwMCwgI2QxNzYyYik7CiAgLS1jb2xvci1kYXRhLW9yYW5nZS0yOiBsaWdodC1kYXJrKCNmZjllNTUsICNmN2EyNjYpOwogIC0tY29sb3ItZGF0YS1vcmFuZ2UtMTogI2ZmZGFjMjsKICAtLWNvbG9yLWRhdGEtcGluay01OiBsaWdodC1kYXJrKCM4MzAwNGIsICM2NjM0NDkpOwogIC0tY29sb3ItZGF0YS1waW5rLTQ6IGxpZ2h0LWRhcmsoI2I1Mjk3MCwgI2ExNDc2ZSk7CiAgLS1jb2xvci1kYXRhLXBpbmstMzogbGlnaHQtZGFyaygjZTI1Nzk2LCAjZDc2Mzk1KTsKICAtLWNvbG9yLWRhdGEtcGluay0yOiBsaWdodC1kYXJrKCNmZjkwYmQsICNmZDkyYmQpOwogIC0tY29sb3ItZGF0YS1waW5rLTE6ICNmZmQ1ZTQ7CiAgLS1jb2xvci1kYXRhLXB1cnBsZS01OiBsaWdodC1kYXJrKCM2YjE4N2MsICM1ODM5NWYpOwogIC0tY29sb3ItZGF0YS1wdXJwbGUtNDogbGlnaHQtZGFyaygjOTEzMGE3LCAjODk1MTk2KTsKICAtLWNvbG9yLWRhdGEtcHVycGxlLTM6IGxpZ2h0LWRhcmsoI2JiNWZkMSwgI2I4NzBjOSk7CiAgLS1jb2xvci1kYXRhLXB1cnBsZS0yOiBsaWdodC1kYXJrKCNlNDk2ZjYsICNkZTljZWQpOwogIC0tY29sb3ItZGF0YS1wdXJwbGUtMTogI2Y3ZDVmZjsKICAtLWNvbG9yLWRhdGEtcmVkLTU6IGxpZ2h0LWRhcmsoIzhhMDAxMSwgIzZiMzQzMSk7CiAgLS1jb2xvci1kYXRhLXJlZC00OiBsaWdodC1kYXJrKCNjMDI2MmMsICNhODQ3NDMpOwogIC0tY29sb3ItZGF0YS1yZWQtMzogbGlnaHQtZGFyaygjZWQ1NzUzLCAjZTE2NDVlKTsKICAtLWNvbG9yLWRhdGEtcmVkLTI6ICNmZjk4OTA7CiAgLS1jb2xvci1kYXRhLXJlZC0xOiAjZmZkOGQ0OwogIC0tY29sb3ItZGF0YS10ZWFsLTU6IGxpZ2h0LWRhcmsoIzAwNTM0OCwgIzJmNGU0OCk7CiAgLS1jb2xvci1kYXRhLXRlYWwtNDogbGlnaHQtZGFyaygjMDA3YzZkLCAjMmQ3OTZjKTsKICAtLWNvbG9yLWRhdGEtdGVhbC0zOiBsaWdodC1kYXJrKCMwMWE4OTQsICMzOWE1OTMpOwogIC0tY29sb3ItZGF0YS10ZWFsLTI6IGxpZ2h0LWRhcmsoIzc0Y2NiYiwgIzgxYzliYik7CiAgLS1jb2xvci1kYXRhLXRlYWwtMTogbGlnaHQtZGFyaygjYzFlZWU0LCAjYzZlY2UzKTsKICAtLWNvbG9yLWRhdGEteWVsbG93LTU6IGxpZ2h0LWRhcmsoIzU4NDQwMCwgIzUyNDUyMSk7CiAgLS1jb2xvci1kYXRhLXllbGxvdy00OiBsaWdodC1kYXJrKCM4MzY3MDAsICM4MDY4MWYpOwogIC0tY29sb3ItZGF0YS15ZWxsb3ctMzogI2IxOGMwMDsKICAtLWNvbG9yLWRhdGEteWVsbG93LTI6IGxpZ2h0LWRhcmsoI2UyYjYyMywgI2Q3YjU1NCk7CiAgLS1jb2xvci1kYXRhLXllbGxvdy0xOiBsaWdodC1kYXJrKCNmZmUxOTMsICNmYWUxOWUpOwogIC0tY29sb3ItZGF0YS1ncmF5LTU6ICM0NzQ3NDc7CiAgLS1jb2xvci1kYXRhLWdyYXktNDogIzZhNmE2YTsKICAtLWNvbG9yLWRhdGEtZ3JheS0zOiAjOTE5MTkxOwogIC0tY29sb3ItZGF0YS1ncmF5LTI6ICNiOWI5Yjk7CiAgLS1jb2xvci1kYXRhLWdyYXktMTogI2UyZTJlMjsKICAtLWFzdHJ5eC10aGVtZS1uZXV0cmFsLWNvbG9yLXN0YXR1cy1maWxsLWFjY2VudDogbGlnaHQtZGFyaygjMDA3NGUyLCAjNmQ5Y2ZlKTsKICAtLWFuaWNjYS1jb2xvci1hY2NlbnQtZWRnZTogdHJhbnNwYXJlbnQ7CiAgLS1hbmljY2EtY29sb3Itc2VsZWN0ZWQtYm9yZGVyOiBsaWdodC1kYXJrKCNCMDY4MUEsICNGMEJDNkIpOwogIC0tYW5pY2NhLWNvbG9yLWhlYWRpbmc6IGxpZ2h0LWRhcmsoIzFCM0IyQiwgI0YxRjRFQyk7CiAgLS1hbmljY2Etc2l6ZS10b3VjaDogNDRweDsKfQo=" />
 <style>
-  :root{
-    --bg:#0b1020; --panel:#131a2e; --panel2:#1a2340; --ink:#e8ecf6; --muted:#93a0bf;
-    --accent:#5b8cff; --accent2:#7ef0c6; --warn:#ffb454; --bad:#ff6b81; --good:#54d29a;
-    --line:#26304d; --radius:14px;
-  }
   *{box-sizing:border-box}
-  html,body{margin:0;background:linear-gradient(180deg,#0b1020,#0b1020 60%,#0d1528);color:var(--ink);
-    font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.55}
-  a{color:var(--accent)}
-  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 80px}
-  header h1{font-size:clamp(22px,3.4vw,34px);margin:0 0 6px;letter-spacing:.2px}
-  header .sub{color:var(--muted);margin:0 0 4px}
-  .badge{display:inline-block;font-size:12px;color:#081224;background:var(--accent2);font-weight:700;
-    padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
-  .disc{font-size:12.5px;color:var(--warn);background:#2a2010;border:1px solid #4a3a15;border-radius:10px;padding:10px 12px;margin-top:14px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
-  @media(max-width:820px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-  .card h2{font-size:15px;margin:0 0 10px;color:var(--ink)}
-  .card h2 .hint{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px}
-  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
-  select,textarea,input{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);
-    border-radius:9px;padding:9px 10px;font:inherit;font-size:14px}
-  textarea{min-height:64px;resize:vertical}
-  .cand{border:1px dashed var(--line);border-radius:10px;padding:10px;margin-bottom:10px;background:#101830}
-  .cand .row{display:flex;gap:8px;align-items:center}
-  .cand input.name{flex:0 0 34%}
-  .cand .del{margin-left:auto;background:#2a1620;border:1px solid #52222f;color:var(--bad);border-radius:8px;
-    width:30px;height:30px;cursor:pointer;font-size:16px;line-height:1}
-  .cand textarea{margin-top:8px;min-height:70px}
-  .btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;
-    font-size:15px;cursor:pointer;margin-top:6px}
-  .btn:hover{filter:brightness(1.08)}
-  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:600}
-  .btn:disabled{opacity:.5;cursor:progress}
-  .personas{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-  .chip{font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
-  #out{margin-top:22px}
-  .reco{background:linear-gradient(135deg,#132b22,#13203a);border:1px solid #245c46;border-radius:var(--radius);padding:18px;margin-bottom:18px}
-  .reco .win{font-size:12px;color:var(--accent2);font-weight:700;letter-spacing:.4px}
-  .reco h3{margin:6px 0;font-size:20px}
-  .reco .kpi{display:flex;gap:22px;flex-wrap:wrap;margin:10px 0}
-  .reco .kpi div{font-size:13px;color:var(--muted)}
-  .reco .kpi b{display:block;font-size:22px;color:var(--ink)}
-  .reco .uplift{color:var(--good);font-weight:700}
-  .rationale{font-size:14px;color:#cdd6ea;background:#0f1a14;border-left:3px solid var(--accent2);padding:9px 12px;border-radius:6px}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
-  th{color:var(--muted);font-weight:600;font-size:12.5px}
-  .rank1{color:var(--accent2);font-weight:700}
-  .bar{height:8px;border-radius:5px;background:#1f2946;overflow:hidden;min-width:80px}
-  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-  .perpersona{margin-top:18px}
-  .pp{display:grid;grid-template-columns:1.4fr 1fr auto;gap:10px;align-items:center;font-size:13.5px;padding:7px 0;border-bottom:1px solid #1c2540}
-  .v-pos{color:var(--good)} .v-neu{color:var(--warn)} .v-neg{color:var(--bad)}
-  .why{color:var(--muted);font-size:12.5px}
-  .feat{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .feat span{font-size:11.5px;background:#12203a;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:#b9c6e6}
-  footer{margin-top:40px;color:#5c6684;font-size:12px;text-align:center}
-  .err{color:var(--bad);font-size:13.5px;margin-top:10px}
-  .spinner{display:inline-block;width:14px;height:14px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:8px}
-  @keyframes sp{to{transform:rotate(360deg)}}
+  body{margin:0;background:var(--color-background-body);color:var(--color-text-primary);
+    font:var(--text-body-weight) var(--text-body-size)/var(--text-body-leading) var(--font-family-body);
+    overflow-wrap:anywhere;line-break:strict}
+  .wrap{max-width:70rem;margin:auto;padding:var(--spacing-6) var(--spacing-5) var(--spacing-12)}
+  h1,h2,h3,p{margin:0}
+  h1,h2,h3,.brand{color:var(--anicca-color-heading)}
+  .brand,.row,.actions,.person,.pp{display:flex;align-items:center;gap:var(--spacing-3)}
+  .brand{padding-bottom:var(--spacing-4);border-bottom:var(--border-width) solid var(--color-border)}
+  .brand b{font:var(--text-heading-2-size)/var(--text-heading-2-leading) var(--font-family-heading)}
+  .brand svg{width:var(--spacing-8);height:var(--spacing-8);color:var(--color-icon-accent)}
+  .brand span{margin-inline-start:auto}
+  h1{font:var(--text-display-3-weight) var(--text-display-3-size)/var(--text-display-3-leading) var(--font-family-heading);
+    margin:var(--spacing-8) 0 var(--spacing-3);text-wrap:balance}
+  h2,.reco h3{font:var(--text-heading-3-weight) var(--text-heading-3-size)/var(--text-heading-3-leading) var(--font-family-body)}
+  h2{margin-bottom:var(--spacing-3)}
+  h2 span,.rank1,.uplift,.win{color:var(--color-text-accent)}
+  h2 span{font-family:var(--font-family-heading);margin-right:var(--spacing-2)}
+  .sub{max-width:48rem;line-height:var(--text-heading-1-leading)}
+  .grid{display:grid;grid-template-columns:minmax(0, 4fr) minmax(0, 5fr);gap:var(--spacing-6);
+    align-items:start;margin-top:var(--spacing-6)}
+  .card,.reco{padding:var(--spacing-6);background:var(--color-background-card);
+    border:var(--border-width) solid var(--color-border);border-radius:var(--radius-container)}
+  .hint,.brand span,.disc,footer,.why,th,.feat,label,.win,.kpi,.err{
+    font-size:var(--text-supporting-size);line-height:var(--text-supporting-leading);color:var(--color-text-secondary)}
+  .hint,.disc,footer,.rationale{margin-top:var(--spacing-3)}
+  label,.win,th{font-weight:var(--font-weight-semibold)}
+  label{display:block;margin-bottom:var(--spacing-1)}
+  button,select,textarea,input{font:inherit;color:inherit;min-height:var(--anicca-size-touch);
+    border-radius:var(--radius-element);border:var(--border-width) solid var(--color-border-control);
+    padding:var(--spacing-2) var(--spacing-3);background:var(--color-background-surface)}
+  select,textarea,input{display:block;width:100%;min-width:0}
+  textarea{resize:vertical}
+  textarea::placeholder,input::placeholder{color:var(--color-text-secondary);opacity:1}
+  button,select{cursor:pointer}
+  button{min-width:var(--anicca-size-touch);font-weight:var(--font-weight-semibold)}
+  button:hover{box-shadow:var(--shadow-inset-hover)}
+  button:disabled{cursor:progress}
+  :focus-visible{outline:var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+    outline-offset:var(--focus-outline-offset)}
+  .personas{padding:0;margin:var(--spacing-4) 0 var(--spacing-6);list-style:none}
+  .person{display:grid;grid-template-columns:1fr 20% 4ch;padding-block:var(--spacing-2)}
+  .person b,.pp span,td,th{font-variant-numeric:tabular-nums}
+  .person b{text-align:end;font-weight:var(--font-weight-medium)}
+  #psetJson{font-family:var(--font-family-code);min-height:var(--spacing-12)}
+  .cand{margin-block:var(--spacing-4);padding-bottom:var(--spacing-4);border-bottom:var(--border-width) solid var(--color-border)}
+  .row{margin-bottom:var(--spacing-2);gap:var(--spacing-2)}
+  .row label{flex:1;min-width:0;margin:0}
+  .row input{margin-top:var(--spacing-1)}
+  .del{align-self:flex-end;background:var(--color-background-muted);border-color:var(--color-border-emphasized)}
+  .actions{justify-content:space-between;flex-wrap:wrap}
+  #run{background:var(--color-accent);color:var(--color-on-accent);border-color:var(--anicca-color-accent-edge);
+    padding-inline:var(--spacing-5)}
+  .err:not(:empty){margin-top:var(--spacing-3);color:var(--color-text-error)}
+  #out{display:grid;gap:var(--spacing-4);scroll-margin-block:var(--spacing-6)}
+  #out:not(:empty){margin-top:var(--spacing-6)}
+  .reco{border-color:var(--anicca-color-selected-border)}
+  .reco h3{margin-top:var(--spacing-1)}
+  .kpi,.feat{display:flex;flex-wrap:wrap;gap:var(--spacing-4);margin-top:var(--spacing-4)}
+  .kpi b{display:block;color:var(--color-text-primary);font-size:var(--text-heading-3-size)}
+  .kpi .group{font-size:var(--text-body-size)}
+  .feat{gap:var(--spacing-2)}
+  .feat span{background:var(--color-background-muted);border-radius:var(--radius-inner);padding:var(--spacing-1) var(--spacing-2)}
+  table{width:100%;border-collapse:collapse}
+  .chart{width:32%}
+  th,td{text-align:left;padding:var(--spacing-3) var(--spacing-1);border-bottom:var(--border-width) solid var(--color-border)}
+  th:last-child,td:last-child{text-align:right}
+  .bar{height:var(--spacing-2);border-radius:var(--radius-full);background:var(--color-neutral);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:inherit;background:var(--color-text-accent)}
+  .pp{display:grid;grid-template-columns:minmax(0, 1fr) 22% 9em;padding-block:var(--spacing-3);border-top:var(--border-width) solid var(--color-border)}
+  .pp span{text-align:end}
+  footer{padding-top:var(--spacing-4)}
+  @media(max-width:52rem){
+    .grid{grid-template-columns:minmax(0,1fr);gap:var(--spacing-4)}
+    .wrap{padding:var(--spacing-4)}
+    h1{font-size:var(--text-heading-1-size);margin-top:var(--spacing-6)}
+    .card,.reco{padding:var(--spacing-4)}
+    .pp{grid-template-columns:1fr auto}
+    .pp .bar{grid-column:1/-1;grid-row:2}
+    .actions button{flex:auto}
+    .chart{display:none}
+    table{font-size:var(--text-supporting-size)}
+    .person{grid-template-columns:1fr 14% 4ch;gap:var(--spacing-2)}
+  }
+  @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
   <header>
-    <h1>Enterprise Digital Twin <span class="badge">仮説検証用デモ</span></h1>
-    <p class="sub">各ペルソナの反応をシミュレーションします。何もしない場合を上回り、単独で首位になった案だけを検証候補として推奨します。</p>
-    <div class="disc">⚠ <span id="disc-ja"></span></div>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M16 27C8 19 10 10 16 4c6 6 8 15 0 23ZM16 27C6 25 3 19 3 11c7 2 12 8 13 16Zm0 0c10-2 13-8 13-16-7 2-12 8-13 16Z"/>
+      </svg>
+      <b lang="en">Anicca</b><span lang="en">Enterprise Digital Twin</span>
+    </div>
+    <h1>メッセージの反応を比べる</h1>
+    <p class="sub">架空のペルソナで、施策ごとの反応をシミュレーションします。何もしない場合を上回り、単独で首位になった案だけを検証候補として示します。</p>
+    <p class="disc">結果は簡易モデルによる予測です。実在する人の意見や、施策の効果を示すものではありません。</p>
   </header>
-
   <div class="grid">
-    <div class="card">
-      <h2>1. ペルソナセット <span class="hint">誰に届けるか</span></h2>
-      <label for="pset">プリセットから選ぶ</label>
-      <select id="pset"></select>
-      <div class="personas" id="personaChips"></div>
-      <label for="psetJson" style="margin-top:16px">または架空のペルソナを貼り付け（JSON・任意）</label>
-      <p class="hint">個人情報は入力しないでください。公開デモはブラウザ内で計算します。</p>
-      <textarea id="psetJson" placeholder='{"personas":[{"id":"p1","label":"30代女性・共働き","segment_share":0.5,"state":{"fatigue":70,"mood":45,"trust":55},"weights":{"clarity":0.25,"value":0.2,"ease":0.2,"emotional_fit":0.15,"trust":0.1,"novelty":0.05,"urgency":0.05},"threshold":58}]}'></textarea>
-    </div>
-
-    <div class="card">
-      <h2>2. 施策案 <span class="hint">2〜4個を比較</span></h2>
-      <p class="hint">例文の導入社数・実績・認証などは、すべて架空の設定です。</p>
+    <section class="card">
+      <h2><span>01</span>対象を選ぶ</h2>
+      <label for="pset">ペルソナセット</label>
+      <select id="pset" aria-describedby="sample-note"></select>
+      <p class="hint" id="sample-note">セットを切り替えると、入力内容が例文に戻ります。</p>
+      <ul class="personas" id="personaChips" aria-label="ペルソナの構成比"></ul>
+      <label for="psetJson">独自のペルソナを使う場合（JSON・任意）</label>
+      <textarea id="psetJson" rows="3" spellcheck="false" aria-describedby="privacy" placeholder='{"personas":[{"id":"p1","weights":{"clarity":1}}]}'></textarea>
+      <p class="hint" id="privacy">個人情報は入力しないでください。公開デモはブラウザ内で計算します。</p>
+    </section>
+    <section class="card">
+      <h2><span>02</span>施策案を用意する</h2>
+      <p class="hint">架空の例文を編集できます。比較する案は1〜8件です。</p>
       <div id="cands"></div>
-      <button class="btn ghost" id="addCand" type="button">＋ 施策案を追加</button>
-      <div style="margin-top:14px">
-        <button class="btn" id="run" type="button">反応をシミュレーション</button>
+      <div class="actions">
+        <button id="addCand" type="button">＋ 案を追加</button>
+        <button id="run" type="button" aria-controls="out">反応をシミュレーション</button>
       </div>
-      <div class="err" id="err"></div>
-    </div>
+      <div class="err" id="err" role="alert"></div>
+    </section>
   </div>
-
-  <div id="out"></div>
-
-  <footer>
-    Anicca · 7つの特徴を使う簡易モデルです。結果は仮説であり、実在の個人の反応・意見ではありません。
-  </footer>
-</div>
+  <section id="out" tabindex="-1" aria-label="比較結果"></section>
+  <footer>Anicca · 7つの特徴を使った仮説検証用のデモです。メッセージの配信は行いません。</footer>
+</main>
 
 <script>
 // Enterprise Digital Twin — pure, dependency-free simulation engine.
@@ -250,6 +275,7 @@ function deriveFeatures(text, kind) {
   const shouty = /!!+|？？|！！/.test(t) || (firstLine.length > 8 && firstLine === firstLine.toUpperCase() && /[A-Z]{6,}/.test(firstLine));
   const hasEase = /(1分|ワンタップ|3ステップ|シンプル|かんたん|簡単|すぐ|one tap|one click|quick|simple|in \d+\s*(min|sec|step)|2 ?分|5 ?分)/.test(tl);
   const hasEmpathy = /(あなた|一緒|大丈夫|寄り添|わかる|わかります|we|you|together|calm|gently|no pressure|understand)/.test(tl);
+  // astryx-exception: Detects user-provided urgency phrases for scoring. This regex is never displayed as interface copy.
   const hasUrgency = /(今日|今すぐ|限定|締切|最後|today|now|limited|deadline|last chance|this week)/.test(tl);
   const hasQuestion = t.trim().endsWith("?") || t.includes("？");
 
@@ -503,7 +529,7 @@ window.TwinEngine = {
 (function(){
   const E = window.TwinEngine;
   const $ = (s)=>document.querySelector(s);
-  document.getElementById("disc-ja").textContent = E.DISCLAIMER_JA;
+
 
   const psetSel = $("#pset");
   Object.values(E.PRESETS).forEach(p=>{
@@ -513,41 +539,46 @@ window.TwinEngine = {
 
   const SAMPLES = {
     saas_jp: [
-      {label:"案A: 数字で価値", text:"経理の月次締めを3日→1日に短縮。導入企業200社、平均時短40時間。今すぐ無料トライアル。"},
-      {label:"案B: 曖昧", text:"業務効率を最大化する次世代ソリューションで生産性を革新します。"},
-      {label:"案C: 寄り添い+手軽", text:"請求書の締め作業、1分で設定。あなたのチームの夜を少し楽にする自動化。今週限定で無料。"}
+      {label:"案A　手順を伝える", text:"請求書の確認は3ステップです。あなたのチームに合う手順を選べます。"},
+      {label:"案B　機能を伝える", text:"請求書の一覧から、担当者と確認状況を見られます。"}
     ],
     genz_tiktok: [
-      {label:"案A: 新しさ", text:"新しい朝ルーティン、30秒で完成。今すぐ試して、あなたの1日を変えてみて。"},
-      {label:"案B: 説明過多", text:"本アプリケーションは科学的根拠に基づく習慣形成支援システムであり多角的機能を提供します。"}
+      {label:"案A　問いかける", text:"朝に聴きたい音は何ですか？ 3つの音を一緒に聴き比べてみましょう。"},
+      {label:"案B　内容を紹介する", text:"雨音や波の音を集めた短い動画です。"}
     ],
     app_store_en: [
-      {label:"案A: gentle", text:"Calm your 2am mind in 3 steps. 10,000 people sleep better — gently, no pressure, one tap."},
-      {label:"案B: hype", text:"AMAZING APP!!! 100% guaranteed miracle — absolutely must download now!!!"}
+      {label:"案A　使い方", text:"Choose a sound you like. Preview each of the 3 tracks with one tap."},
+      {label:"案B　内容", text:"Explore a collection of rain, ocean and forest sounds."}
     ],
     enterprise_it: [
-      {label:"案A: 調達向け", text:"SOC2準拠、データは暗号化。導入企業200社、セキュリティ審査は平均3日。担当者向けに無料PoC。"},
-      {label:"案B: 技術者向け", text:"1コマンドで導入。GitHubで公開、ドキュメント完備、すぐ試せる。今週限定のベータ。"}
+      {label:"案A　確認事項", text:"導入前に、権限設定とデータの保存先を2つの図で確認できます。"},
+      {label:"案B　資料の案内", text:"システムの構成と運用手順を資料にまとめました。"}
     ]
   };
 
   function renderChips(){
-    const id = psetSel.value; const set = E.getPersonaSet(id);
-    $("#personaChips").innerHTML = set.personas.map(p=>`<span class="chip">${p.label} · ${Math.round(p.segment_share*100)}%</span>`).join("");
+    const set = E.getPersonaSet(psetSel.value);
+    $("#personaChips").innerHTML = set.personas.map(p=>{
+      const share = Math.round(p.segment_share*100);
+      return `<li class="person"><span>${esc(p.label)}</span><div class="bar" aria-hidden="true"><i style="width:${share}%"></i></div><b>${share}%</b></li>`;
+    }).join("");
   }
 
   let candSeq = 0;
   function addCand(label, text){
     candSeq++;
     const el = document.createElement("div"); el.className="cand";
-    el.innerHTML = `<div class="row"><input class="name" value="${label?esc(label):'案'+candSeq}"><button class="del" type="button" title="削除">×</button></div>
-      <textarea placeholder="施策の本文（メール/プッシュ/広告コピー/CTA など）">${text?esc(text):''}</textarea>`;
-    el.querySelector(".del").addEventListener("click",()=>{ el.remove();});
+    el.innerHTML = `<div class="row">
+      <label>案${candSeq}の名前<input class="name" value="${label?esc(label):'案'+candSeq}"></label>
+      <button class="del" type="button" aria-label="案${candSeq}を削除">削除</button></div>
+      <label>案${candSeq}の本文<textarea rows="2" placeholder="メッセージを入力">${text?esc(text):''}</textarea></label>`;
+    el.querySelector(".del").addEventListener("click",()=>{ el.remove(); $("#addCand").focus(); });
     $("#cands").appendChild(el);
   }
   function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 
   function loadSamples(){
+    candSeq = 0;
     $("#cands").innerHTML = "";
     const s = SAMPLES[psetSel.value] || SAMPLES.saas_jp;
     s.forEach(c=>addCand(c.label,c.text));
@@ -555,7 +586,7 @@ window.TwinEngine = {
 
   psetSel.addEventListener("change", ()=>{ renderChips(); $("#psetJson").value=""; loadSamples(); });
 
-  $("#addCand").addEventListener("click", ()=>addCand());
+  $("#addCand").addEventListener("click", ()=>{ addCand(); $("#cands .cand:last-child input").focus(); });
 
   function collect(){
     const cands = [...document.querySelectorAll("#cands .cand")].map(el=>({
@@ -573,7 +604,7 @@ window.TwinEngine = {
     let body;
     try{ body = collect(); }catch(e){ $("#err").textContent = "JSONの形式が正しくありません: "+e.message; return; }
     if(body.candidates.length===0){ $("#err").textContent="施策案の本文を1つ以上入力してください。"; return; }
-    const btn=$("#run"); btn.disabled=true; const prev=btn.textContent; btn.innerHTML='<span class="spinner"></span>シミュレーション中…';
+    const btn=$("#run"); btn.disabled=true; const prev=btn.textContent; btn.textContent="シミュレーション中…";
 
     let data;
     try{
@@ -601,7 +632,7 @@ window.TwinEngine = {
     const rows = data.ranked.map(x=>`<tr>
       ${r ? `<td class="${x.rank===1?'rank1':''}">#${x.rank}</td>` : ""}
       <td>${esc(x.label)}</td>
-      <td><div class="bar"><i style="width:${Math.round(x.positive_share*100)}%"></i></div></td>
+      <td class="chart" aria-hidden="true"><div class="bar"><i style="width:${Math.round(x.positive_share*100)}%"></i></div></td>
       <td>${Math.round(x.positive_share*100)}%</td>
       <td>${x.uplift_vs_baseline_pts>=0?'<span class="uplift">+':'<span>'}${x.uplift_vs_baseline_pts}</span></td>
     </tr>`).join("");
@@ -610,23 +641,23 @@ window.TwinEngine = {
     const pp = bestSim.per_persona.map(p=>`<div class="pp">
       <div><b>${esc(p.label)}</b><div class="why">${esc(p.why)}</div></div>
       <div><div class="bar"><i style="width:${p.reaction}%"></i></div></div>
-      <div class="v-${p.verdict==='positive'?'pos':p.verdict==='neutral'?'neu':'neg'}">${p.reaction} · ${p.verdict}</div>
+      <span>${p.reaction} 点 · ${p.verdict==="positive"?"肯定的":p.verdict==="neutral"?"中立":"否定的"}</span>
     </div>`).join("");
 
     const feats = Object.entries(bestSim.features).map(([k,v])=>`<span>${E.FEATURE_LABEL_JA[k]} ${v}</span>`).join("");
 
     $("#out").innerHTML = `
       ${r ? `<div class="reco">
-        <div class="win">推奨介入 · ENTERPRISE DIGITAL TWIN</div>
+        <h2 class="win">検証候補</h2>
         <h3>「${esc(r.label)}」を推奨</h3>
         <div class="kpi">
           <div>期待ポジティブ率<b>${Math.round(r.expected_positive_share*100)}%</b></div>
           <div>ベースライン比<b class="uplift">+${r.uplift_vs_baseline_pts}pt</b></div>
           <div>平均反応<b>${r.mean_reaction}</b></div>
-          <div>最も刺さるセグメント<b style="font-size:15px">${esc(r.strongest_persona.label)}</b></div>
-          <div>最も弱いセグメント<b style="font-size:15px">${esc(r.weakest_persona.label)}</b></div>
+          <div>予測が最も高い層<b class="group">${esc(r.strongest_persona.label)}</b></div>
+          <div>予測が最も低い層<b class="group">${esc(r.weakest_persona.label)}</b></div>
         </div>
-        <div class="rationale">${esc(r.rationale_ja)}</div>
+        <p class="rationale">何もしない場合の予測値（${Math.round(data.baseline.positive_share*100)}%）を上回り、単独で首位でした。得点の高い特徴は${r.drivers.map(d=>esc(d.label)).join("と")}です。次に比較するなら「${esc(E.FEATURE_LABEL_JA[r.fix_first])}」を変えた案が候補です。実際の反応は未確認です。</p>
         <div class="feat">${feats}</div>
       </div>` : `<div class="card">
         <h2>今回は見送り</h2>
@@ -634,9 +665,9 @@ window.TwinEngine = {
         <p>何もしない場合の予測値は ${Math.round(data.baseline.positive_share*100)}% です。</p>
       </div>`}
       <div class="card">
-        <h2>施策案の比較 <span class="hint">ポジティブ率 = セグメント構成で重み付け</span></h2>
+        <h2>施策案の比較</h2><p class="hint">肯定的な反応の予測率はペルソナの構成比を反映しています。差は何もしない場合との比較です。</p>
         <table>
-          <thead><tr>${r ? "<th>順位</th>" : ""}<th>施策</th><th>ポジティブ率</th><th>%</th><th>ベースライン比</th></tr></thead>
+          <thead><tr>${r ? "<th>順位</th>" : ""}<th>施策</th><th class="chart" aria-hidden="true"></th><th>予測率</th><th>差（pt）</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
@@ -644,9 +675,10 @@ window.TwinEngine = {
         <h2>推奨施策へのペルソナ別反応 <span class="hint">${esc(bestSim.label)}</span></h2>
         ${pp}
       </div>` : ""}
-      <div class="disc">⚠ ${esc(data.disclaimer_ja)}</div>
+      <p class="disc">この結果は検証のための仮説です。送信の許可や実際の効果を示すものではありません。</p>
     `;
-    $("#out").scrollIntoView({behavior:"smooth",block:"start"});
+    $("#out").focus({preventScroll:true});
+    $("#out").scrollIntoView({block:"start"});
   }
 
   $("#run").addEventListener("click", run);
