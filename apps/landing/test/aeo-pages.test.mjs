@@ -24,7 +24,7 @@ test("AEO pages: use cases, alternatives and models have unique slugs and comple
     for (const field of ["h1", "title", "description", "answer", "limits"]) {
       assert.ok(typeof p[field] === "string" && p[field].length > 10, `use ${p.slug}.${field}`);
     }
-    assert.equal(p.checked, "2026-12-20", `use ${p.slug}.checked`);
+    assert.equal(p.checked, "2026-12-27", `use ${p.slug}.checked`);
     assert.equal(p.steps.length, 3, `use ${p.slug} needs 3 steps`);
     assert.ok(p.moment.length >= 3, `use ${p.slug} moment bullets`);
     assert.ok(p.faq.length >= 3, `use ${p.slug} FAQ`);
@@ -93,6 +93,16 @@ test("AEO pages state the current product truth: no Manager model serves the pro
     assert.ok(!/\bManager\b[^.]{0,40}\b(is shipped|is live|is running|powers|drives)\b/i.test(text), `${p.slug} implies Manager is live`);
     assert.ok(!/cures? (anxiety|depression|adhd|ocd)/i.test(text), `${p.slug} medical cure claim`);
   }
+});
+
+test("AEO pages describe the elder app (1.13), not the old one-line notification app", async () => {
+  const aeo = await import(compiled(new URL("../lib/aeo/index.ts", import.meta.url)));
+  const old = /one short,? (personal )?line|check-ins and chat|no streaks|no guided audio|no audio library|Nudges & Streaks|1\.12\./i;
+  const own = ({ version, updated, ...page }) => JSON.stringify(page);
+  for (const page of [aeo.ANICCA_FACTS, aeo.USES_HUB, aeo.ALTERNATIVES_HUB, aeo.MODELS_HUB, ...aeo.USE_PAGES, ...aeo.ALTERNATIVE_PAGES, ...aeo.MODEL_PAGES]) {
+    assert.doesNotMatch(own(page), old, page.slug ?? page.h1 ?? page.name);
+  }
+  assert.ok(existsSync(new URL(`public${aeo.USE_SCREENSHOT.src}`, root)), "screenshot file");
 });
 
 test("Anicca comparison tables and FAQs defer purchase terms to Apple", async () => {

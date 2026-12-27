@@ -68,7 +68,7 @@ export default function UseDetailPage({ params }: PageProps) {
         </p>
         <CtaButton ct={`uses_${page.slug}`} />
         <p className="text-sm text-[hsl(var(--text-secondary))]">
-          Anicca: {ANICCA_FACTS.name}, version {ANICCA_FACTS.version} (App Store, checked {page.checked}). Free to download; support tool, not medical treatment.
+          {ANICCA_FACTS.name}, version {ANICCA_FACTS.version} (App Store, checked {page.checked}). Free to download; support tool, not medical treatment.
         </p>
 
         <section className="mt-10">
@@ -82,13 +82,13 @@ export default function UseDetailPage({ params }: PageProps) {
             <img
               src={shot.src}
               alt={shot.alt}
-              width={1179}
-              height={2556}
+              width={645}
+              height={1398}
               className="mx-auto w-[220px] max-w-full rounded-[18px] border border-[hsl(var(--border))]"
               loading="lazy"
             />
             <figcaption className="mt-2 text-center text-xs text-[hsl(var(--text-secondary))]">
-              Real screenshot of the Anicca iPhone app ({shot.src.split("/").pop()}).
+              Picture from the App Store page of Anicca.
             </figcaption>
           </figure>
         </section>

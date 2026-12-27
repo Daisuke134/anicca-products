@@ -24,7 +24,7 @@ export const USES_HUB = {
   description:
     "What people ask for when a thought loops or the phone takes over: short, practical use-case pages for Anicca, the iPhone self-care app. Support tool, not medical treatment.",
   intro:
-    "Each page below starts with the moment you are in, then says plainly what Anicca does at that moment and what it does not do. Anicca sends one short, personal line at a time that you pick, chosen from your answers, with daily check-ins and chat. It is a support tool, not a medical treatment, and no Manager model serves the product today.",
+    "Each page below starts with the moment you are in, then says plainly what Anicca does at that moment and what it does not do. Anicca is an AI elder who speaks first: a short Buddhist talk in the morning, an awareness bell during the day and a quiet look back at night. It is a support tool, not a medical treatment, and no Manager model serves the product today.",
 };
 
 export const USE_PAGES: UsePage[] = [
@@ -33,33 +33,33 @@ export const USE_PAGES: UsePage[] = [
     h1: "How to stop doomscrolling at night",
     title: "How to stop doomscrolling at night | Anicca",
     description:
-      "A practical way to interrupt nighttime doomscrolling on iPhone: notice the reach, put one sentence in its place, and let a timed line break the loop. Support tool, not medical treatment.",
+      "A practical way to interrupt nighttime doomscrolling on iPhone: notice the reach, take one breath, and give the night a quiet end. Support tool, not medical treatment.",
     answer:
-      "The loop breaks at the reach, not at the scroll: your thumb opens the feed before you decide to. One useful move is to put a short, specific sentence into the moment between the reach and the open, and have it arrive on your Lock Screen instead of another feed.",
+      "The loop breaks at the reach, not at the scroll: your thumb opens the feed before you decide to. The useful move is to notice the reach, take one breath, and give the last minutes of the day somewhere else to go.",
     moment: [
-      "Sends one short line by notification at a time you pick, for the topic you chose at onboarding (overthinking, anxiety, self-criticism and so on).",
-      "Keeps one line of your choosing on a Lock Screen widget, so picking up the phone shows that sentence before you unlock.",
-      "Offers daily check-ins and chat, and nothing to scroll: there is no feed inside Anicca.",
+      "Rings an awareness bell during the day with a short question such as “Are you aware right now?”, so the pause comes to you.",
+      "Sits with you for one minute before sleep, with a bell at the start and end, even with the screen off.",
+      "Ends the day with a short look back, and nothing to scroll: there is no feed inside Anicca.",
     ],
     steps: [
-      "Download Anicca free on the App Store and answer the short onboarding questions.",
-      "Pick the topic that fits your night (for example overthinking or anxiety) and choose when the line should arrive.",
-      "Allow notifications and add the Lock Screen widget so the first thing you see is one line, not a feed.",
+      "Download Anicca free on the App Store. The elder greets you and asks what is weighing on you.",
+      "Tell the elder what keeps you up. In the evening it hands you one thing: a short sit or a look back on the day.",
+      "Allow notifications so the bells can find you during the day. Add the widget if you want your practice in view.",
     ],
     limits:
-      "Anicca is a support tool, not a medical treatment. If phone use is wrecking your sleep or mood for weeks, talk to a clinician. iPhone Screen Time limits do more for the habit itself; Anicca is the sentence at the moment you reach.",
+      "Anicca is a support tool, not a medical treatment. If phone use is wrecking your sleep or mood for weeks, talk to a clinician. iPhone Screen Time limits do more for the habit itself; Anicca is the practice of noticing the reach.",
     faq: [
       {
         q: "What actually helps stop doomscrolling at night?",
-        a: "Interrupt the reach before the open. Pieces that work together: charge the phone outside the bedroom, set an iPhone Screen Time limit for the app, and replace the first minute of scrolling with one sentence you chose earlier. Anicca puts that sentence on your Lock Screen or sends it by notification.",
+        a: "Interrupt the reach before the open. Pieces that work together: charge the phone outside the bedroom, set an iPhone Screen Time limit for the app, and replace the first minute of scrolling with one minute of sitting. Anicca can sit that minute with you, with a bell at the end.",
       },
       {
         q: "Is Anicca a screen-time blocker?",
-        a: "No. Anicca does not block apps or track screen time. It sends one short, personal line at a time picked from your onboarding answers, with daily check-ins and chat. For blocking, use iPhone Screen Time or a dedicated blocker app.",
+        a: "No. Anicca does not block apps or track screen time. It rings an awareness bell during the day and offers short practices. For blocking, use iPhone Screen Time or a dedicated blocker app.",
       },
       {
-        q: "How is Anicca different from a meditation app for sleep?",
-        a: "Meditation apps ask you to do a session. Anicca sends one short line at the time you picked, with no streaks and nothing you have to open. If you want guided audio or sleep stories, a meditation app fits better.",
+        q: "Is Anicca a meditation app for sleep?",
+        a: "It does include meditation: 1 to 60 minutes with bells, up to 15 minutes free. The difference is that you do not pick from a library. An AI elder offers one thing that fits the hour. If you want sleep stories, music or courses, a larger meditation app fits better.",
       },
       {
         q: "Is Anicca free?",
@@ -71,28 +71,28 @@ export const USE_PAGES: UsePage[] = [
       { href: "/affirmation-app/a/affirmations-for-overthinking-at-night", label: "Affirmations for overthinking at night" },
       { href: "/affirmation-app", label: "Anicca: the iPhone app" },
     ],
-    checked: "2026-12-20",
+    checked: "2026-12-27",
   },
   {
     slug: "overthinking-at-night",
     h1: "How to stop overthinking at night",
     title: "How to stop overthinking at night | Anicca",
     description:
-      "Night overthinking is the mind rehearsing the day on repeat. Give the loop one small place to land with one short line chosen before bedtime. Anicca on iPhone; support tool, not medical treatment.",
+      "Night overthinking is the mind rehearsing the day on repeat. Look back once, on purpose, then sit for a minute and let the bell end it. Anicca on iPhone; support tool, not medical treatment.",
     answer:
       "At night the mind has fewer things to do, so it rehearses the day on repeat. The aim is not to force silence; it is to give the loop one small place to land, a single sentence chosen before the spiral starts, and to end the day on your terms.",
     moment: [
-      "Sends one short line by notification at a time you choose, including at night, for the topic you picked at onboarding.",
-      "Keeps one line on a Lock Screen widget so the phone shows your sentence the next time you glance at it.",
-      "Lets you check in daily and talk in chat, so the app has your answers to work from rather than a generic feed.",
+      "Rings an awareness bell during the day with a short question such as “Are you aware right now?”, so the pause comes to you.",
+      "At night it hands you one thing: a look back on the day, then a short sit with a bell at the end, even with the screen off.",
+      "Remembers what you said weighs on you. You can see what it remembers from the menu and delete it from the device.",
     ],
     steps: [
-      "Download Anicca free on the App Store and answer the short onboarding questions.",
-      "Choose the topic that fits your nights (overthinking, anxiety, rumination) and a time before bed.",
-      "Allow notifications, and add the Lock Screen widget for a line that stays in view.",
+      "Download Anicca free on the App Store. The elder greets you and asks what is weighing on you.",
+      "Choose what weighs on you, then open the app before bed. The elder offers one short practice for that hour.",
+      "Allow notifications so the bells can find you during the day. Add the widget if you want your practice in view.",
     ],
     limits:
-      "Anicca is a support tool, not a medical treatment. Persistent insomnia or low mood deserves professional care. Anicca is not an alarm or a sleep tracker; it is one line at the moment the loop starts.",
+      "Anicca is a support tool, not a medical treatment. Persistent insomnia or low mood deserves professional care. Anicca is not an alarm or a sleep tracker; it is a short practice at the end of the day.",
     faq: [
       {
         q: "Why is overthinking worse at night?",
@@ -100,11 +100,11 @@ export const USE_PAGES: UsePage[] = [
       },
       {
         q: "Can an app stop overthinking?",
-        a: "No app stops thoughts, and Anicca does not claim to. It can put one short, believable line in front of you at the time you chose, so the spiral meets a sentence instead of another round of analysis. For persistent anxiety, talk to a clinician.",
+        a: "No app stops thoughts, and Anicca does not claim to. What you can practice is noticing that you are in the loop and coming back to one breath. For persistent anxiety, talk to a clinician.",
       },
       {
         q: "How does Anicca help at night?",
-        a: "The current App Store release sends one short, personal line at a time that you pick, chosen from your onboarding answers, with daily check-ins and chat. A Lock Screen widget keeps a line in view. Simulation-driven choice is what comes next; no Manager model serves the product today.",
+        a: "At night the elder offers a short look back on the day, then a short sit with a bell at the end. It works with the screen off. The elder’s offers follow the hour and what you have already done today; no Manager model serves the product today.",
       },
       {
         q: "Is Anicca free?",
@@ -116,44 +116,44 @@ export const USE_PAGES: UsePage[] = [
       { href: "/affirmation-app/a/affirmations-for-overthinking-at-night", label: "Affirmations for overthinking at night" },
       { href: "/affirmation-app/a/affirmations-for-overthinking", label: "Affirmations for overthinking" },
     ],
-    checked: "2026-12-20",
+    checked: "2026-12-27",
   },
   {
     slug: "anxiety-spiral-interrupt",
-    h1: "How to stop an anxiety spiral in the moment",
-    title: "How to stop an anxiety spiral in the moment | Anicca",
+    h1: "What to try when the same worry keeps coming back",
+    title: "When the same worry keeps coming back | Anicca",
     description:
-      "An anxiety spiral has a first turn. A short, specific sentence and a slow breath can interrupt it before the worry loops. Anicca on iPhone; support tool, not medical treatment or diagnosis.",
+      "Try a short pause with an AI elder on iPhone. Notice the thought, feel your feet on the floor, and choose what to do next.",
     answer:
-      "An anxiety spiral feels like it arrives all at once, but it has a first turn: a thought you start answering with more worry. In that moment, a short, specific sentence and a slow breath can interrupt the answering before it becomes a loop. You do not need to solve the worry to break the spiral.",
+      "You have already answered the worry once. If it starts up again, you can notice, “There’s that question again.” Feel your feet on the floor. If there is something you can do now, choose one small step. You can leave the rest for later.",
     moment: [
-      "Sends one short line by notification at a time you chose, for the topic you picked (for example anxiety or overthinking).",
-      "Keeps one line on a Lock Screen widget, so the sentence is there the moment you pick up the phone.",
-      "Lets you check in and talk in chat about how the moment went; no streaks and no score.",
+      "Rings an awareness bell during the day with a short question such as “Are you aware right now?”, so the pause comes to you.",
+      "Opens a safety check when you tap “It’s hard now”. Choose “I need help” to see support resources.",
+      "Offers a one-minute sit or slow walking (right, left) when sitting still is too much.",
     ],
     steps: [
-      "Download Anicca free on the App Store and answer the short onboarding questions.",
-      "Pick anxiety or the topic closest to your spiral and choose a time when it usually hits.",
-      "Allow notifications and add the Lock Screen widget, so one line is there before you unlock.",
+      "Download Anicca free on the App Store. The elder greets you and asks what is weighing on you.",
+      "If it fits, choose “The future” when the elder asks what weighs on you. Try a one-minute sit while things are calm.",
+      "Allow notifications so the bells can find you during the day. Add the widget if you want your practice in view.",
     ],
     limits:
       "Anicca is a support tool, not a medical treatment and not a diagnosis. Anxiety disorders are treatable: talk to a clinician or therapist. If you are in immediate danger, contact your local emergency services.",
     faq: [
       {
-        q: "How do I stop an anxiety spiral fast?",
-        a: "Interrupt the answering: name it (\"this is a spiral\"), take one slow breath out, and put one concrete sentence in front of the next thought. Repeat if needed. Anicca can deliver that sentence at a time you chose.",
+        q: "What can I do when a worry keeps coming back?",
+        a: "Try naming the thought, then notice one thing you can feel, such as your feet against the floor. You can pause there. If that feels uncomfortable, stop.",
       },
       {
         q: "Does Anicca treat anxiety?",
-        a: "No. Anicca is a support tool, not a medical treatment, and it does not diagnose anything. It sends one short, personal line at a time chosen from your answers, with daily check-ins and chat. Treatment decisions belong with a qualified clinician.",
+        a: "No. Anicca is a support tool, not a medical treatment, and it does not diagnose anything. It offers short talks, awareness bells and short sits. Treatment decisions belong with a qualified clinician.",
       },
       {
         q: "How is Anicca different from a meditation app for anxiety?",
-        a: "Meditation apps usually ask you to sit and do a session. Anicca is smaller: one line by notification at the time you picked, no session to start and no streaks.",
+        a: "The elder offers one short practice that fits the time of day. You can start with one minute. Tap “It’s hard now” for a safety check, then “I need help” to see support resources.",
       },
       {
         q: "Is a tool like Anicca enough on its own?",
-        a: "For everyday tense moments it can help as one piece alongside sleep, movement, people you trust and professional care. If anxiety is taking over your life, do not rely on an app alone.",
+        a: "Anicca offers a place to pause and practice. If anxiety is affecting everyday life, consider talking to a qualified professional.",
       },
     ],
     relatedUses: ["overthinking-at-night", "rumination-interrupt", "stress-at-work-reset"],
@@ -161,40 +161,40 @@ export const USE_PAGES: UsePage[] = [
       { href: "/affirmation-app/a/affirmations-for-anxiety", label: "Affirmations for anxiety" },
       { href: "/affirmation-app/a/do-affirmations-help-anxiety", label: "Do affirmations help anxiety?" },
     ],
-    checked: "2026-12-20",
+    checked: "2026-12-27",
   },
   {
     slug: "phone-addiction-interrupt",
     h1: "Phone addiction help: interrupt the reach for your phone",
     title: "Phone addiction help: interrupt the reach for your phone | Anicca",
     description:
-      "Checking your phone happens before the decision to check it. A small delay, a line you chose earlier and one friction point can interrupt the reach. Anicca on iPhone; support tool, not medical treatment.",
+      "Checking your phone happens before the decision to check it. A small delay, one breath and one friction point can interrupt the reach. Anicca on iPhone; support tool, not medical treatment.",
     answer:
-      "Checking your phone happens before the decision to check it. The useful fix sits at that moment: a small delay, a line you chose earlier, and one friction point. An app cannot rewire the habit alone, but it can stand where the reach happens.",
+      "Checking your phone happens before the decision to check it. The useful fix sits at that moment: a small delay, one breath, and one friction point. An app cannot rewire the habit alone, but it can train you to notice the reach.",
     moment: [
-      "Sends one short line by notification at the time you picked, chosen from your onboarding answers.",
-      "Keeps one line on a Lock Screen widget, so the phone's first screen is your sentence rather than a feed.",
-      "Offers daily check-ins and chat; inside Anicca there is no infinite scroll to fall into.",
+      "Rings an awareness bell during the day with a short question such as “Are you aware right now?”, so the pause comes to you.",
+      "Offers slow walking (right, left) with your time on the Lock Screen: something to do with the phone put away.",
+      "Shows one thing to do at a time. Inside Anicca there is no infinite scroll to fall into.",
     ],
     steps: [
-      "Download Anicca free on the App Store and answer the short onboarding questions.",
-      "Pick the topic that fits your phone habit (phone use, procrastination, focus) and choose a time you usually reach.",
-      "Allow notifications and add the Lock Screen widget; pair it with an iPhone Screen Time limit for the apps that pull you in.",
+      "Download Anicca free on the App Store. The elder greets you and asks what is weighing on you.",
+      "When a bell comes, answer it, take one breath, and put the phone down. That is the whole practice.",
+      "Allow notifications so the bells can find you during the day. Add the widget if you want your practice in view.",
     ],
     limits:
       "Anicca is a support tool, not a medical treatment. It does not block apps or measure screen time. If phone use is damaging sleep, work or relationships, combine practical friction (Screen Time, charging the phone elsewhere) with professional help if it feels out of control.",
     faq: [
       {
         q: "Is Anicca a phone addiction app?",
-        a: "Not in the blocking sense. Anicca does not block apps or track screen time. It sends one short, personal line at a time picked from your onboarding answers, with daily check-ins and chat. For blocking, use iPhone Screen Time or a blocker app.",
+        a: "Not in the blocking sense. Anicca does not block apps or track screen time. It rings an awareness bell during the day and offers short practices away from the feed. For blocking, use iPhone Screen Time or a blocker app.",
       },
       {
         q: "How do I stop checking my phone constantly?",
-        a: "Add friction before the reach: turn off non-essential notifications, move the app off the first screen, set a Screen Time limit, and decide what you will do in the first minute instead. Anicca can put a sentence there at a time you choose.",
+        a: "Add friction before the reach: turn off non-essential notifications, move the app off the first screen, set a Screen Time limit, and decide what you will do in the first minute instead. With Anicca, that minute can be a short sit with a bell at the end.",
       },
       {
         q: "Does Anicca block apps?",
-        a: "No. Anicca is a self-care app that sends one short line at a time. For blocking websites and apps, look at iPhone Screen Time or a dedicated blocker.",
+        a: "No. Anicca is a daily Buddhist practice with an AI elder. For blocking websites and apps, look at iPhone Screen Time or a dedicated blocker.",
       },
       {
         q: "Is Anicca free?",
@@ -203,40 +203,40 @@ export const USE_PAGES: UsePage[] = [
     ],
     relatedUses: ["stop-doomscrolling", "adhd-focus-nudge", "procrastination-nudge"],
     relatedGuides: [{ href: "/affirmation-app", label: "Anicca: the iPhone app" }],
-    checked: "2026-12-20",
+    checked: "2026-12-27",
   },
   {
     slug: "proactive-habit-coaching",
     h1: "Proactive habit coaching on your iPhone",
     title: "Proactive habit coaching on your iPhone | Anicca",
     description:
-      "A habit coach that only answers when you open it competes with the habit you want to change. Anicca sends one short, personal line at a time you picked. Support tool, not medical treatment.",
+      "A habit coach that only answers when you open it competes with the habit you want to change. In Anicca an AI elder speaks first and hands you one practice that fits the hour. Support tool, not medical treatment.",
     answer:
-      "A habit coach that only answers when you open it competes with the habit you are trying to change. Proactive means the nudge arrives first: one short, personal line at a time you picked, chosen from what you told the app. Anicca is deliberately small: a nudge and a check-in, not a dashboard.",
+      "A habit coach that only answers when you open it competes with the habit you are trying to change. Proactive means it comes first: a bell during the day, and an elder who already has one thing ready when you open the app. You do not have to choose.",
     moment: [
-      "Sends one short line by notification at the time you chose, chosen from your onboarding answers.",
-      "Keeps a daily check-in and chat so you can say how it went without a score or a streak to maintain.",
-      "Keeps one line on a Lock Screen widget so the reminder is visible when you pick up the phone.",
+      "Rings an awareness bell during the day with a short question such as “Are you aware right now?”, so the pause comes to you.",
+      "Speaks first and hands you one thing that fits the hour: a talk, a sit, a good deed or a look back.",
+      "Adds a drop to a water jar on each day you practice, so you can see the days fill up.",
     ],
     steps: [
-      "Download Anicca free on the App Store and answer the short onboarding questions.",
-      "Name the change you want (for example a morning start, less phone time, a calmer evening) and pick the time the nudge should land.",
-      "Allow notifications and add the Lock Screen widget to keep the line in view.",
+      "Download Anicca free on the App Store. The elder greets you and asks what is weighing on you.",
+      "Open the app at the hour you want to change (a morning start, a calmer evening). The elder chooses the practice; you do not have to.",
+      "Allow notifications so the bells can find you during the day. Add the widget if you want your practice in view.",
     ],
     limits:
-      "Anicca is a support tool, not a medical treatment. It does not use a live human coach, and the current App Store release does not have a Manager model choosing the line: it picks a short line from your answers, and simulation-driven choice is what comes next.",
+      "Anicca is a support tool, not a medical treatment. There is no human coach: the elder is an AI, and its voice is made with AI. It chooses from the hour and what you have done today; no Manager model serves the product today.",
     faq: [
       {
         q: "What is proactive habit coaching?",
-        a: "It means the nudge comes to you at a time you chose instead of waiting for you to open an app. Anicca sends one short, personal line by notification, chosen from your onboarding answers, with daily check-ins and chat.",
+        a: "It means the coach moves first instead of waiting for you to choose. Anicca rings a bell during the day, and the elder already has one practice ready when you open the app: a talk, a sit, a kind deed or a look back.",
       },
       {
-        q: "Does Anicca use a habit model to choose the line?",
-        a: "Not in the current App Store release. Today the app picks a short line from your answers. Manager, the behavior model, is research in progress, and no Manager model serves the product today. Simulation-driven choice is what comes next.",
+        q: "Does Anicca use a habit model to choose what it offers?",
+        a: "Not in the current App Store release. The elder’s offer follows the hour and what you have already done today. Manager, the behavior model, is research in progress, and no Manager model serves the product today.",
       },
       {
         q: "What makes Anicca different from a habit tracker?",
-        a: "A tracker asks you to log and score. Anicca sends one short line at a time you chose and has no streaks. If you want charts and streaks, a habit tracker fits better.",
+        a: "A tracker asks you to log your habits. Anicca gives you the practice itself: a talk, a bell, a sit, a kind deed. It keeps a simple record of the days you practiced. If you want charts for many habits, a habit tracker fits better.",
       },
       {
         q: "Is Anicca free?",
@@ -248,32 +248,32 @@ export const USE_PAGES: UsePage[] = [
       { href: "/how-it-works", label: "How Anicca works" },
       { href: "/affirmation-app", label: "Anicca: the iPhone app" },
     ],
-    checked: "2026-12-20",
+    checked: "2026-12-27",
   },
   {
     slug: "adhd-focus-nudge",
     h1: "ADHD focus reminder: gentle nudges on iPhone",
     title: "ADHD focus reminder: gentle nudges on iPhone | Anicca",
     description:
-      "A focus reminder has to survive the moment it is needed: short, on screen, no setup. Anicca sends one short line by notification and keeps a line on your Lock Screen. Support tool, not diagnosis or treatment.",
+      "A reminder has to survive the moment it is needed: short, on screen, no setup. Anicca rings a short awareness bell during the day and offers one small practice at a time. Support tool, not diagnosis or treatment.",
     answer:
-      "A focus reminder has to survive the moment it is needed: short, on screen, no setup. Anicca sends one short line by notification at a time you picked and keeps one line on your Lock Screen. It is a support tool: not a diagnosis, treatment, or medical device.",
+      "A reminder has to survive the moment it is needed: short, on screen, no setup. Anicca rings an awareness bell during the day and shows one small practice at a time, starting from one minute. It is a support tool: not a diagnosis, treatment, or medical device.",
     moment: [
-      "Sends one short line by notification at the time you chose, chosen from your onboarding answers.",
-      "Keeps one line on a Lock Screen widget so the reminder is visible before you unlock the phone.",
-      "Offers daily check-ins and chat, and no streaks or scores to guilt you when a day goes sideways.",
+      "Rings an awareness bell during the day with a short question such as “Are you aware right now?”, so the pause comes to you.",
+      "Starts with one minute. You can stop at the bell or go on.",
+      "Shows one thing to do on the screen, not a list, a dashboard or a course to catch up on.",
     ],
     steps: [
-      "Download Anicca free on the App Store and answer the short onboarding questions.",
-      "Pick focus, procrastination or phone use and choose the time your day usually slips.",
-      "Allow notifications and add the Lock Screen widget so one line stays in view.",
+      "Download Anicca free on the App Store. The elder greets you and asks what is weighing on you.",
+      "Take the first practice the elder offers. One minute counts.",
+      "Allow notifications so the bells can find you during the day. Add the widget if you want your practice in view.",
     ],
     limits:
-      "Anicca is not a medical treatment and does not diagnose ADHD. For assessment or medication, see a qualified clinician. iPhone Focus modes and Screen Time add tasks-level help; Anicca is one short line at the moment you chose.",
+      "Anicca is not a medical treatment and does not diagnose ADHD. For assessment or medication, see a qualified clinician. iPhone Focus modes and Screen Time add tasks-level help; Anicca is one short practice at a time.",
     faq: [
       {
         q: "Is there an ADHD focus reminder app for iPhone?",
-        a: "Anicca sends one short line by notification at a time you pick and keeps a Lock Screen widget line in view. It is a support tool for the moment focus slips, not an ADHD treatment or diagnosis.",
+        a: "Anicca rings an awareness bell during the day and asks if you are aware right now. When you open it, there is one thing to do, from one minute. It is a support tool for noticing that focus slipped, not an ADHD treatment or diagnosis.",
       },
       {
         q: "Does Anicca treat ADHD?",
@@ -281,7 +281,7 @@ export const USE_PAGES: UsePage[] = [
       },
       {
         q: "What does the reminder look like?",
-        a: "One short card, chosen from your onboarding answers, delivered by notification at the time you picked. There is no dashboard and no streak to maintain.",
+        a: "A short question or word from the elder, such as “Are you aware right now?”, delivered by notification during the day. You can answer with one tap.",
       },
       {
         q: "Is Anicca free?",
@@ -290,28 +290,28 @@ export const USE_PAGES: UsePage[] = [
     ],
     relatedUses: ["procrastination-nudge", "phone-addiction-interrupt", "stress-at-work-reset"],
     relatedGuides: [{ href: "/affirmation-app", label: "Anicca: the iPhone app" }],
-    checked: "2026-12-20",
+    checked: "2026-12-27",
   },
   {
     slug: "rumination-interrupt",
     h1: "How to stop ruminating",
     title: "How to stop ruminating | Anicca",
     description:
-      "Rumination is the same thought turned over again. Name it, leave it unanswered for one minute, and give the mind one line to hold instead of another round. Anicca on iPhone; support tool, not medical treatment.",
+      "Rumination is the same thought turned over again. Name it, leave it unanswered for one minute, and come back to one breath. Anicca on iPhone; support tool, not medical treatment.",
     answer:
-      "Rumination is the same thought turned over again, often about what you said or what might happen. It feels like problem-solving but produces no decision. A way out is to name it and give the mind one line to hold instead of another round.",
+      "Rumination is the same thought turned over again, often about what you said or what might happen. It feels like problem-solving but produces no decision. A way out is to notice it, name it, and come back to one breath instead of another round.",
     moment: [
-      "Sends one short line by notification at a time you chose, for the topic you picked at onboarding.",
-      "Keeps one line on a Lock Screen widget, so the sentence is there the next time you glance at your phone.",
-      "Lets you check in daily and talk in chat, with no streaks and no score.",
+      "Rings an awareness bell during the day with a short question such as “Are you aware right now?”, so the pause comes to you.",
+      "Teaches noticing in one short talk at a time: a thought is something that came, not something you must answer.",
+      "Offers a short sit, or walking when the thoughts are loud. The bell tells you when it is over.",
     ],
     steps: [
-      "Download Anicca free on the App Store and answer the short onboarding questions.",
-      "Pick rumination, overthinking or anxiety and choose a time when the loop usually starts.",
-      "Allow notifications and add the Lock Screen widget so a line is in view before you unlock.",
+      "Download Anicca free on the App Store. The elder greets you and asks what is weighing on you.",
+      "Choose what weighs on you. When a bell comes and you are in the loop, tap that you noticed. Noticing is the practice.",
+      "Allow notifications so the bells can find you during the day. Add the widget if you want your practice in view.",
     ],
     limits:
-      "Anicca is a support tool, not a medical treatment. If rumination is tied to depression, anxiety or OCD, talk to a clinician. Anicca is one line at a moment, not a therapy session.",
+      "Anicca is a support tool, not a medical treatment. If rumination is tied to depression, anxiety or OCD, talk to a clinician. Anicca is a daily practice, not a therapy session.",
     faq: [
       {
         q: "What is the difference between rumination and overthinking?",
@@ -319,11 +319,11 @@ export const USE_PAGES: UsePage[] = [
       },
       {
         q: "How do I break a rumination loop?",
-        a: "Name it as rumination, decide not to answer the thought for a minute, and put one concrete sentence in its place. Change the scene if you can. Anicca can deliver that sentence at a time you chose.",
+        a: "Name it as rumination, decide not to answer the thought for a minute, and feel one breath from start to end. Change the scene if you can. Walking slowly, right, left, works when sitting does not.",
       },
       {
         q: "How does Anicca help with rumination?",
-        a: "The current App Store release sends one short, personal line at a time picked from your onboarding answers, with daily check-ins and chat. It is one sentence, not a feed. Simulation-driven choice is what comes next; no Manager model serves the product today.",
+        a: "It trains the noticing. Bells during the day ask if you are aware right now, short talks explain why a thought does not need an answer, and short sits let you practice coming back. No Manager model serves the product today.",
       },
       {
         q: "When is rumination a sign to get help?",
@@ -335,40 +335,40 @@ export const USE_PAGES: UsePage[] = [
       { href: "/affirmation-app/a/affirmations-for-overthinking", label: "Affirmations for overthinking" },
       { href: "/affirmation-app/a/affirmations-for-ocd", label: "Affirmations for OCD" },
     ],
-    checked: "2026-12-20",
+    checked: "2026-12-27",
   },
   {
     slug: "procrastination-nudge",
     h1: "How to stop procrastinating",
     title: "How to stop procrastinating | Anicca",
     description:
-      "Procrastination is usually about the size of the first step. Shrink the step, put a time to it, and let one short nudge land when you said you would start. Anicca on iPhone; support tool, not medical treatment.",
+      "Procrastination is usually about the size of the first step. Shrink the step, put a time to it, and begin with one minute. Anicca on iPhone; support tool, not medical treatment.",
     answer:
-      "Procrastination is usually about the size of the first step, not laziness. Shrink the step and put a time to it. A single nudge at the moment you said you would start can be enough to begin before avoidance sets in.",
+      "Procrastination is usually about the size of the first step, not laziness. Shrink the step and put a time to it. One quiet minute with a bell at the end can be enough to begin before avoidance sets in.",
     moment: [
-      "Sends one short line by notification at the time you chose, chosen from your onboarding answers.",
-      "Keeps one line on a Lock Screen widget so the nudge is in view when you pick up the phone.",
-      "Offers daily check-ins and chat with no streaks; missing a day costs nothing.",
+      "Rings an awareness bell during the day with a short question such as “Are you aware right now?”, so the pause comes to you.",
+      "Offers one small thing you can finish now: a one-minute sit or one kind deed.",
+      "Has no backlog. The elder offers what fits this hour, not what you did not do yesterday.",
     ],
     steps: [
-      "Download Anicca free on the App Store and answer the short onboarding questions.",
-      "Name the task you keep putting off and pick the time you want to start.",
-      "Allow notifications and add the Lock Screen widget so the nudge meets you at that time.",
+      "Download Anicca free on the App Store. The elder greets you and asks what is weighing on you.",
+      "Sit for one minute at the time you meant to start, then open the task when the bell rings.",
+      "Allow notifications so the bells can find you during the day. Add the widget if you want your practice in view.",
     ],
     limits:
       "Anicca is a support tool, not a medical treatment. It is not a task manager and does not schedule your work. For deadlines and lists, pair it with your calendar or a to-do app.",
     faq: [
       {
         q: "How do I stop procrastinating right now?",
-        a: "Make the first step small enough to start in two minutes, give it a specific time, and remove one source of friction (close the tab, put the phone face down). Anicca can send one short line at the time you chose.",
+        a: "Make the first step small enough to start in two minutes, give it a specific time, and remove one source of friction (close the tab, put the phone face down). If you are too tense to start, sit for one minute first and begin when the bell rings.",
       },
       {
         q: "Is Anicca a task manager?",
-        a: "No. Anicca does not hold tasks or deadlines. It sends one short, personal line at a time picked from your onboarding answers, with daily check-ins and chat.",
+        a: "No. Anicca does not hold tasks or deadlines. It is a daily Buddhist practice with an AI elder: short talks, awareness bells, short sits and one kind deed.",
       },
       {
         q: "How is a nudge different from a reminder?",
-        a: "A reminder says what to do. A nudge is one short sentence chosen to meet the moment, delivered at a time you picked. In Anicca it is one line, not a list.",
+        a: "A reminder says what to do. A nudge changes the moment you are in. In Anicca it is a bell with a short question, such as “Are you aware right now?”.",
       },
       {
         q: "Is Anicca free?",
@@ -380,32 +380,32 @@ export const USE_PAGES: UsePage[] = [
       { href: "/affirmation-app/a/affirmations-for-procrastination", label: "Affirmations for procrastination" },
       { href: "/affirmation-app/a/affirmations-for-motivation-when-tired", label: "Affirmations for motivation when tired" },
     ],
-    checked: "2026-12-20",
+    checked: "2026-12-27",
   },
   {
     slug: "morning-anxiety",
     h1: "Morning anxiety: a short routine before you check your phone",
     title: "Morning anxiety routine for iPhone | Anicca",
     description:
-      "Morning anxiety often spikes in the first minute after waking. Give that minute a small routine: one slow breath, one short line chosen for mornings, then the phone. Anicca on iPhone; support tool, not medical treatment.",
+      "Try one short practice before opening messages. Anicca offers a morning talk or a quiet minute on your iPhone.",
     answer:
-      "Morning anxiety often spikes in the first minute after waking, before the day's demands have a shape. Give that minute a small routine: one slow breath, one short line you chose for mornings, and only then the phone.",
+      "Before you open your messages, notice what you are thinking about. You might listen to a short teaching or sit for one minute. Then decide what needs your attention this morning.",
     moment: [
-      "Sends one short line by notification at a time you pick in the morning, chosen from your onboarding answers.",
-      "Keeps one line on a Lock Screen widget so the sentence is there before you unlock and open anything else.",
-      "Offers daily check-ins and chat, with no streaks and nothing to catch up on when you miss a day.",
+      "Rings an awareness bell during the day with a short question such as “Are you aware right now?”, so the pause comes to you.",
+      "Opens the morning with one short talk, spoken and written, then offers a short sit.",
+      "Asks nothing first: the elder is already there, waiting with one breath.",
     ],
     steps: [
-      "Download Anicca free on the App Store and answer the short onboarding questions.",
-      "Pick morning anxiety or a topic close to it and choose a time just after you wake.",
-      "Allow notifications and add the Lock Screen widget so the first line is waiting on your Lock Screen.",
+      "Download Anicca free on the App Store. The elder greets you and asks what is weighing on you.",
+      "Open Anicca before your messages. The elder starts with one breath and one short story.",
+      "Allow notifications so the bells can find you during the day. Add the widget if you want your practice in view.",
     ],
     limits:
       "Anicca is a support tool, not a medical treatment. If morning dread comes with hopelessness, panic or weeks of lost sleep, talk to a clinician. This page is a routine for one minute, not a cure.",
     faq: [
       {
-        q: "Why do I wake up with anxiety?",
-        a: "Cortisol rises in the first hour after waking and the day's open loops arrive all at once. It is common and uncomfortable. A small, fixed routine in that minute can give the morning a shape.",
+        q: "What can I try if I wake up feeling anxious?",
+        a: "You might start with something you can feel, like the weight of your feet on the floor. If you want, listen to the morning talk before you open your messages.",
       },
       {
         q: "What is a simple morning routine for anxiety?",
@@ -413,7 +413,7 @@ export const USE_PAGES: UsePage[] = [
       },
       {
         q: "How does Anicca fit a morning routine?",
-        a: "The current App Store release sends one short, personal line at a time picked from your onboarding answers; you choose when it arrives, and a Lock Screen widget keeps one line in view. It is one sentence, not a session.",
+        a: "In the morning the elder opens with one breath and one short talk, spoken and written, then offers a short sit. You do not have to choose, and one minute is enough.",
       },
       {
         q: "Is morning anxiety normal?",
@@ -425,32 +425,32 @@ export const USE_PAGES: UsePage[] = [
       { href: "/best-affirmation-apps-for-morning-anxiety/", label: "Best affirmation apps for morning anxiety" },
       { href: "/affirmation-app/a/morning-affirmations", label: "Morning affirmations" },
     ],
-    checked: "2026-12-20",
+    checked: "2026-12-27",
   },
   {
     slug: "self-criticism-interrupt",
     h1: "How to stop negative self-talk",
     title: "How to stop negative self-talk | Anicca",
     description:
-      "Negative self-talk is a habit of narration, not a report on the facts. Put one short, believable sentence where the harsh voice starts. Anicca on iPhone; support tool, not medical treatment.",
+      "Negative self-talk is a habit of narration, not a report on the facts. Notice the voice, and look back on the day without judging yourself. Anicca on iPhone; support tool, not medical treatment.",
     answer:
-      "Negative self-talk is a habit of narration, not a report on the facts. Interrupting it does not mean arguing yourself into feeling great; it means putting one short, believable sentence where the harsh voice usually starts. Anicca is built for that one sentence.",
+      "Negative self-talk is a habit of narration, not a report on the facts. Interrupting it does not mean arguing yourself into feeling great; it means noticing the voice as a voice, and looking at what really happened today.",
     moment: [
-      "Sends one short line by notification at the time you chose, chosen from your onboarding answers.",
-      "Keeps one line on a Lock Screen widget so the sentence is there the next time you glance at the phone.",
-      "Lets you check in daily and talk in chat, with no streaks and no scores.",
+      "Rings an awareness bell during the day with a short question such as “Are you aware right now?”, so the pause comes to you.",
+      "Looks back on the day with you through the five precepts, without judging yourself.",
+      "Offers one small kindness you can do today, which is easier to believe than praise.",
     ],
     steps: [
-      "Download Anicca free on the App Store and answer the short onboarding questions.",
-      "Pick self-criticism (or self-worth) and choose a time when the inner critic usually speaks.",
-      "Allow notifications and add the Lock Screen widget so a line is in view before you unlock.",
+      "Download Anicca free on the App Store. The elder greets you and asks what is weighing on you.",
+      "Choose what weighs on you. In the evening, look back with the elder: what happened, not what is wrong with you.",
+      "Allow notifications so the bells can find you during the day. Add the widget if you want your practice in view.",
     ],
     limits:
-      "Anicca is a support tool, not a medical treatment. If the inner critic is constant or linked to depression or trauma, talk to a clinician. A single sentence is a small tool, not a replacement for care.",
+      "Anicca is a support tool, not a medical treatment. If the inner critic is constant or linked to depression or trauma, talk to a clinician. A daily practice is a small tool, not a replacement for care.",
     faq: [
       {
         q: "How do I stop negative self-talk?",
-        a: "Notice the sentence, ask whether it is a fact or a habit, and replace it with one short line you can actually believe. A daily line you chose earlier makes the replacement easier to reach in the moment.",
+        a: "Notice the sentence, ask whether it is a fact or a habit, and say what happened in plain words instead. A short look back each evening makes this easier to reach in the moment.",
       },
       {
         q: "Is a daily affirmation app enough?",
@@ -458,7 +458,7 @@ export const USE_PAGES: UsePage[] = [
       },
       {
         q: "What does Anicca send me?",
-        a: "One short, personal line at a time that you pick, chosen from your onboarding answers, delivered by notification at a time you chose, with daily check-ins and chat. No Manager model serves the product today.",
+        a: "Awareness bells during the day: a short word or question from the elder. When you open the app it offers one practice that fits the hour. No Manager model serves the product today.",
       },
       {
         q: "Is Anicca free?",
@@ -470,25 +470,25 @@ export const USE_PAGES: UsePage[] = [
       { href: "/affirmation-app/a/affirmations-for-self-worth", label: "Affirmations for self-worth" },
       { href: "/affirmation-app/a/affirmations-for-self-love", label: "Affirmations for self-love" },
     ],
-    checked: "2026-12-20",
+    checked: "2026-12-27",
   },
   {
     slug: "stress-at-work-reset",
     h1: "Stress at work: a 60-second reset",
     title: "Stress at work: a 60-second reset | Anicca",
     description:
-      "Work stress narrows attention: everything looks urgent. A 60-second reset, one slow exhale and one short line chosen earlier, can end the escalation before you reply. Anicca on iPhone; support tool, not medical treatment.",
+      "Before replying to a tense message at work, take a minute to pause. Anicca can mark the time with a bell on your iPhone.",
     answer:
-      "Work stress narrows attention: everything looks urgent and the next message sets the tone. A 60-second reset does two things: a slow exhale and one short line you chose earlier. That is enough to end the escalation before you reply.",
+      "You read a tense message and start typing right away. Try leaving the draft unsent for one minute. Sit until the bell rings, then reread the message. What, if anything, needs an answer now?",
     moment: [
-      "Sends one short line by notification at a time you chose, for example right before a meeting or at the end of the workday.",
-      "Keeps one line on a Lock Screen widget, so the reset is visible the moment you reach for the phone.",
-      "Offers daily check-ins and chat, with no streaks and nothing to catch up on.",
+      "Rings an awareness bell during the day with a short question such as “Are you aware right now?”, so the pause comes to you.",
+      "Offers a one-minute sit with a bell at the end, or slow walking between meetings.",
+      "Works with the screen off, so you can put the phone face down and wait for the bell.",
     ],
     steps: [
-      "Download Anicca free on the App Store and answer the short onboarding questions.",
-      "Pick stress or burnout and choose a time that usually needs a reset, like 14:30 or just after work.",
-      "Allow notifications and add the Lock Screen widget so one line is in view.",
+      "Download Anicca free on the App Store. The elder greets you and asks what is weighing on you.",
+      "At the first tight moment, take one minute: sit, breathe, and stop at the bell before you reply.",
+      "Allow notifications so the bells can find you during the day. Add the widget if you want your practice in view.",
     ],
     limits:
       "Anicca is a support tool, not a medical treatment. If work stress is constant or comes with exhaustion, dread or physical symptoms, talk to a clinician or your doctor. A 60-second reset is a pause, not a cure.",
@@ -499,11 +499,11 @@ export const USE_PAGES: UsePage[] = [
       },
       {
         q: "Can an app help with work stress?",
-        a: "An app can put one short line in front of you at the time you picked. Anicca does that by notification and by Lock Screen widget. It is not a therapist and does not replace workplace changes or medical care.",
+        a: "An app can give you one minute with a clear start and end. Anicca rings a bell, sits with you for one minute, and rings again. It is not a therapist and does not replace workplace changes or medical care.",
       },
       {
         q: "Does Anicca send notifications during the day?",
-        a: "Yes, at the time you choose. The current App Store release sends one short, personal line at a time picked from your onboarding answers, with daily check-ins and chat.",
+        a: "Yes, if you allow them. They are awareness bells: a short word or question from the elder, such as “Are you aware right now?”.",
       },
       {
         q: "Is Anicca free?",
@@ -516,7 +516,7 @@ export const USE_PAGES: UsePage[] = [
       { href: "/affirmation-app/a/affirmations-for-burnout", label: "Affirmations for burnout" },
       { href: "/affirmation-app/a/affirmations-for-social-anxiety-at-work", label: "Affirmations for social anxiety at work" },
     ],
-    checked: "2026-12-20",
+    checked: "2026-12-27",
   },
 ];
 

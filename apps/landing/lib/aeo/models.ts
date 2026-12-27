@@ -17,9 +17,9 @@ export const MODELS_HUB = {
   h1: "Models and capabilities",
   title: "Models and capabilities | Anicca",
   description:
-    "Honest notes on how Anicca works: Manager (the behavior model, still research), the iPhone delivery surfaces (widgets, Live Activity), and how the current app picks a personal line. Checked 2026-12-20.",
+    "Honest notes on how Anicca works: Manager (the behavior model, still research), the iPhone delivery surfaces (widgets, Live Activity), and how the current app chooses what the elder offers. Checked 2026-12-27.",
   intro:
-    "These pages explain the capability layer in plain language and keep research separate from what ships. The current App Store release sends one short, personal line at a time chosen from your onboarding answers, with daily check-ins and chat. No Manager model serves the product today: simulation-driven choice is what comes next.",
+    "These pages explain the capability layer in plain language and keep research separate from what ships. In the current App Store release an AI elder offers one Buddhist practice at a time, chosen by the hour and what you have done today. No Manager model serves the product today.",
   quizLink: {
     href: "/affirmation-app/en/quiz",
     label: "Mind Habits Quiz",
@@ -35,7 +35,7 @@ export const MODEL_PAGES: ModelPage[] = [
     description:
       "What Manager is, what it is not yet, and where the research stands: a behavior model aiming to predict responses and choose an intervention. No Manager model serves the product today. Checked 2026-12-20.",
     answer:
-      "Manager is Anicca's research direction: one model that predicts which stimulus produces which state in a person and chooses the intervention. It does not serve the Anicca app today. The current App Store release picks a short line from your answers; simulation-driven choice is what comes next.",
+      "Manager is Anicca's research direction: one model that predicts which stimulus produces which state in a person and chooses the intervention. It does not serve the Anicca app today. In the current App Store release the elder’s offer follows the hour and what you have done today.",
     sections: [
       {
         heading: "What Manager aims to do",
@@ -55,8 +55,8 @@ export const MODEL_PAGES: ModelPage[] = [
       {
         heading: "What the app does today",
         body: [
-          "The current App Store release (version 1.12.4, released 2026-12-15; checked 2026-12-20) sends one short, personal line at a time, chosen from your onboarding answers, with daily check-ins and chat.",
-          "No Manager model serves the product today. The loop is not closed yet; simulation-driven choice is what comes next.",
+          "In the current App Store release (version 1.13.0, released 2026-12-27) an AI elder offers one practice at a time: a talk, an awareness bell, a sit, a kind deed or a look back. The offer follows the hour and what you have done today.",
+          "No Manager model serves the product today. The loop is not closed yet.",
         ],
       },
       {
@@ -70,7 +70,7 @@ export const MODEL_PAGES: ModelPage[] = [
     faq: [
       {
         q: "Does Manager power the Anicca app today?",
-        a: "No. No Manager model serves the product today. The current App Store release picks a short line from your onboarding answers; simulation-driven choice is what comes next.",
+        a: "No. No Manager model serves the product today. In the current App Store release the elder’s offer follows the hour and what you have done today.",
       },
       {
         q: "What is Manager?",
@@ -86,58 +86,58 @@ export const MODEL_PAGES: ModelPage[] = [
       },
     ],
     related: [
-      { href: "/models/live-activities-nudges", label: "How nudges reach you: widgets, Live Activity" },
-      { href: "/models/timed-personal-lines", label: "How the current app picks a personal line" },
+      { href: "/models/live-activities-nudges", label: "How Anicca reaches you: bells, widgets, Live Activity" },
+      { href: "/models/timed-personal-lines", label: "How the elder chooses what to offer" },
       { href: "/blog/manager-behaviorbench-first-run-en", label: "BehaviorBench first run: an honest miss" },
       { href: "/blog/manager-bfm-control-arms-en", label: "The simplest baseline refused to lose" },
     ],
-    checked: "2026-12-20",
+    checked: "2026-12-27",
   },
   {
     slug: "live-activities-nudges",
-    h1: "How nudges reach you: Lock Screen, widgets and Live Activity",
-    title: "Lock Screen widgets, Live Activity and nudges | Anicca",
+    h1: "How Anicca reaches you: bells, widgets and Live Activity",
+    title: "Awareness bells, widgets and Live Activity | Anicca",
     description:
-      "The iPhone surfaces Anicca uses to deliver one short line: notification, Lock Screen and Home Screen widgets, Live Activity and iOS 18 Control Widget. Source and live listing checked 2026-12-20.",
+      "The iPhone surfaces Anicca uses: awareness bells by notification, Home Screen and Lock Screen widgets, and a Live Activity for walking meditation. Checked 2026-12-27.",
     answer:
-      "Anicca reaches you in small surfaces: a notification, a Lock Screen or Home Screen widget, and a Live Activity. The source on GitHub includes all of these; the public product page lists the Lock Screen widget. The current App Store release is 1.12.4 (checked 2026-12-20).",
+      "Anicca reaches you in small surfaces: an awareness bell by notification, a Home Screen or Lock Screen widget, and a Live Activity while you walk. The current App Store release is 1.13.0 (checked 2026-12-27).",
     sections: [
       {
         heading: "The surfaces in the shipped iOS source",
         body: [
-          "Notification: one short line, sent at a time chosen in the app.",
-          "Lock Screen and Home Screen widgets (systemSmall, systemMedium, accessoryRectangular): one line kept in view without opening the app.",
-          "Live Activity and an iOS 18 Control Widget: added delivery surfaces in the iOS source under apps/mobile/anicca-ios/AniccaWidget (AniccaWidget.swift, AniccaWidgetLiveActivity.swift, AniccaWidgetBundle.swift).",
+          "Awareness bell: a short word or question by notification during the day, such as “Are you aware right now?”.",
+          "Home Screen and Lock Screen widgets: today’s noticing, good deeds and your days of practice, without opening the app.",
+          "Live Activity: walking meditation shows your time on the Lock Screen (ElderPracticeLiveActivity.swift in apps/mobile/anicca-ios/AniccaWidget).",
         ],
       },
       {
         heading: "What is verified, and how",
         body: [
-          "Checked 2026-12-20: Daisuke134/anicca main contains AniccaWidgetLiveActivity and the widget bundle files; the public product page at https://aniccaai.com/affirmation-app lists a Lock Screen widget.",
-          "Checked 2026-12-20 via the public iTunes Lookup API: the current US App Store release is version 1.12.4, released 2026-12-15, iOS 16.6 or later.",
+          "Checked 2026-12-27: Daisuke134/anicca main contains the widget and ElderPracticeLiveActivity files, and the App Store listing names the bells and the time on the Lock Screen.",
+          "Checked 2026-12-27 via the public iTunes Lookup API: the current US App Store release is version 1.13.0, released 2026-12-27, iOS 16.6 or later.",
           "This page describes the source on main; features can differ between builds. Check the live App Store listing and the app itself before relying on a surface.",
         ],
       },
       {
         heading: "Why small surfaces matter",
         body: [
-          "A long session asks for time you may not have. One line on a Lock Screen or by notification asks for a glance, which is what Anicca is built around.",
-          "The line itself comes from your onboarding answers today; no Manager model serves the product today and simulation-driven choice is what comes next.",
+          "A long session asks for time you may not have. A bell asks for one breath. That is where a daily practice can begin.",
+          "No Manager model serves the product today.",
         ],
       },
     ],
     faq: [
       {
         q: "Does Anicca have a Lock Screen widget?",
-        a: "Yes — a Lock Screen widget is listed on the Anicca product page (checked 2026-12-20), and the iOS source includes systemSmall, systemMedium and accessoryRectangular widget families.",
+        a: "Yes. It shows today’s noticing, good deeds and your days of practice. The same widget is available for the Home Screen (checked in the iOS source, 2026-12-27).",
       },
       {
         q: "Does Anicca have a Live Activity?",
-        a: "The iOS source on GitHub main includes AniccaWidgetLiveActivity.swift (checked 2026-12-20). The public product page lists the Lock Screen widget; check the current build and App Store listing before relying on a specific surface.",
+        a: "Yes, for walking meditation: the Lock Screen shows your time while you walk (App Store listing, checked 2026-12-27).",
       },
       {
-        q: "Does Anicca have an iOS 18 Control Widget?",
-        a: "The iOS source includes an iOS 18 Control Widget branch in the widget bundle (checked 2026-12-20). Check the current build to confirm what is live on your iPhone.",
+        q: "Can I use Anicca without notifications?",
+        a: "Yes. Without them the bells do not reach you, but the elder still has one practice ready whenever you open the app.",
       },
       {
         q: "Is Anicca free?",
@@ -145,68 +145,68 @@ export const MODEL_PAGES: ModelPage[] = [
       },
     ],
     related: [
-      { href: "/models/timed-personal-lines", label: "How the current app picks a personal line" },
+      { href: "/models/timed-personal-lines", label: "How the elder chooses what to offer" },
       { href: "/models/manager-behavior-model", label: "Manager: the behavior model (research status)" },
       { href: "/uses/stop-doomscrolling", label: "Use case: stop doomscrolling at night" },
     ],
-    checked: "2026-12-20",
+    checked: "2026-12-27",
   },
   {
     slug: "timed-personal-lines",
-    h1: "How the current app picks a personal line",
-    title: "How the current app picks a personal line | Anicca",
+    h1: "How the elder chooses what to offer",
+    title: "How the elder chooses what to offer | Anicca",
     description:
-      "Plain-language look at the shipped logic in Anicca today: a few onboarding answers, one short personal line at a time, notification and check-ins. No Manager model serves the product today. Checked 2026-12-20.",
+      "Plain-language look at the shipped logic in Anicca today: the hour, what you have done today, and one practice at a time. No Manager model serves the product today. Checked 2026-12-27.",
     answer:
-      "The current App Store release starts with a few onboarding questions, then sends one short, personal line at a time chosen from your answers, with daily check-ins and chat. No Manager model is choosing that line today; simulation-driven choice is what comes next.",
+      "The elder looks at two things: the hour, and what you have already done today. In the morning it starts with a talk, then a sit. In the afternoon it offers noticing, a kind deed or a walk. In the evening it offers a sit and a look back. No Manager model is choosing today.",
     sections: [
       {
-        heading: "What happens after onboarding",
+        heading: "What happens in a day",
         body: [
-          "You answer a short set of opening questions (for example how you sleep, how mornings feel, and what you want to change) and pick the kind of support you want.",
-          "The app sends one short line at a time by notification and offers daily check-ins and chat. There are no streaks and no score.",
-          "A Lock Screen widget keeps one line in view so the reminder does not depend on opening the app.",
+          "In the first minute the elder greets you and asks what is weighing on you.",
+          "After that it offers one practice at a time. When you finish one, it offers the next one that fits the hour, or tells you that today is complete.",
+          "Awareness bells arrive by notification during the day, and a water jar fills a little on each day you practice.",
         ],
       },
       {
         heading: "What has not happened yet",
         body: [
-          "There is no closed simulation loop in the product today: no Manager model serves the product, and simulation-driven choice is what comes next.",
+          "There is no closed simulation loop in the product today, and no Manager model serves the product today.",
           "Anicca is a support tool, not a medical treatment. It does not diagnose anything.",
         ],
       },
       {
         heading: "How to check these claims",
         body: [
-          "https://aniccaai.com/llms.txt and https://aniccaai.com/company.md state the current product truth in plain text (checked 2026-12-20).",
-          "The US App Store listing for Anicca (id6755129214) was version 1.12.4, released 2026-12-15 (checked 2026-12-20 via iTunes Lookup).",
+          "https://aniccaai.com/llms.txt and https://aniccaai.com/company.md state the current product truth in plain text.",
+          "The US App Store listing for Anicca (id6755129214) was version 1.13.0, released 2026-12-27 (checked 2026-12-27 via iTunes Lookup). The rules are in ElderPath.swift in Daisuke134/anicca.",
         ],
       },
     ],
     faq: [
       {
-        q: "How does Anicca choose the line it sends?",
-        a: "Today the current App Store release picks a short, personal line from your onboarding answers and sends one at a time, with daily check-ins and chat. No Manager model serves the product today.",
+        q: "How does the elder choose what to offer?",
+        a: "By the hour and by what you have already done today. If you have not heard a talk this morning, it offers one; if you have not sat this evening, it offers a sit. No Manager model serves the product today.",
       },
       {
-        q: "Can I choose when the line arrives?",
-        a: "The app sends one short line by notification; timing is set in the app. See the product page and the app itself for the current setting, since builds change.",
+        q: "Do I have to choose a practice?",
+        a: "No. That is the point of the design: the elder already has one thing ready when you open the app.",
       },
       {
         q: "Is there a chat in Anicca?",
-        a: "Yes. The current App Store release (1.12.4, released 2026-12-15) includes daily check-ins and chat, per its App Store release notes and aniccaai.com/llms.txt (checked 2026-12-19).",
+        a: "Not in 1.13.0. The elder speaks and you answer by tapping. Earlier versions had a text chat.",
       },
       {
         q: "What comes next?",
-        a: "Simulation-driven choice: choosing what to send using a model that simulates responses. Manager is the research direction for that, and it does not serve the product today.",
+        a: "Research on choosing what to offer with a model that simulates responses. That model, Manager, does not serve the product today.",
       },
     ],
     related: [
-      { href: "/models/live-activities-nudges", label: "How nudges reach you: Lock Screen, widgets, Live Activity" },
+      { href: "/models/live-activities-nudges", label: "How Anicca reaches you: bells, widgets, Live Activity" },
       { href: "/models/manager-behavior-model", label: "Manager: the behavior model (research status)" },
       { href: "/affirmation-app/en/quiz", label: "Mind Habits Quiz (free)" },
     ],
-    checked: "2026-12-20",
+    checked: "2026-12-27",
   },
 ];
 

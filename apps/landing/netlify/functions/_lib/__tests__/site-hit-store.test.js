@@ -27,6 +27,17 @@ test('normalizeHit accepts pageviews with attribution', () => {
   assert.equal(hit.ref, 'newsletter');
 });
 
+test('a new page keeps its count when hundreds of older pages are ahead of it', () => {
+  const state = emptyState();
+  const view = path => applyHit(state, normalizeHit({ t: 'pageview', path }));
+  for (let i = 0; i < 500; i++) for (let n = 0; n < 3; n++) view(`/old/${i}`);
+  view('/alternatives/freedom');
+  view('/uses/morning-anxiety');
+  view('/alternatives/freedom');
+  assert.equal(state.paths['/alternatives/freedom'].count, 2);
+  assert.equal(state.paths['/uses/morning-anxiety'].count, 1);
+});
+
 test('normalizeHit rejects unknown events and bad paths', () => {
   assert.equal(normalizeHit({ t: 'event', event: 'hack' }), null);
   assert.equal(normalizeHit({ t: 'pageview', path: 'https://evil.test' }), null);

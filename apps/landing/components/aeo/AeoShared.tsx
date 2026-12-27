@@ -32,7 +32,7 @@ export function aeoJsonLd({
       name: h1,
       description,
       inLanguage: "en",
-      dateModified: "2026-12-20",
+      dateModified: "2026-12-27",
       isPartOf: { "@type": "WebSite", name: "Anicca", url: "https://aniccaai.com" },
     },
     {
@@ -58,7 +58,7 @@ export function aeoJsonLd({
       : []),
     {
       "@type": "SoftwareApplication",
-      name: "Anicca: Nudges & Streaks",
+      name: "Anicca – Buddhist AI Elder",
       alternateName: "Anicca – Daily Affirmations",
       applicationCategory: "HealthApplication",
       operatingSystem: "iOS 16.6+",

@@ -10,7 +10,7 @@ const compiled = ts.transpileModule(source, {
     target: ts.ScriptTarget.ES2022,
   },
 }).outputText;
-const { trackEvent } = await import(
+const { trackEvent, isAppStoreLink, ctFromHref } = await import(
   `data:text/javascript;base64,${Buffer.from(compiled).toString('base64')}`
 );
 
@@ -86,4 +86,19 @@ test('checkout clicks keep page UTMs and use the edition checkout ct', async () 
     if (oldNavigator) Object.defineProperty(globalThis, 'navigator', oldNavigator);
     else delete globalThis.navigator;
   }
+});
+
+test('App Store taps include local Anicca redirects and reject links that just look similar', () => {
+  for (const href of [
+    'https://apps.apple.com/us/app/id6755129214?ct=fashion_elder_en',
+    '/go/anicca?ct=uses_morning-anxiety',
+    'https://aniccaai.com/go/anicca/?ct=alt_freedom',
+  ]) assert.equal(isAppStoreLink(href), true, href);
+  assert.equal(ctFromHref('/go/anicca?ct=alt_freedom'), 'alt_freedom');
+  for (const href of [
+    '/go/anicca-plus', '/go/anicca/more', '/go/other?ct=alt_freedom',
+    'https://example.org/go/anicca?ct=alt_freedom',
+    'https://example.org/?to=https://apps.apple.com/app/id6755129214',
+    'https://apps.apple.com.example.org/', 'https://[', '',
+  ]) assert.equal(isAppStoreLink(href), false, href);
 });
