@@ -39,6 +39,7 @@ Source of every number on these pages must be `team/PROOF-NUMBERS.md` (anicca-op
 
 - 末尾スラッシュつきの正規URLをサイトマップに一度だけ含める。既存の総数上限と長老の記事を維持する。
 - このページからのiPhoneリンクに `ct=buddhist_app_page`、`/llms.txt` の公式アプリ紹介には `ct=llms_txt` を使う。既存の共有元と混ぜない。ストアへの直リンクに対するWeb転送数は報告しない。
+- この比較ページだけは、流入時に `?ct=` が付いても自社の固定値と比較先3社の本来のURLを保つ。ホームと長老の記事では引き続き流入元を引き継ぐ。
 - 日英のトップとは別に、配信後のHTML、ストアID、比較先、`llms.txt`、`sitemap.xml` を点検する。
 
 ## How to use this register (GEO improvement loop)

@@ -3,6 +3,34 @@ import {readFileSync, readdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import { compiled } from './helpers/render-module.mjs';
 
+test('Buddhist iPhone guide names the current app and keeps its own store campaign', async () => {
+  const path = '/buddhist-meditation-app/';
+  const guide = 'https://aniccaai.com' + path;
+  const {default: sitemap} = await import(compiled(new URL('../app/sitemap.ts', import.meta.url)));
+  const urls = sitemap().map(({url}) => url).filter(u => u === guide || u === guide.slice(0, -1));
+  assert.deepEqual(urls, [guide]);
+  const html = readFileSync(new URL('../public' + path + 'index.html', import.meta.url), 'utf8');
+  const links = readFileSync(new URL('../public/llms.txt', import.meta.url), 'utf8');
+  const intro = links.split('\n').filter(line => line.startsWith('- [Anicca') && line.includes('id6755129214'));
+  assert.equal(intro.length, 1);
+  assert.ok(intro[0].includes(guide));
+  assert.match(intro[0], /AI Elder/i);
+  assert.ok(html.includes('rel="canonical" href="' + guide + '"'));
+  assert.match(html, /anicca-web\.tokens\.css/);
+  assert.match(html, /AI elder/i);
+  assert.doesNotMatch(html, /your own voice|\$9\.99|\$49\.99|Clip Map|Hook Lab/i);
+  for (const [input, campaign] of [[html, 'buddhist_app_page'], [intro[0], 'llms_txt']]) {
+    const targets = input.match(/https:\/\/apps\.apple\.com\/app\/id6755129214[^ "'\n<]*/g);
+    assert.ok(targets?.length);
+    for (const url of targets) {
+      const params = new URL(url.replaceAll('&amp;', '&')).searchParams;
+      assert.deepEqual(params.getAll('ct'), [campaign]);
+      assert.deepEqual(params.getAll('pt'), ['93486075']);
+      assert.deepEqual(params.getAll('mt'), ['8']);
+    }
+  }
+});
+
 test('sitemap keeps only the canonical morning-anxiety URL and keeps the 249-URL budget for existing pages', async () => {
   const { default: sitemap } = await import(compiled(new URL('../app/sitemap.ts', import.meta.url)));
   const urls = sitemap().map(({ url }) => url);

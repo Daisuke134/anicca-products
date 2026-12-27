@@ -8,7 +8,7 @@
 // ct_values=[''], client_rewrite=false, pass=false).
 //
 // This step runs on the final export tree next to inject-ga4.mjs, so the same attribution rule
-// applies to every page that ships an App Store CTA, whoever produced it:
+// applies to app funnels regardless of who produced them:
 //   1. homepage pages carry a locale campaign by default (home_en / home_ja) so plain traffic is
 //      still attributable;
 //   2. a small inline script lets an incoming ?ct= override that campaign and follow the visitor
@@ -142,6 +142,8 @@ function* walkHtml(dir) {
 export function injectHtml(html, { fallbackCt = null, route = null } = {}) {
   if (!html.includes("apps.apple.com")) return html;
   if (NEXT_PAGE.test(html)) return html;
+  // The comparison guide has a fixed campaign and also links to other publishers.
+  if (route === "/buddhist-meditation-app/") return html;
   const source = elderSources.get(route);
   const home = fallbackCt === "home_en" || fallbackCt === "home_ja";
   if ((home || source) && /href="https:\/\/apps\.apple\.com\/app\/id6755129214[?"]/.test(html)

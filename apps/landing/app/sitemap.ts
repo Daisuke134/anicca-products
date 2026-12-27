@@ -65,6 +65,7 @@ const ELDER_PATHS = [
 const STATIC_PATHS = [
   ...ELDER_PATHS,
   "/products/",
+  "/buddhist-meditation-app/",
   "/blog",
   "/buddhism/", // Buddhist pillar: dukkha, clinging (upādāna), hard day (2026-12-26)
   "/letting-go-of-clinging/", // clinging/obsession intent landing (2026-12-26)
