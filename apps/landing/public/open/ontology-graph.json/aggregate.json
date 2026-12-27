@@ -1,16 +1,16 @@
 {
- "updated_at": "2026-12-27 19:43 JST",
- "updated_at_iso": "2026-12-27T19:43:00+09:00",
+ "updated_at": "2026-12-27 20:55 JST",
+ "updated_at_iso": "2026-12-27T20:55:00+09:00",
  "totals": {
-  "objects": 2989,
-  "links": 4408,
+  "objects": 2997,
+  "links": 4416,
   "objects_by_type": {
    "Agent": 14,
    "Being": 4,
    "Blocker": 69,
    "Channel": 83,
    "Company": 1,
-   "MetricObservation": 1543,
+   "MetricObservation": 1551,
    "Modality": 2,
    "Platform": 72,
    "Product": 13,
@@ -22,7 +22,7 @@
   "links_by_type": {
    "OWNS": 13,
    "BLOCKED_BY": 234,
-   "MEASURED_BY": 1543,
+   "MEASURED_BY": 1551,
    "DISTRIBUTES_ON": 59,
    "OPERATED_BY": 100,
    "MONETIZES_VIA": 27,
@@ -35,9 +35,9 @@
    "HAS_OBSERVATION": 8
   },
   "observations_by_freshness": {
-   "fresh": 714,
+   "fresh": 716,
    "disconnected": 99,
-   "stale": 550,
+   "stale": 556,
    "unknown": 180
   },
   "integrity_errors": 0,
@@ -84,9 +84,9 @@
   {
    "id": "hub:MetricObservation",
    "type": "MetricObservation",
-   "name": "MetricObservation ×1543",
+   "name": "MetricObservation ×1551",
    "status": "hub",
-   "count": 1543
+   "count": 1551
   },
   {
    "id": "hub:Modality",
@@ -203,7 +203,7 @@
    "from": "hub:Platform",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
-   "count": 468
+   "count": 476
   },
   {
    "from": "hub:Product",
