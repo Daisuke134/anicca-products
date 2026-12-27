@@ -379,6 +379,17 @@ export function ensureCapafyFooter(html) {
   return html.replace(/<\/body>/i, `${CAPAFY_FOOTER}</body>`);
 }
 
+// The marketing overlay replaces the Next.js home before this step.
+function linkElderIndex(html) {
+  const ja = /<html[^>]+lang="ja"/i.test(html);
+  const href = ja ? "/ja/affirmation-app/elder/" : "/affirmation-app/elder/";
+  const label = ja ? "AI長老の短い話" : "The AI elder’s short stories";
+  const existing = new RegExp(`<a\\b[^>]*?\\shref\\s*=\\s*["'](?:https://aniccaai\\.com)?${href}?["'?#]`, "i");
+  if (existing.test(html)) return html;
+  // The separate Capafy footer is styled inline and must stay untouched.
+  return html.replace(/(<footer>[\s\S]*?)<\/footer>/i, `$1<a href="${href}">${label}</a></footer>`);
+}
+
 export function injectGeoHomeIntoHtml(html) {
   let out = normalizeJaBrandTitle(html);
   if (/<\/head>/i.test(out)) {
@@ -400,6 +411,7 @@ export function injectGeoHomeIntoHtml(html) {
   out = ensureMascotAlt(out);
   out = ensureEntityGraph(out);
   out = ensureVideoObjects(out);
+  out = linkElderIndex(out);
   out = ensureCapafyFooter(out);
   return out;
 }

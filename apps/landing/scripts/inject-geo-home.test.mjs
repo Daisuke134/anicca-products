@@ -213,3 +213,19 @@ for (const [lang, label, enterprise] of [["en", "Articles", "Enterprise"], ["ja"
     assert.equal(linkContractFromHomepage(out), out);
   });
 }
+
+for (const lang of ["en", "ja"]) {
+  test(`${lang} exported home links to its elder index once without changing campaign links`, () => {
+    const href = lang === "ja" ? "/ja/affirmation-app/elder/" : "/affirmation-app/elder/";
+    const store = '<a class="store" href="https://apps.apple.com/app/id6755129214?ct=home">App Store</a>';
+    const language = `<a class="lang" href="/${lang === "en" ? "ja" : "en"}">Language</a>`;
+    const html = `<html lang="${lang}"><body>${store}<footer>${language}</footer></body></html>`;
+    const out = injectGeoHomeIntoHtml(html);
+    assert.ok(out.match(/<footer>.*?<\/footer>/s)?.[0].includes(`<a href="${href}">`));
+    assert.equal(out.split("affirmation-app/elder/").length, 2);
+    assert.ok(out.includes(store) && out.includes(language));
+    assert.equal(injectGeoHomeIntoHtml(out), out);
+    const linked = html.replace("<body>", `<body><a href='${href}'>Stories</a>`);
+    assert.equal(injectGeoHomeIntoHtml(linked).split("affirmation-app/elder/").length, 2);
+  });
+}

@@ -69,6 +69,11 @@ export default function JaAffirmationSeoLayout({
             このページは医療アドバイスではありません。つらい気持ちが続くときは、専門家や相談窓口への相談を検討してください。
           </p>
           <p>
+            <a href="/ja/affirmation-app/elder/" className="underline underline-offset-2 hover:decoration-2">
+              AI長老の短い話を読む（無料）
+            </a>
+          </p>
+          <p>
             <Link href="/affirmation-app/ja" className="underline underline-offset-2 hover:text-[#393634]">
               アファメーション集に戻る
             </Link>
