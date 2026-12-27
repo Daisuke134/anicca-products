@@ -37,6 +37,8 @@
 
 ## SNSなどからのアプリ転送
 
+Xで公開した自社返信は、[親投稿と転送先を照合した記録](https://github.com/Daisuke134/anicca-ops/blob/55631fd15e01eaad7d5163147dc8e90faf0b9670/team/metrics/x-reply-redirects.csv)を根拠に、未登録の `x_s1228_en5` のみを追加する。配備後に `/api/stats` で登録済みの全件と再照合する。過去の `other` を移し替えず、公開記録から取得や課金を推定しない。
+
 LinkedIn個人の `li_post` は12/26 UTCに[公開先](https://www.linkedin.com/feed/update/urn:li:ugcPost:7542711233154764800)と本文の転送コードをPostizで確認。[自社の掲載記録](https://github.com/Daisuke134/anicca-ops/blob/main/team/metrics/acquisition-1216.md#linkedinの転送を公開元と投稿別に分ける)に従い、会社用の `li_page_post` と分けて集計する。登録後に観測できた日別の転送回数だけを使い、過去の集計や個別投稿への割り振りは行わない。
 
 プロフィールとサイトの共用コードも、公開した自社の転送先であることを確認して登録する。掲載の記録は[獲得仕様](https://github.com/Daisuke134/anicca-ops/blob/main/team/metrics/acquisition-1216.md#プロフィールと自社サイトの共用リンク)に残す。プロフィール等6件、用途・比較・モデル紹介の27ページのボタン、コード指定がないときの既定値を別々に集計する。受け取った共用コードを個別投稿や人物に割り当てず、旧 `other` の内訳も推定しない。公開一覧に加えるのは既存形式のダイジェストだけで、保存・遷移先・分類・同意の条件は変更しない。
