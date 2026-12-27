@@ -56,6 +56,8 @@ LinkedIn個人の `li_post` は12/26 UTCに[公開先](https://www.linkedin.com/
 
 ## 服からAI長老を試す
 
+[説明部分の変更前後を明暗2色で比較する](fashion-elder.png)（ページのソースと配色を使った部分プレビュー）。
+
 [服の販売ページ](https://aniccaai.com/fashion)の「Why on cotton」で、着る時にできる一呼吸の実践を示し、同じ説明からAniccaのiPhone版に進めるようにする。購入先3本と価格は変えない。
 
 - [Nikeのアプリ紹介](https://www.nike.com/nike-app)は使い道の説明にダウンロード方法を添える。[AirAsiaの事例](https://www.appsflyer.com/customers/airasia/)では閲覧中の内容に合わせた案内で総インストールが5%増えた。仏教衣料での同じ効果は確認できない。現ページに合わせる点だけを採り、入口1か所で試す。
