@@ -162,6 +162,9 @@ export default function Page() {
         </div>
       ))}
       <p><a href={D.cta[1]}>{D.cta[0]}</a></p>
+      <h2>Un marco budista: dukkha y el apego</h2>
+      <p>Anicca es una app budista. En el Dhammapada (verso 277), el Buda enseña que todo lo condicionado es impermanente (anicca); el sufrimiento (dukkha) nace del apego (upadana) a lo que cambia. Una tarjeta diaria es una pequeña práctica para notar ese apego y soltarlo, mañana a mañana.</p>
+      <p>Todo lo que hacemos, incluida la muestra gratuita y el paquete de pago: <a href="/products/">Productos de Anicca</a>.</p>
       <p style={s.small}><a href="/about">About Anicca →</a> · <a href="/best-affirmation-apps">English</a> · <a href="/ja/best-affirmation-apps">日本語</a></p>
     </main>
   );
