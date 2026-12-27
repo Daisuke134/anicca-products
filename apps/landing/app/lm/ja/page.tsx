@@ -163,6 +163,16 @@ export default function Page() {
           </section>
 
           <section className="border-t border-[hsl(var(--border))] py-16">
+            <h2 className="font-display text-3xl text-[hsl(var(--text-primary))]">仏教の枠組み: dukkhaと執着</h2>
+            <p className="mt-5 max-w-3xl text-sm leading-7 text-[hsl(var(--text-secondary))]">
+              アニッチャは仏教アプリです。法句経277偈で仏陀は、すべての形成されたものは無常（anicca）であると説きます。苦しみ（dukkha）は、変わりゆくものへの執着（upadana）から生まれます。毎日の一枚は、その執着に気づき、少しずつ緩める小さな実践です。
+            </p>
+            <p className="mt-5 max-w-3xl text-sm leading-7 text-[hsl(var(--text-secondary))]">
+              無料サンプルから有料バンドルまで、販売中のものはすべて<a href="/products/" className="underline underline-offset-4 hover:text-[hsl(var(--gold))]">商品ページ</a>にあります。まずは<a href="https://whop.com/anicca-ac43/ai-monk-database-free-sample/" className="underline underline-offset-4 hover:text-[hsl(var(--gold))]">Whopの無料サンプル</a>、またはCapafyの<a href="https://capafy.ai/agent/7095835081" className="underline underline-offset-4 hover:text-[hsl(var(--gold))]">Free Clip Map（US$0.00）</a>からどうぞ。
+            </p>
+          </section>
+
+          <section className="border-t border-[hsl(var(--border))] py-16">
             <h2 className="font-display text-3xl text-[hsl(var(--text-primary))]">移動時間と遅刻対策のガイド</h2>
             <ul className="mt-8 space-y-4">
               {LM_JA_GUIDES.map((g) => (

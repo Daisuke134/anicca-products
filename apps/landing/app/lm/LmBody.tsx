@@ -270,6 +270,28 @@ export default function LmBody() {
 
         <Reveal>
           <section className="mt-16 border-t border-[hsl(var(--border))] py-16 md:py-20">
+            <h2 className="max-w-3xl font-display text-3xl tracking-[-0.02em] text-[hsl(var(--text-primary))] md:text-4xl">
+              {locale === 'ja' ? '仏教の枠組み: dukkhaと執着' : 'A Buddhist frame: dukkha and clinging'}
+            </h2>
+            <p className="mt-5 max-w-3xl text-sm leading-7 text-[hsl(var(--text-secondary))]">
+              {locale === 'ja'
+                ? 'アニッチャは仏教アプリです。法句経277偈で仏陀は、すべての形成されたものは無常（anicca）であると説きます。苦しみ（dukkha）は、変わりゆくものへの執着（upadana）から生まれます。毎日の一枚は、その執着に気づき、少しずつ緩める小さな実践です。'
+                : 'Anicca is a Buddhist app. In the Dhammapada (verse 277), the Buddha teaches that all conditioned things are impermanent (anicca); suffering (dukkha) arises from clinging (upadana) to what changes. A daily card is a small practice of noticing that clinging and letting it loosen, one morning at a time.'}
+            </p>
+            <p className="mt-5 max-w-3xl text-sm leading-7 text-[hsl(var(--text-secondary))]">
+              {locale === 'ja' ? '無料サンプルから有料バンドルまで、販売中のものはすべて' : 'See everything we make, from the free sample to the paid bundle: '}
+              <a href="/products/" className="underline underline-offset-4 hover:text-[hsl(var(--gold))]">{locale === 'ja' ? '商品ページ' : 'Anicca products'}</a>
+              {locale === 'ja' ? 'にあります。まずは' : '. Start with the '}
+              <a href="https://whop.com/anicca-ac43/ai-monk-database-free-sample/" className="underline underline-offset-4 hover:text-[hsl(var(--gold))]">{locale === 'ja' ? 'Whopの無料サンプル' : 'free sample on Whop'}</a>
+              {locale === 'ja' ? '、またはCapafyの' : ', or the free '}
+              <a href="https://capafy.ai/agent/7095835081" className="underline underline-offset-4 hover:text-[hsl(var(--gold))]">Free Clip Map on Capafy (US$0.00)</a>
+              {locale === 'ja' ? 'からどうぞ。' : '.'}
+            </p>
+          </section>
+        </Reveal>
+
+        <Reveal>
+          <section className="mt-16 border-t border-[hsl(var(--border))] py-16 md:py-20">
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{
