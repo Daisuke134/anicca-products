@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-28 00:30 JST",
- "updated_at_iso": "2026-12-28T00:30:00+09:00",
+ "updated_at": "2026-12-28 01:24 JST",
+ "updated_at_iso": "2026-12-28T01:24:00+09:00",
  "totals": {
-  "objects": 3009,
-  "links": 4431,
+  "objects": 3010,
+  "links": 4432,
   "objects_by_type": {
    "Agent": 14,
    "Being": 4,
-   "Blocker": 71,
+   "Blocker": 72,
    "Channel": 83,
    "Company": 1,
    "MetricObservation": 1564,
@@ -21,7 +21,7 @@
   },
   "links_by_type": {
    "OWNS": 13,
-   "BLOCKED_BY": 236,
+   "BLOCKED_BY": 237,
    "MEASURED_BY": 1564,
    "DISTRIBUTES_ON": 59,
    "OPERATED_BY": 100,
@@ -35,9 +35,9 @@
    "HAS_OBSERVATION": 8
   },
   "observations_by_freshness": {
-   "fresh": 494,
+   "fresh": 488,
    "disconnected": 99,
-   "stale": 791,
+   "stale": 797,
    "unknown": 180
   },
   "integrity_errors": 0,
@@ -63,9 +63,9 @@
   {
    "id": "hub:Blocker",
    "type": "Blocker",
-   "name": "Blocker ×71",
+   "name": "Blocker ×72",
    "status": "hub",
-   "count": 71
+   "count": 72
   },
   {
    "id": "hub:Channel",
@@ -305,7 +305,7 @@
    "from": "hub:Tool",
    "to": "hub:Blocker",
    "type": "BLOCKED_BY",
-   "count": 2
+   "count": 3
   }
  ],
  "platforms": [
