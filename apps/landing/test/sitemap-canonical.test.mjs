@@ -33,6 +33,8 @@ test('The elder sitemap and language links match the published batch', async () 
       const path = prefix + en + slug;
       const url = 'https://aniccaai.com/' + path;
       const html = get(path);
+      const home = prefix === 'ja/' ? '/ja' : '/';
+      assert.ok(html.includes(`<nav class="nav"><a href="${home}">Anicca</a>`), path);
       expected.push(url);
       if (slug) assert.ok(hub.includes('href="/' + path + '"'), path);
       assert.ok(llms.includes('(' + url + ')'), url);
