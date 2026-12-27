@@ -64,13 +64,13 @@ export default function EnAffirmationSeoLayout({
       <main className="mx-auto max-w-3xl px-5 pb-20 pt-8">{children}</main>
 
       <footer className="border-t border-[#393634]/8 py-10">
-        <div className="mx-auto max-w-3xl space-y-3 px-5 text-[13px] leading-relaxed text-[#898783]">
+        <div className="mx-auto max-w-3xl space-y-3 px-5 text-[13px] leading-relaxed">
           <p>
             A self-care app, not medical advice. If you are in crisis, contact local emergency
             services or a crisis line in your country.
           </p>
           <p>
-            <a href="/affirmation-app/elder/" className="text-[#393634] underline underline-offset-2 hover:decoration-2">
+            <a href="/affirmation-app/elder/" className="underline underline-offset-2 hover:decoration-2">
               Read the AI elder’s short stories (free)
             </a>
           </p>

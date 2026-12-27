@@ -64,12 +64,12 @@ export default function JaAffirmationSeoLayout({
       <main className="mx-auto max-w-3xl px-5 pb-20 pt-8">{children}</main>
 
       <footer className="border-t border-[#393634]/8 py-10">
-        <div className="mx-auto max-w-3xl space-y-3 px-5 text-[13px] leading-relaxed text-[#898783]">
+        <div className="mx-auto max-w-3xl space-y-3 px-5 text-[13px] leading-relaxed">
           <p>
             このページは医療アドバイスではありません。つらい気持ちが続くときは、専門家や相談窓口への相談を検討してください。
           </p>
           <p>
-            <a href="/ja/affirmation-app/elder/" className="text-[#393634] underline underline-offset-2 hover:decoration-2">
+            <a href="/ja/affirmation-app/elder/" className="underline underline-offset-2 hover:decoration-2">
               AI長老の短い話を読む（無料）
             </a>
           </p>
