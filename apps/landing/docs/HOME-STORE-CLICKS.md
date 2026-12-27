@@ -8,6 +8,12 @@
 - [集計API](https://aniccaai.com/api/stats) で観測した押下件数を読む。未導入日・記録なしは未測定。当日は途中。全訪問者を網羅せず、競合が続いたときや通信失敗で少なく出る場合がある。押下数を人数、インストール、購入とみなさない。
 - 言語切り替え、タグ二重挿入、他アプリ、通信不可、日付境界のテストと、本番の日英ホーム・集計APIで確認する。検証用クリックは本番へ送らない。
 
+## iPhoneのSafariからAniccaを開く
+
+[AppleのSmart App Banner](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners) を英日ホーム（`/`、`/en`、`/ja`）と、[長老の話の登録一覧](../netlify/functions/_lib/elder-sources.js)にある英日一覧・各話に限って使う。[Aniccaへのリンク](https://apps.apple.com/us/app/id6755129214)がある静的ページのheadに `app-id=6755129214` を一度だけ設定する。既存のリンクと計測を維持し、旧記事・他製品・クライアントのページには追加しない。[iOS側](https://github.com/Daisuke134/anicca/blob/main/apps/mobile/anicca-ios/aniccaios/aniccaiosApp.swift)はホームのHTTPS URLを開く処理がないため、URLや計測値をアプリに渡さない。
+
+[同じ分野の掲載例](https://www.dhamma.org/en/about/qanda)もアプリIDのみを指定している。先方の獲得効果は未確認。表示はSafariが決める。配備前後の各7日間でApp Store ConnectのWeb参照元からのページ閲覧と初回取得を別々に比較する。検索経由や既存リンクのクリックを加算せず、変化をバナー単独の効果とみなさない。
+
 ## 1.13.0 の紹介ページ
 
 日英のトップを同じ公開単位で更新する。`Daisuke134/anicca` の公開用マニフェストの版を選び、書き出し前と書き出し後に同じコミットを使う。言語ごとに承認済みの最初の3画面を `public/home/app-1130-{en,ja}-{1,2,3}.webp` に置く。旧画面は前の版に戻すときのために残す。ストア公開までは予告を表示する。ホーム3経路で画面、言語切り替え、ストアリンクの引き継ぎ、クリックの記録先を確認し、本番の画像6枚を配信元と照合する。
