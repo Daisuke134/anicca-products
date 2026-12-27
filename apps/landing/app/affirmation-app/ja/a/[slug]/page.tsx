@@ -118,10 +118,10 @@ export default function JaAffirmationProblemPage({ params }: PageProps) {
     },
     about: {
       '@type': 'SoftwareApplication',
-      name: 'Daily Affirmations - Anicca',
-      operatingSystem: 'iOS',
+      name: 'アニッチャ 仏教のAI長老（Anicca）',
+      operatingSystem: 'iOS 16.6以降',
       applicationCategory: 'HealthApplication',
-      url: 'https://aniccaai.com/affirmation-app/ja',
+      url: 'https://apps.apple.com/jp/app/id6755129214',
     },
   };
 
@@ -281,11 +281,10 @@ export default function JaAffirmationProblemPage({ params }: PageProps) {
 
           <section className="mt-12 rounded-[24px] border border-[#393634]/10 bg-[#fdfcfc] px-5 py-8 text-center">
             <h2 className="text-[22px] font-semibold tracking-tight">
-              渦の瞬間に、一行が届く
+              一行読んだら、少し座ってみませんか
             </h2>
             <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-[#5c5956]">
-              アニッチャは、心が崩れ始めた瞬間に一行のやさしさを届ける iOS
-              アファメーションアプリです。フィードでもストリークでもなく、向こうから静かに来ます。ダウンロードは無料です。
+              今の自分に合う一行を選んで、ひと呼吸。もう少し続けたいときは、iPhoneのアニッチャでAI長老の短い法話を録音で聴き、ボタンで瞑想を選べます。ダウンロードは無料です。
             </p>
             <a
               href={storeUrl}
@@ -293,10 +292,10 @@ export default function JaAffirmationProblemPage({ params }: PageProps) {
               rel="noopener noreferrer"
               className="mt-6 inline-flex items-center justify-center rounded-full bg-[#222222] px-7 py-3.5 text-[15px] font-medium text-[#e1e1e1] transition hover:opacity-90"
             >
-              App Store で入手（日本）
+              App Storeでアニッチャを見る
             </a>
             <p className="mt-4 text-[12px] leading-relaxed text-[#898783]">
-              iOS 15+ · 医療アドバイスではありません
+              iOS 16.6以降 · 任意のアプリ内購入あり · 医療上の助言ではありません
             </p>
           </section>
 
