@@ -70,7 +70,7 @@ export default function JaAffirmationSeoLayout({
           </p>
           <p>
             <Link href="/affirmation-app/ja" className="underline underline-offset-2 hover:text-[#393634]">
-              アニッチャ（アファメーションアプリ）について
+              アファメーション集に戻る
             </Link>
           </p>
         </div>
