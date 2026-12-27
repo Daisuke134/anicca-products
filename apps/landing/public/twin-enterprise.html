@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Anicca · Enterprise Digital Twin — 反応シミュレーション</title>
+<meta name="description" content="企業のペルソナセットで施策への反応をシミュレーションし、何もしない場合と比較します。実在個人の意見ではありません。" />
+<link rel="stylesheet" href="data:text/css;base64,LyogR2VuZXJhdGVkIGJ5IGRlc2lnbi9hc3RyeXgvYnVpbGQubWpzIGZyb20gdGhlbWUvYW5pY2NhLXdlYi5tanMuIERvIG5vdCBlZGl0LgogKiBGb3Igc2NyZWVucyB0aGF0IGFyZSBub3QgUmVhY3Q6IGxpbmsgdGhpcyBmaWxlLCB0aGVuIHVzZSB2YXIoLS1jb2xvci3igKYpLCB2YXIoLS1zcGFjaW5nLeKApiksCiAqIHZhcigtLXJhZGl1cy3igKYpIGFuZCB2YXIoLS10ZXh0LeKApikuIFJlYWN0IHNjcmVlbnMgdXNlIGRpc3QvYW5pY2NhLXdlYi5jc3Mgd2l0aCBBc3RyeXggY29tcG9uZW50cy4gKi8KOnJvb3QgewogIGNvbG9yLXNjaGVtZTogbGlnaHQgZGFyazsKICAtLWNvbG9yLWFjY2VudDogI0U2QTIzQzsKICAtLWNvbG9yLWFjY2VudC1tdXRlZDogbGlnaHQtZGFyaygjRkJFOUNCLCAjNDQzMjFBKTsKICAtLWNvbG9yLW9uLWFjY2VudDogIzFGMjEyQjsKICAtLWNvbG9yLW5ldXRyYWw6IGxpZ2h0LWRhcmsoIzAwMDAwMDBGLCAjZmZmZmZmMUEpOwogIC0tY29sb3ItYmFja2dyb3VuZC1zdXJmYWNlOiBsaWdodC1kYXJrKCNGRkZGRkYsICMxQTI0MUQpOwogIC0tY29sb3ItYmFja2dyb3VuZC1ib2R5OiBsaWdodC1kYXJrKCNGRUY5RjEsICMxMjFBMTUpOwogIC0tY29sb3Itb3ZlcmxheTogbGlnaHQtZGFyaygjMDAwMDAwODAsICMwMDAwMDBDQyk7CiAgLS1jb2xvci1vdmVybGF5LWhvdmVyOiBsaWdodC1kYXJrKCMwMDAwMDAwRCwgI2ZmZmZmZjBEKTsKICAtLWNvbG9yLW92ZXJsYXktcHJlc3NlZDogbGlnaHQtZGFyaygjMDAwMDAwMUEsICNmZmZmZmYxQSk7CiAgLS1jb2xvci1iYWNrZ3JvdW5kLW11dGVkOiBsaWdodC1kYXJrKCNGNkYwRTUsICMxQTI0MUQpOwogIC0tY29sb3ItdGV4dC1wcmltYXJ5OiBsaWdodC1kYXJrKCMxRjIxMkIsICNGMUY0RUMpOwogIC0tY29sb3ItdGV4dC1zZWNvbmRhcnk6IGxpZ2h0LWRhcmsoIzYwNjM3MCwgI0E5QjBBNik7CiAgLS1jb2xvci10ZXh0LWRpc2FibGVkOiBsaWdodC1kYXJrKCM5MTkxOTEsICM1MjUyNTIpOwogIC0tY29sb3ItdGV4dC1hY2NlbnQ6IGxpZ2h0LWRhcmsoIzhBNEYxMiwgI0YwQkM2Qik7CiAgLS1jb2xvci1vbi1kYXJrOiAjZmZmZmZmOwogIC0tY29sb3Itb24tbGlnaHQ6ICMxMTExMTE7CiAgLS1jb2xvci1pY29uLWFjY2VudDogbGlnaHQtZGFyaygjOEE0RjEyLCAjRjBCQzZCKTsKICAtLWNvbG9yLWljb24tcHJpbWFyeTogbGlnaHQtZGFyaygjMUYyMTJCLCAjRjFGNEVDKTsKICAtLWNvbG9yLWljb24tc2Vjb25kYXJ5OiBsaWdodC1kYXJrKCM2MDYzNzAsICNBOUIwQTYpOwogIC0tY29sb3ItaWNvbi1kaXNhYmxlZDogbGlnaHQtZGFyaygjOTE5MTkxLCAjNTI1MjUyKTsKICAtLWNvbG9yLWJhY2tncm91bmQtY2FyZDogbGlnaHQtZGFyaygjRkZGRkZGLCAjMUYyQTIyKTsKICAtLWNvbG9yLWJhY2tncm91bmQtcG9wb3ZlcjogbGlnaHQtZGFyaygjRkZGRkZGLCAjMUYyQTIyKTsKICAtLWNvbG9yLWJhY2tncm91bmQtaW52ZXJ0ZWQ6IGxpZ2h0LWRhcmsoIzFCM0IyQiwgI0YxRjRFQyk7CiAgLS1jb2xvci1iYWNrZ3JvdW5kLWVycm9yLWludmVydGVkOiBsaWdodC1kYXJrKCNhZjEzMjAsICNiZTRlNDkpOwogIC0tY29sb3ItaW5mbzogbGlnaHQtZGFyaygjMDA3NGUyLCAjNmQ5Y2ZlKTsKICAtLWNvbG9yLWluZm8tbXV0ZWQ6IGxpZ2h0LWRhcmsoI2I5ZDdmZiwgIzg4YmNmZjNEKTsKICAtLWNvbG9yLW9uLWluZm86IGxpZ2h0LWRhcmsoI2ZmZmZmZiwgIzExMTExMSk7CiAgLS1jb2xvci1zdWNjZXNzOiBsaWdodC1kYXJrKCMxOTgxMDAsICM2NGFmNGMpOwogIC0tY29sb3Itc3VjY2Vzcy1tdXRlZDogbGlnaHQtZGFyaygjYmNlMGJiLCAjOTBjYTkwM0QpOwogIC0tY29sb3Itb24tc3VjY2VzczogbGlnaHQtZGFyaygjZmZmZmZmLCAjMTExMTExKTsKICAtLWNvbG9yLWVycm9yOiBsaWdodC1kYXJrKCNjOTMwM2EsICNmZjcwNWQpOwogIC0tY29sb3ItZXJyb3ItbXV0ZWQ6IGxpZ2h0LWRhcmsoI2ZmYzRiZSwgI2ZmOTg5MDNEKTsKICAtLWNvbG9yLW9uLWVycm9yOiBsaWdodC1kYXJrKCNmZmZmZmYsICMxMTExMTEpOwogIC0tY29sb3Itd2FybmluZzogI2ZmY2UyZjsKICAtLWNvbG9yLXdhcm5pbmctbXV0ZWQ6IGxpZ2h0LWRhcmsoI2ZhZTE5ZSwgI2UyYjYyMzNEKTsKICAtLWNvbG9yLW9uLXdhcm5pbmc6ICMxMTExMTE7CiAgLS1jb2xvci10ZXh0LWluZm86IGxpZ2h0LWRhcmsoIzAwNjdjZSwgI2ExY2FmZik7CiAgLS1jb2xvci10ZXh0LXN1Y2Nlc3M6IGxpZ2h0LWRhcmsoIzJmN2QzMywgIzkwY2E5MCk7CiAgLS1jb2xvci10ZXh0LXdhcm5pbmc6IGxpZ2h0LWRhcmsoIzgzNjcwMCwgI2VlYzQ0OCk7CiAgLS1jb2xvci10ZXh0LWVycm9yOiBsaWdodC1kYXJrKCNjMDI2MmMsICNmZmFlYTcpOwogIC0tY29sb3ItaWNvbi1pbmZvOiBsaWdodC1kYXJrKCMwMDY3Y2UsICNhMWNhZmYpOwogIC0tY29sb3ItaWNvbi1zdWNjZXNzOiBsaWdodC1kYXJrKCMyZjdkMzMsICM5MGNhOTApOwogIC0tY29sb3ItaWNvbi13YXJuaW5nOiBsaWdodC1kYXJrKCM4MzY3MDAsICNlZWM0NDgpOwogIC0tY29sb3ItaWNvbi1lcnJvcjogbGlnaHQtZGFyaygjYzAyNjJjLCAjZmZhZWE3KTsKICAtLWNvbG9yLWJvcmRlci1pbmZvOiBsaWdodC1kYXJrKCMwMDY3Y2UsICNhMWNhZmYpOwogIC0tY29sb3ItYm9yZGVyLXN1Y2Nlc3M6IGxpZ2h0LWRhcmsoIzJmN2QzMywgIzkwY2E5MCk7CiAgLS1jb2xvci1ib3JkZXItd2FybmluZzogbGlnaHQtZGFyaygjODM2NzAwLCAjZWVjNDQ4KTsKICAtLWNvbG9yLWJvcmRlci1lcnJvcjogbGlnaHQtZGFyaygjYzAyNjJjLCAjZmZhZWE3KTsKICAtLWNvbG9yLW9uLWluZm8tbXV0ZWQ6IGxpZ2h0LWRhcmsoIzAwMzk3OCwgI2ExY2FmZik7CiAgLS1jb2xvci1vbi1zdWNjZXNzLW11dGVkOiBsaWdodC1kYXJrKCMwMDQ5MGIsICM5MGNhOTApOwogIC0tY29sb3Itb24td2FybmluZy1tdXRlZDogbGlnaHQtZGFyaygjNGIzOTAwLCAjZWVjNDQ4KTsKICAtLWNvbG9yLW9uLWVycm9yLW11dGVkOiBsaWdodC1kYXJrKCM3NjAwMGMsICNmZmFlYTcpOwogIC0tY29sb3ItYm9yZGVyOiBsaWdodC1kYXJrKCMxRjIxMkIxRiwgI0ZGRkZGRjFGKTsKICAtLWNvbG9yLWJvcmRlci1lbXBoYXNpemVkOiBsaWdodC1kYXJrKCMxRjIxMkIzMywgI0ZGRkZGRjMzKTsKICAtLWNvbG9yLWJvcmRlci1jb250cm9sOiBsaWdodC1kYXJrKCM4NTgwNzUsICM3RThBODApOwogIC0tY29sb3Itc2tlbGV0b246IGxpZ2h0LWRhcmsoI2Q0ZDRkNCwgIzUyNTI1Mik7CiAgLS1jb2xvci10cmFjazogbGlnaHQtZGFyaygjYzZjNmM2LCAjNWU1ZTVlKTsKICAtLWNvbG9yLXNoYWRvdzogbGlnaHQtZGFyaygjMDAwMDAwMUEsICMwMDAwMDA0RCk7CiAgLS1jb2xvci10aW50LWhvdmVyOiBsaWdodC1kYXJrKCMwMDAwMDAsICNmZmZmZmYpOwogIC0tY29sb3ItYmFja2dyb3VuZC1ibHVlOiBsaWdodC1kYXJrKCNiOWQ3ZmYsICMyNTNjNWEpOwogIC0tY29sb3ItYm9yZGVyLWJsdWU6IGxpZ2h0LWRhcmsoI2ExY2FmZiwgIzVhYTBmOCk7CiAgLS1jb2xvci1pY29uLWJsdWU6IGxpZ2h0LWRhcmsoIzAwMzk3OCwgIzg4YmNmZik7CiAgLS1jb2xvci10ZXh0LWJsdWU6IGxpZ2h0LWRhcmsoIzAwMzk3OCwgI2ExY2FmZik7CiAgLS1jb2xvci1iYWNrZ3JvdW5kLWN5YW46IGxpZ2h0LWRhcmsoIzlhZTJmNCwgIzI3NDA0Nik7CiAgLS1jb2xvci1ib3JkZXItY3lhbjogbGlnaHQtZGFyaygjODVkNWU5LCAjNDlhZGM0KTsKICAtLWNvbG9yLWljb24tY3lhbjogbGlnaHQtZGFyaygjMDA0MzUxLCAjNzFjN2RkKTsKICAtLWNvbG9yLXRleHQtY3lhbjogbGlnaHQtZGFyaygjMDA0MzUxLCAjODVkNWU5KTsKICAtLWNvbG9yLWJhY2tncm91bmQtZ3JheTogbGlnaHQtZGFyaygjZTJlMmUyLCAjMzAzMDMwKTsKICAtLWNvbG9yLWJvcmRlci1ncmF5OiBsaWdodC1kYXJrKCNkNGQ0ZDQsICMyNjI2MjYpOwogIC0tY29sb3ItaWNvbi1ncmF5OiBsaWdodC1kYXJrKCM0NzQ3NDcsICM5ZTllOWUpOwogIC0tY29sb3ItdGV4dC1ncmF5OiBsaWdodC1kYXJrKCMxYjFiMWIsICNkNGQ0ZDQpOwogIC0tY29sb3ItYmFja2dyb3VuZC1ncmVlbjogbGlnaHQtZGFyaygjYmNlMGJiLCAjMmI0MjJiKTsKICAtLWNvbG9yLWJvcmRlci1ncmVlbjogbGlnaHQtZGFyaygjYWFkNGE5LCAjNmFiMjZiKTsKICAtLWNvbG9yLWljb24tZ3JlZW46IGxpZ2h0LWRhcmsoIzAwNDkwYiwgIzkwY2E5MCk7CiAgLS1jb2xvci10ZXh0LWdyZWVuOiBsaWdodC1kYXJrKCMwMDQ5MGIsICM5MGNhOTApOwogIC0tY29sb3ItYmFja2dyb3VuZC1vcmFuZ2U6IGxpZ2h0LWRhcmsoI2ZmYzdhMSwgIzUwMzQyNCk7CiAgLS1jb2xvci1ib3JkZXItb3JhbmdlOiBsaWdodC1kYXJrKCNmZmM3YTEsICNkZjg0M2YpOwogIC0tY29sb3ItaWNvbi1vcmFuZ2U6IGxpZ2h0LWRhcmsoIzYyMjcwMCwgI2ZmOWU1NSk7CiAgLS1jb2xvci10ZXh0LW9yYW5nZTogbGlnaHQtZGFyaygjNjIyNzAwLCAjZmZiMzdlKTsKICAtLWNvbG9yLWJhY2tncm91bmQtcGluazogbGlnaHQtZGFyaygjZmZjMGQ3LCAjNTcyYjNkKTsKICAtLWNvbG9yLWJvcmRlci1waW5rOiBsaWdodC1kYXJrKCNmZmMwZDcsICNmYzc4YjEpOwogIC0tY29sb3ItaWNvbi1waW5rOiBsaWdodC1kYXJrKCM3MDAwM2YsICNmZDkyYmQpOwogIC0tY29sb3ItdGV4dC1waW5rOiBsaWdodC1kYXJrKCM3MDAwM2YsICNmZmE5Y2EpOwogIC0tY29sb3ItYmFja2dyb3VuZC1wdXJwbGU6IGxpZ2h0LWRhcmsoI2Y3ZDVmZiwgIzRhMmY1MSk7CiAgLS1jb2xvci1ib3JkZXItcHVycGxlOiBsaWdodC1kYXJrKCNmM2JmZmYsICNkODg1ZWIpOwogIC0tY29sb3ItaWNvbi1wdXJwbGU6IGxpZ2h0LWRhcmsoIzVjMGU2YywgI2U0OTZmNik7CiAgLS1jb2xvci10ZXh0LXB1cnBsZTogbGlnaHQtZGFyaygjNWMwZTZjLCAjZWFhY2Y4KTsKICAtLWNvbG9yLWJhY2tncm91bmQtcmVkOiBsaWdodC1kYXJrKCNmZmM0YmUsICM1YjJiMjgpOwogIC0tY29sb3ItYm9yZGVyLXJlZDogbGlnaHQtZGFyaygjZmZhZWE3LCAjZmE2NzYyKTsKICAtLWNvbG9yLWljb24tcmVkOiBsaWdodC1kYXJrKCM3NjAwMGMsICNmZjk4OTApOwogIC0tY29sb3ItdGV4dC1yZWQ6IGxpZ2h0LWRhcmsoIzc2MDAwYywgI2ZmYWVhNyk7CiAgLS1jb2xvci1iYWNrZ3JvdW5kLXRlYWw6IGxpZ2h0LWRhcmsoI2E5ZTJkNiwgIzI4NDEzYyk7CiAgLS1jb2xvci1ib3JkZXItdGVhbDogbGlnaHQtZGFyaygjOTBkN2M4LCAjNGZiMWEwKTsKICAtLWNvbG9yLWljb24tdGVhbDogbGlnaHQtZGFyaygjMDA0NjNkLCAjODFjOWJiKTsKICAtLWNvbG9yLXRleHQtdGVhbDogbGlnaHQtZGFyaygjMDA0NjNkLCAjOTBkN2M4KTsKICAtLWNvbG9yLWJhY2tncm91bmQteWVsbG93OiBsaWdodC1kYXJrKCNmYWUxOWUsICM0NTNhMWMpOwogIC0tY29sb3ItYm9yZGVyLXllbGxvdzogbGlnaHQtZGFyaygjZTNjMzZjLCAjYzI5OTAwKTsKICAtLWNvbG9yLWljb24teWVsbG93OiBsaWdodC1kYXJrKCM0YjM5MDAsICNlMmI2MjMpOwogIC0tY29sb3ItdGV4dC15ZWxsb3c6IGxpZ2h0LWRhcmsoIzRiMzkwMCwgI2VlYzQ0OCk7CiAgLS1zcGFjaW5nLTA6IDByZW07CiAgLS1zcGFjaW5nLTAtNTogMC4xMjVyZW07CiAgLS1zcGFjaW5nLTE6IDAuMjVyZW07CiAgLS1zcGFjaW5nLTEtNTogMC4zNzVyZW07CiAgLS1zcGFjaW5nLTI6IDAuNXJlbTsKICAtLXNwYWNpbmctMzogMC43NXJlbTsKICAtLXNwYWNpbmctNDogMXJlbTsKICAtLXNwYWNpbmctNTogMS4yNXJlbTsKICAtLXNwYWNpbmctNjogMS41cmVtOwogIC0tc3BhY2luZy03OiAxLjc1cmVtOwogIC0tc3BhY2luZy04OiAycmVtOwogIC0tc3BhY2luZy05OiAyLjI1cmVtOwogIC0tc3BhY2luZy0xMDogMi41cmVtOwogIC0tc3BhY2luZy0xMTogMi43NXJlbTsKICAtLXNwYWNpbmctMTI6IDNyZW07CiAgLS1zaXplLWVsZW1lbnQtc206IDI4cHg7CiAgLS1zaXplLWVsZW1lbnQtbWQ6IDMycHg7CiAgLS1zaXplLWVsZW1lbnQtbGc6IDM2cHg7CiAgLS1ib3JkZXItd2lkdGg6IDFweDsKICAtLWZvY3VzLW91dGxpbmUtd2lkdGg6IDJweDsKICAtLWZvY3VzLW91dGxpbmUtc3R5bGU6IHNvbGlkOwogIC0tZm9jdXMtb3V0bGluZS1jb2xvcjogbGlnaHQtZGFyaygjQjA2ODFBLCAjRjBCQzZCKTsKICAtLWZvY3VzLW91dGxpbmUtb2Zmc2V0OiAzcHg7CiAgLS1yYWRpdXMtbm9uZTogMHB4OwogIC0tcmFkaXVzLWlubmVyOiA4cHg7CiAgLS1yYWRpdXMtZWxlbWVudDogMTJweDsKICAtLXJhZGl1cy1jb250YWluZXI6IDE2cHg7CiAgLS1yYWRpdXMtcGFnZTogMS43NXJlbTsKICAtLXJhZGl1cy1jaGF0OiAyOHB4OwogIC0tcmFkaXVzLWZ1bGw6IDk5OTlweDsKICAtLXJhZGl1cy1kYXRhLWtleTogMnB4OwogIC0tc2hhZG93LWxvdzogMCAycHggNHB4IGxpZ2h0LWRhcmsob2tsY2goMCAwIDAgLyA1JSksIG9rbGNoKDAgMCAwIC8gMjUlKSksIDAgNHB4IDhweCBsaWdodC1kYXJrKG9rbGNoKDAgMCAwIC8gMTAlKSwgb2tsY2goMCAwIDAgLyA0MCUpKSwgaW5zZXQgMCAwIDAgMXB4IGxpZ2h0LWRhcmsodHJhbnNwYXJlbnQsIG9rbGNoKDEgMCAwIC8gOCUpKTsKICAtLXNoYWRvdy1tZWQ6IDAgMnB4IDRweCBsaWdodC1kYXJrKG9rbGNoKDAgMCAwIC8gNSUpLCBva2xjaCgwIDAgMCAvIDM1JSkpLCAwIDRweCAxMnB4IGxpZ2h0LWRhcmsob2tsY2goMCAwIDAgLyAxMCUpLCBva2xjaCgwIDAgMCAvIDUwJSkpLCBpbnNldCAwIDAgMCAxcHggbGlnaHQtZGFyayh0cmFuc3BhcmVudCwgb2tsY2goMSAwIDAgLyAxMiUpKTsKICAtLXNoYWRvdy1oaWdoOiAwIDRweCA2cHggbGlnaHQtZGFyayhva2xjaCgwIDAgMCAvIDEwJSksIG9rbGNoKDAgMCAwIC8gNTAlKSksIDAgMTJweCAyNHB4IGxpZ2h0LWRhcmsob2tsY2goMCAwIDAgLyAxNSUpLCBva2xjaCgwIDAgMCAvIDcwJSkpLCBpbnNldCAwIDAgMCAxcHggbGlnaHQtZGFyayh0cmFuc3BhcmVudCwgb2tsY2goMSAwIDAgLyAxNSUpKTsKICAtLXNoYWRvdy1pbnNldC1ob3ZlcjogaW5zZXQgMHB4IDBweCAwcHggMnB4ICNCMDY4MUE0RDsKICAtLXNoYWRvdy1pbnNldC1zZWxlY3RlZDogaW5zZXQgMHB4IDBweCAwcHggMnB4ICNCMDY4MUE4MDsKICAtLXNoYWRvdy1pbnNldC1zdWNjZXNzOiBpbnNldCAwcHggMHB4IDBweCAycHggIzJmN2QzMzREOwogIC0tc2hhZG93LWluc2V0LXdhcm5pbmc6IGluc2V0IDBweCAwcHggMHB4IDJweCAjZjhkMzZhNEQ7CiAgLS1zaGFkb3ctaW5zZXQtZXJyb3I6IGluc2V0IDBweCAwcHggMHB4IDJweCAjZGU0NzQ1NEQ7CiAgLS1kdXJhdGlvbi1mYXN0LW1pbjogOTVtczsKICAtLWR1cmF0aW9uLWZhc3Q6IDEyNW1zOwogIC0tZHVyYXRpb24tZmFzdC1tYXg6IDE2NW1zOwogIC0tZHVyYXRpb24tbWVkaXVtLW1pbjogMjI1bXM7CiAgLS1kdXJhdGlvbi1tZWRpdW06IDMwMG1zOwogIC0tZHVyYXRpb24tbWVkaXVtLW1heDogNDAwbXM7CiAgLS1kdXJhdGlvbi1zbG93LW1pbjogNTI1bXM7CiAgLS1kdXJhdGlvbi1zbG93OiA3MDBtczsKICAtLWR1cmF0aW9uLXNsb3ctbWF4OiA5MzVtczsKICAtLWR1cmF0aW9uLWV4aXQ6IDEyNW1zOwogIC0tZWFzZS1zdGFuZGFyZDogY3ViaWMtYmV6aWVyKDAuMjQsIDEsIDAuNCwgMSk7CiAgLS1lYXNlLWVudHJhbmNlOiBjdWJpYy1iZXppZXIoMC4yNCwgMSwgMC40LCAxKTsKICAtLWVhc2UtbW92ZTogY3ViaWMtYmV6aWVyKDAuMjQsIDEsIDAuNCwgMSk7CiAgLS1lYXNlLWV4aXQ6IGN1YmljLWJlemllcigwLjMsIDAsIDAuNiwgMC42KTsKICAtLWZvbnQtZmFtaWx5LWJvZHk6IC1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgIlNGIFBybyBEaXNwbGF5IiwgSW50ZXIsICJIaXJhZ2lubyBTYW5zIiwgIk5vdG8gU2FucyBKUCIsIHN5c3RlbS11aSwgc2Fucy1zZXJpZjsKICAtLWZvbnQtZmFtaWx5LWNvZGU6IHVpLW1vbm9zcGFjZSwgIlNGIE1vbm8iLCBNb25hY28sIENvbnNvbGFzLCAiTGliZXJhdGlvbiBNb25vIiwgIkNvdXJpZXIgTmV3IiwgbW9ub3NwYWNlOwogIC0tZm9udC1mYW1pbHktaGVhZGluZzogR2VvcmdpYSwgIkhpcmFnaW5vIE1pbmNobyBQcm9OIiwgIk5vdG8gU2VyaWYgSlAiLCAiVGltZXMgTmV3IFJvbWFuIiwgc2VyaWY7CiAgLS1mb250LXNpemUtNHhzOiAwLjMxMjVyZW07CiAgLS1mb250LXNpemUtM3hzOiAwLjQzNzVyZW07CiAgLS1mb250LXNpemUtMnhzOiAwLjVyZW07CiAgLS1mb250LXNpemUteHM6IDAuNjI1cmVtOwogIC0tZm9udC1zaXplLXNtOiAwLjgxMjVyZW07CiAgLS1mb250LXNpemUtYmFzZTogMXJlbTsKICAtLWZvbnQtc2l6ZS1sZzogMS4yNXJlbTsKICAtLWZvbnQtc2l6ZS14bDogMS41NjI1cmVtOwogIC0tZm9udC1zaXplLTJ4bDogMS45Mzc1cmVtOwogIC0tZm9udC1zaXplLTN4bDogMi40Mzc1cmVtOwogIC0tZm9udC1zaXplLTR4bDogMy4wNjI1cmVtOwogIC0tZm9udC1zaXplLTV4bDogMy44MTI1cmVtOwogIC0tZm9udC13ZWlnaHQtbm9ybWFsOiA0MDA7CiAgLS1mb250LXdlaWdodC1tZWRpdW06IDUwMDsKICAtLWZvbnQtd2VpZ2h0LXNlbWlib2xkOiA2MDA7CiAgLS1mb250LXdlaWdodC1ib2xkOiA3MDA7CiAgLS10ZXh0LWhlYWRpbmctMS1zaXplOiAxLjkzNzVyZW07CiAgLS10ZXh0LWhlYWRpbmctMS13ZWlnaHQ6IDYwMDsKICAtLXRleHQtaGVhZGluZy0xLWxlYWRpbmc6IDEuNDE5NDsKICAtLXRleHQtaGVhZGluZy0yLXNpemU6IDEuNTYyNXJlbTsKICAtLXRleHQtaGVhZGluZy0yLXdlaWdodDogNjAwOwogIC0tdGV4dC1oZWFkaW5nLTItbGVhZGluZzogMS40NDsKICAtLXRleHQtaGVhZGluZy0zLXNpemU6IDEuMjVyZW07CiAgLS10ZXh0LWhlYWRpbmctMy13ZWlnaHQ6IDYwMDsKICAtLXRleHQtaGVhZGluZy0zLWxlYWRpbmc6IDEuNDsKICAtLXRleHQtaGVhZGluZy00LXNpemU6IDFyZW07CiAgLS10ZXh0LWhlYWRpbmctNC13ZWlnaHQ6IDYwMDsKICAtLXRleHQtaGVhZGluZy00LWxlYWRpbmc6IDEuNTsKICAtLXRleHQtaGVhZGluZy01LXNpemU6IDAuODEyNXJlbTsKICAtLXRleHQtaGVhZGluZy01LXdlaWdodDogNjAwOwogIC0tdGV4dC1oZWFkaW5nLTUtbGVhZGluZzogMS41Mzg1OwogIC0tdGV4dC1oZWFkaW5nLTYtc2l6ZTogMC42MjVyZW07CiAgLS10ZXh0LWhlYWRpbmctNi13ZWlnaHQ6IDYwMDsKICAtLXRleHQtaGVhZGluZy02LWxlYWRpbmc6IDEuNjsKICAtLXRleHQtYm9keS1zaXplOiAxcmVtOwogIC0tdGV4dC1ib2R5LXdlaWdodDogNDAwOwogIC0tdGV4dC1ib2R5LWxlYWRpbmc6IDEuNTsKICAtLXRleHQtbGFyZ2Utc2l6ZTogMS4yNXJlbTsKICAtLXRleHQtbGFyZ2Utd2VpZ2h0OiA2MDA7CiAgLS10ZXh0LWxhcmdlLWxlYWRpbmc6IDEuNDsKICAtLXRleHQtbGFiZWwtc2l6ZTogMXJlbTsKICAtLXRleHQtbGFiZWwtd2VpZ2h0OiA1MDA7CiAgLS10ZXh0LWxhYmVsLWxlYWRpbmc6IDEuNTsKICAtLXRleHQtY29kZS1zaXplOiAxcmVtOwogIC0tdGV4dC1jb2RlLXdlaWdodDogNDAwOwogIC0tdGV4dC1jb2RlLWxlYWRpbmc6IDEuNTsKICAtLXRleHQtc3VwcG9ydGluZy1zaXplOiAwLjgxMjVyZW07CiAgLS10ZXh0LXN1cHBvcnRpbmctd2VpZ2h0OiA0MDA7CiAgLS10ZXh0LXN1cHBvcnRpbmctbGVhZGluZzogMS41Mzg1OwogIC0tdGV4dC1kaXNwbGF5LTEtc2l6ZTogMy44MTI1cmVtOwogIC0tdGV4dC1kaXNwbGF5LTEtd2VpZ2h0OiA0MDA7CiAgLS10ZXh0LWRpc3BsYXktMS1sZWFkaW5nOiAxLjI0NTk7CiAgLS10ZXh0LWRpc3BsYXktMi1zaXplOiAzLjA2MjVyZW07CiAgLS10ZXh0LWRpc3BsYXktMi13ZWlnaHQ6IDQwMDsKICAtLXRleHQtZGlzcGxheS0yLWxlYWRpbmc6IDEuMjI0NTsKICAtLXRleHQtZGlzcGxheS0zLXNpemU6IDIuNDM3NXJlbTsKICAtLXRleHQtZGlzcGxheS0zLXdlaWdodDogNDAwOwogIC0tdGV4dC1kaXNwbGF5LTMtbGVhZGluZzogMS4yMzA4OwogIC0tY29sb3ItZGF0YS1jYXRlZ29yaWNhbC1ibHVlOiBsaWdodC1kYXJrKCMxZTgxZjAsICM1YWEwZjgpOwogIC0tY29sb3ItZGF0YS1jYXRlZ29yaWNhbC1vcmFuZ2U6IGxpZ2h0LWRhcmsoI2Q5NzAwMCwgI2ViOTM1Mik7CiAgLS1jb2xvci1kYXRhLWNhdGVnb3JpY2FsLXB1cnBsZTogbGlnaHQtZGFyaygjOWYzY2I1LCAjYjg3MGM5KTsKICAtLWNvbG9yLWRhdGEtY2F0ZWdvcmljYWwtZ3JlZW46IGxpZ2h0LWRhcmsoIzRhOTg0YywgIzg1YmI4NSk7CiAgLS1jb2xvci1kYXRhLWNhdGVnb3JpY2FsLXBpbms6IGxpZ2h0LWRhcmsoI2UyNTc5NiwgI2ZkOTJiZCk7CiAgLS1jb2xvci1kYXRhLWNhdGVnb3JpY2FsLWN5YW46IGxpZ2h0LWRhcmsoIzAwODU5ZCwgIzM1YTBiNyk7CiAgLS1jb2xvci1kYXRhLWNhdGVnb3JpY2FsLXJlZDogbGlnaHQtZGFyaygjZWQ1NzUzLCAjZWU3MzZjKTsKICAtLWNvbG9yLWRhdGEtY2F0ZWdvcmljYWwtdGVhbDogbGlnaHQtZGFyaygjMDA5OTg2LCAjNGZiMWEwKTsKICAtLWNvbG9yLWRhdGEtY2F0ZWdvcmljYWwtYnJvd246IGxpZ2h0LWRhcmsoIzllNTUwMCwgI2M2N2UzNSk7CiAgLS1jb2xvci1kYXRhLWNhdGVnb3JpY2FsLWluZGlnbzogbGlnaHQtZGFyaygjN2I4MGZhLCAjYThiMmZmKTsKICAtLWNvbG9yLWRhdGEtbmV1dHJhbDogbGlnaHQtZGFyaygjODQ4NDg0LCAjOWU5ZTllKTsKICAtLWNvbG9yLWRhdGEtYmx1ZS01OiBsaWdodC1kYXJrKCMwMDQ1OGMsICMyYjQ4NmMpOwogIC0tY29sb3ItZGF0YS1ibHVlLTQ6IGxpZ2h0LWRhcmsoIzAwNjdjZSwgIzM0NmJiMSk7CiAgLS1jb2xvci1kYXRhLWJsdWUtMzogbGlnaHQtZGFyaygjMzQ4ZmZkLCAjNGE5MmViKTsKICAtLWNvbG9yLWRhdGEtYmx1ZS0yOiAjODhiY2ZmOwogIC0tY29sb3ItZGF0YS1ibHVlLTE6ICNkMGU1ZmY7CiAgLS1jb2xvci1kYXRhLXNoYW1yb2NrLTU6IGxpZ2h0LWRhcmsoIzBiNTYxNSwgIzM0NGUzNCk7CiAgLS1jb2xvci1kYXRhLXNoYW1yb2NrLTQ6IGxpZ2h0LWRhcmsoIzJmN2QzMywgIzQ5Nzg0OSk7CiAgLS1jb2xvci1kYXRhLXNoYW1yb2NrLTM6IGxpZ2h0LWRhcmsoIzU5YTU1YiwgIzY1YTI2Nik7CiAgLS1jb2xvci1kYXRhLXNoYW1yb2NrLTI6IGxpZ2h0LWRhcmsoIzkwY2E5MCwgIzk3Yzg5Nyk7CiAgLS1jb2xvci1kYXRhLXNoYW1yb2NrLTE6IGxpZ2h0LWRhcmsoI2NiZWVjYSwgI2NlZWNjZSk7CiAgLS1jb2xvci1kYXRhLW9yYW5nZS01OiBsaWdodC1kYXJrKCM3MzMxMDAsICM2MDNkMmEpOwogIC0tY29sb3ItZGF0YS1vcmFuZ2UtNDogbGlnaHQtZGFyaygjYTU0ZjAwLCAjOWI1NjI3KTsKICAtLWNvbG9yLWRhdGEtb3JhbmdlLTM6IGxpZ2h0LWRhcmsoI2Q5NzAwMCwgI2QxNzYyYik7CiAgLS1jb2xvci1kYXRhLW9yYW5nZS0yOiBsaWdodC1kYXJrKCNmZjllNTUsICNmN2EyNjYpOwogIC0tY29sb3ItZGF0YS1vcmFuZ2UtMTogI2ZmZGFjMjsKICAtLWNvbG9yLWRhdGEtcGluay01OiBsaWdodC1kYXJrKCM4MzAwNGIsICM2NjM0NDkpOwogIC0tY29sb3ItZGF0YS1waW5rLTQ6IGxpZ2h0LWRhcmsoI2I1Mjk3MCwgI2ExNDc2ZSk7CiAgLS1jb2xvci1kYXRhLXBpbmstMzogbGlnaHQtZGFyaygjZTI1Nzk2LCAjZDc2Mzk1KTsKICAtLWNvbG9yLWRhdGEtcGluay0yOiBsaWdodC1kYXJrKCNmZjkwYmQsICNmZDkyYmQpOwogIC0tY29sb3ItZGF0YS1waW5rLTE6ICNmZmQ1ZTQ7CiAgLS1jb2xvci1kYXRhLXB1cnBsZS01OiBsaWdodC1kYXJrKCM2YjE4N2MsICM1ODM5NWYpOwogIC0tY29sb3ItZGF0YS1wdXJwbGUtNDogbGlnaHQtZGFyaygjOTEzMGE3LCAjODk1MTk2KTsKICAtLWNvbG9yLWRhdGEtcHVycGxlLTM6IGxpZ2h0LWRhcmsoI2JiNWZkMSwgI2I4NzBjOSk7CiAgLS1jb2xvci1kYXRhLXB1cnBsZS0yOiBsaWdodC1kYXJrKCNlNDk2ZjYsICNkZTljZWQpOwogIC0tY29sb3ItZGF0YS1wdXJwbGUtMTogI2Y3ZDVmZjsKICAtLWNvbG9yLWRhdGEtcmVkLTU6IGxpZ2h0LWRhcmsoIzhhMDAxMSwgIzZiMzQzMSk7CiAgLS1jb2xvci1kYXRhLXJlZC00OiBsaWdodC1kYXJrKCNjMDI2MmMsICNhODQ3NDMpOwogIC0tY29sb3ItZGF0YS1yZWQtMzogbGlnaHQtZGFyaygjZWQ1NzUzLCAjZTE2NDVlKTsKICAtLWNvbG9yLWRhdGEtcmVkLTI6ICNmZjk4OTA7CiAgLS1jb2xvci1kYXRhLXJlZC0xOiAjZmZkOGQ0OwogIC0tY29sb3ItZGF0YS10ZWFsLTU6IGxpZ2h0LWRhcmsoIzAwNTM0OCwgIzJmNGU0OCk7CiAgLS1jb2xvci1kYXRhLXRlYWwtNDogbGlnaHQtZGFyaygjMDA3YzZkLCAjMmQ3OTZjKTsKICAtLWNvbG9yLWRhdGEtdGVhbC0zOiBsaWdodC1kYXJrKCMwMWE4OTQsICMzOWE1OTMpOwogIC0tY29sb3ItZGF0YS10ZWFsLTI6IGxpZ2h0LWRhcmsoIzc0Y2NiYiwgIzgxYzliYik7CiAgLS1jb2xvci1kYXRhLXRlYWwtMTogbGlnaHQtZGFyaygjYzFlZWU0LCAjYzZlY2UzKTsKICAtLWNvbG9yLWRhdGEteWVsbG93LTU6IGxpZ2h0LWRhcmsoIzU4NDQwMCwgIzUyNDUyMSk7CiAgLS1jb2xvci1kYXRhLXllbGxvdy00OiBsaWdodC1kYXJrKCM4MzY3MDAsICM4MDY4MWYpOwogIC0tY29sb3ItZGF0YS15ZWxsb3ctMzogI2IxOGMwMDsKICAtLWNvbG9yLWRhdGEteWVsbG93LTI6IGxpZ2h0LWRhcmsoI2UyYjYyMywgI2Q3YjU1NCk7CiAgLS1jb2xvci1kYXRhLXllbGxvdy0xOiBsaWdodC1kYXJrKCNmZmUxOTMsICNmYWUxOWUpOwogIC0tY29sb3ItZGF0YS1ncmF5LTU6ICM0NzQ3NDc7CiAgLS1jb2xvci1kYXRhLWdyYXktNDogIzZhNmE2YTsKICAtLWNvbG9yLWRhdGEtZ3JheS0zOiAjOTE5MTkxOwogIC0tY29sb3ItZGF0YS1ncmF5LTI6ICNiOWI5Yjk7CiAgLS1jb2xvci1kYXRhLWdyYXktMTogI2UyZTJlMjsKICAtLWFzdHJ5eC10aGVtZS1uZXV0cmFsLWNvbG9yLXN0YXR1cy1maWxsLWFjY2VudDogbGlnaHQtZGFyaygjMDA3NGUyLCAjNmQ5Y2ZlKTsKICAtLWFuaWNjYS1jb2xvci1hY2NlbnQtZWRnZTogdHJhbnNwYXJlbnQ7CiAgLS1hbmljY2EtY29sb3Itc2VsZWN0ZWQtYm9yZGVyOiBsaWdodC1kYXJrKCNCMDY4MUEsICNGMEJDNkIpOwogIC0tYW5pY2NhLWNvbG9yLWhlYWRpbmc6IGxpZ2h0LWRhcmsoIzFCM0IyQiwgI0YxRjRFQyk7CiAgLS1hbmljY2Etc2l6ZS10b3VjaDogNDRweDsKfQo=" />
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--color-background-body);color:var(--color-text-primary);
+    font:var(--text-body-weight) var(--text-body-size)/var(--text-body-leading) var(--font-family-body);
+    overflow-wrap:anywhere;line-break:strict}
+  .wrap{max-width:70rem;margin:auto;padding:var(--spacing-6) var(--spacing-5) var(--spacing-12)}
+  h1,h2,h3,p{margin:0}
+  h1,h2,h3,.brand{color:var(--anicca-color-heading)}
+  .brand,.row,.actions,.person,.pp{display:flex;align-items:center;gap:var(--spacing-3)}
+  .brand{padding-bottom:var(--spacing-4);border-bottom:var(--border-width) solid var(--color-border)}
+  .brand b{font:var(--text-heading-2-size)/var(--text-heading-2-leading) var(--font-family-heading)}
+  .brand svg{width:var(--spacing-8);height:var(--spacing-8);color:var(--color-icon-accent)}
+  .brand span{margin-inline-start:auto}
+  h1{font:var(--text-display-3-weight) var(--text-display-3-size)/var(--text-display-3-leading) var(--font-family-heading);
+    margin:var(--spacing-8) 0 var(--spacing-3);text-wrap:balance}
+  h2,.reco h3{font:var(--text-heading-3-weight) var(--text-heading-3-size)/var(--text-heading-3-leading) var(--font-family-body)}
+  h2{margin-bottom:var(--spacing-3)}
+  h2 span,.rank1,.uplift,.win{color:var(--color-text-accent)}
+  h2 span{font-family:var(--font-family-heading);margin-right:var(--spacing-2)}
+  .sub{max-width:48rem;line-height:var(--text-heading-1-leading)}
+  .grid{display:grid;grid-template-columns:minmax(0, 4fr) minmax(0, 5fr);gap:var(--spacing-6);
+    align-items:start;margin-top:var(--spacing-6)}
+  .card,.reco{padding:var(--spacing-6);background:var(--color-background-card);
+    border:var(--border-width) solid var(--color-border);border-radius:var(--radius-container)}
+  .hint,.brand span,.disc,footer,.why,th,.feat,label,.win,.kpi,.err{
+    font-size:var(--text-supporting-size);line-height:var(--text-supporting-leading);color:var(--color-text-secondary)}
+  .hint,.disc,footer,.rationale{margin-top:var(--spacing-3)}
+  label,.win,th{font-weight:var(--font-weight-semibold)}
+  label{display:block;margin-bottom:var(--spacing-1)}
+  button,select,textarea,input{font:inherit;color:inherit;min-height:var(--anicca-size-touch);
+    border-radius:var(--radius-element);border:var(--border-width) solid var(--color-border-control);
+    padding:var(--spacing-2) var(--spacing-3);background:var(--color-background-surface)}
+  select,textarea,input{display:block;width:100%;min-width:0}
+  textarea{resize:vertical}
+  textarea::placeholder,input::placeholder{color:var(--color-text-secondary);opacity:1}
+  button,select{cursor:pointer}
+  button{min-width:var(--anicca-size-touch);font-weight:var(--font-weight-semibold)}
+  button:hover{box-shadow:var(--shadow-inset-hover)}
+  button:disabled{cursor:progress}
+  :focus-visible{outline:var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+    outline-offset:var(--focus-outline-offset)}
+  .personas{padding:0;margin:var(--spacing-4) 0 var(--spacing-6);list-style:none}
+  .person{display:grid;grid-template-columns:1fr 20% 4ch;padding-block:var(--spacing-2)}
+  .person b,.pp span,td,th{font-variant-numeric:tabular-nums}
+  .person b{text-align:end;font-weight:var(--font-weight-medium)}
+  #psetJson{font-family:var(--font-family-code);min-height:var(--spacing-12)}
+  .cand{margin-block:var(--spacing-4);padding-bottom:var(--spacing-4);border-bottom:var(--border-width) solid var(--color-border)}
+  .row{margin-bottom:var(--spacing-2);gap:var(--spacing-2)}
+  .row label{flex:1;min-width:0;margin:0}
+  .row input{margin-top:var(--spacing-1)}
+  .del{align-self:flex-end;background:var(--color-background-muted);border-color:var(--color-border-emphasized)}
+  .actions{justify-content:space-between;flex-wrap:wrap}
+  #run{background:var(--color-accent);color:var(--color-on-accent);border-color:var(--anicca-color-accent-edge);
+    padding-inline:var(--spacing-5)}
+  .err:not(:empty){margin-top:var(--spacing-3);color:var(--color-text-error)}
+  #out{display:grid;gap:var(--spacing-4);scroll-margin-block:var(--spacing-6)}
+  #out:not(:empty){margin-top:var(--spacing-6)}
+  .reco{border-color:var(--anicca-color-selected-border)}
+  .reco h3{margin-top:var(--spacing-1)}
+  .kpi,.feat{display:flex;flex-wrap:wrap;gap:var(--spacing-4);margin-top:var(--spacing-4)}
+  .kpi b{display:block;color:var(--color-text-primary);font-size:var(--text-heading-3-size)}
+  .kpi .group{font-size:var(--text-body-size)}
+  .feat{gap:var(--spacing-2)}
+  .feat span{background:var(--color-background-muted);border-radius:var(--radius-inner);padding:var(--spacing-1) var(--spacing-2)}
+  table{width:100%;border-collapse:collapse}
+  .chart{width:32%}
+  th,td{text-align:left;padding:var(--spacing-3) var(--spacing-1);border-bottom:var(--border-width) solid var(--color-border)}
+  th:last-child,td:last-child{text-align:right}
+  .bar{height:var(--spacing-2);border-radius:var(--radius-full);background:var(--color-neutral);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:inherit;background:var(--color-text-accent)}
+  .pp{display:grid;grid-template-columns:minmax(0, 1fr) 22% 9em;padding-block:var(--spacing-3);border-top:var(--border-width) solid var(--color-border)}
+  .pp span{text-align:end}
+  footer{padding-top:var(--spacing-4)}
+  @media(max-width:52rem){
+    .grid{grid-template-columns:minmax(0,1fr);gap:var(--spacing-4)}
+    .wrap{padding:var(--spacing-4)}
+    h1{font-size:var(--text-heading-1-size);margin-top:var(--spacing-6)}
+    .card,.reco{padding:var(--spacing-4)}
+    .pp{grid-template-columns:1fr auto}
+    .pp .bar{grid-column:1/-1;grid-row:2}
+    .actions button{flex:auto}
+    .chart{display:none}
+    table{font-size:var(--text-supporting-size)}
+    .person{grid-template-columns:1fr 14% 4ch;gap:var(--spacing-2)}
+  }
+  @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M16 27C8 19 10 10 16 4c6 6 8 15 0 23ZM16 27C6 25 3 19 3 11c7 2 12 8 13 16Zm0 0c10-2 13-8 13-16-7 2-12 8-13 16Z"/>
+      </svg>
+      <b lang="en">Anicca</b><span lang="en">Enterprise Digital Twin</span>
+    </div>
+    <h1>メッセージの反応を比べる</h1>
+    <p class="sub">架空のペルソナで、施策ごとの反応をシミュレーションします。何もしない場合を上回り、単独で首位になった案だけを検証候補として示します。</p>
+    <p class="disc">結果は簡易モデルによる予測です。実在する人の意見や、施策の効果を示すものではありません。</p>
+  </header>
+  <div class="grid">
+    <section class="card">
+      <h2><span>01</span>対象を選ぶ</h2>
+      <label for="pset">ペルソナセット</label>
+      <select id="pset" aria-describedby="sample-note"></select>
+      <p class="hint" id="sample-note">セットを切り替えると、入力内容が例文に戻ります。</p>
+      <ul class="personas" id="personaChips" aria-label="ペルソナの構成比"></ul>
+      <label for="psetJson">独自のペルソナを使う場合（JSON・任意）</label>
+      <textarea id="psetJson" rows="3" spellcheck="false" aria-describedby="privacy" placeholder='{"personas":[{"id":"p1","weights":{"clarity":1}}]}'></textarea>
+      <p class="hint" id="privacy">個人情報は入力しないでください。公開デモはブラウザ内で計算します。</p>
+    </section>
+    <section class="card">
+      <h2><span>02</span>施策案を用意する</h2>
+      <p class="hint">架空の例文を編集できます。比較する案は1〜8件です。</p>
+      <div id="cands"></div>
+      <div class="actions">
+        <button id="addCand" type="button">＋ 案を追加</button>
+        <button id="run" type="button" aria-controls="out">反応をシミュレーション</button>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+    </section>
+  </div>
+  <section id="out" tabindex="-1" aria-label="比較結果"></section>
+  <footer>Anicca · 7つの特徴を使った仮説検証用のデモです。メッセージの配信は行いません。</footer>
+</main>
+
+<script>
+// Enterprise Digital Twin — pure, dependency-free simulation engine.
+//
+// WHAT IT IS. A company picks (or uploads) a persona set — a heterogeneous
+// population with attributes, state and trait weights — and gives 1..N
+// candidate interventions (a subject line, a push, a message, a CTA). The engine
+// simulates each persona's reaction on a transparent behavioural model, then
+// ranks the candidates by segment-weighted expected positive share and returns
+// the recommended intervention with a reason.
+//
+// HONESTY. This default model is a LABELLED HEURISTIC (`backend: "heuristic"`):
+// transparent, deterministic, good for relative ranking and hypothesis
+// generation. It is NOT calibrated to any company's real customers. It becomes
+// decision-grade only when the caller supplies outcomes (`calibrate()`) or runs
+// the optional Manager LLM rail (labelled `hypothesis: true`). Nothing here is
+// presented as measured customer data.
+//
+// DESIGN NOTE. The 7 response FEATURES are all "higher is better" perceptions of
+// a stimulus (clarity, value, trust, ease, novelty, emotional_fit, urgency).
+// Weights sum to 1 per persona so a reaction is on the same 0..100 scale for
+// every persona. State (fatigue, mood, trust) modulates how much each feature
+// matters, so the same intervention lands differently on a tired vs fresh twin.
+
+const FEATURES = [
+  "clarity",
+  "value",
+  "trust",
+  "ease",
+  "novelty",
+  "emotional_fit",
+  "urgency",
+];
+
+const FEATURE_LABEL_JA = {
+  clarity: "分かりやすさ",
+  value: "価値・ベネフィット",
+  trust: "信頼・裏付け",
+  ease: "手軽さ",
+  novelty: "新しさ",
+  emotional_fit: "気持ちへの寄り添い",
+  urgency: "今やる理由",
+};
+
+const DISCLAIMER_JA =
+  "これはシミュレーションであり、実在の個人の反応・意見ではありません。既定モデルは透明なヒューリスティックで、貴社の実データで校正されるまでは意思決定の参考（意思決定グレードではない）です。";
+const DISCLAIMER_EN =
+  "This is a simulation, not the reaction or opinion of real individuals. The default model is a transparent heuristic; until calibrated to your real outcome data it is directional, not decision-grade.";
+
+const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+const round1 = (x) => Math.round(x * 10) / 10;
+
+// ---- Persona presets -------------------------------------------------------
+// Each persona: segment_share (populations sum ~1), attributes, state 0..100,
+// weights over FEATURES (sum 1), threshold (reaction >= threshold => "positive").
+const PRESETS = {
+  saas_jp: {
+    id: "saas_jp",
+    label: "B2B SaaS・日本のビジネスパーソン",
+    market: "JP B2B",
+    personas: [
+      p("saas_jp_busy_manager", "40代・多忙な管理職", 0.28, { role: "manager", locale: "ja", age_band: "40-49" },
+        { fatigue: 75, mood: 45, trust: 60 }, { clarity: 0.22, value: 0.24, trust: 0.16, ease: 0.18, novelty: 0.04, emotional_fit: 0.06, urgency: 0.10 }, 60),
+      p("saas_jp_it_buyer", "30代・情シス購買担当", 0.22, { role: "it_buyer", locale: "ja", age_band: "30-39" },
+        { fatigue: 55, mood: 55, trust: 45 }, { clarity: 0.16, value: 0.20, trust: 0.26, ease: 0.12, novelty: 0.08, emotional_fit: 0.04, urgency: 0.14 }, 62),
+      p("saas_jp_ops_user", "20代・現場オペレーター", 0.30, { role: "operator", locale: "ja", age_band: "20-29" },
+        { fatigue: 65, mood: 50, trust: 55 }, { clarity: 0.22, value: 0.14, trust: 0.12, ease: 0.26, novelty: 0.10, emotional_fit: 0.06, urgency: 0.10 }, 55),
+      p("saas_jp_skeptic", "50代・懐疑的な決裁者", 0.20, { role: "exec", locale: "ja", age_band: "50-59" },
+        { fatigue: 45, mood: 55, trust: 30 }, { clarity: 0.14, value: 0.22, trust: 0.32, ease: 0.08, novelty: 0.04, emotional_fit: 0.04, urgency: 0.16 }, 66),
+    ],
+  },
+  genz_tiktok: {
+    id: "genz_tiktok",
+    label: "Gen-Z・TikTok/ショート動画の視聴者",
+    market: "Consumer social",
+    personas: [
+      p("genz_f_student", "10代後半・女子学生", 0.30, { role: "student", locale: "ja", age_band: "16-19" },
+        { fatigue: 60, mood: 55, trust: 50 }, { clarity: 0.14, value: 0.10, trust: 0.08, ease: 0.22, novelty: 0.30, emotional_fit: 0.12, urgency: 0.04 }, 55),
+      p("genz_m_student", "10代後半・男子学生", 0.26, { role: "student", locale: "ja", age_band: "16-19" },
+        { fatigue: 50, mood: 60, trust: 50 }, { clarity: 0.12, value: 0.10, trust: 0.06, ease: 0.20, novelty: 0.34, emotional_fit: 0.06, urgency: 0.12 }, 57),
+      p("genz_f_worker", "20代前半・社会人", 0.24, { role: "worker", locale: "ja", age_band: "20-24" },
+        { fatigue: 70, mood: 45, trust: 52 }, { clarity: 0.16, value: 0.14, trust: 0.10, ease: 0.24, novelty: 0.20, emotional_fit: 0.10, urgency: 0.06 }, 56),
+      p("genz_lurker", "20代前半・ROM専", 0.20, { role: "lurker", locale: "ja", age_band: "20-24" },
+        { fatigue: 55, mood: 50, trust: 55 }, { clarity: 0.18, value: 0.08, trust: 0.10, ease: 0.16, novelty: 0.24, emotional_fit: 0.18, urgency: 0.06 }, 52),
+    ],
+  },
+  app_store_en: {
+    id: "app_store_en",
+    label: "App Store・英語圏のアプリ閲覧者",
+    market: "Consumer app (EN)",
+    personas: [
+      p("app_selfcare", "30s・self-care seeker", 0.32, { role: "consumer", locale: "en", age_band: "30-39" },
+        { fatigue: 65, mood: 45, trust: 55 }, { clarity: 0.14, value: 0.18, trust: 0.14, ease: 0.20, novelty: 0.08, emotional_fit: 0.18, urgency: 0.08 }, 57),
+      p("app_productivity", "20s-30s・productivity nerd", 0.28, { role: "prosumer", locale: "en", age_band: "25-34" },
+        { fatigue: 55, mood: 55, trust: 50 }, { clarity: 0.18, value: 0.24, trust: 0.10, ease: 0.16, novelty: 0.14, emotional_fit: 0.04, urgency: 0.14 }, 59),
+      p("app_price_sensitive", "all・price-sensitive", 0.24, { role: "consumer", locale: "en", age_band: "all" },
+        { fatigue: 50, mood: 50, trust: 45 }, { clarity: 0.16, value: 0.22, trust: 0.10, ease: 0.24, novelty: 0.06, emotional_fit: 0.06, urgency: 0.16 }, 60),
+      p("app_skeptic", "all・privacy/QA skeptic", 0.16, { role: "skeptic", locale: "en", age_band: "all" },
+        { fatigue: 40, mood: 55, trust: 28 }, { clarity: 0.12, value: 0.16, trust: 0.36, ease: 0.12, novelty: 0.06, emotional_fit: 0.04, urgency: 0.14 }, 65),
+    ],
+  },
+  enterprise_it: {
+    id: "enterprise_it",
+    label: "Enterprise IT・調達委員会",
+    market: "Enterprise",
+    personas: [
+      p("ent_ciso", "CISO・セキュリティ", 0.22, { role: "ciso", locale: "en", age_band: "45-54" },
+        { fatigue: 50, mood: 55, trust: 40 }, { clarity: 0.14, value: 0.16, trust: 0.36, ease: 0.06, novelty: 0.04, emotional_fit: 0.04, urgency: 0.20 }, 68),
+      p("ent_dev", "Staff engineer", 0.34, { role: "engineer", locale: "en", age_band: "28-40" },
+        { fatigue: 65, mood: 55, trust: 55 }, { clarity: 0.22, value: 0.18, trust: 0.16, ease: 0.22, novelty: 0.12, emotional_fit: 0.02, urgency: 0.08 }, 56),
+      p("ent_procurement", "Procurement", 0.24, { role: "procurement", locale: "en", age_band: "35-50" },
+        { fatigue: 45, mood: 55, trust: 45 }, { clarity: 0.20, value: 0.24, trust: 0.24, ease: 0.10, novelty: 0.02, emotional_fit: 0.02, urgency: 0.18 }, 62),
+      p("ent_power_user", "Power user / champion", 0.20, { role: "champion", locale: "en", age_band: "30-45" },
+        { fatigue: 55, mood: 60, trust: 60 }, { clarity: 0.18, value: 0.26, trust: 0.10, ease: 0.20, novelty: 0.14, emotional_fit: 0.04, urgency: 0.08 }, 54),
+    ],
+  },
+};
+
+function p(id, label, share, attributes, state, weights, threshold) {
+  return { id, label, segment_share: share, attributes, state, weights, threshold };
+}
+
+// ---- Feature derivation from plain text (heuristic, documented) -----------
+// A caller may pass explicit `features` and bypass this. Otherwise we score the
+// text on the 7 perceptions with simple, inspectable rules.
+const NUM_RE = /\d/;
+const JA_RE = /[\u3040-\u30ff\u4e00-\u9fff]/;
+
+function deriveFeatures(text, kind) {
+  const t = String(text || "");
+  const tl = t.toLowerCase();
+  const ja = JA_RE.test(t);
+  const firstLine = t.trim().split("\n")[0] || "";
+  const words = t.trim().split(/\s+/).filter(Boolean).length;
+  const len = t.length;
+  const hasNum = NUM_RE.test(t);
+  const hasHype = /(!!+|絶対|必ず|無料で永久|instant|guaranteed|100%|奇跡|miracle)/.test(tl);
+  // Proof must be a real evidence signal, never a bare number — and hype voids it,
+  // so "100% guaranteed miracle" cannot cash in the trust/value credit of proof.
+  const hasProof = !hasHype && /(実績|結果|評価|レビュー|お客様の声|導入企業|case study|research|study|verified|proven|rating|reviews?|\d[\d,]*\s*(users|customers|people|社|人))/i.test(t);
+  const shouty = /!!+|？？|！！/.test(t) || (firstLine.length > 8 && firstLine === firstLine.toUpperCase() && /[A-Z]{6,}/.test(firstLine));
+  const hasEase = /(1分|ワンタップ|3ステップ|シンプル|かんたん|簡単|すぐ|one tap|one click|quick|simple|in \d+\s*(min|sec|step)|2 ?分|5 ?分)/.test(tl);
+  const hasEmpathy = /(あなた|一緒|大丈夫|寄り添|わかる|わかります|we|you|together|calm|gently|no pressure|understand)/.test(tl);
+  // astryx-exception: Detects user-provided urgency phrases for scoring. This regex is never displayed as interface copy.
+  const hasUrgency = /(今日|今すぐ|限定|締切|最後|today|now|limited|deadline|last chance|this week)/.test(tl);
+  const hasQuestion = t.trim().endsWith("?") || t.includes("？");
+
+  // clarity: short first line + not too long + concrete; shoutiness hurts
+  let clarity = 50 + (firstLine.length <= 60 ? 14 : firstLine.length <= 100 ? 6 : -8)
+    + (hasNum ? 8 : 0) + (words <= 80 ? 6 : -6) + (hasQuestion ? 4 : 0) - (shouty ? 16 : 0);
+  clarity = clamp(clarity, 0, 100);
+
+  const value = clamp(
+    48 + (hasNum ? 10 : 0) + (hasProof ? 14 : 0) + (/(の削減|時短|節約|save|faster|grow|increase|reduce|効率|収益|revenue)/.test(tl) ? 12 : 0)
+      - (len > 400 ? 6 : 0) - (hasHype ? 10 : 0),
+    0, 100
+  );
+
+  const trust = clamp(50 + (hasProof ? 22 : 0) - (hasHype ? 22 : 0) - (shouty ? 8 : 0) + (/(privacy-first|security|SOC2|GDPR|暗号化|安全)/i.test(t) ? 10 : 0), 0, 100);
+
+  const ease = clamp(52 + (hasEase ? 20 : 0) + (kind === "push" ? 4 : 0) - (len > 300 ? 14 : 0) - (words > 120 ? 8 : 0), 0, 100);
+
+  const novelty = clamp(55 + (/(新|初|唯一|only|first|never-before|new)/.test(tl) ? 14 : 0) - (/(定番|いつも|classic|same)/.test(tl) ? 8 : 0), 0, 100);
+
+  const emotional_fit = clamp(48 + (hasEmpathy ? 20 : 0) + (hasHype ? -8 : 0), 0, 100);
+
+  const urgency = clamp(46 + (hasUrgency ? 22 : 0) + (hasNum ? 4 : 0), 0, 100);
+
+  return { clarity, value, trust, ease, novelty, emotional_fit, urgency, lang: ja ? "ja" : "en" };
+}
+
+// ---- Core simulation -------------------------------------------------------
+function simulatePersona(persona, features) {
+  const w = persona.weights;
+  const st = persona.state;
+  // base weighted perception (weights sum to 1 -> 0..100)
+  let reaction = 0;
+  for (const f of FEATURES) reaction += (w[f] || 0) * features[f];
+
+  // state modulation: what matters shifts when the persona is tired / low / low-trust
+  const fatigue = st.fatigue ?? 50;
+  const mood = st.mood ?? 50;
+  const trustState = st.trust ?? 50;
+
+  if (fatigue > 60) reaction -= (fatigue - 60) * 0.12 * (1 - features.ease / 100);
+  if (mood < 45) reaction -= (45 - mood) * 0.14 * (1 - features.emotional_fit / 100);
+  if (trustState < 50) reaction -= (50 - trustState) * 0.18 * (1 - features.trust / 100);
+  if (mood > 60 && features.novelty > 60) reaction += 2; // fresh + happy can surprise up
+
+  reaction = clamp(reaction, 0, 100);
+  const threshold = persona.threshold ?? 58;
+  // smooth positive probability with a logistic around the threshold
+  const pPositive = 1 / (1 + Math.exp(-(reaction - threshold) / 8));
+  const verdict = reaction >= threshold + 8 ? "positive" : reaction >= threshold - 8 ? "neutral" : "negative";
+
+  return {
+    id: persona.id,
+    label: persona.label,
+    attributes: persona.attributes,
+    state: st,
+    reaction: round1(reaction),
+    p_positive: Math.round(pPositive * 100) / 100,
+    verdict,
+    why: whyLine(persona, features, reaction, verdict),
+  };
+}
+
+function whyLine(persona, features, reaction, verdict) {
+  const ranked = FEATURES.slice().sort((a, b) => (persona.weights[b] || 0) * features[b] - (persona.weights[a] || 0) * features[a]);
+  const strong = ranked[0];
+  const weak = ranked[ranked.length - 1];
+  const dir = verdict === "positive" ? "刺さる" : verdict === "neutral" ? "微妙" : "刺さらない";
+  return `${FEATURE_LABEL_JA[strong]}で${dir}（${FEATURE_LABEL_JA[weak]}が弱点）。`;
+}
+
+function simulateCandidate(personaSet, candidate, opts = {}) {
+  const features = candidate.features === undefined ? deriveFeatures(candidate.text, candidate.kind) : candidate.features;
+  if (!FEATURES.every((f) => Number.isFinite(features?.[f]) && features[f] >= 0 && features[f] <= 100)) {
+    throw new Error("all seven feature scores must be finite numbers in [0, 100]");
+  }
+  const perPersona = personaSet.personas.map((per) => simulatePersona(per, features));
+  const share = personaSet.personas.map((per) => per.segment_share ?? 1 / personaSet.personas.length);
+  const totalShare = share.reduce((a, b) => a + b, 0) || 1;
+
+  const meanReaction = round1(perPersona.reduce((a, r, i) => a + r.reaction * share[i], 0) / totalShare);
+  const positiveShare = Math.round(
+    (perPersona.reduce((a, r, i) => a + r.p_positive * share[i], 0) / totalShare) * 100
+  ) / 100;
+  if (!Number.isFinite(positiveShare) || !Number.isFinite(meanReaction)) {
+    throw new Error("simulated scores must be finite");
+  }
+  const nPositive = perPersona.filter((r) => r.verdict === "positive").length;
+  const nNegative = perPersona.filter((r) => r.verdict === "negative").length;
+  const best = perPersona.reduce((a, b) => (b.reaction > a.reaction ? b : a));
+  const worst = perPersona.reduce((a, b) => (b.reaction < a.reaction ? b : a));
+
+  return {
+    id: candidate.id,
+    label: candidate.label || candidate.id,
+    kind: candidate.kind || "message",
+    text: candidate.text || "",
+    features: Object.fromEntries(FEATURES.map((f) => [f, Math.round(features[f])])),
+    backend: candidate.features ? "explicit" : "heuristic",
+    hypothesis: !!opts.hypothesis,
+    per_persona: perPersona,
+    panel: {
+      mean_reaction: meanReaction,
+      positive_share: positiveShare,
+      n_positive: nPositive,
+      n_negative: nNegative,
+      n_personas: perPersona.length,
+      best_persona: { id: best.id, label: best.label, reaction: best.reaction },
+      worst_persona: { id: worst.id, label: worst.label, reaction: worst.reaction },
+    },
+  };
+}
+
+// ---- Rank + recommend -----------------------------------------------------
+function rankInterventions(personaSet, candidates, opts = {}) {
+  const baseline =
+    opts.baseline ||
+    { id: "none", label: "何もしない（現状維持）", kind: "none", features: { clarity: 20, value: 20, trust: 50, ease: 100, novelty: 20, emotional_fit: 20, urgency: 10 } };
+  const baseSim = simulateCandidate(personaSet, baseline, opts);
+  const scored = candidates.map((c) => simulateCandidate(personaSet, c, opts));
+  scored.sort((a, b) => b.panel.positive_share - a.panel.positive_share);
+  const best = scored[0];
+  const abstention = !best || best.panel.positive_share <= baseSim.panel.positive_share
+    ? "no_uplift"
+    : scored[1]?.panel.positive_share === best.panel.positive_share ? "tie" : null;
+
+  return {
+    persona_set: { id: personaSet.id, label: personaSet.label, n_personas: personaSet.personas.length },
+    baseline: { id: baseSim.id, positive_share: baseSim.panel.positive_share, mean_reaction: baseSim.panel.mean_reaction },
+    ranked: scored.map((s, i) => ({
+      rank: i + 1,
+      id: s.id,
+      label: s.label,
+      positive_share: s.panel.positive_share,
+      mean_reaction: s.panel.mean_reaction,
+      uplift_vs_baseline_pts: Math.round((s.panel.positive_share - baseSim.panel.positive_share) * 1000) / 10,
+    })),
+    recommendation: abstention ? null : recommend(personaSet, best, baseSim),
+    abstention_reason: abstention,
+    best_candidate: best || null,
+    disclaimer_ja: DISCLAIMER_JA,
+    disclaimer_en: DISCLAIMER_EN,
+  };
+}
+
+function recommend(personaSet, best, baseline) {
+  const f = best.features;
+  const top = FEATURES.slice().sort((a, b) => f[b] - f[a]);
+  const weakPersona = best.panel.worst_persona;
+  const strongPersona = best.panel.best_persona;
+  return {
+    intervention_id: best.id,
+    label: best.label,
+    expected_positive_share: best.panel.positive_share,
+    uplift_vs_baseline_pts: Math.round((best.panel.positive_share - baseline.panel.positive_share) * 1000) / 10,
+    mean_reaction: best.panel.mean_reaction,
+    strongest_persona: strongPersona,
+    weakest_persona: weakPersona,
+    drivers: top.slice(0, 2).map((k) => ({ feature: k, label: FEATURE_LABEL_JA[k], score: f[k] })),
+    fix_first: top[top.length - 1],
+    rationale_ja:
+      `「${best.label}」が最も広く刺さる（期待ポジティブ率 ${Math.round(best.panel.positive_share * 100)}%）。` +
+      `強みは${FEATURE_LABEL_JA[top[0]]}と${FEATURE_LABEL_JA[top[1]]}。` +
+      `最も弱いのは${weakPersona.label}（反応 ${weakPersona.reaction}）。` +
+      `次に改善するなら${FEATURE_LABEL_JA[top[top.length - 1]]}を上げると下位セグメントが動く。`,
+  };
+}
+
+// ---- Optional calibration hook -------------------------------------------
+// Given observed outcomes [{intervention_id, positive_share_actual}], report a
+// single additive offset so future absolute numbers can be corrected. Fit only
+// on data the caller owns; never invent outcomes.
+function calibrate(simulated, actual) {
+  const pairs = simulated
+    .map((s) => ({ sim: s.positive_share, act: actual[s.id] }))
+    .filter((x) => typeof x.act === "number");
+  if (!pairs.length) return { n: 0, offset: null, note: "no paired outcomes" };
+  const offset = pairs.reduce((a, x) => a + (x.act - x.sim), 0) / pairs.length;
+  return {
+    n: pairs.length,
+    offset: Math.round(offset * 1000) / 1000,
+    note: pairs.length < 20 ? "small sample; treat offset as a rough shift, not calibrated" : "offset fit on paired outcomes",
+  };
+}
+
+// ---- Persona-set validation (for uploaded sets) ---------------------------
+function normalizePersonaSet(raw) {
+  if (!raw || typeof raw !== "object") throw new Error("persona set must be an object");
+  const personas = Array.isArray(raw.personas) ? raw.personas : null;
+  if (!personas || personas.length < 1) throw new Error("persona set needs >=1 persona");
+  if (personas.length > 50) throw new Error("max 50 personas");
+  const out = personas.map((per, i) => {
+    if (!per || typeof per !== "object") throw new Error(`persona ${i} invalid`);
+    const weights = {};
+    let wsum = 0;
+    for (const f of FEATURES) {
+      const v = Number(per.weights?.[f] ?? 0);
+      if (!Number.isFinite(v) || v < 0) throw new Error(`persona ${i} weight ${f} invalid`);
+      weights[f] = v;
+      wsum += v;
+    }
+    if (wsum <= 0) throw new Error(`persona ${i} has no positive weights`);
+    for (const f of FEATURES) weights[f] = weights[f] / wsum;
+    return {
+      id: String(per.id || `p${i}`),
+      label: String(per.label || per.id || `persona ${i}`),
+      segment_share: clamp(Number(per.segment_share ?? 1 / personas.length), 0, 1),
+      attributes: per.attributes && typeof per.attributes === "object" ? per.attributes : {},
+      state: {
+        fatigue: clamp(Number(per.state?.fatigue ?? 50), 0, 100),
+        mood: clamp(Number(per.state?.mood ?? 50), 0, 100),
+        trust: clamp(Number(per.state?.trust ?? 50), 0, 100),
+      },
+      weights,
+      threshold: clamp(Number(per.threshold ?? 58), 0, 100),
+    };
+  });
+  return { id: String(raw.id || "custom"), label: String(raw.label || "カスタム・ペルソナセット"), personas: out };
+}
+
+function getPersonaSet(id) {
+  const preset = PRESETS[id];
+  if (!preset) throw new Error(`unknown persona set ${id}`);
+  return normalizePersonaSet(preset);
+}
+
+const TwinEngine = {
+  FEATURES,
+  FEATURE_LABEL_JA,
+  PRESETS,
+  DISCLAIMER_JA,
+  DISCLAIMER_EN,
+  deriveFeatures,
+  simulatePersona,
+  simulateCandidate,
+  rankInterventions,
+  calibrate,
+  normalizePersonaSet,
+  getPersonaSet,
+};
+
+
+
+window.TwinEngine = {
+  FEATURES, FEATURE_LABEL_JA, PRESETS, DISCLAIMER_JA, DISCLAIMER_EN,
+  deriveFeatures, simulatePersona, simulateCandidate, rankInterventions,
+  calibrate, normalizePersonaSet, getPersonaSet,
+};
+</script>
+<script>
+(function(){
+  const E = window.TwinEngine;
+  const $ = (s)=>document.querySelector(s);
+
+
+  const psetSel = $("#pset");
+  Object.values(E.PRESETS).forEach(p=>{
+    const o=document.createElement("option"); o.value=p.id; o.textContent=`${p.label}（${p.personas.length}人）`;
+    psetSel.appendChild(o);
+  });
+
+  const SAMPLES = {
+    saas_jp: [
+      {label:"案A　手順を伝える", text:"請求書の確認は3ステップです。あなたのチームに合う手順を選べます。"},
+      {label:"案B　機能を伝える", text:"請求書の一覧から、担当者と確認状況を見られます。"}
+    ],
+    genz_tiktok: [
+      {label:"案A　問いかける", text:"朝に聴きたい音は何ですか？ 3つの音を一緒に聴き比べてみましょう。"},
+      {label:"案B　内容を紹介する", text:"雨音や波の音を集めた短い動画です。"}
+    ],
+    app_store_en: [
+      {label:"案A　使い方", text:"Choose a sound you like. Preview each of the 3 tracks with one tap."},
+      {label:"案B　内容", text:"Explore a collection of rain, ocean and forest sounds."}
+    ],
+    enterprise_it: [
+      {label:"案A　確認事項", text:"導入前に、権限設定とデータの保存先を2つの図で確認できます。"},
+      {label:"案B　資料の案内", text:"システムの構成と運用手順を資料にまとめました。"}
+    ]
+  };
+
+  function renderChips(){
+    const set = E.getPersonaSet(psetSel.value);
+    $("#personaChips").innerHTML = set.personas.map(p=>{
+      const share = Math.round(p.segment_share*100);
+      return `<li class="person"><span>${esc(p.label)}</span><div class="bar" aria-hidden="true"><i style="width:${share}%"></i></div><b>${share}%</b></li>`;
+    }).join("");
+  }
+
+  let candSeq = 0;
+  function addCand(label, text){
+    candSeq++;
+    const el = document.createElement("div"); el.className="cand";
+    el.innerHTML = `<div class="row">
+      <label>案${candSeq}の名前<input class="name" value="${label?esc(label):'案'+candSeq}"></label>
+      <button class="del" type="button" aria-label="案${candSeq}を削除">削除</button></div>
+      <label>案${candSeq}の本文<textarea rows="2" placeholder="メッセージを入力">${text?esc(text):''}</textarea></label>`;
+    el.querySelector(".del").addEventListener("click",()=>{ el.remove(); $("#addCand").focus(); });
+    $("#cands").appendChild(el);
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+  function loadSamples(){
+    candSeq = 0;
+    $("#cands").innerHTML = "";
+    const s = SAMPLES[psetSel.value] || SAMPLES.saas_jp;
+    s.forEach(c=>addCand(c.label,c.text));
+  }
+
+  psetSel.addEventListener("change", ()=>{ renderChips(); $("#psetJson").value=""; loadSamples(); });
+
+  $("#addCand").addEventListener("click", ()=>{ addCand(); $("#cands .cand:last-child input").focus(); });
+
+  function collect(){
+    const cands = [...document.querySelectorAll("#cands .cand")].map(el=>({
+      label: el.querySelector("input.name").value.trim(),
+      text: el.querySelector("textarea").value.trim(),
+    })).filter(c=>c.text.length>0);
+    let persona_set = null;
+    const js = $("#psetJson").value.trim();
+    if(js){ persona_set = JSON.parse(js); }
+    return { persona_set_id: psetSel.value, persona_set, candidates: cands };
+  }
+
+  async function run(){
+    $("#err").textContent=""; $("#out").innerHTML="";
+    let body;
+    try{ body = collect(); }catch(e){ $("#err").textContent = "JSONの形式が正しくありません: "+e.message; return; }
+    if(body.candidates.length===0){ $("#err").textContent="施策案の本文を1つ以上入力してください。"; return; }
+    if(body.candidates.length>8){ $("#err").textContent="一度に比較できる施策案は8件までです。"; return; }
+    const btn=$("#run"); btn.disabled=true; const prev=btn.textContent; btn.textContent="シミュレーション中…";
+
+    let data;
+    try{
+      // Public demos and local files keep candidate text and persona data in the browser.
+      data = null;
+      if(["http:", "https:"].includes(location.protocol) && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)){
+        try{
+          const r = await fetch("/api/simulate",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+          if(r.ok){ data = await r.json(); }
+        }catch(_e){ /* no backend on this host — fall through to inlined engine */ }
+      }
+      if(!data){
+        const ps = body.persona_set ? E.normalizePersonaSet(body.persona_set) : E.getPersonaSet(body.persona_set_id);
+        const cands = body.candidates.map((c,i)=>({id:"cand"+(i+1),label:c.label,text:c.text}));
+        data = E.rankInterventions(ps, cands);
+      }
+    }catch(e){ $("#err").textContent="実行に失敗しました: "+e.message; btn.disabled=false; btn.textContent=prev; return; }
+
+    render(data);
+    btn.disabled=false; btn.textContent=prev;
+  }
+
+  function render(data){
+    const r = data.recommendation;
+    const rows = data.ranked.map(x=>`<tr>
+      ${r ? `<td class="${x.rank===1?'rank1':''}">#${x.rank}</td>` : ""}
+      <td>${esc(x.label)}</td>
+      <td class="chart" aria-hidden="true"><div class="bar"><i style="width:${Math.round(x.positive_share*100)}%"></i></div></td>
+      <td>${Math.round(x.positive_share*100)}%</td>
+      <td>${x.uplift_vs_baseline_pts>=0?'<span class="uplift">+':'<span>'}${x.uplift_vs_baseline_pts}</span></td>
+    </tr>`).join("");
+
+    const bestSim = data.best_candidate;
+    const pp = bestSim.per_persona.map(p=>`<div class="pp">
+      <div><b>${esc(p.label)}</b><div class="why">${esc(p.why)}</div></div>
+      <div><div class="bar"><i style="width:${p.reaction}%"></i></div></div>
+      <span>${p.reaction} 点 · ${p.verdict==="positive"?"肯定的":p.verdict==="neutral"?"中立":"否定的"}</span>
+    </div>`).join("");
+
+    const feats = Object.entries(bestSim.features).map(([k,v])=>`<span>${E.FEATURE_LABEL_JA[k]} ${v}</span>`).join("");
+
+    $("#out").innerHTML = `
+      ${r ? `<div class="reco">
+        <h2 class="win">検証候補</h2>
+        <h3>「${esc(r.label)}」を推奨</h3>
+        <div class="kpi">
+          <div>期待ポジティブ率<b>${Math.round(r.expected_positive_share*100)}%</b></div>
+          <div>ベースライン比<b class="uplift">+${r.uplift_vs_baseline_pts}pt</b></div>
+          <div>平均反応<b>${r.mean_reaction}</b></div>
+          <div>予測が最も高い層<b class="group">${esc(r.strongest_persona.label)}</b></div>
+          <div>予測が最も低い層<b class="group">${esc(r.weakest_persona.label)}</b></div>
+        </div>
+        <p class="rationale">何もしない場合の予測値（${Math.round(data.baseline.positive_share*100)}%）を上回り、単独で首位でした。得点の高い特徴は${r.drivers.map(d=>esc(d.label)).join("と")}です。次に比較するなら「${esc(E.FEATURE_LABEL_JA[r.fix_first])}」を変えた案が候補です。実際の反応は未確認です。</p>
+        <div class="feat">${feats}</div>
+      </div>` : `<div class="card">
+        <h2>今回は見送り</h2>
+        <p>${data.abstention_reason === "tie" ? "最高のポジティブ率が同率のため、1案に絞れません。" : "何もしない場合のポジティブ率を上回る案がありません。"}</p>
+        <p>何もしない場合の予測値は ${Math.round(data.baseline.positive_share*100)}% です。</p>
+      </div>`}
+      <div class="card">
+        <h2>施策案の比較</h2><p class="hint">肯定的な反応の予測率はペルソナの構成比を反映しています。差は何もしない場合との比較です。</p>
+        <table>
+          <thead><tr>${r ? "<th>順位</th>" : ""}<th>施策</th><th class="chart" aria-hidden="true"></th><th>予測率</th><th>差（pt）</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      ${r ? `<div class="card perpersona">
+        <h2>推奨施策へのペルソナ別反応 <span class="hint">${esc(bestSim.label)}</span></h2>
+        ${pp}
+      </div>` : ""}
+      <p class="disc">この結果は検証のための仮説です。送信の許可や実際の効果を示すものではありません。</p>
+    `;
+    $("#out").focus({preventScroll:true});
+    $("#out").scrollIntoView({block:"start"});
+  }
+
+  $("#run").addEventListener("click", run);
+
+  // initial
+  renderChips(); loadSamples();
+})();
+</script>
+</body>
+</html>
