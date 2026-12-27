@@ -1,28 +1,28 @@
 {
- "updated_at": "2026-12-27 23:32 JST",
- "updated_at_iso": "2026-12-27T23:32:00+09:00",
+ "updated_at": "2026-12-28 00:30 JST",
+ "updated_at_iso": "2026-12-28T00:30:00+09:00",
  "totals": {
-  "objects": 3014,
-  "links": 4433,
+  "objects": 3009,
+  "links": 4431,
   "objects_by_type": {
    "Agent": 14,
    "Being": 4,
-   "Blocker": 69,
+   "Blocker": 71,
    "Channel": 83,
    "Company": 1,
-   "MetricObservation": 1568,
+   "MetricObservation": 1564,
    "Modality": 2,
-   "Platform": 72,
+   "Platform": 68,
    "Product": 13,
    "Response": 544,
    "RevenueStream": 23,
    "Stimulus": 615,
-   "Tool": 6
+   "Tool": 7
   },
   "links_by_type": {
    "OWNS": 13,
-   "BLOCKED_BY": 234,
-   "MEASURED_BY": 1568,
+   "BLOCKED_BY": 236,
+   "MEASURED_BY": 1564,
    "DISTRIBUTES_ON": 59,
    "OPERATED_BY": 100,
    "MONETIZES_VIA": 27,
@@ -35,9 +35,9 @@
    "HAS_OBSERVATION": 8
   },
   "observations_by_freshness": {
-   "fresh": 716,
+   "fresh": 494,
    "disconnected": 99,
-   "stale": 573,
+   "stale": 791,
    "unknown": 180
   },
   "integrity_errors": 0,
@@ -63,9 +63,9 @@
   {
    "id": "hub:Blocker",
    "type": "Blocker",
-   "name": "Blocker ×69",
+   "name": "Blocker ×71",
    "status": "hub",
-   "count": 69
+   "count": 71
   },
   {
    "id": "hub:Channel",
@@ -84,9 +84,9 @@
   {
    "id": "hub:MetricObservation",
    "type": "MetricObservation",
-   "name": "MetricObservation ×1568",
+   "name": "MetricObservation ×1564",
    "status": "hub",
-   "count": 1568
+   "count": 1564
   },
   {
    "id": "hub:Modality",
@@ -98,9 +98,9 @@
   {
    "id": "hub:Platform",
    "type": "Platform",
-   "name": "Platform ×72",
+   "name": "Platform ×68",
    "status": "hub",
-   "count": 72
+   "count": 68
   },
   {
    "id": "hub:Product",
@@ -133,9 +133,9 @@
   {
    "id": "hub:Tool",
    "type": "Tool",
-   "name": "Tool ×6",
+   "name": "Tool ×7",
    "status": "hub",
-   "count": 6
+   "count": 7
   }
  ],
  "edges": [
@@ -203,7 +203,7 @@
    "from": "hub:Platform",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
-   "count": 493
+   "count": 489
   },
   {
    "from": "hub:Product",
@@ -300,6 +300,12 @@
    "to": "hub:Response",
    "type": "ELICITED",
    "count": 544
+  },
+  {
+   "from": "hub:Tool",
+   "to": "hub:Blocker",
+   "type": "BLOCKED_BY",
+   "count": 2
   }
  ],
  "platforms": [
@@ -395,10 +401,10 @@
    "fresh_rate": null
   },
   {
-   "name": "marketplace ×34",
+   "name": "marketplace ×30",
    "kind": "marketplace",
    "connection_status": "browser_only",
-   "platforms": 34,
+   "platforms": 30,
    "channels": 21,
    "observations": 37,
    "fresh": 0,
@@ -492,11 +498,11 @@
    "platforms": 1,
    "channels": 0,
    "observations": 348,
-   "fresh": 345,
-   "stale": 3,
+   "fresh": 131,
+   "stale": 217,
    "disconnected": 0,
    "unknown": 0,
-   "fresh_rate": 0.991
+   "fresh_rate": 0.376
   },
   {
    "name": "social ×2",
