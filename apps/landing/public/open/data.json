@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-27 19:54 JST",
+  "updated_at": "2026-12-27 22:54 JST",
   "month": "2026-12",
   "currency": "USD",
   "sources_line": "Stripe, RevenueCat, Capafy notices, Coconala, Base chain, receipts",
@@ -31,8 +31,8 @@
     {
       "key": "cost",
       "label": "Observed payment notices (current month)",
-      "usd": 889.71,
-      "source": "December MUFG-debit company-confirmed costs: GROK XAI $113.49 + CODIA $174.00 + RunPod $74.49 + HUMANS& $10.59 + OpenRouter $56.20 + Postiz $5.92 + Postiz $52.18 (2026-12-27) + General Intelligence $21.26 + COMMANDCODE.AI $11.46 + SWITCHSCIENCE $10.56 + OPENAI $353.71 + X Premium $5.85 (cost-ledger + Gmail MUFG sweeps to 2026-12-27). Partial: other routes unmeasured.",
+      "usd": 902.74,
+      "source": "December MUFG-debit company-confirmed costs: GROK XAI $113.49 + CODIA $174.00 + RunPod $74.49 + HUMANS& $10.59 + OpenRouter $56.20 + Postiz $5.92 + Postiz $52.18 (2026-12-27) + General Intelligence $21.26 + COMMANDCODE.AI $11.46 + SWITCHSCIENCE $10.56 + OPENAI $353.71 + X Premium $5.85 + Railway $13.03 (2026-12-27 receipt #2530-3302) (cost-ledger + Gmail sweeps to 2026-12-27). Partial: other routes unmeasured.",
       "pct": null
     },
     {
@@ -45,9 +45,9 @@
     {
       "key": "gp",
       "label": "Profit this month",
-      "usd": -879.72,
-      "source": "December measured revenue $9.99 minus December company-confirmed costs $889.71 (partial; other routes unmeasured).",
-      "pct": -8806
+      "usd": -892.75,
+      "source": "December measured revenue $9.99 minus December company-confirmed costs $902.74 (partial; other routes unmeasured).",
+      "pct": -8936
     },
     {
       "key": "gpl",
@@ -59,9 +59,9 @@
     {
       "key": "margin",
       "label": "Margin",
-      "pct": -8806,
-      "source": "December gross -$879.72 / revenue $9.99 (partial measured set).",
-      "usd": -879.72
+      "pct": -8936,
+      "source": "December gross -$892.75 / revenue $9.99 (partial measured set).",
+      "usd": -892.75
     },
     {
       "key": "mrr",
@@ -112,9 +112,9 @@
     {
       "month": "2026-12 (to date)",
       "revenue_usd": 9.99,
-      "cost_usd": 889.71,
-      "gross_profit_usd": -879.72,
-      "source": "December measured partial: Capafy $9.99 revenue; MUFG-debit company-confirmed costs $889.71 (incl. OPENAI $353.71 2026-12-21, X Premium $5.85 2026-12-25, Postiz $52.18 2026-12-27). Other routes unmeasured."
+      "cost_usd": 902.74,
+      "gross_profit_usd": -892.75,
+      "source": "December measured partial: Capafy $9.99 revenue; MUFG-debit company-confirmed costs $902.74 (incl. OPENAI $353.71 2026-12-21, X Premium $5.85 2026-12-25, Postiz $52.18 2026-12-27, Railway $13.03 2026-12-27). Other routes unmeasured."
     }
   ],
   "streams": [],
@@ -182,10 +182,15 @@
       "item": "Postiz (2026-12-27)",
       "usd": 52.18,
       "source": "MUFG debit 2026-12-27 09:05 JST POSTIZ (Gmail 1a2b4d10ca792204), team rate 156.84"
+    },
+    {
+      "item": "Railway",
+      "usd": 13.03,
+      "source": "Stripe receipt #2530-3302 paid 2026-12-27 (Gmail 1a2b7976b670c5ad), card -2838"
     }
   ],
   "costs_month_total": {
-    "usd": 889.71,
+    "usd": 902.74,
     "source": "December MUFG-debit company-confirmed costs (partial; other routes unmeasured), Gmail sweeps to 2026-12-27"
   },
   "active_costs": [],
@@ -200,8 +205,8 @@
   ],
   "reconciliation_complete": false,
   "gross_profit_detail": {
-    "usd": -879.72,
-    "source": "December measured revenue $9.99 minus company-confirmed costs $889.71 (partial). November corrected: $61.78 - $1,672.26 = -$1,610.48 (Issue #699)."
+    "usd": -892.75,
+    "source": "December measured revenue $9.99 minus company-confirmed costs $902.74 (partial). November corrected: $61.78 - $1,672.26 = -$1,610.48 (Issue #699)."
   },
   "wallets": [],
   "balances": [],
@@ -289,7 +294,7 @@
         "all_time": 162.69,
         "pending": 0,
         "status": "booked",
-        "note": "Status: SUNSET 2026-11-10: display only. Dec sales $9.99 (12-04); payout confirmed $23.20 pending $0 (held). 19:54 JST.",
+        "note": "Status: SUNSET 2026-11-10: display only. Dec sales $9.99 (12-04); payout confirmed $23.20 pending $0 (held). 22:54 JST.",
         "net_sales_usd": 120.58,
         "paid_out_usd": 0,
         "dashboard_7d_usd": 39.96,
@@ -737,10 +742,10 @@
     "all_time_usd": 2223.84,
     "trend_note": "Trend totals are the booked monthly series (2026-09 $459.67, 2026-10 $244.64, 2026-11 $61.78). Capafy October statement $83.78 is shown on the Capafy platform row on a dashboard basis and is not ad..."
   },
-  "coverage_note": "Status: 34 platforms, 68 social (summary), 6 apps+funnels (ASC 2026-12-26T21:56:06Z), rankings 2026-12-27, TikTok 2026-12-27, LinkedIn 2026-12-14, funnel n=12; Dec costs $889.71 partial.",
+  "coverage_note": "Status: 34 platforms, 68 social (summary), 6 apps+funnels (ASC 2026-12-26T21:56:06Z), rankings 2026-12-27, TikTok 2026-12-27, LinkedIn 2026-12-14, funnel n=12; Dec costs $902.74 partial.",
   "currency_note": "USD only. This file contains no non-USD currency amounts.",
-  "coverage_status_1line": "Status: live serving 2026-12-27 16:54 JST at frame start (verified); GitHub main sanitized structure; Dec $9.99/$889.71/-$879.72; MRR $12.34.",
-  "daily_change_1line": "Status: 19:54 Dec 27: Dec $9.99/$889.71/-$879.72 held; RC $12.341 new 540 active 588 (19:56 obs); apps 855 imp/10 units; TikTok 2026-12-27 16:20 JST (4,148).",
+  "coverage_status_1line": "Status: live serving 2026-12-27 19:54 JST at frame start (verified); GitHub main sanitized structure; Dec $9.99/$902.74/-$892.75; MRR $12.34.",
+  "daily_change_1line": "Status: 22:54 Dec 27: Dec $9.99/$902.74/-$892.75 (Railway $13.03 added); RC $12.341 new 540 active 588 (22:56 obs); apps 855 imp/10 units; TikTok 2026-12-27 22:06 JST (4,149).",
   "daily_trend_note": "Yesterday to today: Rev $31.81 unchanged; costs $1,617.13, profit -$1,585.32; SEO 5/7; GEO 0; IG 2/3 x6, monk 1/3, app2 missing, Threads 77 unconfirmed, LinkedIn 2/3.",
   "apps_breakdown": [
     {
@@ -751,7 +756,7 @@
       "units": 2,
       "proceeds_usd": 0,
       "period": "2026-12-19 to 2026-12-25 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 294, units 2, Proceeds $0; ASC 28d units 15; active paid subs 4 (ASC 2026-12-04). RevenueCat registrations include server-registered rows. 19:54 JST."
+      "note": "Status: ASC last7d imp 294, units 2, Proceeds $0; ASC 28d units 15; active paid subs 4 (ASC 2026-12-04). RevenueCat registrations include server-registered rows. 22:54 JST."
     },
     {
       "app": "Honne (iOS)",
@@ -761,7 +766,7 @@
       "units": 5,
       "proceeds_usd": 0,
       "period": "2026-12-19 to 2026-12-25 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 205, units 5, Proceeds $0; ASC 28d units 19; active paid subs 2 (ASC 2026-12-04). 19:54 JST."
+      "note": "Status: ASC last7d imp 205, units 5, Proceeds $0; ASC 28d units 19; active paid subs 2 (ASC 2026-12-04). 22:54 JST."
     },
     {
       "app": "Dhamma Quotes (iOS)",
@@ -771,7 +776,7 @@
       "units": 2,
       "proceeds_usd": 0,
       "period": "2026-12-19 to 2026-12-25 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 178, units 2, Proceeds $0; ASC 28d units 11; No subscription-state rows. 19:54 JST."
+      "note": "Status: ASC last7d imp 178, units 2, Proceeds $0; ASC 28d units 11; No subscription-state rows. 22:54 JST."
     },
     {
       "app": "For Better Sleep - Sleep Reset (iOS)",
@@ -781,7 +786,7 @@
       "units": 1,
       "proceeds_usd": 0,
       "period": "2026-12-19 to 2026-12-25 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 49, units 1, Proceeds $0; ASC 28d units 2; active paid subs 0 (ASC 2026-12-04). 19:54 JST."
+      "note": "Status: ASC last7d imp 49, units 1, Proceeds $0; ASC 28d units 2; active paid subs 0 (ASC 2026-12-04). 22:54 JST."
     },
     {
       "app": "Thankful - Gratitude Journal (iOS)",
@@ -791,7 +796,7 @@
       "units": 0,
       "proceeds_usd": 0,
       "period": "2026-12-19 to 2026-12-25 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 57, units 0, Proceeds $0; ASC 28d units 2; No subscription-state rows. 19:54 JST."
+      "note": "Status: ASC last7d imp 57, units 0, Proceeds $0; ASC 28d units 2; No subscription-state rows. 22:54 JST."
     },
     {
       "app": "STUDIO CHERIE (iOS)",
@@ -801,7 +806,7 @@
       "units": 0,
       "proceeds_usd": 0,
       "period": "2026-12-19 to 2026-12-25 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 72, units 0, Proceeds $0; ASC 28d units 2; No subscription-state rows. 19:54 JST."
+      "note": "Status: ASC last7d imp 72, units 0, Proceeds $0; ASC 28d units 2; No subscription-state rows. 22:54 JST."
     }
   ],
   "self_vs_winner": [
@@ -847,13 +852,13 @@
     "impressions": 855,
     "units": 10,
     "proceeds_usd": 0,
-    "note": "Status: 6-app total impressions 855, units 10 (ASC first downloads only), Proceeds $0 (apps-metrics-latest 2026-12-26T21:56:06Z). 19:54 JST."
+    "note": "Status: 6-app total impressions 855, units 10 (ASC first downloads only), Proceeds $0 (apps-metrics-latest 2026-12-26T21:56:06Z). 22:54 JST."
   },
   "rankings": {
     "note": "Measured ranks only. out = not in the measured result set.",
     "seo": {
       "engine": "Google (search snapshot)",
-      "measured_at": "2026-12-27 17:02 JST",
+      "measured_at": "2026-12-27 22:05 JST",
       "anicca_in_top": 0,
       "queries_total": 7,
       "rows": [
@@ -902,10 +907,10 @@
       ],
       "bing": {
         "engine": "Bing (script, top 30)",
-        "measured_at": "2026-12-27 17:01 JST",
+        "measured_at": "2026-12-27 22:03 JST",
         "anicca_in_top": 0,
         "queries_total": 7,
-        "happierhuman": "happierhuman: none in top 30 (ledger 2026-12-27 17:01 JST); anicca 0/7"
+        "happierhuman": "happierhuman: none in top 30 (ledger 2026-12-27 22:03 JST); anicca 0/7"
       },
       "gsc": {
         "period": "28-day window ending 2026-11-05",
@@ -918,7 +923,7 @@
     },
     "aso": {
       "source": "iTunes Search API, top 200 per keyword",
-      "measured_at": "2026-12-27 16:57 JST",
+      "measured_at": "2026-12-27 21:59 JST",
       "us": [
         {
           "keyword": "affirmation",
@@ -1000,13 +1005,13 @@
         },
         {
           "keyword": "vipassana",
-          "anicca": "out",
+          "anicca": 83,
           "winner_position": "out",
           "top1": "Dhamma.org"
         },
         {
           "keyword": "buddhist quotes",
-          "anicca": 118,
+          "anicca": 50,
           "winner_position": "out",
           "top1": "Buddha Quotes: Buddhist Wisdom"
         }
@@ -1033,7 +1038,7 @@
         {
           "keyword": "ポジティブ",
           "anicca": "out",
-          "winner_position": 23,
+          "winner_position": 20,
           "top1": "ポジティブ変換 - AIで自己肯定感アップを習慣に"
         },
         {
@@ -1045,18 +1050,18 @@
         {
           "keyword": "モチベーション",
           "anicca": "out",
-          "winner_position": 25,
+          "winner_position": 23,
           "top1": "Motivation - 今日の名言"
         },
         {
           "keyword": "マインドフルネス",
-          "anicca": 178,
+          "anicca": 162,
           "winner_position": "out",
           "top1": "Upmind - 自律神経・瞑想・マインドフルネス・睡眠"
         },
         {
           "keyword": "仏教",
-          "anicca": 58,
+          "anicca": 59,
           "winner_position": "out",
           "top1": "ぶっかつ - 仏教で心を整える仏活アプリ"
         },
@@ -1080,7 +1085,7 @@
         },
         {
           "keyword": "無常",
-          "anicca": "out",
+          "anicca": 3,
           "winner_position": "out",
           "top1": "スライム城 - タワーディフェンスゲーム"
         }
@@ -74649,12 +74654,12 @@
     }
   },
   "source_month": "2026-11",
-  "source_updated_at": "2026-12-27 19:54 JST",
+  "source_updated_at": "2026-12-27 22:54 JST",
   "box_refresh": {
-    "at": "2026-12-27 19:54 JST",
+    "at": "2026-12-27 22:54 JST",
     "by": "anicca-open-dashboard-loop scheduled frame",
     "mrr_usd": 12.34,
-    "mrr_source": "RevenueCat live measured 2026-12-27 19:56 JST total $12.341 (anicca subs 4, trials 1, new 540, active 588); metrics.json total $12.34"
+    "mrr_source": "RevenueCat live measured 2026-12-27 22:56 JST total $12.341 (anicca subs 4, trials 1, new 540, active 588); metrics.json total $12.34"
   },
   "suffering_reduction": {
     "status": "unavailable",
