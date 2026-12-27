@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420"><rect width="1200" height="420" fill="#fffaf0"/><text x="60" y="60" font-family="sans-serif" font-size="30" fill="#222">先に固定し、後で採点する: 実行した手順</text>
+<rect x="50" y="150" width="200" height="130" rx="14" fill="#f3e9d2" stroke="#7a5c2e"/>
+<text x="150" y="205" text-anchor="middle" font-family="sans-serif" font-size="21" fill="#222">設問を固定</text>
+<text x="150" y="237" text-anchor="middle" font-family="sans-serif" font-size="21" fill="#222">07:16 JST</text>
+<text x="265" y="225" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#7a5c2e">&#8594;</text>
+<rect x="280" y="150" width="200" height="130" rx="14" fill="#f3e9d2" stroke="#7a5c2e"/>
+<text x="380" y="205" text-anchor="middle" font-family="sans-serif" font-size="21" fill="#222">各モデル1回実行</text>
+<text x="380" y="237" text-anchor="middle" font-family="sans-serif" font-size="21" fill="#222">07:21 JST</text>
+<text x="495" y="225" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#7a5c2e">&#8594;</text>
+<rect x="510" y="150" width="200" height="130" rx="14" fill="#f3e9d2" stroke="#7a5c2e"/>
+<text x="610" y="205" text-anchor="middle" font-family="sans-serif" font-size="21" fill="#222">予測を統合</text>
+<text x="610" y="237" text-anchor="middle" font-family="sans-serif" font-size="21" fill="#222">07:27 JST</text>
+<text x="725" y="225" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#7a5c2e">&#8594;</text>
+<rect x="740" y="150" width="200" height="130" rx="14" fill="#f3e9d2" stroke="#7a5c2e"/>
+<text x="840" y="205" text-anchor="middle" font-family="sans-serif" font-size="21" fill="#222">18時データ待ち</text>
+<text x="955" y="225" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#7a5c2e">&#8594;</text>
+<rect x="970" y="150" width="200" height="130" rx="14" fill="#f3e9d2" stroke="#7a5c2e"/>
+<text x="1070" y="205" text-anchor="middle" font-family="sans-serif" font-size="21" fill="#222">気象庁実測で採点</text>
+<text x="1070" y="237" text-anchor="middle" font-family="sans-serif" font-size="21" fill="#222">Brier</text>
+</svg>
