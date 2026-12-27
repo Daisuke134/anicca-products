@@ -70,7 +70,7 @@ export default function EnAffirmationSeoLayout({
             services or a crisis line in your country.
           </p>
           <p>
-            <a href="/affirmation-app/elder/" className="underline underline-offset-2 hover:decoration-2">
+            <a href="/affirmation-app/elder/" className="text-[#393634] underline underline-offset-2 hover:decoration-2">
               Read the AI elder’s short stories (free)
             </a>
           </p>
