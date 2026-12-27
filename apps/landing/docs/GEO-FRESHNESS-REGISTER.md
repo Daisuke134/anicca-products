@@ -1,5 +1,9 @@
 # GEO Freshness Register — aniccaai.com citable pages
 
+## 会社紹介の表記
+
+創業者の歩みは、日英ともプロジェクト名で伝える。Everfocusにはアクセラレーターの期名を付けない。応募を採択と受け取れる表記は、公開プロフィール、AI向けのテキスト、Markdown版ホームのどこにも残さない。公開プロフィールの配信元は変更を統合した同じ版に固定し、プレビューと本番で揃える。
+
 **Rule (Tactic 5, `files/geo-chatgpt-citation-plan-2026-11-29.md`):** pages updated with a *new fact* are cited roughly 2× more than stale pages (SE Ranking). Update each page below at least every 3 months with a **genuinely new** fact, statistic, screenshot, or section — never a date-only change. When a page is updated, change its "Last substantive update" date here in the same commit.
 
 Source of every number on these pages must be `team/PROOF-NUMBERS.md` (anicca-ops) or a dated live read (iTunes Lookup API, `/open` snapshot), never invented.
