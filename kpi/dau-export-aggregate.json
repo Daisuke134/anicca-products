@@ -4,22 +4,12 @@
  "timezone": "America/Los_Angeles",
  "source": "Mixpanel Raw Event Export API (aggregate only)",
  "definition": "unique IDs with app_opened or screen_viewed, app_id ai.anicca.app.ios, production, per PT day",
- "read_at_utc": "2026-12-26T23:56:23.526289+00:00",
- "today_pt": "2026-12-26",
- "last_complete_pt": "2026-12-25",
- "events_counted": 6861,
+ "read_at_utc": "2026-12-27T11:06:01.818871+00:00",
+ "today_pt": "2026-12-27",
+ "last_complete_pt": "2026-12-26",
+ "events_counted": 5897,
  "events_skipped": 0,
  "days": {
-  "2026-12-16": {
-   "dau": 7,
-   "dau_test_flag": 0,
-   "dau_unflagged": 7,
-   "dau_all_env": 25,
-   "complete": true,
-   "next_day_back": 3,
-   "next_day_eligible": 7,
-   "next_day_complete": true
-  },
   "2026-12-17": {
    "dau": 5,
    "dau_test_flag": 0,
@@ -61,13 +51,13 @@
    "next_day_complete": true
   },
   "2026-12-21": {
-   "dau": 2,
+   "dau": 3,
    "dau_test_flag": 0,
-   "dau_unflagged": 2,
-   "dau_all_env": 29,
+   "dau_unflagged": 3,
+   "dau_all_env": 30,
    "complete": true,
    "next_day_back": 1,
-   "next_day_eligible": 2,
+   "next_day_eligible": 3,
    "next_day_complete": true
   },
   "2026-12-22": {
@@ -108,13 +98,23 @@
    "complete": true,
    "next_day_back": 0,
    "next_day_eligible": 1,
-   "next_day_complete": false
+   "next_day_complete": true
   },
   "2026-12-26": {
-   "dau": 1,
+   "dau": 5,
    "dau_test_flag": 0,
-   "dau_unflagged": 1,
-   "dau_all_env": 31,
+   "dau_unflagged": 5,
+   "dau_all_env": 55,
+   "complete": true,
+   "next_day_back": 0,
+   "next_day_eligible": 5,
+   "next_day_complete": false
+  },
+  "2026-12-27": {
+   "dau": 0,
+   "dau_test_flag": 0,
+   "dau_unflagged": 0,
+   "dau_all_env": 5,
    "complete": false
   }
  }
