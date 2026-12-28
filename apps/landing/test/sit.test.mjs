@@ -7,7 +7,7 @@ import counters from '../netlify/functions/_lib/site-hit-store.js';
 import memoryStore from '../netlify/functions/_lib/__tests__/memory-store.js';
 
 const html = readFileSync(new URL('../public/sit/index.html', import.meta.url), 'utf8');
-function page(search) {
+function page(search, gtag) {
   const nodes = Object.fromEntries([...html.matchAll(/ id="(\w+)"/g)].map(([, id]) =>
     [id, { style: {}, toggleAttribute() {}, focus() {} }]));
   function audio(src) {
@@ -26,10 +26,61 @@ function page(search) {
     return true;
   }};
   runInNewContext(html.split('<script>')[1].split('</script>')[0], {
-    document, location: { search }, navigator, Blob, URLSearchParams, performance, setTimeout, clearTimeout,
+    document, location: { search }, navigator, Blob, URLSearchParams, performance, setTimeout, clearTimeout, gtag,
   });
   return Object.assign(nodes, { requests });
 }
+
+test('only a successful start reports the allowlisted source, without changing the store campaign', async () => {
+  for (const [query, source] of [
+    ['?lang=ja&from=elder&private=secret', 'elder'],
+    ['?lang=en&from=home', 'home'],
+    ['?from=elder&ct=sit-friend', 'friend'],
+    ['?from=home&from=elder', ''],
+    ['?from=private&ct=secret', ''],
+    ['', ''],
+  ]) {
+    const events = [];
+    const sit = page(query, (...args) => events.push(args));
+    assert.equal(events.length, 0);
+    await sit.go.onclick();
+    assert.equal(events.length, 1);
+    const [command, name, fields] = events[0];
+    assert.equal(command, 'event');
+    assert.equal(name, 'sit_start');
+    assert.deepEqual(Object.keys(fields).sort(), ['page_location', 'page_referrer']);
+    assert.equal(fields.page_location, 'https://aniccaai.com/sit/start' + (source ? '?from=' + source : ''));
+    assert.equal(fields.page_referrer, '');
+    assert.equal(sit.app.href, '/go/anicca?ct=' + (source === 'friend' ? 'sit-friend' : 'sit-1min'));
+    assert.deepEqual((await Promise.all(sit.requests)).map(x => x.path), ['/sit', '/sit/start']);
+  }
+});
+
+test('reported starts exclude failed and superseded attempts, even across retries', async () => {
+  const events = [];
+  const sit = page('?from=elder', (...args) => events.push(args));
+  sit.a.play = async () => { throw Error('unavailable'); };
+  await sit.go.onclick();
+  let resolve;
+  const pending = new Promise(done => { resolve = done; });
+  // The next attempt clones a fresh audio element.
+  const make = sit.a.cloneNode.bind(sit.a);
+  sit.a.cloneNode = () => ({ ...make(), play: () => pending });
+  const stopped = sit.go.onclick();
+  sit.stop.onclick();
+  resolve();
+  await stopped;
+  assert.equal(events.length, 0);
+  await sit.go.onclick();
+  assert.equal(events.length, 1);
+});
+
+test('blocked analytics cannot prevent the sit or its first-party count', async () => {
+  const sit = page('?from=home', () => { throw Error('analytics blocked'); });
+  await sit.go.onclick();
+  assert.equal(sit.s1.hidden, false);
+  assert.deepEqual((await Promise.all(sit.requests)).map(x => x.path), ['/sit', '/sit/start']);
+});
 
 test('playback rejection and stopping cannot complete a sit', async () => {
   const sit = page('?ct=private&lang=constructor');

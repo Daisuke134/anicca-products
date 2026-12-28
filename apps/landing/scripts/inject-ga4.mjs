@@ -17,7 +17,8 @@
 import { readdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { injectTreeVerified } from "./inject-appstore-ct.mjs";
+import elderSources from "../netlify/functions/_lib/elder-sources.js";
+import { HOMEPAGE_CAMPAIGNS, injectTreeVerified } from "./inject-appstore-ct.mjs";
 
 export const GA_MEASUREMENT_ID = "G-EYBC69XQ24";
 export const GA_SNIPPET =
@@ -96,13 +97,29 @@ function* walkHtml(dir) {
   }
 }
 
+// Use the same static routes as App Store attribution, after the marketing overlay.
+function addSitLink(html, file) {
+  const home = HOMEPAGE_CAMPAIGNS.has(file);
+  if (!home && !(file.endsWith("/index.html") && elderSources.has("/" + file.replace(/index\.html$/, "")))) return html;
+  if (html.includes('href="/sit/')) return html;
+  const lang = file === "ja.html" || file.startsWith("ja/") ? "ja" : "en";
+  const label = lang === "ja" ? "1分だけ、長老と座る" : "Sit with the elder for one minute";
+  const href = `/sit/?lang=${lang}&amp;from=${home ? "home" : "elder"}`;
+  const style = "display:flex;align-items:center;justify-content:center;min-height:var(--spacing-12);"
+    + "margin-bottom:var(--spacing-3);color:var(--color-text-accent);font-size:var(--text-body-size);"
+    + "text-decoration:underline;text-underline-offset:0.2em";
+  return html.replace(/<\/h1>\s*<p(?: class="lead")?>[\s\S]*?<\/p>/i,
+    `$&\n<a href="${href}" style="${style}">${label}</a>`);
+}
+
 export function injectGaIntoTree(root) {
   let scanned = 0;
   let injected = 0;
   for (const file of walkHtml(root)) {
     scanned += 1;
     const before = readFileSync(file, "utf-8");
-    const after = injectGaIntoHtml(before);
+    const relative = path.relative(root, file).split(path.sep).join("/");
+    const after = injectGaIntoHtml(addSitLink(before, relative));
     if (after !== before) {
       writeFileSync(file, after);
       injected += 1;

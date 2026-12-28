@@ -62,6 +62,15 @@ $('go').onclick=$('re').onclick=async()=>{
   if(current!==attempt)return;
   active=true;
   hit('/start');
+  // One analytics event per successful play. Keep the original referral and explicit URLs out of its fields.
+  const tags=P.getAll('from');
+  const source=ct==='sit-friend'?'friend':tags.length===1 && ['home','elder'].includes(tags[0])?tags[0]:'';
+  try {
+    if(typeof gtag==='function')gtag('event','sit_start',{
+      page_location:'https://aniccaai.com/sit/start'+(source?'?from='+source:''),
+      page_referrer:''
+    });
+  } catch { /* Analytics must never interrupt the audio. */ }
 };
 $('stop').onclick=reset;
 $('sh').onclick=async()=>{const url='https://aniccaai.com/sit/?ct=sit-friend';try{if(navigator.share)await navigator.share({text:T.st,url});else{await navigator.clipboard.writeText(T.st+' '+url);$('sh').textContent=T.c}hit('/share')}catch{}};
