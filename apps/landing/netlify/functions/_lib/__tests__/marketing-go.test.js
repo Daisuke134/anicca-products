@@ -582,7 +582,11 @@ test("Anicca observes both counters in parallel with one deadline, even if neith
   t.mock.timers.enable({ apis: ["setTimeout"] });
   t.mock.method(console, "error", () => {});
   const started = [];
-  const wait = name => { started.push(name); return new Promise(() => {}); };
+  const wait = name => {
+    started.push(name);
+    t.mock.timers.tick(15); // Simulate synchronous setup before the asynchronous wait.
+    return new Promise(() => {});
+  };
   const handle = makeMarketingGoHandler({
     products, persist: async () => {},
     capturePostHog: () => wait("capture"), recordRedirect: () => wait("counter"),
@@ -590,8 +594,9 @@ test("Anicca observes both counters in parallel with one deadline, even if neith
   const pending = handle(event("anicca"));
   await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(started.sort(), ["capture", "counter"]);
-  t.mock.timers.tick(250);
-  assert.equal((await pending).statusCode, 302);
+  t.mock.timers.tick(220);
+  const result = await Promise.race([pending, new Promise(resolve => setImmediate(() => resolve(null)))]);
+  assert.equal(result?.statusCode, 302, "deadline includes both 15ms setup steps");
   assert.ok(console.error.mock.calls.some(c => /timeout/.test(c.arguments.join(" "))));
 });
 

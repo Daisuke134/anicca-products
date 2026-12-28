@@ -56,6 +56,7 @@ async function countBeforeRedirect(sinks, device, target) {
   const warn = (name, reason) => console.error(`go-click ${name} ${reason} device=${device} target=${target}`);
   try {
     await Promise.race([
+      new Promise(resolve => { timer = setTimeout(resolve, ANICCA_WAIT_MS); }),
       Promise.all(Object.entries(sinks).map(async ([name, run]) => {
         try {
           await run();
@@ -65,7 +66,6 @@ async function countBeforeRedirect(sinks, device, target) {
           pending.delete(name);
         }
       })),
-      new Promise(resolve => { timer = setTimeout(resolve, ANICCA_WAIT_MS); }),
     ]);
     for (const name of pending) warn(name, "timeout");
   } finally {
