@@ -125,7 +125,7 @@ export default function Page() {
     { "@context": "https://schema.org", "@type": "WebPage", url: D.canonical, inLanguage: D.lang, dateModified: "2026-11-29", name: D.h1 },
     { "@context": "https://schema.org", "@type": "ItemList", itemListElement: D.apps.map((a, i) => ({ "@type": "ListItem", position: i + 1, name: a.name, url: a.url })) },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: D.faq.map((f) => ({ "@type": "Question", name: f[0], acceptedAnswer: { "@type": "Answer", text: f[1] } })) },
-    { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Anicca – Daily Affirmations", alternateName: "Daily Affirmations - Anicca", applicationCategory: "HealthApplication", operatingSystem: "iOS 16.6+", url: "https://aniccaai.com/affirmation-app", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, downloadUrl: "https://apps.apple.com/app/id6755129214", sameAs: ["https://apps.apple.com/app/id6755129214", "https://www.saashub.com/anicca-ai", "https://www.youtube.com/@anicca-ai", "https://dev.to/aniccaapp"] },
+    { "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Anicca – Daily Affirmations", alternateName: "Daily Affirmations - Anicca", applicationCategory: "HealthApplication", operatingSystem: "iOS 16.6+", url: "https://aniccaai.com/affirmation-app", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, downloadUrl: "https://apps.apple.com/app/id6755129214", sameAs: ["https://apps.apple.com/app/id6755129214", "https://www.saashub.com/anicca-ai", "https://www.youtube.com/@aniccakk", "https://dev.to/aniccaapp"] },
   ];
   return (
     <main style={s.main} lang={D.lang}>
