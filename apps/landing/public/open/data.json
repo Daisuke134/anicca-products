@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-29 04:54 JST",
+  "updated_at": "2026-12-29 07:54 JST",
   "month": "2026-12",
   "currency": "USD",
   "sources_line": "Stripe, RevenueCat, Capafy notices, Coconala, Base chain, receipts",
@@ -294,7 +294,7 @@
         "all_time": 162.69,
         "pending": 0,
         "status": "booked",
-        "note": "Status: SUNSET 2026-11-10: display only. Dec sales $9.99 (12-04); payout confirmed $23.20 pending $0 (held). 04:54 JST.",
+        "note": "Status: SUNSET 2026-11-10: display only. Dec sales $9.99 (12-04); payout confirmed $23.20 pending $0 (held). 07:54 JST.",
         "net_sales_usd": 120.58,
         "paid_out_usd": 0,
         "dashboard_7d_usd": 39.96,
@@ -742,21 +742,21 @@
     "all_time_usd": 2223.84,
     "trend_note": "Trend totals are the booked monthly series (2026-09 $459.67, 2026-10 $244.64, 2026-11 $61.78). Capafy October statement $83.78 is shown on the Capafy platform row on a dashboard basis and is not ad..."
   },
-  "coverage_note": "Status: 34 platforms, 68 social (summary), 6 apps+funnels (ASC 2026-12-27T22:00:48Z), rankings 2026-12-29, TikTok 2026-12-29, LinkedIn 2026-12-14, funnel n=12; Dec costs $902.74 partial.",
+  "coverage_note": "Status: 34 platforms, 68 social (summary), 6 apps+funnels (ASC 2026-12-28T21:42:36Z), rankings 2026-12-29, TikTok 2026-12-29, LinkedIn 2026-12-14, funnel n=12; Dec costs $902.74 partial.",
   "currency_note": "USD only. This file contains no non-USD currency amounts.",
-  "coverage_status_1line": "Status: live serving 2026-12-29 01:54 JST at frame start (verified); GitHub main sanitized structure; Dec $9.99/$902.74/-$892.75; MRR $12.34.",
-  "daily_change_1line": "Status: 04:54 Dec 29: Dec $9.99/$902.74/-$892.75 held; RC $12.341 new 576 active 624 (04:56 obs); apps 926 imp/20 units; TikTok 2026-12-29 04:01 JST (4,152).",
+  "coverage_status_1line": "Status: live serving 2026-12-29 04:54 JST at frame start (verified); GitHub main sanitized structure; Dec $9.99/$902.74/-$892.75; MRR $12.34.",
+  "daily_change_1line": "Status: 07:54 Dec 29: Dec $9.99/$902.74/-$892.75 held; RC $12.341 new 582 active 630 (07:56 obs); apps 1082 imp/23 units; TikTok 2026-12-29 05:06 JST (4,152).",
   "daily_trend_note": "Yesterday to today: Rev $31.81 unchanged; costs $1,617.13, profit -$1,585.32; SEO 5/7; GEO 0; IG 2/3 x6, monk 1/3, app2 missing, Threads 77 unconfirmed, LinkedIn 2/3.",
   "apps_breakdown": [
     {
       "app": "Daily Affirmations (Anicca, iOS)",
       "this_month_usd": 0,
       "all_time_gross_usd": 390.59,
-      "impressions": 369,
-      "units": 3,
+      "impressions": 450,
+      "units": 6,
       "proceeds_usd": 0,
-      "period": "2026-12-20 to 2026-12-26 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 369, units 3, Proceeds $0; ASC 28d units 15; active paid subs 4 (ASC 2026-12-04). RevenueCat registrations include server-registered rows. 04:54 JST."
+      "period": "2026-12-21 to 2026-12-27 (ASC last 7d)",
+      "note": "Status: ASC last7d imp 450, units 6, Proceeds $0; ASC 28d units 17; active paid subs 4 (ASC 2026-12-04). RevenueCat registrations include server-registered rows. 07:54 JST."
     },
     {
       "app": "Honne (iOS)",
@@ -765,48 +765,48 @@
       "impressions": 193,
       "units": 3,
       "proceeds_usd": 0,
-      "period": "2026-12-20 to 2026-12-26 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 193, units 3, Proceeds $0; ASC 28d units 16; active paid subs 2 (ASC 2026-12-04). 04:54 JST."
+      "period": "2026-12-21 to 2026-12-27 (ASC last 7d)",
+      "note": "Status: ASC last7d imp 193, units 3, Proceeds $0; ASC 28d units 16; active paid subs 2 (ASC 2026-12-04). 07:54 JST."
     },
     {
       "app": "Dhamma Quotes (iOS)",
       "this_month_usd": 0,
       "all_time_gross_usd": 0,
-      "impressions": 176,
-      "units": 2,
+      "impressions": 182,
+      "units": 1,
       "proceeds_usd": 0,
-      "period": "2026-12-20 to 2026-12-26 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 176, units 2, Proceeds $0; ASC 28d units 11; No subscription-state rows. 04:54 JST."
+      "period": "2026-12-21 to 2026-12-27 (ASC last 7d)",
+      "note": "Status: ASC last7d imp 182, units 1, Proceeds $0; ASC 28d units 10; No subscription-state rows. 07:54 JST."
     },
     {
       "app": "For Better Sleep - Sleep Reset (iOS)",
       "this_month_usd": 0,
       "all_time_gross_usd": 0,
-      "impressions": 44,
+      "impressions": 47,
       "units": 0,
       "proceeds_usd": 0,
-      "period": "2026-12-20 to 2026-12-26 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 44, units 0, Proceeds $0; ASC 28d units 2; active paid subs 0 (ASC 2026-12-04). 04:54 JST."
+      "period": "2026-12-21 to 2026-12-27 (ASC last 7d)",
+      "note": "Status: ASC last7d imp 47, units 0, Proceeds $0; ASC 28d units 2; active paid subs 0 (ASC 2026-12-04). 07:54 JST."
     },
     {
       "app": "Thankful - Gratitude Journal (iOS)",
       "this_month_usd": 0,
       "all_time_gross_usd": 0,
-      "impressions": 52,
+      "impressions": 57,
       "units": 0,
       "proceeds_usd": 0,
-      "period": "2026-12-20 to 2026-12-26 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 52, units 0, Proceeds $0; ASC 28d units 2; No subscription-state rows. 04:54 JST."
+      "period": "2026-12-21 to 2026-12-27 (ASC last 7d)",
+      "note": "Status: ASC last7d imp 57, units 0, Proceeds $0; ASC 28d units 2; No subscription-state rows. 07:54 JST."
     },
     {
       "app": "STUDIO CHERIE (iOS)",
       "this_month_usd": 0,
       "all_time_gross_usd": 0,
-      "impressions": 92,
-      "units": 12,
+      "impressions": 153,
+      "units": 13,
       "proceeds_usd": 0,
-      "period": "2026-12-20 to 2026-12-26 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 92, units 12, Proceeds $0; ASC 28d units 14; No subscription-state rows. 04:54 JST."
+      "period": "2026-12-21 to 2026-12-27 (ASC last 7d)",
+      "note": "Status: ASC last7d imp 153, units 13, Proceeds $0; ASC 28d units 15; No subscription-state rows. 07:54 JST."
     }
   ],
   "self_vs_winner": [
@@ -848,17 +848,17 @@
     }
   ],
   "apps_total": {
-    "period": "ASC last 7d per app (6 apps 2026-12-20 to 12-26)",
-    "impressions": 926,
-    "units": 20,
+    "period": "ASC last 7d per app (6 apps 2026-12-21 to 12-27)",
+    "impressions": 1082,
+    "units": 23,
     "proceeds_usd": 0,
-    "note": "Status: 6-app total impressions 926, units 20 (ASC first downloads only), Proceeds $0 (apps-metrics-latest 2026-12-27T22:00:48Z). 04:54 JST."
+    "note": "Status: 6-app total impressions 1082, units 23 (ASC first downloads only), Proceeds $0 (apps-metrics-latest 2026-12-28T21:42:36Z). 07:54 JST."
   },
   "rankings": {
     "note": "Measured ranks only. out = not in the measured result set.",
     "seo": {
       "engine": "Google (search snapshot)",
-      "measured_at": "2026-12-29 04:00 JST",
+      "measured_at": "2026-12-29 05:01 JST",
       "anicca_in_top": 0,
       "queries_total": 7,
       "rows": [
@@ -907,10 +907,10 @@
       ],
       "bing": {
         "engine": "Bing (script, top 30)",
-        "measured_at": "2026-12-29 04:02 JST",
+        "measured_at": "2026-12-29 04:57 JST",
         "anicca_in_top": 0,
         "queries_total": 7,
-        "happierhuman": "happierhuman: none in top 30 (ledger 2026-12-29 04:02 JST); anicca 0/7"
+        "happierhuman": "happierhuman: none in top 30 (ledger 2026-12-29 04:57 JST); anicca 0/7"
       },
       "gsc": {
         "period": "28-day window ending 2026-11-05",
@@ -923,7 +923,7 @@
     },
     "aso": {
       "source": "iTunes Search API, top 200 per keyword",
-      "measured_at": "2026-12-29 04:55 JST",
+      "measured_at": "2026-12-29 07:55 JST",
       "us": [
         {
           "keyword": "affirmation",
@@ -1001,7 +1001,7 @@
           "keyword": "zen meditation",
           "anicca": "out",
           "winner_position": "out",
-          "top1": "Gassho: Mindful Zen Meditation"
+          "top1": "Zen Timer - Meditation Streak"
         },
         {
           "keyword": "vipassana",
@@ -1044,18 +1044,18 @@
         {
           "keyword": "感謝",
           "anicca": "out",
-          "winner_position": 18,
+          "winner_position": 15,
           "top1": "AI日記・ジャーナリング・メンタルケア - Daybloom"
         },
         {
           "keyword": "モチベーション",
           "anicca": "out",
-          "winner_position": 25,
+          "winner_position": 26,
           "top1": "Motivation - 今日の名言"
         },
         {
           "keyword": "マインドフルネス",
-          "anicca": 179,
+          "anicca": 180,
           "winner_position": "out",
           "top1": "Upmind - 自律神経・瞑想・マインドフルネス・睡眠"
         },
@@ -1093,13 +1093,13 @@
       "winner": "I am (id 874656917)"
     },
     "geo": {
-      "source": "Pollinations keyless-llm-api (gpt-oss-20b), 8 prompts, 8 answered; complete batch 2026-12-29 04:03 JST",
-      "measured_at": "2026-12-29 04:03 JST",
+      "source": "Pollinations keyless-llm-api (gpt-oss-20b), 8 prompts, 8 answered; complete batch 2026-12-29 04:57 JST",
+      "measured_at": "2026-12-29 04:57 JST",
       "recommended": 0,
       "recommended_of": 8,
       "cited": 0,
       "cited_of": 8,
-      "winners": "anicca 0 mentioned, 0 cited; ThinkUp first 0/8 (); en01 I am first; en02, en03, en04, en05, en06, jp01, jp02 no brands"
+      "winners": "anicca 0 mentioned, 0 cited; ThinkUp first 0/8 (); en02 Motion first; en01, en03, en04, en05, en06, jp01, jp02 no brands"
     }
   },
   "app_store_analytics": {
@@ -74654,12 +74654,12 @@
     }
   },
   "source_month": "2026-11",
-  "source_updated_at": "2026-12-29 04:54 JST",
+  "source_updated_at": "2026-12-29 07:54 JST",
   "box_refresh": {
-    "at": "2026-12-29 04:54 JST",
+    "at": "2026-12-29 07:54 JST",
     "by": "anicca-open-dashboard-loop scheduled frame",
     "mrr_usd": 12.34,
-    "mrr_source": "RevenueCat live measured 2026-12-29 04:56 JST total $12.341 (anicca subs 4, trials 1, new 576, active 624); metrics.json total $12.34"
+    "mrr_source": "RevenueCat live measured 2026-12-29 07:56 JST total $12.341 (anicca subs 4, trials 1, new 582, active 630); metrics.json total $12.34"
   },
   "suffering_reduction": {
     "status": "unavailable",
