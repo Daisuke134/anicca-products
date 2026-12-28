@@ -405,6 +405,16 @@ test("production Anicca route captures PostHog before returning the App Store re
     assert.equal(capture.event, "app_store_click");
     assert.equal(capture.properties.ct, "codex-test");
     assert.equal(capture.properties.pt, "93486075");
+    assert.equal(Object.hasOwn(capture.properties, "ppid"), false);
+    const ppid = "c268c141-4d9c-4da7-a195-09cffe53028c";
+    const campaign = await productionHandler.handler(event("anicca", "GET", { ct: "sns", ppid, diagnostic: "1" }));
+    assert.equal(campaign.statusCode, 302);
+    assert.equal(new URL(campaign.headers.location).searchParams.get("ppid"), ppid);
+    const diagnostic = JSON.parse(posthogRequest.options.body);
+    assert.equal(diagnostic.event, "app_store_click_nonhuman");
+    assert.equal(diagnostic.properties.ppid, ppid);
+    await productionHandler.handler(event("anicca", "HEAD", { ct: "sns", ppid: "unlisted", check: "1" }));
+    assert.equal(Object.hasOwn(JSON.parse(posthogRequest.options.body).properties, "ppid"), false);
   } finally {
     if (originalUrl === undefined) delete process.env.SUPABASE_URL;
     else process.env.SUPABASE_URL = originalUrl;
@@ -509,5 +519,43 @@ test("AEO per-page ct values (uses_, alt_, models_) pass through to the App Stor
     assert.equal(destination.searchParams.get("pt"), "93486075");
     assert.equal(captures.length, 1);
     assert.equal(captures[0].properties.ct, ct);
+  }
+});
+
+test("only an exact registered Anicca campaign and page pair reaches the App Store with ppid", async () => {
+  const ppid = "74b07e98-e5a1-4f0c-b389-9267a8a9dca1";
+  const handler = makeMarketingGoHandler({
+    products: {
+      ...products,
+      ai: { ...products.ai, customProductPages: { sns: ppid } },
+      ho: { ...products.ho, slug: "honne" },
+    },
+    providerToken: "123456",
+    persist: async () => {},
+    capturePostHog: async () => {},
+  });
+  for (const method of ["GET", "HEAD"]) {
+    for (const [slug, query, ct, pages] of [
+      ["anicca", {}, "anicca_go_direct", []],
+      ["anicca", { ppid }, "anicca_go_direct", []],
+      ["anicca", { ct: "sns" }, "sns", []],
+      ["anicca", { ct: "other", ppid }, "other", []],
+      ["anicca", { ct: " sns ", ppid }, "sns", []],
+      ["anicca", { ct: "sns", ppid: "74b07e98-e5a1-4f0c-b389-9267a8a9dca2" }, "sns", []],
+      ["anicca", { ct: "sns", ppid: ppid + "&ct=other" }, "sns", []],
+      ["honne", { ct: "sns", ppid }, "sns", []],
+      ["anicca", { ct: "sns", ppid }, "sns", [ppid]],
+      ["anicca", { ct: "sns", ppid, pt: "other", mt: "1" }, "sns", [ppid]],
+    ]) {
+      const response = await handler(event(slug, method, query));
+      assert.equal(response.statusCode, 302);
+      const url = new URL(response.headers.location);
+      const app = slug === "anicca" ? products.ai : products.ho;
+      assert.equal(url.origin + url.pathname, `https://apps.apple.com/app/id${app.appId}`);
+      assert.deepEqual(url.searchParams.getAll("ct"), [ct]);
+      assert.deepEqual(url.searchParams.getAll("pt"), [app.providerToken || "123456"]);
+      assert.deepEqual(url.searchParams.getAll("mt"), ["8"]);
+      assert.deepEqual(url.searchParams.getAll("ppid"), pages, `${method} ${slug} ${JSON.stringify(query)}`);
+    }
   }
 });

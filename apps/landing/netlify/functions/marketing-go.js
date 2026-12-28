@@ -10,6 +10,7 @@ const PRODUCTS = {
     slug: "anicca",
     providerToken: "93486075",
     mediaType: "8",
+    customProductPages: { sns: "c268c141-4d9c-4da7-a195-09cffe53028c" },
   },
   ho: { productId: "honne", kind: "app", appId: "6759667221" },
   ej: { productId: "ebook-ja", kind: "web", path: "/achan" },
