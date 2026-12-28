@@ -22,12 +22,15 @@ exports.handler = async (event) => {
   const providerToken = process.env.ASC_VENDOR_NUMBER;
   const supabaseUrl = process.env.SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!supabaseUrl || !serviceKey) // AFFILIATE_CTA_V2
+  const receiptConfigured = Boolean(supabaseUrl && serviceKey);
+  // Only the fixed Anicca link has no dependency on a receipt or affiliate backend.
+  if (!receiptConfigured && !["/go/anicca", "/go/anicca/"].includes(event.path)) // AFFILIATE_CTA_V2
     return { statusCode: 503, headers: { "cache-control": "no-store" }, body: "Attribution unavailable" };
   return makeMarketingGoHandler({
     products: PRODUCTS,
     providerToken: providerToken || "",
-    persist: makeSupabasePersist({ url: supabaseUrl, serviceKey }),
+    persist: receiptConfigured ? makeSupabasePersist({ url: supabaseUrl, serviceKey })
+      : async () => { throw new Error("Receipt storage unavailable"); },
     capturePostHog: makePostHogCapture(),
     recordRedirect: async (ct, receivedAt) => {
       if (event.blobs) connectLambda(event);

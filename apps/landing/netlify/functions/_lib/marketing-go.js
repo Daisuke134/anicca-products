@@ -41,6 +41,39 @@ function classifyClick(event, ct, slug) {
   return { trafficClass: "human", reason: "", ua, ip };
 }
 
+function deviceOf(ua) {
+  if (/iphone|ipad|ipod/i.test(ua)) return "ios";
+  if (/android/i.test(ua)) return "android";
+  return /macintosh|windows|x11|cros/i.test(ua) ? "computer" : "other";
+}
+
+const ANICCA_WAIT_MS = 250;
+
+// Both sinks are optional for the public Anicca link. Give them one shared budget.
+async function countBeforeRedirect(sinks, device, target) {
+  const pending = new Set(Object.keys(sinks));
+  let timer;
+  const warn = (name, reason) => console.error(`go-click ${name} ${reason} device=${device} target=${target}`);
+  try {
+    await Promise.race([
+      Promise.all(Object.entries(sinks).map(async ([name, run]) => {
+        try {
+          await run();
+        } catch {
+          if (pending.has(name)) warn(name, "failed");
+        } finally {
+          pending.delete(name);
+        }
+      })),
+      new Promise(resolve => { timer = setTimeout(resolve, ANICCA_WAIT_MS); }),
+    ]);
+    for (const name of pending) warn(name, "timeout");
+  } finally {
+    pending.clear();
+    clearTimeout(timer);
+  }
+}
+
 function destination(product, token, providerToken) {
   if (product.kind === "affiliate") return `https://try.elevenlabs.io/${product.placementId}`;
   if (product.kind === "capafy")
@@ -82,7 +115,7 @@ function makePostHogCapture({ apiKey = POSTHOG_PROJECT_API_KEY, fetchImpl = fetc
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ api_key: apiKey, distinct_id: distinctId, event, properties }),
-      signal: AbortSignal.timeout(2000),
+      signal: AbortSignal.timeout(properties.app === "anicca" ? ANICCA_WAIT_MS : 2000),
     });
     if (!response.ok) throw new Error(`PostHog capture failed: HTTP ${response.status}`);
   };
@@ -117,55 +150,59 @@ function makeMarketingGoHandler({
       const ppid = appProduct.slug === "anicca" && event.queryStringParameters?.ct === ct
         && typeof page === "string" && page === event.queryStringParameters.ppid ? page : null;
       const configuredProviderToken = appProduct.providerToken || providerToken;
-      if (!configuredProviderToken || typeof capturePostHog !== "function")
+      const anicca = appProduct.slug === "anicca";
+      if (!configuredProviderToken || (!anicca && typeof capturePostHog !== "function"))
         return { statusCode: 503, headers: { "cache-control": "no-store" }, body: "Attribution unavailable" };
       const click = classifyClick(event, ct, appProduct.slug);
       const human = click.trafficClass === "human";
-      console.log(`go-click ct=${ct} class=${click.trafficClass} reason=${click.reason || "-"} ip=${click.ip || "-"} method=${event.httpMethod} ua=${JSON.stringify(click.ua.slice(0, 200))}`);
-      try {
-        await capturePostHog({
-          distinctId: distinctId(),
-          event: human ? "app_store_click" : "app_store_click_nonhuman",
-          properties: {
-            app: appProduct.slug,
-            ct,
-            pt: configuredProviderToken,
-            ...(ppid && { ppid }),
-            source: "web_redirect",
-            human,
-            traffic_class: click.trafficClass,
-            bot_reason: click.reason,
-            visitor_ip: click.ip,
-            user_agent: click.ua.slice(0, 400),
-            http_method: event.httpMethod,
-            referrer: header(event, "referer").slice(0, 300),
-            ...(click.ip && { $ip: click.ip }),
-            ...(click.ua && { $raw_user_agent: click.ua.slice(0, 400) }),
-            "$process_person_profile": false,
-          },
-        });
-      } catch {
-        return { statusCode: 503, headers: { "cache-control": "no-store" }, body: "Attribution unavailable" };
+      const device = deviceOf(click.ua);
+      const toSit = anicca && human && event.httpMethod === "GET" && device === "android";
+      const capture = () => capturePostHog({
+        distinctId: distinctId(),
+        event: toSit ? "go_android_to_sit" : human ? "app_store_click" : "app_store_click_nonhuman",
+        properties: {
+          app: appProduct.slug,
+          ct,
+          ...(!toSit && { pt: configuredProviderToken }),
+          ...(!toSit && ppid && { ppid }),
+          source: "web_redirect",
+          ...(anicca && { device }),
+          human,
+          traffic_class: click.trafficClass,
+          bot_reason: click.reason,
+          visitor_ip: click.ip,
+          user_agent: click.ua.slice(0, 400),
+          http_method: event.httpMethod,
+          referrer: header(event, "referer").slice(0, 300),
+          ...(click.ip && { $ip: click.ip }),
+          ...(click.ua && { $raw_user_agent: click.ua.slice(0, 400) }),
+          "$process_person_profile": false,
+        },
+      });
+      if (anicca) {
+        const sinks = { capture };
+        if (recordRedirect && !toSit && human && event.httpMethod === "GET"
+            && (event.path === "/go/anicca" || event.path === "/go/anicca/")) {
+          sinks.counter = () => recordRedirect(ct, receivedAt);
+        }
+        await countBeforeRedirect(sinks, device, toSit ? "sit" : "store");
+        if (toSit) {
+          const lang = /^ja(?:[-,;]|$)/i.test(header(event, "accept-language")) ? "ja" : "en";
+          const location = `https://aniccaai.com/sit/?lang=${lang}&from=android`;
+          return { statusCode: 302, headers: { location, "cache-control": "no-store" }, body: "" };
+        }
+      } else {
+        try {
+          await capture();
+        } catch {
+          return { statusCode: 503, headers: { "cache-control": "no-store" }, body: "Attribution unavailable" };
+        }
       }
       const location = new URL(`https://apps.apple.com/app/id${appProduct.appId}`);
       location.searchParams.set("ct", ct);
       location.searchParams.set("pt", configuredProviderToken);
       location.searchParams.set("mt", appProduct.mediaType || "8");
       if (ppid) location.searchParams.set("ppid", ppid);
-      if (recordRedirect && human && appProduct.slug === "anicca" && event.httpMethod === "GET"
-          && (event.path === "/go/anicca" || event.path === "/go/anicca/")) {
-        let timer;
-        try {
-          await Promise.race([
-            recordRedirect(ct, receivedAt),
-            new Promise((resolve) => { timer = setTimeout(resolve, 250); }),
-          ]);
-        } catch {
-          // Optional analytics must never prevent an App Store redirect.
-        } finally {
-          clearTimeout(timer);
-        }
-      }
       return { statusCode: 302, headers: { location: location.toString(), "cache-control": "no-store" }, body: "" };
     }
     const match = TOKEN.exec(token);
