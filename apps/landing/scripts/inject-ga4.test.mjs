@@ -5,6 +5,21 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { injectGaIntoTree, injectGaIntoHtml, GA_MEASUREMENT_ID, GA_SNIPPET } from "./inject-ga4.mjs";
 
+test("the exported bell page keeps shared text off external scripts", t => {
+  const root = mkdtempSync(path.join(tmpdir(), "bell-export-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const bell = readFileSync(new URL("../public/bell/index.html", import.meta.url), "utf8");
+  mkdirSync(path.join(root, "bell"));
+  const target = path.join(root, "bell", "index.html");
+  writeFileSync(target, bell);
+  writeFileSync(path.join(root, "index.html"), "<html><head></head><body></body></html>");
+  injectGaIntoTree(root);
+  assert.ok(readFileSync(path.join(root, "index.html"), "utf8").includes(GA_SNIPPET));
+  assert.equal(readFileSync(target, "utf8") === bell, true);
+  assert.doesNotMatch(bell, /googletagmanager|google-analytics|<script\b[^>]*\bsrc=/i);
+  assert.match(bell, /bell_tap/);
+});
+
 test("injects the GA4 snippet before </head> when missing", () => {
   const html = "<html><head><title>x</title></head><body>hi</body></html>";
   const out = injectGaIntoHtml(html);

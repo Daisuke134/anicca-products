@@ -5,7 +5,7 @@
 // /lm, /dais, ...) and the repo also ships hand-written static pages under public/. Those pages
 // never pass through the root layout, so they were served without GA4 (measured 2026-11-07:
 // aniccaai.com/ had no tag while /blog did). This step runs on the final export tree right
-// before `netlify deploy`, so every exported HTML page carries the tag exactly once, whoever
+// before `netlify deploy`, so eligible HTML pages carry the tag exactly once, whoever
 // produced the page. The Measurement ID is public by design (it ships in the served HTML and
 // is already inlined in .github/workflows/netlify-deploy.yml for the Next build).
 //
@@ -119,6 +119,8 @@ export function injectGaIntoTree(root) {
     scanned += 1;
     const before = readFileSync(file, "utf-8");
     const relative = path.relative(root, file).split(path.sep).join("/");
+    // Shared bell words live in the fragment. Keep third-party scripts off this page.
+    if (relative === "bell/index.html") continue;
     const after = injectGaIntoHtml(addSitLink(before, relative));
     if (after !== before) {
       writeFileSync(file, after);
