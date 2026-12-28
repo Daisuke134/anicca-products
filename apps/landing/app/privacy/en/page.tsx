@@ -72,6 +72,7 @@ export default function PrivacyEN() {
         <li>App usage/analytics events (e.g., onboarding progress, paywall events, notification interactions)</li>
         <li>From version 1.13.0: the practices you do, the choices you tap in response to the elder’s questions during setup and other routine prompts (such as what is on your mind, your meditation experience and where you spend your days) and how many of the five precepts you marked as kept. We do not send which precept you found hard. This is collected for everyone and used to improve the app.</li>
         <li>From version 1.15.0: if you let the elder choose the bell times and tap “I leave it to you” after reading about the draw, a random draw may let up to one bell a day rest. For each bell we record a random number for the draw, whether it was set to ring, the chance it had, the kind of bell, the message number, the planned time and the reason for that time, and whether you practised within two hours. We compare the bells that rang with those that rested to learn whether the bells help, and to improve the app. No bell rests on a day you say is hard. To stop the draw, choose the times yourself in the app menu.</li>
+        <li>From version 1.15.0: if you let the elder choose the bell times and tap “I leave it to you” after reading the notice, or turn on “Fit each day to you with AI” in the app menu, AI plans your bells, a teaching and a sitting for the next day. About once a day the app sends our server the answers you chose (what is on your mind, your meditation experience, where you spend your days), the number of days since you began, the times, kinds and lengths of your recent practices, how many bells at each time you answered, which teachings you have heard, how many precepts you marked as kept, your app language and your time zone. We do not send your name, your diary, anything you typed, or which precept you found hard. The app does not ask for a plan on a day you say is hard. The app also tells us which teaching, how many bells, which sitting and which AI model the plan used. To stop, turn the setting off or choose the times yourself in the app menu.</li>
         <li>Subscription status information (managed via App Store / RevenueCat)</li>
         <li>Support communications (e.g., emails you send to our support address)</li>
       </ul>
@@ -119,6 +120,7 @@ export default function PrivacyEN() {
         <li>Mixpanel (product analytics)</li>
         <li>Singular (mobile measurement/attribution)</li>
         <li>Railway / hosting providers (API hosting and operational logs)</li>
+        <li>AI providers for the elder’s daily plan, from version 1.15.0 and only if you accept it: OpenRouter, which passes the request to Anthropic. They receive the items listed in section 3 except your time zone, without your name, account or device identifier.</li>
         <li>AI providers for chat in earlier versions. With your consent, the app sends your message, language and recent conversation to our server for text chat. Our server may pass them to an AI provider to generate a reply. Your profile syncs separately. Features that use your profile may also send relevant details to the provider. We exclude the name, age and gender fields from your setup profile when sending chat requests. Anything you type in a message can be sent as part of that message.</li>
       </ul>
 
@@ -163,6 +165,7 @@ export default function PrivacyEN() {
         <li>The app stores a guest identifier and recent chat history on your device. It can save your profile on our server under a coded identifier.</li>
         <li>To manage calls and usage limits, we record the consent status, notice version, update time, call ID and call status for your account. Withdrawing audio consent does not automatically delete these records.</li>
         <li>The app keeps pending research uploads separately for each account or guest on the device. Our server links received records to a coded identifier. Once a withdrawal is recorded, we exclude that identity’s records from research counts.</li>
+        <li>The elder’s daily plans: kept on our server for about 30 days under a code that stands for you, then deleted. The latest plan is also kept on your device.</li>
         <li>Authentication tokens (if any): Stored on device and deleted upon logout or invalidation</li>
         <li>Support history: Stored for a reasonable period to respond and maintain records</li>
       </ul>
