@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#fff7ed"/>
+<rect x="90" y="110" width="520" height="130" rx="36" fill="#ffffff" stroke="#e5e7eb"/>
+<text x="140" y="190" font-family="sans-serif" font-size="42" fill="#111827">Happy New Year!</text>
+<rect x="590" y="330" width="520" height="130" rx="36" fill="#f97316"/>
+<text x="640" y="410" font-family="sans-serif" font-size="36" fill="#ffffff">Thank you — let’s talk in January.</text>
+<text x="90" y="560" font-family="sans-serif" font-size="34" font-weight="bold" fill="#111827">A second look before you reply.</text>
+</svg>
