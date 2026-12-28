@@ -19,6 +19,11 @@ export const metadata = {
       'application/rss+xml': 'https://aniccaai.com/feed.xml',
     },
   },
+  // Smart App Banner: iPhone Safari renders apple-itunes-app from this.
+  itunes: {
+    appId: '6755129214',
+    appArgument: 'https://aniccaai.com/affirmation-app/ja',
+  },
 };
 
 const APP_STORE_URL_JP = 'https://apps.apple.com/jp/app/id6755129214';
