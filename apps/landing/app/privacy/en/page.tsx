@@ -41,7 +41,7 @@ const PRIVACY_PAGE_LD = {
   '@type': 'WebPage',
   name: 'Privacy Policy | Anicca',
   url: 'https://aniccaai.com/privacy/en',
-  dateModified: '2026-12-26',
+  dateModified: '2026-12-28',
 };
 
 export default function PrivacyEN() {
@@ -59,6 +59,7 @@ export default function PrivacyEN() {
       <h2 className="mt-10 text-xl font-semibold text-foreground">2. Scope of Application</h2>
       <p className="mt-3 text-muted-foreground">
         This policy applies to the Service and related support communications. It also applies to our website pages that link to this policy.
+        Version 1.13.0 and later do not offer AI chat or live voice calls. The descriptions of those features and optional research apply to earlier versions.
       </p>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">3. Information We Collect</h2>
@@ -66,13 +67,27 @@ export default function PrivacyEN() {
         <li>Device identifiers (e.g., identifierForVendor / device-id) used for basic functionality and fraud/abuse prevention</li>
         <li>Optional account information from Sign in with Apple (Apple user identifier; email/name only if provided)</li>
         <li>In-app settings and preferences (e.g., selected problems, language preference)</li>
-        <li>Messages you send, recent conversation and replies in AI chat.</li>
+        <li>Messages you send, recent conversation and replies in AI chat in earlier versions.</li>
         <li>When you set up or update your personal profile (your “twin”), it may include your answers about sleep, mornings, mood, support, routines and personality, and goals you enter in an interview.</li>
         <li>App usage/analytics events (e.g., onboarding progress, paywall events, notification interactions)</li>
-        <li>From version 1.13.0: the practices you do, the answers you tap when the elder asks (such as what is on your mind, your meditation experience and where you spend your days) and how many of the five precepts you marked as kept. We do not send which precept you found hard. This is collected for everyone and used to improve the app.</li>
+        <li>From version 1.13.0: the practices you do, the choices you tap in response to the elder’s questions during setup and other routine prompts (such as what is on your mind, your meditation experience and where you spend your days) and how many of the five precepts you marked as kept. We do not send which precept you found hard. This is collected for everyone and used to improve the app.</li>
         <li>Subscription status information (managed via App Store / RevenueCat)</li>
         <li>Support communications (e.g., emails you send to our support address)</li>
       </ul>
+
+      <h3 className="mt-6 text-lg font-semibold text-foreground">Check-ins in the elder’s room</h3>
+      <p className="mt-3 text-muted-foreground">
+        In versions with check-ins, the elder may ask around day 7 and day 30 how heavily things weigh on you compared with your first day. You can skip the question. In regular releases and general TestFlight builds, the app handles the check-in on your device and sends neither the view nor your answer to Mixpanel.
+      </p>
+      <p className="mt-3 text-muted-foreground">
+        In dedicated test builds, you choose before each question whether to keep the check-in on your device or share that you saw the question. If you keep it on your device, the app sends neither the view nor your answer. You get the same question and reply either way.
+      </p>
+      <p className="mt-3 text-muted-foreground">
+        If you share the view, the app tells Mixpanel when the question appears, even if you skip it. This record includes the question ID, your user ID, session, app version, language and region.
+      </p>
+      <p className="mt-3 text-muted-foreground">
+        Sharing your answer is a separate choice. The answer sharing switch is off by default for every check-in. If you turn it on and answer, the app sends Mixpanel the question ID and a code for one of four choices, together with the same usage details. Check-in records exclude the name of your concern and any free text. We do not use your answer as proof that the app caused a change.
+      </p>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">4. Main Collection Methods</h2>
       <ul className="mt-3 list-disc pl-6 text-foreground space-y-2">
@@ -85,7 +100,7 @@ export default function PrivacyEN() {
       <h2 className="mt-10 text-xl font-semibold text-foreground">5. Purpose of Use</h2>
       <ul className="mt-3 list-disc pl-6 text-foreground space-y-2">
         <li>Provide and improve the Service</li>
-        <li>Features that use your profile can tailor replies to your answers and goals. Live calls and optional research have separate controls, described below.</li>
+        <li>Features that use your profile can tailor replies to your answers and goals. Sections 6 and 7 describe live calls and optional research in earlier versions.</li>
         <li>Deliver notifications you opt into and measure engagement to improve them</li>
         <li>Manage subscriptions and entitlement status</li>
         <li>Analytics, debugging, and security measures</li>
@@ -103,10 +118,10 @@ export default function PrivacyEN() {
         <li>Mixpanel (product analytics)</li>
         <li>Singular (mobile measurement/attribution)</li>
         <li>Railway / hosting providers (API hosting and operational logs)</li>
-        <li>AI providers. With your consent, the app sends your message, language and recent conversation to our server for text chat. Our server may pass them to an AI provider to generate a reply. Your profile syncs separately. Features that use your profile may also send relevant details to the provider. We exclude the name, age and gender fields from your setup profile when sending chat requests. Anything you type in a message can be sent as part of that message.</li>
+        <li>AI providers for chat in earlier versions. With your consent, the app sends your message, language and recent conversation to our server for text chat. Our server may pass them to an AI provider to generate a reply. Your profile syncs separately. Features that use your profile may also send relevant details to the provider. We exclude the name, age and gender fields from your setup profile when sending chat requests. Anything you type in a message can be sent as part of that message.</li>
       </ul>
 
-      <h3 className="mt-6 text-lg font-semibold text-foreground">Live voice calls, where available</h3>
+      <h3 className="mt-6 text-lg font-semibold text-foreground">Live voice calls in earlier versions, where available</h3>
       <p className="mt-3 text-muted-foreground">
         In addition to consent for AI chat, calls require Sign in with Apple, separate consent to send audio and microphone access on your iPhone.
         During a call, your microphone audio streams to OpenAI to generate replies. The camera stays off.
@@ -143,6 +158,7 @@ export default function PrivacyEN() {
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">9. Retention Period and Deletion</h2>
       <ul className="mt-3 list-disc pl-6 text-foreground space-y-2">
+        <li>To avoid repeating a check-in, the app stores the milestone and display date on your device. If you choose “More”, the app offers support and records that date on your device whether or not you share. Clearing these records from your device does not delete records already sent to Mixpanel. To request deletion, see section 11.</li>
         <li>The app stores a guest identifier and recent chat history on your device. It can save your profile on our server under a coded identifier.</li>
         <li>To manage calls and usage limits, we record the consent status, notice version, update time, call ID and call status for your account. Withdrawing audio consent does not automatically delete these records.</li>
         <li>The app keeps pending research uploads separately for each account or guest on the device. Our server links received records to a coded identifier. Once a withdrawal is recorded, we exclude that identity’s records from research counts.</li>
@@ -190,7 +206,7 @@ export default function PrivacyEN() {
         <a href="/about" className="underline">About Anicca →</a>
       </p>
 
-      <p className="mt-12 text-right text-sm text-muted-foreground">Last Updated: <time dateTime="2026-12-26">December 26, 2026</time></p>
+      <p className="mt-12 text-right text-sm text-muted-foreground">Last Updated: <time dateTime="2026-12-28">December 28, 2026</time></p>
     </main>
   );
 }

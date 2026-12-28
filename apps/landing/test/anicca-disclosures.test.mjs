@@ -26,6 +26,17 @@ for (const lang of ['en', 'ja']) {
     }
   });
 
+  test(`${lang} check-ins distinguish local use, two sharing choices and deletion`, () => {
+    const copy = privacy.split('<main')[1].replace(/\s+/g, ' ');
+    for (const phrase of ja
+      ? ['7日目と30日目', '通常版と一般のTestFlight', '表示記録も回答もMixpanelに送りません',
+         '回答を見送っても', '利用者ID、利用セッション、アプリの版、言語、地域', '回答の共有は別に選べます。毎回オフ', '「重くなった」を選ぶと', 'Mixpanelに送った記録は削除されません']
+      : ['day 7 and day 30', 'regular releases and general TestFlight builds', 'sends neither the view nor your answer to Mixpanel',
+         'even if you skip', 'user ID, session, app version, language and region', 'Sharing your answer is a separate choice. The answer sharing switch is off by default', 'If you choose “More”', 'does not delete records already sent to Mixpanel']) {
+      assert.ok(copy.includes(phrase), phrase);
+    }
+  });
+
   test(`${lang} terms explain guest chat and call requirements and link to the matching policy`, () => {
     assert.ok(terms.includes(`href="/privacy/${lang}"`));
     for (const phrase of ja ? ['サインインなし', 'Apple', 'マイク', '研究', '緊急'] :
