@@ -451,6 +451,9 @@ Pay per call with x402: no account or API key. An unpaid GET returns HTTP 402 wi
 - [How Long Should an AI Monk Ebook Be? 2,000–30,000 Words by Type — and One Meaningful Saying Beats a Thousand](https://aniccaai.com/blog/how-long-should-an-ai-monk-ebook-be)
 - [Why does meditation make me anxious? The second arrow, the numbers, and a smaller dose](https://aniccaai.com/blog/why-does-meditation-make-me-anxious)
 - [瞑想すると不安が強くなるのはなぜか: 第二の矢と数字と、短い座り](https://aniccaai.com/blog/why-does-meditation-make-me-anxious-ja)
+- [執着を手放す練習に、どの仏教アプリがいい？](https://aniccaai.com/blog/buddhist-app-for-letting-go-ja)
+- [Buddhist Quotes for Loneliness: 7 Sourced Verses on Being Alone Without Being Abandoned](https://aniccaai.com/blog/buddhist-quotes-for-loneliness)
+- [Does Alcohol Help You Sleep? The REM Cost Starts at About Two Drinks — the Sleep-Onset Benefit Needs About Four](https://aniccaai.com/blog/does-alcohol-help-you-sleep)
 
 ## Optional
 
