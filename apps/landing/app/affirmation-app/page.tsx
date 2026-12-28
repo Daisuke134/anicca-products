@@ -26,7 +26,7 @@ const APP_STORE_URL = 'https://apps.apple.com/app/id6755129214';
 const SAME_AS = [
   APP_STORE_URL,
   'https://www.saashub.com/anicca-ai',
-  'https://www.youtube.com/@anicca-ai',
+  'https://www.youtube.com/@aniccakk',
   'https://dev.to/aniccaapp',
 ];
 
