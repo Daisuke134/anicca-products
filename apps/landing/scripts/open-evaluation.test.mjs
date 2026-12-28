@@ -7,15 +7,19 @@ const src = name => readFileSync(new URL('../public/open/' + name, import.meta.u
 const html = src('index.html');
 const fallback = JSON.parse(src('company.json'));
 
-async function render(live) {
+async function render(live, clock = {}) {
   const nodes = {};
+  const addEventListener = (event, fn) => { clock[event] = fn; };
   const document = {
-    documentElement: {}, querySelectorAll: () => [],
+    documentElement: {}, querySelectorAll: () => [], addEventListener,
     getElementById(id) { return nodes[id] ??= { scrollIntoView() {}, closest: () => null }; },
   };
   vm.runInNewContext(html.split('<script>').find(s => s.includes('const LIVE=')).split('</script>')[0], {
     document, navigator: {language:'en'}, location: {search:'', hash:'#evaluation'},
-    addEventListener() {}, setInterval() {},
+    addEventListener, setInterval() {},
+    Date: class extends Date { static now() { return clock.now ?? Date.now(); } },
+    setTimeout(fn, delay) { clock.timer = fn; clock.delay = delay; return 1; },
+    clearTimeout() { delete clock.timer; },
     fetch: async url => ({ok:true, json: async () => url === 'company.json' ? fallback : live}),
   });
   await new Promise(resolve => setImmediate(resolve));
@@ -59,9 +63,34 @@ test('unclaimed work and new states do not interrupt the rest of the dashboard',
   assert.match(nodes.jobs.innerHTML, />未確認</);
 });
 
-test('when a live agent is present the agent section is visible', async () => {
-  const live = {...fallback, at:'2099-01-02', who:[['Sample','a']]};
-  const nodes = await render(live);
-  assert.equal(nodes.agents.hidden, false);
-  assert.match(nodes.who.innerHTML, /Sample/);
+const agents = {...fallback, at:'2099-01-02', who:[['Sample','a']]};
+const expiry = '2026-12-27T09:01:00+09:00';
+
+test('old feeds and invalid or expired observations never show current agents', async () => {
+  for (const until of [undefined, null, 'invalid', '2099-01-01T00:00:00', '2099-02-30T00:00:00Z', expiry]) {
+    const live = {...agents, who_valid_until:until};
+    if (until === undefined) delete live.who_valid_until;
+    const nodes = await render(live, {now:Date.parse(expiry)});
+    assert.equal(nodes.agents.hidden, true, String(until));
+    assert.equal(nodes.who.innerHTML, '');
+    assert.ok(nodes.nums.innerHTML);
+  }
+});
+
+test('the agent list expires in both languages on its timer and when the page resumes', async () => {
+  for (const event of ['timer', 'pageshow', 'visibilitychange']) {
+    const clock = {now:Date.parse(expiry) - 1000};
+    const nodes = await render({...agents, who_valid_until:expiry}, clock);
+    assert.equal(nodes.agents.hidden, false);
+    assert.match(nodes.who.innerHTML, /Sample.*Working/);
+    nodes.lang.onclick();
+    assert.match(nodes.who.innerHTML, /動いている/);
+    assert.equal(clock.delay, 1000);
+    clock.now += event === 'timer' ? 1000 : 2000;
+    clock[event]();
+    assert.equal(nodes.agents.hidden, true);
+    assert.equal(nodes.who.innerHTML, '');
+    nodes.lang.onclick();
+    assert.equal(nodes.agents.hidden, true);
+  }
 });
