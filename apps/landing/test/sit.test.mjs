@@ -180,3 +180,12 @@ test('replay and interrupted attempts cannot lend their ranges to a later seek',
   reachEnd(sit.a, ranges([0, 64]));
   assert.equal((await Promise.all(sit.requests)).filter(x => x.path === '/sit/done').length, 3);
 });
+
+test('a diagnostic visit from the bell stays out of site, referral and store totals', async () => {
+  const events = [];
+  const {app, go, requests} = page('?lang=ja&diagnostic=1', (...args) => events.push(args));
+  await go.onclick();
+  assert.equal(requests.length, 0);
+  assert.equal(events.length, 0);
+  assert.equal(app.href, '/go/anicca?ct=sit-1min&diagnostic=1');
+});

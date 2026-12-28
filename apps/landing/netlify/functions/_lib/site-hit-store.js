@@ -31,6 +31,10 @@ const ALLOWED_EVENTS = new Set([
   'game_link_click',
   'app_store_click',
   'line_sticker_click',
+  'bell_tap',
+  'bell_share',
+  'bell_copy',
+  'bell_audio_error',
 ]);
 
 function emptyState() {
