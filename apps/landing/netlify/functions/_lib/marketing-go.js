@@ -23,11 +23,12 @@ function visitorIp(event) {
   return header(event, "x-forwarded-for").split(",")[0].trim();
 }
 
-function classifyClick(event, ct) {
+function classifyClick(event, ct, slug) {
   const ua = header(event, "user-agent");
   const ip = visitorIp(event);
   const q = event.queryStringParameters || {};
-  if (/^test_/i.test(ct) || q.check === "1") return { trafficClass: "test", reason: "test_ct_or_flag", ua, ip };
+  if (/^test_/i.test(ct) || q.check === "1" || (slug === "anicca" && q.diagnostic === "1"))
+    return { trafficClass: "test", reason: "test_ct_or_flag", ua, ip };
   if (INTERNAL_UA.test(ua) || header(event, "x-anicca-check")) return { trafficClass: "internal", reason: "internal_marker", ua, ip };
   if (ip && INTERNAL_IPS.has(ip)) return { trafficClass: "internal", reason: "internal_ip", ua, ip };
   if (event.httpMethod === "HEAD") return { trafficClass: "bot", reason: "head_request", ua, ip };
@@ -110,10 +111,13 @@ function makeMarketingGoHandler({
       // App Store instead of dying on HTTP 400. Attribute them to a default campaign.
       const requestedCt = String(event.queryStringParameters?.ct ?? "").trim();
       const ct = requestedCt || appProduct.slug + "_go_direct";
+      const page = appProduct.customProductPages?.[ct];
+      const ppid = appProduct.slug === "anicca" && event.queryStringParameters?.ct === ct
+        && typeof page === "string" && page === event.queryStringParameters.ppid ? page : null;
       const configuredProviderToken = appProduct.providerToken || providerToken;
       if (!configuredProviderToken || typeof capturePostHog !== "function")
         return { statusCode: 503, headers: { "cache-control": "no-store" }, body: "Attribution unavailable" };
-      const click = classifyClick(event, ct);
+      const click = classifyClick(event, ct, appProduct.slug);
       const human = click.trafficClass === "human";
       console.log(`go-click ct=${ct} class=${click.trafficClass} reason=${click.reason || "-"} ip=${click.ip || "-"} method=${event.httpMethod} ua=${JSON.stringify(click.ua.slice(0, 200))}`);
       try {
@@ -124,6 +128,7 @@ function makeMarketingGoHandler({
             app: appProduct.slug,
             ct,
             pt: configuredProviderToken,
+            ...(ppid && { ppid }),
             source: "web_redirect",
             human,
             traffic_class: click.trafficClass,
@@ -144,9 +149,9 @@ function makeMarketingGoHandler({
       location.searchParams.set("ct", ct);
       location.searchParams.set("pt", configuredProviderToken);
       location.searchParams.set("mt", appProduct.mediaType || "8");
+      if (ppid) location.searchParams.set("ppid", ppid);
       if (recordRedirect && human && appProduct.slug === "anicca" && event.httpMethod === "GET"
-          && (event.path === "/go/anicca" || event.path === "/go/anicca/")
-          && event.queryStringParameters?.diagnostic !== "1") {
+          && (event.path === "/go/anicca" || event.path === "/go/anicca/")) {
         let timer;
         try {
           await Promise.race([
