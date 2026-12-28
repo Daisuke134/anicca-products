@@ -12,43 +12,58 @@ svg{display:block;width:min(100%,20rem);margin:0 auto var(--spacing-4)}#en{fill:
 <section id="s1" hidden><p id="cap" aria-live="polite"></p><button id="stop" class="l" data-t="q"></button></section>
 <section id="s2" hidden><p id="cap2" data-t="z"></p><h2 data-t="g" tabindex="-1" id="end"></h2><p data-t="p"></p><a class="go" id="app" data-t="o"></a><button id="sh" class="q" data-t="h"></button><button id="re" class="l" data-t="r"></button></section>
 <small data-t="i"></small></main><audio id="a" preload="auto"></audio><script>
-const X={"ja":{"t":"1分だけ、長老と座る","s":"アプリはいりません。押すと、長老が話しはじめます。","b":"座る","a":"来たね。1分だけ、いっしょに座ろう。背中をのばして。息を、感じてごらん。","m":"考えが来ても、いい。気づいたら、息にもどる。","z":"はい、よくできました。いまの1分が、今日の一滴だよ。","g":"明日は、長老のほうから来ます","p":"アプリ「アニッチャ」では、長老が毎日ひとつ、短い修行をもってきます。","o":"App Storeで見る","h":"友だちを、さそう","c":"リンクを写しました","r":"もう一度、座る","q":"やめる","i":"長老はAIです。仏教の教えをもとに話します。","st":"1分だけ、いっしょに座ろう。"},"en":{"t":"Sit with the elder for one minute","s":"No app needed. Press the button and the elder starts to talk.","b":"Sit","a":"There you are. Sit with me, for one minute. Let your back rise. Feel the breath, coming in, and going out.","m":"If a thought comes, that is fine. Notice it. Then come back to the breath.","z":"There. Well done. That one minute is your drop for today.","g":"Tomorrow, the elder comes to you","p":"In the Anicca app, the elder brings you one short Buddhist practice a day.","o":"See it on the App Store","h":"Invite a friend","c":"Link copied","r":"Sit again","q":"Stop","i":"The elder is an AI. It speaks from Buddhist teachings.","st":"Sit with me for one minute."}},$=i=>document.getElementById(i),P=new URLSearchParams(location.search),L=['ja','en'].includes(P.get('lang'))?P.get('lang'):(navigator.language||'en').startsWith('ja')?'ja':'en',T=X[L],A=$('a'),ct=P.get('ct')==='sit-friend'?'sit-friend':'sit-1min';
+const X={"ja":{"t":"1分だけ、長老と座る","s":"アプリはいりません。押すと、長老が話しはじめます。","b":"座る","a":"来たね。1分だけ、いっしょに座ろう。背中をのばして。息を、感じてごらん。","m":"考えが来ても、いい。気づいたら、息にもどる。","z":"はい、よくできました。いまの1分が、今日の一滴だよ。","g":"明日は、長老のほうから来ます","p":"アプリ「アニッチャ」では、長老が毎日ひとつ、短い修行をもってきます。","o":"App Storeで見る","h":"友だちを、さそう","c":"リンクを写しました","r":"もう一度、座る","q":"やめる","i":"長老はAIです。仏教の教えをもとに話します。","st":"1分だけ、いっしょに座ろう。"},"en":{"t":"Sit with the elder for one minute","s":"No app needed. Press the button and the elder starts to talk.","b":"Sit","a":"There you are. Sit with me, for one minute. Let your back rise. Feel the breath, coming in, and going out.","m":"If a thought comes, that is fine. Notice it. Then come back to the breath.","z":"There. Well done. That one minute is your drop for today.","g":"Tomorrow, the elder comes to you","p":"In the Anicca app, the elder brings you one short Buddhist practice a day.","o":"See it on the App Store","h":"Invite a friend","c":"Link copied","r":"Sit again","q":"Stop","i":"The elder is an AI. It speaks from Buddhist teachings.","st":"Sit with me for one minute."}},$=i=>document.getElementById(i),P=new URLSearchParams(location.search),L=['ja','en'].includes(P.get('lang'))?P.get('lang'):(navigator.language||'en').startsWith('ja')?'ja':'en',T=X[L],ct=P.get('ct')==='sit-friend'?'sit-friend':'sit-1min';
+let A=$('a');
 document.documentElement.lang=L;document.title=T.t+' | Anicca';document.querySelectorAll('[data-t]').forEach(x=>x.textContent=T[x.dataset.t]);A.src='/sit/'+L+'.mp3';$('app').href='/go/anicca?ct='+ct;
 // Counts only, no ids: the same helper every page of the site uses.
 const hit=p=>{try{navigator.sendBeacon('/.netlify/functions/hit',new Blob([JSON.stringify({t:'pageview',path:'/sit'+p,ct})],{type:'application/json'}))}catch{}};
 const show=n=>{[0,1,2].forEach(i=>$('s'+i).hidden=i!=n);[0,1,2].forEach(i=>$('f'+i).toggleAttribute('hidden',i!=n));$('m').className=n==1?'sit':''},ring=v=>$('en').style.strokeDashoffset=1-v;
 const MID=32,BELL=62;
 let active=false, attempt=0;
-A.ontimeupdate=()=>{
-  if(!active || A.error)return;
+const reset=()=>{attempt++;active=false;A.pause();ring(0);show(0)};
+function reachedBell(){
+  try{
+    const ranges=A.played;
+    return ranges.length>0 && ranges.start(0)<=0.25 && ranges.end(0)>=BELL-0.25;
+  }catch{return false}
+}
+function update(){
+  if(!active || this!==A)return;
+  if(A.error)return reset();
   const t=A.currentTime;
   ring(Math.min(1,t/BELL));
   const caption=t<14?T.a:t>MID&&t<MID+9?T.m:'';
   if($('cap').textContent!==caption)$('cap').textContent=caption;
   if(t>=BELL+1.5){
+    if(!reachedBell())return reset();
     active=false;
     show(2);
     $('end').focus({preventScroll:true});
     hit('/done');
-  }
-};
-const reset=()=>{attempt++;active=false;ring(0);show(0)};
-A.onerror=()=>{if(active)reset()};
+  }else if(A.ended)reset();
+}
 $('go').onclick=$('re').onclick=async()=>{
+  if(attempt || A.error){
+    // A seek to zero would retain the previous attempt's played ranges.
+    A.pause();
+    const next=A.cloneNode(false);
+    A.replaceWith(next);
+    A=next;
+  }
   const current=++attempt;
+  A.ontimeupdate=A.onended=update;
+  A.onerror=()=>{if(current===attempt && active)reset()};
   show(1);
   ring(0);
   $('cap').textContent=T.a;
   try{
-    if(A.error)A.load();
-    A.currentTime=0;
     await A.play();
   }catch{if(current===attempt)reset();return}
   if(current!==attempt)return;
   active=true;
   hit('/start');
 };
-$('stop').onclick=()=>{A.pause();reset()};
+$('stop').onclick=reset;
 $('sh').onclick=async()=>{const url='https://aniccaai.com/sit/?ct=sit-friend';try{if(navigator.share)await navigator.share({text:T.st,url});else{await navigator.clipboard.writeText(T.st+' '+url);$('sh').textContent=T.c}hit('/share')}catch{}};
 show(0);hit('')
 </script></body></html>
