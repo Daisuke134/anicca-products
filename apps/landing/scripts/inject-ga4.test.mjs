@@ -1,6 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { injectGaIntoHtml, GA_MEASUREMENT_ID, GA_SNIPPET } from "./inject-ga4.mjs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { injectGaIntoTree, injectGaIntoHtml, GA_MEASUREMENT_ID, GA_SNIPPET } from "./inject-ga4.mjs";
 
 test("injects the GA4 snippet before </head> when missing", () => {
   const html = "<html><head><title>x</title></head><body>hi</body></html>";
@@ -75,5 +78,34 @@ test("only known README links mark the quote form, without forwarding raw fields
     main.replace("readme_en", "private"), main.replace("readme_en", "readme_en&utm_content=other")]) {
     visit(main.replace("readme_en", "readme_en&other=private"), "click", diagnostic + "#gh_main");
     visit(url, "click");
+  }
+});
+
+test("one localized sit link follows the introduction only on homes and registered elder pages", t => {
+  const root = mkdtempSync(path.join(tmpdir(), "sit-links-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const pages = [
+    ["index.html", "en", "home"], ["en.html", "en", "home"], ["ja.html", "ja", "home"],
+    ["affirmation-app/elder/index.html", "en", "elder"],
+    ["ja/affirmation-app/elder/one-step/index.html", "ja", "elder"],
+    ["affirmation-app/elder/unknown/index.html"], ["blog/ja.html"], ["sit/index.html"],
+  ];
+  const store = '<a class="store" href="https://apps.apple.com/app/id6755129214?ct=home_en">iPhone</a>';
+  for (const [file, , source] of pages) {
+    const target = path.join(root, file);
+    mkdirSync(path.dirname(target), { recursive: true });
+    const intro = source === "home" ? '<p class="lead">' : "<p>";
+    writeFileSync(target, `<head>${GA_SNIPPET}</head><body><h1>Title</h1>\n${intro}Intro</p>\n${store}</body>`);
+  }
+  injectGaIntoTree(root);
+  assert.equal(injectGaIntoTree(root).injected, 0);
+  for (const [file, lang, source] of pages) {
+    const html = readFileSync(path.join(root, file), "utf8");
+    assert.equal(html.split('href="/sit/').length - 1, source ? 1 : 0, file);
+    assert.ok(html.includes(store));
+    if (!source) continue;
+    const link = html.slice(html.indexOf("Intro</p>") + 9, html.indexOf(store));
+    assert.ok(link.includes(`href="/sit/?lang=${lang}&amp;from=${source}"`));
+    assert.ok(link.includes(lang === "ja" ? "1分だけ、長老と座る" : "Sit with the elder for one minute"));
   }
 });
