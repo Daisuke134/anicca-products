@@ -32,7 +32,8 @@ Source of every number on these pages must be `team/PROOF-NUMBERS.md` (anicca-op
 [反すうについてのGasshoの記事](https://gassho.info/blog-page/a-buddhist-view-of-rumination-when-thinking-becomes-clinging-ja/)のように、一つの悩みを一つのページで扱う。自社の日本語の検索調査で、考えが頭から離れない時の候補10件中4件が同サイトだった。これは候補に現れた回数で、クリックや購入の実績は分からない。Aniccaでは、身近な場面、動画に登場するAI長老の台詞、原典との関係、今日できる実践、アプリへのリンク1件の順にする。
 
 - 引用元は[AniccaのAI長老の動画台本](https://github.com/Daisuke134/anicca-ops/blob/2bc417d361918269e94621a9041be2dc1eda59af/team/distribution/elder-videos/clip-engine/lines.json)。日英21話ずつの引用222行を照合する。iOSの説法と同じ主題があっても、挨拶や表現が異なるため、収録文の逐語引用とは案内しない。
-- 日本語版の書き下ろし7話は、引用直後の段落に「アニッチャの書き下ろしです。」と記す。制作メモは掲載しない。日英42記事と目次2件を照合し、この7段落以外の本文・出典・リンクを維持する。
+- 日本語版の書き下ろし7話は、引用直後の段落に「アニッチャの書き下ろしです。」と記す。制作メモは掲載しない。日英の42話と目次2件は、本文・出典・相互リンクと既存の計測パラメータを維持する。
+- 各ページが案内する商品は Anicca iOS に限る。App Store のアプリ番号 `6755129214` へのボタンを必ず1つ残す。別商品への誘導（商品一覧、Whop、Capafy）がないことを欠陥に数えない。共通の収益施策の対象からこの2系統を除き、[リンク検査](../test/elder-links.test.mjs)で再混入を防ぐ。公開後は日英それぞれ目次と全21話で、HTTP 200、正規URLとボタンの行き先を確認する。
 - 英語は `/affirmation-app/elder/`、日本語は `/ja/affirmation-app/elder/` の下に置く。両方の目次から全21話に直接進めるようにする。目次と記事の各URLは言語別に自己参照し、他言語の対応ページとも相互に結ぶ。ヘッダーの「Anicca」で同じ言語のトップへ戻る。日本語は `/ja`、英語は `/`。
 - 公開済みURLの枠249件を保ち、長老の話で増えた固定URL分だけ別に数える。[先行7話の配備](https://github.com/Daisuke134/anicca-products/actions/runs/51997593292)で日英14記事と目次2件の本文、HTTP 200、サイトマップと `llms.txt` への収録を確認した。次の14話を加えた後も先行14記事の本文を維持し、[英語](https://aniccaai.com/affirmation-app/elder/)・[日本語](https://aniccaai.com/ja/affirmation-app/elder/)で42記事と目次2件を同じ基準で照合する。
 - 検索表示・引用、ページへの流入、ストアへの遷移、初回ダウンロードは別の値として追う。記事を読んだ人の苦しみが減ったかは、この数値だけでは分からない。
