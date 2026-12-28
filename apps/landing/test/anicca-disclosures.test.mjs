@@ -30,9 +30,9 @@ for (const lang of ['en', 'ja']) {
     const copy = privacy.split('<main')[1].replace(/\s+/g, ' ');
     for (const phrase of ja
       ? ['7日目と30日目', '通常版と一般のTestFlight', '表示記録も回答もMixpanelに送りません',
-         '回答を見送っても', '利用者ID、利用セッション、アプリの版、言語、地域', '回答の共有は別に選べます。毎回オフ', '「重くなった」を選ぶと', 'Mixpanelに送った記録は削除されません']
+         '本人と検証環境を確認できた場合に限り', '確認できない場合は端末内だけ', '回答を見送っても', '利用者ID、利用セッション、アプリの版、言語、地域', '回答の共有は別に選べます。毎回オフ', '「重くなった」を選ぶと', 'Mixpanelに送った記録は削除されません']
       : ['day 7 and day 30', 'regular releases and general TestFlight builds', 'sends neither the view nor your answer to Mixpanel',
-         'even if you skip', 'user ID, session, app version, language and region', 'Sharing your answer is a separate choice. The answer sharing switch is off by default', 'If you choose “More”', 'does not delete records already sent to Mixpanel']) {
+         'verify your signed-in account and the test environment', 'If verification fails, the check-in stays on your device', 'even if you skip', 'user ID, session, app version, language and region', 'Sharing your answer is a separate choice. The answer sharing switch is off by default', 'If you choose “More”', 'does not delete records already sent to Mixpanel']) {
       assert.ok(copy.includes(phrase), phrase);
     }
   });

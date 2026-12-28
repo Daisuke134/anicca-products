@@ -80,7 +80,7 @@ export default function PrivacyEN() {
         In versions with check-ins, the elder may ask around day 7 and day 30 how heavily things weigh on you compared with your first day. You can skip the question. In regular releases and general TestFlight builds, the app handles the check-in on your device and sends neither the view nor your answer to Mixpanel.
       </p>
       <p className="mt-3 text-muted-foreground">
-        In dedicated test builds, you choose before each question whether to keep the check-in on your device or share that you saw the question. If you keep it on your device, the app sends neither the view nor your answer. You get the same question and reply either way.
+        Only in dedicated test builds, and only when we can verify your signed-in account and the test environment, can you choose before each question to share that you saw it. If verification fails, the check-in stays on your device. If you keep it on your device, the app sends neither the view nor your answer. You get the same question and reply either way.
       </p>
       <p className="mt-3 text-muted-foreground">
         If you share the view, the app tells Mixpanel when the question appears, even if you skip it. This record includes the question ID, your user ID, session, app version, language and region.
