@@ -5,9 +5,9 @@ svg{display:block;width:min(100%,20rem);margin:0 auto var(--spacing-4)}#en{fill:
 #cap{min-height:5.1em;font-size:var(--text-heading-3-size);text-wrap:balance}button,.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:3.25rem;padding:var(--spacing-2) var(--spacing-5);margin:0 0 var(--spacing-3);border:0;border-radius:var(--radius-element);background:var(--color-accent);color:var(--color-on-accent);font:inherit;font-weight:var(--font-weight-semibold);text-decoration:none;cursor:pointer}
 .q{background:none;color:var(--color-text-primary);border:1px solid var(--color-border-control)}.l{background:none;color:var(--color-text-secondary)}:focus-visible{outline:3px solid var(--color-text-accent);outline-offset:2px}small{color:var(--color-text-secondary);font-size:var(--text-supporting-size)}#br{transform-box:fill-box;transform-origin:50% 100%}.sit #br{animation:b 8s ease-in-out infinite}@keyframes b{50%{transform:scale(1.025,1.035)}}@media(prefers-reduced-motion:reduce){.sit #br{animation:none}}
 
-body{place-items:start center}#st{position:relative;padding-top:4.5rem}#bell{display:block;width:auto;min-height:0;margin:0 auto;padding:0;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#bell svg{width:9rem;margin:0}#bell:active svg{transform:scale(.96)}.el{width:12.5rem;padding:0 1.75rem;margin-bottom:0;background:radial-gradient(circle 6.2rem at 50% 53%,var(--color-background-green) 99%,transparent)}
+body{place-items:start center}#st{position:relative;padding-top:calc(var(--spacing-12) + var(--spacing-6))}#bell{display:block;width:auto;min-height:0;margin:0 auto;padding:0;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#bell svg{width:9rem;margin:0}#bell:active svg{transform:scale(.96)}.el{width:12.5rem;padding:0 1.75rem;margin-bottom:0;background:radial-gradient(circle 6.2rem at 50% 53%,var(--color-background-green) 99%,transparent)}
 .up{position:absolute;left:0;right:0;top:3rem;font-size:var(--text-heading-2-size);font-weight:700;color:var(--color-text-primary);pointer-events:none;animation:up 1.2s ease-out forwards;overflow-wrap:anywhere}@keyframes up{30%{opacity:1}to{transform:translateY(-2.5rem);opacity:0}}@media(prefers-reduced-motion:reduce){.up{animation-name:fade}@keyframes fade{60%{opacity:1}to{opacity:0}}}
-#say{min-height:3.4em;font-size:var(--text-heading-3-size)}label{display:block;text-align:left;margin-bottom:var(--spacing-3)}input{display:block;width:100%;min-height:3.25rem;padding:var(--spacing-2) var(--spacing-4);font:inherit;font-size:max(16px,1em);color:inherit;background:none;border:1px solid var(--color-border-control);border-radius:var(--radius-element)}details{text-align:left;margin-bottom:var(--spacing-4)}summary{min-height:44px;cursor:pointer}
+#say{min-height:3.4em;font-size:var(--text-heading-3-size)}label{display:block;text-align:left;margin-bottom:var(--spacing-3)}input{display:block;width:100%;min-height:3.25rem;padding:var(--spacing-2) var(--spacing-4);font:inherit;font-size:var(--text-body-size);color:inherit;background:none;border:1px solid var(--color-border-control);border-radius:var(--radius-element)}details{text-align:left;margin-bottom:var(--spacing-4)}summary{min-height:44px;cursor:pointer}
 </style></head><body><main><div id="st"><svg class="el" viewBox="100 40 200 310" role="img" aria-label="Anicca">
 <!-- astryx-exception: Aniccaの長老と鐘のイラストは公式マスコットの配色を保持する -->
 <ellipse cx=200 cy=334 rx=52.5 ry=7.5 fill="#0003"/><g transform="translate(200 330) rotate(0) scale(0.5 0.5) translate(-210 -515)"><g transform="translate(210 92) scale(1) translate(-210 -92)"><rect x=202 y=60 width=16 height=36 rx=6 fill="#2b2a3a"/><path d="M210 72C190 70 140 55 138 14C170 -2 206 22 210 72C214 22 250 -2 282 14C280 55 230 70 210 72z" fill="#ff7a5c"/></g><g fill="#fff"><g transform="rotate(14 95 300)"><ellipse cx=57 cy=345 rx=36 ry=58 /></g><g transform="rotate(-14 325 300)"><ellipse cx=363 cy=345 rx=36 ry=58 /></g><circle cx=210 cy=235 r=155 /><ellipse cx=210 cy=385 rx=141 ry=104 /><ellipse cx=130 cy=482 rx=46 ry=34 /><ellipse cx=290 cy=482 rx=46 ry=34 /></g><path d="M120 262h54a27 27 0 0 1-54 0z" fill="#2b2a3a"/><path d="M246 262h54a27 27 0 0 1-54 0z" fill="#2b2a3a"/><path d="M188 298q11 14 22 3q11 11 22 -3" fill="none" stroke="#2b2a3a" stroke-width=9 stroke-linecap="round" stroke-linejoin="round"/></g></svg><button id="bell"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M20 16h80c0 32-16 48-40 48S20 48 20 16z" fill="#c98a2b"/><ellipse cx="60" cy="16" rx="40" ry="9" fill="#e4ad55"/><ellipse cx="60" cy="16" rx="31" ry="5" fill="#8a5a17"/><path d="M34 64h52l6 10H28z" fill="#8c3b2e"/></svg></button></div>
@@ -24,29 +24,34 @@ document.documentElement.lang=L;
 document.title=T.t+' | Anicca';
 document.querySelectorAll('[data-t]').forEach(x=>x.textContent=T[x.dataset.t]);
 $('bell').setAttribute('aria-label',T.t);
-$('sit').href='/sit/?lang='+L;
+$('sit').href='/sit/?lang='+L+(diagnostic?'&diagnostic=1':'');
 $('app').href='/go/anicca?ct='+campaign+(diagnostic?'&diagnostic=1':'');
 $('w').value=clean(new URLSearchParams(location.hash.slice(1)).get('w'))||T.w;
-history.replaceState(null,'',location.pathname+location.search);
+try {history.replaceState(null,'',location.pathname+location.search)} catch {}
 
-function hit(suffix){
+function hit(event){
   if(diagnostic) return;
   try {
-    const data=JSON.stringify({t:'pageview',path:'/bell'+suffix,ct:campaign});
+    const data=JSON.stringify({t:event?'event':'pageview',path:'/bell',ct:campaign,event});
     navigator.sendBeacon('/.netlify/functions/hit',new Blob([data],{type:'application/json'}));
   } catch { /* Counting must not interrupt the exercise. */ }
 }
-hit('');
+hit();
 const day=()=>{const d=new Date;return 'bell-'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-let mem=0;
-const get=()=>{try{return +localStorage.getItem(day())||0}catch{return mem}};
+let mem=0, memDay;
+function get(){
+  const today=day();
+  if(memDay!==today){mem=0;memDay=today}
+  try {mem=Math.max(mem,Number(localStorage.getItem(today))||0)} catch {}
+  return mem;
+}
 function show(v){$('n').textContent=v?T.n.replace('{n}',v):''}
 show(get());
 
 let audio, first=true, audioErrorSeen=false;
 function audioError(){
   $('say').textContent=L==='ja'?'音が鳴りません。もう一度たたいてみてください。':'No sound. Tap the bell to try again.';
-  if(!audioErrorSeen) hit('/audio-error');
+  if(!audioErrorSeen) hit('bell_audio_error');
   audioErrorSeen=true;
 }
 function ring(){
@@ -74,26 +79,26 @@ $('bell').onclick=()=>{
   $('st').append(t);
   setTimeout(()=>t.remove(),1200);
   mem=get()+1;
-  try {localStorage.setItem(day(),mem)} catch {}
+  try {localStorage.setItem(memDay,mem)} catch {}
   show(mem);
   if(first){
     first=false;
     $('more').hidden=false;
-    hit('/tap');
+    hit('bell_tap');
   }
   navigator.vibrate?.(12);
 };
 $('sh').onclick=async()=>{
   const w=clean($('w').value)||T.w;
-  const url=location.origin+'/bell/?'+new URLSearchParams({lang:L,from:'friend'})+'#'+new URLSearchParams({w});
+  const url=location.origin+'/bell/?'+new URLSearchParams({lang:L,from:'friend'})+(diagnostic?'&diagnostic=1':'')+'#'+new URLSearchParams({w});
   try {
     if(navigator.share){
       await navigator.share({text:w+'\n'+T.st,url});
-      hit('/share');
+      hit('bell_share');
     }else{
       await navigator.clipboard.writeText(url);
       $('sh').textContent=T.c;
-      hit('/copy');
+      hit('bell_copy');
     }
   } catch(error){
     if(error.name!=='AbortError') $('sh').textContent=L==='ja'?'送れませんでした。もう一度試す':'Could not share. Try again';
