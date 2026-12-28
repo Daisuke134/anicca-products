@@ -58,9 +58,16 @@ jobs:
           MANAGER_MARKETING_REVISION: 48b4b54ce47e6aa54fd36e66fbd167bb7a1de7d1
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error --location "https://raw.githubusercontent.com/Daisuke134/life-manager/$MANAGER_MARKETING_REVISION/apps/landing/marketing/scripts/publish-overlay.mjs" -o /tmp/manager-publish-overlay.mjs
+          curl --fail --silent --show-error --location --retry 5 --retry-delay 5 --retry-all-errors "https://raw.githubusercontent.com/Daisuke134/life-manager/$MANAGER_MARKETING_REVISION/apps/landing/marketing/scripts/publish-overlay.mjs" -o /tmp/manager-publish-overlay.mjs
           echo "9b8f60088692609c56d64343f8fd000997bdb7b943b0451298312bc5070c3bbd  /tmp/manager-publish-overlay.mjs" | sha256sum --check
-          node /tmp/manager-publish-overlay.mjs --stage
+          # Transient raw.githubusercontent failures (Source HTTP 503) killed
+          # whole deploys at this step (#4670); retry the pinned, sha256-
+          # verified staging up to 3 times. Integrity mismatches still fail.
+          for attempt in 1 2 3; do
+            if node /tmp/manager-publish-overlay.mjs --stage; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep $((attempt * 10))
+          done
 
       - name: Stage reviewed canonical Manager articles before build
         working-directory: apps/landing
@@ -70,7 +77,7 @@ jobs:
           MANAGER_BLOG_CONTENT_REVISION: d1df6179eea99cca28b4ab599ba28b1075a7a509
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error --location "https://raw.githubusercontent.com/Daisuke134/life-manager/$MANAGER_BLOG_REVISION/apps/landing/manager-blog/scripts/install.mjs" -o /tmp/manager-blog-install.mjs
+          curl --fail --silent --show-error --location --retry 5 --retry-delay 5 --retry-all-errors "https://raw.githubusercontent.com/Daisuke134/life-manager/$MANAGER_BLOG_REVISION/apps/landing/manager-blog/scripts/install.mjs" -o /tmp/manager-blog-install.mjs
           echo "8c27b26788f1a2cc3ff20c3540bb25558a9f0cfd9dcae87d3d98544d9e916dd3  /tmp/manager-blog-install.mjs" | sha256sum --check
           node /tmp/manager-blog-install.mjs
 
@@ -107,7 +114,7 @@ jobs:
           MANAGER_MARKETING_REVISION: 48b4b54ce47e6aa54fd36e66fbd167bb7a1de7d1
         run: |
           set -euo pipefail
-          curl --fail --silent --show-error --location "https://raw.githubusercontent.com/Daisuke134/life-manager/$MANAGER_MARKETING_REVISION/apps/landing/marketing/scripts/publish-overlay.mjs" -o /tmp/manager-publish-overlay.mjs
+          curl --fail --silent --show-error --location --retry 5 --retry-delay 5 --retry-all-errors "https://raw.githubusercontent.com/Daisuke134/life-manager/$MANAGER_MARKETING_REVISION/apps/landing/marketing/scripts/publish-overlay.mjs" -o /tmp/manager-publish-overlay.mjs
           echo "9b8f60088692609c56d64343f8fd000997bdb7b943b0451298312bc5070c3bbd  /tmp/manager-publish-overlay.mjs" | sha256sum --check
           node /tmp/manager-publish-overlay.mjs
           node scripts/check-home-release.mjs
