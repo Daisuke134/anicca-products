@@ -1,11 +1,11 @@
 # For Daisuke134/anicca-products: .github/workflows/open-data.yml
 # Keeps the public page fresh without a pull request or a deploy.
-# It writes a single file to its own branch, which the page reads.
+# Publish only the validated company and daily stage aggregates.
 name: open-data
 on:
   schedule:
     - cron: "17 * * * *"
-  # GitHub has not started this schedule once. These three do get started, so follow them.
+  # Also publish after these existing workflows complete.
   workflow_run:
     workflows: [heartbeat-check, open-metrics, daily-log-append]
     types: [completed]
@@ -30,6 +30,24 @@ jobs:
         run: |
           python3 team/scripts/company_page.py refresh
           python3 team/scripts/company_page.py public "$RUNNER_TEMP/company.json"
+          cd team/scripts/open
+          python3 - <<'PYTHON'
+          import os
+          from datetime import datetime
+          from pathlib import Path
+          dest = Path(os.environ["RUNNER_TEMP"]) / "team.json"
+          try:
+              from stage_open_feeds import JST, stage_team_ledgers
+              draft = dest.with_suffix(".pending")
+              stage_team_ledgers(Path.cwd().parents[1], draft, datetime.now(JST))
+              if draft.is_file():
+                  draft.replace(dest)
+          except Exception:
+              # Never expose ledger details or publish a partial write.
+              pass
+          if not dest.exists():
+              print("::warning::No verified daily counts. The team view will use the static copy.")
+          PYTHON
       - name: Put it on the open-data branch
         env:
           GH_TOKEN: ${{ github.token }}
@@ -38,5 +56,10 @@ jobs:
           git init -q -b open-data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add company.json && git commit -qm "Update the open page data"
+          git add company.json
+          if [[ -s "$RUNNER_TEMP/team.json" ]]; then
+            cp "$RUNNER_TEMP/team.json" .
+            git add team.json
+          fi
+          git commit -qm "Update the open page data"
           git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" open-data
