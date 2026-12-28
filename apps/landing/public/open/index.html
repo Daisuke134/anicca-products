@@ -56,6 +56,21 @@ const T=s=>ja?s:(D.en[s]??s),S={now:['いま','Now'],wait:['待ち','Waiting'],n
 const t=(a,b)=>ja?a:b,tag=s=>Object.hasOwn(S,s)?`<span class="${s}">${S[s][ja?0:1]}</span>`:`<span>${t("未確認","Unknown")}</span>`,item=(s,n,x)=>`<li>${tag(s)}<div>${e(T(n))}<small>${x}</small></div></li>`,row=([n,w,s])=>item(s,n,w.map((x,i)=>i?t('次 ','then ')+e(T(x)):e(T(x))).join(t('、',', ')));
 
 document.querySelectorAll('[data-ja]').forEach(n=>n.dataset.en=n.innerHTML);
+let agentTimer;
+function drawAgents(){
+  clearTimeout(agentTimer);
+  const until=D?.who_valid_until;
+  const stamp=typeof until==='string' && until.match(/^(\d{4}-\d\d-\d\d)T(?:[01]\d|2[0-3]):\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/);
+  // Date.parse alone rolls dates like February 30 into March.
+  const valid=stamp && new Date(stamp[1]).getUTCDate()===Number(stamp[1].slice(-2));
+  const remaining=valid ? Date.parse(until)-Date.now() : 0;
+  const who=remaining>0 && Array.isArray(D.who) ? D.who : [];
+  $('agents').hidden=!who.length;
+  $('who').innerHTML=who.map(([n,s])=>`<li class="lw${s}"><b>${e(T(n))}</b>${L[s][ja?0:1]}</li>`).join('');
+  if(who.length)agentTimer=setTimeout(drawAgents,Math.min(remaining,2147483647));
+}
+addEventListener('pageshow',drawAgents);
+document.addEventListener('visibilitychange',drawAgents);
 function draw(){
   document.documentElement.lang=ja?'ja':'en';document.title=t('Aniccaの今','Anicca, in the open');
   document.querySelectorAll('[data-ja]').forEach(n=>n.innerHTML=ja?e(n.dataset.ja):n.dataset.en);
@@ -75,8 +90,7 @@ function draw(){
   $('nums').innerHTML=D.numbers.map(n=>{const u=typeof n.goal=='number'?T(n.unit):'',sp=ja?'':' ',f=v=>typeof v=='number'?v.toLocaleString('en')+sp+u:T(v);return`<div><b>${e(T(n.name))}</b>${n.now===null?`<strong class="w">${e(T(n.text))}</strong>`:`<strong>${e(n.now.toLocaleString('en'))}</strong>${e(T(n.unit))}`}<i>${n.now&&n.goal>0?`<u style="width:${Math.min(100,n.now/n.goal*100)}%"></u>`:''}</i><p>${t('目標：','Goal: ')}${e(f(n.goal))}${t('（',' (')}${e(T(n.by))}${t('）',')')}</p><p class="q">${t(`${n.at} に確認`,`Checked ${n.at}`)}</p></div>`}).join('');
   $('left').innerHTML=t(`<b>残りは${all-done}個。</b>一覧で担当を募っている仕事は${c('free')}個です。お金と法律の仕事は、数だけ出しています。`,`<b>${all-done} left.</b> ${c('free')} listed tasks are open. For funding and legal work we show only the count.`);
   $('jobs').innerHTML=shown.map(([g,i])=>{const o=g.l.filter(x=>x[2]!='done'),d=g.l.filter(x=>x[2]=='done');return`<div id="g${i}"><h3>${e(T(g.h))}</h3><ul>${o.map(row).join('')}</ul>${d.length?`<details><summary>${t(`終わった${d.length}個を見る`,`Show ${d.length} done`)}</summary><ul>${d.map(row).join('')}</ul></details>`:''}</div>`}).join('');
-  $('agents').hidden=!D.who.length;
-  $('who').innerHTML=D.who.map(([n,s])=>`<li class="lw${s}"><b>${e(T(n))}</b>${L[s][ja?0:1]}</li>`).join('');
+  drawAgents();
   $('gname').textContent=T(D.goal.name);$('goal').innerHTML=D.goal.l.map(([x,k])=>`<li>${tag(k?'done':'next')}<div>${e(T(x))}</div></li>`).join('');
   $('path').innerHTML=D.road.map(([w,x,h],i)=>`<li class="${i?'':'n'}"><i>${e(T(w))}</i><div><b>${e(T(x))}</b><p>${e(T(h))}</p></div></li>`).join('');
   $('laws').innerHTML=(D.law||[]).map(([n,s,x])=>item(s,n,e(T(x)))).join('');
