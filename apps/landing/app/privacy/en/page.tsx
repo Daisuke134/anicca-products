@@ -71,6 +71,7 @@ export default function PrivacyEN() {
         <li>When you set up or update your personal profile (your “twin”), it may include your answers about sleep, mornings, mood, support, routines and personality, and goals you enter in an interview.</li>
         <li>App usage/analytics events (e.g., onboarding progress, paywall events, notification interactions)</li>
         <li>From version 1.13.0: the practices you do, the choices you tap in response to the elder’s questions during setup and other routine prompts (such as what is on your mind, your meditation experience and where you spend your days) and how many of the five precepts you marked as kept. We do not send which precept you found hard. This is collected for everyone and used to improve the app.</li>
+        <li>From version 1.15.0: if you let the elder choose the bell times and tap “I leave it to you” after reading about the draw, a random draw may let up to one bell a day rest. For each bell we record a random number for the draw, whether it was set to ring, the chance it had, the kind of bell, the message number, the planned time and the reason for that time, and whether you practised within two hours. We compare the bells that rang with those that rested to learn whether the bells help, and to improve the app. No bell rests on a day you say is hard. To stop the draw, choose the times yourself in the app menu.</li>
         <li>Subscription status information (managed via App Store / RevenueCat)</li>
         <li>Support communications (e.g., emails you send to our support address)</li>
       </ul>
@@ -135,7 +136,7 @@ export default function PrivacyEN() {
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">7. Optional research</h2>
       <p className="mt-3 text-muted-foreground">
-        Version 1.13.0 and later have no research program or switch, and send no new research records. This section covers earlier versions.
+        Version 1.13.0 and later have no research program or switch, and send no new research records. The bell draw in section 3 is separate and starts only if you accept it in the app. This section covers earlier versions.
         In those versions, research is off by default. You can use the app without joining. If you opt in, we study when Anicca responds or chooses to stay silent
         and what happens next. We may record when the app displays a reply or delivers a notification, and whether you open the notification, reply or complete a step.
         You can also send an optional rating of how you felt after a reply.
