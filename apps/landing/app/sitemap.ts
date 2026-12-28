@@ -201,8 +201,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: "2026-12-20",
   }));
 
+  // Keep both regional guides together even when dated posts leave the recent list.
+  const en = `${BASE_URL}/blog/best-buddhist-apps-for-letting-go-2026-12-27`;
+  const ja = `${BASE_URL}/blog/buddhist-app-for-letting-go-ja`;
   const all = [
     ...staticEntries,
+    ...[en, ja].map(url => ({ url, alternates: { languages: { en, ja, "x-default": en } } })),
     ...jaAffirmationEntries,
     ...enAffirmationEntries,
     ...aeoEntries,
