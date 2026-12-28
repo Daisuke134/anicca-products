@@ -50,6 +50,7 @@ export default function PrivacyJA() {
       <h2 className="mt-10 text-xl font-semibold text-foreground">2. 適用範囲</h2>
       <p className="mt-3 text-muted-foreground">
         本ポリシーは、本サービスおよびサポート対応に適用されます。また、本ポリシーへリンクする当方のWebページにも適用されます。
+        バージョン1.13.0以降では、AIチャットと音声通話は利用できません。これらの機能と研究参加の説明は旧版に適用されます。
       </p>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">3. 取得する情報</h2>
@@ -57,13 +58,27 @@ export default function PrivacyJA() {
         <li>デバイス識別子（identifierForVendor / device-id 等）</li>
         <li>Sign in with Apple を利用する場合のアカウント情報（Appleのユーザー識別子。メール/氏名は提供された場合のみ）</li>
         <li>アプリ内の設定・嗜好（例：選択した問題、言語設定など）</li>
-        <li>AIチャットで送ったメッセージ、直近の会話、アニッチャの返信</li>
+        <li>旧版のAIチャットで送ったメッセージ、直近の会話、アニッチャの返信</li>
         <li>プロフィール（ツイン）の作成・更新に使う情報。睡眠、朝の過ごし方、気分、頼れる人、生活リズム、性格に関する回答や、面談で入力した目標などが含まれる場合があります。</li>
         <li>アプリの利用状況（例：オンボーディング進捗、ペイウォール表示、通知の反応などのイベント）</li>
-        <li>バージョン1.13.0から：行った修行の種類、長老の問いに押した答え（気がかり、瞑想の経験、日中いる場所など）、五戒のうち守れたと答えた数。どの戒が難しかったかは送信しません。すべての利用者から取得し、アプリの改善に使います。</li>
+        <li>バージョン1.13.0から：行った修行の種類、初日の案内などで長老の問いに押した答え（気がかり、瞑想の経験、日中いる場所など）、五戒のうち守れたと答えた数。どの戒が難しかったかは送信しません。すべての利用者から取得し、アプリの改善に使います。</li>
         <li>サブスクリプション状態（App Store / RevenueCat により管理される情報）</li>
         <li>サポート対応（問い合わせメール等）</li>
       </ul>
+
+      <h3 className="mt-6 text-lg font-semibold text-foreground">長老の部屋での振り返り</h3>
+      <p className="mt-3 text-muted-foreground">
+        振り返り機能がある版では、7日目と30日目を目安に、初日と比べた心の重さを尋ねます。回答は任意です。通常版と一般のTestFlightでは、この振り返りは端末内で完結し、質問の表示記録も回答もMixpanelに送りません。
+      </p>
+      <p className="mt-3 text-muted-foreground">
+        検証専用版で、ログイン中の本人と検証環境を確認できた場合に限り、質問の前に毎回、この端末だけで続けるか、表示記録を共有するかを選べます。確認できない場合は端末内だけで扱います。端末だけで続けると、表示記録も回答も送りません。質問と返事はどちらを選んでも同じです。
+      </p>
+      <p className="mt-3 text-muted-foreground">
+        表示の共有を選ぶと、回答を見送っても、質問が表示された時に、質問番号と表示記録を利用者ID、利用セッション、アプリの版、言語、地域などとともにMixpanelに送ります。
+      </p>
+      <p className="mt-3 text-muted-foreground">
+        表示の共有を選んだ場合も、回答の共有は別に選べます。毎回オフで始まり、オンにして回答した場合に、質問番号と4つの選択肢のうち選んだものを示す記号を同じ利用情報とともにMixpanelに送ります。振り返りの記録に悩みの名前や自由記述は含めません。回答をアプリの効果の証明には使いません。
+      </p>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">4. 主な取得方法</h2>
       <ul className="mt-3 list-disc pl-6 text-foreground space-y-2">
@@ -76,7 +91,7 @@ export default function PrivacyJA() {
       <h2 className="mt-10 text-xl font-semibold text-foreground">5. 利用目的</h2>
       <ul className="mt-3 list-disc pl-6 text-foreground space-y-2">
         <li>本サービスの提供・改善</li>
-        <li>プロフィールを利用する機能では、回答や目標に合わせて返信を作ります。音声通話と研究参加はそれぞれ別に設定できます。</li>
+        <li>プロフィールを利用する機能では、回答や目標に合わせて返信を作ります。旧版の音声通話と研究参加については第6項と第7項をご覧ください。</li>
         <li>ユーザーが許可した通知の配信と、改善のための利用状況分析</li>
         <li>サブスクリプション状態の管理</li>
         <li>不具合解析、セキュリティ対策</li>
@@ -94,10 +109,10 @@ export default function PrivacyJA() {
         <li>Mixpanel（プロダクト分析）</li>
         <li>Singular（モバイル計測/アトリビューション）</li>
         <li>Railway等（APIホスティング、運用ログ）</li>
-        <li>AIモデルの提供元。AIチャットに同意すると、通常のテキストチャットではメッセージ、言語、直近の会話を当方のサーバーに送ります。返信を作るため、当方からAIモデルの提供元にこれらを送る場合があります。プロフィールは別途同期します。プロフィールを利用する機能では、関連する情報も提供元に送る場合があります。初期設定の氏名・年齢・性別の欄はチャットの送信項目から除外します。ご自身でメッセージに書いた情報は、その一部として送信されます。</li>
+        <li>旧版のAIチャットで利用するAIモデルの提供元。AIチャットに同意すると、通常のテキストチャットではメッセージ、言語、直近の会話を当方のサーバーに送ります。返信を作るため、当方からAIモデルの提供元にこれらを送る場合があります。プロフィールは別途同期します。プロフィールを利用する機能では、関連する情報も提供元に送る場合があります。初期設定の氏名・年齢・性別の欄はチャットの送信項目から除外します。ご自身でメッセージに書いた情報は、その一部として送信されます。</li>
       </ul>
 
-      <h3 className="mt-6 text-lg font-semibold text-foreground">音声通話が利用できる場合</h3>
+      <h3 className="mt-6 text-lg font-semibold text-foreground">旧版で音声通話が利用できる場合</h3>
       <p className="mt-3 text-muted-foreground">
         通話にはAIチャットへの同意に加え、Appleでのサインイン、音声送信への同意、iPhoneのマイク使用許可が必要です。
         通話中は、返答を作るためにマイクの音声をOpenAIにリアルタイムで送ります。カメラは使いません。
@@ -132,6 +147,7 @@ export default function PrivacyJA() {
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">9. 保存期間と削除</h2>
       <ul className="mt-3 list-disc pl-6 text-foreground space-y-2">
+        <li>振り返りでは、同じ質問を繰り返さないよう、どの節目の質問をいつ表示したかを端末に記録します。「重くなった」を選ぶと、共有の有無にかかわらず、つらい時の案内を表示し、その日付を端末に記録します。端末内の記録を消しても、すでにMixpanelに送った記録は削除されません。削除を請求する場合は第11項をご覧ください。</li>
         <li>ゲストの識別子や直近のチャット履歴は端末に保存します。プロフィールは、本人を区別するための符号に紐づけてサーバーに保存する場合があります。</li>
         <li>通話と利用上限を管理するため、アカウントごとに同意の状態、同意文の版、更新時刻、通話ID、通話の処理状況を記録します。音声送信への同意を取り消しても、これらの記録は自動的には削除されません。</li>
         <li>研究記録の送信待ちは端末でアカウント・ゲスト別に保存します。サーバーでは受信した記録を本人ごとの符号に紐づけます。撤回を受け付けると、その符号に紐づく記録を研究集計から除外します。</li>
@@ -176,7 +192,7 @@ export default function PrivacyJA() {
         <a href="/about/ja" className="underline">Aniccaについて →</a>
       </p>
 
-      <p className="mt-12 text-right text-sm text-muted-foreground">最終更新日: <time dateTime="2026-12-26">2026年12月26日</time></p>
+      <p className="mt-12 text-right text-sm text-muted-foreground">最終更新日: <time dateTime="2026-12-28">2026年12月28日</time></p>
     </main>
   );
 }
