@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-28 03:22 JST",
- "updated_at_iso": "2026-12-28T03:22:00+09:00",
+ "updated_at": "2026-12-28 11:03 JST",
+ "updated_at_iso": "2026-12-28T11:03:22.511983+09:00",
  "totals": {
   "objects": 3016,
   "links": 4435,
@@ -35,9 +35,9 @@
    "HAS_OBSERVATION": 8
   },
   "observations_by_freshness": {
-   "fresh": 481,
+   "fresh": 298,
    "disconnected": 99,
-   "stale": 804,
+   "stale": 987,
    "unknown": 180
   },
   "integrity_errors": 0,
@@ -498,11 +498,11 @@
    "platforms": 1,
    "channels": 0,
    "observations": 348,
-   "fresh": 131,
-   "stale": 217,
+   "fresh": 0,
+   "stale": 348,
    "disconnected": 0,
    "unknown": 0,
-   "fresh_rate": 0.376
+   "fresh_rate": 0.0
   },
   {
    "name": "social ×2",
@@ -524,11 +524,11 @@
    "platforms": 14,
    "channels": 47,
    "observations": 710,
-   "fresh": 67,
-   "stale": 421,
+   "fresh": 66,
+   "stale": 422,
    "disconnected": 42,
    "unknown": 180,
-   "fresh_rate": 0.094
+   "fresh_rate": 0.093
   }
  ]
 }
