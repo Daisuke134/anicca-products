@@ -447,6 +447,10 @@ Pay per call with x402: no account or API key. An unpaid GET returns HTTP 402 wi
 - [Anicca Comedy: building an AI comedian | Anicca](https://aniccaai.com/comedy)
 - [Anicca Comedy: AIコメディアン | Anicca](https://aniccaai.com/comedy/ja)
 - [What does a one-word 'fine' reply actually mean? How to read it before you answer](https://aniccaai.com/blog/honne-one-word-fine-reply)
+- [How do you reply to a short New Year greeting without overthinking its tone?](https://aniccaai.com/blog/honne-new-year-greeting-reply-without-overthinking)
+- [How Long Should an AI Monk Ebook Be? 2,000–30,000 Words by Type — and One Meaningful Saying Beats a Thousand](https://aniccaai.com/blog/how-long-should-an-ai-monk-ebook-be)
+- [Why does meditation make me anxious? The second arrow, the numbers, and a smaller dose](https://aniccaai.com/blog/why-does-meditation-make-me-anxious)
+- [瞑想すると不安が強くなるのはなぜか: 第二の矢と数字と、短い座り](https://aniccaai.com/blog/why-does-meditation-make-me-anxious-ja)
 
 ## Optional
 
