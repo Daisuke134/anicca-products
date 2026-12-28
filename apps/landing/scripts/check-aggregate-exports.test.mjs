@@ -10,6 +10,7 @@ test('only validated time and score leave the scorecard', () => {
   const score = {generated_at:'2026-12-21T02:00:00Z', overall:0};
   checkScore(score);
   checkScore({...score,generated_at:new Date(score.generated_at).toISOString()});
+  checkScore({...score,generated_at:'2026-12-28T13:51:31.390026+09:00'}); // Python isoformat microseconds
   for (const extra of [{metrics:{}},{agent_efficiency:{}},{overall:null},{generated_at:'PRIVATE'}])
     assert.throws(() => checkScore({...score, ...extra}));
 });

@@ -10,7 +10,7 @@ const states = new Set(['live','browser_only','not_applicable','disconnected']);
 const keys = (data, list) => assert.deepEqual(Object.keys(data).sort(), list.split(' ').sort());
 const count = n => assert(Number.isSafeInteger(n) && n >= 0);
 function date(value) {
-  assert(typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?(Z|[+-]\d\d:\d\d)$/.test(value));
+  assert(typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(Z|[+-]\d\d:\d\d)$/.test(value));
   assert(Number.isFinite(Date.parse(value)));
 }
 
