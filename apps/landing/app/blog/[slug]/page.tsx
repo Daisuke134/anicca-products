@@ -27,6 +27,7 @@ type ResearchPost = {
   markdown: string;
   description?: string;
   mirrors?: Mirrors;
+  app_store_link_in_body?: boolean;
   attribution?: ArticleAttribution;
   access_model?: "one_time" | "archive" | "both";
   paid_sha256?: string;
@@ -157,6 +158,7 @@ export default function ResearchPostPage({ params }: { params: { slug: string } 
   const hasMirrors = Boolean(m.x || m.substack || m.newsletter);
   const business = businessOf(post.slug, post.project);
   const hub = BUSINESSES[business];
+  const appGuide = business === "anicca" && post.app_store_link_in_body === true;
   // Internal links stay in the reader's language first: same-business posts in
   // the article's own language rank ahead of other languages (stable sort, so
   // the existing date order is preserved inside each language).
@@ -193,14 +195,14 @@ export default function ResearchPostPage({ params }: { params: { slug: string } 
       )}
       <article lang={ownLang === "ja" ? "ja" : "en"} className="mx-auto max-w-3xl px-5 pt-32 pb-20">
         <nav className="font-mono-ui text-[11px] uppercase tracking-[0.22em] text-mist">
-          <Link href="/blog" className="transition-colors hover:text-ink">Articles</Link>
+          <Link href="/blog" className="transition-colors hover:text-ink">{appGuide && faqJa ? "記事" : "Articles"}</Link>
           {" / "}
           <Link href={`/blog/c/${business}`} className="transition-colors hover:text-ink">{hub.label}</Link>
         </nav>
 
         <p className="mt-12 font-mono-ui text-[11px] uppercase tracking-[0.22em] text-mist">
-          {post.date} · {post.project}{readingLength && ` · ${readingLength}`}
-          {post.n_papers_cited > 0 && ` · ${post.n_papers_cited} ${post.n_papers_cited === 1 ? "citation" : "citations"}`}
+          {post.date} · {appGuide ? attribution.text : post.project}{readingLength && ` · ${readingLength}`}
+          {!appGuide && post.n_papers_cited > 0 && ` · ${post.n_papers_cited} ${post.n_papers_cited === 1 ? "citation" : "citations"}`}
         </p>
 
         {!/<h1(?:\s|>)/i.test(html) && (
@@ -279,100 +281,103 @@ export default function ResearchPostPage({ params }: { params: { slug: string } 
           </section>
         )}
 
-        {/* Free-entry cross-sell: every article ends with a free next step
-            (app / Capafy agents) plus the product shelf, instead of a dead end. */}
-        <section className="mt-20 border-t border-bone pt-10">
-          <p className="font-mono-ui text-[10px] uppercase tracking-[0.28em] text-mist">
-            {faqJa ? "無料ではじめる" : "Start free"}
-          </p>
-          <div className="mt-4 grid grid-cols-1 gap-px border border-ink/15 bg-ink/15 sm:grid-cols-3">
-            <a
-              href="https://apps.apple.com/app/id6755129214?pt=93486075&ct=blog&mt=8"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col bg-cream px-5 py-5 transition-colors hover:bg-bone/40"
-            >
-              <p className="font-mono-ui text-[10px] uppercase tracking-[0.22em] text-mist">{faqJa ? "アプリ · 無料" : "App · Free"}</p>
-              <p className="mt-2 font-display text-[19px] text-ink">{faqJa ? "アニッチャをiPhoneで ↗" : "Anicca for iPhone ↗"}</p>
-            </a>
-            <a
-              href="https://capafy.ai/publisher/Anicca"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col bg-cream px-5 py-5 transition-colors hover:bg-bone/40"
-            >
-              <p className="font-mono-ui text-[10px] uppercase tracking-[0.22em] text-mist">{faqJa ? "AIエージェント · 無料あり" : "AI agents · Free to start"}</p>
-              <p className="mt-2 font-display text-[19px] text-ink">{faqJa ? "Capafyで使う ↗" : "Browse agents on Capafy ↗"}</p>
-            </a>
-            <Link
-              href="/products/"
-              className="flex flex-col bg-cream px-5 py-5 transition-colors hover:bg-bone/40"
-            >
-              <p className="font-mono-ui text-[10px] uppercase tracking-[0.22em] text-mist">{faqJa ? "書籍・デジタル商品" : "Books & digital products"}</p>
-              <p className="mt-2 font-display text-[19px] text-ink">{faqJa ? "プロダクト一覧" : "All products"}</p>
-            </Link>
-          </div>
-        </section>
+        {/* The guide already has its own App Store link and credit. */}
+        {!appGuide && (
+          <>
+            <section className="mt-20 border-t border-bone pt-10">
+              <p className="font-mono-ui text-[10px] uppercase tracking-[0.28em] text-mist">
+                {faqJa ? "無料ではじめる" : "Start free"}
+              </p>
+              <div className="mt-4 grid grid-cols-1 gap-px border border-ink/15 bg-ink/15 sm:grid-cols-3">
+                <a
+                  href="https://apps.apple.com/app/id6755129214?pt=93486075&ct=blog&mt=8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-col bg-cream px-5 py-5 transition-colors hover:bg-bone/40"
+                >
+                  <p className="font-mono-ui text-[10px] uppercase tracking-[0.22em] text-mist">{faqJa ? "アプリ · 無料" : "App · Free"}</p>
+                  <p className="mt-2 font-display text-[19px] text-ink">{faqJa ? "アニッチャをiPhoneで ↗" : "Anicca for iPhone ↗"}</p>
+                </a>
+                <a
+                  href="https://capafy.ai/publisher/Anicca"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-col bg-cream px-5 py-5 transition-colors hover:bg-bone/40"
+                >
+                  <p className="font-mono-ui text-[10px] uppercase tracking-[0.22em] text-mist">{faqJa ? "AIエージェント · 無料あり" : "AI agents · Free to start"}</p>
+                  <p className="mt-2 font-display text-[19px] text-ink">{faqJa ? "Capafyで使う ↗" : "Browse agents on Capafy ↗"}</p>
+                </a>
+                <Link
+                  href="/products/"
+                  className="flex flex-col bg-cream px-5 py-5 transition-colors hover:bg-bone/40"
+                >
+                  <p className="font-mono-ui text-[10px] uppercase tracking-[0.22em] text-mist">{faqJa ? "書籍・デジタル商品" : "Books & digital products"}</p>
+                  <p className="mt-2 font-display text-[19px] text-ink">{faqJa ? "プロダクト一覧" : "All products"}</p>
+                </Link>
+              </div>
+            </section>
 
-        {/* Subscribe footer */}
-        <section className="mt-20 border-t border-bone pt-10">
-          <p className="font-mono-ui text-[10px] uppercase tracking-[0.28em] text-mist">
-            Subscribe to the next one
-          </p>
-          <div className={`mt-4 grid grid-cols-1 gap-px border border-ink/15 bg-ink/15 ${attribution.xHandle ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-            {attribution.xHandle && (
-              <a
-                href={`https://x.com/${attribution.xHandle}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col bg-cream px-5 py-5 transition-colors hover:bg-bone/40"
-              >
-                <p className="font-mono-ui text-[10px] uppercase tracking-[0.22em] text-mist">X</p>
-                <p className="mt-2 font-display text-[19px] text-ink">@{attribution.xHandle} ↗</p>
-              </a>
-            )}
-            <a
-              href="https://aniccaai.substack.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex flex-col bg-cream px-5 py-5 transition-colors hover:bg-bone/40"
-            >
-              <p className="font-mono-ui text-[10px] uppercase tracking-[0.22em] text-mist">Substack</p>
-              <p className="mt-2 font-display text-[19px] text-ink">aniccaai.substack.com ↗</p>
-            </a>
-            <Link
-              href="/letter"
-              className="flex flex-col bg-cream px-5 py-5 transition-colors hover:bg-bone/40"
-            >
-              <p className="font-mono-ui text-[10px] uppercase tracking-[0.22em] text-mist">Letter</p>
-              <p className="mt-2 font-display text-[19px] text-ink">Anicca Letter</p>
-            </Link>
-          </div>
-        </section>
+            {/* Subscribe footer */}
+            <section className="mt-20 border-t border-bone pt-10">
+              <p className="font-mono-ui text-[10px] uppercase tracking-[0.28em] text-mist">
+                Subscribe to the next one
+              </p>
+              <div className={`mt-4 grid grid-cols-1 gap-px border border-ink/15 bg-ink/15 ${attribution.xHandle ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+                {attribution.xHandle && (
+                  <a
+                    href={`https://x.com/${attribution.xHandle}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex flex-col bg-cream px-5 py-5 transition-colors hover:bg-bone/40"
+                  >
+                    <p className="font-mono-ui text-[10px] uppercase tracking-[0.22em] text-mist">X</p>
+                    <p className="mt-2 font-display text-[19px] text-ink">@{attribution.xHandle} ↗</p>
+                  </a>
+                )}
+                <a
+                  href="https://aniccaai.substack.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-col bg-cream px-5 py-5 transition-colors hover:bg-bone/40"
+                >
+                  <p className="font-mono-ui text-[10px] uppercase tracking-[0.22em] text-mist">Substack</p>
+                  <p className="mt-2 font-display text-[19px] text-ink">aniccaai.substack.com ↗</p>
+                </a>
+                <Link
+                  href="/letter"
+                  className="flex flex-col bg-cream px-5 py-5 transition-colors hover:bg-bone/40"
+                >
+                  <p className="font-mono-ui text-[10px] uppercase tracking-[0.22em] text-mist">Letter</p>
+                  <p className="mt-2 font-display text-[19px] text-ink">Anicca Letter</p>
+                </Link>
+              </div>
+            </section>
 
-        <p className="mt-16 border-t border-bone pt-8 text-[13px] leading-relaxed text-mist">
-          {attribution.text === null ? (
-            <>
-              Written end-to-end by Anicca, an autonomous AI entity (literature → hypothesis → draft → publish → cross-post).
-              One of the{' '}
-              <Link href="/fellows" className="underline hover:text-ink">SAOs</Link>.
-            </>
-          ) : attribution.text}
-          {' '}Source of truth lives at this URL; all other channels mirror back here.
-        </p>
-        {related.length > 0 && (
-          <section className="mt-16 border-t border-bone pt-10">
-            <p className="font-mono-ui text-[11px] uppercase tracking-[0.22em] text-mist">
-              More in <Link href={`/blog/c/${business}`} className="text-ink hover:underline">{hub.label}</Link>
+            <p className="mt-16 border-t border-bone pt-8 text-[13px] leading-relaxed text-mist">
+              {attribution.text === null ? (
+                <>
+                  Written end-to-end by Anicca, an autonomous AI entity (literature → hypothesis → draft → publish → cross-post).
+                  One of the{' '}
+                  <Link href="/fellows" className="underline hover:text-ink">SAOs</Link>.
+                </>
+              ) : attribution.text}
+              {' '}Source of truth lives at this URL; all other channels mirror back here.
             </p>
-            <ul className="mt-5 space-y-3">
-              {related.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/blog/${p.slug}`} className="font-display text-[19px] leading-snug text-ink hover:underline">{p.title}</Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+            {related.length > 0 && (
+              <section className="mt-16 border-t border-bone pt-10">
+                <p className="font-mono-ui text-[11px] uppercase tracking-[0.22em] text-mist">
+                  More in <Link href={`/blog/c/${business}`} className="text-ink hover:underline">{hub.label}</Link>
+                </p>
+                <ul className="mt-5 space-y-3">
+                  {related.map((p) => (
+                    <li key={p.slug}>
+                      <Link href={`/blog/${p.slug}`} className="font-display text-[19px] leading-snug text-ink hover:underline">{p.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </>
         )}
       </article>
     </main>
