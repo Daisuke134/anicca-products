@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-12-28 11:03 JST",
- "updated_at_iso": "2026-12-28T11:03:22.511983+09:00",
+ "updated_at": "2026-12-28 13:12 JST",
+ "updated_at_iso": "2026-12-28T13:12:55.367+09:00",
  "totals": {
-  "objects": 3016,
-  "links": 4435,
+  "objects": 3026,
+  "links": 4450,
   "objects_by_type": {
    "Agent": 14,
    "Being": 4,
@@ -14,9 +14,9 @@
    "Modality": 2,
    "Platform": 68,
    "Product": 13,
-   "Response": 544,
+   "Response": 549,
    "RevenueStream": 23,
-   "Stimulus": 615,
+   "Stimulus": 620,
    "Tool": 10
   },
   "links_by_type": {
@@ -28,16 +28,16 @@
    "MONETIZES_VIA": 27,
    "USES_MODALITY": 294,
    "TARGETS": 292,
-   "DELIVERS_VIA": 589,
+   "DELIVERS_VIA": 594,
    "AUTHORED_BY": 163,
-   "ELICITED": 544,
-   "OBSERVED_ON": 542,
+   "ELICITED": 549,
+   "OBSERVED_ON": 547,
    "HAS_OBSERVATION": 8
   },
   "observations_by_freshness": {
-   "fresh": 298,
+   "fresh": 288,
    "disconnected": 99,
-   "stale": 987,
+   "stale": 997,
    "unknown": 180
   },
   "integrity_errors": 0,
@@ -112,9 +112,9 @@
   {
    "id": "hub:Response",
    "type": "Response",
-   "name": "Response ×544",
+   "name": "Response ×549",
    "status": "hub",
-   "count": 544
+   "count": 549
   },
   {
    "id": "hub:RevenueStream",
@@ -126,9 +126,9 @@
   {
    "id": "hub:Stimulus",
    "type": "Stimulus",
-   "name": "Stimulus ×615",
+   "name": "Stimulus ×620",
    "status": "hub",
-   "count": 615
+   "count": 620
   },
   {
    "id": "hub:Tool",
@@ -239,7 +239,7 @@
    "from": "hub:Response",
    "to": "hub:Channel",
    "type": "OBSERVED_ON",
-   "count": 542
+   "count": 547
   },
   {
    "from": "hub:Response",
@@ -287,7 +287,7 @@
    "from": "hub:Stimulus",
    "to": "hub:Channel",
    "type": "DELIVERS_VIA",
-   "count": 589
+   "count": 594
   },
   {
    "from": "hub:Stimulus",
@@ -299,7 +299,7 @@
    "from": "hub:Stimulus",
    "to": "hub:Response",
    "type": "ELICITED",
-   "count": 544
+   "count": 549
   },
   {
    "from": "hub:Tool",
