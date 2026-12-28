@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="Diagram of the good-day dread cycle and its exit through noticing feeling">
+<rect width="960" height="520" fill="#FFF9F0"/>
+<text x="480" y="48" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#222">The good-day dread cycle — and its exit</text>
+<rect x="70" y="110" width="240" height="92" rx="14" fill="#FFFFFF" stroke="#B4552D" stroke-width="2"/>
+<text x="190" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#222">Good news</text>
+<text x="190" y="178" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#666">pleasant feeling</text>
+<rect x="360" y="110" width="240" height="92" rx="14" fill="#FFFFFF" stroke="#B4552D" stroke-width="2"/>
+<text x="480" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#222">Clinging</text>
+<text x="480" y="178" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#666">don't lose this</text>
+<rect x="650" y="110" width="240" height="92" rx="14" fill="#FFFFFF" stroke="#B4552D" stroke-width="2"/>
+<text x="770" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#222">Scanning</text>
+<text x="770" y="178" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#666">watch for loss</text>
+<rect x="650" y="290" width="240" height="92" rx="14" fill="#FFFFFF" stroke="#B4552D" stroke-width="2"/>
+<text x="770" y="330" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#222">Dread</text>
+<text x="770" y="358" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#666">second arrow</text>
+<rect x="360" y="290" width="240" height="92" rx="14" fill="#FFFFFF" stroke="#B4552D" stroke-width="2"/>
+<text x="480" y="330" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#222">Dampening</text>
+<text x="480" y="358" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#666">spoil it first</text>
+<rect x="70" y="290" width="240" height="92" rx="14" fill="#FFFFFF" stroke="#B4552D" stroke-width="2"/>
+<text x="190" y="330" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#222">Brief relief</text>
+<text x="190" y="358" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#666">then repeat</text>
+<line x1="310" y1="156" x2="360" y2="156" stroke="#555" stroke-width="2.5" marker-end="url(#arr)"/>
+<line x1="600" y1="156" x2="650" y2="156" stroke="#555" stroke-width="2.5" marker-end="url(#arr)"/>
+<line x1="770" y1="202" x2="770" y2="290" stroke="#555" stroke-width="2.5" marker-end="url(#arr)"/>
+<line x1="650" y1="336" x2="600" y2="336" stroke="#555" stroke-width="2.5" marker-end="url(#arr)"/>
+<line x1="360" y1="336" x2="310" y2="336" stroke="#555" stroke-width="2.5" marker-end="url(#arr)"/>
+<line x1="190" y1="290" x2="190" y2="202" stroke="#555" stroke-width="2.5" marker-end="url(#arr)"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#555"/></marker></defs>
+<rect x="230" y="435" width="500" height="56" rx="14" fill="#2F5D50"/>
+<text x="480" y="470" text-anchor="middle" font-family="Georgia,serif" font-size="19" fill="#FFFFFF">Exit: notice feeling as feeling (vedana, MN 10)</text></svg>

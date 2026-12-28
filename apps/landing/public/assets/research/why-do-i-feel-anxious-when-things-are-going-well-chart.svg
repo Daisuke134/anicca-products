@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" aria-label="Bar chart: correlations with fear of happiness, depression r .70, self-hatred r .62, feelings of safety r minus .46, Gilbert et al 2012, n 185">
+<rect width="880" height="500" fill="#FFF9F0"/>
+<text x="40" y="52" font-family="Georgia,serif" font-size="25" fill="#222">Fear of happiness travels with depression</text>
+<text x="40" y="82" font-family="Georgia,serif" font-size="16" fill="#555">Correlation with Fear of Happiness Scale (r, Gilbert et al. 2012, n = 185 students)</text>
+<line x1="90" y1="300" x2="820" y2="300" stroke="#999" stroke-width="1.5"/>
+<rect x="170" y="90" width="130" height="210" fill="#B4552D"/>
+<rect x="375" y="114" width="130" height="186" fill="#C97A3D"/>
+<rect x="580" y="300" width="130" height="138" fill="#5B7A8C"/>
+<text x="235" y="75" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#222">r = .70</text>
+<text x="440" y="99" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#222">r = .62</text>
+<text x="645" y="285" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#222">r = -.46</text>
+<text x="235" y="330" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#333">Depression</text>
+<text x="440" y="330" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#333">Self-hatred</text>
+<text x="645" y="460" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#333">Feelings of safety</text>
+<text x="40" y="445" font-family="Georgia,serif" font-size="14" fill="#666">Correlation, not causation. Scale mean 11.63 / 36.</text></svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="An open enso circle around a calm sun, with one small cloud">
+<rect width="1200" height="630" fill="#FFF9F0"/>
+<circle cx="600" cy="300" r="120" fill="#E8A33D"/>
+<path d="M 830 170 A 260 260 0 1 0 860 430" fill="none" stroke="#2B2B2B" stroke-width="26" stroke-linecap="round"/>
+<ellipse cx="880" cy="150" rx="90" ry="34" fill="#B9C4CC"/><ellipse cx="830" cy="135" rx="55" ry="28" fill="#CBD6DD"/>
+<text x="600" y="585" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#333">A good day, and the mind watching one small cloud</text></svg>
