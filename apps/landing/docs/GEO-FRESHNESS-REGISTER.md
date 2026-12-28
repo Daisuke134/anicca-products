@@ -28,9 +28,11 @@ Source of every number on these pages must be `team/PROOF-NUMBERS.md` (anicca-op
 | 15 | /ai-monk-database | database hub | 2026-11-29 | 2027-02-27 | Question-first intro (commit 5c8af56) | article publish lane |
 | 16 | /blog/buddhist-app-for-letting-go-ja | 日本語の比較記事 | 2026-12-28 | 2027-03-28 | 日本語の短い実践と、先生の誘導を選んで聴く違い。言語、費用、出典を再確認 | Anicca iOS |
 
-## 仏教アプリの日本語比較
+## 執着を手放すための仏教アプリ比較
 
-[既存の44ページの方針](#長老の話の日英ページ)を踏まえ、公開する日本語版は本文で比較を完結させる。英語版は[既存の記事](https://aniccaai.com/blog/best-buddhist-apps-for-letting-go-2026-12-27)を維持する。今回の対象は新しい日本語記事だけ。ほかの記事や公開ダッシュボードは変えない。
+[英語の6アプリ比較](https://aniccaai.com/blog/best-buddhist-apps-for-letting-go-2026-12-27)と[日本語のPlum Village・アニッチャ比較](https://aniccaai.com/blog/buddhist-app-for-letting-go-ja)は、同じ悩みを各言語の読者向けに扱う。両記事の本文・URLは維持する。長老の話の日英の目次から同じ言語の比較記事へ通常のリンクを1本ずつ置き、既存のストアボタンは各1つに保つ。
+
+[Googleの多言語サイトマップの仕様](https://developers.google.com/search/docs/specialty/international/localized-versions)に沿い、両URLを既存の固定枠に各1回掲載する。双方のXMLに自分自身を含む同じ `hreflang` 3件を絶対URLで指定する。英語は `en` と `x-default`、日本語は `ja`。日付入りのブログ記事は引き続き新着枠の対象外とする。日付入りで固定掲載するのは上記の英語比較記事1件に限る。上限は249件と長老の44件を維持し、新着枠は従来の順で入れ替える。
 
 [Plum Villageの公式ページ](https://plumvillage.app/)は、先生の紹介に続いて瞑想を試せる。[日本の掲載](https://apps.apple.com/jp/app/id1273719339)は確認時点で評価51件、平均4.92。評価は比較記事からの獲得実績を示さない。記事別の成果例は未確認なので、選び方、無料の実践、次の一歩の順だけを参考にする。[Aniccaの日本での掲載](https://apps.apple.com/jp/app/id6755129214)と照合し、提供元、言語、無料と有料の範囲を区別する。教えの例は[相応部36.6](https://www.dhammatalks.org/suttas/SN/SN36_6.html)の要約と編集部の提案を分ける。
 

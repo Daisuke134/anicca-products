@@ -36,3 +36,13 @@ test('both elder collections lead to the Anicca iOS app without cross-selling', 
     }
   }
 });
+
+test('each elder index links once to its own letting-go comparison', () => {
+  const en = '/blog/best-buddhist-apps-for-letting-go-2026-12-27';
+  const ja = '/blog/buddhist-app-for-letting-go-ja';
+  for (const [prefix, expected] of [['', en], ['ja/', ja]]) {
+    const html = read('public/' + prefix + 'affirmation-app/elder/index.html');
+    const links = [...html.matchAll(/<a\b[^>]*href=["']([^"']+)["']/gi)].map(m => m[1]);
+    assert.deepEqual(links.filter(link => link === en || link === ja), [expected]);
+  }
+});

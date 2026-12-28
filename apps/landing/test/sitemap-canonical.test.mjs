@@ -76,3 +76,15 @@ test('The elder sitemap and language links match the published batch', async () 
   assert.deepEqual(actual.sort(), expected.sort());
   assert.ok(urls.length <= 249 + expected.length);
 });
+
+test('letting-go guides each list both languages and the English fallback once', async () => {
+  const { default: sitemap } = await import(compiled(new URL('../app/sitemap.ts', import.meta.url)));
+  const en = 'https://aniccaai.com/blog/best-buddhist-apps-for-letting-go-2026-12-27';
+  const ja = 'https://aniccaai.com/blog/buddhist-app-for-letting-go-ja';
+  const entries = sitemap();
+  for (const url of [en, ja]) {
+    const matches = entries.filter(entry => entry.url === url);
+    assert.equal(matches.length, 1, url);
+    assert.deepEqual(matches[0].alternates?.languages, { en, ja, 'x-default': en });
+  }
+});
