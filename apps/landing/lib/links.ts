@@ -3,7 +3,7 @@ export const links = {
     appStore: 'https://apps.apple.com/us/app/daily-affirmations-anicca/id6755129214?pt=93486075&mt=8&ct=site_cta_en',
     tiktok: 'https://www.tiktok.com/@anicca.ai',
     instagram: 'https://www.instagram.com/anicca.ai',
-    youtube: 'https://www.youtube.com/@anicca-ai',
+    youtube: 'https://www.youtube.com/@aniccakk',
     x: 'https://x.com/aniccaen',
   },
   ja: {
