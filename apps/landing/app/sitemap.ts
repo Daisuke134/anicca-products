@@ -64,6 +64,7 @@ const ELDER_PATHS = [
 ];
 const STATIC_PATHS = [
   ...ELDER_PATHS,
+  "/bell/",
   "/products/",
   "/buddhist-meditation-app/",
   "/blog",
