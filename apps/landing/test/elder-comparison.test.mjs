@@ -34,6 +34,7 @@ test("日本語の実践案内は商品棚を重ねず、既存の比較記事�
   const { default: Page } = await import(compiled(new URL("../app/blog/[slug]/page.tsx", import.meta.url)));
   const render = (slug) => renderToStaticMarkup(React.createElement(Page, { params: { slug } }));
   const guide = render("buddhist-app-for-letting-go-ja");
+  assert.doesNotMatch(guide, /id="faq"/);
   assert.match(guide, /<article lang="ja"/);
   assert.equal((guide.match(/href="[^"]*id6755129214/g) || []).length, 1);
   assert.doesNotMatch(guide, /capafy\.ai|whop\.com|href="\/products\/?"|Subscribe to the next one/);
