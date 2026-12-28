@@ -489,6 +489,7 @@ test("classifies human, bot, internal and test clicks and records the real visit
     [goEvent(iphone, { method: "HEAD" }), "bot"],
     [goEvent("curl/8.5.0"), "bot"],
     [goEvent(iphone + " AniccaCheck"), "internal"],
+    [goEvent("anicca-share-jar-readout/1", { ct: "app_jar" }), "internal"],
     [goEvent(iphone, { ct: "test_tracking_check" }), "test"],
   ]) {
     const response = await handler(ev);
@@ -502,8 +503,8 @@ test("classifies human, bot, internal and test clicks and records the real visit
   }
 });
 
-test("AEO per-page ct values (uses_, alt_, models_) pass through to the App Store redirect", async () => {
-  for (const ct of ["uses_stop-doomscrolling", "uses_morning-anxiety", "alt_finch", "alt_one-sec", "models_manager-behavior-model"]) {
+test("iOS sharing and AEO campaign codes pass through to the App Store redirect", async () => {
+  for (const ct of ["app_friend", "app_jar", "app_seven", "uses_stop-doomscrolling", "uses_morning-anxiety", "alt_finch", "alt_one-sec", "models_manager-behavior-model"]) {
     const captures = [];
     const handler = makeMarketingGoHandler({
       products,

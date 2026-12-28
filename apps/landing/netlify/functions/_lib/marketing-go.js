@@ -29,7 +29,9 @@ function classifyClick(event, ct, slug) {
   const q = event.queryStringParameters || {};
   if (/^test_/i.test(ct) || q.check === "1" || (slug === "anicca" && q.diagnostic === "1"))
     return { trafficClass: "test", reason: "test_ct_or_flag", ua, ip };
-  if (INTERNAL_UA.test(ua) || header(event, "x-anicca-check")) return { trafficClass: "internal", reason: "internal_marker", ua, ip };
+  const legacyShareCheck = slug === "anicca" && ua === "anicca-share-jar-readout/1";
+  if (legacyShareCheck || INTERNAL_UA.test(ua) || header(event, "x-anicca-check"))
+    return { trafficClass: "internal", reason: "internal_marker", ua, ip };
   if (ip && INTERNAL_IPS.has(ip)) return { trafficClass: "internal", reason: "internal_ip", ua, ip };
   if (event.httpMethod === "HEAD") return { trafficClass: "bot", reason: "head_request", ua, ip };
   if (!ua.trim()) return { trafficClass: "bot", reason: "empty_ua", ua, ip };
