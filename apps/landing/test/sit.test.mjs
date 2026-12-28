@@ -52,7 +52,14 @@ test('only a successful start reports the allowlisted source, without changing t
     assert.equal(fields.page_location, 'https://aniccaai.com/sit/start' + (source ? '?from=' + source : ''));
     assert.equal(fields.page_referrer, '');
     assert.equal(sit.app.href, '/go/anicca?ct=' + (source === 'friend' ? 'sit-friend' : 'sit-1min'));
-    assert.deepEqual((await Promise.all(sit.requests)).map(x => x.path), ['/sit', '/sit/start']);
+    reachEnd(sit.a, ranges([0, 64]));
+    const hits = await Promise.all(sit.requests);
+    assert.deepEqual(hits.map(x => x.path), ['/sit', '/sit/start', '/sit/done']);
+    const stats = hits.reduce((s, h) => counters.applyHit(s, counters.normalizeHit(h)), counters.emptyState());
+    assert.equal(stats.total_pageviews, 3);
+    for (const path of ['/sit', '/sit/start', '/sit/done']) {
+      assert.deepEqual(stats.paths[path].ref, ['elder', 'home'].includes(source) ? { ['sit-' + source]: 1 } : {});
+    }
   }
 });
 

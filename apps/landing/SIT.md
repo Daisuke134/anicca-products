@@ -15,4 +15,5 @@
 - 経路は `/sit/?lang=ja&from=elder` の形に限定する。言語は `ja` と `en`、入口は `home` と `elder` のみ。明示された言語を優先。友だちの共有リンクへは流入元を引き継がない。友だちリンクは従来と同じ `ct=sit-friend` を優先する。
 - 再生に成功した試行だけ、既存の `/sit/start` 集計に加え、利用可のときだけ [GA4のイベント](https://developers.google.com/analytics/devguides/collection/ga4/events) `sit_start` を1件送る。開いただけ、再生失敗、停止後に遅れて返った試行からは送らない。計測系が使えない場合も音声を再生できる。
 - 計測はクリック数・ページの閲覧数と区別するため、仮想の `page_view` を増やさない。[GA4 Data API](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema) の `eventName=sit_start` に絞り、`pagePathPlusQueryString` 別の `eventCount` を読む。イベントの [page_location](https://developers.google.com/analytics/devguides/collection/ga4/reference/config#page_location) は既定の公開ホストと `/sit/start?from=elder`（記事・一覧）、`/sit/start?from=home`（トップ）、`/sit/start?from=friend`（共有）、それ以外は `/sit/start`。追加情報は固定値だけ。任意のクエリ、記事名、個人情報を計測に渡さない。入口の指定はアクセス解析の補助であり、本人や因果関係を特定できない。
-- 既存のカウンターやストア転送先は変えない。集計不能・集計待ち・試験による再生を成果としない。現行44ページとトップ3経路の公開HTML、ストアのリンク、再生操作を確認する。ローカルの試験ではGA4・転送先へ実際にアクセスしない。
+- 自社の集計でも入口を読めるように、既存の `/sit`、`/sit/start`、`/sit/done`、`/sit/share` の1回の送信に限り、記事・トップのときだけ `ref` を `sit-elder` または `sit-home` にする。友だち経由は従来の `ct=sit-friend` のまま。入口を特定できない分は未分類。GA4との合算は行わない。
+- 既存のカウンター総数やストア転送先は変えない。集計不能・集計待ち・試験による再生を成果としない。現行44ページとトップ3経路の公開HTML、ストアのリンク、再生操作を確認する。ローカルの試験ではGA4・転送先へ実際にアクセスしない。
