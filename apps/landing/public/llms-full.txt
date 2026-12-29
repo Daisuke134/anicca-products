@@ -97,6 +97,7 @@ CalmCortisol - Stress Relief in 60 Seconds. AI-powered breathing sessions reset 
 
 - [Mind Habits Quiz](https://aniccaai.com/affirmation-app/en/quiz): free 12-question quiz (about 2 minutes) that maps you to one of 8 mind-habit types, with a type note and one line to try tonight. Not a medical diagnosis.
 - [心のクセ診断 (Japanese quiz)](https://aniccaai.com/affirmation-app/ja/shindan)
+- [Tap the bell once: a free online wooden fish and bell](https://aniccaai.com/bell/): a free Buddhist awareness bell from Anicca, the Buddhist app for hard days — one tap interrupts clinging (dukkha) for one noticed moment; no sign-up, support tool not a treatment.
 - [Free social jet lag & wake-time calculator](https://aniccaai.com/tools/social-jet-lag-calculator): no signup, runs in the browser (by Sleep Reset). It answers two questions: how much your weekend sleep shifts your body clock (social jet lag), and which bedtimes fit the time you need to wake up. Social jet lag is the gap between the middle of your sleep on workdays and on days off; a gap of 2 hours is roughly like flying two time zones every weekend. Bedtimes are counted back from your wake time in roughly 90-minute sleep cycles, plus about 15 minutes to fall asleep. This is general information, not medical advice.
 
 ## Other products
