@@ -103,7 +103,7 @@ function addSitLink(html, file) {
   if (!home && !(file.endsWith("/index.html") && elderSources.has("/" + file.replace(/index\.html$/, "")))) return html;
   if (html.includes('href="/sit/')) return html;
   const lang = file === "ja.html" || file.startsWith("ja/") ? "ja" : "en";
-  const label = lang === "ja" ? "1分だけ、長老と座る" : "Sit with the elder for one minute";
+  const label = lang === "ja" ? "1分だけ、アニッチャと座る" : "Sit with Anicca for one minute";
   const href = `/sit/?lang=${lang}&amp;from=${home ? "home" : "elder"}`;
   const style = "display:flex;align-items:center;justify-content:center;min-height:var(--spacing-12);"
     + "margin-bottom:var(--spacing-3);color:var(--color-text-accent);font-size:var(--text-body-size);"
