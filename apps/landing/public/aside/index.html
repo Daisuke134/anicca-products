@@ -17,37 +17,39 @@
   </script>
   <style>
     * { box-sizing: border-box }
-    body { margin: auto; max-width: 69rem; padding: 0 clamp(1.2rem, 5vw, 4rem); font: 1rem/1.7 system-ui,sans-serif; background: var(--color-background-body,#fef9f1); color: var(--color-text-primary,#1b3b2b) }
+    body { margin: auto; max-width: 69rem; padding: 0 var(--spacing-5); font: var(--text-body-size)/1.7 var(--font-family-body); background: var(--color-background-body); color: var(--color-text-primary) }
     html[lang=en] .ja, html[lang=ja] .en { display:none }
     a { color: inherit; text-underline-offset: .22em }
     a:focus-visible, video:focus-visible { outline: 3px solid currentColor; outline-offset: .3rem }
-    header, footer, nav { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap }
-    header, footer { padding: 1.4rem 0 }
-    header { border-bottom: 1px solid #89867566 }
-    header strong { font: 700 1.45rem Georgia,serif; display:flex; align-items:center; gap:.6rem }
-    header strong::before { content:""; width:1em; height:1em; border:.14em solid var(--color-accent,#e6a23c); border-bottom-color:transparent; border-radius:50%; transform:rotate(-24deg) }
-    nav, small, footer { font-size:.9rem }
-    main { display:grid; grid-template-columns: 1fr minmax(17rem,34%); align-items:center; gap:2rem 8%; padding: clamp(2rem,5vw,4.5rem) 0 }
-    h1,h2 { line-height:1.15; margin: .5em 0; font-family:Georgia,"Yu Mincho",serif; text-wrap:balance }
-    h1 { font-size:clamp(2.4rem,5vw,4.25rem); letter-spacing:-.035em; font-weight:500 }
-    html[lang=ja] h1 { line-height:1.4; font-size:clamp(2rem,4vw,3.25rem) }
-    h2 { font-size:1.4rem }
-    .status { color:var(--color-text-accent,#8a4f12); font-size:.9rem; font-weight:650 }
-    .intro { font-size:1.12rem; max-width:30em }
-    .sit { display:inline-block; padding:.8em 1.4em; border-radius:2rem; background:var(--color-accent,#e6a23c); color:#1f212b; font-weight:700; text-decoration:none; margin:.45rem 0 }
-    .sit:focus-visible { outline-color: var(--color-text-primary,#1b3b2b) }
+    header, footer, nav { display:flex; align-items:center; justify-content:space-between; gap:var(--spacing-4); flex-wrap:wrap }
+    header, footer { padding: var(--spacing-6) 0 }
+    header { border-bottom: 1px solid var(--color-border-emphasized) }
+    header strong { font: 700 var(--text-heading-2-size) var(--font-family-heading); display:flex; align-items:center; gap:var(--spacing-2) }
+    header strong::before { content:""; width:1em; height:1em; border:.14em solid var(--color-accent); border-bottom-color:transparent; border-radius:var(--radius-full); transform:rotate(-24deg) }
+    nav, small, footer { font-size:var(--text-supporting-size) }
+    main { display:grid; grid-template-columns: 1fr minmax(17rem,34%); align-items:center; gap:var(--spacing-8) 8%; padding: var(--spacing-12) 0 }
+    h1,h2 { line-height:1.15; margin: .5em 0; font-family:var(--font-family-heading); text-wrap:balance }
+    h1 { font-size:var(--text-display-1-size); letter-spacing:-.035em; font-weight:500 }
+    html[lang=ja] h1 { line-height:1.4; font-size:var(--text-display-2-size) }
+    h2 { font-size:var(--text-heading-2-size) }
+    .status { color:var(--color-text-accent); font-size:var(--text-supporting-size); font-weight:650 }
+    .intro { font-size:var(--text-large-size); max-width:30em }
+    .sit { display:inline-block; padding:.8em 1.4em; border-radius:var(--radius-full); background:var(--color-accent); color:var(--color-on-accent); font-weight:700; text-decoration:none; margin:.45rem 0 }
+    .sit:focus-visible { outline-color: var(--color-text-primary) }
     figure { grid-column:2; grid-row:1 / span 2; margin:0; text-align:center }
-    video { width:100%; height:auto; display:block; border-radius:1.2rem; border:1px solid #89867566; background:#fef9f1; box-shadow:0 .8rem 2.4rem #522c0c12 }
-    figcaption { font-size:.85rem; margin-top:1rem; color:var(--color-text-secondary,#606370) }
+    video { width:100%; height:auto; display:block; border-radius:var(--radius-container); border:1px solid var(--color-border-emphasized); background:var(--color-background-body); box-shadow:0 .8rem 2.4rem var(--color-shadow) }
+    figcaption { font-size:var(--text-supporting-size); margin-top:var(--spacing-4); color:var(--color-text-secondary) }
     ol { margin:.8rem 0; padding-left:1.6em }
     li { margin-block:.55rem; padding-left:.3rem }
-    li::marker { color:var(--color-text-accent,#8a4f12); font-weight:700 }
-    footer { border-top:1px solid #89867566 }
+    li::marker { color:var(--color-text-accent); font-weight:700 }
+    footer { border-top:1px solid var(--color-border-emphasized) }
     @media(max-width: 46rem) {
-      main { display:flex; flex-direction:column; align-items:stretch }
+      main { display:flex; flex-direction:column; align-items:stretch; padding:var(--spacing-6) 0 }
+      h1 { font-size:var(--text-display-3-size) }
+      html[lang=ja] h1 { font-size:var(--text-heading-1-size) }
       figure { width:min(100%,19rem); align-self:center }
-      header strong { font-size:1.18rem }
-      nav { gap:.75rem }
+      header strong { font-size:var(--text-heading-3-size) }
+      nav { gap:var(--spacing-3) }
     }
   </style>
 </head>
@@ -67,7 +69,7 @@
     </div>
     <div class="ja" lang="ja">
       <span class="status">Chrome 拡張機能 · ストア配布前</span>
-      <h1>タブを切り替える合間に、ひと呼吸。</h1>
+      <h1>タブを切り替える<wbr>合間に、ひと呼吸。</h1>
       <p class="intro">何をしようとしたのか、わからなくなったら。サイドパネルで、次にすることを一つに絞ってみませんか。自分で確認するまで提案は出ません。</p>
       <a class="sit" href="/sit/?lang=ja">1分だけ、長老と座る →</a><br>
       <small>ブラウザで無料で体験できます。アプリも拡張機能もいりません。</small>
