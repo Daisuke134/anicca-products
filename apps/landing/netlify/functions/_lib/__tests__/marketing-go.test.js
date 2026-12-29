@@ -707,8 +707,13 @@ test("an iPhone in-app browser gets the same store destination for automatic and
     assert.ok(res.body.includes(`location.replace(${JSON.stringify(store)})`));
     assert.ok(res.body.includes(`href="${store.replace(/&/g, "&#38;")}"`));
     assert.match(res.body, /App Storeで「アニッチャ」と検索/);
+    assert.match(res.body, /アニッチャと/);
+    assert.doesNotMatch(res.body, /長老/);
   }
-  assert.match((await go(WEBVIEW, "en-US")).body, /search “anicca” in the App Store/);
+  const english = (await go(WEBVIEW, "en-US")).body;
+  assert.match(english, /search “anicca” in the App Store/);
+  assert.match(english, /with Anicca/);
+  assert.doesNotMatch(english, /AI elder/i);
   assert.equal(captures.at(-1).event, "store_door_view");
   assert.equal(captures.at(-1).properties.in_app, true);
 

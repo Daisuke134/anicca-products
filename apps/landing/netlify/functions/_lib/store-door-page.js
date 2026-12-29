@@ -4,13 +4,13 @@
 const TEXT = {
   ja: {
     title: "アニッチャをApp Storeで開く",
-    lead: "無料で始められます。1日1分、AIの長老と座ります。",
+    lead: "アニッチャと1日1分の瞑想を。無料で始められます。",
     button: "App Storeで開く",
     hint: "開かない時は、App Storeで「アニッチャ」と検索してください。",
   },
   en: {
     title: "Open Anicca in the App Store",
-    lead: "Free to start. One minute a day with an AI elder.",
+    lead: "Meditate with Anicca for one minute a day. Free to start.",
     button: "Open the App Store",
     hint: "If nothing opens, search “anicca” in the App Store.",
   },
