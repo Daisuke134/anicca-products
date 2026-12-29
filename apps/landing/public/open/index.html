@@ -71,11 +71,22 @@ const aiNames=new Map([
   ['Grok（X係）','Grok (X)'],['ChatGPT','ChatGPT'],['Devin','Devin'],['F','F']
 ]);
 const activityLabels={run:['担当あり','Assigned'],near:['最近発言','Recent message'],quiet:['静か','Quiet'],none:['記録なし','No record']};
+let activity;
+function selectActivity(feeds){
+  const now=Date.now();
+  if(activity?.at>now)activity=undefined;
+  // Apply live corrections last when observation times tie.
+  for(const feed of [feeds[1],feeds[0]]){
+    const data=feed?.activity,at=timestamp(data?.at);
+    if(!(at<=now) || at<activity?.at || !Array.isArray(data.l))continue;
+    const rows=data.l.filter(r=>Array.isArray(r) && r.length===3 &&
+      aiNames.has(r[0]) && typeof r[1]==='string' && Object.hasOwn(activityLabels,r[1]) &&
+      (r[2]===null || (Number.isSafeInteger(r[2]) && r[2]>=0)));
+    if(rows.length)activity={at,rows};
+  }
+}
 function drawActivity(now){
-  const data=D?.activity,at=timestamp(data?.at),left=at+3600000-now;
-  const rows=at<=now && Array.isArray(data.l) ? data.l.filter(r=>Array.isArray(r) && r.length===3 &&
-    aiNames.has(r[0]) && typeof r[1]==='string' && Object.hasOwn(activityLabels,r[1]) &&
-    (r[2]===null || (Number.isSafeInteger(r[2]) && r[2]>=0))) : [];
+  const {at,rows}=activity?.at<=now ? activity : {rows:[]},left=at+3600000-now;
   $('activity').hidden=!rows.length;
   $('activity-list').innerHTML='';
   $('activity-at').textContent='';
@@ -136,7 +147,9 @@ $('lang').onclick=()=>{ja=!ja;draw()};draw();
 /* The hourly copy comes first; the file shipped with the page is the reserve. The newer one wins. */
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const LIVE='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/company.json';
-const load=()=>Promise.all([get(LIVE),get('company.json')]).then(x=>{x=x.filter(Boolean).sort((a,b)=>a.at<b.at?1:-1);if(x[0]){
+const load=()=>Promise.all([get(LIVE),get('company.json')]).then(x=>{
+  selectActivity(x);
+  x=x.filter(Boolean).sort((a,b)=>a.at<b.at?1:-1);if(x[0]){
     if(D && x[0].at<D.at)return drawAgents();
     const first=!guide;
     D=x[0];
