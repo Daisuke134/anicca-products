@@ -24,7 +24,7 @@ exports.handler = async (event) => {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const receiptConfigured = Boolean(supabaseUrl && serviceKey);
   // Only the fixed Anicca link has no dependency on a receipt or affiliate backend.
-  if (!receiptConfigured && !["/go/anicca", "/go/anicca/"].includes(event.path)) // AFFILIATE_CTA_V2
+  if (!receiptConfigured && !["/go/anicca", "/go/anicca/", "/.netlify/functions/marketing-go/anicca", "/.netlify/functions/marketing-go/anicca/"].includes(event.path)) // AFFILIATE_CTA_V2
     return { statusCode: 503, headers: { "cache-control": "no-store" }, body: "Attribution unavailable" };
   return makeMarketingGoHandler({
     products: PRODUCTS,

@@ -353,6 +353,11 @@ export default function ResearchPostPage({ params }: { params: { slug: string } 
               </div>
             </section>
 
+            <p className="mt-16 text-base leading-relaxed text-ink">
+              <a href={faqJa ? "/ja/affirmation-app/elder/" : "/affirmation-app/elder/"} className="underline">
+                {faqJa ? "アニッチャが作っているもの：AIの長老の、短い仏教の話（無料）" : "Also from Anicca: short Buddhist stories from the AI elder (free)"}
+              </a>
+            </p>
             <p className="mt-16 border-t border-bone pt-8 text-[13px] leading-relaxed text-mist">
               {attribution.text === null ? (
                 <>

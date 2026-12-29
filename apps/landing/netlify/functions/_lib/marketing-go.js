@@ -47,7 +47,8 @@ function deviceOf(ua) {
   return /macintosh|windows|x11|cros/i.test(ua) ? "computer" : "other";
 }
 
-const ANICCA_WAIT_MS = 250;
+const { isInAppIphone, storeDoorPage } = require("./store-door-page");
+const ANICCA_WAIT_MS = 1000;
 
 // Both sinks are optional for the public Anicca link. Give them one shared budget.
 async function countBeforeRedirect(sinks, device, target) {
@@ -138,7 +139,9 @@ function makeMarketingGoHandler({
     const appProduct = Object.values(products).find(
       (product) => product.kind === "app" && product.slug === token,
     );
-    if (event.httpMethod !== "GET" && !(appProduct && event.httpMethod === "HEAD"))
+    const press = appProduct?.slug === "anicca" && event.httpMethod === "POST"
+      && header(event, "x-anicca-store-door") === "press";
+    if (!press && event.httpMethod !== "GET" && !(appProduct && event.httpMethod === "HEAD"))
       return { statusCode: 405, headers: { allow: "GET" }, body: "Method Not Allowed" };
     if (appProduct) {
       const receivedAt = new Date(now());
@@ -156,7 +159,33 @@ function makeMarketingGoHandler({
       const click = classifyClick(event, ct, appProduct.slug);
       const human = click.trafficClass === "human";
       const device = deviceOf(click.ua);
-      const toSit = anicca && human && event.httpMethod === "GET" && device === "android";
+      const routeCheck = anicca && /^test_/i.test(ct) && event.queryStringParameters?.check === "route";
+      const routeByDevice = anicca && (human || routeCheck) && event.httpMethod === "GET";
+      const toSit = routeByDevice && device === "android";
+      const inApp = routeByDevice && isInAppIphone(click.ua);
+      const lang = /^ja(?:[-,;]|$)/i.test(header(event, "accept-language").trim()) ? "ja" : "en";
+      const location = new URL(`https://apps.apple.com/app/id${appProduct.appId}`);
+      location.searchParams.set("ct", ct);
+      location.searchParams.set("pt", configuredProviderToken);
+      location.searchParams.set("mt", appProduct.mediaType || "8");
+      if (ppid) location.searchParams.set("ppid", ppid);
+
+      // A page response and an explicit press are neither an Apple redirect nor a download.
+      if (inApp || press) {
+        if (human && isInAppIphone(click.ua)) {
+          await countBeforeRedirect({ capture: () => capturePostHog({
+            distinctId: distinctId(),
+            event: press ? "store_door_press" : "store_door_view",
+            properties: { app: "anicca", source: "web_redirect", device, in_app: true, $process_person_profile: false },
+          }) }, device, "door");
+        }
+        if (press) return { statusCode: 204, headers: { "cache-control": "no-store" }, body: "" };
+        return {
+          statusCode: 200,
+          headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "no-referrer" },
+          body: storeDoorPage({ store: location.toString(), count: !routeCheck, lang }),
+        };
+      }
       const capture = () => capturePostHog({
         distinctId: distinctId(),
         event: toSit ? "go_android_to_sit" : human ? "app_store_click" : "app_store_click_nonhuman",
@@ -185,10 +214,9 @@ function makeMarketingGoHandler({
             && (event.path === "/go/anicca" || event.path === "/go/anicca/")) {
           sinks.counter = () => recordRedirect(ct, receivedAt);
         }
-        await countBeforeRedirect(sinks, device, toSit ? "sit" : "store");
+        if (!routeCheck) await countBeforeRedirect(sinks, device, toSit ? "sit" : "store");
         if (toSit) {
-          const lang = /^ja(?:[-,;]|$)/i.test(header(event, "accept-language")) ? "ja" : "en";
-          const location = `https://aniccaai.com/sit/?lang=${lang}&from=android`;
+          const location = `https://aniccaai.com/sit/?lang=${lang}&from=android${routeCheck ? "&diagnostic=1" : ""}`;
           return { statusCode: 302, headers: { location, "cache-control": "no-store" }, body: "" };
         }
       } else {
@@ -198,11 +226,6 @@ function makeMarketingGoHandler({
           return { statusCode: 503, headers: { "cache-control": "no-store" }, body: "Attribution unavailable" };
         }
       }
-      const location = new URL(`https://apps.apple.com/app/id${appProduct.appId}`);
-      location.searchParams.set("ct", ct);
-      location.searchParams.set("pt", configuredProviderToken);
-      location.searchParams.set("mt", appProduct.mediaType || "8");
-      if (ppid) location.searchParams.set("ppid", ppid);
       return { statusCode: 302, headers: { location: location.toString(), "cache-control": "no-store" }, body: "" };
     }
     const match = TOKEN.exec(token);
