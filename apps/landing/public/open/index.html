@@ -107,6 +107,7 @@ $('lang').onclick=()=>{ja=!ja;draw()};draw();
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const LIVE='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/company.json';
 const load=()=>Promise.all([get(LIVE),get('company.json')]).then(x=>{x=x.filter(Boolean).sort((a,b)=>a.at<b.at?1:-1);if(x[0]){
+    if(D && x[0].at<D.at)return drawAgents();
     const first=!guide;
     D=x[0];
     guide=x.find(d=>d.eval?.l?.length===3 && [d.eval.h,...d.eval.l.flat()].every(s=>typeof s==='string'&&d.en?.[s]));

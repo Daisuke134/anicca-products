@@ -7,7 +7,7 @@ const summary = document.getElementById('team-summary');
 const source = document.getElementById('source');
 // Stable sorting keeps the refreshed calendar days from open-data on timestamp ties.
 const sources = ['https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/team.json', '/open/team/team.json'];
-let timer, request = 0, paused = false;
+let timer, displayed, request = 0, paused = false;
 
 async function read(url) {
   try {
@@ -64,8 +64,11 @@ async function refresh() {
   const observations = await Promise.all(sources.map(read));
   if (current !== request) return;
   const [newest] = observations.filter(Boolean).sort((a,b)=>b.at-a.at);
-  if (newest) render(newest);
-  else {
+  if (newest) {
+    if (!displayed || newest.at >= displayed.at) displayed = newest;
+    render(displayed);
+  } else {
+    displayed = undefined;
     if (source) {
       source.hidden = true;
       source.removeAttribute('href');
