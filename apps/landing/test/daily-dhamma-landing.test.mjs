@@ -13,6 +13,8 @@ test('official developer destination renders a canonical Daily Dhamma introducti
  assert.equal(page.metadata.alternates.canonical,'https://aniccaai.com/dailydharma');
  const html=renderToStaticMarkup(React.createElement(page.default));
  assert.match(html,/href="https:\/\/apps.apple.com\/us\/app\/daily-dhamma\/id6757726663[^\"]*"/);
+ assert.equal(html.split('href="/sit/?lang=en&amp;from=dailydhamma"').length-1,1);
+ assert.equal(html.split('>Get Daily Dhamma</a>').length-1,2);
  assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
  for(const href of ['/dailydharma/support','/dailydharma/privacy'])assert.ok(html.includes(`href="${href}"`));
  assert.doesNotMatch(html,/\b(no data collected|clinically proven|unlimited reminders)\b|[↗⬆↑]/i);

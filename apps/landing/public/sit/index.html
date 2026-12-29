@@ -16,7 +16,7 @@ const X={"ja":{"t":"1分だけ、長老と座る","s":"アプリはいりませ�
 const diagnostic=P.getAll('diagnostic').includes('1');
 let A=$('a');
 const tags=P.getAll('from');
-const source=ct==='sit-friend'?'friend':tags.length===1 && ['home','elder','android'].includes(tags[0])?tags[0]:'';
+const source=ct==='sit-friend'?'friend':tags.length===1 && ['home','elder','android','dailydhamma'].includes(tags[0])?tags[0]:'';
 const partner=source!=='friend' && tags.length===1 && tags[0]==='partner';
 const ref=partner?'sit-partner-'+L:source && source!=='friend'?'sit-'+source:undefined;
 $('live').textContent=L==='ja'?'みんなと同じ時刻に座る（録音）':'Sit together at the same time (recorded)';
