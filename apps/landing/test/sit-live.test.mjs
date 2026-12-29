@@ -44,6 +44,16 @@ test('the public channels share an advancing clock, including the bell and next 
   assert.doesNotMatch(list, /^#EXT-X-DISCONTINUITY$/m);
 });
 
+test('both deploy configurations resolve the live function from the repository root', () => {
+  const root = new URL('../../', landing);
+  for (const file of ['netlify.toml', '../../netlify.toml']) {
+    const build = read(file).split(/^\[/m).find(section => section.startsWith('build]'));
+    const base = build?.match(/^\s*base\s*=\s*"([^"]+)"/m)?.[1] ?? '.';
+    const handler = new URL(base + '/netlify/edge-functions/sit-live.js', root);
+    assert.equal(handler.href, new URL('netlify/edge-functions/sit-live.js', landing).href, file);
+  }
+});
+
 test('only the two configured read-only endpoints can produce a playlist', async () => {
   assert.equal(channel('fr').status, 404);
   assert.equal(channel('en', 'POST').status, 405);
