@@ -1,6 +1,8 @@
 name: loop-observability-watchdog
 # Public repo Actions are free. Private anicca-ops Actions are blocked by billing.
 # Every 30 minutes, check every company loop and write the report back to anicca-ops.
+# Refresh capacity and team views once per check. Publish only complete pairs,
+# keep concurrent board updates, and keep private output out of public logs.
 on:
   schedule:
     - cron: "*/30 * * * *"
@@ -29,6 +31,7 @@ jobs:
           printf '%s\n' "$OPS_KEY" > ~/.ssh/anicca_ops && chmod 600 ~/.ssh/anicca_ops
           ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
           export GIT_SSH_COMMAND="ssh -i ~/.ssh/anicca_ops -o IdentitiesOnly=yes"
+          exec >/dev/null 2>&1
           git clone -q --filter=blob:none git@github.com:Daisuke134/anicca-ops.git ops
           git -C ops config core.sshCommand "$GIT_SSH_COMMAND"
       - name: Run company loop watchdog and refresh live board
@@ -38,21 +41,46 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python3 ops/team/observability/scripts/check_all_loops.py --write --repair-board
+          python3 ops/team/observability/scripts/check_all_loops.py --write --repair-board >/dev/null 2>&1
+          cd ops
+          if ! python3 team/scripts/worker_capacity.py --write >/dev/null 2>&1; then
+            git restore -- team/health/WORKER-CAPACITY.md team/health/worker-capacity.json >/dev/null 2>&1
+            echo "::warning::Capacity refresh failed"
+          fi
+          if ! python3 scripts/build_team_board.py >/dev/null 2>&1; then
+            git restore -- team/TEAM-BOARD.md team/team-board.json >/dev/null 2>&1
+            echo "::warning::Team board refresh failed"
+          fi
       - name: Commit report to anicca-ops
         working-directory: ops
         run: |
           set -euo pipefail
+          exec >/dev/null 2>&1
           git config user.name "loop-observability-watchdog"
           git config user.email "loop-observability@anicca.ai"
-          git add team/observability team/LIVE-BOARD.md
+          capacity=(team/health/WORKER-CAPACITY.md team/health/worker-capacity.json)
+          board=(team/TEAM-BOARD.md team/team-board.json)
+          git add team/observability team/LIVE-BOARD.md "${capacity[@]}" "${board[@]}"
           if git diff --cached --quiet; then
             echo "unchanged"
             exit 0
           fi
           git commit -m "observability: company loop watchdog [skip ci]"
+          # Never rebase stale generated pairs over a concurrent refresh.
+          keep_remote_pair() {
+            if ! git diff --quiet HEAD^ origin/main -- "$@"; then
+              git restore --source=HEAD^ --staged --worktree -- "$@"
+            fi
+          }
           for i in 1 2 3 4 5; do
-            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            if git fetch -q origin main; then
+              git merge-base --is-ancestor HEAD origin/main && exit 0
+              keep_remote_pair "${capacity[@]}"
+              keep_remote_pair "${board[@]}"
+              git diff --cached --quiet || git commit --amend --no-edit --allow-empty
+              git rebase -q origin/main
+              git push -q origin HEAD:main && exit 0
+            fi
             sleep 4
           done
           exit 1
