@@ -6,11 +6,17 @@ vi.mock('../../services/subscriptionStore.js', () => ({
 
 import { prismaMock } from '../../test/setup.js';
 
-import { isSlotDue, effectiveDeliveryDayLocal, ymdFromDateOnly, selectFreeDailySlots, runProblemNudgeApnsSender } from '../problemNudgeApnsSenderJob.js';
+import { isSlotDue, effectiveDeliveryDayLocal, ymdFromDateOnly, selectFreeDailySlots, runProblemNudgeApnsSender as runSender } from '../problemNudgeApnsSenderJob.js';
 import { ApnsError } from '../../services/apns/apnsClient.js';
 import { getEntitlementState } from '../../services/subscriptionStore.js';
 
-const PROFILE_ID = '00000000-0000-0000-0000-000000000001';
+let PROFILE_ID;
+let sequence = 0;
+
+function runProblemNudgeApnsSender(now, options) {
+  vi.setSystemTime(now);
+  return runSender(now, options);
+}
 const ENV_KEYS = [
   'PUSH_ENV',
   'APNS_ENV',
@@ -98,6 +104,8 @@ describe('runProblemNudgeApnsSender', () => {
   let fetchSpy;
 
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    PROFILE_ID = '00000000-0000-0000-0000-' + String(++sequence).padStart(12, '0');
     vi.clearAllMocks();
     restoreEnv();
     process.env.PUSH_ENV = 'dev';
@@ -123,8 +131,10 @@ describe('runProblemNudgeApnsSender', () => {
 
     prismaMock.$executeRaw.mockResolvedValue(0);
     prismaMock.$transaction.mockImplementation(async fn => fn(prismaMock));
+    prismaMock.pushToken.findFirst.mockResolvedValue({ id: 'ptok-1' });
+    prismaMock.pushToken.updateMany.mockResolvedValue({ count: 1 });
     prismaMock.pushToken.findMany.mockResolvedValue([
-      { id: 'ptok-1', profileId: PROFILE_ID, deviceId: 'device-1', token: 'a'.repeat(64) },
+      { id: 'ptok-1', profileId: PROFILE_ID, deviceId: 'device-1', token: 'a'.repeat(64), updatedAt: new Date(0) },
     ]);
     prismaMock.userSetting.findUnique.mockResolvedValue({
       notificationsEnabled: true,
@@ -135,7 +145,7 @@ describe('runProblemNudgeApnsSender', () => {
     prismaMock.nudgeOutcome.findMany.mockResolvedValue([]);
     prismaMock.nudgeDelivery.findFirst.mockResolvedValue(null);
     prismaMock.nudgeDelivery.count.mockResolvedValue(0);
-    prismaMock.nudgeDelivery.create.mockResolvedValue({ id: '11111111-1111-1111-1111-111111111111' });
+    prismaMock.nudgeDelivery.create.mockImplementation(async ({ data }) => ({ id: data.id }));
     prismaMock.nudgeDelivery.updateMany.mockResolvedValue({ count: 1 });
     prismaMock.nudgeDelivery.update.mockResolvedValue({});
     prismaMock.nudgeDeliverySend.findUnique.mockResolvedValue(null);
@@ -146,6 +156,7 @@ describe('runProblemNudgeApnsSender', () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     fetchSpy.mockRestore();
     restoreEnv();
   });
@@ -157,6 +168,114 @@ describe('runProblemNudgeApnsSender', () => {
   function posthogUrls() {
     return fetchUrls.filter(href => href.includes('posthog.com'));
   }
+
+  it('shares a declined decision across overlapping ticks and devices', async () => {
+    const now = new Date('2026-02-13T08:00:00Z');
+    decisionPatch = { send: false };
+    prismaMock.pushToken.findMany.mockResolvedValue(['a', 'b'].map(id => ({
+      id, deviceId: id, profileId: PROFILE_ID, token: id.repeat(64), updatedAt: now,
+    })));
+    const apnsClient = acceptedClient();
+    await Promise.all([1, 2].map(() => runProblemNudgeApnsSender(now, { apnsClient })));
+    expect(fetchUrls.filter(url => url.endsWith('/push-decisions'))).toHaveLength(1);
+    expect(apnsClient.sendAlert).not.toHaveBeenCalled();
+  });
+
+  it.each([[0, 15000], [59000, 1000]])('discards a late decision at %i ms into the minute', async (offset, budget) => {
+    const now = new Date(Date.parse('2026-02-13T08:00:00Z') + offset);
+    const apnsClient = acceptedClient();
+    fetchSpy.mockImplementationOnce(async (_, options) => {
+      vi.setSystemTime(now.getTime() + budget);
+      return new Response(JSON.stringify(managerDecisionResponse(options.body)));
+    });
+    await runProblemNudgeApnsSender(now, { apnsClient });
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(prismaMock.nudgeDelivery.create).not.toHaveBeenCalled();
+    expect(apnsClient.sendAlert).not.toHaveBeenCalled();
+  });
+
+  it.each([null, { metadata: { consent_scope: [] } }])('suppresses a deleted or withdrawn profile before inference', async profile => {
+    prismaMock.profile.findUnique.mockResolvedValue(profile);
+    const apnsClient = acceptedClient();
+    await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    expect(fetchUrls).toEqual([]);
+    expect(apnsClient.sendAlert).not.toHaveBeenCalled();
+  });
+
+  it.each(['timezone', 'token', 'scope', 'child'])('does not dispatch after a change at reservation: %s', async change => {
+    const apnsClient = acceptedClient();
+    prismaMock.profile.findUnique.mockResolvedValue({ metadata: { consent_scope: ['push', 'other'] } });
+    prismaMock.nudgeDelivery.updateMany.mockImplementationOnce(async () => {
+      if (change === 'timezone') prismaMock.userSetting.findUnique.mockResolvedValue({ notificationsEnabled: true, timezone: 'Asia/Tokyo' });
+      if (change === 'token') prismaMock.pushToken.findFirst.mockResolvedValue(null);
+      if (change === 'scope') prismaMock.profile.findUnique.mockResolvedValue({ metadata: { consent_scope: ['push'] } });
+      if (change === 'child') prismaMock.nudgeDeliverySend.updateMany.mockResolvedValue({ count: 0 });
+      return { count: 1 };
+    });
+    await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    expect(prismaMock.nudgeDelivery.updateMany).toHaveBeenCalled();
+    expect(apnsClient.sendAlert).not.toHaveBeenCalled();
+  });
+
+  it('does not journal an assignment when consent is withdrawn during inference', async () => {
+    const apnsClient = acceptedClient();
+    prismaMock.profile.findUnique.mockResolvedValue({ metadata: { consent_scope: ['push'] } });
+    fetchSpy.mockImplementationOnce(async (_, options) => {
+      prismaMock.profile.findUnique.mockResolvedValue({ metadata: { consent_scope: [] } });
+      return new Response(JSON.stringify(managerDecisionResponse(options.body)));
+    });
+    await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(prismaMock.nudgeDelivery.create).not.toHaveBeenCalled();
+    expect(apnsClient.sendAlert).not.toHaveBeenCalled();
+  });
+
+  it('cannot reuse a queued decision from before a partial withdrawal', async () => {
+    const { deliveries } = useDurableSendState();
+    const apnsClient = acceptedClient();
+    const now = new Date('2026-02-13T08:00:00Z');
+    prismaMock.profile.findUnique.mockResolvedValue({ metadata: { consent_scope: ['push', 'other'] } });
+    prismaMock.nudgeDelivery.updateMany.mockResolvedValueOnce({ count: 0 });
+    await runProblemNudgeApnsSender(now, { apnsClient });
+    expect(deliveries.size).toBe(1);
+    prismaMock.profile.findUnique.mockResolvedValue({ metadata: { consent_scope: ['push'] } });
+    await runProblemNudgeApnsSender(now, { apnsClient });
+    expect(apnsClient.sendAlert).not.toHaveBeenCalled();
+  });
+
+  it('bounds pending acceptance reports without retrying them', async () => {
+    prismaMock.pushToken.findMany.mockResolvedValue(['a', 'b', 'c', 'd'].map(id => ({
+      id, deviceId: id, profileId: id, token: id.repeat(64), updatedAt: new Date(0),
+    })));
+    let active = 0;
+    let peak = 0;
+    let reports = 0;
+    fetchSpy.mockImplementation(async (url, options) => {
+      if (url.endsWith('/push-decisions')) return new Response(JSON.stringify(managerDecisionResponse(options.body)));
+      reports++;
+      peak = Math.max(peak, ++active);
+      await new Promise(resolve => setImmediate(resolve));
+      active--;
+      throw new Error('offline');
+    });
+    const apnsClient = acceptedClient();
+    const out = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    expect(out).toMatchObject({ sent: 4, failed: 0 });
+    expect({ peak, active, reports }).toEqual({ peak: 2, active: 0, reports: 4 });
+  });
+
+  it('limits an invalid-token update to the registration that was rejected', async () => {
+    const apnsClient = acceptedClient();
+    const now = new Date('2026-02-13T08:00:00Z');
+    prismaMock.pushToken.findMany.mockResolvedValue([tokenAt(now)]);
+    apnsClient.sendAlert.mockRejectedValue(new ApnsError({ status: 410, reason: 'Unregistered' }));
+    await runProblemNudgeApnsSender(now, { apnsClient });
+    expect(prismaMock.pushToken.update).not.toHaveBeenCalled();
+    expect(prismaMock.pushToken.updateMany).toHaveBeenCalledWith(expect.objectContaining({
+      where: expect.objectContaining({ id: 'ptok-1', deviceId: 'device-1', profileId: PROFILE_ID,
+        token: 'a'.repeat(64), updatedAt: { gte: now, lt: new Date(now.getTime() + 1) } }),
+    }));
+  });
 
   it('sends one affirmation at the exact pro slot and does not send off-minute', async () => {
     const apnsClient = acceptedClient();
@@ -204,8 +323,8 @@ describe('runProblemNudgeApnsSender', () => {
 
   it('claims the parent delivery once, so a second device does not get a second provider call', async () => {
     prismaMock.pushToken.findMany.mockResolvedValue([
-      { id: 'ptok-1', profileId: PROFILE_ID, deviceId: 'device-1', token: 'a'.repeat(64) },
-      { id: 'ptok-2', profileId: PROFILE_ID, deviceId: 'device-2', token: 'b'.repeat(64) },
+      { id: 'ptok-1', profileId: PROFILE_ID, deviceId: 'device-1', token: 'a'.repeat(64), updatedAt: new Date(0) },
+      { id: 'ptok-2', profileId: PROFILE_ID, deviceId: 'device-2', token: 'b'.repeat(64), updatedAt: new Date(0) },
     ]);
     useDurableSendState();
     const apnsClient = acceptedClient();
@@ -274,13 +393,14 @@ describe('runProblemNudgeApnsSender', () => {
   it('keeps the profile reservation after an unknown response across devices and ticks', async () => {
     const { deliveries } = useDurableSendState();
     prismaMock.pushToken.findMany.mockResolvedValue(['a','b'].map(ch => ({
-      id: ch, profileId: PROFILE_ID, token: ch.repeat(64),
+      id: ch, deviceId: ch, updatedAt: new Date(0), profileId: PROFILE_ID, token: ch.repeat(64),
     })));
     const apnsClient = acceptedClient();
     apnsClient.sendAlert.mockRejectedValueOnce(Object.assign(new Error(), { code: 'APNS_ACCEPTANCE_UNKNOWN' }));
     const now = new Date('2026-02-13T08:00:00Z');
+    const out = await runProblemNudgeApnsSender(now, { apnsClient });
     await runProblemNudgeApnsSender(now, { apnsClient });
-    await runProblemNudgeApnsSender(now, { apnsClient });
+    expect(out).toMatchObject({ sent: 0, failed: 0 });
     expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
     expect([...deliveries.values()][0].status).toBe('sending');
     expect(prismaMock.pushToken.update).not.toHaveBeenCalled();
@@ -383,6 +503,7 @@ describe('runProblemNudgeApnsSender', () => {
         profileId: PROFILE_ID,
         sends: { some: { id: 'send-1', pushToken: {
           id: 'ptok-1', env: 'dev', profileId: PROFILE_ID, disabledAt: null, token: 'a'.repeat(64),
+          deviceId: 'device-1', updatedAt: { gte: new Date(0), lt: new Date(1) },
         } } },
       }),
     }));
@@ -397,7 +518,7 @@ describe('runProblemNudgeApnsSender', () => {
   });
 
   it('stops a stored decision on the second device if notifications changed after a rejection', async () => {
-    const first = { id: 'ptok-1', profileId: PROFILE_ID, token: 'a'.repeat(64) };
+    const first = { id: 'ptok-1', profileId: PROFILE_ID, token: 'a'.repeat(64), updatedAt: new Date(0) };
     const second = { ...first, id: 'ptok-2', token: 'b'.repeat(64) };
     prismaMock.pushToken.findMany.mockResolvedValue([first, second]);
     useDurableSendState();
@@ -409,7 +530,7 @@ describe('runProblemNudgeApnsSender', () => {
     const out = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
     expect(out).toMatchObject({ sent: 0, failed: 1 });
     expect(fetchUrls.filter(url => url.endsWith('/manager/push-decisions'))).toHaveLength(1);
-    expect(prismaMock.userSetting.findUnique).toHaveBeenCalledTimes(3);
+    expect(prismaMock.userSetting.findUnique).toHaveBeenCalledTimes(4);
     expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
     expect(apnsClient.sendAlert.mock.calls[0][0].deviceToken).toBe(first.token);
   });
@@ -515,7 +636,8 @@ describe('runProblemNudgeApnsSender', () => {
       .mockResolvedValue({});
     const apnsClient = acceptedClient();
     const out = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00.000Z'), { apnsClient });
-    expect(out).toMatchObject({ ok: true, sent: 1, failed: 1 });
+    expect(out).toMatchObject({ ok: true, sent: 1, failed: 0 });
+    expect(fetchUrls.filter(url => url.includes('/manager/push-observations'))).toHaveLength(1);
     expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
     expect(posthogUrls()).toEqual([]);
   });
@@ -667,7 +789,7 @@ describe('runProblemNudgeApnsSender', () => {
     });
 
     const first = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
-    expect(first).toMatchObject({ sent: 1, failed: 1 });
+    expect(first).toMatchObject({ sent: 1, failed: 0 });
     const later = await runProblemNudgeApnsSender(new Date('2026-02-13T12:30:00Z'), { apnsClient });
     expect(later.sent).toBe(0);
     expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
