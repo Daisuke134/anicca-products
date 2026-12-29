@@ -6,6 +6,7 @@ import cors from 'cors';
 import { runMigrationsOnce } from './lib/migrate.js';
 import apiRouter from './routes/index.js';
 import managerRouter from './routes/manager.js';
+import tryOnRouter from './routes/tryon.js';
 import { pool } from './lib/db.js';
 
 // Only load dotenv in development
@@ -153,6 +154,12 @@ app.get('/.well-known/x402.json', (req, res) => {
     }],
   });
 });
+
+// Issue Daisuke134/anicca-ops#1399 — STUDIO CHERIE photo try-on relay.
+// MUST be mounted BEFORE the /manager catch-all router, which answers 404 for
+// unknown paths. This route has its own TRYON_APP_TOKEN auth (the app has no
+// login JWT) and its own durable daily cap; the FASHN key stays server-side.
+app.use('/manager/tryon', tryOnRouter());
 
 // Mount new routing layer under /api
 app.use('/api', apiRouter);
