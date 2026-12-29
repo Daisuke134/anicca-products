@@ -64,6 +64,16 @@
   path = "/sit/live/en.m3u8"
   function = "sit-live"
 
+[[headers]]
+  for = "/sit/live/ja/*.ts"
+  [headers.values]
+    Content-Type = "video/mp2t"
+
+[[headers]]
+  for = "/sit/live/en/*.ts"
+  [headers.values]
+    Content-Type = "video/mp2t"
+
 [[redirects]]
   from = "/life-manager"
   to = "/"

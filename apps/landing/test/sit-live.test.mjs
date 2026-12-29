@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import live from '../netlify/edge-functions/sit-live.js';
 
@@ -29,10 +29,12 @@ test('the public channels share an advancing clock, including the bell and next 
     assert.deepEqual(Array.from(list.matchAll(/#EXT-X-PROGRAM-DATE-TIME:(.+)/g), m => Date.parse(m[1])),
       Array.from({ length: 6 }, (_, n) => (start + 11 + n) * step));
     const uris = list.split('\n').filter(line => line.startsWith('/'));
-    assert.deepEqual(uris, [11, 12, 13, 14, 0, 1].map(i => '/sit/live/' + lang + '/' + i + '.m4s'));
-    assert.match(list, new RegExp('#EXT-X-MAP:URI="/sit/live/' + lang + '/init.mp4"'));
-    for (const file of ['init.mp4', ...Array.from({ length: 15 }, (_, i) => i + '.m4s')]) {
-      assert.ok(statSync(new URL('public/sit/live/' + lang + '/' + file, landing)).size > 0);
+    assert.deepEqual(uris, [11, 12, 13, 14, 0, 1].map(i => '/sit/live/' + lang + '/' + i + '.ts'));
+    assert.doesNotMatch(list, /#EXT-X-MAP/);
+    for (const file of Array.from({ length: 15 }, (_, i) => i + '.ts')) {
+      const data = readFileSync(new URL('public/sit/live/' + lang + '/' + file, landing));
+      assert.equal(data[0], 0x47);
+      assert.equal(data.length % 188, 0);
     }
   }
   now.mock.mockImplementation(() => (start + 21) * step);

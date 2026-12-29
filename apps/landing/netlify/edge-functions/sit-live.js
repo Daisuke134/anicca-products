@@ -15,13 +15,12 @@ export default function live(request) {
     '#EXTM3U', '#EXT-X-VERSION:7', '#EXT-X-TARGETDURATION:6',
     '#EXT-X-MEDIA-SEQUENCE:' + first,
     '#EXT-X-DISCONTINUITY-SEQUENCE:' + Math.floor(first / perRound),
-    '#EXT-X-MAP:URI="' + root + 'init.mp4"',
   ];
   for (let i = first; i < end; i++) {
     const part = i % perRound;
     if (part === 0 && i !== first) lines.push('#EXT-X-DISCONTINUITY');
     lines.push('#EXT-X-PROGRAM-DATE-TIME:' + new Date(i * step).toISOString(),
-      '#EXTINF:5.120,', root + part + '.m4s');
+      '#EXTINF:5.120,', root + part + '.ts');
   }
   return new Response(request.method === 'HEAD' ? null : lines.join('\n') + '\n', {
     headers: { 'Content-Type': 'application/vnd.apple.mpegurl', 'Cache-Control': 'no-store' }
