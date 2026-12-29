@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { ctFromHref, isAppStoreLink, trackEvent, trackPageview } from '@/lib/site-hit';
+import { ctFromHref, isAppStoreLink, trackEvent, trackPageview, trackSupportEmail } from '@/lib/site-hit';
 
 export default function SiteHitTracker() {
   const pathname = usePathname();
@@ -18,6 +18,7 @@ export default function SiteHitTracker() {
       const anchor = target.closest('a');
       if (!anchor) return;
       const href = anchor.getAttribute('href') || '';
+      trackSupportEmail(href, ev.isTrusted);
       const path = window.location.pathname || '/';
       let productId: string | undefined;
       try {
