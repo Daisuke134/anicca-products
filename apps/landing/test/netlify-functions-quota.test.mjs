@@ -3,6 +3,7 @@
 // every-minute monk-factory-tick schedule, the */10 rapidapi-apple-rss-warm
 // schedule, and the homepage's function-backed rewrites burned invocations.
 import test from 'node:test';
+import * as homepage from '../netlify/edge-functions/markdown-home.js';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 
@@ -22,6 +23,18 @@ function redirectTarget(toml, route) {
   const block = sections(toml).find((s) => s.header === '[[redirects]]' && from.test(s.body));
   return block && (/to = "([^"]+)"/.exec(block.body) || [])[1];
 }
+
+test('declare each homepage route only in TOML, with HTML passing through unchanged', async () => {
+  assert.equal(homepage.config?.path, undefined);
+  for (const path of ['/', '/en', '/ja']) {
+    const url = 'https://aniccaai.com' + path;
+    const html = new Response('static');
+    assert.equal(await homepage.default(new Request(url), { next: () => html }), html);
+    const res = await homepage.default(new Request(url, { headers: { Accept: 'text/markdown' } }));
+    assert.match(res.headers.get('content-type'), /^text\/markdown/);
+    assert.ok((await res.text()).length > 0);
+  }
+});
 
 for (const [name, toml] of configs) {
   test(`${name}: no Netlify function schedule burns the allowance`, () => {
