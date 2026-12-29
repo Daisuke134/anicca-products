@@ -213,3 +213,19 @@ test('hit returns 503 on a storage error without exposing details', async () => 
   assert.equal(result.statusCode, 503);
   assert.deepEqual(JSON.parse(result.body), { ok: false, error: 'blobs_unavailable' });
 });
+
+test('blog terminal events require same-origin POST without URL parameters', async () => {
+  const store = memoryStore();
+  const getStore = () => store;
+  const body = JSON.stringify({t:'event', event:'blog_end', type:'end', path:'/blog/ebook-en-2026-12-29-04'});
+  const good = {httpMethod:'POST', headers:{origin:'https://aniccaai.com'}, body};
+  for (const event of [{...good,headers:{}}, {...good,headers:{origin:'https://example.org'}},
+        {...good,queryStringParameters:{preview:'y'}}, {httpMethod:'GET',queryStringParameters:JSON.parse(body)}]) {
+    assert.equal((await hitHandler(event,{getStore})).statusCode,400);
+  }
+  assert.equal((await hitHandler(good,{getStore})).statusCode,204);
+  const stats = await statsHandler({httpMethod:'GET'},{getStore,env:{}});
+  const data = JSON.parse(stats.body);
+  assert.deepEqual(Object.values(data.blog_end),[{'ebook-en-2026-12-29-04:end':1}]);
+  assert.equal(data.total_pageviews,0);
+});
