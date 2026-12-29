@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   APP_STORE_SHINDAN_URL,
@@ -78,4 +79,20 @@ test('EN quiz has 12 questions, natural type names, USD price, ct=quiz_en', () =
   for (const q of KOKORO_QUESTIONS_EN) {
     assert.ok(KOKORO_TYPE_ORDER_EN.includes(q.typeId), q.id);
   }
+});
+
+const source = readFileSync(
+  new URL('../components/affirmation/KokoroQuiz.tsx', import.meta.url),
+  'utf8',
+);
+
+test('Japanese quiz answer button announces its current selection', () => {
+  const answerButton = source.match(/<button\s+key=\{label\}[\s\S]*?(?=<span)/)?.[0];
+  assert.ok(answerButton, 'answer button JSX is present');
+  assert.match(
+    answerButton,
+    /aria-pressed=\{active\}/,
+    'selected and unselected answers expose their state to assistive technology',
+  );
+  assert.match(source, /const active = selected === value;/);
 });

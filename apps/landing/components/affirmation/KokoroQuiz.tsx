@@ -92,6 +92,7 @@ export default function KokoroQuiz() {
             <button
               key={label}
               type="button"
+              aria-pressed={active}
               onClick={() => choose(value)}
               className={`flex w-full items-center gap-3 rounded-[16px] border px-4 py-3.5 text-left text-[15px] transition ${
                 active
