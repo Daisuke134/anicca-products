@@ -25,7 +25,7 @@ const DESCRIPTION =
   "Anicca is a Buddhist company founded by Daisuke Narita, a solo founder who has lived with OCD and clinging since around 2016. Anicca (Pali for impermanence) builds simulation-based interventions that end dukkha — suffering born of clinging. Affirmations are one intervention among many, delivered through the Anicca iPhone app.";
 
 export const metadata: Metadata = {
-  title: "End suffering — Anicca, the simulation and intervention company",
+  title: "Anicca — Buddhist app for hard days",
   description: DESCRIPTION,
   alternates: {
     canonical: "https://aniccaai.com/en",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "End suffering — Anicca, the simulation and intervention company",
+    title: "Anicca — Buddhist app for hard days",
     description: DESCRIPTION,
     url: "https://aniccaai.com/en",
     type: "website",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "End suffering — Anicca, the simulation and intervention company",
+    title: "Anicca — Buddhist app for hard days",
     description: DESCRIPTION,
   },
 };
