@@ -66,3 +66,6 @@ The following endpoints return `410 Gone`:
 - `/api/mobile/realtime`
 
 These were removed as they were not called by the iOS app.
+## APNs 通信の終了条件
+
+送信ごとの HTTP/2 接続は最大10秒で破棄する。2xx が届いた後の切断は受理、拒否理由は本文完了時のみ採用する。応答が分からない場合は `APNS_ACCEPTANCE_UNKNOWN` とし、送信ジョブは本人・枠の予約を保持し、端末を無効にせず、同じ通知を再送しない。表示や本人の操作は受理から推定しない。

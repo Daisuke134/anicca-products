@@ -271,6 +271,23 @@ describe('runProblemNudgeApnsSender', () => {
     expect(apnsClient.sendAlert).not.toHaveBeenCalled();
   });
 
+  it('keeps the profile reservation after an unknown response across devices and ticks', async () => {
+    const { deliveries } = useDurableSendState();
+    prismaMock.pushToken.findMany.mockResolvedValue(['a','b'].map(ch => ({
+      id: ch, profileId: PROFILE_ID, token: ch.repeat(64),
+    })));
+    const apnsClient = acceptedClient();
+    apnsClient.sendAlert.mockRejectedValueOnce(Object.assign(new Error(), { code: 'APNS_ACCEPTANCE_UNKNOWN' }));
+    const now = new Date('2026-02-13T08:00:00Z');
+    await runProblemNudgeApnsSender(now, { apnsClient });
+    await runProblemNudgeApnsSender(now, { apnsClient });
+    expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
+    expect([...deliveries.values()][0].status).toBe('sending');
+    expect(prismaMock.pushToken.update).not.toHaveBeenCalled();
+    expect(prismaMock.pushToken.updateMany).not.toHaveBeenCalled();
+    expect(fetchUrls.some(url => url.includes('push-observations'))).toBe(false);
+  });
+
   it('records one provider failure and does not hammer APNs inside the backoff window', async () => {
     const apnsClient = {
       sendAlert: vi.fn().mockRejectedValue(new ApnsError({ status: 403, reason: 'BadTopic' })),
