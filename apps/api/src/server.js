@@ -7,8 +7,6 @@ import { runMigrationsOnce } from './lib/migrate.js';
 import apiRouter from './routes/index.js';
 import managerRouter from './routes/manager.js';
 import tryOnRouter from './routes/tryon.js';
-import requireAuth from './middleware/requireAuth.js';
-import rateLimit, { ipKeyGenerator } from 'express-rate-limit';
 import { pool } from './lib/db.js';
 
 // Only load dotenv in development
@@ -157,29 +155,15 @@ app.get('/.well-known/x402.json', (req, res) => {
   });
 });
 
+// Issue Daisuke134/anicca-ops#1399 — STUDIO CHERIE photo try-on relay.
+// MUST be mounted BEFORE the /manager catch-all router, which answers 404 for
+// unknown paths. This route has its own TRYON_APP_TOKEN auth (the app has no
+// login JWT) and its own durable daily cap; the FASHN key stays server-side.
+app.use('/manager/tryon', tryOnRouter());
+
 // Mount new routing layer under /api
 app.use('/api', apiRouter);
 app.use('/manager', managerRouter);
-
-// Issue Daisuke134/anicca-ops#1399 — STUDIO CHERIE photo try-on relay.
-// Auth runs BEFORE the limiter so the quota key is the authenticated user.
-// Rate limit is TRYON_DAILY_LIMIT per user per day (default 3, the free quota).
-// The FASHN key lives only in the environment; the app never sees it.
-const tryOnLimiter = rateLimit({
-  windowMs: 24 * 60 * 60 * 1000,
-  max: Number(process.env.TRYON_DAILY_LIMIT) || 3,
-  standardHeaders: true,
-  legacyHeaders: false,
-  keyGenerator: (req) => {
-    const sub = req.user?.sub;
-    if (sub) return String(sub);
-    const device = req.headers['x-client-device'];
-    if (device) return `dev:${device}`;
-    return ipKeyGenerator(req.ip);
-  },
-  message: { error: 'Daily try-on limit reached' },
-});
-app.use('/manager/tryon', requireAuth, tryOnLimiter, tryOnRouter);
 
 // Root endpoint -> health
 app.get('/', (req, res) => {
