@@ -113,8 +113,14 @@
     <div class="kpi"><div class="kpi-label">Ontology Links</div><div class="kpi-val" id="k-links">-</div><div class="kpi-sub" id="k-edges-sub">loading...</div></div>
     <div class="kpi"><div class="kpi-label">Graph Integrity</div><div class="kpi-val" id="k-integrity">-</div><div class="kpi-sub" id="k-dangling-sub">errors / dangling</div></div>
     <div class="kpi"><div class="kpi-label">Observation Freshness</div><div class="kpi-val" id="k-fresh">-</div><div class="kpi-sub" id="k-fresh-sub">fresh / all observations</div></div>
-    <div class="kpi"><div class="kpi-label">Fully Connected Surfaces</div><div class="kpi-val" id="k-connected">-</div><div class="kpi-sub">sim-gate + id + actual</div></div>
+    <div class="kpi"><div class="kpi-label">Fully Connected at Graph Build</div><div class="kpi-val" id="k-connected">-</div><div class="kpi-sub">sim-gate + id + actual</div></div>
     <div class="kpi"><div class="kpi-label">Bluesky Signals / min</div><div class="kpi-val" id="k-bsky-spm">-</div><div class="kpi-sub" id="k-bsky-sub">server 60s sample</div></div>
+  </section>
+  <section class="card">
+    <h2>Connection audit <a class="muted" id="surface-clock" href="/open/surface-summary.json">Loading…</a></h2>
+    <strong id="surface-summary">Loading…</strong>
+    <p id="surface-records"></p>
+    <div class="muted">Full connections link a preregistered forecast to a matching outcome on a live platform. Partial connections have a registration. Disconnected routes have none. Historical records alone cannot confirm current access or transfer to training.</div>
   </section>
   <div class="grid-2">
     <section class="card" style="margin-bottom:0">
@@ -246,8 +252,23 @@
   const $ = (id) => document.getElementById(id);
   const fmtNum = (n) => (typeof n === "number" ? n.toLocaleString() : "-");
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  function renderSurfaceSummary(data) {
+    const time = Date.parse(data?.observed_at);
+    const age = Date.now() - time;
+    const valid = Number.isFinite(age) && age >= 0 && data.total === 24 &&
+      [data.fully_connected, data.partial, data.disconnected, data.measured].every(n => Number.isInteger(n) && n >= 0 && n <= 24) &&
+      data.fully_connected + data.partial + data.disconnected === data.total;
+    $("surface-clock").textContent = valid ? (age > 7200000 ? "STALE · " : "") + new Date(time).toISOString() : "Unknown";
+    $("surface-summary").textContent = valid ? data.total + " routes · " + data.fully_connected + " fully connected · " +
+      data.partial + " partial · " + data.disconnected + " disconnected" : "Unavailable";
+    $("surface-records").textContent = valid ? "Of these routes, " + data.measured + " have recorded measurements. " +
+      (data.total - data.measured) + " have no confirmed measurements." : "";
+  }
   async function loadLiveData() {
     const bust = "?t=" + Date.now();
+    fetch("/open/surface-summary.json" + bust, {cache: "no-store"})
+      .then(response => response.ok ? response.json() : null)
+      .then(renderSurfaceSummary).catch(() => renderSurfaceSummary(null));
     try {
       const [ontoRes, loopRes, trainRes] = await Promise.all([
         fetch("/open/ontology-graph.json" + bust, { cache: "no-store" }),
