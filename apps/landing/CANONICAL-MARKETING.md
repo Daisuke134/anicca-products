@@ -59,6 +59,12 @@ Use the same immutable marketing revision for staging and overlay in both workfl
 
 ## ManagerBench quote navigation
 
+For both ManagerBench languages, keep the CPU and GPU ClingingBench figures separate.
+Each caption and its embedded data must link to the matching frozen source and settings.
+The historical 260-row replay keeps the original results, including incomplete rows.
+Verify the preview and production marketing revisions together before publishing.
+
+
 The English and Japanese ManagerBench pages link from the top tools to their own `#compare` section. Both sections link to `/inquiry?offer=comparison` to preselect the ManagerBench comparison in the online quote form. Verify this link in both exported pages before deployment. Keep the quote email and the simulation diagnostic link. Show a copyable email address and localized subject that match the mail link. Check the chart labels, scores and bars for horizontal overflow down to 160 CSS pixels (a 320px phone at 200% zoom). Verify the two page hashes against the marketing manifest and check the fragment on both published pages.
 
 ## Data Lab licence requests
