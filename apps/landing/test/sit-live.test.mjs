@@ -53,3 +53,83 @@ test('only the two configured read-only endpoints can produce a playlist', async
     assert.deepEqual(paths, ['/sit/live/en.m3u8', '/sit/live/ja.m3u8']);
   }
 });
+
+import { runInNewContext } from 'node:vm';
+
+function session(query, { native = true } = {}) {
+  const requests = [], audios = [], players = [], nodes = {};
+  const document = {
+    documentElement: {},
+    getElementById: id => nodes[id] ??= {},
+  };
+  class Audio {
+    constructor() { audios.push(this); }
+    canPlayType() { return native ? 'maybe' : ''; }
+    play() { return Promise.resolve(); }
+    pause() { this.stopped = true; }
+    removeAttribute() { delete this.src; }
+    load() {}
+  }
+  class Hls {
+    static isSupported() { return true; }
+    static Events = { ERROR: 'error' };
+    constructor() { players.push(this); }
+    on(_, cb) { this.fail = cb; }
+    loadSource(path) { this.source = path; }
+    attachMedia(element) { this.media = element; }
+    destroy() { this.destroyed = true; }
+  }
+  const navigator = { language: 'en', sendBeacon(url, body) { requests.push(body); } };
+  const window = { Hls, addEventListener() {} };
+  runInNewContext(read('public/sit/live/player.js'), {
+    document, location: { search: query }, navigator, Audio, Hls, window, Blob, URLSearchParams,
+    setTimeout, clearTimeout,
+  });
+  const hits = async () => Promise.all(requests.map(async req => JSON.parse(await req.text())));
+  return { nodes, hits, audios, players };
+}
+
+test('tap to join, restart at live, count each real start once and ignore late audio', async () => {
+  const { nodes, hits, audios } = session('?lang=ja&from=partner&private=example');
+  assert.equal(audios.length, 0);
+  assert.equal(nodes.solo.href, '/sit/?lang=ja&from=partner');
+  nodes.join.onclick();
+  assert.equal(audios[0].src, '/sit/live/ja.m3u8');
+  assert.equal((await hits()).length, 1);
+  const late = audios[0].onplaying;
+  nodes.join.onclick();
+  assert.ok(audios[0].stopped && !audios[0].src);
+  nodes.join.onclick();
+  late();
+  assert.equal((await hits()).length, 1);
+  audios[1].onplaying();
+  audios[1].onplaying();
+  assert.deepEqual(await hits(), [{t: 'pageview', path: '/sit/live/ja'}, {t: 'pageview', path: '/sit/live/ja/start'}]);
+  audios[1].onerror();
+  assert.equal(nodes.join.textContent, 'もう一度つなぐ');
+  assert.equal(audios[1].stopped, true);
+});
+
+test('MSE playback closes on fatal error, retries and keeps diagnostics out of counts', async () => {
+  const { nodes, hits, players, audios } = session('?from=android&lang=en&diagnostic=1', { native: false });
+  assert.equal(nodes.solo.href, '/sit/?lang=en&from=android&diagnostic=1');
+  nodes.join.onclick();
+  assert.equal(players[0].source, '/sit/live/en.m3u8');
+  assert.equal(players[0].media, audios[0]);
+  audios[0].onplaying();
+  players[0].fail('error', { fatal: true });
+  assert.ok(players[0].destroyed);
+  nodes.join.onclick();
+  assert.equal(players.length, 2);
+  nodes.join.onclick();
+  assert.ok(players[1].destroyed);
+  assert.deepEqual(await hits(), []);
+});
+
+test('the live page stays out of generic tracking and offers both language and solo links', () => {
+  const html = read('public/sit/live/index.html');
+  assert.match(html, /id="language"/);
+  assert.match(html, /id="solo"/);
+  assert.doesNotMatch(html, /autoplay|googletagmanager|\/go\/anicca/);
+  assert.match(read('scripts/inject-ga4.mjs'), /relative === "sit\/live\/index\.html"/);
+});

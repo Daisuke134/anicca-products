@@ -119,8 +119,8 @@ export function injectGaIntoTree(root) {
     scanned += 1;
     const before = readFileSync(file, "utf-8");
     const relative = path.relative(root, file).split(path.sep).join("/");
-    // Shared bell words live in the fragment. Keep third-party scripts off this page.
-    if (relative === "bell/index.html") continue;
+    // Keep third-party scripts off shared bell links and the live meditation room.
+    if (relative === "bell/index.html" || relative === "sit/live/index.html") continue;
     const after = injectGaIntoHtml(addSitLink(before, relative));
     if (after !== before) {
       writeFileSync(file, after);
