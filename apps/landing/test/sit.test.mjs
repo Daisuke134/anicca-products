@@ -35,6 +35,9 @@ test('only a successful start reports the allowlisted source, without changing t
   for (const [query, source] of [
     ['?lang=ja&from=elder&private=secret', 'elder'],
     ['?lang=en&from=home', 'home'],
+    ['?lang=en&from=dailydhamma', 'dailydhamma'],
+    ['?from=dailydhamma&from=partner', ''],
+    ['?from=dailydhamma&ct=sit-friend', 'friend'],
     ['?from=elder&ct=sit-friend', 'friend'],
     ['?from=home&from=elder', ''],
     ['?from=android&from=home', ''],
@@ -61,7 +64,7 @@ test('only a successful start reports the allowlisted source, without changing t
     const stats = hits.reduce((s, h) => counters.applyHit(s, counters.normalizeHit(h)), counters.emptyState());
     assert.equal(stats.total_pageviews, 3);
     for (const path of ['/sit', '/sit/start', '/sit/done']) {
-      assert.deepEqual(stats.paths[path].ref, ['elder', 'home'].includes(source) ? { ['sit-' + source]: 1 } : {});
+      assert.deepEqual(stats.paths[path].ref, ['elder', 'home', 'dailydhamma'].includes(source) ? { ['sit-' + source]: 1 } : {});
     }
   }
 });
@@ -70,6 +73,7 @@ test('the secondary recorded group sit link carries only the rendered language a
   for (const [query, expected] of [
     ['?lang=ja&from=partner&diagnostic=1&name=private', 'lang=ja&from=partner&diagnostic=1'],
     ['?lang=en&from=partner', 'lang=en&from=partner'],
+    ['?lang=en&from=dailydhamma&diagnostic=1', 'lang=en&diagnostic=1'],
     ['?lang=ja&from=android', 'lang=ja&from=android'],
     ['?from=android&diagnostic=1', 'lang=en&from=android&diagnostic=1'],
     ['?lang=ja&from=partner&ct=sit-friend', 'lang=ja'],
