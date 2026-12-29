@@ -19,3 +19,16 @@ test('visible questions and structured data say the same thing', () => {
     for (const [, question, answer] of pairs) assert.ok(component.includes(`{ q: ${question}, a: ${answer} }`), question);
   }
 });
+
+// Both localized pages inherit the site's Open Graph and Organization description.
+test('shared metadata describes the company mission and the current iPhone practice', () => {
+  const layout = read('app/layout.tsx');
+  const description = layout.match(/const SITE_DESCRIPTION\s*=\s*["'](.+?)["'];/)?.[1];
+  assert.ok(description);
+  assert.doesNotMatch(description, /simulation-based|affirmations are|lived with|OCD|that end dukkha/i);
+  for (const fact of ['Buddhist company', 'to end suffering', 'AI elder', 'iPhone', 'practice']) {
+    assert.ok(description.includes(fact), fact);
+  }
+  assert.match(layout, /openGraph: \{[^}]*description: SITE_DESCRIPTION/);
+  assert.match(layout, /'@type': 'Organization'[^}]*description: SITE_DESCRIPTION/);
+});
