@@ -66,7 +66,11 @@ class ArticleTests(unittest.TestCase):
             md = article["markdown"]
             self.assertIn(chapter, md)
             self.assertIn("paid PDF" if lang == "en" else "有料PDF", md)
-            self.assertEqual(md.count("https://"), 1)
+            self.assertEqual(md.count("https://"), 2)
+            self.assertIn("suttacentral.net/dhp277-279", md)
+            self.assertEqual(article["n_papers_cited"], 1)
+            self.assertIn("anicca", md.lower())
+            self.assertIn("dukkha", md.lower())
             self.assertIn("https://aniccaai.com/go/" + daily.article_token(product, slug), md)
             visible = re.sub(r"(?m)^#+ |\[|\]\(https://[^)]+\)", "", md)
             if lang == "ja":
