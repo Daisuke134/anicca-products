@@ -1,3 +1,5 @@
+import ArticleEnd from "../../../components/blog/ArticleEnd";
+import endSlugs from "../../../netlify/functions/_lib/blog-end-slugs.json";
 import fs from "fs";
 import path from "path";
 import Link from "next/link";
@@ -213,6 +215,8 @@ export default function ResearchPostPage({ params }: { params: { slug: string } 
           className="mt-6"
           dangerouslySetInnerHTML={{ __html: html }}
         />
+
+        {endSlugs.includes(post.slug) && <ArticleEnd slug={post.slug} />}
 
         {faq.visible && (
           <section id="faq" className="mt-16 border-t border-bone pt-10">

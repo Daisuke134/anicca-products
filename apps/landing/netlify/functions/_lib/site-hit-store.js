@@ -9,6 +9,8 @@ const EBOOK_CHECKOUTS = new Map([
   ['ee_sfyjaptusaxuuatu566x', { path: '/monk', ct: 'ebook_monk_en_checkout' }],
 ]);
 const EBOOK_CODES = [...EBOOK_CHECKOUTS.keys()];
+const ARTICLE_PATHS = new Map(require('./blog-end-slugs.json').map(slug => ['/blog/' + slug, slug]));
+const ARTICLE_OUTCOMES = [...ARTICLE_PATHS.values()].flatMap(slug => [slug + ':end', slug + ':exit']);
 const COUNTERS_KEY = 'counters';
 const REDIRECT_KEY = 'anicca-store-redirects';
 const REGISTERED = new Set(require('./anicca-redirect-codes.json'));
@@ -139,6 +141,12 @@ function bumpEvent(state, name) {
 }
 
 function normalizeHit(input) {
+  if (input?.event === 'blog_end') {
+    const slug = ARTICLE_PATHS.get(input.path);
+    if (input.t !== 'event' || !slug || Object.keys(input).length !== 4 ||
+        !['end', 'exit'].includes(input.type)) return null;
+    return {kind: 'blog_end', outcome: slug + ':' + input.type};
+  }
   const kind = input && input.t === 'event' ? 'event' : 'pageview';
   const path = sanitizePath(input && input.path);
   const utm_source = sanitizeToken(input && input.utm_source);
@@ -311,6 +319,12 @@ function applyHit(state, hit, now = new Date(), receivedAt = now) {
   if (!next.events_by_campaign) next.events_by_campaign = {};
   if (typeof next.total_pageviews !== 'number') next.total_pageviews = 0;
 
+  if (hit.kind === 'blog_end') {
+    next.blog_end = recentClicks(next.blog_end, now, ARTICLE_OUTCOMES);
+    const day = receivedAt.toISOString().slice(0, 10);
+    bumpMap(next.blog_end[day] ??= {}, hit.outcome);
+    return next;
+  }
   if (hit.kind === 'pageview') {
     next.total_pageviews += 1;
     const entry = ensurePathEntry(next, hit.path);
@@ -364,6 +378,7 @@ function publicStats(state) {
   return {
     total_pageviews: src.total_pageviews || 0,
     paths: src.paths || {},
+    blog_end: recentClicks(src.blog_end, new Date(), ARTICLE_OUTCOMES),
     events: src.events || {},
     events_by_campaign: src.events_by_campaign || {},
     home_store_clicks: recentHomeClicks(src.home_store_clicks, new Date()),

@@ -29,6 +29,10 @@ function parseBody(event) {
 function parseInput(event) {
   const q = event.queryStringParameters || {};
   const body = event.httpMethod === 'POST' ? parseBody(event) : {};
+  if (q.event === 'blog_end' || body?.event === 'blog_end') {
+    if (event.httpMethod !== 'POST' || Object.keys(q).length ||
+        (event.headers?.origin || event.headers?.Origin) !== 'https://aniccaai.com') return {};
+  }
   return { ...q, ...body };
 }
 
