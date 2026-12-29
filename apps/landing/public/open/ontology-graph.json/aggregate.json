@@ -2,19 +2,19 @@
  "updated_at": "2026-12-29 00:51 JST",
  "updated_at_iso": "2026-12-29T00:51:16.128822+09:00",
  "totals": {
-  "objects": 28135,
-  "links": 32615,
+  "objects": 28155,
+  "links": 32655,
   "objects_by_type": {
    "Agent": 14,
    "Being": 4,
    "Blocker": 75,
    "Channel": 83,
    "Company": 1,
-   "MetricObservation": 20684,
+   "MetricObservation": 20694,
    "Modality": 2,
    "Platform": 68,
    "Product": 13,
-   "Response": 3937,
+   "Response": 3947,
    "RevenueStream": 23,
    "Stimulus": 3221,
    "Tool": 10
@@ -22,7 +22,7 @@
   "links_by_type": {
    "OWNS": 13,
    "BLOCKED_BY": 240,
-   "MEASURED_BY": 20684,
+   "MEASURED_BY": 20694,
    "DISTRIBUTES_ON": 59,
    "OPERATED_BY": 100,
    "MONETIZES_VIA": 27,
@@ -30,12 +30,12 @@
    "TARGETS": 292,
    "DELIVERS_VIA": 3059,
    "AUTHORED_BY": 163,
-   "ELICITED": 3937,
-   "OBSERVED_ON": 3739,
-   "HAS_OBSERVATION": 8
+   "ELICITED": 3947,
+   "OBSERVED_ON": 3749,
+   "HAS_OBSERVATION": 18
   },
   "observations_by_freshness": {
-   "fresh": 282,
+   "fresh": 292,
    "disconnected": 99,
    "unknown": 847,
    "stale": 19456
@@ -84,9 +84,9 @@
   {
    "id": "hub:MetricObservation",
    "type": "MetricObservation",
-   "name": "MetricObservation ×20684",
+   "name": "MetricObservation ×20694",
    "status": "hub",
-   "count": 20684
+   "count": 20694
   },
   {
    "id": "hub:Modality",
@@ -112,9 +112,9 @@
   {
    "id": "hub:Response",
    "type": "Response",
-   "name": "Response ×3937",
+   "name": "Response ×3947",
    "status": "hub",
-   "count": 3937
+   "count": 3947
   },
   {
    "id": "hub:RevenueStream",
@@ -239,19 +239,19 @@
    "from": "hub:Response",
    "to": "hub:Channel",
    "type": "OBSERVED_ON",
-   "count": 3739
+   "count": 3749
   },
   {
    "from": "hub:Response",
    "to": "hub:MetricObservation",
    "type": "HAS_OBSERVATION",
-   "count": 8
+   "count": 18
   },
   {
    "from": "hub:Response",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
-   "count": 19327
+   "count": 19337
   },
   {
    "from": "hub:RevenueStream",
@@ -299,7 +299,7 @@
    "from": "hub:Stimulus",
    "to": "hub:Response",
    "type": "ELICITED",
-   "count": 3937
+   "count": 3947
   },
   {
    "from": "hub:Tool",
@@ -523,12 +523,12 @@
    "connection_status": "live",
    "platforms": 14,
    "channels": 47,
-   "observations": 19554,
-   "fresh": 66,
+   "observations": 19564,
+   "fresh": 76,
    "stale": 18855,
    "disconnected": 42,
    "unknown": 591,
-   "fresh_rate": 0.003
+   "fresh_rate": 0.004
   }
  ]
 }
