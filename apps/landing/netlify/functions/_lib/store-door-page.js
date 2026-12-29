@@ -1,6 +1,6 @@
 // iPhone links opened inside X, Instagram, TikTok, LINE and similar apps run in an in-app
 // browser that can swallow a redirect to the App Store and leave a blank screen. This page
-// tries the same jump at once and leaves a button, a Safari hint and a search word behind.
+// lets WebKit paint the button and search hint before trying the same jump.
 const TEXT = {
   ja: {
     title: "アニッチャをApp Storeで開く",
@@ -29,7 +29,13 @@ const js = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 function storeDoorPage({ store, count, lang }) {
   const t = TEXT[lang === "ja" ? "ja" : "en"];
   return `<!doctype html><html lang="${lang === "ja" ? "ja" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>${t.title}</title>
-<script>try{location.replace(${js(store)})}catch(e){}</script>
+<script>
+window.addEventListener("load", () => {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    try { location.replace(${js(store)}) } catch (e) {}
+  }));
+}, { once: true });
+</script>
 <noscript><meta http-equiv="refresh" content="0;url=${attr(store)}"></noscript>
 <link rel="stylesheet" href="/sit/anicca-web.tokens.css"><style>
 *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--color-background-body);color:var(--color-text-primary);font-family:var(--font-family-body);font-size:var(--text-body-size);line-height:1.7;text-align:center;word-break:auto-phrase;-webkit-text-size-adjust:100%}

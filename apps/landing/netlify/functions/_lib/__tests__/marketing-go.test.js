@@ -1,5 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
+const { runInNewContext } = require("node:vm");
 
 const { makeMarketingGoHandler, makePostHogCapture, makeSupabasePersist } = require("../marketing-go");
 const productionHandler = require("../../marketing-go");
@@ -690,7 +691,7 @@ test("leading whitespace in Accept-Language still selects Japanese for Android s
 
 const WEBVIEW = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148";
 
-test("an iPhone in-app browser gets a page that jumps at once and keeps a button", async () => {
+test("an iPhone in-app browser gets the same store destination for automatic and manual navigation", async () => {
   const captures = [];
   const handler = makeMarketingGoHandler({ products, persist: async () => {}, capturePostHog: async (x) => captures.push(x) });
   const go = (ua, lang, query = {}) => {
@@ -714,6 +715,27 @@ test("an iPhone in-app browser gets a page that jumps at once and keeps a button
   const press = await go(WEBVIEW, "en-US", { via: "door" });
   assert.equal(press.statusCode, 200);
   assert.equal(captures.at(-1).event, "store_door_view");
+});
+
+test("the fallback page can paint before the only automatic App Store navigation", async () => {
+  const handler = makeMarketingGoHandler({ products, persist: async () => {} });
+  const request = event("anicca", "GET", { ct: "test_anicca", check: "route" });
+  request.headers = { "user-agent": WEBVIEW };
+  const { body } = await handler(request);
+  const visits = [], frames = [];
+  const window = new EventTarget();
+  runInNewContext(body.match(/<script>([\s\S]*?)<\/script>/)[1], {
+    window,
+    requestAnimationFrame: fn => frames.push(fn),
+    location: { replace: url => visits.push(url) },
+  });
+  assert.deepEqual(visits, [], "the browser is still parsing the document");
+  window.dispatchEvent(new Event("load"));
+  frames.shift()();
+  assert.deepEqual(visits, [], "the first frame has not been painted yet");
+  frames.shift()();
+  assert.deepEqual(visits, ["https://apps.apple.com/app/id6755129214?ct=test_anicca&pt=93486075&mt=8"]);
+  assert.equal(frames.length, 0);
 });
 
 test("a campaign name cannot inject markup into the in-app page", async () => {
