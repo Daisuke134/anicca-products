@@ -2,7 +2,9 @@
 
 Search the source-linked [AI Monk Database](https://aniccaai.com/ai-monk-database) from a terminal or an MCP client. Free and read-only. The local CLI and stdio server work offline after installation; the hosted HTTP endpoint requires an internet connection. No account or API key is required.
 
-This release uses the current dated research snapshot: **73 monk profiles, including 6 evidence-reviewed video personas and 67 pending research candidates**, with **239 sources**. Search, get and counts include records explicitly marked `included` or `pending`; each record retains its `directory_scope` and unknowns. The source JSON retains the **75-record research archive**, including 2 excluded illustrated/watercolor channels. A pending candidate or profile image alone does not establish AI production or video format. All six included personas have reported AI provenance; none are labelled confirmed. This is not a complete census. Public audience counts, seller counters, creator revenue statements and verified orders are different measures.
+Search, lookup and statistics include only profiles marked `included` or `pending` in the bundled research archive. Run `ai-monk-index stats` to check the counts and snapshot hash in your installed copy.
+
+The repository snapshot contains **76 searchable profiles** (6 evidence-reviewed video personas and 70 pending research candidates) and **292 sources**. The full archive includes two more illustrated channels, for 78 records in total. Each record retains its `directory_scope` and unknowns. A pending candidate or profile image alone does not establish AI production or video format. All six included personas have reported AI provenance. None are labelled confirmed. This is not a complete census. Public audience counts, seller counters, creator revenue statements and verified orders are different measures.
 
 ## Business metrics
 

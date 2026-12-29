@@ -8,6 +8,9 @@ import { filterAiMonkAccounts, rankAiMonkAccounts } from '../../../apps/landing/
 
 const raw = await readFile(new URL('../../../apps/landing/public/data/ai-monk-avatar-database-2026.json', import.meta.url));
 const canonical = JSON.parse(raw);
+const expectedDirectory = canonical.accounts.filter(account =>
+  ['included', 'pending'].includes(account.directory_scope?.status)
+);
 const cli = new URL('../dist/cli.mjs', import.meta.url);
 const run = (...args) => spawnSync(process.execPath, [cli.pathname, ...args], { encoding: 'utf8' });
 
@@ -45,7 +48,7 @@ test('get keeps the complete canonical record, unknown language, and provenance'
 
 test('stats counts records and statuses without converting leads into confirmed avatars', () => {
   const stats = getStats();
-  assert.equal(stats.records, 73);
+  assert.equal(stats.records, expectedDirectory.length);
   assert.equal(stats.sources, canonical.sources.length);
   assert.equal(stats.ai_status.confirmed ?? 0, 0);
   assert.equal(Object.values(stats.ai_status).reduce((sum, n) => sum + n, 0), stats.records);
@@ -65,12 +68,15 @@ test('invalid CLI input fails without returning plausible research results', () 
 });
 
 test('CLI and MCP include pending research candidates and omit illustrations while retaining the archive', () => {
-  const first = searchAccounts({ limit: 50 });
-  const second = searchAccounts({ offset: 50, limit: 50 });
-  assert.equal(canonical.accounts.length, 75);
-  assert.equal(first.total, 73);
-  assert.equal(first.accounts.length, 50);
-  assert.equal(second.accounts.length, 23);
+  const ids = [];
+  for (let offset = 0; offset < expectedDirectory.length; offset += 50) {
+    const page = searchAccounts({ sort: 'directory', offset, limit: 50 });
+    assert.equal(page.total, expectedDirectory.length);
+    assert.equal(page.accounts.length, Math.min(50, expectedDirectory.length - offset));
+    ids.push(...page.accounts.map(account => account.id));
+    assert.equal(page.next_offset, ids.length < expectedDirectory.length ? ids.length : null);
+  }
+  assert.deepEqual(ids, expectedDirectory.map(account => account.id));
   for (const id of ['master-kaizen-tiktok', 'lead-instagram-lotusfamily1']) {
     const record = canonical.accounts.find(a => a.id === id);
     assert.equal(record.directory_scope.status, 'pending');
@@ -90,9 +96,9 @@ test('CLI and MCP include pending research candidates and omit illustrations whi
     assert.equal(cliResult.status, 0, cliResult.stderr);
     assert.equal(JSON.parse(cliResult.stdout).total, 0);
   }
-  assert.equal(getStats().records, 73);
-  assert.equal(getStats().metadata.research_archive_records, 75);
-  assert.equal(getStats().metadata.excluded_from_directory, 2);
+  const { metadata } = getStats();
+  assert.equal(metadata.research_archive_records, canonical.accounts.length);
+  assert.equal(metadata.excluded_from_directory, canonical.accounts.length - expectedDirectory.length);
 });
 
 test('first-party profile disclosures and labeled reels support inclusion while preserving uncertainty', () => {
