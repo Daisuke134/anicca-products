@@ -454,6 +454,11 @@ Pay per call with x402: no account or API key. An unpaid GET returns HTTP 402 wi
 - [執着を手放す練習に、どの仏教アプリがいい？](https://aniccaai.com/blog/buddhist-app-for-letting-go-ja)
 - [Buddhist Quotes for Loneliness: 7 Sourced Verses on Being Alone Without Being Abandoned](https://aniccaai.com/blog/buddhist-quotes-for-loneliness)
 - [Does Alcohol Help You Sleep? The REM Cost Starts at About Two Drinks — the Sleep-Onset Benefit Needs About Four](https://aniccaai.com/blog/does-alcohol-help-you-sleep)
+- [Best Buddhist Apps for Letting Go on a Hard Day (2026): Free Zen First, Ours Last](https://aniccaai.com/blog/best-buddhist-apps-for-letting-go-2026-12-27)
+- [骨格とベースカラーが分かると、服選びの迷いは減りますか？STUDIO CHERIE 1.0.12のシェリーメソッド診断で試す方法](https://aniccaai.com/blog/studio-cherie-1012-cherie-method-diagnosis)
+- [The Three Good Things Exercise: One Week of Writing, a Benefit Still Measurable at Six Months — and Why the 'Why' Is the Exercise](https://aniccaai.com/blog/three-good-things-exercise)
+- [Why do I feel anxious when things are going well? A Buddhist guide to foreboding joy](https://aniccaai.com/blog/why-do-i-feel-anxious-when-things-are-going-well)
+- [なぜ、うまくいっている時に不安になるのか — 仏教から見る「良い日の不安」](https://aniccaai.com/blog/why-do-i-feel-anxious-when-things-are-going-well-ja)
 
 ## Optional
 
