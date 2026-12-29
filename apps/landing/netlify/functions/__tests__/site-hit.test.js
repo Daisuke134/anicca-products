@@ -94,10 +94,11 @@ test('separate human redirects by UTC receipt day, keep registered keys only and
   await recordAniccaRedirect(store, input, now);
   await recordAniccaRedirect(store, code.toUpperCase(), now);
   await recordAniccaRedirect(store, '__proto__', now);
-  const shared = ['app_friend', 'app_jar', 'app_seven'];
-  for (const ct of shared) await recordAniccaRedirect(store, ct, now);
+  const campaigns = ['app_friend', 'app_jar', 'app_seven',
+    'li-daisuke-narita-20261229-1230', 'li-daisuke-narita-20261229-2030'];
+  for (const ct of campaigns) await recordAniccaRedirect(store, ct, now);
   const stored = JSON.stringify(store.snapshot('anicca-store-redirects'));
-  for (const item of [input, code, ...shared, digest(input), '__proto__', day(-31 * 86400000)]) {
+  for (const item of [input, code, ...campaigns, digest(input), '__proto__', day(-31 * 86400000)]) {
     assert.equal(stored.includes(item), false);
   }
   await recordHit(store, { t: 'event', event: 'app_store_click', path: '/', ct: key });
@@ -105,7 +106,7 @@ test('separate human redirects by UTC receipt day, keep registered keys only and
   assert.deepEqual(stats.anicca_redirect_codes, registered);
   assert.deepEqual(stats.anicca_redirect_clicks, {
     [day(-1)]: { [key]: 2 },
-    [day(0)]: { other: 3, ...Object.fromEntries(shared.map(ct => [digest(ct), 1])) },
+    [day(0)]: { other: 3, ...Object.fromEntries(campaigns.map(ct => [digest(ct), 1])) },
   });
   assert.equal(stats.events.app_store_click, 1);
   assert.deepEqual(stats.home_store_clicks, {});
