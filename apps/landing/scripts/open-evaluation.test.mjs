@@ -20,7 +20,7 @@ async function render(live, clock = {}) {
     Date: class extends Date { static now() { return clock.now ?? Date.now(); } },
     setTimeout(fn, delay) { clock.timer = fn; clock.delay = delay; return 1; },
     clearTimeout() { delete clock.timer; },
-    fetch: async url => ({ok:url === 'company.json' || !clock.offline, json: async () => url === 'company.json' ? fallback : structuredClone(live)}),
+    fetch: async url => ({ok:url === 'company.json' || !clock.offline, json: async () => structuredClone(url === 'company.json' ? clock.static ?? fallback : live)}),
   });
   await new Promise(resolve => setImmediate(resolve));
   return nodes;
@@ -65,6 +65,77 @@ test('unclaimed work and new states do not interrupt the rest of the dashboard',
 
 const agents = {...fallback, at:'2099-01-02', who:[['Sample','a']]};
 const expiry = '2026-12-27T09:01:00+09:00';
+
+test('activity follows its own observation across tied, older and malformed feeds', async () => {
+  const sample = (minute, name) => ({at:`2026-12-27T08:${minute}:00+09:00`, l:[[name,'run',1]]});
+  const clock = {now:Date.parse(expiry)-1000, static:{...agents, activity:undefined}};
+  const live = {...agents, activity:sample(40,'Codex')};
+  const nodes = await render(live, clock);
+  assert.match(nodes['activity-list'].innerHTML, /Codex/);
+  clock.static.at = '2099-01-01';
+  clock.static.activity = sample(45,'Gemini');
+  await clock.refresh();
+  assert.match(nodes['activity-list'].innerHTML, /Gemini/);
+  live.at = '2099-01-01';
+  live.activity = sample(50,'Devin');
+  await clock.refresh();
+  assert.match(nodes['activity-list'].innerHTML, /Devin/);
+  assert.match(nodes.at.textContent, /2099-01-02/);
+  live.at = '2099-01-03';
+  for (const invalid of [sample(55,'Private'), {...sample(56,'F'),at:expiry}, undefined]) {
+    live.activity = invalid;
+    await clock.refresh();
+    assert.match(nodes['activity-list'].innerHTML, /Devin/);
+    assert.match(nodes.at.textContent, /2099-01-03/);
+  }
+});
+
+test('all public AI names have an English label', async () => {
+  const names = ['Claude（クラウド）','Claude（Mac mini）','Codex','Codex（2人目）','Codex（クラウド）','Gemini','Command Code','OpenCode','Grok（参謀）','Grok（X係）','ChatGPT','Devin','F'];
+  const activity = {at:expiry, l:names.map(name => [name,'none',null])};
+  const nodes = await render({...agents, activity}, {now:Date.parse(expiry)});
+  assert.equal(nodes['activity-list'].innerHTML.match(/<b>/g).length, names.length);
+  assert.doesNotMatch(nodes['activity-list'].innerHTML, /[（\p{Script=Han}\p{Script=Katakana}]/u);
+  nodes.lang.onclick();
+  for (const name of names) assert.ok(nodes['activity-list'].innerHTML.includes(`<b>${name}</b>`));
+});
+
+test('activity shows only public labels and minutes at observation, then expires independently', async () => {
+  const clock = {now:Date.parse(expiry)-1000};
+  const activity = {at:'2026-12-27T08:01:01+09:00', l:[
+    ['Codex','run',0], ['Gemini','near',7], ['ChatGPT','quiet',90], ['Devin','none',null],
+    ['Private','run',1], ['F','private',1], ['OpenCode','run',-1], ['Command Code','run',2,'private'], null
+  ]};
+  const nodes = await render({...agents, who_valid_until:expiry, activity}, clock);
+  assert.equal(nodes.activity.hidden, false);
+  assert.match(nodes['activity-at'].textContent, /08:01/);
+  assert.match(nodes['activity-list'].innerHTML, /Codex.*Assigned.*0 min.*Gemini.*Recent message.*7 min.*ChatGPT.*Quiet.*90 min.*Devin.*No record/);
+  assert.doesNotMatch(nodes['activity-list'].innerHTML, /private|OpenCode|Command Code|Running|Working|null/i);
+  assert.equal(clock.delay, 1000);
+  clock.now += 1000;
+  clock.timer();
+  assert.equal(nodes.agents.hidden, true);
+  nodes.lang.onclick();
+  assert.match(nodes['activity-list'].innerHTML, /担当あり.*0分.*最近発言.*7分.*静か.*90分.*記録なし/);
+  await clock.refresh();
+  assert.equal(clock.delay, 1000);
+  clock.now += 1000;
+  clock.timer();
+  assert.equal(nodes['activity-list'].innerHTML, '');
+  assert.match(nodes['activity-at'].textContent, /08:01.*遅れ/);
+  nodes.lang.onclick();
+  assert.match(nodes['activity-at'].textContent, /08:01.*delayed/);
+});
+
+test('invalid and future activity observations stay hidden without affecting who', async () => {
+  for (const at of [undefined, '2026-12-27T00:00:00', '2026-02-30T00:00:00Z', expiry]) {
+    const activity = {at, l:[['Codex','run',0]]};
+    const nodes = await render({...agents, who_valid_until:expiry, activity}, {now:Date.parse(expiry)-1000});
+    assert.equal(nodes.activity.hidden, true);
+    assert.equal(nodes['activity-list'].innerHTML, '');
+    assert.equal(nodes.agents.hidden, false);
+  }
+});
 
 // A refresh may correct the same minute but must not rewind the displayed snapshot or extend its expiry.
 test('an older fallback cannot replace a newer observation during refresh', async () => {
