@@ -97,7 +97,7 @@ jobs:
         run: |
           set -euo pipefail
           public=apps/landing/public/open
-          files=("$public/metrics.json" "$public/team/team.json" "$public/training-feed.json")
+          files=("$public/metrics.json" "$public/team/team.json" "$public/training-feed.json" "$public/surface-summary.json")
           git config user.name "anicca-open-bot"; git config user.email "anicca-open-bot@users.noreply.github.com"
           for attempt in 1 2 3; do
             echo "Checking latest main ($attempt/3)"

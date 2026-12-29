@@ -296,7 +296,7 @@ test('social summaries exclude accounts and preserve coverage through restaging'
 test('the existing publication stages the training aggregate with the reviewed feeds', () => {
   const workflow = readFileSync(new URL('../../../.github/workflows/open-metrics.yml', import.meta.url), 'utf8');
   const files = workflow.match(/^ *files=\((.*)\)$/m)?.[1];
-  assert.equal(files, '"$public/metrics.json" "$public/team/team.json" "$public/training-feed.json"');
+  assert.equal(files, '"$public/metrics.json" "$public/team/team.json" "$public/training-feed.json" "$public/surface-summary.json"');
   assert.match(workflow, /stage_open_feeds\.py \.\.\/metrics\.json "\$public"/);
   assert.doesNotMatch(workflow, /training-feed\.jsonl/);
 });
