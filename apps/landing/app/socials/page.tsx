@@ -379,12 +379,7 @@ export default function Page() {
         <section className="mt-16">
           <h2 className="font-display text-[24px] tracking-tight text-ink">Try what we make</h2>
           <p className="mt-3 text-ink-soft">
-            Start free with{' '}
-            <a href="https://capafy.ai/agent/7095835081" target="_blank" rel="noopener noreferrer" className="border-b border-mist/30 text-ink hover:border-ink">
-              Free Clip Map on Capafy (US$0.00)
-            </a>
-            , then keep going with{' '}
-            <a href="https://capafy.ai/agent/8123079349" target="_blank" rel="noopener noreferrer" className="border-b border-mist/30 text-ink hover:border-ink">
+            For video creators: <a href="https://capafy.ai/agent/8123079349" target="_blank" rel="noopener noreferrer" className="border-b border-mist/30 text-ink hover:border-ink">
               Hook Lab
             </a>
             . All products and prices are on{' '}

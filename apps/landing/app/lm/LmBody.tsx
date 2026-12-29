@@ -279,13 +279,9 @@ export default function LmBody() {
                 : 'Anicca is a Buddhist app. In the Dhammapada (verse 277), the Buddha teaches that all conditioned things are impermanent (anicca); suffering (dukkha) arises from clinging (upadana) to what changes. A daily card is a small practice of noticing that clinging and letting it loosen, one morning at a time.'}
             </p>
             <p className="mt-5 max-w-3xl text-sm leading-7 text-[hsl(var(--text-secondary))]">
-              {locale === 'ja' ? '無料サンプルから有料バンドルまで、販売中のものはすべて' : 'See everything we make, from the free sample to the paid bundle: '}
+              {locale === 'ja' ? '販売中のものはすべて' : 'See everything we make: '}
               <a href="/products/" className="underline underline-offset-4 hover:text-[hsl(var(--gold))]">{locale === 'ja' ? '商品ページ' : 'Anicca products'}</a>
-              {locale === 'ja' ? 'にあります。まずは' : '. Start with the '}
-              <a href="https://whop.com/anicca-ac43/ai-monk-database-free-sample/" className="underline underline-offset-4 hover:text-[hsl(var(--gold))]">{locale === 'ja' ? 'Whopの無料サンプル' : 'free sample on Whop'}</a>
-              {locale === 'ja' ? '、またはCapafyの' : ', or the free '}
-              <a href="https://capafy.ai/agent/7095835081" className="underline underline-offset-4 hover:text-[hsl(var(--gold))]">Free Clip Map on Capafy (US$0.00)</a>
-              {locale === 'ja' ? 'からどうぞ。' : '.'}
+              {locale === 'ja' ? 'にあります。' : '.'}
             </p>
           </section>
         </Reveal>

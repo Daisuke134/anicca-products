@@ -14,6 +14,8 @@ import {
   WEBSITE_AUTHOR,
   OG_IMAGE_META,
   OG_IMAGE_URL,
+  CAPAFY_FOOTER,
+  stripFreeOfferLinks,
 } from "./inject-geo-home.mjs";
 
 const ORG_GRAPH =
@@ -229,3 +231,22 @@ for (const lang of ["en", "ja"]) {
     assert.equal(injectGeoHomeIntoHtml(linked).split("affirmation-app/elder/").length, 2);
   });
 }
+
+
+test("strips the $0 sample and Free Clip Map links from the overlay home, keeping paid links", () => {
+  const html =
+    '<html lang="en"><body><nav><a href="/products/">Products</a>' +
+    '<a href="https://whop.com/anicca-ac43/ai-monk-database-free-sample/">Free AI monk data sample</a>' +
+    '<a href="https://capafy.ai/agent/7095835081">Free Clip Map on Capafy</a>' +
+    '<a href="https://whop.com/checkout/plan_HHeYgZIoZLVWj/">AI Monk Database bundle — $29</a>' +
+    '<a href="https://capafy.ai/agent/8123079349">Hook Lab</a></nav></body></html>';
+  const out = injectGeoHomeIntoHtml(html);
+  assert.ok(!out.includes("ai-monk-database-free-sample"));
+  assert.ok(!out.includes("7095835081"));
+  assert.ok(out.includes("plan_HHeYgZIoZLVWj"));
+  assert.ok(out.includes("capafy.ai/agent/8123079349"));
+  assert.ok(out.includes('<a href="/products/">Products</a>'));
+  assert.equal(stripFreeOfferLinks(out), out);
+  assert.ok(!CAPAFY_FOOTER.includes("7095835081"));
+  assert.ok(CAPAFY_FOOTER.includes("capafy.ai/agent/8123079349"));
+});
