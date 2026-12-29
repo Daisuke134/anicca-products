@@ -20,6 +20,16 @@ export function checkScore(data) {
   assert(Number.isFinite(data.overall) && data.overall >= 0 && data.overall <= 100);
 }
 
+export function checkSurfaceSummary(data) {
+  keys(data, 'observed_at total fully_connected partial disconnected measured');
+  date(data.observed_at);
+  assert(Date.parse(data.observed_at) <= Date.now());
+  for (const n of [data.fully_connected, data.partial, data.disconnected, data.measured]) count(n);
+  assert.equal(data.total, 24);
+  assert.equal(data.fully_connected + data.partial + data.disconnected, data.total);
+  assert(data.measured <= data.total);
+}
+
 export function checkGraph(data) {
   keys(data, 'updated_at updated_at_iso totals nodes edges platforms');
   date(data.updated_at_iso);
@@ -112,6 +122,7 @@ export function graphFile(path) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const path = name => join(process.argv[2],name);
   const read = name => JSON.parse(readFileSync(path(name),'utf8'));
+  checkSurfaceSummary(read('surface-summary.json'));
   const name = 'ontology-graph.json';
   const target = path(name);
   const file = graphFile(target);

@@ -87,6 +87,8 @@ test('packaged graph reaches the original export URL only after validation', asy
   const child = join(url,'aggregate.json');
   const run = flag => execFileSync(process.execPath,[script,dir,flag],{stdio:'pipe'});
   mkdirSync(url,{recursive:true});
+  const summary = readFileSync(new URL('../public/open/surface-summary.json', import.meta.url));
+  writeFileSync(join(dir,'surface-summary.json'),summary);
   const data = snapshot();
   writeFileSync(child,data);
   run('--stage-graph');
@@ -116,4 +118,30 @@ test('response observations stay aggregated by type', () => {
   checkGraph(data);
   data.edges.at(-1).from = 'hub:Agent';
   assert.throws(() => checkGraph(data));
+});
+
+test('surface coverage publishes counts only and keeps missing measurements separate', async () => {
+  const {checkSurfaceSummary} = await import('./check-aggregate-exports.mjs');
+  const data = {observed_at:'2026-01-01T12:00:00+09:00',total:24,fully_connected:1,partial:2,disconnected:21,measured:15};
+  checkSurfaceSummary(data);
+  for (const change of [{rows:[]},{observed_at:'2099-01-01T00:00:00Z'},{total:23},
+    {partial:3},{measured:null},{measured:25},{fully_connected:-1,partial:4}])
+    assert.throws(() => checkSurfaceSummary({...data,...change}));
+});
+
+test('coverage distinguishes records from full connections and keeps the audit clock', async () => {
+  const {runInNewContext} = await import('node:vm');
+  const page = readFileSync(new URL('../public/ontology/index.html', import.meta.url),'utf8');
+  const code = page.slice(page.indexOf('function renderSurfaceSummary'),page.indexOf('async function loadLiveData'));
+  const fields = {};
+  const $ = id => fields[id] ??= {};
+  const data = {observed_at:'2021-01-01T00:00:00Z',total:24,fully_connected:1,partial:6,disconnected:17,measured:18};
+  const render = value => runInNewContext(code+'; renderSurfaceSummary(value)', {$,value});
+  render(data);
+  assert.match(fields['surface-clock'].textContent,/STALE.*2021/);
+  assert.match(fields['surface-summary'].textContent,/1 fully connected.*6 partial.*17 disconnected/);
+  assert.match(fields['surface-records'].textContent,/18.*6/);
+  render(null);
+  assert.equal(fields['surface-summary'].textContent,'Unavailable');
+  assert.equal(fields['surface-records'].textContent,'');
 });
