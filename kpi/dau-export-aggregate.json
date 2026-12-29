@@ -4,7 +4,7 @@
  "timezone": "America/Los_Angeles",
  "source": "Mixpanel Raw Event Export API (aggregate only)",
  "definition": "unique IDs with app_opened or screen_viewed, app_id ai.anicca.app.ios, production, per PT day",
- "read_at_utc": "2026-12-29T16:46:31.271719+00:00",
+ "read_at_utc": "2026-12-29T19:04:53.886439+00:00",
  "today_pt": "2026-12-29",
  "last_complete_pt": "2026-12-28",
  "events_counted": 7949,
