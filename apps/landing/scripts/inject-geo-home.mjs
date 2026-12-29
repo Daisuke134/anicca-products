@@ -377,6 +377,14 @@ export function ensureCapafyFooter(html) {
   return html.replace(/<\/body>/i, `${CAPAFY_FOOTER}</body>`);
 }
 
+// The marketing overlay home still carries the removed $0 sample and Clip Map links.
+export function stripFreeOfferLinks(html) {
+  return html.replace(
+    /<a\b[^>]*\bhref=["']https?:\/\/(?:whop\.com\/anicca-ac43\/ai-monk-database-free-sample\/?|capafy\.ai\/agent\/7095835081)(?:\?[^"']*)?["'][^>]*>[^<]*<\/a>/gi,
+    "",
+  );
+}
+
 // The marketing overlay replaces the Next.js home before this step.
 function linkElderIndex(html) {
   const ja = /<html[^>]+lang="ja"/i.test(html);
@@ -411,6 +419,7 @@ export function injectGeoHomeIntoHtml(html) {
   out = ensureVideoObjects(out);
   out = linkElderIndex(out);
   out = ensureCapafyFooter(out);
+  out = stripFreeOfferLinks(out);
   return out;
 }
 
