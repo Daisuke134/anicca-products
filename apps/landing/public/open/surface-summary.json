@@ -1,8 +1,8 @@
 {
-  "observed_at": "2026-12-29T20:00:50+09:00",
+  "observed_at": "2026-12-29T20:39:01+09:00",
   "total": 24,
   "fully_connected": 1,
-  "partial": 6,
-  "disconnected": 17,
+  "partial": 7,
+  "disconnected": 16,
   "measured": 18
 }
