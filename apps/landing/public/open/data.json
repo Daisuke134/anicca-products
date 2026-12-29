@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-29 16:54 JST",
+  "updated_at": "2026-12-29 19:54 JST",
   "month": "2026-12",
   "currency": "USD",
   "sources_line": "Stripe, RevenueCat, Capafy notices, Coconala, Base chain, receipts",
@@ -294,7 +294,7 @@
         "all_time": 162.69,
         "pending": 0,
         "status": "booked",
-        "note": "Status: SUNSET 2026-11-10: display only. Dec sales $9.99 (12-04); payout confirmed $23.20 pending $0 (held). 16:54 JST.",
+        "note": "Status: SUNSET 2026-11-10: display only. Dec sales $9.99 (12-04); payout confirmed $23.20 pending $0 (held). 19:54 JST.",
         "net_sales_usd": 120.58,
         "paid_out_usd": 0,
         "dashboard_7d_usd": 39.96,
@@ -744,8 +744,8 @@
   },
   "coverage_note": "Status: 34 platforms, 68 social (summary), 6 apps+funnels (ASC 2026-12-29T01:41:36Z), rankings 2026-12-29, TikTok 2026-12-29, LinkedIn 2026-12-14, funnel n=12; Dec costs $902.74 partial.",
   "currency_note": "USD only. This file contains no non-USD currency amounts.",
-  "coverage_status_1line": "Status: live serving 2026-12-29 13:54 JST at frame start (verified); GitHub main sanitized structure; Dec $9.99/$902.74/-$892.75; MRR $12.34.",
-  "daily_change_1line": "Status: 16:54 Dec 29: Dec $9.99/$902.74/-$892.75 held; RC $12.341 new 588 active 638 (16:57 obs); apps 983 imp/23 units; TikTok 2026-12-29 14:03 JST (4,153).",
+  "coverage_status_1line": "Status: live serving 2026-12-29 16:54 JST at frame start (verified); GitHub main sanitized structure; Dec $9.99/$902.74/-$892.75; MRR $12.34.",
+  "daily_change_1line": "Status: 19:54 Dec 29: Dec $9.99/$902.74/-$892.75 held; RC $12.341 new 590 active 640 (19:56 obs); apps 983 imp/23 units; TikTok 2026-12-29 17:02 JST (4,153).",
   "daily_trend_note": "Yesterday to today: Rev $31.81 unchanged; costs $1,617.13, profit -$1,585.32; SEO 5/7; GEO 0; IG 2/3 x6, monk 1/3, app2 missing, Threads 77 unconfirmed, LinkedIn 2/3.",
   "apps_breakdown": [
     {
@@ -756,7 +756,7 @@
       "units": 6,
       "proceeds_usd": 0,
       "period": "2026-12-22 to 2026-12-28 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 434, units 6, Proceeds $0; ASC 28d units 16; active paid subs 4 (ASC 2026-12-04). RevenueCat registrations include server-registered rows. 16:54 JST."
+      "note": "Status: ASC last7d imp 434, units 6, Proceeds $0; ASC 28d units 16; active paid subs 4 (ASC 2026-12-04). RevenueCat registrations include server-registered rows. 19:54 JST."
     },
     {
       "app": "Honne (iOS)",
@@ -766,7 +766,7 @@
       "units": 3,
       "proceeds_usd": 0,
       "period": "2026-12-22 to 2026-12-28 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 157, units 3, Proceeds $0; ASC 28d units 16; active paid subs 2 (ASC 2026-12-04). 16:54 JST."
+      "note": "Status: ASC last7d imp 157, units 3, Proceeds $0; ASC 28d units 16; active paid subs 2 (ASC 2026-12-04). 19:54 JST."
     },
     {
       "app": "Dhamma Quotes (iOS)",
@@ -776,7 +776,7 @@
       "units": 1,
       "proceeds_usd": 0,
       "period": "2026-12-22 to 2026-12-28 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 159, units 1, Proceeds $0; ASC 28d units 10; No subscription-state rows. 16:54 JST."
+      "note": "Status: ASC last7d imp 159, units 1, Proceeds $0; ASC 28d units 10; No subscription-state rows. 19:54 JST."
     },
     {
       "app": "For Better Sleep - Sleep Reset (iOS)",
@@ -786,7 +786,7 @@
       "units": 0,
       "proceeds_usd": 0,
       "period": "2026-12-22 to 2026-12-28 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 40, units 0, Proceeds $0; ASC 28d units 2; active paid subs 0 (ASC 2026-12-04). 16:54 JST."
+      "note": "Status: ASC last7d imp 40, units 0, Proceeds $0; ASC 28d units 2; active paid subs 0 (ASC 2026-12-04). 19:54 JST."
     },
     {
       "app": "Thankful - Gratitude Journal (iOS)",
@@ -796,7 +796,7 @@
       "units": 0,
       "proceeds_usd": 0,
       "period": "2026-12-22 to 2026-12-28 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 52, units 0, Proceeds $0; ASC 28d units 2; No subscription-state rows. 16:54 JST."
+      "note": "Status: ASC last7d imp 52, units 0, Proceeds $0; ASC 28d units 2; No subscription-state rows. 19:54 JST."
     },
     {
       "app": "STUDIO CHERIE (iOS)",
@@ -806,7 +806,7 @@
       "units": 13,
       "proceeds_usd": 0,
       "period": "2026-12-22 to 2026-12-28 (ASC last 7d)",
-      "note": "Status: ASC last7d imp 141, units 13, Proceeds $0; ASC 28d units 15; No subscription-state rows. 16:54 JST."
+      "note": "Status: ASC last7d imp 141, units 13, Proceeds $0; ASC 28d units 15; No subscription-state rows. 19:54 JST."
     }
   ],
   "self_vs_winner": [
@@ -852,13 +852,13 @@
     "impressions": 983,
     "units": 23,
     "proceeds_usd": 0,
-    "note": "Status: 6-app total impressions 983, units 23 (ASC first downloads only), Proceeds $0 (apps-metrics-latest 2026-12-29T01:41:36Z). 16:54 JST."
+    "note": "Status: 6-app total impressions 983, units 23 (ASC first downloads only), Proceeds $0 (apps-metrics-latest 2026-12-29T01:41:36Z). 19:54 JST."
   },
   "rankings": {
     "note": "Measured ranks only. out = not in the measured result set.",
     "seo": {
       "engine": "Google (search snapshot)",
-      "measured_at": "2026-12-29 13:58 JST",
+      "measured_at": "2026-12-29 17:02 JST",
       "anicca_in_top": 0,
       "queries_total": 7,
       "rows": [
@@ -907,10 +907,10 @@
       ],
       "bing": {
         "engine": "Bing (script, top 30)",
-        "measured_at": "2026-12-29 13:59 JST",
+        "measured_at": "2026-12-29 16:59 JST",
         "anicca_in_top": 0,
         "queries_total": 7,
-        "happierhuman": "happierhuman: none in top 30 (ledger 2026-12-29 13:59 JST); anicca 0/7"
+        "happierhuman": "happierhuman: none in top 30 (ledger 2026-12-29 16:59 JST); anicca 0/7"
       },
       "gsc": {
         "period": "28-day window ending 2026-11-05",
@@ -1093,13 +1093,13 @@
       "winner": "I am (id 874656917)"
     },
     "geo": {
-      "source": "Pollinations keyless-llm-api (gpt-oss-20b), 8 prompts, 8 answered; complete batch 2026-12-29 14:09 JST",
-      "measured_at": "2026-12-29 14:09 JST",
+      "source": "Pollinations keyless-llm-api (gpt-oss-20b), 8 prompts, 8 answered; complete batch 2026-12-29 17:00 JST",
+      "measured_at": "2026-12-29 17:00 JST",
       "recommended": 0,
       "recommended_of": 8,
       "cited": 0,
       "cited_of": 8,
-      "winners": "anicca 0 mentioned, 0 cited; ThinkUp first 0/8 (); en01, en02, en03, en04, en05, en06, jp01, jp02 no brands"
+      "winners": "anicca 0 mentioned, 0 cited; ThinkUp first 0/8 (); en01 Motion first, en02 Motion first, en04 I am first; en03, en05, en06, jp01, jp02 no brands"
     }
   },
   "app_store_analytics": {
@@ -74654,12 +74654,12 @@
     }
   },
   "source_month": "2026-11",
-  "source_updated_at": "2026-12-29 16:54 JST",
+  "source_updated_at": "2026-12-29 19:54 JST",
   "box_refresh": {
-    "at": "2026-12-29 16:54 JST",
+    "at": "2026-12-29 19:54 JST",
     "by": "anicca-open-dashboard-loop scheduled frame",
     "mrr_usd": 12.34,
-    "mrr_source": "RevenueCat live measured 2026-12-29 16:57 JST total $12.341 (anicca subs 4, trials 1, new 588, active 638); metrics.json total $12.34"
+    "mrr_source": "RevenueCat live measured 2026-12-29 19:56 JST total $12.341 (anicca subs 4, trials 1, new 590, active 640); metrics.json total $12.34"
   },
   "suffering_reduction": {
     "status": "unavailable",
