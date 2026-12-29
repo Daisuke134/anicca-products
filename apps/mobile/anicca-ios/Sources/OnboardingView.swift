@@ -88,6 +88,33 @@ struct OnboardingView: View {
                             get: { state.answers[key] ?? [] },
                             set: { state.answers[key] = $0 }),
                         multi: multi)
+        case .scale(let keys, let items):
+            VStack(spacing: 14) {
+                ForEach(Array(zip(keys, items)), id: \.0) { key, text in
+                    VStack(spacing: 6) {
+                        Text(text).font(.subheadline).multilineTextAlignment(.center)
+                        HStack(spacing: 10) {
+                            ForEach(1...5, id: \.self) { n in
+                                let on = state.answers[key]?.first == String(n)
+                                Button { state.answers[key] = [String(n)] } label: {
+                                    Text("\(n)").font(.callout.bold())
+                                        .frame(width: 44, height: 44)
+                                        .background(on ? Theme.green : Theme.card)
+                                        .foregroundStyle(on ? Color.white : Color.primary)
+                                        .clipShape(Circle())
+                                        .shadow(color: .black.opacity(0.06), radius: 3, y: 1)
+                                }
+                                .accessibilityIdentifier("v13-scale-\(key)-\(n)")
+                            }
+                        }
+                    }
+                }
+                Text(L10n.t("質問の出典: Twin-2K-500\n(Toubia et al., CC BY 4.0)", "Questions from Twin-2K-500\n(Toubia et al., CC BY 4.0)"))
+                    .font(.caption2).foregroundStyle(Theme.grey).multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true).lineLimit(2)
+                    .padding(.horizontal, 40).padding(.top, 6)
+            }
+            .padding(.horizontal, 16)
         case .notification:
             HStack(spacing: 10) {
                 Image("happy").resizable().scaledToFit().frame(width: 36, height: 36)
@@ -141,6 +168,9 @@ struct OnboardingView: View {
         case .choice(let key, _, let optional, _):
             nextButton(L10n.t("つぎへ", "Next"))
                 .disabled(!optional && (state.answers[key] ?? []).isEmpty)
+        case .scale(let keys, _):
+            nextButton(L10n.t("つぎへ", "Next"))
+                .disabled(keys.contains { (state.answers[$0] ?? []).isEmpty })
         case .notification:
             VStack(spacing: 10) {
                 nextButton(L10n.t("通知をオンにする", "Turn on notifications")) {
