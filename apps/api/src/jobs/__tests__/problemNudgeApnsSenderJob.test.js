@@ -194,7 +194,18 @@ describe('runProblemNudgeApnsSender', () => {
     expect(apnsClient.sendAlert).not.toHaveBeenCalled();
   });
 
-  it.each([null, { metadata: { consent_scope: [] } }])('suppresses a deleted or withdrawn profile before inference', async profile => {
+  it('accepts stable recording scopes independently of notification permission', async () => {
+    prismaMock.profile.findUnique.mockResolvedValueOnce({ metadata: { consent_scope: ['intervention_log', 'other'] } })
+      .mockResolvedValue({ metadata: { consent_scope: ['other', 'intervention_log'] } });
+    const apnsClient = acceptedClient();
+    await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
+    prismaMock.userSetting.findUnique.mockResolvedValue({ notificationsEnabled: false });
+    await runProblemNudgeApnsSender(new Date('2026-02-13T12:30:00Z'), { apnsClient });
+    expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([null, { metadata: { consent_scope: [] } }, { metadata: { consent_scope: [''] } }])('suppresses a deleted or withdrawn profile before inference', async profile => {
     prismaMock.profile.findUnique.mockResolvedValue(profile);
     const apnsClient = acceptedClient();
     await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });

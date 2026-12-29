@@ -44,7 +44,8 @@ function scopeUnchanged(profile, initial) {
   if (!profile) return false;
   const current = profile.metadata?.consent_scope;
   if (current === undefined) return initial === undefined;
-  return Array.isArray(current) && Array.isArray(initial) && current.includes('push') &&
+  return Array.isArray(current) && Array.isArray(initial) && current.length > 0 &&
+    current.every(key => typeof key === 'string' && key.trim().length > 0) &&
     initial.every(key => current.includes(key)) && current.every(key => initial.includes(key));
 }
 
@@ -371,7 +372,8 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
       where: { id: profileId }, select: { lastActiveAt: true, metadata: true },
     });
     const activity = await readProfile();
-    const scope = activity?.metadata?.consent_scope;
+    const initialScope = activity?.metadata?.consent_scope;
+    const scope = Array.isArray(initialScope) ? [...initialScope] : initialScope;
     if (!scopeUnchanged(activity, scope)) continue;
     const lastAppOpenMs = lastAppOpenTimestamp(activity?.lastActiveAt);
     const daysSince = daysSinceAppOpen(lastAppOpenMs, nowUtc.getTime());
