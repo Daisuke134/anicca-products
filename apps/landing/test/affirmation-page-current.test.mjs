@@ -25,8 +25,8 @@ test('shared metadata describes the company mission and the current iPhone pract
   const layout = read('app/layout.tsx');
   const description = layout.match(/const SITE_DESCRIPTION\s*=\s*["'](.+?)["'];/)?.[1];
   assert.ok(description);
-  assert.doesNotMatch(description, /simulation-based|affirmations are|lived with|OCD|that end dukkha/i);
-  for (const fact of ['Buddhist company', 'to end suffering', 'AI elder', 'iPhone', 'practice']) {
+  assert.doesNotMatch(description, /simulation-based|affirmations are|lived with|OCD|that end dukkha|AI elder/i);
+  for (const fact of ['Buddhist company', 'to end suffering', 'Anicca', 'mascot', 'iPhone', 'practice']) {
     assert.ok(description.includes(fact), fact);
   }
   assert.match(layout, /openGraph: \{[^}]*description: SITE_DESCRIPTION/);
