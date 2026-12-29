@@ -16,11 +16,11 @@ async function render(live, clock = {}) {
   };
   vm.runInNewContext(html.split('<script>').find(s => s.includes('const LIVE=')).split('</script>')[0], {
     document, navigator: {language:'en'}, location: {search:'', hash:'#evaluation'},
-    addEventListener, setInterval() {},
+    addEventListener, setInterval(fn) { clock.refresh = fn; },
     Date: class extends Date { static now() { return clock.now ?? Date.now(); } },
     setTimeout(fn, delay) { clock.timer = fn; clock.delay = delay; return 1; },
     clearTimeout() { delete clock.timer; },
-    fetch: async url => ({ok:true, json: async () => url === 'company.json' ? fallback : live}),
+    fetch: async url => ({ok:url === 'company.json' || !clock.offline, json: async () => url === 'company.json' ? fallback : structuredClone(live)}),
   });
   await new Promise(resolve => setImmediate(resolve));
   return nodes;
@@ -65,6 +65,24 @@ test('unclaimed work and new states do not interrupt the rest of the dashboard',
 
 const agents = {...fallback, at:'2099-01-02', who:[['Sample','a']]};
 const expiry = '2026-12-27T09:01:00+09:00';
+
+// A refresh may correct the same minute but must not rewind the displayed snapshot or extend its expiry.
+test('an older fallback cannot replace a newer observation during refresh', async () => {
+  const clock = {now:Date.parse(expiry) - 1000};
+  const live = {...agents, who_valid_until:expiry};
+  const nodes = await render(live, clock);
+  clock.offline = true;
+  await clock.refresh();
+  assert.match(nodes.at.textContent, /2099-01-02/);
+  assert.equal(nodes.agents.hidden, false);
+  clock.offline = false;
+  live.who = [['Corrected','s']];
+  await clock.refresh();
+  assert.match(nodes.who.innerHTML, /Corrected.*Quiet/);
+  clock.now += 1000;
+  clock.timer();
+  assert.equal(nodes.agents.hidden, true);
+});
 
 test('old feeds and invalid or expired observations never show current agents', async () => {
   for (const until of [undefined, null, 'invalid', '2099-01-01T00:00:00', '2099-02-30T00:00:00Z', expiry]) {

@@ -61,10 +61,10 @@ test('resume refreshes once, ignores late results and removes unverified counts'
     setTimeout: fn => timers.add(fn) && fn, clearTimeout: fn => timers.delete(fn)
   });
   const visibility = hidden => {document.hidden=hidden; events.visibilitychange?.();};
-  async function reply(index, time, verified) {
+  async function reply(index, time, verified, only) {
     const pair = requests.slice(2*index, 2*index+2);
     assert.deepEqual(pair.map(r=>r.url).sort(), [local, live]);
-    for (const {resolve} of pair) resolve({ok:!!time, json:async()=>({
+    for (const {resolve,url} of pair) resolve({ok:!!time && (!only || url===only), json:async()=>({
       built_at:'2026-12-21 '+time+' JST',days:{'2026-12-21':{verified}}
     })});
     await new Promise(resolve=>setImmediate(resolve));
@@ -92,7 +92,19 @@ test('resume refreshes once, ignores late results and removes unverified counts'
   events.pagehide({persisted:true});
   events.pageshow({persisted:true});
   assert.equal(requests.length, 8);
-  await reply(3, null);
+  await reply(3, '21:15', 11, local);
+  assert.equal(nodes.source.href, live);
+  assert.equal(nodes.stamp.textContent, 'Last record 2026-12-21 23:23 JST');
+  assert.equal(nodes['team-summary'].textContent, 'Verification 31');
+  assert.equal(timers.size, 1);
+  visibility(true);
+  visibility(false);
+  await reply(4, '23:23', 32, local);
+  assert.equal(nodes.source.href, local);
+  assert.equal(nodes['team-summary'].textContent, 'Verification 32');
+  visibility(true);
+  visibility(false);
+  await reply(5, null);
   assert.match(nodes.stamp.textContent, /Unknown/);
   assert.equal(nodes['team-summary'].textContent, '');
   assert.equal(nodes.counts.innerHTML, '');
