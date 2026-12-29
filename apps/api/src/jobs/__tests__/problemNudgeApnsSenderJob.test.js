@@ -264,6 +264,57 @@ describe('runProblemNudgeApnsSender', () => {
     expect({ peak, active, reports }).toEqual({ peak: 2, active: 0, reports: 4 });
   });
 
+  it.each([
+    [undefined, ['push']],
+    [['push'], ['push', 'other']],
+  ])('does not infer under a changed scope then dispatch under the initial scope %j', async (initial, during) => {
+    const profile = consent_scope => ({ metadata: { consent_scope } });
+    prismaMock.profile.findUnique.mockResolvedValueOnce(profile(initial))
+      .mockResolvedValueOnce(profile(during)).mockResolvedValue(profile(initial));
+    const apnsClient = acceptedClient();
+    await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    expect(apnsClient.sendAlert).not.toHaveBeenCalled();
+    expect(fetchUrls).toEqual([]);
+  });
+
+  it('suppresses a settings row that appears before the claim and then disappears', async () => {
+    prismaMock.userSetting.findUnique.mockResolvedValueOnce(null)
+      .mockResolvedValueOnce({ notificationsEnabled: true, timezone: 'UTC', language: 'en' })
+      .mockResolvedValue(null);
+    const apnsClient = acceptedClient();
+    await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    expect(apnsClient.sendAlert).not.toHaveBeenCalled();
+  });
+
+  it('does not reuse a decision on another device after observing an opt-out', async () => {
+    const apnsClient = acceptedClient();
+    const enabled = { notificationsEnabled: true, timezone: 'UTC', language: 'en' };
+    prismaMock.pushToken.findMany.mockResolvedValue(['a', 'b'].map(id => ({
+      id, deviceId: id, profileId: PROFILE_ID, token: id.repeat(64), updatedAt: new Date(0),
+    })));
+    prismaMock.userSetting.findUnique.mockResolvedValueOnce(enabled)
+      .mockResolvedValueOnce({ ...enabled, notificationsEnabled: false }).mockResolvedValue(enabled);
+    await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    expect(apnsClient.sendAlert).not.toHaveBeenCalled();
+  });
+
+  it('can claim the unsent final notice in the new timezone at the next eligible slot', async () => {
+    const { deliveries } = useDurableSendState();
+    const apnsClient = acceptedClient();
+    prismaMock.profile.findUnique.mockResolvedValue({ lastActiveAt: new Date('2026-02-01T08:00:00Z') });
+    const original = { notificationsEnabled: true, timezone: 'UTC', language: 'en' };
+    prismaMock.userSetting.findUnique.mockResolvedValueOnce(original).mockResolvedValueOnce(original)
+      .mockResolvedValue({ notificationsEnabled: true, timezone: 'Asia/Tokyo', language: 'ja' });
+    await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    expect(apnsClient.sendAlert).not.toHaveBeenCalled();
+    expect([...deliveries.values()][0].status).toBe('queued');
+    await runProblemNudgeApnsSender(new Date('2026-02-13T08:30:00Z'), { apnsClient });
+    await runProblemNudgeApnsSender(new Date('2026-02-13T12:30:00Z'), { apnsClient });
+    expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
+    expect(deliveries.size).toBe(1);
+    expect([...deliveries.values()][0]).toMatchObject({ status: 'sent', timezone: 'Asia/Tokyo', lang: 'ja' });
+  });
+
   it('limits an invalid-token update to the registration that was rejected', async () => {
     const apnsClient = acceptedClient();
     const now = new Date('2026-02-13T08:00:00Z');
@@ -843,7 +894,9 @@ describe('runProblemNudgeApnsSender', () => {
       return count;
     });
     prismaMock.nudgeDelivery.updateMany.mockImplementation(async ({ where, data }) => {
-      const row = [...deliveries.values()].find(item => item.id === where.id && where.status.in.includes(item.status));
+      const row = [...deliveries.values()].find(item => item.id === where.id &&
+        (where.status.in ? where.status.in.includes(item.status) : where.status === item.status) &&
+        ['timezone', 'lang', 'messageTitle'].every(key => !(key in where) || item[key] === where[key]));
       if (!row) return { count: 0 };
       Object.assign(row, data);
       return { count: 1 };
@@ -865,7 +918,7 @@ describe('runProblemNudgeApnsSender', () => {
     });
     prismaMock.nudgeDeliverySend.updateMany.mockImplementation(async ({ where, data }) => {
       const row = [...sends.values()].find(item => item.id === where.id);
-      if (!row || row.status !== 'queued') return { count: 0 };
+      if (!row || !(where.status.in ? where.status.in.includes(row.status) : where.status === row.status)) return { count: 0 };
       row.status = data.status;
       row.nextAttemptAt = data.nextAttemptAt;
       row.error = data.error;

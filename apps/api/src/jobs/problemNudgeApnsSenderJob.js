@@ -44,8 +44,8 @@ function scopeUnchanged(profile, initial) {
   if (!profile) return false;
   const current = profile.metadata?.consent_scope;
   if (current === undefined) return initial === undefined;
-  return Array.isArray(current) && current.includes('push') &&
-    (initial === undefined || (Array.isArray(initial) && initial.every(key => current.includes(key))));
+  return Array.isArray(current) && Array.isArray(initial) && current.includes('push') &&
+    initial.every(key => current.includes(key)) && current.every(key => initial.includes(key));
 }
 
 // Other ticks in this process may overlap. Keep only IDs, and only for this minute.
@@ -391,8 +391,10 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
     });
     if (inactivityAction === 'suppress') continue;
 
-    let currentDecision;
+    let decisionRequest;
+    let invalidated = false;
     for (const t of profileTokens) {
+      if (invalidated) break;
       const registration = {
         id: t.id, profileId, deviceId: t.deviceId, token: t.token, env, disabledAt: null,
         // PostgreSQL timestamps can be more precise than the Prisma Date.
@@ -403,11 +405,13 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
         const [latest, profile, token] = await Promise.all([
           readSettings(), readProfile(), prisma.pushToken.findFirst({ where: registration, select: { id: true } }),
         ]);
-        return token && scopeUnchanged(profile, scope) &&
-          (latest === null ? settings === null : latest?.notificationsEnabled === true) &&
+        const unchanged = scopeUnchanged(profile, scope) &&
+          (settings === null ? latest === null : latest?.notificationsEnabled === true) &&
           (latest?.timezone || 'UTC') === timezone && normalizeCatalogLang(latest?.language || 'en') === lang &&
           decideInactivityReminder({ enabled: inactivityStopEnabled(), lastAppOpenMs: lastAppOpenTimestamp(profile.lastActiveAt),
-            nowMs: Date.now(), finalNoticeAlreadySent: false }) === inactivityAction && Date.now() < deadline;
+            nowMs: Date.now(), finalNoticeAlreadySent: false }) === inactivityAction;
+        if (!unchanged) invalidated = true;
+        return unchanged && token && Date.now() < deadline;
       };
       const sendOne = async ({ scheduledTime: dueSlot, slotIndex, finalNotice = false }) => {
         if (!finalNotice && !isSlotDue({ nowUtc, timezone, scheduledTime: dueSlot })) return;
@@ -421,7 +425,7 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
         const deliveryDayLocal = finalNotice ? FINAL_NOTICE_DAY_YMD : toLocalDateString(nowUtc, timezone);
         const variantIndex = finalNotice ? 0 : slotIndex;
 
-        // Reuse the persisted assignment before reading mutable user state.
+        // A previously claimed slot might already have reached APNs.
         const snapshot = await prisma.nudgeDelivery.findFirst({ where: {
           profileId, problemType, scheduledTime,
           deliveryDayLocal: new Date(`${deliveryDayLocal}T00:00:00.000Z`),
@@ -440,14 +444,14 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
         } else {
           // This schema has no consent snapshot. Only the same tick can establish
           // that the original scope still covers a fallback after a rejection.
-          if (snapshot && !currentDecision) return;
+          if (snapshot && !decisionRequest) return;
           try {
-            currentDecision ??= await managerPushDecision({ profileId, deliveryDayLocal, scheduledTime, lang, deadline, scope });
+            decisionRequest ??= managerPushDecision({ profileId, deliveryDayLocal, scheduledTime, lang, deadline, scope });
+            decision = await decisionRequest;
           } catch {
             logger.warn('Manager unavailable; push suppressed (no catalogue fallback)');
             return;
           }
-          decision = currentDecision;
           if (!decision?.send || (snapshot && snapshot.id !== decision.delivery_id)) return;
         }
         if (reports.size >= 2) await Promise.race(reports);
@@ -613,13 +617,16 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
         try {
           if (Date.now() >= deadline) return;
           dispatchClaimed = await prisma.$transaction(async tx => {
+            // An unsent final notice keeps a lifetime key across timezone changes.
+            const display = { messageTitle: title, lang, timezone };
             const parent = await tx.nudgeDelivery.updateMany({
               where: {
                 id: deliveryId, profileId, status: { in: ['queued', 'failed'] },
-                messageDetail: detail, messageBody: hook, messageTitle: title, lang, timezone,
+                problemType, scheduledTime, deliveryDayLocal: deliveryDayDate,
+                messageDetail: detail, messageBody: hook, ...(finalNotice ? {} : display),
                 sends: { some: { id: sendRow.id, pushToken: registration } },
               },
-              data: { status: 'sending', lastAttemptAt: nowUtc },
+              data: { status: 'sending', lastAttemptAt: nowUtc, ...(finalNotice ? display : {}) },
             });
             if (parent.count !== 1) return false;
             const child = await tx.nudgeDeliverySend.updateMany({
