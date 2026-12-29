@@ -120,10 +120,13 @@ test('missing redirect data is distinct from a working empty store and never bre
     } }),
     connectLambda() {}, env: {},
   })).body);
-  assert.deepEqual((await get(false)).anicca_redirect_clicks, {});
+  const empty = await get(false);
+  assert.deepEqual(empty.anicca_redirect_clicks, {});
+  assert.deepEqual(empty.anicca_store_door, { views: {}, presses: {} });
   const failed = await get(true);
   assert.equal(failed.total_pageviews, 8);
   assert.equal(failed.anicca_redirect_clicks, undefined);
+  assert.equal(failed.anicca_store_door, undefined);
 });
 
 test('a stalled optional read cannot block existing web statistics', { timeout: 1500 }, async () => {

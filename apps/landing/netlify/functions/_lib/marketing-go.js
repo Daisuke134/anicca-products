@@ -47,6 +47,7 @@ function deviceOf(ua) {
   return /macintosh|windows|x11|cros/i.test(ua) ? "computer" : "other";
 }
 
+const { registeredRedirectCode } = require("./site-hit-store");
 const { isInAppIphone, storeDoorPage } = require("./store-door-page");
 const ANICCA_WAIT_MS = 1000;
 
@@ -128,6 +129,7 @@ function makeMarketingGoHandler({
   persist,
   capturePostHog,
   recordRedirect,
+  recordDoor,
   distinctId = randomUUID,
   now = () => new Date().toISOString(),
   receiptId = randomUUID,
@@ -172,18 +174,27 @@ function makeMarketingGoHandler({
 
       // A page response and an explicit press are neither an Apple redirect nor a download.
       if (inApp || press) {
+        let doorCode = null;
         if (human && isInAppIphone(click.ua)) {
-          await countBeforeRedirect({ capture: () => capturePostHog({
+          const sinks = { capture: () => capturePostHog({
             distinctId: distinctId(),
             event: press ? "store_door_press" : "store_door_view",
             properties: { app: "anicca", source: "web_redirect", device, in_app: true, $process_person_profile: false },
-          }) }, device, "door");
+          }) };
+          if (event.path === "/go/anicca" || event.path === "/go/anicca/") {
+            doorCode = press ? registeredRedirectCode(null, header(event, "x-anicca-door-code"))
+              : registeredRedirectCode(requestedCt);
+            if (doorCode && recordDoor) {
+              sinks.counter = () => recordDoor(press ? "presses" : "views", doorCode, receivedAt);
+            }
+          }
+          await countBeforeRedirect(sinks, device, "door");
         }
         if (press) return { statusCode: 204, headers: { "cache-control": "no-store" }, body: "" };
         return {
           statusCode: 200,
           headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "no-referrer" },
-          body: storeDoorPage({ store: location.toString(), count: !routeCheck, lang }),
+          body: storeDoorPage({ store: location.toString(), count: !routeCheck, lang, doorCode }),
         };
       }
       const capture = () => capturePostHog({

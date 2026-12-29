@@ -752,6 +752,49 @@ test("a campaign name cannot inject markup into the in-app page", async () => {
   assert.ok(!body.includes("alert(1)</script>"));
 });
 
+test("registered in-app views and presses stay separate from redirects and personal data", async () => {
+  const store = require("./memory-store")();
+  const { recordAniccaDoor } = require("../site-hit-store");
+  const { statsHandler } = require("../../stats");
+  const code = "ig_anicca.en_twin88";
+  const hash = require("node:crypto").createHash("sha256").update(code).digest("hex");
+  const captures = [], writes = [];
+  const now = new Date();
+  const handle = makeMarketingGoHandler({ products, persist: async () => {}, now: () => now,
+    capturePostHog: async x => captures.push(x), recordRedirect: async () => writes.push("redirect"),
+    recordDoor: (...args) => recordAniccaDoor(store, ...args) });
+  const req = event("anicca", "GET", { ct: code });
+  req.headers = { "user-agent": WEBVIEW, "x-real-ip": "203.0.113.27" };
+  const page = await handle(req);
+  assert.equal(page.statusCode, 200);
+  let click, post;
+  const script = [...page.body.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)[1];
+  require("node:vm").runInNewContext(script, {
+    document: { getElementById: () => ({ addEventListener: (_, fn) => { click = fn; } }) },
+    fetch: async (url, options) => { post = { url, ...options }; },
+  });
+  click();
+  assert.equal(post.url, "/go/anicca");
+  assert.equal(post.headers["x-anicca-door-code"], hash);
+  assert.equal(post.credentials, "omit");
+  const press = { ...req, httpMethod: post.method, queryStringParameters: {}, headers: { ...req.headers, ...post.headers } };
+  assert.equal((await handle(press)).statusCode, 204);
+  await handle({ ...press, headers: { ...press.headers, "x-anicca-door-code": "f".repeat(64) } });
+  await handle({ ...req, queryStringParameters: { ct: "private-input" } });
+  await handle({ ...req, queryStringParameters: { ct: code, diagnostic: "1" } });
+  const stats = JSON.parse((await statsHandler({ httpMethod: "GET" }, {
+    getStore: () => store, connectLambda() {}, env: {},
+  })).body);
+  const day = { [now.toISOString().slice(0, 10)]: { [hash]: 1 } };
+  assert.deepEqual(stats.anicca_store_door, { views: day, presses: day });
+  assert.deepEqual(stats.anicca_redirect_clicks, {});
+  assert.equal(writes.length, 0);
+  for (const c of captures.filter(c => c.event.startsWith("store_door_"))) {
+    assert.doesNotMatch(JSON.stringify(c), /private-input|203\.0\.113|AppleWebKit|twin88/);
+    assert.ok(!JSON.stringify(c).includes(hash));
+  }
+});
+
 test("the fallback button reports only the press, never another redirect or the raw visitor", async () => {
   const visits = [], captures = [];
   const handle = makeMarketingGoHandler({ products, persist: async () => {}, capturePostHog: async x => captures.push(x), recordRedirect: async ct => visits.push(ct) });

@@ -26,7 +26,9 @@ function isInAppIphone(ua) {
 const attr = (value) => String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const js = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 
-function storeDoorPage({ store, count, lang }) {
+function storeDoorPage({ store, count, lang, doorCode }) {
+  const pressHeaders = { "x-anicca-store-door": "press" };
+  if (doorCode) pressHeaders["x-anicca-door-code"] = doorCode;
   const t = TEXT[lang === "ja" ? "ja" : "en"];
   return `<!doctype html><html lang="${lang === "ja" ? "ja" : "en"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>${t.title}</title>
 <script>
@@ -43,7 +45,7 @@ main{width:min(100%,27rem);padding:var(--spacing-6) var(--spacing-5)}h1{font-fam
 a{display:flex;align-items:center;justify-content:center;min-height:3.25rem;margin:0 0 var(--spacing-5);border-radius:var(--radius-element);background:var(--color-accent);color:var(--color-on-accent);font-weight:var(--font-weight-semibold);text-decoration:none}a:focus-visible{outline:3px solid var(--color-text-accent);outline-offset:2px}.h{color:var(--color-text-secondary)}
 </style></head><body><main><h1>${t.title}</h1><p>${t.lead}</p><a id="open" href="${attr(store)}">${t.button}</a><p class="h">${t.hint}</p></main>${count ? `<script>
 document.getElementById("open").addEventListener("click",function(){try{
-  fetch("/go/anicca",{method:"POST",headers:{"x-anicca-store-door":"press"},keepalive:true,redirect:"error",referrerPolicy:"no-referrer",credentials:"omit"}).catch(function(){})
+  fetch("/go/anicca",{method:"POST",headers:${js(pressHeaders)},keepalive:true,redirect:"error",referrerPolicy:"no-referrer",credentials:"omit"}).catch(function(){})
 }catch(e){}});
 </script>` : ""}</body></html>`;
 }

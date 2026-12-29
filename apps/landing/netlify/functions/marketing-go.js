@@ -1,6 +1,6 @@
 const { makeMarketingGoHandler, makePostHogCapture, makeSupabasePersist } = require("./_lib/marketing-go");
 const { connectLambda, getStore } = require("@netlify/blobs");
-const { openCounterStore, recordAniccaRedirect } = require("./_lib/site-hit-store");
+const { openCounterStore, recordAniccaRedirect, recordAniccaDoor } = require("./_lib/site-hit-store");
 
 const PRODUCTS = {
   ai: {
@@ -32,6 +32,10 @@ exports.handler = async (event) => {
     persist: receiptConfigured ? makeSupabasePersist({ url: supabaseUrl, serviceKey })
       : async () => { throw new Error("Receipt storage unavailable"); },
     capturePostHog: makePostHogCapture(),
+    recordDoor: async (stage, key, receivedAt) => {
+      if (event.blobs) connectLambda(event);
+      await recordAniccaDoor(openCounterStore(getStore), stage, key, receivedAt);
+    },
     recordRedirect: async (ct, receivedAt) => {
       if (event.blobs) connectLambda(event);
       await recordAniccaRedirect(openCounterStore(getStore), ct, receivedAt);

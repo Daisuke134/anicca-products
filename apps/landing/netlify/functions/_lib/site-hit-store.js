@@ -11,7 +11,9 @@ const EBOOK_CHECKOUTS = new Map([
 const EBOOK_CODES = [...EBOOK_CHECKOUTS.keys()];
 const COUNTERS_KEY = 'counters';
 const REDIRECT_KEY = 'anicca-store-redirects';
-const REDIRECT_CODES = new Set([...require('./anicca-redirect-codes.json'), 'other']);
+const REGISTERED = new Set(require('./anicca-redirect-codes.json'));
+const REDIRECT_CODES = new Set([...REGISTERED, 'other']);
+const DOOR_KEY = 'anicca-store-door';
 const MAX_PATH_LEN = 180;
 const MAX_ATTR_LEN = 64;
 const MAX_ATTR_VALUES = 200;
@@ -259,12 +261,36 @@ async function loadAniccaRedirects(store) {
 }
 
 async function recordAniccaRedirect(store, ct, receivedAt) {
-  const key = createHash('sha256').update(ct).digest('hex');
+  const key = registeredRedirectCode(ct) || 'other';
   const day = receivedAt.toISOString().slice(0, 10);
   await updateCounter(store, REDIRECT_KEY, raw => {
     const days = recentClicks(raw, new Date(), REDIRECT_CODES);
-    bumpMap(days[day] ??= {}, REDIRECT_CODES.has(key) ? key : 'other');
+    bumpMap(days[day] ??= {}, key);
     return days;
+  });
+}
+
+function registeredRedirectCode(ct, submittedDigest) {
+  const key = ct ? createHash('sha256').update(ct).digest('hex') : submittedDigest;
+  return REGISTERED.has(key) ? key : null;
+}
+
+function recentDoor(raw) {
+  const now = new Date();
+  return { views: recentClicks(raw?.views, now, REGISTERED), presses: recentClicks(raw?.presses, now, REGISTERED) };
+}
+
+async function loadAniccaDoor(store) {
+  return recentDoor(await readLatest(store, DOOR_KEY, 'get'));
+}
+
+async function recordAniccaDoor(store, stage, key, receivedAt) {
+  if (!REGISTERED.has(key) || !['views', 'presses'].includes(stage)) return;
+  const day = receivedAt.toISOString().slice(0, 10);
+  await updateCounter(store, DOOR_KEY, raw => {
+    const next = recentDoor(raw);
+    bumpMap(next[stage][day] ??= {}, key);
+    return next;
   });
 }
 
@@ -357,5 +383,8 @@ module.exports = {
   recordHit,
   recordAniccaRedirect,
   loadAniccaRedirects,
+  registeredRedirectCode,
+  loadAniccaDoor,
+  recordAniccaDoor,
   publicStats,
 };
