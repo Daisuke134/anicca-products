@@ -9,7 +9,7 @@ permissions:
 jobs:
   capture:
     if: github.ref == 'refs/heads/test/anicca-store-webkit-1229'
-    runs-on: macos-26
+    runs-on: macos-15-intel
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
