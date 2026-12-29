@@ -42,7 +42,7 @@ test("redirect counter records only successful human Anicca GETs at receipt time
   });
   for (const [request, status] of [
     [event("anicca", "GET", { ct: "Link_A" }), 302],
-    [event("anicca", "GET", { ct: "fail" }), 503],
+    [event("anicca", "GET", { ct: "fail" }), 302],
     [event("anicca", "GET", { diagnostic: "1" }), 302],
     [event("anicca", "GET", { check: "1" }), 302],
     [event("anicca", "HEAD"), 302],
@@ -53,10 +53,10 @@ test("redirect counter records only successful human Anicca GETs at receipt time
     [goEvent("curl/8"), 302],
     [goEvent(BROWSER_UA + " AniccaCheck"), 302],
   ]) assert.equal((await handler(request)).statusCode, status);
-  assert.deepEqual(writes, [["Link_A", new Date(before)]]);
+  assert.deepEqual(writes, [["Link_A", new Date(before)], ["fail", new Date("2026-12-26T00:00:00.000Z")]]);
 });
 
-test("additional counter failure or delay preserves the redirect", { timeout: 1000 }, async () => {
+test("additional counter failure or delay preserves the redirect", { timeout: 2500 }, async () => {
   let calls = 0;
   const handler = makeMarketingGoHandler({
     products,
@@ -130,6 +130,7 @@ test("Anicca app slug captures an anonymous PostHog event before preserving Appl
       bot_reason: "",
       visitor_ip: "",
       user_agent: BROWSER_UA,
+      device: "computer",
       http_method: "GET",
       referrer: "",
       $raw_user_agent: BROWSER_UA,
@@ -187,16 +188,32 @@ test("Anicca app slug without ct still redirects to the App Store with a default
   }
 });
 
-test("Anicca app slug fails closed if PostHog does not accept the event", async () => {
+test("a person still reaches the App Store when PostHog does not accept the event", async () => {
   const handler = makeMarketingGoHandler({
     products,
     persist: async () => {},
     capturePostHog: async () => { throw new Error("capture unavailable"); },
   });
   const response = await handler(event("anicca", "GET", { ct: "campaign-test" }));
-  assert.equal(response.statusCode, 503);
-  assert.equal(response.headers.location, undefined);
-  assert.doesNotMatch(response.body, /capture unavailable/);
+  assert.equal(response.statusCode, 302);
+  assert.equal(response.headers.location, "https://apps.apple.com/app/id6755129214?ct=campaign-test&pt=93486075&mt=8");
+});
+
+test("an Android phone gets the one-minute sit, everyone else the App Store", async () => {
+  const captures = [];
+  const handler = makeMarketingGoHandler({ products, persist: async () => {}, capturePostHog: async (x) => captures.push(x) });
+  const android = "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36";
+  const iphone = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1";
+  const go = async (ua, lang) => {
+    const request = event("anicca", "GET", { ct: "tt_jp" });
+    request.headers = { "user-agent": ua, "accept-language": lang };
+    return (await handler(request)).headers.location;
+  };
+  assert.equal(await go(android, "ja-JP,ja;q=0.9"), "https://aniccaai.com/sit/?lang=ja&from=android");
+  assert.equal(await go(android, "en-US"), "https://aniccaai.com/sit/?lang=en&from=android");
+  for (const ua of [iphone, BROWSER_UA]) assert.match(await go(ua, "ja"), /^https:\/\/apps\.apple\.com\/app\/id6755129214/);
+  assert.deepEqual(captures.map((x) => [x.event, x.properties.device]),
+    [["go_android_to_sit", "android"], ["go_android_to_sit", "android"], ["app_store_click", "ios"], ["app_store_click", "computer"]]);
 });
 
 test("routes ebook tokens only to their fixed product page", async () => {
@@ -559,4 +576,192 @@ test("only an exact registered Anicca campaign and page pair reaches the App Sto
       assert.deepEqual(url.searchParams.getAll("ppid"), pages, `${method} ${slug} ${JSON.stringify(query)}`);
     }
   }
+});
+
+test("Anicca observes both counters in parallel with one deadline, even if neither resolves", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  t.mock.method(console, "error", () => {});
+  const started = [];
+  const wait = name => {
+    started.push(name);
+    t.mock.timers.tick(15); // Simulate synchronous setup before the asynchronous wait.
+    return new Promise(() => {});
+  };
+  const handle = makeMarketingGoHandler({
+    products, persist: async () => {},
+    capturePostHog: () => wait("capture"), recordRedirect: () => wait("counter"),
+  });
+  const pending = handle(event("anicca"));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(started.sort(), ["capture", "counter"]);
+  t.mock.timers.tick(970);
+  const result = await Promise.race([pending, new Promise(resolve => setImmediate(() => resolve(null)))]);
+  assert.equal(result?.statusCode, 302, "deadline includes both 15ms setup steps");
+  assert.ok(console.error.mock.calls.some(c => /timeout/.test(c.arguments.join(" "))));
+});
+
+test("missing or broken analytics never leak input or prevent Anicca redirects", async (t) => {
+  t.mock.method(console, "error", () => {});
+  t.mock.method(console, "log", () => {});
+  const logs = () => [console.error, console.log].flatMap(m => m.mock.calls.flatMap(c => c.arguments)).join(" ");
+  for (const capturePostHog of [undefined, () => { throw null; }, async () => { throw new Error("secret-test-message"); }]) {
+    const handle = makeMarketingGoHandler({
+      products: { ...products, ho: { ...products.ho, slug: "honne" } }, providerToken: "123456",
+      persist: async () => {}, capturePostHog,
+    });
+    const req = event("anicca", "GET", { ct: "untrusted-text" });
+    req.headers["user-agent"] = "Mozilla/5.0 (iPhone) synthetic-agent";
+    req.headers["x-nf-client-connection-ip"] = "192.0.2.150";
+    assert.equal((await handle(req)).statusCode, 302);
+    assert.equal((await handle(event("honne"))).statusCode, 503);
+    assert.doesNotMatch(logs(), /secret-test-message|untrusted-text|synthetic-agent|192\.0\.2\.150/);
+  }
+  assert.ok(console.error.mock.calls.length >= 3);
+});
+
+test("Android sit stays separate from store attribution even with a known Apple page and broken analytics", async () => {
+  const captures = [], writes = [];
+  const handle = makeMarketingGoHandler({
+    products: { ...products, ai: { ...products.ai, customProductPages: { sns: "registered" } } },
+    persist: async () => {}, capturePostHog: async entry => { captures.push(entry); throw null; },
+    recordRedirect: async (...args) => writes.push(args),
+  });
+  for (const [method, extra, ua, expected] of [
+    ["GET", {}, "Mozilla/5.0 (Linux; Android 15)", "aniccaai.com"],
+    ["HEAD", {}, "Mozilla/5.0 (Linux; Android 15)", "apps.apple.com"],
+    ["GET", { diagnostic: "1" }, "Mozilla/5.0 (Linux; Android 15)", "apps.apple.com"],
+    ["GET", {}, "Mozilla/5.0 (Linux; Android 15) Googlebot", "apps.apple.com"],
+  ]) {
+    const req = event("anicca", method, { ct: "sns", ppid: "registered", ...extra });
+    req.headers["user-agent"] = ua;
+    const response = await handle(req);
+    assert.equal(response.statusCode, 302);
+    assert.equal(new URL(response.headers.location).hostname, expected);
+  }
+  assert.equal(captures[0].event, "go_android_to_sit");
+  assert.ok(captures.slice(1).every(c => c.event === "app_store_click_nonhuman"));
+  assert.equal(Object.hasOwn(captures[0].properties, "pt"), false);
+  assert.equal(Object.hasOwn(captures[0].properties, "ppid"), false);
+  assert.deepEqual(writes, []);
+});
+
+test("only the fixed Anicca link is independent of Supabase configuration", async t => {
+  const env = ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"];
+  const restore = env.map(name => process.env[name]);
+  t.after(() => env.forEach((k,i) => restore[i] === undefined ? delete process.env[k] : process.env[k] = restore[i]));
+  env.forEach(k => delete process.env[k]);
+  t.mock.method(globalThis, "fetch", async () => ({ ok: false, status: 503 }));
+  for (const path of ["/go/anicca", "/go/anicca/", "/.netlify/functions/marketing-go/anicca"]) {
+    const req = event("anicca", "GET", { diagnostic: "1" });
+    req.path = path;
+    const res = await productionHandler.handler(req);
+    assert.equal(res.statusCode, 302);
+    assert.equal(new URL(res.headers.location).pathname, "/app/id6755129214");
+  }
+  assert.equal((await productionHandler.handler(event("ai_abcdefghijklmnopqrst"))).statusCode, 503);
+});
+
+test("a 300ms PostHog capture completes within the 1s Anicca budget without dropping the count", async () => {
+  let delivered = false;
+  const capturePostHog = makePostHogCapture({
+    apiKey: "phc_test",
+    fetchImpl: async (_url, opts) => await new Promise((resolve, reject) => {
+      const t = setTimeout(() => { delivered = true; resolve({ ok: true, status: 200 }); }, 300);
+      opts.signal?.addEventListener("abort", () => { clearTimeout(t); reject(opts.signal.reason); });
+    }),
+  });
+  const handle = makeMarketingGoHandler({ products, persist: async () => {}, capturePostHog });
+  const res = await handle(event("anicca", "GET", { ct: "slow-ok" }));
+  assert.equal(res.statusCode, 302);
+  assert.equal(delivered, true);
+});
+
+test("leading whitespace in Accept-Language still selects Japanese for Android sit", async () => {
+  const handle = makeMarketingGoHandler({ products, persist: async () => {}, capturePostHog: async () => {} });
+  const req = event("anicca", "GET", { ct: "tt_jp" });
+  req.headers = {
+    "user-agent": "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36",
+    "accept-language": " ja-JP,ja;q=0.9",
+  };
+  const res = await handle(req);
+  assert.equal(res.statusCode, 302);
+  assert.equal(res.headers.location, "https://aniccaai.com/sit/?lang=ja&from=android");
+});
+
+const WEBVIEW = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148";
+
+test("an iPhone in-app browser gets a page that jumps at once and keeps a button", async () => {
+  const captures = [];
+  const handler = makeMarketingGoHandler({ products, persist: async () => {}, capturePostHog: async (x) => captures.push(x) });
+  const go = (ua, lang, query = {}) => {
+    const request = event("anicca", "GET", { ct: "x_jp", ...query });
+    request.headers = { "user-agent": ua, "accept-language": lang };
+    return handler(request);
+  };
+  const store = "https://apps.apple.com/app/id6755129214?ct=x_jp&pt=93486075&mt=8";
+  for (const app of [" Twitter for iPhone/11.40", " Instagram 360.0", " musical_ly_38.1.0 BytedanceWebview/d8a21c6", " Safari Line/15.1.0", ""]) {
+    const res = await go(WEBVIEW + app, "ja-JP");
+    assert.equal(res.statusCode, 200, app);
+    assert.match(res.headers["content-type"], /text\/html/);
+    assert.ok(res.body.includes(`location.replace(${JSON.stringify(store)})`));
+    assert.ok(res.body.includes(`href="${store.replace(/&/g, "&#38;")}"`));
+    assert.match(res.body, /App Storeで「アニッチャ」と検索/);
+  }
+  assert.match((await go(WEBVIEW, "en-US")).body, /search “anicca” in the App Store/);
+  assert.equal(captures.at(-1).event, "store_door_view");
+  assert.equal(captures.at(-1).properties.in_app, true);
+
+  const press = await go(WEBVIEW, "en-US", { via: "door" });
+  assert.equal(press.statusCode, 200);
+  assert.equal(captures.at(-1).event, "store_door_view");
+});
+
+test("a campaign name cannot inject markup into the in-app page", async () => {
+  const handler = makeMarketingGoHandler({ products, persist: async () => {}, capturePostHog: async () => {} });
+  const request = event("anicca", "GET", { ct: `"></a><script>alert(1)</script>'` });
+  request.headers = { "user-agent": WEBVIEW };
+  const { body } = await handler(request);
+  assert.equal(body.match(/<script>/g).length, 2);
+  assert.ok(!body.includes("alert(1)</script>"));
+});
+
+test("the fallback button reports only the press, never another redirect or the raw visitor", async () => {
+  const visits = [], captures = [];
+  const handle = makeMarketingGoHandler({ products, persist: async () => {}, capturePostHog: async x => captures.push(x), recordRedirect: async ct => visits.push(ct) });
+  const req = event("anicca", "GET", { ct: "private-input", via: "door" });
+  req.headers = { "user-agent": WEBVIEW, "referer": "https://example.com/private-input", "x-real-ip": "203.0.113.27" };
+  const { headers, body } = await handle(req);
+  assert.equal(headers["referrer-policy"], "no-referrer");
+  assert.match(body, /<noscript><meta http-equiv="refresh"/);
+  assert.ok(body.indexOf("location.replace(") < body.indexOf('rel="stylesheet"'));
+  assert.match(body, /method:"POST".*x-anicca-store-door.*press/);
+  assert.match(body, /referrerPolicy:"no-referrer"/);
+  assert.match(body, /redirect:"error"/);
+  req.httpMethod = "POST";
+  assert.equal((await handle(req)).statusCode, 405);
+  req.headers["x-anicca-store-door"] = "press";
+  assert.equal((await handle(req)).statusCode, 204);
+  assert.deepEqual(visits, []);
+  assert.deepEqual(captures.map(c => c.event), ["store_door_view", "store_door_press"]);
+  for (const x of captures) {
+    assert.doesNotMatch(JSON.stringify(x), /private-input|203\.0\.113|AppleWebKit|visitor_ip|raw_user_agent|referrer/);
+    assert.equal(x.properties.$process_person_profile, false);
+  }
+  req.path = "/go/ho";
+  assert.equal((await handle(req)).statusCode, 405);
+});
+
+test("a labelled route check exercises actual device routing without adding any measurements", async () => {
+  const calls = [];
+  const handle = makeMarketingGoHandler({ products, persist: async () => {}, capturePostHog: async x => calls.push(x), recordRedirect: async ct => calls.push(ct) });
+  for (const [ua, code, target] of [[WEBVIEW, 200], [WEBVIEW+" Safari/604.1",302,"apps.apple.com"],["Android 15",302,"aniccaai.com"]]) {
+    const req = event("anicca","GET",{ct:"test_in_app",check:"route"});
+    req.headers = {"user-agent": ua};
+    const res = await handle(req);
+    assert.equal(res.statusCode, code);
+    if (target) assert.equal(new URL(res.headers.location).hostname, target);
+    else assert.doesNotMatch(res.body, /fetch\(/);
+    if (target === "aniccaai.com") assert.equal(new URL(res.headers.location).searchParams.get("diagnostic"), "1");
+  }
+  assert.deepEqual(calls, []);
 });

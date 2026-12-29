@@ -7,9 +7,9 @@ import counters from '../netlify/functions/_lib/site-hit-store.js';
 import memoryStore from '../netlify/functions/_lib/__tests__/memory-store.js';
 
 const html = readFileSync(new URL('../public/sit/index.html', import.meta.url), 'utf8');
-function page(search, gtag) {
+function page(search, gtag, share) {
   const nodes = Object.fromEntries([...html.matchAll(/ id="(\w+)"/g)].map(([, id]) =>
-    [id, { style: {}, toggleAttribute() {}, focus() {} }]));
+    [id, { style: {}, toggleAttribute() {}, focus() { this.focused = true; }, remove() { this.removed = true; } }]));
   function audio(src) {
     return {
       src, play: async () => {}, pause() {},
@@ -20,7 +20,7 @@ function page(search, gtag) {
   nodes.a = audio();
   const requests = [];
   const document = { documentElement: {}, getElementById: id => nodes[id], querySelectorAll: () => [] };
-  const navigator = { language: 'en', sendBeacon(url, body) {
+  const navigator = { language: 'en', share, sendBeacon(url, body) {
     assert.equal(url, '/.netlify/functions/hit');
     requests.push(body.text().then(JSON.parse));
     return true;
@@ -37,6 +37,9 @@ test('only a successful start reports the allowlisted source, without changing t
     ['?lang=en&from=home', 'home'],
     ['?from=elder&ct=sit-friend', 'friend'],
     ['?from=home&from=elder', ''],
+    ['?from=android&from=home', ''],
+    ['?from=android-extra', ''],
+    ['?from=android&ct=sit-friend', 'friend'],
     ['?from=private&ct=secret', ''],
     ['', ''],
   ]) {
@@ -60,6 +63,32 @@ test('only a successful start reports the allowlisted source, without changing t
     for (const path of ['/sit', '/sit/start', '/sit/done']) {
       assert.deepEqual(stats.paths[path].ref, ['elder', 'home'].includes(source) ? { ['sit-' + source]: 1 } : {});
     }
+  }
+});
+
+test('Android can finish, share and replay in both languages without returning to the store', async () => {
+  for (const lang of ['ja', 'en']) {
+    const events = [], shares = [];
+    const sit = page('?lang=' + lang + '&from=android&ct=unknown&private=secret',
+      (...args) => events.push(args), async data => shares.push(data.url));
+    assert.equal(sit.a.src, '/sit/' + lang + '.mp3');
+    assert.equal(sit.app.href, undefined);
+    assert.equal(sit.store.removed, true);
+    assert.match(html, /<div id="store"><h2 data-t="g"[^>]*><\/h2><p data-t="p"><\/p><a [^>]*id="app"[^>]*><\/a><\/div>/);
+    assert.equal(events.length, 0);
+    await sit.go.onclick();
+    reachEnd(sit.a, ranges([0, 64]));
+    assert.equal(sit.s2.hidden, false);
+    assert.equal(sit.cap2.focused, true);
+    await sit.sh.onclick();
+    assert.deepEqual(shares, ['https://aniccaai.com/sit/?ct=sit-friend']);
+    await sit.re.onclick();
+    assert.equal(sit.s1.hidden, false);
+    assert.deepEqual(events.map(([cmd, name, data]) => [cmd, name, data.page_location, data.page_referrer]),
+      Array(2).fill(['event', 'sit_start', 'https://aniccaai.com/sit/start?from=android', '']));
+    assert.deepEqual(await Promise.all(sit.requests),
+      ['/sit', '/sit/start', '/sit/done', '/sit/share', '/sit/start'].map(path =>
+        ({ t: 'pageview', path, ct: 'sit-1min', ref: 'sit-android' })));
   }
 });
 
