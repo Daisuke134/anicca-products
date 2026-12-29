@@ -41,7 +41,7 @@ const PRIVACY_PAGE_LD = {
   '@type': 'WebPage',
   name: 'Privacy Policy | Anicca',
   url: 'https://aniccaai.com/privacy/en',
-  dateModified: '2026-12-28',
+  dateModified: '2026-12-29',
 };
 
 export default function PrivacyEN() {
@@ -73,6 +73,8 @@ export default function PrivacyEN() {
         <li>From version 1.13.0: the practices you do, the choices you tap in response to the elder’s questions during setup and other routine prompts (such as what is on your mind, your meditation experience and where you spend your days) and how many of the five precepts you marked as kept. We do not send which precept you found hard. This is collected for everyone and used to improve the app.</li>
         <li>From version 1.15.0: if you let the elder choose the bell times and tap “I leave it to you” after reading about the draw, a random draw may let up to one bell a day rest. For each bell we record a random number for the draw, whether it was set to ring, the chance it had, the kind of bell, the message number, the planned time and the reason for that time, and whether you practised within two hours. We compare the bells that rang with those that rested to learn whether the bells help, and to improve the app. No bell rests on a day you say is hard. To stop the draw, choose the times yourself in the app menu.</li>
         <li>From version 1.15.0: if you let the elder choose the bell times and tap “I leave it to you” after reading the notice, or turn on “Fit each day to you with AI” in the app menu, AI plans your bells, a teaching and a sitting for the next day. About once a day the app sends our server the answers you chose (what is on your mind, your meditation experience, where you spend your days), the number of days since you began, the times, kinds and lengths of your recent practices, how many bells at each time you answered, which teachings you have heard, how many precepts you marked as kept, your app language and your time zone. We do not send your name, your diary, anything you typed, or which precept you found hard. The app does not ask for a plan on a day you say is hard. The app also tells us which teaching, how many bells, which sitting and which AI model the plan used. To stop, turn the setting off or choose the times yourself in the app menu.</li>
+        <li>Weekly teachings (when available). Only people who read the weekly notice and choose to let the elder select a week of teachings will take part. Consent to the daily plan does not carry over. Your device chooses the teaching on the day you turn this setting on, including if you turn it on again. From the next day, when you use the app and the conditions are met, AI selects one recorded teaching per day for seven days starting with the request day. Your device decides whether and when to ring the bells and how long to meditate. You can stop new requests by withdrawing consent. The app also skips requests while you set your own times or on a day you say is hard.</li>
+        <li>For weekly selection, the app sends our server the concern you selected, your app language, confirmation that this is not a hard day, your UTC offset to work out the local date, and records for the seven days ending yesterday. For each day these include your total minutes of sitting and walking, whether you recorded a kind act and, if you reviewed all five precepts, how many you marked as kept. Missing values stay unknown. If all seven days are blank, the app makes no request.</li>
         <li>Subscription status information (managed via App Store / RevenueCat)</li>
         <li>Support communications (e.g., emails you send to our support address)</li>
       </ul>
@@ -120,7 +122,8 @@ export default function PrivacyEN() {
         <li>Mixpanel (product analytics)</li>
         <li>Singular (mobile measurement/attribution)</li>
         <li>Railway / hosting providers (API hosting and operational logs)</li>
-        <li>AI providers for the elder’s daily plan, from version 1.15.0 and only if you accept it: OpenRouter, which passes the request to Anthropic. They receive the items listed in section 3 except your time zone, without your name, account or device identifier.</li>
+        <li>AI providers for the elder’s daily plan, from version 1.15.0 and only if you accept it: OpenRouter, which passes the request to Anthropic. They receive the items listed for the daily plan in section 3 except your time zone, without your name, account or device identifier.</li>
+        <li>For weekly teachings, we skip new AI requests if the configured endpoint or model differs from the one we specify. OpenRouter passes only your selected concern, language and the seven days of records described in section 3 to Anthropic. Neither provider receives dates, your UTC offset, whether the day is hard, your name, account or device identifiers, individual precept answers, diary entries or free text from you.</li>
         <li>AI providers for chat in earlier versions. With your consent, the app sends your message, language and recent conversation to our server for text chat. Our server may pass them to an AI provider to generate a reply. Your profile syncs separately. Features that use your profile may also send relevant details to the provider. We exclude the name, age and gender fields from your setup profile when sending chat requests. Anything you type in a message can be sent as part of that message.</li>
       </ul>
 
@@ -166,6 +169,9 @@ export default function PrivacyEN() {
         <li>To manage calls and usage limits, we record the consent status, notice version, update time, call ID and call status for your account. Withdrawing audio consent does not automatically delete these records.</li>
         <li>The app keeps pending research uploads separately for each account or guest on the device. Our server links received records to a coded identifier. Once a withdrawal is recorded, we exclude that identity’s records from research counts.</li>
         <li>The elder’s daily plans: kept on our server for about 30 days under a code that stands for you, then deleted. The latest plan is also kept on your device.</li>
+        <li>The weekly selection applies for seven days starting on the day it is made. Our server keeps the start date, UTC offset, language, reservation status and order of teachings for about 30 days under a code that stands for you. The next time the server saves a new plan, it deletes records older than 30 days.</li>
+        <li>To compare days when you practised after seeing a teaching, your device alone keeps the date and time you first saw it, how it was selected (for example, by AI or your device), your kind act count and whether you had reviewed all five precepts at that point, and whether you did each practice later that day. It keeps the last 28 calendar days. If you pause, it clears older entries the next time it uses these records. Withdrawing consent clears the weekly schedule and comparison records on your device.</li>
+        <li>To track what we pay for AI, we keep the time of each request, model, usage and cost without personal identifiers, answers or practice records. Separately, to count people each month, we use a code for each person and their request count for the current and previous month in UTC. Older entries are removed the next time the service starts, handles a plan request or processes a deletion. When you delete your account, we delete your reservations, plans and monthly entries. Cost records without personal identifiers remain.</li>
         <li>Authentication tokens (if any): Stored on device and deleted upon logout or invalidation</li>
         <li>Support history: Stored for a reasonable period to respond and maintain records</li>
       </ul>
@@ -210,7 +216,7 @@ export default function PrivacyEN() {
         <a href="/about" className="underline">About Anicca →</a>
       </p>
 
-      <p className="mt-12 text-right text-sm text-muted-foreground">Last Updated: <time dateTime="2026-12-28">December 28, 2026</time></p>
+      <p className="mt-12 text-right text-sm text-muted-foreground">Last Updated: <time dateTime="2026-12-29">December 29, 2026</time></p>
     </main>
   );
 }
