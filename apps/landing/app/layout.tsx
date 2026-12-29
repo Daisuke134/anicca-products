@@ -1,6 +1,6 @@
-const SITE_TITLE = 'Anicca — the Buddhist company to end suffering';
+const SITE_TITLE = 'Anicca — Buddhist app for hard days';
 const SITE_DESCRIPTION =
-  "Anicca is a Buddhist company working to end suffering. In our iPhone app, an AI elder offers one small practice at a time, from a short talk to a minute of meditation.";
+  "Anicca is a Buddhist company working to end suffering. In our iPhone app, Anicca — our cute mascot with a sweet girl's voice — offers one small practice at a time, from a short talk to a minute of meditation.";
 
 export const metadata = {
   title: SITE_TITLE,
