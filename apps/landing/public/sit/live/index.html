@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Sit together | Anicca</title>
+<meta name="description" content="Join a shared meditation with the AI elder’s recorded voice and bell. 長老の声と鐘を、同じ時間に。">
+<link rel="canonical" href="https://aniccaai.com/sit/live/">
+<link rel="stylesheet" href="/sit/anicca-web.tokens.css">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; align-items: center;
+  color: var(--color-text-primary); background: var(--color-background-body);
+  font-family: var(--font-family-body); font-size: var(--text-body-size); line-height: var(--text-body-leading) }
+header, main { width: min(100%, 32rem); padding: var(--spacing-4) var(--spacing-6) }
+header { display: flex; justify-content: space-between; align-items: center }
+strong, h1 { font-family: var(--font-family-heading) }
+strong { font-size: var(--text-heading-3-size); font-weight: var(--text-heading-3-weight) }
+main { margin: auto; padding-top: var(--spacing-0); text-align: center }
+h1 { margin: var(--spacing-1) 0 var(--spacing-3); font-weight: var(--text-heading-1-weight);
+  font-size: var(--text-heading-1-size); line-height: var(--text-heading-1-leading) }
+p { margin: var(--spacing-2) auto; text-wrap: pretty }
+#kind, #delay { font-size: var(--text-supporting-size); color: var(--color-text-secondary) }
+#about { max-width: 26rem }
+svg { display: block; width: min(66%, 28svh, 16rem); margin: 0 auto var(--spacing-3) }
+#bg { fill: var(--color-background-green) }
+#en { fill: none; stroke: var(--color-border); stroke-width: 3 }
+.playing #en { stroke: var(--color-accent); stroke-width: 7 }
+#status { min-height: 3lh; max-width: 25rem; display: grid; place-content: center;
+  color: var(--color-text-secondary); margin: var(--spacing-3) auto }
+.playing #status { color: var(--color-text-primary); font-family: var(--font-family-heading) }
+a, button { display: inline-flex; min-height: var(--spacing-11); align-items: center; justify-content: center;
+  font: inherit; cursor: pointer; border-radius: var(--radius-full); text-underline-offset: var(--spacing-1) }
+a { color: var(--color-text-accent) }
+#language { padding: 0 var(--spacing-3) }
+#solo { margin-top: var(--spacing-3) }
+button { width: min(100%, 20rem); min-height: var(--spacing-12); padding: var(--spacing-3) var(--spacing-6);
+  background: var(--color-accent); color: var(--color-on-accent); font-weight: var(--text-large-weight); border: none }
+.playing button { background: var(--color-background-inverted); color: var(--color-on-dark) }
+:focus-visible { outline: var(--spacing-0-5) solid var(--color-text-accent); outline-offset: var(--spacing-1) }
+a:hover { background: var(--color-overlay-hover) }
+button:hover { box-shadow: inset 0 0 0 100vmax var(--color-overlay-hover) }
+button:active, a:active { box-shadow: inset 0 0 0 100vmax var(--color-overlay-pressed) }
+</style>
+<script defer src="/sit/live/hls.light.min.js"></script>
+<script defer src="/sit/live/player.js"></script>
+</head>
+<body>
+<header><strong>Anicca</strong><a id="language" href="/sit/live/?lang=ja" lang="ja">日本語</a></header>
+<main id="room">
+  <!-- sit-elder -->
+  <p id="kind">One-minute meditation</p>
+  <h1 id="title">Sit together</h1>
+  <p id="about">A recording of the AI elder and a bell plays on a shared loop.</p>
+  <p id="status" role="status"></p>
+  <div><button id="join" type="button">Join now</button></div>
+  <a id="solo" href="/sit/">Sit on your own from the beginning</a>
+  <p id="delay"></p>
+</main>
+</body>
+</html>

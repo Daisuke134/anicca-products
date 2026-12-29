@@ -55,6 +55,25 @@
   path = "/ja"
   function = "markdown-home"
 
+# A shared live playlist over static audio. No timer or background job.
+[[edge_functions]]
+  path = "/sit/live/ja.m3u8"
+  function = "sit-live"
+
+[[edge_functions]]
+  path = "/sit/live/en.m3u8"
+  function = "sit-live"
+
+[[headers]]
+  for = "/sit/live/ja/*.ts"
+  [headers.values]
+    Content-Type = "video/mp2t"
+
+[[headers]]
+  for = "/sit/live/en/*.ts"
+  [headers.values]
+    Content-Type = "video/mp2t"
+
 [[redirects]]
   from = "/life-manager"
   to = "/"

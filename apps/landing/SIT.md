@@ -18,3 +18,13 @@
 - 計測はクリック数・ページの閲覧数と区別するため、仮想の `page_view` を増やさない。[GA4 Data API](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema) の `eventName=sit_start` に絞り、`pagePathPlusQueryString` 別の `eventCount` を読む。イベントの [page_location](https://developers.google.com/analytics/devguides/collection/ga4/reference/config#page_location) は既定の公開ホストと `/sit/start?from=elder`（記事・一覧）、`/sit/start?from=home`（トップ）、`/sit/start?from=friend`（共有）、`/sit/start?from=android`（Android転送）、それ以外は `/sit/start`。追加情報は固定値だけ。任意のクエリ、記事名、個人情報を計測に渡さない。入口の指定はアクセス解析の補助であり、本人や因果関係を特定できない。
 - 自社の集計でも入口を読めるように、既存の `/sit`、`/sit/start`、`/sit/done`、`/sit/share` の1回の送信に限り、記事・トップ・Android転送のときだけ `ref` を `sit-elder`、`sit-home`、`sit-android` のいずれかにする。友だち経由は従来の `ct=sit-friend` のまま。入口を特定できない分は未分類。GA4との合算は行わない。
 - 通常の案内とAndroid転送は別に検証し、既存のカウンターの値を書き換えない。集計不能・集計待ち・試験による再生を成果としない。現行44ページとトップ3経路の公開HTML、ストアのリンク、再生操作を確認する。ローカルの試験ではGA4・転送先へ実際にアクセスしない。
+
+## 一緒に座る同期配信
+
+[Insight Timer の無料ライブ](https://insighttimer.com/live)は瞑想を選んでそのまま参加できる時間別の入口を用意している。自社では上の短時間体験から、誰でも一操作で同じ時間の稽古に入れる小さな配信を試す。同条件の参加率・継続率の公開値は見つからない。音声と鐘は公開中の自社版だけを使う。
+
+- 既存の `/sit/` の開始画面に「みんなと同じ時刻に座る（録音）」を副リンクとして置く。表示言語と、単独の `from=partner`、`from=android`、`diagnostic=1` だけを固定値から再構成する。友達の指定を優先する。単独の提携入口の既存集計は `sit-partner-ja` と `sit-partner-en`。先に配信を公開して確認し、その後に入口を出す。
+- `/sit/live/?lang=ja` と `?lang=en` は同じ番組時刻を共有する。AIの長老の収録音声と合成鐘を繰り返していること、途中からの参加、静寂と通信による遅れを明示する。人が生出演しているように表示しない。自動再生とストア誘導は置かない。停止で通信を切り、再参加では現在の枠へ戻る。接続できない時はエラー、再試行と通常の1分体験へのリンクを出す。
+- 日英の既存音声は76秒。冒頭、32秒の案内、62秒の鐘と余韻を残し、終端に無音を加えて1周76.8秒に揃える。FFmpeg で AAC に変換し MPEG-TS で静的に置く。周回で時刻が戻る fMP4 は再生時に最初の5.12秒が落ちたため、2周・158秒の実音で冒頭と鐘を確かめる。Netlify Edge がリクエスト時に `/sit/live/ja.m3u8` と `/sit/live/en.m3u8` を返す。5.12秒刻みの同一の系列番号、番組時刻、周回で連続性が切れる位置を明記する。常駐処理・定時実行・追加課金なし。端末のHLSを優先し、非対応時は [hls.js 1.7.5](https://github.com/video-dev/hls.js/releases/tag/v1.7.5)（Apache-2.0）を既存の配備に含め同一オリジンで再生する。
+- 既存の匿名カウンターで `/sit/live/ja` または `/sit/live/en` の開封、各パス末尾の `/start` で実際の再生開始を比較する。開始は1回の参加で1件まで。診断は除外し、任意の入力や個人識別子を渡さない。計測不能は未測定。通常版の完了・外部配信・本人の便益・視聴者数や24時間の実績には加算しない。
+- 時刻を固定して両言語の周回、経路、操作と計測を `node --test apps/landing/test/sit-live.test.mjs` で検証し、上記のデザイン検査も通す。配備後は公開プレイリスト、両言語の音と鐘、周回をまたぐ連続再生、停止・再参加を診断モードで確認する。
