@@ -1,3 +1,5 @@
+[build]
+  base = "apps/landing"
 
 [functions.writer-content]
   included_files = ["private/writer-articles/**"]
