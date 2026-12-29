@@ -2,17 +2,17 @@
  "updated_at": "2026-12-29 00:51 JST",
  "updated_at_iso": "2026-12-29T00:51:16.128822+09:00",
  "totals": {
-  "objects": 28255,
-  "links": 32807,
+  "objects": 28296,
+  "links": 32817,
   "objects_by_type": {
    "Agent": 14,
    "Being": 4,
    "Blocker": 75,
-   "Channel": 100,
+   "Channel": 113,
    "Company": 1,
-   "MetricObservation": 20755,
+   "MetricObservation": 20782,
    "Modality": 2,
-   "Platform": 68,
+   "Platform": 69,
    "Product": 13,
    "Response": 3971,
    "RevenueStream": 23,
@@ -22,8 +22,8 @@
   "links_by_type": {
    "OWNS": 13,
    "BLOCKED_BY": 240,
-   "MEASURED_BY": 20755,
-   "DISTRIBUTES_ON": 76,
+   "MEASURED_BY": 20782,
+   "DISTRIBUTES_ON": 59,
    "OPERATED_BY": 100,
    "MONETIZES_VIA": 27,
    "USES_MODALITY": 294,
@@ -35,7 +35,7 @@
    "HAS_OBSERVATION": 42
   },
   "observations_by_freshness": {
-   "fresh": 319,
+   "fresh": 346,
    "disconnected": 99,
    "unknown": 847,
    "stale": 19490
@@ -70,9 +70,9 @@
   {
    "id": "hub:Channel",
    "type": "Channel",
-   "name": "Channel ×100",
+   "name": "Channel ×113",
    "status": "hub",
-   "count": 100
+   "count": 113
   },
   {
    "id": "hub:Company",
@@ -84,9 +84,9 @@
   {
    "id": "hub:MetricObservation",
    "type": "MetricObservation",
-   "name": "MetricObservation ×20755",
+   "name": "MetricObservation ×20782",
    "status": "hub",
-   "count": 20755
+   "count": 20782
   },
   {
    "id": "hub:Modality",
@@ -98,9 +98,9 @@
   {
    "id": "hub:Platform",
    "type": "Platform",
-   "name": "Platform ×68",
+   "name": "Platform ×69",
    "status": "hub",
-   "count": 68
+   "count": 69
   },
   {
    "id": "hub:Product",
@@ -161,7 +161,7 @@
    "from": "hub:Channel",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
-   "count": 530
+   "count": 556
   },
   {
    "from": "hub:Company",
@@ -203,7 +203,7 @@
    "from": "hub:Platform",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
-   "count": 507
+   "count": 508
   },
   {
    "from": "hub:Product",
@@ -215,7 +215,7 @@
    "from": "hub:Product",
    "to": "hub:Channel",
    "type": "DISTRIBUTES_ON",
-   "count": 76
+   "count": 59
   },
   {
    "from": "hub:Product",
@@ -323,17 +323,17 @@
    "fresh_rate": 0.0
   },
   {
-   "name": "analytics ×4",
+   "name": "analytics ×5",
    "kind": "analytics",
    "connection_status": "live",
-   "platforms": 4,
+   "platforms": 5,
    "channels": 0,
-   "observations": 105,
-   "fresh": 37,
+   "observations": 132,
+   "fresh": 64,
    "stale": 65,
    "disconnected": 3,
    "unknown": 0,
-   "fresh_rate": 0.352
+   "fresh_rate": 0.485
   },
   {
    "name": "app_store ×1",
@@ -379,7 +379,7 @@
    "kind": "hosting",
    "connection_status": "disconnected",
    "platforms": 1,
-   "channels": 18,
+   "channels": 31,
    "observations": 6,
    "fresh": 5,
    "stale": 0,
