@@ -25,6 +25,11 @@ const OFFERS = [
     ja: 'ManagerBench 有償比較 — 2モデルを現行手法と比較',
   },
   {
+    value: 'trial',
+    en: 'Four-week habit trial — for apps, employers and cities',
+    ja: '4週間のお試し — アプリ、会社、自治体の方',
+  },
+  {
     value: 'contract_entry',
     en: 'Contract work — entry package, one workflow, ¥30,000',
     ja: '受託 — 入口パッケージ・1業務・30,000円',
@@ -51,6 +56,7 @@ type Result = { ok: true; stored: boolean; intervention_id: string } | { ok: fal
 export default function InquiryForm() {
   const [offer, setOffer] = useState('diagnostic');
   const isComparison = offer === 'comparison';
+  const isTrial = offer === 'trial';
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [contact, setContact] = useState('');
@@ -205,7 +211,7 @@ export default function InquiryForm() {
 
       <div>
         <label className="block text-sm font-medium text-[hsl(var(--text-primary))]" htmlFor="question">
-          One question you want to test / 検証したい問い *
+          {isTrial ? 'What do you want to help people do? / どんな行動を手伝いたいですか *' : 'One question you want to test / 検証したい問い *'}
           {isComparison && (
             <span className="mt-2 block font-normal text-[hsl(var(--text-secondary))]">
               “Which requests from new subscribers should we prioritize? We answer them in the order they arrive.
@@ -224,6 +230,7 @@ export default function InquiryForm() {
           onChange={(e) => setQuestion(e.target.value)}
           className="mt-2 w-full rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--surface))] px-3 py-2 text-base text-[hsl(var(--text-primary))]"
           placeholder={isComparison ? undefined : 'Example: Does message A or message B make more people reply? / 例：メッセージAとBでは、どちらがより多く返信されるか。'}
+          {...(isTrial && { placeholder: 'Example: More alcohol-free days for people using our app. / 例：アプリを使う人の、お酒を飲まない日を増やしたい。' })}
         />
         <p className="mt-1 text-xs text-[hsl(var(--text-secondary))]">
           Do not attach or paste customer data, personal data or confidential information. / 顧客データ・個人情報・機密情報は書き込まないでください。

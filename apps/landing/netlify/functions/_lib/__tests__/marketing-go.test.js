@@ -13,7 +13,8 @@ const products = {
   hl: { productId: "hook-lab", kind: "capafy", agentId: "8123079349", ct: "hooklab_ig" },
 };
 
-const BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15";
+const COMPUTER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15";
+const BROWSER_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
 
 function event(token, method = "GET", queryStringParameters) {
   const result = {
@@ -131,7 +132,7 @@ test("Anicca app slug captures an anonymous PostHog event before preserving Appl
       bot_reason: "",
       visitor_ip: "",
       user_agent: BROWSER_UA,
-      device: "computer",
+      device: "ios",
       http_method: "GET",
       referrer: "",
       $raw_user_agent: BROWSER_UA,
@@ -214,7 +215,7 @@ test("an Android phone gets the one-minute sit, everyone else the App Store", as
   assert.equal(await go(android, "en-US"), "https://aniccaai.com/sit/?lang=en&from=android");
   for (const ua of [iphone, BROWSER_UA]) assert.match(await go(ua, "ja"), /^https:\/\/apps\.apple\.com\/app\/id6755129214/);
   assert.deepEqual(captures.map((x) => [x.event, x.properties.device]),
-    [["go_android_to_sit", "android"], ["go_android_to_sit", "android"], ["app_store_click", "ios"], ["app_store_click", "computer"]]);
+    [["go_android_to_sit", "android"], ["go_android_to_sit", "android"], ["app_store_click", "ios"], ["app_store_click", "ios"]]);
 });
 
 test("routes ebook tokens only to their fixed product page", async () => {
@@ -834,4 +835,35 @@ test("a labelled route check exercises actual device routing without adding any 
     if (target === "aniccaai.com") assert.equal(new URL(res.headers.location).searchParams.get("diagnostic"), "1");
   }
   assert.deepEqual(calls, []);
+});
+
+test("a computer gets a page with a QR for the phone, and can still ask for Apple's page", async () => {
+  const captured = [], counted = [];
+  const handler = makeMarketingGoHandler({
+    products, providerToken: "123456", persist: async () => {},
+    capturePostHog: async (value) => captured.push([value.event, value.properties.device, value.properties.ct]),
+    recordRedirect: async (ct) => counted.push(ct),
+  });
+  const go = (query, language = "en-US,en", ua = COMPUTER_UA) => {
+    const request = event("anicca", "GET", query);
+    request.headers = { "user-agent": ua, "accept-language": language };
+    return handler(request);
+  };
+  const page = await go({ ct: "x_bio" });
+  assert.equal(page.statusCode, 200);
+  assert.equal(page.headers["x-robots-tag"], "noindex");
+  assert.match(page.body, /<html lang="en">[\s\S]*Open Anicca on your iPhone[\s\S]*QR code that opens Anicca/);
+  assert.match(page.body, /href="\/go\/anicca\?ct&#61;x_bio|href="\/go\/anicca\?ct=x_bio&#38;store=1"/);
+  assert.match((await go({ ct: "x_bio" }, "ja-JP,ja")).body, /<html lang="ja">[\s\S]*つづきは、iPhoneで/);
+  assert.deepEqual(counted, [], "seeing the page is not an App Store click");
+  const store = await go({ ct: "x_bio", store: "1" });
+  assert.equal(store.statusCode, 302);
+  assert.match(store.headers.location, /^https:\/\/apps\.apple\.com\/app\/id6755129214\?ct=x_bio/);
+  assert.deepEqual(counted, ["x_bio"]);
+  assert.deepEqual(captured.map(([name]) => name), ["go_computer_page", "go_computer_page", "app_store_click"]);
+  // Our own checks and robots keep the plain redirect, so no monitor changes.
+  assert.equal((await go({ ct: "test_probe" })).statusCode, 302);
+  assert.equal((await go({ ct: "x_bio" }, "en", "Googlebot/2.1")).statusCode, 302);
+  assert.equal((await go({ ct: "test_probe", check: "route" })).statusCode, 200);
+  assert.equal((await go({ ct: 'a"><script>' })).body.includes('a"><script>'), false);
 });

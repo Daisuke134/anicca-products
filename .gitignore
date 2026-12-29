@@ -208,6 +208,8 @@ aniccaios/AppStoreInfo.plist
 
 # repo-cruft-cleanup: build artifacts + scratch (bloat worktrees -> ENOSPC)
 work/
+!apps/landing/app/work/
+!apps/landing/components/work/
 *.ipa
 *.dSYM.zip
 **/build/

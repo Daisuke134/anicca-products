@@ -49,6 +49,7 @@ function deviceOf(ua) {
 
 const { registeredRedirectCode } = require("./site-hit-store");
 const { isInAppIphone, storeDoorPage } = require("./store-door-page");
+const { computerDoorPage } = require("./computer-door-page");
 const ANICCA_WAIT_MS = 1000;
 
 // Both sinks are optional for the public Anicca link. Give them one shared budget.
@@ -164,6 +165,8 @@ function makeMarketingGoHandler({
       const routeCheck = anicca && /^test_/i.test(ct) && event.queryStringParameters?.check === "route";
       const routeByDevice = anicca && (human || routeCheck) && event.httpMethod === "GET";
       const toSit = routeByDevice && device === "android";
+      // ?store=1 is the link on that page for people who still want Apple's own page.
+      const toComputerPage = routeByDevice && device === "computer" && event.queryStringParameters?.store !== "1";
       const inApp = routeByDevice && isInAppIphone(click.ua);
       const lang = /^ja(?:[-,;]|$)/i.test(header(event, "accept-language").trim()) ? "ja" : "en";
       const location = new URL(`https://apps.apple.com/app/id${appProduct.appId}`);
@@ -199,7 +202,7 @@ function makeMarketingGoHandler({
       }
       const capture = () => capturePostHog({
         distinctId: distinctId(),
-        event: toSit ? "go_android_to_sit" : human ? "app_store_click" : "app_store_click_nonhuman",
+        event: toSit ? "go_android_to_sit" : toComputerPage ? "go_computer_page" : human ? "app_store_click" : "app_store_click_nonhuman",
         properties: {
           app: appProduct.slug,
           ct,
@@ -221,14 +224,22 @@ function makeMarketingGoHandler({
       });
       if (anicca) {
         const sinks = { capture };
-        if (recordRedirect && !toSit && human && event.httpMethod === "GET"
+        if (recordRedirect && !toSit && !toComputerPage && human && event.httpMethod === "GET"
             && (event.path === "/go/anicca" || event.path === "/go/anicca/")) {
           sinks.counter = () => recordRedirect(ct, receivedAt);
         }
-        if (!routeCheck) await countBeforeRedirect(sinks, device, toSit ? "sit" : "store");
+        if (!routeCheck) await countBeforeRedirect(sinks, device, toSit ? "sit" : toComputerPage ? "computer" : "store");
         if (toSit) {
           const location = `https://aniccaai.com/sit/?lang=${lang}&from=android${routeCheck ? "&diagnostic=1" : ""}`;
           return { statusCode: 302, headers: { location, "cache-control": "no-store" }, body: "" };
+        }
+        if (toComputerPage) {
+          const store = new URLSearchParams({ ct, ...(ppid && { ppid }), store: "1", ...(routeCheck && { check: "route" }) });
+          return {
+            statusCode: 200,
+            headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "no-referrer", "x-robots-tag": "noindex" },
+            body: computerDoorPage({ store: `/go/anicca?${store}`, sit: `/sit/?lang=${lang}${routeCheck ? "&diagnostic=1" : ""}`, lang }),
+          };
         }
       } else {
         try {

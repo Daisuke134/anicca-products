@@ -122,6 +122,7 @@ test('each offer maps to the subject the company inquiry counter reads', () => {
       intervention: 'Paid Intervention Inquiry',
       pilot: 'ManagerBench Enterprise Pilot',
       comparison: 'ManagerBench Paid Comparison',
+      trial: 'Four-Week Trial Request',
       contract_entry: 'Contract Work Request: Entry',
       contract_build: 'Contract Work Request: Build',
       contract_support: 'Contract Work Request: Monthly Support',
