@@ -39,6 +39,42 @@ MODELS = [
 ]
 RECENT_TITLES = 20
 
+# AG-9 (Buddhist alignment): every article carries a Buddhist frame
+# (anicca + dukkha/clinging) and one primary source, appended
+# deterministically by the editors -- never invented by the model.
+# Dhammapada 277, trans. Bhikkhu Sujato, CC0 via SuttaCentral.
+PRIMARY_SOURCE = {
+    "en": ("A primary source: Dhammapada 277",
+           "In Buddhism this noticing has a name: anicca, impermanence. "
+           "The Dhammapada says, \u201cAll conditions are impermanent\u201d "
+           "(Sabbe sankhara anicca). Seeing this clearly loosens clinging "
+           "(upadana), the grasping at what cannot stay, and with it dukkha, "
+           "the suffering that grasping brings. "
+           "Source: [Dhammapada 277 (SuttaCentral)](https://suttacentral.net/dhp277-279/en/sujato).",
+           "In Buddhism this noticing has a name: anicca, impermanence. "
+           "The Dhammapada says, \u201cAll conditions are impermanent\u201d "
+           "(Sabbe sankhara anicca). Seeing this clearly loosens clinging "
+           "(upadana), the grasping at what cannot stay, and with it dukkha, "
+           "the suffering that grasping brings. "
+           "Source: Dhammapada 277 (SuttaCentral)."),
+    "ja": ("仏教の一次出典：法句経277偈",
+           "仏教では、この気づきを無常（anicca）と呼びます。"
+           "法句経277偈は「すべての条件づけられたものは無常である"
+           "（Sabbe sa\u1e45kh\u0101r\u0101 anicc\u0101）」と説きます。"
+           "移ろうものへしがみつく執着（up\u0101d\u0101na）がゆるむとき、"
+           "その執着が連れてくる苦しみ（dukkha）もゆるみます。"
+           "出典：[法句経277偈（SuttaCentral）](https://suttacentral.net/dhp277-279/en/sujato)。",
+           "仏教では、この気づきを無常（anicca）と呼びます。"
+           "法句経277偈は「すべての条件づけられたものは無常である"
+           "（Sabbe sa\u1e45kh\u0101r\u0101 anicc\u0101）」と説きます。"
+           "移ろうものへしがみつく執着（up\u0101d\u0101na）がゆるむとき、"
+           "その執着が連れてくる苦しみ（dukkha）もゆるみます。"
+           "出典：法句経277偈（SuttaCentral）。"),
+}
+AG9_FRAME = (re.compile(r"anicca|無常|impermanence", re.IGNORECASE),
+             re.compile(r"dukkha|clinging|執着|苦しみ", re.IGNORECASE))
+
+
 
 def article_token(product_id: str, slug: str) -> str:
     # Same publication identifier and encoding as marketing-engine/measure/attribution.py.
@@ -50,12 +86,13 @@ def prompt_for(product: dict, recent_titles: list[str]) -> str:
     if product["language"] == "ja":
         task = ("日本語で無常や内省について書く。日常の架空の一場面から、読者が今試せる問いを一つ、"
                 "手順と具体例を添えて示す。疑問符を使い、本文は600〜1000字にする。変わらないことや中止も認める。"
-                "実名、著者の体験談、効能、出典、商品、運営、リンク、連絡先は書かない。")
+                "実名、著者の体験談、効能、商品、運営、リンク、連絡先は書かない。出典は本文に書かない（一次出典は編集側で付与する）。")
     else:
         task = ("Write in English about impermanence or reflection. Use one fictional everyday scene, "
                 "one question with a question mark the reader can try now, simple steps and an example. Write 300 to 500 words. "
                 "Leave room to stop or notice no change. No real names, personal testimony, promises, "
-                "citations, products, business details, links or contact information.")
+                "products, business details, links or contact information. Do not add citations; "
+                "the editors append the primary source.")
     return (task + '\nReturn only JSON {"title":"...", "body":"..."}. Use plain text paragraphs and '
             '2 to 4 headings starting with ## only. Avoid these prior topics:\n' + "\n".join(recent_titles))
 
@@ -121,10 +158,14 @@ def record_for(product_id: str, slug: str, day: str, draft: dict, titles: list[s
         raise SystemExit("article_gate_blocked")
     token = article_token(product_id, slug)
     url = f"https://aniccaai.com/go/{token}"
-    markdown = f"# {title}\n\n{body}\n\n[{product['cta']}]({url})\n\n{product['book']}\n"
-    visible = f"{text}\n{product['cta']}\n{product['book']}"
+    heading, source_md, source_plain = PRIMARY_SOURCE[lang]
+    markdown = (f"# {title}\n\n{body}\n\n## {heading}\n\n{source_md}\n\n"
+                f"[{product['cta']}]({url})\n\n{product['book']}\n")
+    if not all(p.search(markdown) for p in AG9_FRAME) or "suttacentral.net" not in markdown:
+        raise SystemExit("ag9_gate_blocked")
+    visible = f"{text}\n{heading}\n{source_plain}\n{product['cta']}\n{product['book']}"
     record = {"slug": slug, "title": title, "date": day, "project": "Anicca", "lang": lang,
-              "attribution": {"text": product["credit"]}, "n_papers_cited": 0,
+              "attribution": {"text": product["credit"]}, "n_papers_cited": 1,
               "word_count": len(visible.split()), "markdown": markdown}
     if lang == "ja":
         record["character_count"] = len("".join(visible.split()))
