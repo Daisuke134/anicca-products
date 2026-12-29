@@ -121,6 +121,6 @@ test("one localized sit link follows the introduction only on homes and register
     if (!source) continue;
     const link = html.slice(html.indexOf("Intro</p>") + 9, html.indexOf(store));
     assert.ok(link.includes(`href="/sit/?lang=${lang}&amp;from=${source}"`));
-    assert.ok(link.includes(lang === "ja" ? "1分だけ、長老と座る" : "Sit with the elder for one minute"));
+    assert.ok(link.includes(lang === "ja" ? "1分だけ、アニッチャと座る" : "Sit with Anicca for one minute"));
   }
 });
