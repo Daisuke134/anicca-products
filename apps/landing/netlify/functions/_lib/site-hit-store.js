@@ -33,6 +33,7 @@ const ALLOWED_EVENTS = new Set([
   'game_link_click',
   'app_store_click',
   'line_sticker_click',
+  'support_email_click',
   'bell_tap',
   'bell_share',
   'bell_copy',
@@ -152,6 +153,11 @@ function normalizeHit(input) {
     if (!ALLOWED_EVENTS.has(event)) return null;
     if (event === 'result_view' && type) event = `result_view:${type}`;
     if (event === 'app_store_click' && ct) event = `app_store_click:${ct}`;
+    if (event === 'support_email_click') {
+      if (input.event !== event || Object.keys(input).length !== 3 ||
+          !['/support/ja', '/support/en'].includes(input.path)) return null;
+      event += ':' + input.path.slice(-2);
+    }
     if (event === 'line_sticker_click') {
       const articleSlug = path.startsWith('/blog/') ? path.slice('/blog/'.length) : '';
       if (!/^[0-9]{5,12}$/.test(type)

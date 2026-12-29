@@ -102,3 +102,35 @@ test('App Store taps include local Anicca redirects and reject links that just l
     'https://apps.apple.com.example.org/', 'https://[', '',
   ]) assert.equal(isAppStoreLink(href), false, href);
 });
+
+test('only real support mail clicks are counted and support traffic omits attribution', async (t) => {
+  const location = {pathname: '/support/en/', search: '?ct=private&utm_source=private&ref=private'};
+  const requests = [];
+  const old = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  Object.defineProperty(globalThis, 'window', {configurable: true, value: {location}});
+  t.after(() => old ? Object.defineProperty(globalThis, 'window', old) : delete globalThis.window);
+  t.mock.method(globalThis, 'fetch', async (_, opts) => {
+    assert.equal(opts.referrerPolicy, 'no-referrer');
+    requests.push(JSON.parse(opts.body));
+  });
+  const {trackPageview, trackSupportEmail} = await import(
+    'data:text/javascript;base64,' + Buffer.from(compiled).toString('base64')
+  );
+  trackPageview();
+  assert.deepEqual(requests, [{t: 'pageview', path: '/support/en'}]);
+  trackSupportEmail('mailto:example@example.invalid?subject=private', true);
+  trackSupportEmail('mailto:example@example.invalid', false);
+  trackSupportEmail('https://example.invalid', true);
+  location.pathname = '/other';
+  trackSupportEmail('mailto:example@example.invalid', true);
+  location.pathname = '/support/ja';
+  location.search = '?diagnostic=1';
+  trackPageview();
+  trackSupportEmail('mailto:example@example.invalid', true);
+  location.search = '';
+  trackSupportEmail('mailto:example@example.invalid', true);
+  assert.deepEqual(requests.slice(1), [
+    {t: 'event', event: 'support_email_click', path: '/support/en'},
+    {t: 'event', event: 'support_email_click', path: '/support/ja'},
+  ]);
+});

@@ -340,3 +340,21 @@ test('retry only confirmed conflicts, at most three attempts', async () => {
     assert.equal(writes, { conflict: 3, 'no etag': 0, read: 0, write: 1 }[failure], failure);
   }
 });
+
+test('support email clicks count by exact language without extra fields or pageviews', () => {
+  const state = emptyState();
+  for (const lang of ['ja', 'en']) {
+    const click = {t: 'event', event: 'support_email_click', path: '/support/' + lang};
+    const hit = normalizeHit(click);
+    assert.ok(hit);
+    applyHit(state, hit);
+    for (const invalid of [
+      {path: '/support'}, {path: '/support/de'}, {path: '/support/ja?ref=other'},
+      {ct: 'other'}, {ref: 'other'}, {event: ' support_email_click'}, {path: ['/support/en']},
+    ]) assert.equal(normalizeHit({...click, ...invalid}), null);
+  }
+  assert.equal(state.total_pageviews, 0);
+  assert.deepEqual(publicStats(state).events, {
+    support_email_click: 2, 'support_email_click:ja': 1, 'support_email_click:en': 1,
+  });
+});

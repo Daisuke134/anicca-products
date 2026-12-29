@@ -20,7 +20,7 @@ export type SiteHitEventName =
 type HitPayload = {
   t: 'pageview' | 'event';
   path?: string;
-  event?: SiteHitEventName;
+  event?: SiteHitEventName | 'support_email_click';
   type?: string;
   utm_source?: string;
   utm_medium?: string;
@@ -49,11 +49,11 @@ function attributionFromLocation(search: string): Pick<
   }
 }
 
-function send(payload: HitPayload): void {
+function send(payload: HitPayload, noReferrer = false): void {
   if (typeof window === 'undefined') return;
   try {
     const body = JSON.stringify(payload);
-    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+    if (!noReferrer && typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
       const ok = navigator.sendBeacon(
         ENDPOINT,
         new Blob([body], { type: 'application/json' }),
@@ -66,6 +66,7 @@ function send(payload: HitPayload): void {
       body,
       keepalive: true,
       credentials: 'omit',
+      referrerPolicy: noReferrer ? 'no-referrer' : '',
       mode: 'cors',
     }).catch(() => {});
   } catch {
@@ -73,9 +74,27 @@ function send(payload: HitPayload): void {
   }
 }
 
+function supportPage(path: string): string | undefined {
+  return /^\/support\/(en|ja)\/?$/.test(path) ? path.replace(/\/$/, '') : undefined;
+}
+
+export function trackSupportEmail(href: string, trusted: boolean): void {
+  if (!trusted || typeof window === 'undefined' || !/^mailto:[^?]/i.test(href)) return;
+  const path = supportPage(window.location.pathname);
+  if (!path || new URLSearchParams(window.location.search).has('diagnostic')) return;
+  send({ t: 'event', event: 'support_email_click', path }, true);
+}
+
 export function trackPageview(pathname?: string): void {
   if (typeof window === 'undefined') return;
   const path = pathname || window.location.pathname || '/';
+  const support = supportPage(path);
+  if (support) {
+    if (!new URLSearchParams(window.location.search).has('diagnostic')) {
+      send({ t: 'pageview', path: support }, true);
+    }
+    return;
+  }
   const attr = attributionFromLocation(window.location.search || '');
   send({ t: 'pageview', path, ...attr });
 }
