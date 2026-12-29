@@ -29,6 +29,8 @@ const OFFERS = {
   intervention: { subject: "Paid Intervention Inquiry", label: "Paid simulation diagnostic with optional live test" },
   pilot: { subject: "ManagerBench Enterprise Pilot", label: "ManagerBench Enterprise Pilot (financial-crime, US$25,000 fixed fee)" },
   comparison: { subject: "ManagerBench Paid Comparison", label: "ManagerBench paid comparison" },
+  // Four-week habit trial on aniccaai.com/work (2026-12-29).
+  trial: { subject: "Four-Week Trial Request", label: "Four-week habit trial (apps, employers, cities)", source: "aniccaai.com/work" },
   // General contract work (受託) intake on aniccaai.com/contract (2026-12-24).
   contract_entry: { subject: "Contract Work Request: Entry", label: "Contract work — entry package (one workflow, ¥30,000)", source: "aniccaai.com/contract" },
   contract_build: { subject: "Contract Work Request: Build", label: "Contract work — larger build (2-3 workflows, from ¥60,000)", source: "aniccaai.com/contract" },

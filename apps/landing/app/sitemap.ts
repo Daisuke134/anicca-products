@@ -120,6 +120,8 @@ const STATIC_PATHS = [
   "/research/model-comparison/ja",
   "/about", // founder profile
   "/about/ja",
+  "/work", // four-week trial for apps, employers and cities
+  "/work/ja",
   "/data", // Anicca Data Lab storefront (T1128-1310): free S1 sample, Lab Pro, Enterprise/Government
 ];
 

@@ -180,6 +180,7 @@ export default function ManagerHome({ locale }: { locale: "en" | "ja" }) {
         <span>{t.footer}</span>
         <span>
           <a href="/open">{t.open}</a> · <a href="/blog">Blog</a> ·{" "}
+          <a href={locale === "ja" ? "/work/ja" : "/work"}>{locale === "ja" ? "会社・自治体の方へ" : "For work"}</a> ·{" "}
           <HomeLocaleLink to={other}>{locale === "ja" ? "EN" : "日本語"}</HomeLocaleLink>
         </span>
       </footer>
