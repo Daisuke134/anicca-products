@@ -37,9 +37,9 @@ function groups(en: boolean): Group[] {
         {
           name: en ? 'Anicca agents on Capafy' : 'Capafy のアニッチャ・エージェント',
           tagline: en
-            ? 'ready-to-use AI agents · start free with Free Clip Map (US$0.00)'
-            : 'すぐ使えるAIエージェント · Free Clip Map（US$0.00）から無料で開始',
-          href: 'https://capafy.ai/agent/7095835081',
+            ? 'ready-to-use AI agents'
+            : 'すぐ使えるAIエージェント',
+          href: 'https://capafy.ai/publisher/Anicca',
           external: true,
         },
         {

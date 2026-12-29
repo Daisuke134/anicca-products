@@ -6,7 +6,6 @@ import Link from "next/link";
 const KEY_LINKS: [string, string][] = [
   ["/open", "Open dashboard: live revenue, costs, profit and metrics"],
   ["/products/", "Products: ebooks and software by Anicca (buy via Stripe)"],
-  ["https://whop.com/anicca-ac43/ai-monk-database-free-sample/", "Free sample: AI Monk Database on Whop ($0, Buddhist monk creators)"],
   ["/affirmation-app", "Anicca: daily affirmation app for iPhone"],
   ["/best-affirmation-apps", "Best affirmation apps compared"],
   ["/guides/", "Guides"],
@@ -85,8 +84,7 @@ export default function Page() {
       </nav>
       <footer style={{ maxWidth: 960, margin: "0 auto", padding: "0 16px 48px", lineHeight: 1.75 }}>
         <p>
-          Creator tools on Capafy: start free with{" "}
-          <a href="https://capafy.ai/agent/7095835081">Free Clip Map</a> (US$0.00), then win the opening with{" "}
+          For video creators, on Capafy:{" "}
           <a href="https://capafy.ai/agent/8123079349">Hook Lab</a>.
         </p>
       </footer>

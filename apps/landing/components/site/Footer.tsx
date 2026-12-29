@@ -56,14 +56,6 @@ export default function Footer({ locale }: FooterProps) {
                 {locale === 'ja' ? '製品一覧' : 'Products'}
               </Link>
               <span aria-hidden="true">|</span>
-              <a href="https://whop.com/anicca-ac43/ai-monk-database-free-sample/" className={LINK_CLASS}>
-                {locale === 'ja' ? '無料AI僧侶データサンプル' : 'Free AI monk data sample'}
-              </a>
-              <span aria-hidden="true">|</span>
-              <a href="https://capafy.ai/agent/7095835081" className={LINK_CLASS}>
-                {locale === 'ja' ? 'Capafy無料Clip Map' : 'Free Capafy Clip Map'}
-              </a>
-              <span aria-hidden="true">|</span>
               {/* §11.F legal link hrefs + labels preserved */}
               <Link href={`/privacy/${locale}`} className={LINK_CLASS}>
                 {t.privacy}
