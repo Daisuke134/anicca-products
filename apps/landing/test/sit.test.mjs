@@ -66,6 +66,31 @@ test('only a successful start reports the allowlisted source, without changing t
   }
 });
 
+test('partner sessions count only the rendered language in first-party aggregates', async () => {
+  for (const [query, ref] of [
+    ['?from=partner&lang=ja&name=secret', 'sit-partner-ja'],
+    ['?from=partner&lang=en', 'sit-partner-en'],
+    ['?from=partner&lang=constructor', 'sit-partner-en'],
+    ['?from=partner&from=partner', undefined],
+    ['?from=partner&ct=sit-friend', undefined],
+  ]) {
+    const sit = page(query, undefined, async () => {});
+    await sit.go.onclick();
+    reachEnd(sit.a, ranges([0, 64]));
+    await sit.sh.onclick();
+    const hits = await Promise.all(sit.requests);
+    assert.deepEqual(hits.map(h => h.path), ['/sit', '/sit/start', '/sit/done', '/sit/share']);
+    const stats = hits.reduce((s, h) => counters.applyHit(s, counters.normalizeHit(h)), counters.emptyState());
+    for (const h of hits) assert.deepEqual(stats.paths[h.path].ref, ref ? { [ref]: 1 } : {});
+    assert.ok(!JSON.stringify(hits).includes('secret'));
+  }
+  const check = page('?from=partner&lang=ja&diagnostic=1', undefined, async () => {});
+  await check.go.onclick();
+  reachEnd(check.a, ranges([0, 64]));
+  await check.sh.onclick();
+  assert.equal(check.requests.length, 0);
+});
+
 test('Android can finish, share and replay in both languages without returning to the store', async () => {
   for (const lang of ['ja', 'en']) {
     const events = [], shares = [];
