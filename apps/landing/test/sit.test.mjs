@@ -66,6 +66,26 @@ test('only a successful start reports the allowlisted source, without changing t
   }
 });
 
+test('the secondary recorded group sit link carries only the rendered language and allowed flags', async () => {
+  for (const [query, expected] of [
+    ['?lang=ja&from=partner&diagnostic=1&name=private', 'lang=ja&from=partner&diagnostic=1'],
+    ['?lang=en&from=partner', 'lang=en&from=partner'],
+    ['?lang=ja&from=android', 'lang=ja&from=android'],
+    ['?from=android&diagnostic=1', 'lang=en&from=android&diagnostic=1'],
+    ['?lang=ja&from=partner&ct=sit-friend', 'lang=ja'],
+    ['?lang=ja&from=partner&from=android&diagnostic=1', 'lang=ja&diagnostic=1'],
+    ['?lang=unknown&from=elder&diagnostic=0', 'lang=en'],
+    ['', 'lang=en'],
+  ]) {
+    const sit = page(query);
+    assert.equal(sit.live.href, '/sit/live/?' + expected);
+    assert.equal(sit.live.textContent, expected.startsWith('lang=ja')
+      ? 'みんなと同じ時刻に座る（録音）' : 'Sit together at the same time (recorded)');
+    assert.deepEqual((await Promise.all(sit.requests)).map(h => h.path),
+      expected.includes('diagnostic=1') ? [] : ['/sit']);
+  }
+});
+
 test('partner sessions count only the rendered language in first-party aggregates', async () => {
   for (const [query, ref] of [
     ['?from=partner&lang=ja&name=secret', 'sit-partner-ja'],
