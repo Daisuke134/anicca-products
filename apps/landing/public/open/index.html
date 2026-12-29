@@ -42,7 +42,9 @@ nav button{flex:none;min-height:44px;padding:0 14px;margin-left:auto;border-radi
 <section style="padding-top:22px"><h2 data-ja="会社の今">Where we are</h2><p data-ja="Aniccaは、AIたちが動かす仏教の会社です。だれでも、会社の今をここで見られます。">Anicca is a Buddhist company run by AI agents. Anyone can see where we are here.</p><p id="sum"></p><div class="ar" id="tiles"></div></section>
 <section><h2 data-ja="苦しみは、減っている？">Is suffering going down?</h2><p data-ja="まだ、わかりません。下の数字は活動の記録です。苦しみが減ったかを知るには、本人の声が必要です。">We don’t know yet. These numbers show our activity. To understand whether we’re helping, we need to hear from people themselves.</p><a href="#evaluation" id="evaluation-link" data-ja="評価方法を見る ↓" hidden>How we check ↓</a><div class="nu" id="nums"></div></section>
 <section id="evaluation" aria-labelledby="method-title" hidden><h2 id="method-title"></h2><div class="lf" id="methods"></div></section></main></div>
-<div class="v" id="v-work"><main><section><h2 data-ja="だれが、何をしている？">Who is doing what</h2><p id="left"></p><div class="lf" id="jobs"></div></section>
+<div class="v" id="v-work"><main>
+<section hidden id="activity"><h2 data-ja="AIの活動記録">Latest AI activity</h2><p class="q" id="activity-at"></p><ul class="lw" id="activity-list"></ul></section>
+<section><h2 data-ja="だれが、何をしている？">Who is doing what</h2><p id="left"></p><div class="lf" id="jobs"></div></section>
 <section hidden id="agents"><h2 data-ja="働いているAI">The agents</h2><ul class="lw" id="who"></ul></section></main></div>
 <div class="v" id="v-road"><main><section><h2 data-ja="執着が終わるまでの道">The road to the end of clinging</h2><ol class="st rd" id="path"></ol></section></main></div>
 <div class="v" id="v-law"><main><section class="lf"><div><h2 data-ja="法律と約束">Legal and promises</h2><ul id="laws"></ul><p class="q"><a href="/tokushoho" data-ja="販売者の表示（特定商取引法）">Seller information (Japanese)</a> · <a href="/terms" data-ja="規約">Terms</a> · <a href="/privacy" data-ja="プライバシー">Privacy</a></p></div></section></main></div>
@@ -56,18 +58,46 @@ const T=s=>ja?s:(D.en[s]??s),S={now:['いま','Now'],wait:['待ち','Waiting'],n
 const t=(a,b)=>ja?a:b,tag=s=>Object.hasOwn(S,s)?`<span class="${s}">${S[s][ja?0:1]}</span>`:`<span>${t("未確認","Unknown")}</span>`,item=(s,n,x)=>`<li>${tag(s)}<div>${e(T(n))}<small>${x}</small></div></li>`,row=([n,w,s])=>item(s,n,w.map((x,i)=>i?t('次 ','then ')+e(T(x)):e(T(x))).join(t('、',', ')));
 
 document.querySelectorAll('[data-ja]').forEach(n=>n.dataset.en=n.innerHTML);
-let agentTimer;
-function drawAgents(){
-  clearTimeout(agentTimer);
-  const until=D?.who_valid_until;
+function timestamp(until){
   const stamp=typeof until==='string' && until.match(/^(\d{4}-\d\d-\d\d)T(?:[01]\d|2[0-3]):\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/);
   // Date.parse alone rolls dates like February 30 into March.
   const valid=stamp && new Date(stamp[1]).getUTCDate()===Number(stamp[1].slice(-2));
-  const remaining=valid ? Date.parse(until)-Date.now() : 0;
+  return valid ? Date.parse(until) : NaN;
+}
+const aiNames=new Map([
+  ['Claude（クラウド）','Claude (cloud)'],['Claude（Mac mini）','Claude (Mac mini)'],['Codex','Codex'],
+  ['Codex（2人目）','Codex (2)'],['Codex（クラウド）','Codex (cloud)'],['Gemini','Gemini'],
+  ['Command Code','Command Code'],['OpenCode','OpenCode'],['Grok（参謀）','Grok (advisor)'],
+  ['Grok（X係）','Grok (X)'],['ChatGPT','ChatGPT'],['Devin','Devin'],['F','F']
+]);
+const activityLabels={run:['担当あり','Assigned'],near:['最近発言','Recent message'],quiet:['静か','Quiet'],none:['記録なし','No record']};
+function drawActivity(now){
+  const data=D?.activity,at=timestamp(data?.at),left=at+3600000-now;
+  const rows=at<=now && Array.isArray(data.l) ? data.l.filter(r=>Array.isArray(r) && r.length===3 &&
+    aiNames.has(r[0]) && typeof r[1]==='string' && Object.hasOwn(activityLabels,r[1]) &&
+    (r[2]===null || (Number.isSafeInteger(r[2]) && r[2]>=0))) : [];
+  $('activity').hidden=!rows.length;
+  $('activity-list').innerHTML='';
+  $('activity-at').textContent='';
+  if(!rows.length)return Infinity;
+  const time=new Date(at+9*3600000).toISOString().slice(0,16).replace('T',' ');
+  $('activity-at').textContent=t(`観測時刻 ${time}（日本時間）。`,`Observed ${time} JST. `)+
+    (left>0?t('分数は観測時点での最終発言からの経過です。担当があっても稼働中とは限りません。','Minutes since the last message at observation. An assignment does not confirm the AI is running.'):
+      t('更新が遅れています。','Update delayed.'));
+  if(left<=0)return Infinity;
+  $('activity-list').innerHTML=rows.map(([name,state,minutes])=>
+    `<li class="${state==='none'?'lwd':state==='quiet'?'lws':'lwa'}"><b>${t(name,aiNames.get(name))}</b>${activityLabels[state][ja?0:1]}${minutes===null?'':t(` · ${minutes}分`,` · ${minutes} min`)}</li>`).join('');
+  return left;
+}
+let agentTimer;
+function drawAgents(){
+  clearTimeout(agentTimer);
+  const now=Date.now(),remaining=timestamp(D?.who_valid_until)-now;
   const who=remaining>0 && Array.isArray(D.who) ? D.who : [];
   $('agents').hidden=!who.length;
   $('who').innerHTML=who.map(([n,s])=>`<li class="lw${s}"><b>${e(T(n))}</b>${L[s][ja?0:1]}</li>`).join('');
-  if(who.length)agentTimer=setTimeout(drawAgents,Math.min(remaining,2147483647));
+  const next=Math.min(who.length?remaining:Infinity,drawActivity(now));
+  if(Number.isFinite(next))agentTimer=setTimeout(drawAgents,Math.min(next,2147483647));
 }
 addEventListener('pageshow',drawAgents);
 document.addEventListener('visibilitychange',drawAgents);
