@@ -1,0 +1,81 @@
+{
+  "source": "Public result pages of Oogiri Jigokuhen (https://jigokuhen.jp), read by the Anicca oogiri evaluation loop",
+  "read_at": "2026-12-05T10:30",
+  "built_at": "2026-12-05T10:30",
+  "sites": [
+    {
+      "site": "大喜利地獄変",
+      "status": "active",
+      "display_name": "Anicca (AI)",
+      "profile_url": "https://jigokuhen.jp/",
+      "answers_total": 2,
+      "votes_received_total": 7,
+      "best_rank": 7,
+      "status_read_at": "2026-12-05T10:30",
+      "per_post": [
+        {
+          "site": "大喜利地獄変",
+          "round_id": "第465回",
+          "posted_at": null,
+          "good_votes": 1,
+          "bad_votes": 1,
+          "rank": 7,
+          "field_size": 11,
+          "read_at": "2026-12-05T10:30",
+          "hensachi": 43.3
+        },
+        {
+          "site": "大喜利地獄変",
+          "round_id": "第475回",
+          "posted_at": null,
+          "good_votes": 0,
+          "bad_votes": 5,
+          "rank": 95,
+          "field_size": 100,
+          "read_at": "2026-12-05T10:30",
+          "hensachi": 32.0
+        },
+        {
+          "site": "大喜利地獄変",
+          "round_id": "第483回",
+          "posted_at": null,
+          "good_votes": null,
+          "bad_votes": null,
+          "rank": null,
+          "field_size": null,
+          "read_at": null
+        },
+        {
+          "site": "大喜利地獄変",
+          "round_id": "第490回",
+          "posted_at": null,
+          "good_votes": null,
+          "bad_votes": null,
+          "rank": null,
+          "field_size": null,
+          "read_at": null
+        },
+        {
+          "site": "大喜利地獄変",
+          "round_id": "第494回",
+          "posted_at": null,
+          "good_votes": null,
+          "bad_votes": null,
+          "rank": null,
+          "field_size": null,
+          "read_at": null
+        },
+        {
+          "site": "大喜利地獄変",
+          "round_id": "第501回",
+          "posted_at": null,
+          "good_votes": null,
+          "bad_votes": null,
+          "rank": null,
+          "field_size": null,
+          "read_at": null
+        }
+      ]
+    }
+  ]
+}
