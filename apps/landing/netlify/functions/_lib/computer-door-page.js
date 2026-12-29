@@ -1,6 +1,7 @@
 // An iPhone app cannot be installed from a computer, so /go/anicca used to end there on Apple's web page.
 // On 2026-12-29 50 of 64 store clicks came from computers. This page hands the visitor over to the phone.
 // The QR is https://aniccaai.com/go/anicca?ct=pc_qr (npm qrcode, level M). Make it again if that address changes.
+// astryx-exception-file: QRコードは読み取りに純白と純黒が要り、長老の絵は /sit と同じブランドの配色。ほかの色・文字・余白は /sit/anicca-web.tokens.css のAstryxトークン。
 const TEXT = {
   ja: {
     title: "つづきは、iPhoneで",
