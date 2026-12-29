@@ -5,7 +5,8 @@ const lang = ['ja','en'].includes(q.get('lang')) ? q.get('lang') :
 const japanese = lang === 'ja';
 const diagnostic = q.getAll('diagnostic').includes('1');
 const origins = q.getAll('from');
-const from = origins.length === 1 && ['android', 'partner'].includes(origins[0]) ? '&from=' + origins[0] : '';
+const partner = origins.length === 1 && origins[0] === 'partner' && !q.getAll('ct').includes('sit-friend');
+const from = partner ? '&from=partner' : origins.length === 1 && origins[0] === 'android' ? '&from=android' : '';
 const suffix = from + (diagnostic ? '&diagnostic=1' : '');
 const txt = japanese ? {
   title: 'いっしょに座る', kind: '一分の瞑想', join: '今から座る', stop: '離れる',
@@ -39,7 +40,8 @@ $('status').textContent = txt.ready;
 function count(action = '') {
   if (diagnostic) return;
   try {
-    const body = JSON.stringify({ t: 'pageview', path: '/sit/live/' + lang + action });
+    const ref = partner ? 'sit-partner-' + lang : undefined;
+    const body = JSON.stringify({ t: 'pageview', path: '/sit/live/' + lang + action, ref });
     navigator.sendBeacon('/.netlify/functions/hit', new Blob([body], { type: 'application/json' }));
   } catch { /* The stream also works without metrics. */ }
 }

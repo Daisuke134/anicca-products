@@ -116,10 +116,38 @@ test('tap to join, restart at live, count each real start once and ignore late a
   assert.equal((await hits()).length, 1);
   audios[1].onplaying();
   audios[1].onplaying();
-  assert.deepEqual(await hits(), [{t: 'pageview', path: '/sit/live/ja'}, {t: 'pageview', path: '/sit/live/ja/start'}]);
+  assert.deepEqual(await hits(), [{t: 'pageview', path: '/sit/live/ja', ref: 'sit-partner-ja'}, {t: 'pageview', path: '/sit/live/ja/start', ref: 'sit-partner-ja'}]);
   audios[1].onerror();
   assert.equal(nodes.join.textContent, 'もう一度つなぐ');
   assert.equal(audios[1].stopped, true);
+});
+
+test('live partner counts use only the rendered language and exclude ambiguous and diagnostic links', async () => {
+  for (const [query, ref] of [
+    ['?lang=en&from=partner&name=private', 'sit-partner-en'],
+    ['?lang=other&from=partner', 'sit-partner-en'],
+    ['?from=partner&from=partner'],
+    ['?from=partner&from=android'],
+    ['?from=partner&ct=sit-friend'],
+    ['?from=android'],
+    ['?ref=sit-partner-en&from=home'],
+    [''],
+  ]) {
+    const { nodes, hits, audios } = session(query);
+    nodes.join.onclick();
+    audios[0].onplaying();
+    const suffix = ref ? '&from=partner' : query === '?from=android' ? '&from=android' : '';
+    assert.equal(nodes.language.href, '/sit/live/?lang=ja' + suffix);
+    assert.equal(nodes.solo.href, '/sit/?lang=en' + suffix);
+    const events = await hits();
+    assert.deepEqual(events, ['/sit/live/en', '/sit/live/en/start'].map(path =>
+      ({ t: 'pageview', path, ...(ref && { ref }) })));
+  }
+  const { nodes, hits, audios } = session('?from=partner&diagnostic=0&diagnostic=1&lang=ja');
+  nodes.join.onclick();
+  audios[0].onplaying();
+  assert.equal(nodes.language.href, '/sit/live/?lang=en&from=partner&diagnostic=1');
+  assert.deepEqual(await hits(), []);
 });
 
 test('MSE playback closes on fatal error, retries and keeps diagnostics out of counts', async () => {
