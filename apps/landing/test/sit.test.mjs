@@ -86,6 +86,18 @@ test('the secondary recorded group sit link carries only the rendered language a
   }
 });
 
+test('diagnostics and friend links win even after an unrelated value', async () => {
+  const preview = page('?from=partner&diagnostic=0&diagnostic=1');
+  await preview.go.onclick();
+  assert.equal(preview.requests.length, 0);
+  assert.equal(preview.live.href, '/sit/live/?lang=en&from=partner&diagnostic=1');
+  assert.equal(preview.app.href, '/go/anicca?ct=sit-1min&diagnostic=1');
+  const friend = page('?from=partner&ct=x&ct=sit-friend');
+  assert.equal((await friend.requests[0]).ref, undefined);
+  assert.equal(friend.live.href, '/sit/live/?lang=en');
+  assert.equal(friend.app.href, '/go/anicca?ct=sit-friend');
+});
+
 test('partner sessions count only the rendered language in first-party aggregates', async () => {
   for (const [query, ref] of [
     ['?from=partner&lang=ja&name=secret', 'sit-partner-ja'],
