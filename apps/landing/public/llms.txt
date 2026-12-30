@@ -517,3 +517,8 @@ Pay per call with x402: no account or API key. An unpaid GET returns HTTP 402 wi
 - [年を待たない。この息から始める](https://aniccaai.com/ja/affirmation-app/elder/begin-again/)
 - [蜂は花を傷つけずに蜜をとる](https://aniccaai.com/ja/affirmation-app/elder/bee/)
 - [鏡は見るためにある。する前にも、したあとにも](https://aniccaai.com/ja/affirmation-app/elder/the-mirror/)
+
+## Monk-minimalist fashion (non-clinging, worn)
+- [MUJI alternative — monk-minimalist clothing](https://aniccaai.com/muji-alternative/): quiet, durable basics from Anicca — Buddhist app for hard days; free one-minute sit first, then the $29 bundle.
+- [Monk minimalist fashion](https://aniccaai.com/monk-minimalist-fashion/): fewer details, lower visual noise, a calm silhouette; loosening upadana (clinging) in the wardrobe.
+- [Japanese minimalist tee](https://aniccaai.com/japanese-minimalist-tee/): a quiet tee made to be worn daily, from the same Buddhist practice.
