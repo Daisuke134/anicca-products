@@ -9,6 +9,14 @@ import OntologyLive from "./OntologyLive";
 // hierarchy from type size/weight and the neutral ramp, color only where
 // it means action or state, nothing to dig for.
 // Presimulation: twin-82fe78826d50 (unified population twin, 2026-12-14).
+// 2026-12-30 design upgrade (founder-supplied 11-site list, read live):
+// godly.website / landdding.com / theinternetdesigns.com — visual-first
+// gallery hero, minimal copy; cta.gallery — one dominant CTA;
+// shotreel.app — showcase the real product, free first;
+// motionin.design — edge-bleeding scatter that stops the scroll;
+// modulify.ai / wedoflow.com / wonderlist.design — proof pill + one CTA.
+// Applied as: brand eyebrow pill, free-first CTA, and a strip of REAL
+// app screens (public/home/real-*.webp, no mockups) under the hero.
 
 const COPY = {
   en: {
@@ -19,11 +27,19 @@ const COPY = {
       ["#values", "Values"],
     ],
     open: "Open dashboard",
+    eyebrow: "Anicca — Buddhist app for hard days",
     h1: "End suffering.",
     lead: "Anicca is a Buddhist company founded by Daisuke Narita, who has lived with OCD and clinging since around 2016. We simulate how people respond before acting, then deliver the one intervention that helps — a word, a joke, or silence — to end dukkha, the suffering born of clinging. In the app, Anicca — our cute mascot with a sweet girl's voice — speaks first.",
-    cta: "Try Anicca on iOS",
-    ctaSub: "Free to download · iOS 17 or later · 6 languages",
+    cta: "Get Anicca free on iOS",
+    ctaSub: "Free to download · No card needed · iOS 17 or later · 6 languages",
     seeLive: "See it live below",
+    shotsCaption: "Real screens from the app — no mockups. For dukkha, clinging, and hard days: notice impermanence, meet yourself with compassion.",
+    shots: [
+      ["welcome", "Welcome — a hard day is met, not judged"],
+      ["home", "Home — Anicca speaks first, with compassion"],
+      ["interview", "Interview — name the clinging, gently"],
+      ["future", "Future — everything changes (anicca)"],
+    ],
     ontoH: "The whole ontology, live.",
     ontoP: "Every person, surface, intervention and measured response we operate — connected, stale or disconnected, on this page.",
     howH: "Simulate first. Intervene once.",
@@ -57,11 +73,19 @@ const COPY = {
       ["#values", "価値観"],
     ],
     open: "実数ダッシュボード",
+    eyebrow: "アニッチャ｜つらい日のための仏教アプリ",
     h1: "苦しみを終わらせる。",
     lead: "アニッチャは仏教の会社。創業者は成田大祐（Daisuke Narita）。2016年頃からOCDと執着に苦しんできた痛みが原点です。行動する前に人の反応をシミュレーションし、効く介入を1つだけ届ける。言葉か、笑いか、沈黙か。執着から生まれる苦しみ（dukkha）を終わらせるために。アプリでは、可愛い女の子声のマスコット、アニッチャから声をかけます。",
-    cta: "iOSでアニッチャを試す",
-    ctaSub: "無料ダウンロード · iOS 17以降 · 6言語",
+    cta: "無料でアニッチャを始める",
+    ctaSub: "無料ダウンロード · カード不要 · iOS 17以降 · 6言語",
     seeLive: "下でライブを見る",
+    shotsCaption: "アプリの実画面です。モックではありません。苦しみ（dukkha）と執着のある日に、無常を思い出し、自分へ慈悲を向けるために。",
+    shots: [
+      ["welcome", "ようこそ — つらい日を裁かず迎える"],
+      ["home", "ホーム — アニッチャから慈悲の声かけ"],
+      ["interview", "インタビュー — 執着にそっと気づく"],
+      ["future", "未来 — 全ては変わる（無常）"],
+    ],
     ontoH: "オントロジー全体、ライブで。",
     ontoP: "運用する全ての人・面・介入・実測反応。接続・stale・未接続まで、このページに全部出す。",
     howH: "まずシミュレーション。介入は1回。",
@@ -112,6 +136,7 @@ export default function ManagerHome({ locale }: { locale: "en" | "ja" }) {
 
       <main>
         <section className="mh-hero">
+          <p className="mh-eyebrow">{t.eyebrow}</p>
           <h1>{t.h1}</h1>
           <p className="mh-lead">{t.lead}</p>
           <div className="mh-actions">
@@ -123,6 +148,21 @@ export default function ManagerHome({ locale }: { locale: "en" | "ja" }) {
             </a>
           </div>
           <p className="mh-sub">{t.ctaSub}</p>
+          <figure className="mh-shots">
+            <div className="mh-shots-row">
+              {t.shots.map(([name, alt]) => (
+                <img
+                  key={name}
+                  src={`/home/real-${name}-${locale}.webp`}
+                  alt={alt}
+                  width="603"
+                  height="1311"
+                  loading={name === "home" ? "eager" : "lazy"}
+                />
+              ))}
+            </div>
+            <figcaption>{t.shotsCaption}</figcaption>
+          </figure>
         </section>
 
         <section id="ontology" className="mh-section">
