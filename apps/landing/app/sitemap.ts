@@ -74,6 +74,21 @@ const STATIC_PATHS = [
   "/replika-rollback-grief/",
   "/daily-affirmation-own-voice/",
   "/speech-to-text-affirmation/",
+  // 2026-12-30 19:54 revenue loop: high-intent consumer pages carrying the
+  // free->paid ladder but absent from sitemap+llms.txt (invisible to search/AI
+  // distribution); fixed slots swap blog fill within the 249-URL budget.
+  "/affirmation-app-alternative/",
+  "/affirmation-apps/",
+  "/best-affirmation-apps-2026",
+  "/calm-app-alternative/",
+  "/headspace-alternative/",
+  "/i-am-app-alternative/",
+  "/gratitude-journal-app-thankful",
+  "/overthinking-affirmations",
+  "/life-manager/ai-scheduling/",
+  "/life-manager/focus-time/",
+  "/life-manager/habit-tracking/",
+  "/life-manager/task-management/",
   "/products/",
   "/buddhist-meditation-app/",
   "/dhamma-quotes/",
