@@ -1,48 +1,48 @@
 {
- "updated_at": "2026-12-30 01:57 JST",
- "updated_at_iso": "2026-12-30T01:57:19.359034+09:00",
+ "updated_at": "2026-12-30 12:24 JST",
+ "updated_at_iso": "2026-12-30T12:24:02.523081+09:00",
  "totals": {
-  "objects": 29259,
-  "links": 33378,
+  "objects": 29296,
+  "links": 33408,
   "objects_by_type": {
    "Agent": 14,
    "Being": 4,
    "Blocker": 75,
-   "Channel": 526,
+   "Channel": 537,
    "Company": 1,
-   "MetricObservation": 21345,
+   "MetricObservation": 21368,
    "Modality": 2,
    "Platform": 67,
    "Product": 13,
-   "Response": 3970,
+   "Response": 3972,
    "RevenueStream": 23,
-   "Stimulus": 3209,
+   "Stimulus": 3210,
    "Tool": 10
   },
   "links_by_type": {
    "OWNS": 13,
    "BLOCKED_BY": 239,
-   "MEASURED_BY": 21345,
+   "MEASURED_BY": 21368,
    "DISTRIBUTES_ON": 58,
    "OPERATED_BY": 99,
    "MONETIZES_VIA": 27,
-   "USES_MODALITY": 295,
-   "TARGETS": 293,
-   "DELIVERS_VIA": 3060,
+   "USES_MODALITY": 296,
+   "TARGETS": 294,
+   "DELIVERS_VIA": 3061,
    "AUTHORED_BY": 163,
-   "ELICITED": 3970,
-   "OBSERVED_ON": 3776,
-   "HAS_OBSERVATION": 40
+   "ELICITED": 3972,
+   "OBSERVED_ON": 3777,
+   "HAS_OBSERVATION": 41
   },
   "observations_by_freshness": {
-   "fresh": 1062,
+   "fresh": 1040,
    "disconnected": 97,
-   "unknown": 861,
-   "stale": 19325
+   "unknown": 875,
+   "stale": 19356
   },
   "integrity_errors": 0,
   "dangling_links": 0,
-  "fully_connected_surfaces": 0,
+  "fully_connected_surfaces": 1,
   "denominator_surfaces": 24
  },
  "nodes": [
@@ -70,9 +70,9 @@
   {
    "id": "hub:Channel",
    "type": "Channel",
-   "name": "Channel ×526",
+   "name": "Channel ×537",
    "status": "hub",
-   "count": 526
+   "count": 537
   },
   {
    "id": "hub:Company",
@@ -84,9 +84,9 @@
   {
    "id": "hub:MetricObservation",
    "type": "MetricObservation",
-   "name": "MetricObservation ×21345",
+   "name": "MetricObservation ×21368",
    "status": "hub",
-   "count": 21345
+   "count": 21368
   },
   {
    "id": "hub:Modality",
@@ -112,9 +112,9 @@
   {
    "id": "hub:Response",
    "type": "Response",
-   "name": "Response ×3970",
+   "name": "Response ×3972",
    "status": "hub",
-   "count": 3970
+   "count": 3972
   },
   {
    "id": "hub:RevenueStream",
@@ -126,9 +126,9 @@
   {
    "id": "hub:Stimulus",
    "type": "Stimulus",
-   "name": "Stimulus ×3209",
+   "name": "Stimulus ×3210",
    "status": "hub",
-   "count": 3209
+   "count": 3210
   },
   {
    "id": "hub:Tool",
@@ -161,13 +161,13 @@
    "from": "hub:Channel",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
-   "count": 1096
+   "count": 1101
   },
   {
    "from": "hub:Company",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
-   "count": 97
+   "count": 96
   },
   {
    "from": "hub:Company",
@@ -203,7 +203,7 @@
    "from": "hub:Platform",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
-   "count": 512
+   "count": 513
   },
   {
    "from": "hub:Product",
@@ -221,7 +221,7 @@
    "from": "hub:Product",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
-   "count": 226
+   "count": 241
   },
   {
    "from": "hub:Product",
@@ -239,19 +239,19 @@
    "from": "hub:Response",
    "to": "hub:Channel",
    "type": "OBSERVED_ON",
-   "count": 3776
+   "count": 3777
   },
   {
    "from": "hub:Response",
    "to": "hub:MetricObservation",
    "type": "HAS_OBSERVATION",
-   "count": 40
+   "count": 41
   },
   {
    "from": "hub:Response",
    "to": "hub:MetricObservation",
    "type": "MEASURED_BY",
-   "count": 19365
+   "count": 19368
   },
   {
    "from": "hub:RevenueStream",
@@ -281,25 +281,25 @@
    "from": "hub:Stimulus",
    "to": "hub:Being",
    "type": "TARGETS",
-   "count": 293
+   "count": 294
   },
   {
    "from": "hub:Stimulus",
    "to": "hub:Channel",
    "type": "DELIVERS_VIA",
-   "count": 3060
+   "count": 3061
   },
   {
    "from": "hub:Stimulus",
    "to": "hub:Modality",
    "type": "USES_MODALITY",
-   "count": 295
+   "count": 296
   },
   {
    "from": "hub:Stimulus",
    "to": "hub:Response",
    "type": "ELICITED",
-   "count": 3970
+   "count": 3972
   },
   {
    "from": "hub:Tool",
@@ -328,12 +328,12 @@
    "connection_status": "live",
    "platforms": 5,
    "channels": 0,
-   "observations": 694,
-   "fresh": 633,
+   "observations": 699,
+   "fresh": 638,
    "stale": 58,
    "disconnected": 3,
    "unknown": 0,
-   "fresh_rate": 0.912
+   "fresh_rate": 0.913
   },
   {
    "name": "app_store ×1",
@@ -379,7 +379,7 @@
    "kind": "hosting",
    "connection_status": "disconnected",
    "platforms": 1,
-   "channels": 445,
+   "channels": 456,
    "observations": 2,
    "fresh": 1,
    "stale": 0,
@@ -523,9 +523,9 @@
    "connection_status": "live",
    "platforms": 13,
    "channels": 45,
-   "observations": 19587,
-   "fresh": 257,
-   "stale": 18702,
+   "observations": 19590,
+   "fresh": 251,
+   "stale": 18711,
    "disconnected": 37,
    "unknown": 591,
    "fresh_rate": 0.013
