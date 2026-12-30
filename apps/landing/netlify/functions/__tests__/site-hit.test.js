@@ -95,6 +95,7 @@ test('separate human redirects by UTC receipt day, keep registered keys only and
   await recordAniccaRedirect(store, code.toUpperCase(), now);
   await recordAniccaRedirect(store, '__proto__', now);
   const campaigns = ['app_friend', 'app_jar', 'app_seven',
+    'instagram_monk.mujo_bio', 'instagram_anicca.app_bio',
     'li-daisuke-narita-20261229-1230', 'li-daisuke-narita-20261229-2030'];
   for (const ct of campaigns) await recordAniccaRedirect(store, ct, now);
   const stored = JSON.stringify(store.snapshot('anicca-store-redirects'));
