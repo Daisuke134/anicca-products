@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { GET } from './route.ts';
@@ -15,3 +16,12 @@ test('calculator gives one free score handoff before the explanation', async () 
   assert.match(offer, /free sleep reset score/i);
   assert.match(offer, /paid subscription/i);
 });
+
+for (const config of ['../../../netlify.toml', '../../../../../netlify.toml']) {
+  test(config + ' serves the extensionless calculator as HTML', () => {
+    const rules = readFileSync(new URL(config, import.meta.url), 'utf8').split('[[headers]]');
+    const calculator = rules.filter(rule => rule.includes('for = "/tools/social-jet-lag-calculator"'));
+    assert.equal(calculator.length, 1);
+    assert.match(calculator[0], /\[headers\.values\]\s+Content-Type = "text\/html; charset=UTF-8"/);
+  });
+}
