@@ -253,6 +253,7 @@ Pay per call with x402: no account or API key. An unpaid GET returns HTTP 402 wi
 - [Tegami — The Daily Anicca Letter (Japanese)](https://aniccaai.com/tegami)
 - [Thankful FAQ](https://aniccaai.com/thankful-faq/)
 - [products](https://aniccaai.com/products/)
+- [会社・自治体の方へ｜習慣を手伝う4週間のお試し｜アニッチャ (Anicca for companies and municipalities, Japanese)](https://aniccaai.com/work/ja/): Japanese page for companies and municipalities offering a four-week trial that helps people build habits — やろうと思ったことを、できる毎日に — from Anicca, the Buddhist app for hard days, grounded in dukkha and clinging (upādāna); a support tool, not a medical treatment.
 - [About Anicca](https://aniccaai.com/about)
 - [Anicca について（日本語）](https://aniccaai.com/about/ja)
 - [What is Anicca’s current revenue? A dated reading of /open](https://aniccaai.com/open/faq/)
