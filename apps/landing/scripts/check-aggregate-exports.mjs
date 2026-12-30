@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {publicDashboard} from './stage-open-data.mjs';
 import {lstatSync, readdirSync, readFileSync, rmdirSync, unlinkSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -108,21 +109,56 @@ export async function stageGraph(input, readPublished) {
   return prior;
 }
 
+const quotaName = 'token-survival.json';
+
+export function checkQuota(data) {
+  const projected = publicDashboard(quotaName, data);
+  assert(Object.keys(data).length === 4 && Object.values(projected).every(value => value !== null),
+    'Expected a complete activity aggregate');
+  return projected;
+}
+
 // Git stores only the aggregate below this name. The exported URL stays a file.
 export function graphFile(path) {
   const stat = lstatSync(path);
   if (stat.isFile()) return path;
-  assert(stat.isDirectory(), 'Expected a graph directory or a regular file');
-  assert.deepEqual(readdirSync(path), ['aggregate.json']);
+  assert(stat.isDirectory(), 'Expected an aggregate directory or a regular file');
+  const entries = readdirSync(path);
+  assert(entries.length === 1 && entries[0] === 'aggregate.json', 'Expected only aggregate.json');
   const child = join(path,'aggregate.json');
   assert(lstatSync(child).isFile(), 'Expected a regular aggregate');
   return child;
+}
+
+function emitAggregate(target, file, bytes) {
+  if (file === target) return;
+  const root = resolve(dirname(target));
+  assert(basename(root) === 'open' && basename(dirname(root)) === 'out');
+  unlinkSync(file);
+  rmdirSync(target);
+  writeFileSync(target, bytes, {flag:'wx'});
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const path = name => join(process.argv[2],name);
   const read = name => JSON.parse(readFileSync(path(name),'utf8'));
   checkSurfaceSummary(read('surface-summary.json'));
+  const quotaTarget = path(quotaName);
+  const quotaFile = graphFile(quotaTarget);
+  const rawQuota = readFileSync(quotaFile, 'utf8');
+  let quotaBytes;
+  try {
+    quotaBytes = JSON.stringify(checkQuota(JSON.parse(rawQuota)));
+  } catch {
+    throw new Error('Invalid activity aggregate');
+  }
+  if (process.argv[3] === '--stage-graph')
+    assert(quotaFile !== quotaTarget, 'Expected a packaged activity aggregate');
+  else if (process.argv[3] !== '--emit-graph')
+    assert(quotaFile === quotaTarget, 'Export has no single activity file');
+  if (quotaFile === quotaTarget)
+    assert(rawQuota === quotaBytes, 'Expected the validated activity projection');
+
   const name = 'ontology-graph.json';
   const target = path(name);
   const file = graphFile(target);
@@ -130,13 +166,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const input = JSON.parse(bytes);
   if (process.argv[3] === '--emit-graph') {
     checkGraph(input);
-    if (file !== target) {
-      const root = resolve(process.argv[2]);
-      assert(basename(root) === 'open' && basename(dirname(root)) === 'out');
-      unlinkSync(file);
-      rmdirSync(target);
-      writeFileSync(target, bytes, {flag:'wx'});
-    }
+    emitAggregate(target, file, bytes);
+    emitAggregate(quotaTarget, quotaFile, quotaBytes);
   } else if (process.argv[3] === '--stage-graph' && file === target) {
     const graph = await stageGraph(input, async () => {
       const response = await fetch('https://aniccaai.com/open/ontology-graph.json',

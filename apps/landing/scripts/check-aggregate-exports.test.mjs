@@ -74,6 +74,20 @@ test('platform groups cannot exceed the graph totals', () => {
   assert.throws(() => checkGraph(data));
 });
 
+const quota = {updated_at_iso:'2025-01-02T03:04:05.123456+09:00', agents_total:2, activity_count:0, hp_measured_count:2};
+
+test('team activity accepts only complete aggregate observations', async () => {
+  const {checkQuota} = await import('./check-aggregate-exports.mjs');
+  checkQuota(quota);
+  for (const bad of [{agents:[]}, {updated_at_iso:'2025-02-29T00:00:00Z'},
+    {updated_at_iso:'2099-01-01T00:00:00Z'}, {updated_at_iso:'2025-01-01T00:00:00'},
+    {agents_total:0, hp_measured_count:0}, {activity_count:null}, {activity_count:-1},
+    {hp_measured_count:3}, {hp_measured_count:0.5}, {agents_total:'2'}])
+    assert.throws(() => checkQuota({...quota,...bad}));
+  const {activity_count,...missing} = quota;
+  assert.throws(() => checkQuota(missing));
+});
+
 test('packaged graph reaches the original export URL only after validation', async t => {
   const {mkdtempSync, mkdirSync, writeFileSync, rmSync, symlinkSync, unlinkSync} = await import('node:fs');
   const {tmpdir} = await import('node:os');
@@ -91,7 +105,20 @@ test('packaged graph reaches the original export URL only after validation', asy
   writeFileSync(join(dir,'surface-summary.json'),summary);
   const data = snapshot();
   writeFileSync(child,data);
+  const token = join(dir,'token-survival.json');
+  const aggregate = join(token,'aggregate.json');
+  const content = JSON.stringify(quota);
+  writeFileSync(token,content);
+  assert.throws(() => run('--stage-graph'));
+  unlinkSync(token);
+  mkdirSync(token);
+  writeFileSync(aggregate,content);
   run('--stage-graph');
+  assert.equal(readFileSync(aggregate,'utf8'),content);
+  writeFileSync(aggregate,JSON.stringify({...quota,agents:[]}));
+  assert.throws(() => run('--stage-graph'));
+  assert.throws(() => run('--emit-graph'));
+  writeFileSync(aggregate,content);
   assert.deepEqual(readFileSync(child),data);
   writeFileSync(join(url,'unexpected'),'{}');
   assert.throws(() => run('--emit-graph'));
@@ -104,9 +131,16 @@ test('packaged graph reaches the original export URL only after validation', asy
   assert.throws(() => run('--emit-graph'));
   unlinkSync(child);
   writeFileSync(child,data);
+  // JSON.parse keeps the last occurrence. Do not emit discarded source fields.
+  writeFileSync(aggregate,'{"activity_count":["discard"],'+content.slice(1));
   run('--emit-graph');
   assert.deepEqual(readFileSync(url),data);
+  assert.equal(readFileSync(token,'utf8'),content);
   run('--emit-graph');
+  writeFileSync(join(dir,'company-score.json'), JSON.stringify({generated_at:quota.updated_at_iso, overall:0}));
+  run('');
+  writeFileSync(token,JSON.stringify({...quota,activity_count:null}));
+  assert.throws(() => run(''));
 });
 
 test('response observations stay aggregated by type', () => {
