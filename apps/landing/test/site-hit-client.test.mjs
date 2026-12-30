@@ -10,7 +10,7 @@ const compiled = ts.transpileModule(source, {
     target: ts.ScriptTarget.ES2022,
   },
 }).outputText;
-const { trackEvent, isAppStoreLink, ctFromHref } = await import(
+const { trackEvent, isAppStoreLink, ctFromHref, storeAppId } = await import(
   `data:text/javascript;base64,${Buffer.from(compiled).toString('base64')}`
 );
 
@@ -86,6 +86,25 @@ test('checkout clicks keep page UTMs and use the edition checkout ct', async () 
     if (oldNavigator) Object.defineProperty(globalThis, 'navigator', oldNavigator);
     else delete globalThis.navigator;
   }
+});
+
+test('the destination, not the campaign, identifies taps on the production site', t => {
+  const old = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  const location = {origin:'https://aniccaai.com', search:''};
+  Object.defineProperty(globalThis, 'window', {configurable:true, value:{location}});
+  t.after(() => old ? Object.defineProperty(globalThis,'window',old) : delete globalThis.window);
+  assert.equal(storeAppId('/go/anicca/?ct=site_honne',true), '6755129214');
+  assert.equal(storeAppId('https://apps.apple.com/jp/app/honne/id6759667221?ct=anicca',true),'6759667221');
+  assert.equal(storeAppId('https://apps.apple.com/app/id6759514159/',true),'6759514159');
+  for(const bad of ['https://example.org/go/anicca', '/go/anicca/fake', 'https://apps.apple.com/?id6759514159', 'https://apps.apple.com/app/id6759514159/ratings']) {
+    assert.equal(storeAppId(bad,true),undefined);
+  }
+  assert.equal(storeAppId('/go/anicca',false),undefined);
+  location.search='?diagnostic=1';
+  assert.equal(storeAppId('/go/anicca',true),undefined);
+  location.search='';
+  location.origin='https://preview.example';
+  assert.equal(storeAppId('https://apps.apple.com/app/id6759514159',true),undefined);
 });
 
 test('App Store taps include local Anicca redirects and reject links that just look similar', () => {

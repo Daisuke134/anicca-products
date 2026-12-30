@@ -43,6 +43,29 @@ test('normalizeHit rejects unknown events and bad paths', () => {
   assert.equal(normalizeHit({ t: 'pageview', path: 'https://evil.test' }), null);
 });
 
+test('six store destinations are tallied by UTC receipt without counting a second event', () => {
+  const state = emptyState();
+  const received = new Date('2026-12-27T23:59:59Z');
+  const nextDay = new Date('2026-12-28T00:00:01Z');
+  const ids = ['6755129214','6766485903','6759667221','6757726663','6762143790','6759514159'];
+  const tap = {t:'event',event:'app_store_click',path:'/ja',ct:'site_honne'};
+  for(const type of [...ids,'9999999999',' 6755129214',6755129214,null]) {
+    applyHit(state, normalizeHit({...tap,type}), nextDay, received);
+  }
+  applyHit(state,normalizeHit({...tap,type:ids[0]}),nextDay);
+  assert.deepEqual(state.site_store_clicks, {
+    '2026-12-27':Object.fromEntries(ids.map(id=>[id,1])),
+    '2026-12-28':{'6755129214':1},
+  });
+  assert.equal(state.total_pageviews,0);
+  assert.equal(state.events.app_store_click,11);
+  assert.equal(state.events['app_store_click:site_honne'],11);
+  assert.deepEqual(state.home_store_clicks,{});
+  const today = new Date().toISOString().slice(0,10);
+  const stats = publicStats({site_store_clicks:{'2000-01-01':{'6755129214':7},[today]:{'6755129214':2,unknown:4,'6757726663':-2}}});
+  assert.deepEqual(stats.site_store_clicks,{[today]:{'6755129214':2}});
+});
+
 test('normalizeHit namespaces result_view and app_store_click', () => {
   assert.equal(
     normalizeHit({ t: 'event', event: 'result_view', type: 'burnout' }).event,
