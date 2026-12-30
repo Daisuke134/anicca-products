@@ -55,7 +55,7 @@ jobs:
       - name: Stage canonical app registry and icons before build
         working-directory: apps/landing
         env:
-          MANAGER_MARKETING_REVISION: 50931ef73e0cfc8da639d5eb38f4754c9cbc5fcb
+          MANAGER_MARKETING_REVISION: 6f6c70a0c5169c473a28d76376c95a1684c7dc89
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --location --retry 5 --retry-delay 5 --retry-all-errors "https://raw.githubusercontent.com/Daisuke134/life-manager/$MANAGER_MARKETING_REVISION/apps/landing/marketing/scripts/publish-overlay.mjs" -o /tmp/manager-publish-overlay.mjs
@@ -108,7 +108,7 @@ jobs:
       - name: Apply canonical marketing overlay (immutable revision)
         working-directory: apps/landing
         env:
-          MANAGER_MARKETING_REVISION: 50931ef73e0cfc8da639d5eb38f4754c9cbc5fcb
+          MANAGER_MARKETING_REVISION: 6f6c70a0c5169c473a28d76376c95a1684c7dc89
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --location --retry 5 --retry-delay 5 --retry-all-errors "https://raw.githubusercontent.com/Daisuke134/life-manager/$MANAGER_MARKETING_REVISION/apps/landing/marketing/scripts/publish-overlay.mjs" -o /tmp/manager-publish-overlay.mjs
