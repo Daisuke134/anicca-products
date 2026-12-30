@@ -4,6 +4,9 @@
 const { createHash } = require('node:crypto');
 const ELDER_SOURCES = require('./elder-sources');
 const ELDER_TYPES = [...ELDER_SOURCES.values()];
+const SITE_APP_IDS = new Set([
+  '6755129214', '6766485903', '6759667221', '6757726663', '6762143790', '6759514159',
+]);
 const EBOOK_CHECKOUTS = new Map([
   ['ej_5joqufxxcelouyz7i3zi', { path: '/achan', ct: 'ebook_achan_jp_checkout' }],
   ['ee_sfyjaptusaxuuatu566x', { path: '/monk', ct: 'ebook_monk_en_checkout' }],
@@ -179,11 +182,16 @@ function normalizeHit(input) {
 
   const hit = { kind, path, utm_source, utm_medium, utm_campaign, ref, event, type, ct };
   // Check raw values before accepting paths that sanitizePath would collapse.
-  if (kind === 'event' && input.event === 'app_store_click' && Object.keys(input).length === 4) {
+  if (kind === 'event' && input.event === 'app_store_click' && SITE_APP_IDS.has(input.type)) {
+    hit.siteAppId = input.type;
+  }
+  const tagged = input?.siteAppId === '6755129214';
+  if (kind === 'event' && input.event === 'app_store_click' && Object.keys(input).length === (tagged ? 5 : 4)) {
     if (input.type === 'home_en' && (input.path === '/' || input.path === '/en')) hit.homeLang = 'en';
     if (input.type === 'home_ja' && input.path === '/ja') hit.homeLang = 'ja';
     const source = ELDER_SOURCES.get(input.path);
     if (source && source === input.type) hit.elderSource = source;
+    if (tagged && (hit.homeLang || hit.elderSource)) hit.siteAppId = input.siteAppId;
   }
   if (kind === 'event' && input.event === 'checkout_click' &&
       input.utm_source === 'social' && input.utm_medium === 'owned_redirect') {
@@ -312,6 +320,7 @@ function applyHit(state, hit, now = new Date(), receivedAt = now) {
   const next = state && typeof state === 'object' ? state : emptyState();
   next.updated_at = now.toISOString();
   next.home_store_clicks = recentHomeClicks(next.home_store_clicks, now);
+  next.site_store_clicks = recentClicks(next.site_store_clicks, now, SITE_APP_IDS);
   next.elder_store_clicks = recentClicks(next.elder_store_clicks, now, ELDER_TYPES);
   next.ebook_checkout_clicks = recentClicks(next.ebook_checkout_clicks, now, EBOOK_CODES);
   if (!next.paths) next.paths = {};
@@ -336,6 +345,10 @@ function applyHit(state, hit, now = new Date(), receivedAt = now) {
     bumpBoundedMap(entry.ct, hit.ct, MAX_ATTR_VALUES);
   } else {
     bumpEvent(next, hit.event);
+    if (hit.siteAppId) {
+      const day = receivedAt.toISOString().slice(0, 10);
+      bumpMap(next.site_store_clicks[day] ??= {}, hit.siteAppId);
+    }
     if (hit.ebookCode) {
       const day = receivedAt.toISOString().slice(0, 10);
       bumpMap(next.ebook_checkout_clicks[day] ??= {}, hit.ebookCode);
@@ -382,6 +395,7 @@ function publicStats(state) {
     events: src.events || {},
     events_by_campaign: src.events_by_campaign || {},
     home_store_clicks: recentHomeClicks(src.home_store_clicks, new Date()),
+    site_store_clicks: recentClicks(src.site_store_clicks, new Date(), SITE_APP_IDS),
     elder_store_clicks: recentClicks(src.elder_store_clicks, new Date(), ELDER_TYPES),
     ebook_checkout_clicks: recentClicks(src.ebook_checkout_clicks, new Date(), EBOOK_CODES),
     updated_at: src.updated_at || null,

@@ -127,6 +127,20 @@ export function ctFromHref(href: string): string | undefined {
   }
 }
 
+// Never infer a product from a caller-controlled campaign or from the page hosting a link.
+export function storeAppId(href: string, trusted: boolean): string | undefined {
+  if (!trusted || typeof window === 'undefined' || window.location.origin !== 'https://aniccaai.com'
+      || new URLSearchParams(window.location.search).has('diagnostic')) return;
+  try {
+    const url = new URL(href, window.location.origin);
+    if (url.origin === window.location.origin && /^\/go\/anicca\/?$/.test(url.pathname)) return '6755129214';
+    if (url.origin !== 'https://apps.apple.com') return;
+    return url.pathname.match(/^\/(?:[a-z]{2}\/)?app\/(?:[^/]+\/)?id(\d{10})\/?$/)?.[1];
+  } catch {
+    return;
+  }
+}
+
 export function isAppStoreLink(href: string): boolean {
   try {
     const origin = typeof window !== 'undefined' ? window.location.origin : 'https://aniccaai.com';
