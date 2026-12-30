@@ -11,12 +11,11 @@ interface FooterProps {
 const LINK_CLASS =
   'transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--gold))]';
 
-// Directory listing badge (PostYourStartup only). The snippet is supplied by the directory
-// and kept byte-for-byte so the link and image stay intact. The LaunchNest badge was removed
-// because https://launchnest.io/p/anicca returned 404 on 2026-12-30 (listing not live yet);
-// re-add it once the LaunchNest page returns 200.
+// Directory listing badges (LaunchNest, PostYourStartup). The snippets are supplied by the
+// directories and kept byte-for-byte so the links and images stay intact.
 const DIRECTORY_BADGES =
-  '<a href="https://postyourstartup.com/startup/anicca?ref=badge" target="_blank"><img src="https://postyourstartup.com/api/badge/anicca?theme=light" alt="Featured on PostYourStartup" width="212" height="55" /></a>';
+  '<a href="https://launchnest.io/p/anicca" target="_blank"><img src="/home/directory-badge-launchnest.svg" alt="Anicca on LaunchNest" width="220" height="56" /></a>' +
+  '<a href="https://postyourstartup.com/startup/anicca?ref=badge" target="_blank"><img src="/home/directory-badge-postyourstartup.svg" alt="Featured on PostYourStartup" width="212" height="55" /></a>';
 
 export default function Footer({ locale }: FooterProps) {
   const t = translations[locale].footer;
