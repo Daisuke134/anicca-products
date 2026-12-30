@@ -93,7 +93,7 @@ const COPY: Record<Locale, Copy> = {
       },
       {
         title: 'Sit for one minute',
-        body: 'The elder sits with you. A bell rings at the start and the end.',
+        body: 'The elder sits with you. A bell rings at the start and the end. Your first practice of the day adds a drop to your water jar.',
         img: '/home/app-1130-en-3.webp',
       },
     ],
@@ -171,7 +171,7 @@ const COPY: Record<Locale, Copy> = {
       },
       {
         title: '1分だけ、座る',
-        body: '長老がいっしょに座ります。始まりと終わりに鐘が鳴ります。',
+        body: '長老がいっしょに座ります。始まりと終わりに鐘が鳴ります。その日最初の修行で、水がめに一滴たまります。',
         img: '/home/app-1130-ja-3.webp',
       },
     ],
