@@ -65,6 +65,15 @@ const ELDER_PATHS = [
 const STATIC_PATHS = [
   ...ELDER_PATHS,
   "/bell/",
+  // 2026-12-30 revenue loop: orphan consumer pages (0 inbound links, absent
+  // from sitemap+llms.txt) carrying the free->paid ladder; reserve fixed
+  // slots ahead of blog fill within the existing 249-URL budget.
+  "/sit/",
+  "/let-go/",
+  "/bond-ai-alternative/",
+  "/replika-rollback-grief/",
+  "/daily-affirmation-own-voice/",
+  "/speech-to-text-affirmation/",
   "/products/",
   "/buddhist-meditation-app/",
   "/dhamma-quotes/",
