@@ -131,6 +131,8 @@ test('packaged graph reaches the original export URL only after validation', asy
   assert.throws(() => run('--emit-graph'));
   unlinkSync(child);
   writeFileSync(child,data);
+  // JSON.parse keeps the last occurrence. Do not emit discarded source fields.
+  writeFileSync(aggregate,'{"activity_count":["discard"],'+content.slice(1));
   run('--emit-graph');
   assert.deepEqual(readFileSync(url),data);
   assert.equal(readFileSync(token,'utf8'),content);

@@ -115,6 +115,7 @@ export function checkQuota(data) {
   const projected = publicDashboard(quotaName, data);
   assert(Object.keys(data).length === 4 && Object.values(projected).every(value => value !== null),
     'Expected a complete activity aggregate');
+  return projected;
 }
 
 // Git stores only the aggregate below this name. The exported URL stays a file.
@@ -144,9 +145,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   checkSurfaceSummary(read('surface-summary.json'));
   const quotaTarget = path(quotaName);
   const quotaFile = graphFile(quotaTarget);
-  const quotaBytes = readFileSync(quotaFile);
+  const rawQuota = readFileSync(quotaFile, 'utf8');
+  let quotaBytes;
   try {
-    checkQuota(JSON.parse(quotaBytes));
+    quotaBytes = JSON.stringify(checkQuota(JSON.parse(rawQuota)));
   } catch {
     throw new Error('Invalid activity aggregate');
   }
@@ -154,6 +156,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     assert(quotaFile !== quotaTarget, 'Expected a packaged activity aggregate');
   else if (process.argv[3] !== '--emit-graph')
     assert(quotaFile === quotaTarget, 'Export has no single activity file');
+  if (quotaFile === quotaTarget)
+    assert(rawQuota === quotaBytes, 'Expected the validated activity projection');
 
   const name = 'ontology-graph.json';
   const target = path(name);
