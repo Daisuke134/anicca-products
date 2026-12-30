@@ -4,10 +4,10 @@
  "timezone": "America/Los_Angeles",
  "source": "Mixpanel Raw Event Export API (aggregate only)",
  "definition": "unique IDs with app_opened or screen_viewed, app_id ai.anicca.app.ios, production, per PT day",
- "read_at_utc": "2026-12-30T08:48:48.950057+00:00",
+ "read_at_utc": "2026-12-30T16:30:16.938248+00:00",
  "today_pt": "2026-12-30",
  "last_complete_pt": "2026-12-29",
- "events_counted": 6563,
+ "events_counted": 6680,
  "events_skipped": 0,
  "days": {
   "2026-12-20": {
@@ -114,7 +114,7 @@
    "dau": 0,
    "dau_test_flag": 0,
    "dau_unflagged": 0,
-   "dau_all_env": 1,
+   "dau_all_env": 10,
    "complete": false
   }
  }
