@@ -12,9 +12,10 @@ const LINK_CLASS =
   'transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--gold))]';
 
 // Directory listing badges (LaunchNest, PostYourStartup). The snippets are supplied by the
-// directories and kept byte-for-byte so the links and images stay intact.
+// directories. LaunchNest verifies its listing by fetching its own badge URL, so that image is
+// loaded from launchnest.io; the PostYourStartup image is served from /home/.
 const DIRECTORY_BADGES =
-  '<a href="https://launchnest.io/p/anicca" target="_blank"><img src="/home/directory-badge-launchnest.svg" alt="Anicca on LaunchNest" width="220" height="56" /></a>' +
+  '<a href="https://launchnest.io/p/anicca" target="_blank"><img src="https://launchnest.io/badge/anicca.svg?variant=featured" alt="Anicca on LaunchNest" width="220" height="56" /></a>' +
   '<a href="https://postyourstartup.com/startup/anicca?ref=badge" target="_blank"><img src="/home/directory-badge-postyourstartup.svg" alt="Featured on PostYourStartup" width="212" height="55" /></a>';
 
 export default function Footer({ locale }: FooterProps) {
