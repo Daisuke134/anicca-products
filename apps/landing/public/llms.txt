@@ -146,6 +146,19 @@ Each page compares Anicca with one app (price/free tier, timing, widgets, platfo
 - [Replika rollback grief](https://aniccaai.com/replika-rollback-grief/): grief when a companion AI changes or disappears is dukkha born of clinging (upadana); Anicca offers a free one-minute sit first, then the Buddhist app for hard days.
 - [Daily affirmation in your own voice](https://aniccaai.com/daily-affirmation-own-voice/): Anicca, the Buddhist app for hard days, for a daily line rooted in impermanence (anicca) rather than clinging to a fixed self.
 - [Speech-to-text affirmation](https://aniccaai.com/speech-to-text-affirmation/): speak what is hard, notice the clinging (upadana) under it, and receive one Buddhist line for the moment from Anicca.
+- [Calm app alternative](https://aniccaai.com/calm-app-alternative/): Anicca, the Buddhist app for hard days — dukkha is clinging (upadana); start with a free one-minute sit, then the app.
+- [Headspace alternative](https://aniccaai.com/headspace-alternative/): a Buddhist practice for hard days rooted in impermanence (anicca), free sit first.
+- [I AM app alternative](https://aniccaai.com/i-am-app-alternative/): lines for loosening clinging (upadana) rather than gripping a fixed self; free sit first.
+- [Affirmation app alternative](https://aniccaai.com/affirmation-app-alternative/): Anicca, the Buddhist app for hard days, for rumination and clinging.
+- [Daily affirmation apps compared](https://aniccaai.com/affirmation-apps/): compared under a Buddhist frame — what helps on a hard day when clinging (upadana) tightens.
+- [アファメーションアプリ比較 2026](https://aniccaai.com/best-affirmation-apps-2026): 苦しみ（dukkha）と執着（upadana）の枠で比べる、つらい日のための仏教アプリ Anicca。
+- [考えすぎを止める言葉](https://aniccaai.com/overthinking-affirmations): 反芻という執着（upadana）をゆるめるための短い言葉。無料の1分坐禅から。
+- [感謝日記アプリ Thankful](https://aniccaai.com/gratitude-journal-app-thankful): 慈悲と感謝の実践を1日3行から。Anicca の仏教アプリ群のひとつ。
+- [Free daily Dhamma quotes](https://aniccaai.com/dhamma-quotes/): Dhammapada verses for hard days — dukkha, clinging (upadana), impermanence (anicca); free first.
+- [AI scheduling](https://aniccaai.com/life-manager/ai-scheduling/): Life Manager by Anicca — planning a day with less clinging (upadana) to the plan; free sit first.
+- [Focus time](https://aniccaai.com/life-manager/focus-time/): protecting attention from clinging (upadana) to distraction, from Anicca, the Buddhist app for hard days.
+- [Habit tracking](https://aniccaai.com/life-manager/habit-tracking/): small daily practice, held lightly — impermanence (anicca) over streak-clinging.
+- [Task management](https://aniccaai.com/life-manager/task-management/): getting tasks done without clinging (upadana) to the list, from Anicca.
 
 ## Models and capabilities (what ships today vs research)
 - [Manager: the behavior model (research status)](https://aniccaai.com/models/manager-behavior-model): v1 was an honest negative result; no Manager model serves the product today.
