@@ -55,7 +55,7 @@
 
 .mh-hero {
   text-align: center;
-  padding: clamp(96px, 18vh, 200px) 0 clamp(72px, 12vh, 128px);
+  padding: clamp(56px, 10vh, 110px) 0 clamp(40px, 7vh, 72px);
   animation: mh-enter 0.7s ease both;
 }
 @keyframes mh-enter {
@@ -289,4 +289,60 @@
   .mh-steps, .mh-cards { grid-template-columns: 1fr; }
   .onto-platforms li { grid-template-columns: 110px 1fr 44px; }
   .mh-actions .mh-cta, .mh-actions .mh-ghost { width: 100%; justify-content: center; }
+}
+
+/* 2026-12-30 design upgrade: eyebrow pill + real-screen strip.
+   Patterns copied (read live): godly.website / landdding.com /
+   theinternetdesigns.com visual-first gallery; motionin.design
+   edge-bleeding scatter; shotreel.app real-product showcase, free
+   first; cta.gallery one dominant CTA; modulify.ai proof pill. */
+.mh-eyebrow {
+  display: inline-block;
+  margin: 0 0 22px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--fill);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink2);
+}
+.mh-shots { margin: clamp(36px, 6vh, 56px) 0 0; }
+.mh-shots-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(10px, 2vw, 22px);
+  /* bleed past the column edges like the winner galleries */
+  margin: 0 calc(50% - 50vw);
+  padding: 8px max(16px, calc(50vw - 560px)) 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.mh-shots-row::-webkit-scrollbar { display: none; }
+.mh-shots-row img {
+  flex: none;
+  width: clamp(150px, 21vw, 240px);
+  height: auto;
+  border-radius: 28px;
+  border: 1px solid var(--hair);
+  background: #fff;
+  transition: transform 0.25s ease;
+}
+.mh-shots-row img:nth-child(odd) { transform: rotate(-1.6deg) translateY(10px); }
+.mh-shots-row img:nth-child(even) { transform: rotate(1.6deg); }
+.mh-shots-row img:hover { transform: rotate(0deg) translateY(-6px); }
+.mh-shots figcaption {
+  margin: 22px auto 0;
+  max-width: 640px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mh-shots-row img { transition: none; }
+}
+@media (max-width: 720px) {
+  .mh-shots-row { justify-content: flex-start; }
+  .mh-shots-row img { width: 44vw; border-radius: 22px; }
 }
