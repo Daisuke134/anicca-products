@@ -67,6 +67,7 @@ const STATIC_PATHS = [
   "/bell/",
   "/products/",
   "/buddhist-meditation-app/",
+  "/dhamma-quotes/",
   "/blog",
   "/buddhism/", // Buddhist pillar: dukkha, clinging (upādāna), hard day (2026-12-26)
   "/letting-go-of-clinging/", // clinging/obsession intent landing (2026-12-26)
