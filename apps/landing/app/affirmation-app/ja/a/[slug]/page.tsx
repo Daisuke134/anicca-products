@@ -46,6 +46,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
   return {
     title: `${problem.title}｜アニッチャ`,
     description: problem.metaDescription,
+    itunes: { appId: '6755129214' },
     alternates: {
       canonical: url,
       languages,
