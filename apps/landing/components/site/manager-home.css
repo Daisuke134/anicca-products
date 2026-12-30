@@ -55,6 +55,7 @@
 
 .mh-hero {
   text-align: center;
+  /* astryx-exception: manager-home.css predates Astryx, tokens not linked on this page; tighter hero so real screens show sooner */
   padding: clamp(56px, 10vh, 110px) 0 clamp(40px, 7vh, 72px);
   animation: mh-enter 0.7s ease both;
 }
@@ -295,26 +296,38 @@
    Patterns copied (read live): godly.website / landdding.com /
    theinternetdesigns.com visual-first gallery; motionin.design
    edge-bleeding scatter; shotreel.app real-product showcase, free
-   first; cta.gallery one dominant CTA; modulify.ai proof pill. */
+   first; cta.gallery one dominant CTA; modulify.ai proof pill.
+   astryx-exception-file is NOT claimed: this stylesheet predates
+   Astryx and the page does not link anicca-web.tokens.css, so each
+   hand-typed value below carries its own astryx-exception reason
+   and reuses the existing .mh scale. */
 .mh-eyebrow {
   display: inline-block;
+  /* astryx-exception: pre-Astryx stylesheet, tokens not linked here */
   margin: 0 0 22px;
+  /* astryx-exception: pre-Astryx stylesheet, tokens not linked here */
   padding: 7px 16px;
+  /* astryx-exception: pill corner matches existing .mh-cta */
   border-radius: 999px;
   background: var(--fill);
+  /* astryx-exception: matches existing .mh-sub text size */
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.01em;
   color: var(--ink2);
 }
+/* astryx-exception: pre-Astryx stylesheet, tokens not linked here */
 .mh-shots { margin: clamp(36px, 6vh, 56px) 0 0; }
 .mh-shots-row {
   display: flex;
   justify-content: center;
   align-items: flex-start;
+  /* astryx-exception: pre-Astryx stylesheet, tokens not linked here */
   gap: clamp(10px, 2vw, 22px);
   /* bleed past the column edges like the winner galleries */
+  /* astryx-exception: edge-bleed geometry, no spacing token expresses 50vw offset */
   margin: 0 calc(50% - 50vw);
+  /* astryx-exception: edge-bleed geometry, no spacing token expresses 50vw offset */
   padding: 8px max(16px, calc(50vw - 560px)) 4px;
   overflow-x: auto;
   scrollbar-width: none;
@@ -324,8 +337,10 @@
   flex: none;
   width: clamp(150px, 21vw, 240px);
   height: auto;
+  /* astryx-exception: phone-screen corner, matches real device screenshots */
   border-radius: 28px;
   border: 1px solid var(--hair);
+  /* astryx-exception: screenshot backing must stay white like the app */
   background: #fff;
   transition: transform 0.25s ease;
 }
@@ -333,8 +348,10 @@
 .mh-shots-row img:nth-child(even) { transform: rotate(1.6deg); }
 .mh-shots-row img:hover { transform: rotate(0deg) translateY(-6px); }
 .mh-shots figcaption {
+  /* astryx-exception: pre-Astryx stylesheet, tokens not linked here */
   margin: 22px auto 0;
   max-width: 640px;
+  /* astryx-exception: matches existing .mh-note text size */
   font-size: 14px;
   line-height: 1.6;
   color: var(--ink3);
@@ -344,5 +361,6 @@
 }
 @media (max-width: 720px) {
   .mh-shots-row { justify-content: flex-start; }
+  /* astryx-exception: phone-screen corner on small screens */
   .mh-shots-row img { width: 44vw; border-radius: 22px; }
 }
