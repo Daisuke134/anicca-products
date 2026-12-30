@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#f7f2e7"/><text x="60" y="70" font-family="sans-serif" font-size="36" fill="#221d16">Cost of about 1,000 results (USD)</text><text x="60" y="110" font-family="sans-serif" font-size="24" fill="#6b6152">ApifyScout worked example, 21 Dec 2026</text>
+<rect x="60" y="170" width="486" height="64" fill="#b8862b"/><text x="60" y="160" font-family="sans-serif" font-size="26" fill="#221d16">PPE, usage included — $2.70, known upfront</text>
+<rect x="60" y="300" width="324" height="64" fill="#d9a94f"/><text x="60" y="290" font-family="sans-serif" font-size="26" fill="#221d16">PPE + usage — $1.80 + unknown usage</text>
+<rect x="96" y="430" width="864" height="64" fill="#7a8b6f" opacity="0.85"/><text x="60" y="420" font-family="sans-serif" font-size="26" fill="#221d16">Pay per usage — about $0.20 to $5, known after</text>
+<text x="60" y="575" font-family="sans-serif" font-size="22" fill="#6b6152">Bar length proportional to USD (180px = $1). Range bar spans $0.20–$5.</text></svg>
