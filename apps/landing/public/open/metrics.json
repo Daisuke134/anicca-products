@@ -129368,20 +129368,20 @@
  "post_metrics": {
   "source": "Postiz /analytics/post",
   "status": "partial",
-  "observed_at": "2026-12-30T23:24:08.956330+09:00",
+  "observed_at": "2026-12-31T06:20:20.220714+09:00",
   "query_window": {
-   "from": "2026-12-20T14:24:08Z",
-   "to": "2026-12-29T14:24:08Z"
+   "from": "2026-12-20T21:20:20Z",
+   "to": "2026-12-29T21:20:20Z"
   },
   "scope": "Sample of published posts from the Postiz query window, capped at the 5 most recent posts per connected account and excluding posts newer than 24 hours. Sample sums are not account-wide totals.",
   "coverage": {
-   "sampled_posts": 144,
+   "sampled_posts": 145,
    "sampled_accounts": 28,
-   "fresh_numeric_posts": 133
+   "fresh_numeric_posts": 134
   },
   "observed_at_range": {
-   "from": "2026-12-30T23:24:08.956330+09:00",
-   "to": "2026-12-30T23:24:08.956330+09:00"
+   "from": "2026-12-31T06:20:20.220714+09:00",
+   "to": "2026-12-31T06:20:20.220714+09:00"
   },
   "platforms": [
    {
@@ -129392,12 +129392,12 @@
      "to": "2026-12-29T13:20:00.000Z"
     },
     "observed_at": {
-     "from": "2026-12-30T23:24:08.956330+09:00",
-     "to": "2026-12-30T23:24:08.956330+09:00"
+     "from": "2026-12-31T06:20:20.220714+09:00",
+     "to": "2026-12-31T06:20:20.220714+09:00"
     },
     "metrics": {
      "views": {
-      "sample_sum": 1194,
+      "sample_sum": 1209,
       "posts_with_value": 39,
       "posts_missing_value": 6,
       "period_from": "2026-12-30",
@@ -129431,7 +129431,7 @@
       "eligible_posts": 45,
       "metrics": {
        "views": {
-        "sample_sum": 1194,
+        "sample_sum": 1209,
         "posts_with_value": 39,
         "posts_missing_value": 6
        },
@@ -129456,40 +129456,40 @@
    },
    {
     "platform": "Threads",
-    "sampled_posts": 4,
+    "sampled_posts": 5,
     "published_at": {
      "from": "2026-12-28T12:00:00.000Z",
-     "to": "2026-12-29T12:00:00.000Z"
+     "to": "2026-12-29T17:01:04.000Z"
     },
     "observed_at": {
-     "from": "2026-12-30T23:24:08.956330+09:00",
-     "to": "2026-12-30T23:24:08.956330+09:00"
+     "from": "2026-12-31T06:20:20.220714+09:00",
+     "to": "2026-12-31T06:20:20.220714+09:00"
     },
     "metrics": {
      "views": {
       "sample_sum": 6,
-      "posts_with_value": 4,
+      "posts_with_value": 5,
       "posts_missing_value": 0,
       "period_from": "2026-12-30",
       "period_to": "2026-12-30"
      },
      "likes": {
       "sample_sum": 0,
-      "posts_with_value": 4,
+      "posts_with_value": 5,
       "posts_missing_value": 0,
       "period_from": "2026-12-30",
       "period_to": "2026-12-30"
      },
      "replies": {
       "sample_sum": 0,
-      "posts_with_value": 4,
+      "posts_with_value": 5,
       "posts_missing_value": 0,
       "period_from": "2026-12-30",
       "period_to": "2026-12-30"
      },
      "reposts": {
       "sample_sum": 0,
-      "posts_with_value": 4,
+      "posts_with_value": 5,
       "posts_missing_value": 0,
       "period_from": "2026-12-30",
       "period_to": "2026-12-30"
@@ -129498,26 +129498,26 @@
     "daily": [
      {
       "date": "2026-12-30",
-      "eligible_posts": 4,
+      "eligible_posts": 5,
       "metrics": {
        "views": {
         "sample_sum": 6,
-        "posts_with_value": 4,
+        "posts_with_value": 5,
         "posts_missing_value": 0
        },
        "likes": {
         "sample_sum": 0,
-        "posts_with_value": 4,
+        "posts_with_value": 5,
         "posts_missing_value": 0
        },
        "replies": {
         "sample_sum": 0,
-        "posts_with_value": 4,
+        "posts_with_value": 5,
         "posts_missing_value": 0
        },
        "reposts": {
         "sample_sum": 0,
-        "posts_with_value": 4,
+        "posts_with_value": 5,
         "posts_missing_value": 0
        }
       }
@@ -129529,22 +129529,22 @@
     "sampled_posts": 55,
     "published_at": {
      "from": "2026-12-27T22:40:00.000Z",
-     "to": "2026-12-29T13:30:00.000Z"
+     "to": "2026-12-29T18:00:00.000Z"
     },
     "observed_at": {
-     "from": "2026-12-30T23:24:08.956330+09:00",
-     "to": "2026-12-30T23:24:08.956330+09:00"
+     "from": "2026-12-31T06:20:20.220714+09:00",
+     "to": "2026-12-31T06:20:20.220714+09:00"
     },
     "metrics": {
      "views": {
-      "sample_sum": 29503,
+      "sample_sum": 30226,
       "posts_with_value": 55,
       "posts_missing_value": 0,
       "period_from": "2026-12-30",
       "period_to": "2026-12-30"
      },
      "likes": {
-      "sample_sum": 675,
+      "sample_sum": 686,
       "posts_with_value": 55,
       "posts_missing_value": 0,
       "period_from": "2026-12-30",
@@ -129558,7 +129558,7 @@
       "period_to": "2026-12-30"
      },
      "reposts": {
-      "sample_sum": 11,
+      "sample_sum": 15,
       "posts_with_value": 55,
       "posts_missing_value": 0,
       "period_from": "2026-12-30",
@@ -129571,12 +129571,12 @@
       "eligible_posts": 55,
       "metrics": {
        "views": {
-        "sample_sum": 29503,
+        "sample_sum": 30226,
         "posts_with_value": 55,
         "posts_missing_value": 0
        },
        "likes": {
-        "sample_sum": 675,
+        "sample_sum": 686,
         "posts_with_value": 55,
         "posts_missing_value": 0
        },
@@ -129586,7 +129586,7 @@
         "posts_missing_value": 0
        },
        "reposts": {
-        "sample_sum": 11,
+        "sample_sum": 15,
         "posts_with_value": 55,
         "posts_missing_value": 0
        }
@@ -129602,8 +129602,8 @@
      "to": "2026-12-28T22:00:00.000Z"
     },
     "observed_at": {
-     "from": "2026-12-30T23:24:08.956330+09:00",
-     "to": "2026-12-30T23:24:08.956330+09:00"
+     "from": "2026-12-31T06:20:20.220714+09:00",
+     "to": "2026-12-31T06:20:20.220714+09:00"
     },
     "metrics": {
      "views": {
@@ -129698,12 +129698,12 @@
      "to": "2026-12-29T12:30:00.000Z"
     },
     "observed_at": {
-     "from": "2026-12-30T23:24:08.956330+09:00",
-     "to": "2026-12-30T23:24:08.956330+09:00"
+     "from": "2026-12-31T06:20:20.220714+09:00",
+     "to": "2026-12-31T06:20:20.220714+09:00"
     },
     "metrics": {
      "views": {
-      "sample_sum": 1389,
+      "sample_sum": 1485,
       "posts_with_value": 15,
       "posts_missing_value": 0,
       "period_from": "2026-12-30",
@@ -129737,7 +129737,7 @@
       "eligible_posts": 15,
       "metrics": {
        "views": {
-        "sample_sum": 1389,
+        "sample_sum": 1485,
         "posts_with_value": 15,
         "posts_missing_value": 0
        },
@@ -129768,8 +129768,8 @@
      "to": "2026-12-29T14:00:00.000Z"
     },
     "observed_at": {
-     "from": "2026-12-30T23:24:08.956330+09:00",
-     "to": "2026-12-30T23:24:08.956330+09:00"
+     "from": "2026-12-31T06:20:20.220714+09:00",
+     "to": "2026-12-31T06:20:20.220714+09:00"
     },
     "metrics": {
      "views": {
@@ -129811,8 +129811,8 @@
      "to": "2026-12-29T13:20:00.000Z"
     },
     "observed_at": {
-     "from": "2026-12-30T23:24:08.956330+09:00",
-     "to": "2026-12-30T23:24:08.956330+09:00"
+     "from": "2026-12-31T06:20:20.220714+09:00",
+     "to": "2026-12-31T06:20:20.220714+09:00"
     },
     "metrics": {
      "views": {
