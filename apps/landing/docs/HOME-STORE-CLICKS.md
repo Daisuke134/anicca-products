@@ -65,7 +65,7 @@ Xで公開した自社返信は、[親投稿と転送先を照合した記録](h
 
 [Instagramの公開プロフィール](https://github.com/Daisuke134/anicca-ops/blob/5661348788d974f2dca73867c91656c05dec8e70/team/distribution/PROFILES-TO-APP-2026-12-27.md#instagram)で確認した @anicca.company の `instagram_monk.mujo_bio` と @anicca.app の `instagram_anicca.app_bio` を登録する。案内表示・手動押下・転送をプロフィールごとに分け、過去の `other` は振り分け直さない。
 
-LinkedIn個人の投稿別コードは[配信点検表の公開IDとWeb転送の照合](https://github.com/Daisuke134/anicca-ops/blob/042885fad0f138fa36007691ace48014e4f959f7/team/health/SOCIAL-FEEDBACK.md#L276-L277)に基づき、12/29 JSTの12:30と20:30の2本を登録する。予約中の行は含めず、既存の共用リンクとは別に集計する。
+LinkedIn個人の投稿別コードは[配信点検表の公開済みWeb転送](https://github.com/Daisuke134/anicca-ops/blob/d18fa489092196e0901e405cab2685a2871e7464/team/health/SOCIAL-FEEDBACK.md#L294-L297)と照合する。12/29の12:30・20:30に加え、同日23:00と12/30の11:30（JST）の2本を登録する。公開IDと本文のリンクが一致したものに限り、予約、仮の公開ID、共用コードは混ぜない。以前の `other` は割り当て直さない。
 
 LinkedIn個人の `li_post` は12/26 UTCに[公開先](https://www.linkedin.com/feed/update/urn:li:ugcPost:7542711233154764800)と本文の転送コードをPostizで確認。[自社の掲載記録](https://github.com/Daisuke134/anicca-ops/blob/main/team/metrics/acquisition-1216.md#linkedinの転送を公開元と投稿別に分ける)に従い、会社用の `li_page_post` と分けて集計する。登録後に観測できた日別の転送回数だけを使い、過去の集計や個別投稿への割り振りは行わない。
 
