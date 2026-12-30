@@ -32,3 +32,14 @@ test('shared metadata describes the company mission and the current iPhone pract
   assert.match(layout, /openGraph: \{[^}]*description: SITE_DESCRIPTION/);
   assert.match(layout, /'@type': 'Organization'[^}]*description: SITE_DESCRIPTION/);
 });
+
+test('only resolved problem articles offer Anicca in Safari without passing the topic', () => {
+  for (const locale of ['', 'ja/', 'es/']) {
+    const path = `app/affirmation-app/${locale}a/[slug]/page.tsx`;
+    const source = read(path);
+    const metadata = source.slice(source.indexOf('function generateMetadata'), source.indexOf('export default'));
+    const article = metadata.slice(metadata.lastIndexOf('return {'));
+    assert.match(article, /itunes:\s*\{\s*appId:\s*'6755129214'\s*,?\s*\}/, path);
+    assert.equal(metadata.match(/itunes:/g)?.length, 1, path);
+  }
+});

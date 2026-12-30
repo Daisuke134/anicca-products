@@ -10,7 +10,9 @@
 
 ## iPhoneのSafariからAniccaを開く
 
-[AppleのSmart App Banner](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners) を英日ホーム（`/`、`/en`、`/ja`）と、[長老の話の登録一覧](../netlify/functions/_lib/elder-sources.js)にある英日一覧・各話に限って使う。[Aniccaへのリンク](https://apps.apple.com/us/app/id6755129214)がある静的ページのheadに `app-id=6755129214` を一度だけ設定する。既存のリンクと計測を維持し、旧記事・他製品・クライアントのページには追加しない。[iOS側](https://github.com/Daisuke134/anicca/blob/main/apps/mobile/anicca-ios/aniccaios/aniccaiosApp.swift)はホームのHTTPS URLを開く処理がないため、URLや計測値をアプリに渡さない。
+[AppleのSmart App Banner](https://developer.apple.com/documentation/webkit/promoting-apps-with-smart-app-banners) を英日ホーム（`/`、`/en`、`/ja`）と、[長老の話の登録一覧](../netlify/functions/_lib/elder-sources.js)にある英日一覧・各話、英日西の悩み別記事で使う。[Aniccaへのリンク](https://apps.apple.com/us/app/id6755129214)がある静的ページのheadに `app-id=6755129214` を一度だけ設定する。既存のリンクと計測を維持し、対象外の記事・他製品・クライアントのページには追加しない。[iOS側](https://github.com/Daisuke134/anicca/blob/main/apps/mobile/anicca-ios/aniccaios/aniccaiosApp.swift)はホームのHTTPS URLを開く処理がないため、URLや計測値をアプリに渡さない。
+
+悩み別記事は[英語](https://aniccaai.com/affirmation-app/a/affirmations-for-overthinking)・[日本語](https://aniccaai.com/affirmation-app/ja/a/affirmations-for-anxiety-relief)・[スペイン語](https://aniccaai.com/affirmation-app/es/a/afirmaciones-para-dormir-con-calma)の各 `a/[slug]` で、記事が見つかった場合だけ Next.js の `metadata.itunes.appId` に同じIDを指定する。記事末尾に達する前にもSafariからストアへ進めるようにし、記事の悩みやURLはアプリに渡さない。既存の本文と記事ごとの計測リンクを保つ。[公開集計](https://aniccaai.com/api/stats)の導入前の累計閲覧記録は英156・日69・西4。人数やSafariの利用数は不明。表示の有無は公開後に各言語のHTMLと対応端末で別々に確かめる。
 
 [同じ分野の掲載例](https://www.dhamma.org/en/about/qanda)もアプリIDのみを指定している。先方の獲得効果は未確認。表示はSafariが決める。配備前後の各7日間でApp Store ConnectのWeb参照元からのページ閲覧と初回取得を別々に比較する。検索経由や既存リンクのクリックを加算せず、変化をバナー単独の効果とみなさない。
 
