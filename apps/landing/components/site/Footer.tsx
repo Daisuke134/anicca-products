@@ -11,6 +11,12 @@ interface FooterProps {
 const LINK_CLASS =
   'transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--gold))]';
 
+// Directory listing badges (LaunchNest, PostYourStartup). The snippets are supplied by the
+// directories and kept byte-for-byte so the links and images stay intact.
+const DIRECTORY_BADGES =
+  '<a href="https://launchnest.io/p/anicca" target="_blank"><img src="https://launchnest.io/badge/anicca.svg?variant=featured" alt="Anicca on LaunchNest" width="220" height="56" /></a>' +
+  '<a href="https://postyourstartup.com/startup/anicca?ref=badge" target="_blank"><img src="https://postyourstartup.com/api/badge/anicca?theme=light" alt="Featured on PostYourStartup" width="212" height="55" /></a>';
+
 export default function Footer({ locale }: FooterProps) {
   const t = translations[locale].footer;
 
@@ -73,6 +79,11 @@ export default function Footer({ locale }: FooterProps) {
                 {t.contact}
               </a>
             </div>
+
+            <div
+              className="mt-6 flex flex-wrap items-center gap-3"
+              dangerouslySetInnerHTML={{ __html: DIRECTORY_BADGES }}
+            />
 
             <p className="mt-4 text-sm text-muted-foreground">
               &copy; {new Date().getFullYear()} Anicca. All rights reserved.
