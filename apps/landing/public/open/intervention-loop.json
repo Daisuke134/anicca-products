@@ -1,20 +1,21 @@
 {
- "updated_at": "2026-12-30 20:03 JST",
- "updated_at_iso": "2026-12-30T20:03:12.490136+09:00",
+ "updated_at": "2026-12-30 21:03 JST",
+ "updated_at_iso": "2026-12-30T21:03:08.540426+09:00",
  "refresh": "hourly (cron anicca-intervention-loop-open); card re-reads every 15 min",
  "status": "RUNNING",
  "status_reason": "Jetstream sampler connected and counted live posts this run.",
  "jetstream_sample": {
-  "sampled_at_jst": "2026-12-30 20:03 JST",
+  "sampled_at_jst": "2026-12-30 21:03 JST",
   "window_seconds": 62,
-  "messages_seen": 2502,
-  "posts_seen": 2135,
-  "en_posts_seen": 1120,
-  "distress_signals": 1,
-  "signals_per_min": 0.97,
-  "dukkha_weight_sum": 0.6,
-  "dukkha_per_min": 0.58,
+  "messages_seen": 2686,
+  "posts_seen": 2396,
+  "en_posts_seen": 1331,
+  "distress_signals": 2,
+  "signals_per_min": 1.94,
+  "dukkha_weight_sum": 1.2,
+  "dukkha_per_min": 1.16,
   "by_class": {
+   "clinging_to_person": 1,
    "health_fear": 1
   },
   "crisis_flagged": 0
