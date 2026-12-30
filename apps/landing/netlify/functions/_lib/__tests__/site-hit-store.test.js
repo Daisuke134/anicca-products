@@ -66,6 +66,20 @@ test('six store destinations are tallied by UTC receipt without counting a secon
   assert.deepEqual(stats.site_store_clicks,{[today]:{'6755129214':2}});
 });
 
+test('a tagged home or elder tap is included once and must match the original source', () => {
+  const state = emptyState();
+  const at = new Date('2026-12-28T10:00:00Z');
+  const tap = { t:'event', event:'app_store_click', type:'home_ja', path:'/ja', siteAppId:'6755129214' };
+  for (const extra of [{}, {type:'seo_elder_index_ja', path:'/ja/affirmation-app/elder/'},
+    {path:'/unknown'}, {siteAppId:'6759514159'}, {debug:true}]) {
+    applyHit(state, normalizeHit({...tap, ...extra}), at);
+  }
+  assert.deepEqual(state.site_store_clicks, {'2026-12-28':{'6755129214':2}});
+  assert.deepEqual(state.home_store_clicks, {'2026-12-28':{ja:1}});
+  assert.deepEqual(state.elder_store_clicks, {'2026-12-28':{seo_elder_index_ja:1}});
+  assert.equal(state.events.app_store_click,5);
+});
+
 test('normalizeHit namespaces result_view and app_store_click', () => {
   assert.equal(
     normalizeHit({ t: 'event', event: 'result_view', type: 'burnout' }).event,

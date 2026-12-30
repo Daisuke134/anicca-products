@@ -109,7 +109,11 @@ function trackStoreClicks(route, source) {
       if (source && url.searchParams.get("src") !== source) return;
       fetch("/.netlify/functions/hit", {
         method: "POST", credentials: "omit", referrerPolicy: "no-referrer", keepalive: true,
-        body: JSON.stringify({ t: "event", event: "app_store_click", path, type }),
+        body: JSON.stringify({
+          t: "event", event: "app_store_click", path, type,
+          siteAppId: event.isTrusted && window.location.origin === "https://aniccaai.com"
+            && !new URLSearchParams(window.location.search).has("diagnostic") ? "6755129214" : undefined,
+        }),
       }).catch(() => {});
     } catch {
       // The browser follows the original link even when measurement is unavailable.

@@ -185,11 +185,13 @@ function normalizeHit(input) {
   if (kind === 'event' && input.event === 'app_store_click' && SITE_APP_IDS.has(input.type)) {
     hit.siteAppId = input.type;
   }
-  if (kind === 'event' && input.event === 'app_store_click' && Object.keys(input).length === 4) {
+  const tagged = input?.siteAppId === '6755129214';
+  if (kind === 'event' && input.event === 'app_store_click' && Object.keys(input).length === (tagged ? 5 : 4)) {
     if (input.type === 'home_en' && (input.path === '/' || input.path === '/en')) hit.homeLang = 'en';
     if (input.type === 'home_ja' && input.path === '/ja') hit.homeLang = 'ja';
     const source = ELDER_SOURCES.get(input.path);
     if (source && source === input.type) hit.elderSource = source;
+    if (tagged && (hit.homeLang || hit.elderSource)) hit.siteAppId = input.siteAppId;
   }
   if (kind === 'event' && input.event === 'checkout_click' &&
       input.utm_source === 'social' && input.utm_medium === 'owned_redirect') {

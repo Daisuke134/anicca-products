@@ -168,7 +168,7 @@ function clickStore(pathname, fallbackCt, fetch, href = "https://apps.apple.com/
   return clickPage(html, pathname, fetch, href, search);
 }
 
-function clickPage(html, pathname, fetch, href, search = "") {
+function clickPage(html, pathname, fetch, href, search = "", isTrusted = false, origin = "https://aniccaai.com") {
   const link = fakeLink(href);
   const listeners = [];
   const document = {
@@ -179,14 +179,14 @@ function clickPage(html, pathname, fetch, href, search = "") {
   };
   for (const [, script] of html.matchAll(/<script data-(?:app-store-ct|home-store-click|elder-store-click)>([\s\S]*?)<\/script>/g)) {
     runInNewContext(script, {
-      window: { location: new URL("https://aniccaai.com" + pathname + search) },
+      window: { location: new URL(origin + pathname + search) },
       document, fetch, URL, URLSearchParams,
     });
   }
   const before = link.href;
   let prevented = false;
   for (const listener of listeners) {
-    listener({ target: { closest: () => link }, preventDefault() { prevented = true; } });
+    listener({ isTrusted, target: { closest: () => link }, preventDefault() { prevented = true; } });
   }
   assert.equal(prevented, false);
   assert.equal(link.href, before);
@@ -210,6 +210,22 @@ test("static homes send one fixed, anonymous event while Apple keeps the incomin
     assert.deepEqual(JSON.parse(options.body), {
       t: "event", event: "app_store_click", path: pathname.replace(/\/$/, "") || "/", type,
     });
+  }
+});
+
+test("static store taps keep one event and add Anicca only on trusted production clicks", () => {
+  const html = injectHtml(PAGE_EN, { fallbackCt: "home_en" });
+  const href = "https://apps.apple.com/app/id6755129214";
+  for (const [search, origin, expected] of [
+    ["", "https://aniccaai.com", "6755129214"],
+    ["?diagnostic", "https://aniccaai.com", undefined],
+    ["", "https://preview.example", undefined],
+  ]) {
+    const calls = [];
+    clickPage(html, "/", async (_, opts) => calls.push(JSON.parse(opts.body)), href, search, true, origin);
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].siteAppId, expected);
+    assert.equal(calls[0].type, "home_en");
   }
 });
 
@@ -262,6 +278,9 @@ test("each published elder page keeps its source and shares one Apple campaign",
       const calls = [];
       const final = clickPage(html, route, async (...args) => calls.push(args), href, "?ct=known_inbound&private=secret");
       assert.equal(new URL(final).searchParams.get("ct"), "known_inbound");
+      const trusted = [];
+      clickPage(html, route, async (_, opts) => trusted.push(JSON.parse(opts.body)), href, "", true);
+      assert.deepEqual(trusted, [{ t: "event", event: "app_store_click", path: route, type: src, siteAppId: "6755129214" }]);
       const noSlash = clickPage(html, route.slice(0, -1), undefined, href, "?ct=" + "x".repeat(31));
       assert.equal(new URL(noSlash).searchParams.get("ct"), "elder_web", route);
       assert.equal(calls.length, 1);
