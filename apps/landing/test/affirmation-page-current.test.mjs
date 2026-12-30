@@ -12,6 +12,11 @@ test('the page describes the elder app, not the retired affirmation app', () => 
   }
 });
 
+test('both one-minute sits explain how the water jar records daily practice', () => {
+  assert.match(component, /title: 'Sit for one minute',\s*body: '[^']*first practice of the day adds a drop to your water jar/);
+  assert.match(component, /title: '1分だけ、座る',\s*body: '[^']*その日最初の修行で、水がめに一滴/);
+});
+
 test('visible questions and structured data say the same thing', () => {
   for (const path of ['app/affirmation-app/page.tsx', 'app/affirmation-app/ja/page.tsx']) {
     const pairs = [...read(path).matchAll(/name: (".*?"), acceptedAnswer: \{ '@type': 'Answer', text: (".*?") \} \}/g)];
