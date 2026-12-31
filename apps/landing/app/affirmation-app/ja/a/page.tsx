@@ -93,6 +93,8 @@ export default function JaAffirmationIndexPage() {
           ))}
         </ul>
       </JaAffirmationSeoLayout>
+{/* Buddhist free-first ladder (revenue loop 2027-01-01 07:54 JST): affirmation-app hubs had no paid rung / no image / no Buddhist core. */}
+<section style={{ maxWidth: "42rem", margin: "2rem auto 0", padding: "1.5rem 1rem", textAlign: "center" }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/buddhism/hard-day-practice.svg" alt="Anicca — Buddhist app for hard days" width={160} /><h2>Anicca — Buddhist app for hard days</h2><p>苦しみ（<em>dukkha</em>）は、変わりゆくもの（<em>anicca</em>）への執着（<em>upādāna</em>）から生まれます。「諸行は無常である」（ダンマパダ277）。まず無料で：<a href="/sit/?lang=ja&ct=ja_affirmation_app_a">1分だけ座る（無料）</a>。役に立ったら<a href="https://whop.com/checkout/plan_HHeYgZIoZLVWj/">データ＋書籍バンドル $29</a>。全製品は<a href="/products/">Anicca products</a>。</p></section>
     </>
   );
 }
