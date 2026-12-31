@@ -1,134 +1,24 @@
-# Keeps the reservation list on Postiz itself, without a human in the loop.
-# Every five minutes: read the scheduled posts from Postiz, build the same queue shape the
-# canonical file uses, and publish it only when the content actually changed. The canonical
-# file in anicca-ops is updated too when the deploy key can write it; if it cannot, the job
-# says so and the page still gets the truth from open-data.
-# This repository is public: the key is used only on schedule / workflow_dispatch, never on
-# pull_request_target, and nothing from a pull request can reach it.
+# Keeps the public reservation list on the canonical queue within ten minutes.
+# The hourly open-data job also copies it; this closes the gap. It never generates its own
+# queue: the canonical file in anicca-ops stays the single source, so counts cannot diverge.
+# (2026-12-31: a direct-from-Postiz build produced 925 rows against the canonical 249 because
+# the two apply different filters, and the Postiz public API exposes no media at all, so this
+# job publishes the canonical file only.)
 name: open-queue-live
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
 concurrency: open-queue-live
 jobs:
-  sync:
+  republish:
     if: github.repository == 'Daisuke134/anicca-products'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: Read Postiz and build the queue
-        env:
-          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import datetime as dt, json, os, urllib.parse, urllib.request
-          KEY = (os.environ.get('POSTIZ_API_KEY') or '').strip()
-          if not KEY:
-              raise SystemExit('POSTIZ_API_KEY is not set')
-          BASE = 'https://api.postiz.com/public/v1'
-          JST = dt.timezone(dt.timedelta(hours=9))
-          def get(path):
-              req = urllib.request.Request(BASE + path, headers={'Authorization': KEY, 'User-Agent': 'anicca-open-queue'})
-              with urllib.request.urlopen(req, timeout=30) as r:
-                  return json.loads(r.read().decode())
-          now = dt.datetime.now(dt.timezone.utc)
-          s = (now - dt.timedelta(days=1)).strftime('%Y-%m-%dT%H:%M:%SZ')
-          e = (now + dt.timedelta(days=11)).strftime('%Y-%m-%dT%H:%M:%SZ')
-          ps = get('/posts?' + urllib.parse.urlencode({'startDate': s, 'endDate': e}))
-          ps = ps.get('posts', ps) if isinstance(ps, dict) else ps
-          ints = {i['id']: i for i in get('/integrations')}
-          rows = []
-          for p in ps or []:
-              if (p.get('state') or '').upper() in ('PUBLISHED', 'DRAFT', 'ERROR'):
-                  continue
-              when = p.get('publishDate') or ''
-              if not when:
-                  continue
-              try:
-                  t = dt.datetime.fromisoformat(when.replace('Z', '+00:00')).astimezone(JST)
-              except Exception:
-                  continue
-              iid = (p.get('integration') or {}).get('id')
-              i = ints.get(iid) or {}
-              handle = i.get('profile') or i.get('name') or (p.get('integration') or {}).get('name') or ''
-              plat = i.get('identifier') or i.get('providerIdentifier') or ''
-              # Postiz puts media in more than one place depending on the post type; collect all of them.
-              urls = []
-              for m in (p.get('media') or p.get('image') or []):
-                  if isinstance(m, dict):
-                      u = m.get('path') or m.get('url') or m.get('src')
-                      if u: urls.append(u)
-                  elif isinstance(m, str) and m.startswith('http'):
-                      urls.append(m)
-              import re as _re
-              for u in _re.findall(r'(?:src|href)=["\']([^"\']+?)(?:\.mp4|\.jpg|\.jpeg|\.png|\.webp)[^"\']*["\']', p.get('content') or ''):
-                  if u.startswith('http') and u not in urls: urls.append(u)
-              if len(rows) < 2:
-                  print('DEBUG keys', sorted(p.keys()))
-                  print('DEBUG media field', type(p.get('media')).__name__, str(p.get('media'))[:200])
-              rows.append({
-                  'post_id': p.get('id'),
-                  'handle': handle,
-                  'platform': plat,
-                  'channel_name': handle,
-                  'publish_jst': t.strftime('%Y-%m-%d %H:%M'),
-                  'title': p.get('title') or '',
-                  'caption': p.get('content') or '',
-                  'media_count': len(urls),
-                  'media_urls': urls,
-              })
-          rows.sort(key=lambda r: r['publish_jst'])
-          out = {
-              'generated_at': dt.datetime.now(JST).strftime('%Y-%m-%d %H:%M JST'),
-              'source': 'Postiz live queue (open-queue-live)',
-              'count': len(rows),
-              'posts': rows,
-          }
-          if not rows:
-              raise SystemExit('Postiz returned no scheduled posts; refusing to publish an empty queue')
-          json.dump(out, open('/tmp/queue.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-          print('queue', out['count'], 'posts from', rows[0]['publish_jst'], 'to', rows[-1]['publish_jst'])
-          PY
-      - name: Publish to open-data when the content changed
-        id: publish
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/queue.json?ref=open-data"
-          curl -s -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" "$api" > /tmp/old.json || true
-          python3 - <<'PY' > /tmp/same.txt
-          import json
-          def sig(p):
-              try:
-                  d = json.load(open(p, encoding='utf-8'))
-              except Exception:
-                  return None
-              posts = d.get('posts') or []
-              return json.dumps([(x.get('post_id'), x.get('publish_jst'), x.get('handle'), (x.get('caption') or '')[:40]) for x in posts], ensure_ascii=False)
-          print('same' if sig('/tmp/old.json') and sig('/tmp/old.json') == sig('/tmp/queue.json') else 'changed')
-          PY
-          if grep -q same /tmp/same.txt; then echo "queue unchanged"; exit 0; fi
-          sha=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "$api" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("sha",""))')
-          python3 - "$sha" <<'PY'
-          import base64, json, os, subprocess, sys
-          payload = {"message": "open-data: queue follows Postiz", "content": base64.b64encode(open('/tmp/queue.json','rb').read()).decode(), "branch": "open-data"}
-          if sys.argv[1]: payload["sha"] = sys.argv[1]
-          open('/tmp/payload.json','w').write(json.dumps(payload))
-          r = subprocess.run(['curl','-s','-X','PUT','-H','Authorization: Bearer '+os.environ['GH_TOKEN'],
-                              '-H','Accept: application/vnd.github+json',
-                              'https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/queue.json',
-                              '--data','@/tmp/payload.json'], capture_output=True, text=True)
-          out = json.loads(r.stdout)
-          print('published', (out.get('commit') or {}).get('sha','')[:12] or out.get('message'))
-          PY
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-      - name: Keep the canonical file in step (best effort)
-        if: steps.publish.outputs.changed == 'true'
+      - name: Read the canonical queue (sparse, deploy key)
         env: {OPS_KEY: "${{ secrets.ANICCA_OPS_DEPLOY_KEY }}"}
         run: |
           set -euo pipefail
@@ -138,10 +28,41 @@ jobs:
           export GIT_SSH_COMMAND="ssh -i ~/.ssh/anicca_ops -o IdentitiesOnly=yes"
           git clone -q --depth 1 --filter=blob:none --sparse git@github.com:Daisuke134/anicca-ops.git ops
           git -C ops sparse-checkout set team/distribution
-          cp /tmp/queue.json ops/team/distribution/scheduled-queue.json
-          cd ops
-          git config user.name "anicca-open-bot"; git config user.email "anicca-open-bot@users.noreply.github.com"
-          git add team/distribution/scheduled-queue.json
-          git diff --cached --quiet && { echo "canonical already current"; exit 0; }
-          git commit -q -m "distribution: scheduled-queue.json from Postiz (open-queue-live)"
-          if git push origin HEAD:main; then echo "canonical updated"; else echo "::warning::canonical not updated (deploy key is read-only); open-data is current"; fi
+          test -s ops/team/distribution/scheduled-queue.json
+          python3 - <<'PY'
+          import json, pathlib
+          q = json.loads(pathlib.Path('ops/team/distribution/scheduled-queue.json').read_text())
+          assert isinstance(q.get('posts'), list) and q['posts'], 'empty canonical queue'
+          print('canonical', q.get('generated_at'), q.get('count'), len(q['posts']))
+          pathlib.Path('/tmp/queue.json').write_text(json.dumps(q, ensure_ascii=False, indent=1))
+          PY
+      - name: Publish to the open-data branch when it differs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/queue.json?ref=open-data"
+          curl -s -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" "$api" > /tmp/old.json || true
+          python3 - <<'PY' > /tmp/same.txt
+          import json
+          def sig(p):
+              try: d = json.load(open(p, encoding='utf-8'))
+              except Exception: return None
+              return json.dumps([(x.get('post_id'), x.get('publish_jst'), x.get('handle')) for x in (d.get('posts') or [])], ensure_ascii=False)
+          a, b = sig('/tmp/old.json'), sig('/tmp/queue.json')
+          print('same' if a and a == b else 'changed')
+          PY
+          if grep -q same /tmp/same.txt; then echo "queue unchanged"; exit 0; fi
+          sha=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "$api" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("sha",""))')
+          python3 - "$sha" <<'PY'
+          import base64, json, os, subprocess, sys
+          payload = {"message": "open-data: queue follows the canonical queue", "content": base64.b64encode(open('/tmp/queue.json','rb').read()).decode(), "branch": "open-data"}
+          if sys.argv[1]: payload["sha"] = sys.argv[1]
+          open('/tmp/payload.json','w').write(json.dumps(payload))
+          r = subprocess.run(['curl','-s','-X','PUT','-H','Authorization: Bearer '+os.environ['GH_TOKEN'],
+                              '-H','Accept: application/vnd.github+json',
+                              'https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/queue.json',
+                              '--data','@/tmp/payload.json'], capture_output=True, text=True)
+          out = json.loads(r.stdout)
+          print('published', (out.get('commit') or {}).get('sha','')[:12] or out.get('message'))
+          PY
