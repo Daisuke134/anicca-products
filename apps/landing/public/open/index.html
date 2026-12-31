@@ -89,7 +89,7 @@ a{color:var(--g)}
 <p class="live"><span class="dot"></span><span id="live">いま読み直しています</span></p>
 </div></header>
 
-<div class="hero"><div class="wrap">
+<div class="hero" id="hero"><div class="wrap">
 <h2>この世から、<br>苦しみを終わらせる</h2>
 <p>苦しみのもとは、執着です。だから、執着そのものを終わらせます。人だけでなく、生きとし生けるもの、すべての。</p>
 <svg viewBox="0 0 360 190" role="img" aria-label="いまから執着の終わりまでの道">
@@ -390,6 +390,7 @@ function renderRivals(){
   el.innerHTML='<ul class="plain">'+names.map(n=>'<li><span class="s">未測定</span><span>'+n+'</span></li>').join('')+'</ul><p class="lead" style="margin-top:10px">出どころ：リサーチレーンが追っている相手の一覧。数字はまだ一つも取れていないので、空けています。</p>';
 }
 function tab(name){
+  const hero=$('hero'); if(hero) hero.classList.toggle('hide',name!=='now');
   ['now','app','work','founder','simulacra','rivals','spread','money','more'].forEach(t=>{document.getElementById('tab-'+t).classList.toggle('hide',t!==name)});
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===name)));
   scrollTo({top:0,behavior:'instant'});
