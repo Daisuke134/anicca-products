@@ -205,9 +205,15 @@ function tab(name){
 }
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 
-Promise.all([get('data.json'),get('company.json'),get('metrics.json'),get('queue.json'),get('history.json')]).then(([d,co,mt,q,h])=>{
+const LIVE='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/';
+const urls={d:'data.json',co:'company.json',mt:'metrics.json',q:'platforms/scheduled/queue.json',h:'platforms/scheduled/history.json'};
+Promise.allSettled(Object.entries(urls).map(([k,u])=>get(u).then(v=>[k,v]))).then(rs=>{
+  const o={}; rs.forEach(r=>{if(r.status==='fulfilled'&&r.value)o[r.value[0]]=r.value[1]});
+  const d=o.d,co=o.co,mt=o.mt,q=o.q,h=o.h;
   $('fresh').textContent=(d&&d.updated_at)?(d.updated_at+' に読み直しました。1時間ごとに読み直しています。'):'読み直しました。';
-  renderNumbers(co,mt); renderFunnel(co); renderGaps(d); renderMissing(d,co); renderMoney(d,co,mt); renderPosts(q,h);
+  const safe=(fn,...a)=>{try{fn(...a)}catch(e){}};
+  safe(renderNumbers,co,mt); safe(renderFunnel,co); safe(renderGaps,d); safe(renderMissing,d,co); safe(renderMoney,d,co,mt); safe(renderPosts,q,h);
   if(!d&&!co){$('fresh').textContent='いま、数字を読めませんでした。時間をおいて開き直してください。'}
+  if(!q||!q.posts){get(LIVE+'queue.json').then(x=>{if(x)renderPosts(x,h)})}
 });
 </script></body></html>
