@@ -11,6 +11,10 @@ on:
       - 'packages/ai-monk-index/**'
       - 'netlify.toml'
       - '.github/workflows/netlify-deploy.yml'
+    # A change inside the static /open dashboard needs no Next build: open-fast-deploy
+    # overlays it on the last built site and deploys in about a minute.
+    paths-ignore:
+      - 'apps/landing/public/open/**'
   workflow_dispatch:
   schedule:
     # Snapshot pushes cluster near :12-:20 and :48-:50 UTC; collect between those observed bursts.
@@ -318,3 +322,12 @@ jobs:
             cd apps/landing
             ./scripts/netlify-cli/node_modules/.bin/netlify deploy --site "$NETLIFY_SITE_ID" --dir=out --functions=netlify/functions --no-build --message "Deploy from GHA preview - $GITHUB_SHA"
           fi
+
+      - name: Keep the built site for the fast path
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-out
+          path: apps/landing/out
+          retention-days: 3
+          compression-level: 0
