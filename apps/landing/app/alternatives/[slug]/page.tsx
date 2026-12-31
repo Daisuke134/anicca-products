@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import {
   AeoMain,
@@ -138,6 +139,27 @@ export default function AlternativeDetailPage({ params }: PageProps) {
             { href: "/affirmation-app", label: "Anicca: the iPhone app" },
           ]}
         />
+
+        <section className="mt-10 rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5">
+          <h2 className="font-display text-xl">Start free: a Buddhist practice for hard days</h2>
+          <p className="mt-2 text-base leading-relaxed">
+            Anicca — Buddhist app for hard days. Suffering (<em>dukkha</em>) grows from clinging (<em>upādāna</em>) to
+            what is impermanent (<em>anicca</em>): &ldquo;all conditioned things are impermanent&rdquo; (Dhammapada
+            277). Start small:{" "}
+            <a href={`/sit/?lang=en&ct=alt_${page.slug}`} className="underline decoration-[hsl(var(--gold))]/60 underline-offset-4">
+              sit for one minute, free
+            </a>{" "}
+            today. Only if it helps, the{" "}
+            <a href="https://whop.com/checkout/plan_HHeYgZIoZLVWj/" className="underline decoration-[hsl(var(--gold))]/60 underline-offset-4">
+              full data + book bundle is $29
+            </a>
+            . Everything we make:{" "}
+            <Link href="/products/" className="underline decoration-[hsl(var(--gold))]/60 underline-offset-4">
+              Anicca products
+            </Link>
+            .
+          </p>
+        </section>
         <CheckedLine checked={page.checked} />
       </AeoMain>
     </>
