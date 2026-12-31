@@ -1,0 +1,86 @@
+# Keeps /open/data.json fresh from the canonical records, without a human box loop.
+# Shape follows open-data.yml: clone anicca-ops with the deploy key, build the public
+# copy from verified inputs, then publish. The build itself is anicca-ops'
+# team/scripts/open/refresh_open_data.py, which refuses rather than stamping a fresh
+# time over unknown data (month guard, MRR drift, secret-like strings).
+name: open-refresh
+on:
+  schedule:
+    # Between open-data (:17) and open-metrics (:10 every 3h), so the MRR it reads is settled.
+    - cron: "37 * * * *"
+  workflow_run:
+    workflows: [open-metrics]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: open-refresh
+jobs:
+  refresh:
+    if: github.repository == 'Daisuke134/anicca-products'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout the public site
+        uses: actions/checkout@v4
+        with:
+          path: site
+      - name: Fetch anicca-ops (deploy key)
+        env: {OPS_KEY: "${{ secrets.ANICCA_OPS_DEPLOY_KEY }}"}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$OPS_KEY" > ~/.ssh/anicca_ops && chmod 600 ~/.ssh/anicca_ops
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/anicca_ops -o IdentitiesOnly=yes"
+          git clone -q --depth 1 --filter=blob:none --sparse git@github.com:Daisuke134/anicca-ops.git ops
+          git -C ops sparse-checkout set team
+      - name: Build data.json from verified inputs
+        env: {OPEN_ALLOW_STALE_MONTH: "${{ vars.OPEN_ALLOW_STALE_MONTH }}"}
+        run: |
+          set -euo pipefail
+          python3 ops/team/scripts/open/refresh_open_data.py \
+            --data site/apps/landing/public/open/data.json \
+            --metrics site/apps/landing/public/open/metrics.json \
+            --bank ops/team/finance/BANK-BALANCE.md \
+            --out "$RUNNER_TEMP/data.json"
+          python3 - "$RUNNER_TEMP/data.json" <<'PY'
+          import json, sys
+          d = json.load(open(sys.argv[1], encoding='utf-8'))
+          assert d.get('updated_at'), 'no updated_at'
+          assert d['summary']['bank']['jpy'], 'no bank total'
+          print('data.json', d['updated_at'], 'bank', d['summary']['bank']['jpy'], 'mrr', d['summary']['mrr_split']['total'])
+          PY
+      - name: Publish if changed
+        id: publish
+        working-directory: site
+        run: |
+          set -euo pipefail
+          target=apps/landing/public/open/data.json
+          git config user.name "anicca-open-bot"; git config user.email "anicca-open-bot@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            echo "Checking latest main ($attempt/3)"
+            git fetch --depth=1 origin main
+            base=$(git rev-parse FETCH_HEAD)
+            git switch --detach "$base"
+            cp "$RUNNER_TEMP/data.json" "$target"
+            git add -- "$target"
+            if git diff --cached --quiet -- "$target"; then echo "no change"; exit 0; fi
+            git commit --only -m "open: refresh data.json (verified MRR, bank total, fresh updated_at)" -- "$target"
+            pending=$(git rev-parse HEAD)
+            if git push origin HEAD:main; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git fetch --depth=1 origin main
+            remote=$(git rev-parse FETCH_HEAD)
+            if [[ "$remote" == "$base" ]]; then echo "Push failed and main did not advance" >&2; exit 1; fi
+            if [[ "$remote" != "$pending" ]]; then echo "Concurrent main update; retrying"; continue; fi
+          done
+          echo "open data refresh failed after 3 attempts" >&2
+          exit 1
+      - name: Deploy the dashboard (GITHUB_TOKEN pushes do not trigger push workflows)
+        if: steps.publish.outputs.changed == 'true'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run netlify-deploy.yml -R "$GITHUB_REPOSITORY" --ref main
