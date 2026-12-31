@@ -35,7 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           url=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=site-out&per_page=20" \
-                --jq '[.artifacts[] | select(.expired==false)] | sort_by(.created_at) | reverse | .[0].archive_download_url // empty')
+                --jq '[.artifacts[] | select(.expired==false)] | sort_by(.created_at) | reverse | .[0].archive_download_url // empty' || true)
           if [ -z "$url" ]; then
             # No built site to lay files on yet. The full deploy ignores open-only pushes, so
             # start it explicitly: a change must never sit unpublished.
@@ -44,7 +44,7 @@ jobs:
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          gh api "$url" > /tmp/site.zip
+          gh api "$url" > /tmp/site.zip || { echo "artifact download failed"; echo "skip=true" >> "$GITHUB_OUTPUT"; gh workflow run netlify-deploy.yml -R "$GITHUB_REPOSITORY" --ref main || true; exit 0; }
           mkdir -p apps/landing/out
           unzip -q /tmp/site.zip -d apps/landing/out
           test -d apps/landing/out/open
