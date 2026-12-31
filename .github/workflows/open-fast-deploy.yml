@@ -68,11 +68,22 @@ jobs:
           node scripts/inject-ga4.mjs out
           node scripts/inject-geo-home.mjs out
 
+      # netlify-cli@17 (what npx pulled before) rejects --no-build with
+      # "Error: unknown option '--no-build'" (run 52939541890, 2026-12-31).
+      # Use the same locked CLI the full deploy uses (netlify-cli 27.14.2).
+      - name: Install locked Netlify CLI
+        if: steps.base.outputs.skip == 'false'
+        working-directory: apps/landing
+        run: |
+          set -euo pipefail
+          npm ci --prefix scripts/netlify-cli
+          test -x scripts/netlify-cli/node_modules/.bin/netlify
+
       - name: Deploy to Netlify
         if: steps.base.outputs.skip == 'false'
         working-directory: apps/landing
         run: |
           set -euo pipefail
-          npx --yes netlify-cli@17 deploy \
+          ./scripts/netlify-cli/node_modules/.bin/netlify deploy \
             --site "$NETLIFY_SITE_ID" --dir=out --functions=netlify/functions \
             --no-build --prod --message "open fast deploy - $GITHUB_SHA"
