@@ -30,11 +30,10 @@ jobs:
         run: |
           python3 team/scripts/company_page.py refresh
           python3 team/scripts/company_page.py public "$RUNNER_TEMP/company.json"
-          # Canonical scheduled-post queue (anicca-ops). Every agent updates it by committing there;
-          # this workflow only republishes it to the open-data branch the page reads.
-          if [[ -s team/distribution/scheduled-queue.json ]]; then
-            cp team/distribution/scheduled-queue.json "$RUNNER_TEMP/queue.json"
-          fi
+          # The scheduled-post queue (open-data/queue.json) is owned by open-queue-live.yml:
+          # it reads the Postiz public API every five minutes and writes that branch itself.
+          # This hourly job must not overwrite it from the anicca-ops copy, or the queue would
+          # fall back to whatever was last committed by hand.
           # Published-post history, same shape and same path convention as the queue.
           if [[ -s team/distribution/scheduled-history.json ]]; then
             cp team/distribution/scheduled-history.json "$RUNNER_TEMP/history.json"
@@ -66,10 +65,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add company.json
-          if [[ -s "$RUNNER_TEMP/queue.json" ]]; then
-            cp "$RUNNER_TEMP/queue.json" .
-            git add queue.json
-          fi
           if [[ -s "$RUNNER_TEMP/history.json" ]]; then
             cp "$RUNNER_TEMP/history.json" .
             git add history.json

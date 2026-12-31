@@ -229,7 +229,8 @@ a{color:var(--g)}
 <script>
 const $=i=>document.getElementById(i);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const get=(u,t=9000)=>{const c=new AbortController(),h=setTimeout(()=>c.abort(),t);return fetch(u,{cache:'no-cache',signal:c.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(h))};
+const LIVE_Q='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/queue.json';
+const get=(u,t=9000,ns=false)=>{const c=new AbortController(),h=setTimeout(()=>c.abort(),t);return fetch(u,{cache:ns?'no-store':'no-cache',signal:c.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(h))};
 const usd=v=>v==null?'—':'$'+Number(v).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
 const jpy=v=>v==null?'—':'¥'+Number(v).toLocaleString('ja-JP');
 const num=v=>v==null?'—':Number(v).toLocaleString('ja-JP');
@@ -335,8 +336,9 @@ function renderPosts(q,h){
   const ms=js=>{const m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)$/.exec(js||'');return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-9,+m[5]):NaN};
   const up=q.posts.filter(p=>ms(p.publish_jst)>=now).sort((a,b)=>(a.publish_jst||'').localeCompare(b.publish_jst||''));
   const gen=(q.generated_at||'');
-  $('qlead').textContent='これから出る投稿 '+q.posts.length+'件（'+gen+(/時点/.test(gen)?'':' 時点')+'）。近い順に12件。';
-  $('qcount').textContent=q.posts.length+'件・'+(h&&h.posts?('投稿済み '+h.posts.length+'件'):'');
+  const qn=typeof q.count==='number'?q.count:q.posts.length;
+  $('qlead').textContent='これから出る投稿 '+qn+'件（'+gen+(/時点/.test(gen)?'':' 時点')+'）。近い順に12件。';
+  $('qcount').textContent=qn+'件・'+(h&&h.posts?('投稿済み '+h.posts.length+'件'):'');
   $('qnext').innerHTML=up.slice(0,12).map(p=>'<div class="post"><div class="meta"><span class="t">'+esc((p.publish_jst||'').slice(5))+'</span><span>'+esc(p.platform||'')+'</span><span>'+esc(p.handle||'')+'</span></div>'+(p.title?('<p class="ttl">'+esc(p.title)+'</p>'):'')+'</div>').join('')||'<div class="card">これからの予約はありません。</div>';
 }
 
@@ -395,22 +397,27 @@ function tab(name){
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 
 let lastQ='';
-setInterval(async()=>{
+const qsig=q=>(q&&q.generated_at||'')+'|'+((q&&q.posts||[]).length)+'|'+((q&&q.posts&&q.posts[0]&&q.posts[0].post_id)||'');
+async function pullQueue(){
   try{
-    const r=await fetch('platforms/scheduled/queue.json?ts='+Date.now(),{cache:'no-store'});
-    if(!r.ok) return;
-    const q=await r.json();
-    const sig=(q&&q.generated_at||'')+'|'+((q&&q.posts||[]).length);
-    if(sig!==lastQ){lastQ=sig; if(q&&q.posts){try{renderPosts(q,window.__H)}catch(e){}}}
+    const q=await get(LIVE_Q+'?ts='+Date.now(),9000,true);
+    if(!q||!Array.isArray(q.posts)||!q.posts.length) return;
+    const sig=qsig(q);
+    if(sig===lastQ) return;
+    lastQ=sig; window.__Q=q;
+    try{renderToday(q)}catch(e){}
+    try{renderPosts(q,window.__H)}catch(e){}
   }catch(e){}
-},60000);
+}
+setInterval(()=>{if(document.visibilityState==='visible')pullQueue();},30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullQueue();});
 let tick=0;
-setInterval(()=>{tick+=60;const el=$('live');if(el)el.textContent='いまも見ています（開いてから '+Math.round(tick/60)+'分）';},60000);
+setInterval(()=>{tick+=30;const el=$('live');if(el)el.textContent='30秒ごとに自動で読み直しています（開いてから '+Math.round(tick/60)+'分）';},30000);
 try{const q0=window.__Q; if(q0) renderToday(q0);}catch(e){}
-const urls={d:'data.json',co:'company.json',mt:'metrics.json',q:'platforms/scheduled/queue.json',h:'platforms/scheduled/history.json'};
-Promise.allSettled(Object.entries(urls).map(([k,u])=>get(u).then(v=>[k,v]))).then(rs=>{
+const urls={d:'data.json',co:'company.json',mt:'metrics.json',q:LIVE_Q+'?ts='+Date.now(),h:'platforms/scheduled/history.json'};
+Promise.allSettled(Object.entries(urls).map(([k,u])=>get(u,9000,k==='q').then(v=>[k,v]))).then(rs=>{
   const o={}; rs.forEach(r=>{if(r.status==='fulfilled'&&r.value)o[r.value[0]]=r.value[1]});
-  const d=o.d,co=o.co,mt=o.mt,q=o.q,h=o.h; window.__H=h; window.__Q=q; lastQ=(q&&q.generated_at||'')+'|'+((q&&q.posts||[]).length);
+  const d=o.d,co=o.co,mt=o.mt,q=o.q,h=o.h; window.__H=h; window.__Q=q; lastQ=qsig(q);
   if(d&&d.updated_at){const t=Date.parse(String(d.updated_at).replace(' ','T').replace(' JST','+09:00'));const hrs=isNaN(t)?null:Math.round((Date.now()-t)/3600000);
     $('fresh').textContent=d.updated_at+' に読み直しました。'+(hrs!=null&&hrs>=3?('いまは更新が止まっています（'+hrs+'時間そのまま）。'):'1時間ごとに読み直しています。');}
   else{$('fresh').textContent='読み直しました。'}

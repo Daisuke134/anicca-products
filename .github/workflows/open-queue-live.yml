@@ -1,89 +1,208 @@
-# Keeps the public reservation list on the canonical queue within ten minutes.
-# The hourly open-data job also copies it; this closes the gap. It never generates its own
-# queue: the canonical file in anicca-ops stays the single source, so counts cannot diverge.
-# (2026-12-31: a direct-from-Postiz build produced 925 rows against the canonical 249 because
-# the two apply different filters, and the Postiz public API exposes no media at all, so this
-# job publishes the canonical file only.)
+# Publishes the scheduled-post queue that /open/ and /open/platforms/scheduled/ read.
+#
+# Single source: the Postiz public API, read-only. Every five minutes this job reads
+#   GET /public/v1/integrations
+#   GET /public/v1/posts?startDate=<now>&endDate=<now+365d>&includeAttachments=true
+# and writes open-data/queue.json with the canonical schema
+# (generated_at / source / count / posts[{post_id, handle, platform, channel_name,
+#  publish_jst, title, caption, media_count, media_urls}], state QUEUE and future only,
+#  ordered by handle then publish_jst).
+#
+# Only the open-data branch is written. Nothing under main is touched, so no HTML rebuild
+# and no Netlify deploy is triggered by this job (open-data pushes match no workflow path).
+# Nothing here creates, edits or deletes a Postiz post: the API is only read.
+# The API key is passed through the environment and never printed.
 name: open-queue-live
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: open-queue-live
+# One publisher at a time; a queued run waits instead of racing the previous one.
+concurrency:
+  group: open-queue-live
+  cancel-in-progress: false
 jobs:
-  republish:
+  publish:
     if: github.repository == 'Daisuke134/anicca-products'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: Read the canonical queue (sparse, deploy key)
-        env: {OPS_KEY: "${{ secrets.ANICCA_OPS_DEPLOY_KEY }}"}
+      - name: Build queue.json from the Postiz scheduled queue (read-only)
+        env:
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
         run: |
-          set -euo pipefail
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "$OPS_KEY" > ~/.ssh/anicca_ops && chmod 600 ~/.ssh/anicca_ops
-          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
-          export GIT_SSH_COMMAND="ssh -i ~/.ssh/anicca_ops -o IdentitiesOnly=yes"
-          git clone -q --depth 1 --filter=blob:none --sparse git@github.com:Daisuke134/anicca-ops.git ops
-          git -C ops sparse-checkout set team/distribution
-          test -s ops/team/distribution/scheduled-queue.json
           python3 - <<'PY'
-          import json, pathlib
-          q = json.loads(pathlib.Path('ops/team/distribution/scheduled-queue.json').read_text())
-          assert isinstance(q.get('posts'), list) and q['posts'], 'empty canonical queue'
-          # Media comes from the Postiz side as an upload map ({post_id -> media}). The public
-          # Postiz API exposes no media at all, so this file is the only supply.
-          mm = pathlib.Path('ops/team/distribution/media-map.json')
-          if mm.is_file():
-              raw = json.loads(mm.read_text())
-              table = raw.get('media') if isinstance(raw, dict) and 'media' in raw else raw
-              merged = 0
-              for p in q['posts']:
-                  v = table.get(p.get('post_id')) if isinstance(table, dict) else None
-                  if v is None: continue
-                  if isinstance(v, dict): urls = v.get('urls') or v.get('media_urls') or ([v['path']] if v.get('path') else [])
-                  elif isinstance(v, list): urls = [x.get('path') or x.get('url') if isinstance(x, dict) else x for x in v]
-                  else: urls = []
-                  urls = [u for u in urls if isinstance(u, str) and u.startswith('http')]
-                  if urls:
-                      p['media_urls'] = urls
-                      p['media_count'] = len(urls)
-                      merged += 1
-              print('media map merged into', merged, 'posts')
-          else:
-              print('no media-map.json yet; publishing without media')
-          print('canonical', q.get('generated_at'), q.get('count'), len(q['posts']))
-          pathlib.Path('/tmp/queue.json').write_text(json.dumps(q, ensure_ascii=False, indent=1))
+          import datetime, html, json, os, pathlib, re, sys, urllib.parse, urllib.request
+
+          KEY = (os.environ.get("POSTIZ_API_KEY") or "").strip()
+          if not KEY:
+              sys.exit("POSTIZ_API_KEY is not set")
+          BASE = "https://api.postiz.com/public/v1"
+          JST = datetime.timezone(datetime.timedelta(hours=9))
+
+          def get(path):
+              req = urllib.request.Request(BASE + path, headers={
+                  "Authorization": KEY, "User-Agent": "anicca-open-queue"})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return json.loads(r.read().decode("utf-8"))
+
+          now = datetime.datetime.now(datetime.timezone.utc)
+
+          # Channel list: only the public identifiers (profile / name / platform) are used.
+          integrations = get("/integrations")
+          if isinstance(integrations, dict):
+              integrations = integrations.get("integrations") or []
+          by_id = {i.get("id"): i for i in integrations if isinstance(i, dict) and i.get("id")}
+          print("integrations", len(by_id))
+
+          query = urllib.parse.urlencode({
+              "startDate": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "endDate": (now + datetime.timedelta(days=365)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "includeAttachments": "true",
+          })
+          first = get("/posts?" + query)
+          posts = first.get("posts") or []
+          # Without page the API returns the whole range. If it ever reports more pages,
+          # walk them (100 per page) and merge without duplicates.
+          if first.get("hasMore"):
+              seen = {p.get("id") for p in posts if isinstance(p, dict)}
+              page = 0
+              while page < 500:
+                  d = get("/posts?" + query + "&page=%d" % page)
+                  batch = d.get("posts") or []
+                  for p in batch:
+                      if isinstance(p, dict) and p.get("id") not in seen:
+                          seen.add(p.get("id"))
+                          posts.append(p)
+                  page += 1
+                  if not d.get("hasMore") or not batch:
+                      break
+          print("posts in range", len(posts))
+
+          # Postiz keeps some captions as light HTML; the page shows plain text.
+          def plain(s):
+              s = re.sub(r"<br\s*/?>", "\n", s, flags=re.I)
+              s = re.sub(r"</p>\s*<p[^>]*>", "  ", s, flags=re.I)
+              s = re.sub(r"<[^>]+>", "", s)
+              return html.unescape(s).strip()
+
+          rows = []
+          for p in posts:
+              if not isinstance(p, dict) or p.get("state") != "QUEUE":
+                  continue
+              raw = p.get("publishDate") or ""
+              try:
+                  when = datetime.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+              except ValueError:
+                  continue
+              if when.tzinfo is None:
+                  when = when.replace(tzinfo=datetime.timezone.utc)
+              if when <= now:          # past slots are not part of the queue
+                  continue
+              integ = p.get("integration") or {}
+              itg = by_id.get(integ.get("id")) or {}
+              try:
+                  settings = json.loads(p.get("settings") or "{}")
+              except Exception:
+                  settings = {}
+              if not isinstance(settings, dict):
+                  settings = {}
+              urls = [a.get("path") for a in (p.get("attachments") or [])
+                      if isinstance(a, dict) and a.get("path")]
+              rows.append({
+                  "post_id": p.get("id"),
+                  "handle": itg.get("profile") or integ.get("name") or "",
+                  "platform": integ.get("providerIdentifier") or itg.get("identifier") or "",
+                  "channel_name": integ.get("name") or itg.get("name") or "",
+                  "publish_jst": when.astimezone(JST).strftime("%Y-%m-%d %H:%M"),
+                  "title": settings.get("title") or "",
+                  "caption": plain(p.get("content") or ""),
+                  "media_count": len(urls),
+                  "media_urls": urls,
+              })
+
+          if not rows:
+              sys.exit("Postiz returned no future QUEUE posts; refusing to publish an empty queue")
+
+          rows.sort(key=lambda r: (r["handle"], r["publish_jst"], r["post_id"] or ""))
+          doc = {
+              "generated_at": now.astimezone(JST).strftime("%Y-%m-%d %H:%M JST"),
+              "source": "Postiz scheduled queue",
+              "count": len(rows),
+              "posts": rows,
+          }
+          pathlib.Path("/tmp/queue.json").write_text(
+              json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+          print("queue", doc["generated_at"], "count", doc["count"],
+                "with media", sum(1 for r in rows if r["media_urls"]),
+                "handles", len({r["handle"] for r in rows}))
           PY
-      - name: Publish to the open-data branch when it differs
+
+      - name: Publish to the open-data branch only when the file differs
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/queue.json?ref=open-data"
-          curl -s -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" "$api" > /tmp/old.json || true
-          python3 - <<'PY' > /tmp/same.txt
-          import json
-          def sig(p):
-              try: d = json.load(open(p, encoding='utf-8'))
-              except Exception: return None
-              return json.dumps([(x.get('post_id'), x.get('publish_jst'), x.get('handle')) for x in (d.get('posts') or [])], ensure_ascii=False)
-          a, b = sig('/tmp/old.json'), sig('/tmp/queue.json')
-          print('same' if a and a == b else 'changed')
-          PY
-          if grep -q same /tmp/same.txt; then echo "queue unchanged"; exit 0; fi
-          sha=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "$api" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("sha",""))')
-          python3 - "$sha" <<'PY'
-          import base64, json, os, subprocess, sys
-          payload = {"message": "open-data: queue follows the canonical queue", "content": base64.b64encode(open('/tmp/queue.json','rb').read()).decode(), "branch": "open-data"}
-          if sys.argv[1]: payload["sha"] = sys.argv[1]
-          open('/tmp/payload.json','w').write(json.dumps(payload))
-          r = subprocess.run(['curl','-s','-X','PUT','-H','Authorization: Bearer '+os.environ['GH_TOKEN'],
-                              '-H','Accept: application/vnd.github+json',
-                              'https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/queue.json',
-                              '--data','@/tmp/payload.json'], capture_output=True, text=True)
-          out = json.loads(r.stdout)
-          print('published', (out.get('commit') or {}).get('sha','')[:12] or out.get('message'))
+          python3 - <<'PY'
+          import base64, json, os, sys, time, urllib.error, urllib.request
+
+          TOKEN = os.environ["GH_TOKEN"]
+          REPO = os.environ["GITHUB_REPOSITORY"]
+          API = "https://api.github.com/repos/%s/contents/queue.json" % REPO
+          NEW = open("/tmp/queue.json", "rb").read()
+          try:
+              new_doc = json.loads(NEW)
+          except ValueError as e:
+              sys.exit("built queue.json is not valid JSON: %s" % e)
+
+          def call(method, url, body=None, accept="application/vnd.github+json"):
+              data = None if body is None else json.dumps(body).encode()
+              req = urllib.request.Request(url, data=data, method=method, headers={
+                  "Authorization": "Bearer " + TOKEN,
+                  "Accept": accept,
+                  "Content-Type": "application/json",
+                  "User-Agent": "anicca-open-queue",
+              })
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.status, r.read()
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read()
+
+          for attempt in range(1, 4):
+              st, body = call("GET", API + "?ref=open-data", accept="application/vnd.github.raw")
+              old_doc = None
+              if st == 200:
+                  try:
+                      old_doc = json.loads(body.decode("utf-8"))
+                  except ValueError:
+                      old_doc = None
+              if old_doc == new_doc:
+                  print("queue unchanged; no commit")
+                  sys.exit(0)
+
+              st, meta = call("GET", API + "?ref=open-data")
+              if st != 200:
+                  print("cannot read open-data/queue.json: HTTP", st)
+                  time.sleep(3)
+                  continue
+              sha = json.loads(meta).get("sha")
+              payload = {
+                  "message": "open-data: queue from Postiz (%s)" % new_doc.get("generated_at"),
+                  "content": base64.b64encode(NEW).decode(),
+                  "branch": "open-data",
+              }
+              if sha:
+                  payload["sha"] = sha
+              st, resp = call("PUT", API, payload)
+              if st in (200, 201):
+                  out = json.loads(resp)
+                  print("published queue.json", (out.get("commit") or {}).get("sha", "")[:12],
+                        "count", new_doc.get("count"), new_doc.get("generated_at"))
+                  sys.exit(0)
+              # 409/422: another writer changed queue.json between read and write; retry.
+              print("publish attempt", attempt, "HTTP", st)
+              time.sleep(3)
+          sys.exit("could not publish queue.json to open-data")
           PY

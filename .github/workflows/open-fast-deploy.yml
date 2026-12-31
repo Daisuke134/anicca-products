@@ -11,7 +11,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
+  # write (not read): when no built site exists yet this job dispatches netlify-deploy
+  # with `gh workflow run`, which needs actions: write (it returned HTTP 403 on 2026-12-31).
+  actions: write
 # Same group as the full deploy: the two never write the site at the same time.
 concurrency:
   group: netlify-deploy-refs/heads/main

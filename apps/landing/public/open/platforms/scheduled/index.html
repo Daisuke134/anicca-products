@@ -109,7 +109,7 @@ function render(reset){
   $('more').textContent=`もっと見る（残り${all.length-shown}件）`;
   const gen=mode==='future'?Q.generated_at:H.generated_at;
   const note=mode==='past'&&H.note?`<p>${e(H.note)}</p>`:'';
-  $('sum').innerHTML=`<b>${all.length}件</b><p>${acct==='all'?new Set(all.map(p=>p.handle)).size+'アカウント':e(acct)}・${all.length?e(all[0].publish_jst)+' 〜 '+e(all[all.length-1].publish_jst):'—'}（日本時間）</p>${gen?`<p>${e(gen)} 時点のデータ</p>`:''}${note}`;
+  $('sum').innerHTML=`<b>${all.length}件</b><p>${acct==='all'?new Set(all.map(p=>p.handle)).size+'アカウント':e(acct)}・${all.length?e(all[0].publish_jst)+' 〜 '+e(all[all.length-1].publish_jst):'—'}（日本時間）</p>${gen?`<p>${e(gen)} 時点・全${cnt(mode==='future'?Q:H)}件</p>`:''}${note}`;
 }
 function chips(){
   const src=mode==='future'?Q.posts:H.posts;
@@ -117,13 +117,30 @@ function chips(){
   $('accts').innerHTML=[['all','すべて']].concat(accts.map(a=>[a,a])).map(([v,l])=>`<button type="button" data-a="${e(v)}" aria-pressed="${v===acct}">${e(l)}</button>`).join('');
   $('accts').querySelectorAll('button').forEach(b=>b.onclick=()=>{acct=b.dataset.a;chips();render(true)});
 }
-const get=(u,tmo=9000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),tmo);return fetch(u,{cache:'no-cache',signal:c.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(t))};
-const unpack=(d,fb)=>Array.isArray(d)?{posts:d,generated_at:null,note:null}:(d&&Array.isArray(d.posts)?d:(fb||{posts:[],generated_at:null,note:null}));
+const get=(u,tmo=9000,ns=false)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),tmo);return fetch(u,{cache:ns?'no-store':'no-cache',signal:c.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(t))};
+const unpack=(d,fb)=>Array.isArray(d)?{posts:d,generated_at:null,count:d.length,note:null}:(d&&Array.isArray(d.posts)?{posts:d.posts,generated_at:d.generated_at||null,count:typeof d.count==='number'?d.count:d.posts.length,note:d.note||null}:(fb||{posts:[],generated_at:null,count:0,note:null}));
+const cnt=x=>x&&typeof x.count==='number'?x.count:(x&&x.posts?x.posts.length:0);
 function applyQ(d){const x=unpack(d);if(!x.posts.length)return false;Q=x;Q.posts.sort((a,b)=>(a.publish_jst||'').localeCompare(b.publish_jst||''));return true}
 function applyH(d){const x=unpack(d);if(!x.posts.length)return false;H=x;H.posts.sort((a,b)=>(b.publish_jst||'').localeCompare(a.publish_jst||''));return true}
-function paint(){if(!Q.posts.length&&!H.posts.length){$('sum').innerHTML='<b>データを読めませんでした</b><p>時間をおいて開き直してください。</p>';return}$('src').textContent=` 予約 ${Q.posts.length}件 / 履歴 ${H.posts.length}件`;const g=mode==='future'?Q.generated_at:H.generated_at;$('gen').textContent=g?`${g} に読み直しました。1時間ごとに読み直しています。`:'読み直しました。';$('legend').hidden=false;chips();render(true)}
-Promise.all([get('queue.json',8000),get('history.json',8000)]).then(([q,h])=>{applyQ(q);applyH(h);paint();
-  Promise.all([get(LIVE_Q,7000),get(LIVE_H,7000)]).then(([lq,lh])=>{const n=Q.posts.length+H.posts.length;applyQ(lq);applyH(lh);if(Q.posts.length+H.posts.length!==n)paint()})});
+function paint(){if(!Q.posts.length&&!H.posts.length){$('sum').innerHTML='<b>データを読めませんでした</b><p>時間をおいて開き直してください。</p>';return}$('src').textContent=` 予約 ${Q.posts.length}件 / 履歴 ${H.posts.length}件`;const g=mode==='future'?Q.generated_at:H.generated_at;$('gen').textContent=g?`${g} 時点・${cnt(mode==='future'?Q:H)}件　／　30秒ごとに自動で読み直します`:'読み直しました。';$('legend').hidden=false;chips();render(true)}
+const QURL=()=>LIVE_Q+'?ts='+Date.now(),HURL=()=>LIVE_H+'?ts='+Date.now();
+const sig=()=>[Q.generated_at,Q.posts.length,H.generated_at,H.posts.length].join('|');
+async function refreshLive(){
+  try{
+    const rs=await Promise.allSettled([get(QURL(),7000,true),get(HURL(),7000,true)]);
+    const before=sig();
+    if(rs[0].status==='fulfilled'&&rs[0].value) applyQ(rs[0].value);
+    if(rs[1].status==='fulfilled'&&rs[1].value) applyH(rs[1].value);
+    if(sig()!==before) paint();
+  }catch(e){}
+}
+Promise.allSettled([get('queue.json',8000),get('history.json',8000)]).then(rs=>{
+  const q=rs[0].status==='fulfilled'?rs[0].value:null, h=rs[1].status==='fulfilled'?rs[1].value:null;
+  applyQ(q);applyH(h);paint();
+  refreshLive();
+});
+setInterval(()=>{if(document.visibilityState==='visible')refreshLive();},30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshLive();});
 $('more').onclick=()=>render(false);
 const setMode=m=>{mode=m;$('tab-future').setAttribute('aria-pressed',m==='future');$('tab-past').setAttribute('aria-pressed',m==='past');acct='all';chips();render(true)};
 $('tab-future').onclick=()=>setMode('future');
