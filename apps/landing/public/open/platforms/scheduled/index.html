@@ -36,8 +36,8 @@ h2{color:var(--h);font-size:20px;margin:26px 0 6px;font-weight:900}
 .media img,.media video{height:132px;width:auto;border-radius:12px;background:var(--l);display:block}
 .media video{height:150px}
 .more{align-self:center;font-size:14px;color:var(--m);font-weight:700;white-space:nowrap}
-details summary{cursor:pointer;min-height:36px;line-height:36px;color:var(--g);font-weight:700;font-size:15px}
-details p{margin:0 0 6px;font-size:16px;white-space:pre-wrap}
+.cap{margin:6px 0 0;font-size:16px;white-space:pre-wrap;color:var(--t)}
+
 button.load{display:block;width:100%;min-height:48px;margin:22px 0 0;border-radius:99px;border:2px solid var(--g);background:none;color:var(--h);font:700 17px/46px "Zen Maru Gothic",sans-serif;cursor:pointer}
 #tabs{border-bottom:0}#tabs .in{display:flex;gap:8px;padding:10px 14px}#tabs button{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--l);background:none;color:var(--h);font:700 16px/40px "Zen Maru Gothic",sans-serif;cursor:pointer}#tabs button[aria-pressed=true]{background:#2f6b4c;color:#fffaf0;border-color:#2f6b4c}.mets{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--m);font-weight:700}.mets b{color:var(--h)}.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--g)}
 footer{padding:26px 18px 40px;color:var(--m);font-size:15px}
@@ -84,7 +84,7 @@ function postFuture(p,next){
   return `<article class="post"><div class="meta"><span class="time${past?' past':''}">${e((p.publish_jst||'').slice(11))}</span><span class="badge ${cls}">${e(name)}</span><span>${e(p.handle)}</span>${past?'<span class="badge">時刻経過</span>':(next?'<span class="badge next">次の投稿</span>':'')}</div>
   ${p.title?`<p class="ttl">${e(p.title)}</p>`:''}
   ${media(p)}
-  ${p.caption?`<details><summary>文面を読む</summary><p>${e(p.caption)}</p></details>`:''}</article>`;
+  ${p.caption?`<p class="cap">${e(p.caption)}</p>`:''}</article>`;
 }
 function postPast(p){
   const [cls,name]=PLAT[p.platform]||['',''+(p.platform||'')];
@@ -94,7 +94,7 @@ function postPast(p){
   ${th?`<div class="media">${th}</div>`:media(p)}
   <div class="mets"><span>表示 <b>${num(p.views)}</b></span><span>いいね <b>${num(p.likes)}</b></span><span>コメント <b>${num(p.comments)}</b></span><span>保存 <b>${num(p.saves)}</b></span></div>
   ${p.url?`<a class="go" href="${e(p.url)}" target="_blank" rel="noopener">投稿を見る →</a>`:''}
-  ${p.caption?`<details><summary>文面を読む</summary><p>${e(p.caption)}</p></details>`:''}</article>`;
+  ${p.caption?`<p class="cap">${e(p.caption)}</p>`:''}</article>`;
 }
 function rows(){const src=mode==='future'?Q.posts:H.posts;return src.filter(p=>acct==='all'||p.handle===acct)}
 function render(reset){
