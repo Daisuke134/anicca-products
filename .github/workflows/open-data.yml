@@ -35,6 +35,10 @@ jobs:
           if [[ -s team/distribution/scheduled-queue.json ]]; then
             cp team/distribution/scheduled-queue.json "$RUNNER_TEMP/queue.json"
           fi
+          # Published-post history, same shape and same path convention as the queue.
+          if [[ -s team/distribution/scheduled-history.json ]]; then
+            cp team/distribution/scheduled-history.json "$RUNNER_TEMP/history.json"
+          fi
           cd team/scripts/open
           python3 - <<'PYTHON'
           import os
@@ -65,6 +69,10 @@ jobs:
           if [[ -s "$RUNNER_TEMP/queue.json" ]]; then
             cp "$RUNNER_TEMP/queue.json" .
             git add queue.json
+          fi
+          if [[ -s "$RUNNER_TEMP/history.json" ]]; then
+            cp "$RUNNER_TEMP/history.json" .
+            git add history.json
           fi
           if [[ -s "$RUNNER_TEMP/team.json" ]]; then
             cp "$RUNNER_TEMP/team.json" .
