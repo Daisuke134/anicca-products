@@ -166,6 +166,8 @@ export default function Page() {
       <p>Anicca es una app budista. En el Dhammapada (verso 277), el Buda enseña que todo lo condicionado es impermanente (anicca); el sufrimiento (dukkha) nace del apego (upadana) a lo que cambia. Una tarjeta diaria es una pequeña práctica para notar ese apego y soltarlo, mañana a mañana.</p>
       <p>Todo lo que hacemos, incluida la muestra gratuita y el paquete de pago: <a href="/products/">Productos de Anicca</a>.</p>
       <p style={s.small}><a href="/about">About Anicca →</a> · <a href="/best-affirmation-apps">English</a> · <a href="/ja/best-affirmation-apps">日本語</a></p>
-    </main>
+    {/* Buddhist free-first ladder (revenue loop 2027-01-01 04:54 JST): app/product pages had no /sit, no paid rung. Capafy Hook Lab entry removed (off-mission, stopped 2026-12-30). */}
+<section style={{ maxWidth: "42rem", margin: "2rem auto 0", padding: "1.5rem 1rem", textAlign: "center", borderTop: "1px solid rgba(57,54,52,0.1)" }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/anicca-app-icon.png" alt="Anicca — Buddhist app for hard days" width={72} height={72} style={{ borderRadius: "18px" }} /><h2>Anicca — Buddhist app for hard days</h2><p>El sufrimiento (<em>dukkha</em>) nace del apego (<em>upādāna</em>) a lo que ya está cambiando (<em>anicca</em>): «todo lo condicionado es impermanente» (Dhammapada 277). Empieza gratis: <a href="/sit/?lang=es&ct=app_es_best_affirmation_apps">siéntate un minuto, gratis</a>. Solo si te ayuda, el <a href="https://whop.com/checkout/plan_HHeYgZIoZLVWj/">paquete completo de datos + libro cuesta $29</a>. Todo lo que hacemos: <a href="/products/">productos de Anicca</a>.</p></section>
+</main>
   );
 }
