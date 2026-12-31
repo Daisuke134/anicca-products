@@ -41,13 +41,14 @@ details p{margin:0 0 6px;font-size:16px;white-space:pre-wrap}
 button.load{display:block;width:100%;min-height:48px;margin:22px 0 0;border-radius:99px;border:2px solid var(--g);background:none;color:var(--h);font:700 17px/46px "Zen Maru Gothic",sans-serif;cursor:pointer}
 #tabs{border-bottom:0}#tabs .in{display:flex;gap:8px;padding:10px 14px}#tabs button{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--l);background:none;color:var(--h);font:700 16px/40px "Zen Maru Gothic",sans-serif;cursor:pointer}#tabs button[aria-pressed=true]{background:#2f6b4c;color:#fffaf0;border-color:#2f6b4c}.mets{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--m);font-weight:700}.mets b{color:var(--h)}.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--g)}
 footer{padding:26px 18px 40px;color:var(--m);font-size:15px}
-.q{color:var(--m);font-size:15px}
+.q{color:var(--m);font-size:15px}.fresh{margin:10px 0 0;font-size:15px;color:#ffe2b0;font-weight:700}.legend{color:var(--m);font-size:15px;margin:0 0 14px;line-height:1.6}
 @media(max-width:430px){.media img{height:112px}.media video{height:128px}}
 </style></head><body>
 <header><div class="in">
 <h1>予約投稿</h1>
 <p>これから出る投稿の全キューです。アカウント別・日本時間。画像とスライドはその場で見え、動画は押すと再生します。</p>
-<p class="q"><a href="/open/">← 会社の今へ</a> <span id="gen" style="color:#ffe2b0"></span></p>
+<p class="q"><a href="/open/">← 会社の今へ</a></p>
+<p class="fresh" id="gen">読み直しています…</p>
 </div></header>
 <nav id="tabs"><div class="in"><button type="button" id="tab-future" aria-pressed="true">これから（予約）</button><button type="button" id="tab-past" aria-pressed="false">これまで（投稿済み）</button></div></nav>
 <nav><div class="in" id="accts"></div></nav>
@@ -56,6 +57,7 @@ footer{padding:26px 18px 40px;color:var(--m);font-size:15px}
 <div id="list"></div>
 <button class="load" id="more" hidden>もっと見る</button>
 </main>
+<p class="legend" id="legend" hidden>うすい時刻＝予約の時刻が過ぎたもの／<span class="badge next" style="font-size:12px">次の投稿</span>＝いちばん近い予約。投稿が実際に出たかは、Postiz側の実績で確かめます。</p>
 <footer>出典: Postiz の予約キュー。時刻はすべて日本時間。投稿済みかどうかはPostiz側の実績で確認してください。<span id="src"></span></footer>
 <script>
 const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -119,7 +121,7 @@ const get=(u,tmo=9000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(
 const unpack=(d,fb)=>Array.isArray(d)?{posts:d,generated_at:null,note:null}:(d&&Array.isArray(d.posts)?d:(fb||{posts:[],generated_at:null,note:null}));
 function applyQ(d){const x=unpack(d);if(!x.posts.length)return false;Q=x;Q.posts.sort((a,b)=>(a.publish_jst||'').localeCompare(b.publish_jst||''));return true}
 function applyH(d){const x=unpack(d);if(!x.posts.length)return false;H=x;H.posts.sort((a,b)=>(b.publish_jst||'').localeCompare(a.publish_jst||''));return true}
-function paint(){if(!Q.posts.length&&!H.posts.length){$('sum').innerHTML='<b>データを読めませんでした</b><p>時間をおいて開き直してください。</p>';return}$('src').textContent=` 予約 ${Q.posts.length}件 / 履歴 ${H.posts.length}件`;chips();render(true)}
+function paint(){if(!Q.posts.length&&!H.posts.length){$('sum').innerHTML='<b>データを読めませんでした</b><p>時間をおいて開き直してください。</p>';return}$('src').textContent=` 予約 ${Q.posts.length}件 / 履歴 ${H.posts.length}件`;const g=mode==='future'?Q.generated_at:H.generated_at;$('gen').textContent=g?`${g} に読み直しました。1時間ごとに読み直しています。`:'読み直しました。';$('legend').hidden=false;chips();render(true)}
 Promise.all([get('queue.json',8000),get('history.json',8000)]).then(([q,h])=>{applyQ(q);applyH(h);paint();
   Promise.all([get(LIVE_Q,7000),get(LIVE_H,7000)]).then(([lq,lh])=>{const n=Q.posts.length+H.posts.length;applyQ(lq);applyH(lh);if(Q.posts.length+H.posts.length!==n)paint()})});
 $('more').onclick=()=>render(false);
