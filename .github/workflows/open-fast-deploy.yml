@@ -50,6 +50,19 @@ jobs:
           test -d apps/landing/out/open
           echo "skip=false" >> "$GITHUB_OUTPUT"
 
+      # Netlify bundles netlify/functions against apps/landing/node_modules; without them
+      # the deploy fails: "Cannot find module 'stripe'" in alarm-webhook.js (run 52939984288).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: apps/landing/package-lock.json
+
+      - name: Install app dependencies
+        if: steps.base.outputs.skip == 'false'
+        working-directory: apps/landing
+        run: npm ci
+
       - name: Lay the changed dashboard files over the built site
         if: steps.base.outputs.skip == 'false'
         run: |
