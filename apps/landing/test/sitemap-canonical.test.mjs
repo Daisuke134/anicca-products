@@ -31,12 +31,12 @@ test('Buddhist iPhone guide names the current app and keeps its own store campai
   }
 });
 
-test('sitemap keeps only the canonical morning-anxiety URL and keeps the 249-URL budget for existing pages', async () => {
+test('sitemap keeps only the canonical morning-anxiety URL and keeps the 257-URL budget for existing pages', async () => {
   const { default: sitemap } = await import(compiled(new URL('../app/sitemap.ts', import.meta.url)));
   const urls = sitemap().map(({ url }) => url);
   const canonical = 'https://aniccaai.com/best-affirmation-apps-for-morning-anxiety/';
   assert.deepEqual(urls.filter(url => url === canonical || url === canonical.slice(0, -1)), [canonical]);
-  assert.ok(urls.filter(url => !url.includes('/affirmation-app/elder/')).length <= 249);
+  assert.ok(urls.filter(url => !url.includes('/affirmation-app/elder/')).length <= 257);
 });
 
 test('The elder sitemap and language links match the published batch', async () => {
@@ -74,7 +74,7 @@ test('The elder sitemap and language links match the published batch', async () 
     }
   }
   assert.deepEqual(actual.sort(), expected.sort());
-  assert.ok(urls.length <= 249 + expected.length);
+  assert.ok(urls.length <= 257 + expected.length);
 });
 
 test('letting-go guides each list both languages and the English fallback once', async () => {

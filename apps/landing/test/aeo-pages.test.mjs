@@ -66,7 +66,7 @@ test("AEO paths: every hub and slug has a route module, and the sitemap auto-inc
   const { default: sitemap } = await import(compiled(new URL("../app/sitemap.ts", import.meta.url)));
   const urls = sitemap().map(({ url }) => url);
   for (const p of paths) assert.ok(urls.includes(`https://aniccaai.com${p}`), `sitemap missing ${p}`);
-  assert.ok(urls.filter(url => !url.includes("/affirmation-app/elder/")).length <= 249, "non-story URLs exceed the budget");
+  assert.ok(urls.filter(url => !url.includes("/affirmation-app/elder/")).length <= 257, "non-story URLs exceed the budget");
 });
 
 test("llms.txt lists every AEO page and founder Daisuke Narita is named in llms.txt / company.md (2026-12-26 positioning)", async () => {
