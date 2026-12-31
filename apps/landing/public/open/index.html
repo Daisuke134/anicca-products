@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anicca, in the open</title>
-<meta name="description" content="Aniccaのいま。お金、数字、予約投稿を、そのまま出しています。">
+<meta name="description" content="Aniccaのいま。お金、数字、予約、これからを、そのまま出しています。">
 <link rel="stylesheet" href="anicca-web.tokens.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -14,13 +14,17 @@ header{background:var(--g);color:#fffaf0;padding:24px 0 26px}
 header h1{font-size:clamp(24px,4.6vw,34px);font-weight:900;margin:0;line-height:1.3}
 header p{margin:8px 0 0;font-size:16px;max-width:44em}
 header .fresh{color:#ffe2b0;font-size:14px;font-weight:700;margin-top:10px}
+.hero{background:#f3ecd9;border-radius:0 0 22px 22px;padding:18px 0 6px}
+.hero h2{color:var(--h);font-size:clamp(22px,5vw,30px);font-weight:900;margin:0;line-height:1.35}
+.hero p{margin:10px 0 0;font-size:16px;color:var(--t)}
+.hero svg{display:block;width:100%;height:auto;margin-top:6px}
 nav{position:sticky;top:0;z-index:5;background:var(--p);border-bottom:1px solid var(--l)}
 nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
 nav .wrap::-webkit-scrollbar{display:none}
 nav button{flex:none;min-height:42px;padding:0 16px;border-radius:99px;border:2px solid var(--l);background:none;color:var(--h);font:700 15px/38px "Zen Maru Gothic",sans-serif;cursor:pointer}
 nav button[aria-pressed=true]{background:var(--g);color:#fffaf0;border-color:var(--g)}
 main{padding:20px 0 70px}
-h2{color:var(--h);font-size:22px;font-weight:900;margin:30px 0 4px}
+h2.s{color:var(--h);font-size:22px;font-weight:900;margin:30px 0 4px}
 .lead{color:var(--m);font-size:15px;margin:0 0 14px}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .card{background:#fff;border:1px solid var(--l);border-radius:18px;padding:16px}
@@ -36,8 +40,17 @@ h2{color:var(--h);font-size:22px;font-weight:900;margin:30px 0 4px}
 .step .num{font-size:24px;font-weight:900;color:var(--h)}
 .arrow{color:var(--o);font-weight:900;font-size:14px;padding:6px 0 6px 2px}
 .arrow.bad{color:var(--r)}
-details{border-top:1px solid var(--l);padding:10px 0}
-summary{cursor:pointer;min-height:40px;line-height:40px;font-weight:700;color:var(--g)}
+.bar{margin:12px 0}
+.bar .top{display:flex;justify-content:space-between;gap:8px;font-weight:700;color:var(--h);font-size:15px}
+.bar .track{height:14px;border-radius:99px;background:var(--l);margin-top:6px;overflow:hidden}
+.bar .fill{height:100%;background:var(--g);border-radius:99px}
+.bar .note{color:var(--m);font-size:13px;margin-top:4px}
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{padding:8px 0;border-top:1px solid var(--l);display:flex;gap:8px;align-items:flex-start}
+ul.plain li .s{flex:none;font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--l);color:var(--h);margin-top:3px}
+ul.plain li.done .s{background:#d9ead9;color:var(--g)}
+ul.plain li.wait .s{background:#f3e2c4;color:#8a6a1f}
+ul.plain li.now .s{background:#d9e6f2;color:#1b5c8a}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--l)}
 th{color:var(--m);font-weight:700;font-size:13px}
@@ -50,6 +63,12 @@ td.num,th.num{text-align:right}
 .big-link span{display:block;font-size:14px;font-weight:700;color:#ffe2b0;margin-top:4px}
 .missing{background:var(--w);border-radius:18px;padding:16px}
 .missing li{margin:6px 0}
+.road{border-left:3px solid var(--l);margin:10px 0 0;padding-left:14px}
+.road .r{position:relative;padding:0 0 16px}
+.road .r:before{content:"";position:absolute;left:-21px;top:8px;width:11px;height:11px;border-radius:99px;background:var(--o)}
+.road .d{color:var(--g);font-weight:900;font-size:15px}
+.road .t2{color:var(--h);font-weight:700}
+.road .n2{color:var(--m);font-size:14px}
 footer{padding:26px 0 40px;color:var(--m);font-size:14px}
 .hide{display:none}
 a{color:var(--g)}
@@ -59,54 +78,99 @@ a{color:var(--g)}
 <p>仏教の会社です。苦しみを終わらせる途中を、数字も、お金も、予約も、そのまま出します。</p>
 <p class="fresh" id="fresh">読み直しています…</p>
 </div></header>
+
+<div class="hero"><div class="wrap">
+<h2>この世から、<br>苦しみを終わらせる</h2>
+<p>苦しみのもとは、執着です。だから、執着そのものを終わらせます。人だけでなく、生きとし生けるもの、すべての。</p>
+<svg viewBox="0 0 360 190" role="img" aria-label="いまから執着の終わりまでの道">
+<circle cx="48" cy="86" r="30" fill="#e08a3c" opacity=".9"/>
+<path d="M0 160 C70 140 120 120 180 92 C240 64 300 40 360 26 L360 190 L0 190 Z" fill="#2f6b4c"/>
+<path d="M0 176 C80 164 150 150 220 132 C280 117 330 108 360 102 L360 190 L0 190 Z" fill="#3f7f5b"/>
+<path d="M18 150 C60 142 92 132 120 120 C160 103 196 84 232 62 C262 44 296 34 322 28" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/>
+<g font-family="Zen Maru Gothic,sans-serif" font-weight="700" font-size="13" fill="#fffaf0">
+<text x="18" y="176">いま</text>
+<text x="120" y="150" fill="#1b3b2b">楽になる人</text>
+<text x="196" y="104" fill="#1b3b2b">仏教のDuolingo</text>
+<text x="268" y="58">執着の終わり</text>
+</g></svg>
+</div></div>
+
 <nav><div class="wrap" id="tabs">
 <button type="button" data-tab="now" aria-pressed="true">今</button>
+<button type="button" data-tab="app" aria-pressed="false">アプリ</button>
+<button type="button" data-tab="work" aria-pressed="false">仕事</button>
+<button type="button" data-tab="spread" aria-pressed="false">広める</button>
 <button type="button" data-tab="money" aria-pressed="false">お金</button>
-<button type="button" data-tab="posts" aria-pressed="false">予約投稿</button>
+<button type="button" data-tab="more" aria-pressed="false">ほか</button>
 </div></nav>
+
 <main><div class="wrap">
 
 <section id="tab-now">
-<h2>毎日の数字</h2>
+<h2 class="s">毎日の数字</h2>
 <p class="lead">アプリとSNSの、いまの数。出どころと時刻を、それぞれに書いています。</p>
 <div class="grid" id="numbers"></div>
 
-<h2>見た人が、払うまで</h2>
+<h2 class="s">見た人が、払うまで</h2>
 <p class="lead">App Storeで見られてから、お金を払うまでの流れ。段の幅は同じではありません。数えている所がちがう段は、割合を出していません。</p>
 <div id="funnel"></div>
 
-<h2>いちばん、ぬけている所</h2>
+<h2 class="s">いちばん、ぬけている所</h2>
 <p class="lead">数字が古いまま、または読めていない所です。隠さずに出します。</p>
 <div class="grid" id="gaps"></div>
 
-<h2>まだ、数えられていない物</h2>
+<h2 class="s">まだ、数えられていない物</h2>
 <div class="missing"><p style="margin:0 0 6px"><b>分からない物を、0とは書きません。</b>いつ、どうやって数えるかを書きます。</p><ul id="missing"></ul></div>
 </section>
 
-<section id="tab-money" class="hide">
-<h2>いまの現金</h2>
-<p class="lead">銀行の残高は、口座のAPIから読んだ実額だけを出します。</p>
-<div class="grid" id="cash"></div>
-
-<h2>売上と費用</h2>
-<p class="lead">会社の売上は「実際に入った額」だけを数えます。見込みや予約は入れていません。</p>
-<div class="grid" id="pl"></div>
-
-<h2>月ごと</h2>
-<p class="lead">月の売上・費用・差引。範囲が欠けている月は、その旨を書いています。</p>
-<table><thead><tr><th>月</th><th class="num">売上</th><th class="num">費用</th><th class="num">差引</th></tr></thead><tbody id="monthly"></tbody></table>
+<section id="tab-app" class="hide">
+<h2 class="s">アプリ</h2>
+<p class="lead">アプリの仕事の、いま。できた／いま／待ちを、そのまま出します。</p>
+<div id="applist"></div>
 </section>
 
-<section id="tab-posts" class="hide">
-<h2>予約投稿</h2>
+<section id="tab-work" class="hide">
+<h2 class="s">会社は、どこまで進んだ？</h2>
+<p class="lead">分野ごとに、決めた仕事のうち何件できたか。未測定の分野には点を加えません。</p>
+<div id="bars"></div>
+<h2 class="s" id="goalh">会社のしくみ</h2>
+<div id="goal"></div>
+<h2 class="s" id="evalh">何をどう確かめるか</h2>
+<div id="eval"></div>
+<h2 class="s">データの通り道</h2>
+<div id="wire"></div>
+</section>
+
+<section id="tab-spread" class="hide">
+<h2 class="s">予約投稿</h2>
 <p class="lead" id="qlead">これから出る投稿です。</p>
 <div id="qnext"></div>
 <a class="big-link" href="/open/platforms/scheduled/">予約投稿をすべて見る<span id="qcount"></span></a>
 </section>
 
+<section id="tab-money" class="hide">
+<h2 class="s">いまの現金</h2>
+<p class="lead">銀行の残高は、口座のAPIから読んだ実額だけを出します。</p>
+<div class="grid" id="cash"></div>
+<h2 class="s">売上と費用</h2>
+<p class="lead">会社の売上は「実際に入った額」だけを数えます。見込みや予約は入れていません。</p>
+<div class="grid" id="pl"></div>
+<h2 class="s">月ごと</h2>
+<p class="lead">月の売上・費用・差引。範囲が欠けている月は、その旨を書いています。</p>
+<table><thead><tr><th>月</th><th class="num">売上</th><th class="num">費用</th><th class="num">差引</th></tr></thead><tbody id="monthly"></tbody></table>
+</section>
+
+<section id="tab-more" class="hide">
+<h2 class="s">どんな会社になる？</h2>
+<p class="lead">会社の大きさやお金は、目標にしません。苦しみが終わっていけば、会社は結果として大きくなります。</p>
+<div id="road"></div>
+<h2 class="s">決めごと</h2>
+<div id="law"></div>
+</section>
+
 </div></main>
 <footer><div class="wrap">
-<p>出どころ: data.json（会社の会計）、company.json（計画の目印）、metrics.json（道具の実績）、Postiz（予約投稿）。数字はそれぞれの時刻時点で、古い物は古いと書いています。</p>
+<p>出どころ: data.json（会計）、company.json（計画の目印と仕事の棚）、metrics.json（道具の実績）、Postiz（予約投稿）。数字はそれぞれの時刻時点で、古い物は古いと書いています。</p>
 </div></footer>
 <script>
 const $=i=>document.getElementById(i);
@@ -117,46 +181,41 @@ const jpy=v=>v==null?'—':'¥'+Number(v).toLocaleString('ja-JP');
 const num=v=>v==null?'—':Number(v).toLocaleString('ja-JP');
 const pct=(a,b)=>(!b||a==null)?null:Math.round(a/b*1000)/10;
 function card(k,v,n,cls){return '<div class="card '+(cls||'')+'"><div class="k">'+k+'</div><div class="v">'+v+'</div>'+(n?'<div class="n">'+n+'</div>':'')+'</div>'}
+const ST={done:'できた',now:'いま',free:'手あき',wait:'待ち'};
 
 function renderNumbers(co,mt){
   const byName=n=>((co&&co.numbers)||[]).find(x=>x.name&&x.name.indexOf(n)>=0);
-  const pick=[['お金を払っている人','人'],['毎月の売上の目安（MRR、アプリ）','ドル'],['App Storeで見られた回数（1週間）','回'],['はじめて入れた人（1週間）','人']];
+  const pick=['お金を払っている人','毎月の売上の目安（MRR、アプリ）','App Storeで見られた回数（1週間）','はじめて入れた人（1週間）'];
   let h='';
-  for(const [n,u] of pick){
-    const x=byName(n); if(!x) continue;
+  pick.forEach(n=>{const x=byName(n); if(!x) return;
+    const u=x.unit||'';
     const v=(x.now==null)?(x.text||'—'):num(x.now)+u;
     const goal=(x.goal==null)?'':(typeof x.goal==='number'?('目標 '+num(x.goal)+u):('目標 '+x.goal));
-    h+=card(esc(n),esc(v),esc(goal+(x.at?(' ・ '+x.at+' 時点'):'')));
-  }
+    h+=card(esc(n),esc(v),esc(goal+(x.at?(' ・ '+x.at+' 時点'):'')));});
   if(mt&&mt.totals&&mt.totals.mrr_usd!=null&&!byName('MRR')) h+=card('MRR（アプリ）',usd(mt.totals.mrr_usd),'metrics.json '+(mt.updated_at||''));
   $('numbers').innerHTML=h||card('数字','読めませんでした','時間をおいて開き直してください');
 }
 
 function renderFunnel(co){
   const byName=n=>((co&&co.numbers)||[]).find(x=>x.name&&x.name.indexOf(n)>=0);
-  const seen=byName('App Storeで見られた回数'), inst=byName('はじめて入れた人'), pay=byName('お金を払っている人');
+  const seen=byName('App Storeで見られた回数'),inst=byName('はじめて入れた人'),pay=byName('お金を払っている人');
   const steps=[];
   if(seen) steps.push({l:'App Storeで見られた（1週間）',v:seen.now,u:'回'});
   if(inst) steps.push({l:'はじめて入れた（1週間）',v:inst.now,u:'人'});
   if(pay) steps.push({l:'いま、お金を払っている',v:pay.now,u:'人'});
   if(steps.length<2){$('funnel').innerHTML='<div class="card">まだ読めていません。</div>';return}
   let h='<div class="card">';
-  steps.forEach((s,i)=>{
-    h+='<div class="step"><div class="lbl">'+esc(s.l)+'</div><div class="num">'+num(s.v)+esc(s.u)+'</div></div>';
-    if(i<steps.length-1){
-      const p=pct(steps[i+1].v,s.v);
-      h+='<div class="arrow'+(p!==null&&p<10?' bad':'')+'">↓ '+(p===null?'—':p+'%')+' が進んだ</div>';
-    }
-  });
-  h+='</div>';
-  $('funnel').innerHTML=h;
+  steps.forEach((s,i)=>{h+='<div class="step"><div class="lbl">'+esc(s.l)+'</div><div class="num">'+num(s.v)+esc(s.u)+'</div></div>';
+    if(i<steps.length-1){const p=pct(steps[i+1].v,s.v);h+='<div class="arrow'+(p!==null&&p<10?' bad':'')+'">↓ '+(p===null?'—':p+'%')+' が進んだ</div>';}});
+  $('funnel').innerHTML=h+'</div>';
 }
 
 function renderGaps(d){
   const st=d&&d.staleness; if(!st){$('gaps').innerHTML='<div class="card">鮮度の記録が読めていません。</div>';return}
   const secs=(st.sections||[]).filter(s=>s.status&&s.status!=='fresh');
   let h='';
-  if(secs.length) secs.slice(0,6).forEach(s=>{h+=card(esc(s.section),esc(s.status==='stale'?'古い':'時刻なし'),esc((Math.round(s.age_hours||0)>=1?(Math.round(s.age_hours)+'時間前'):'')+(s.as_of?(' ・ '+String(s.as_of).slice(0,10)):'')))});
+  secs.slice(0,6).forEach(s=>{const age=Math.round(s.age_hours||0);
+    h+=card(esc(s.section),esc(s.status==='stale'?'古い':(s.status==='absent'?'未測定':(s.status==='derived'?'派生':'時刻なし'))),esc((age>=1?(age+'時間前'):'')+(s.as_of?(' ・ '+String(s.as_of).slice(0,10)):'')))});
   $('gaps').innerHTML=h||card('大きな穴','いまは無し','全セクションが24時間以内です');
 }
 
@@ -169,9 +228,37 @@ function renderMissing(d,co){
   $('missing').innerHTML=items.map(t=>'<li>'+t+'</li>').join('');
 }
 
+function bars(co,only){
+  const gs=(co&&co.groups)||[];
+  let h='';
+  gs.forEach(g=>{
+    if(only&&g.h!==only) return;
+    const items=g.l||[]; const done=items.filter(x=>x[2]==='done').length; const all=items.length;
+    const p=all?Math.round(done/all*100):0;
+    h+='<div class="bar"><div class="top"><span>'+esc(g.h)+'</span><span>'+p+'%</span></div><div class="track"><div class="fill" style="width:'+p+'%"></div></div><div class="note">'+done+' / '+all+' 件できた</div></div>';
+  });
+  return h||'<div class="card">まだ読めていません。</div>';
+}
+
+function renderApp(co){
+  const g=((co&&co.groups)||[]).find(x=>x.h==='アプリ');
+  if(!g){$('applist').innerHTML='<div class="card">まだ読めていません。</div>';return}
+  const items=(g.l||[]).map(([t,who,st])=>'<li class="'+esc(st||'')+'"><span class="s">'+esc(ST[st]||st||'')+'</span><span>'+esc(t)+(who&&who.length?'<span class="n" style="color:var(--m);font-size:13px"> ・ '+esc(who.join('、'))+'</span>':'')+'</span></li>').join('');
+  $('applist').innerHTML='<ul class="plain">'+items+'</ul>';
+}
+
+function renderWork(co){
+  $('bars').innerHTML=bars(co);
+  if(co&&co.goal){$('goalh').textContent=co.goal.name||'会社のしくみ';
+    $('goal').innerHTML='<ul class="plain">'+(co.goal.l||[]).map(([t,ok])=>'<li class="'+(ok?'done':'')+'"><span class="s">'+(ok?'できた':'これから')+'</span><span>'+esc(t)+'</span></li>').join('')+'</ul>';}
+  if(co&&co.eval){$('evalh').textContent=co.eval.h||'何をどう確かめるか';
+    $('eval').innerHTML=(co.eval.l||[]).map(([t,how,limit])=>'<div class="card" style="margin-bottom:10px"><div class="k">'+esc(t)+'</div><div style="margin-top:6px">'+esc(how)+'</div>'+(limit?'<div class="n">'+esc(limit)+'</div>':'')+'</div>').join('');}
+  if(co&&co.wire){$('wire').innerHTML='<ul class="plain">'+(co.wire||[]).map(([t,what,st])=>'<li class="'+esc(st||'')+'"><span class="s">'+esc(ST[st]||st||'')+'</span><span>'+esc(t)+'<span style="color:var(--m);font-size:13px"> ・ '+esc(what)+'</span></span></li>').join('')+'</ul>';}
+}
+
 function renderMoney(d,co,mt){
   const s=(d&&d.summary)||{}; const b=s.bank||{};
-  const ageDays=b.sync_as_of?Math.max(0,Math.round((Date.now()-Date.parse(b.sync_as_of.replace(' ','T').replace(' JST','+09:00')))/86400000)):null;
+  const ageDays=b.sync_as_of?Math.max(0,Math.round((Date.now()-Date.parse(String(b.sync_as_of).replace(' ','T').replace(' JST','+09:00')))/86400000)):null;
   let h='';
   h+=card('現金（銀行の実額）',jpy(b.jpy),(b.sync_as_of?('同期 '+b.sync_as_of):'')+(ageDays!=null?(' ・ '+ageDays+'日前'):'')+'<span class="chip '+(b.sync_stale?'red':'ok')+'">'+(b.sync_stale?'再認証待ち':'最新')+'</span>'+(b.sync_note?('<br>'+esc(b.sync_note)):''),'big');
   h+=card('純資産',jpy((s.net_worth||{}).jpy),(s.net_worth||{}).basis||'');
@@ -193,27 +280,36 @@ function renderPosts(q,h){
   const now=Date.now();
   const ms=js=>{const m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)$/.exec(js||'');return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-9,+m[5]):NaN};
   const up=q.posts.filter(p=>ms(p.publish_jst)>=now).sort((a,b)=>(a.publish_jst||'').localeCompare(b.publish_jst||''));
-  const gen=(q.generated_at||'');$('qlead').textContent='これから出る投稿 '+q.posts.length+'件（'+gen+(/時点|時点（/.test(gen)?'':' 時点')+'）。近い順に12件。';
+  const gen=(q.generated_at||'');
+  $('qlead').textContent='これから出る投稿 '+q.posts.length+'件（'+gen+(/時点/.test(gen)?'':' 時点')+'）。近い順に12件。';
   $('qcount').textContent=q.posts.length+'件・'+(h&&h.posts?('投稿済み '+h.posts.length+'件'):'');
   $('qnext').innerHTML=up.slice(0,12).map(p=>'<div class="post"><div class="meta"><span class="t">'+esc((p.publish_jst||'').slice(5))+'</span><span>'+esc(p.platform||'')+'</span><span>'+esc(p.handle||'')+'</span></div>'+(p.title?('<p class="ttl">'+esc(p.title)+'</p>'):'')+'</div>').join('')||'<div class="card">これからの予約はありません。</div>';
 }
 
+function renderMore(co){
+  let h='';
+  if(co&&co.road){h+='<div class="road">'+(co.road||[]).map(([d,t,n])=>'<div class="r"><div class="d">'+esc(d)+'</div><div class="t2">'+esc(t)+'</div>'+(n?'<div class="n2">'+esc(n)+'</div>':'')+'</div>').join('')+'</div>';}
+  $('road').innerHTML=h||'<div class="card">まだ読めていません。</div>';
+  if(co&&co.law){$('law').innerHTML='<ul class="plain">'+(co.law||[]).map(([t,st,n])=>'<li class="'+esc(st||'')+'"><span class="s">'+esc(ST[st]||st||'')+'</span><span>'+esc(t)+(n?'<span style="color:var(--m);font-size:13px"> ・ '+esc(n)+'</span>':'')+'</span></li>').join('')+'</ul>';}
+}
+
 function tab(name){
-  ['now','money','posts'].forEach(t=>{document.getElementById('tab-'+t).classList.toggle('hide',t!==name)});
+  ['now','app','work','spread','money','more'].forEach(t=>{document.getElementById('tab-'+t).classList.toggle('hide',t!==name)});
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===name)));
   scrollTo({top:0,behavior:'instant'});
 }
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 
-const LIVE='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/';
 const urls={d:'data.json',co:'company.json',mt:'metrics.json',q:'platforms/scheduled/queue.json',h:'platforms/scheduled/history.json'};
 Promise.allSettled(Object.entries(urls).map(([k,u])=>get(u).then(v=>[k,v]))).then(rs=>{
   const o={}; rs.forEach(r=>{if(r.status==='fulfilled'&&r.value)o[r.value[0]]=r.value[1]});
   const d=o.d,co=o.co,mt=o.mt,q=o.q,h=o.h;
-  if(d&&d.updated_at){const t=Date.parse(String(d.updated_at).replace(' ','T').replace(' JST','+09:00'));const hrs=isNaN(t)?null:Math.round((Date.now()-t)/3600000);$('fresh').textContent=d.updated_at+' に読み直しました。'+(hrs!=null&&hrs>=3?('いまは更新が止まっています（'+hrs+'時間そのまま）。'):'1時間ごとに読み直しています。');}else{$('fresh').textContent='読み直しました。'}
+  if(d&&d.updated_at){const t=Date.parse(String(d.updated_at).replace(' ','T').replace(' JST','+09:00'));const hrs=isNaN(t)?null:Math.round((Date.now()-t)/3600000);
+    $('fresh').textContent=d.updated_at+' に読み直しました。'+(hrs!=null&&hrs>=3?('いまは更新が止まっています（'+hrs+'時間そのまま）。'):'1時間ごとに読み直しています。');}
+  else{$('fresh').textContent='読み直しました。'}
   const safe=(fn,...a)=>{try{fn(...a)}catch(e){}};
-  safe(renderNumbers,co,mt); safe(renderFunnel,co); safe(renderGaps,d); safe(renderMissing,d,co); safe(renderMoney,d,co,mt); safe(renderPosts,q,h);
+  safe(renderNumbers,co,mt); safe(renderFunnel,co); safe(renderGaps,d); safe(renderMissing,d,co);
+  safe(renderApp,co); safe(renderWork,co); safe(renderMoney,d,co,mt); safe(renderPosts,q,h); safe(renderMore,co);
   if(!d&&!co){$('fresh').textContent='いま、数字を読めませんでした。時間をおいて開き直してください。'}
-  if(!q||!q.posts){get(LIVE+'queue.json').then(x=>{if(x)renderPosts(x,h)})}
 });
 </script></body></html>
