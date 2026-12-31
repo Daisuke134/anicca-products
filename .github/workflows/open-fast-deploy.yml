@@ -1,0 +1,73 @@
+# Publishes a change to the static /open dashboard in about a minute instead of a full build.
+# The Next.js export is not rebuilt: the last built site is fetched from the previous deploy's
+# artifact, the changed files under apps/landing/public/open are laid over out/open, and the
+# result is deployed to Netlify directly. Anything else still goes through netlify-deploy.
+name: open-fast-deploy
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/landing/public/open/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+# Same group as the full deploy: the two never write the site at the same time.
+concurrency:
+  group: netlify-deploy-refs/heads/main
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.repository == 'Daisuke134/anicca-products'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Take the last built site
+        id: base
+        run: |
+          set -euo pipefail
+          url=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=site-out&per_page=20" \
+                --jq '[.artifacts[] | select(.expired==false)] | sort_by(.created_at) | reverse | .[0].archive_download_url // empty')
+          if [ -z "$url" ]; then
+            echo "no built-site artifact yet; the full deploy will publish this change"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          gh api "$url" > /tmp/site.zip
+          mkdir -p apps/landing/out
+          unzip -q /tmp/site.zip -d apps/landing/out
+          test -d apps/landing/out/open
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Lay the changed dashboard files over the built site
+        if: steps.base.outputs.skip == 'false'
+        run: |
+          set -euo pipefail
+          rsync -a apps/landing/public/open/ apps/landing/out/open/
+          # The gate every deploy is checked against: the tokens stylesheet must stay referenced.
+          grep -q "anicca-web.tokens.css" apps/landing/out/open/index.html
+          grep -q "anicca-web.tokens.css" apps/landing/public/open/index.html
+          test -f apps/landing/out/open/anicca-web.tokens.css
+
+      - name: Same head injections as the full build
+        if: steps.base.outputs.skip == 'false'
+        working-directory: apps/landing
+        run: |
+          set -euo pipefail
+          node scripts/inject-ga4.mjs out
+          node scripts/inject-geo-home.mjs out
+
+      - name: Deploy to Netlify
+        if: steps.base.outputs.skip == 'false'
+        working-directory: apps/landing
+        run: |
+          set -euo pipefail
+          npx --yes netlify-cli@17 deploy \
+            --site "$NETLIFY_SITE_ID" --dir=out --functions=netlify/functions \
+            --no-build --prod --message "open fast deploy - $GITHUB_SHA"
