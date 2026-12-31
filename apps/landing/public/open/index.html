@@ -1,13 +1,213 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>予約投稿 — Anicca, in the open</title>
-<meta name="robots" content="noindex">
+<title>Anicca, in the open</title>
+<meta name="description" content="Aniccaのいま。お金、数字、予約投稿を、そのまま出しています。">
 <link rel="stylesheet" href="anicca-web.tokens.css">
-<link rel="canonical" href="https://aniccaai.com/open/platforms/scheduled/">
-<meta http-equiv="refresh" content="0; url=/open/platforms/scheduled/">
-<script>location.replace('/open/platforms/scheduled/');</script>
-</head><body style="margin:0;background:#fffaf0;color:#1f212b;font:500 17px/1.7 'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif">
-<main style="max-width:1080px;margin:auto;padding:28px 18px">
-<p><a href="/open/platforms/scheduled/" style="color:#2f6b4c;font-weight:700">予約投稿のページへ</a></p>
-</main></body></html>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{--p:#fffaf0;--t:#1f212b;--h:#1b3b2b;--m:#5f625a;--l:#e4dccb;--w:#fbeccf;--g:#2f6b4c;--o:#e6a23c;--r:#b3452f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--p);color:var(--t);font:500 17px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+header{background:var(--g);color:#fffaf0;padding:24px 0 26px}
+header h1{font-size:clamp(24px,4.6vw,34px);font-weight:900;margin:0;line-height:1.3}
+header p{margin:8px 0 0;font-size:16px;max-width:44em}
+header .fresh{color:#ffe2b0;font-size:14px;font-weight:700;margin-top:10px}
+nav{position:sticky;top:0;z-index:5;background:var(--p);border-bottom:1px solid var(--l)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav button{flex:none;min-height:42px;padding:0 16px;border-radius:99px;border:2px solid var(--l);background:none;color:var(--h);font:700 15px/38px "Zen Maru Gothic",sans-serif;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--g);color:#fffaf0;border-color:var(--g)}
+main{padding:20px 0 70px}
+h2{color:var(--h);font-size:22px;font-weight:900;margin:30px 0 4px}
+.lead{color:var(--m);font-size:15px;margin:0 0 14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.card{background:#fff;border:1px solid var(--l);border-radius:18px;padding:16px}
+.card .k{color:var(--m);font-size:14px;font-weight:700}
+.card .v{color:var(--h);font-size:26px;font-weight:900;line-height:1.25;margin-top:4px}
+.card .n{color:var(--m);font-size:13px;margin-top:6px}
+.card.big{grid-column:1/-1}
+.chip{display:inline-block;padding:0 10px;border-radius:99px;font:700 12px/22px "Zen Maru Gothic",sans-serif;background:var(--l);color:var(--h);margin-left:6px;vertical-align:middle}
+.chip.red{background:#f7d9d2;color:var(--r)}
+.chip.ok{background:#d9ead9;color:var(--g)}
+.step{border-top:1px solid var(--l);padding:12px 0}
+.step .lbl{font-weight:700;color:var(--h)}
+.step .num{font-size:24px;font-weight:900;color:var(--h)}
+.arrow{color:var(--o);font-weight:900;font-size:14px;padding:6px 0 6px 2px}
+.arrow.bad{color:var(--r)}
+details{border-top:1px solid var(--l);padding:10px 0}
+summary{cursor:pointer;min-height:40px;line-height:40px;font-weight:700;color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--l)}
+th{color:var(--m);font-weight:700;font-size:13px}
+td.num,th.num{text-align:right}
+.post{border-top:1px solid var(--l);padding:12px 0}
+.post .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;font-weight:700;color:var(--m)}
+.post .t{color:var(--h);font-weight:900;font-size:16px}
+.post .ttl{font-weight:700;color:var(--h);margin:4px 0 0}
+.big-link{display:block;background:var(--g);color:#fffaf0;border-radius:18px;padding:20px;text-align:center;font-size:19px;font-weight:900;text-decoration:none;margin:16px 0}
+.big-link span{display:block;font-size:14px;font-weight:700;color:#ffe2b0;margin-top:4px}
+.missing{background:var(--w);border-radius:18px;padding:16px}
+.missing li{margin:6px 0}
+footer{padding:26px 0 40px;color:var(--m);font-size:14px}
+.hide{display:none}
+a{color:var(--g)}
+</style></head><body>
+<header><div class="wrap">
+<h1>Anicca, in the open</h1>
+<p>仏教の会社です。苦しみを終わらせる途中を、数字も、お金も、予約も、そのまま出します。</p>
+<p class="fresh" id="fresh">読み直しています…</p>
+</div></header>
+<nav><div class="wrap" id="tabs">
+<button type="button" data-tab="now" aria-pressed="true">今</button>
+<button type="button" data-tab="money" aria-pressed="false">お金</button>
+<button type="button" data-tab="posts" aria-pressed="false">予約投稿</button>
+</div></nav>
+<main><div class="wrap">
+
+<section id="tab-now">
+<h2>毎日の数字</h2>
+<p class="lead">アプリとSNSの、いまの数。出どころと時刻を、それぞれに書いています。</p>
+<div class="grid" id="numbers"></div>
+
+<h2>見た人が、払うまで</h2>
+<p class="lead">App Storeで見られてから、お金を払うまでの流れ。段の幅は同じではありません。数えている所がちがう段は、割合を出していません。</p>
+<div id="funnel"></div>
+
+<h2>いちばん、ぬけている所</h2>
+<p class="lead">数字が古いまま、または読めていない所です。隠さずに出します。</p>
+<div class="grid" id="gaps"></div>
+
+<h2>まだ、数えられていない物</h2>
+<div class="missing"><p style="margin:0 0 6px"><b>分からない物を、0とは書きません。</b>いつ、どうやって数えるかを書きます。</p><ul id="missing"></ul></div>
+</section>
+
+<section id="tab-money" class="hide">
+<h2>いまの現金</h2>
+<p class="lead">銀行の残高は、口座のAPIから読んだ実額だけを出します。</p>
+<div class="grid" id="cash"></div>
+
+<h2>売上と費用</h2>
+<p class="lead">会社の売上は「実際に入った額」だけを数えます。見込みや予約は入れていません。</p>
+<div class="grid" id="pl"></div>
+
+<h2>月ごと</h2>
+<p class="lead">月の売上・費用・差引。範囲が欠けている月は、その旨を書いています。</p>
+<table><thead><tr><th>月</th><th class="num">売上</th><th class="num">費用</th><th class="num">差引</th></tr></thead><tbody id="monthly"></tbody></table>
+</section>
+
+<section id="tab-posts" class="hide">
+<h2>予約投稿</h2>
+<p class="lead" id="qlead">これから出る投稿です。</p>
+<div id="qnext"></div>
+<a class="big-link" href="/open/platforms/scheduled/">予約投稿をすべて見る<span id="qcount"></span></a>
+</section>
+
+</div></main>
+<footer><div class="wrap">
+<p>出どころ: data.json（会社の会計）、company.json（計画の目印）、metrics.json（道具の実績）、Postiz（予約投稿）。数字はそれぞれの時刻時点で、古い物は古いと書いています。</p>
+</div></footer>
+<script>
+const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=(u,t=9000)=>{const c=new AbortController(),h=setTimeout(()=>c.abort(),t);return fetch(u,{cache:'no-cache',signal:c.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(h))};
+const usd=v=>v==null?'—':'$'+Number(v).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+const jpy=v=>v==null?'—':'¥'+Number(v).toLocaleString('ja-JP');
+const num=v=>v==null?'—':Number(v).toLocaleString('ja-JP');
+const pct=(a,b)=>(!b||a==null)?null:Math.round(a/b*1000)/10;
+function card(k,v,n,cls){return '<div class="card '+(cls||'')+'"><div class="k">'+k+'</div><div class="v">'+v+'</div>'+(n?'<div class="n">'+n+'</div>':'')+'</div>'}
+
+function renderNumbers(co,mt){
+  const byName=n=>((co&&co.numbers)||[]).find(x=>x.name&&x.name.indexOf(n)>=0);
+  const pick=[['お金を払っている人','人'],['毎月の売上の目安（MRR、アプリ）','ドル'],['App Storeで見られた回数（1週間）','回'],['はじめて入れた人（1週間）','人']];
+  let h='';
+  for(const [n,u] of pick){
+    const x=byName(n); if(!x) continue;
+    const v=(x.now==null)?(x.text||'—'):num(x.now)+u;
+    const goal=(x.goal==null)?'':(typeof x.goal==='number'?('目標 '+num(x.goal)+u):('目標 '+x.goal));
+    h+=card(esc(n),esc(v),esc(goal+(x.at?(' ・ '+x.at+' 時点':'')));
+  }
+  if(mt&&mt.totals&&mt.totals.mrr_usd!=null&&!byName('MRR')) h+=card('MRR（アプリ）',usd(mt.totals.mrr_usd),'metrics.json '+(mt.updated_at||''));
+  $('numbers').innerHTML=h||card('数字','読めませんでした','時間をおいて開き直してください');
+}
+
+function renderFunnel(co){
+  const byName=n=>((co&&co.numbers)||[]).find(x=>x.name&&x.name.indexOf(n)>=0);
+  const seen=byName('App Storeで見られた回数'), inst=byName('はじめて入れた人'), pay=byName('お金を払っている人');
+  const steps=[];
+  if(seen) steps.push({l:'App Storeで見られた（1週間）',v:seen.now,u:'回'});
+  if(inst) steps.push({l:'はじめて入れた（1週間）',v:inst.now,u:'人'});
+  if(pay) steps.push({l:'いま、お金を払っている',v:pay.now,u:'人'});
+  if(steps.length<2){$('funnel').innerHTML='<div class="card">まだ読めていません。</div>';return}
+  let h='<div class="card">';
+  steps.forEach((s,i)=>{
+    h+='<div class="step"><div class="lbl">'+esc(s.l)+'</div><div class="num">'+num(s.v)+esc(s.u)+'</div></div>';
+    if(i<steps.length-1){
+      const p=pct(steps[i+1].v,s.v);
+      h+='<div class="arrow'+(p!==null&&p<10?' bad':'')+'">↓ '+(p===null?'—':p+'%')+' が進んだ</div>';
+    }
+  });
+  h+='</div>';
+  $('funnel').innerHTML=h;
+}
+
+function renderGaps(d){
+  const st=d&&d.staleness; if(!st){$('gaps').innerHTML='<div class="card">鮮度の記録が読めていません。</div>';return}
+  const secs=(st.sections||[]).filter(s=>s.status&&s.status!=='fresh');
+  let h='';
+  if(secs.length) secs.slice(0,6).forEach(s=>{h+=card(esc(s.section),esc(s.status==='stale'?'古い':'時刻なし'),esc(Math.round(s.age_hours)+'時間前'+(s.as_of?(' ・ '+String(s.as_of).slice(0,10)):'')))});
+  $('gaps').innerHTML=h||card('大きな穴','いまは無し','全セクションが24時間以内です');
+}
+
+function renderMissing(d,co){
+  const st=(d&&d.staleness)||{};
+  const items=[];
+  (st.absent_sections||[]).forEach(s=>items.push(esc(s)+'：まだ一度も測れていません（0ではなく、不明）'));
+  ((co&&co.numbers)||[]).filter(n=>n.text&&/集計待ち|まだ数えて/.test(n.text)).forEach(n=>items.push(esc(n.name)+'：'+esc(n.text)));
+  if(!items.length) items.push('いまは、不明として出している項目はありません');
+  $('missing').innerHTML=items.map(t=>'<li>'+t+'</li>').join('');
+}
+
+function renderMoney(d,co,mt){
+  const s=(d&&d.summary)||{}; const b=s.bank||{};
+  const ageDays=b.sync_as_of?Math.max(0,Math.round((Date.now()-Date.parse(b.sync_as_of.replace(' ','T').replace(' JST','+09:00')))/86400000)):null;
+  let h='';
+  h+=card('現金（銀行の実額）',jpy(b.jpy),(b.sync_as_of?('同期 '+b.sync_as_of):'')+(ageDays!=null?(' ・ '+ageDays+'日前'):'')+'<span class="chip '+(b.sync_stale?'red':'ok')+'">'+(b.sync_stale?'再認証待ち':'最新')+'</span>'+(b.sync_note?('<br>'+esc(b.sync_note)):''),'big');
+  h+=card('純資産',jpy((s.net_worth||{}).jpy),(s.net_worth||{}).basis||'');
+  $('cash').innerHTML=h;
+  const kp=(d&&d.kpis)||[]; const rev=(kp.find(x=>x.key==='revm')||{}).usd;
+  const cost=((d&&d.costs_month_total)||{}).usd;
+  let p='';
+  p+=card('今月の売上（実額）',usd(rev),'入った額だけ。見込みは入れていません');
+  p+=card('今月の費用（通知で確認できた分）',usd(cost),'未測定の経路あり');
+  if(mt&&mt.totals) p+=card('MRR（アプリ）',usd(mt.totals.mrr_usd),'metrics.json '+(mt.updated_at||''));
+  p+=card('差引（今月）',usd((rev==null||cost==null)?null:rev-cost),'売上 − 確認できた費用');
+  $('pl').innerHTML=p;
+  const rows=((d&&d.monthly)||[]).slice().reverse();
+  $('monthly').innerHTML=rows.map(m=>'<tr><td>'+esc(m.month)+'</td><td class="num">'+usd(m.revenue_usd)+'</td><td class="num">'+usd(m.cost_usd)+'</td><td class="num">'+usd(m.gross_profit_usd)+'</td></tr>').join('')||'<tr><td colspan="4">まだ読めていません</td></tr>';
+}
+
+function renderPosts(q,h){
+  if(!q||!q.posts){$('qnext').innerHTML='<div class="card">予約を読めていません。</div>';return}
+  const now=Date.now();
+  const ms=js=>{const m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)$/.exec(js||'');return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-9,+m[5]):NaN};
+  const up=q.posts.filter(p=>ms(p.publish_jst)>=now).sort((a,b)=>(a.publish_jst||'').localeCompare(b.publish_jst||''));
+  $('qlead').textContent='これから出る投稿 '+q.posts.length+'件（'+(q.generated_at||'')+' 時点）。近い順に12件。';
+  $('qcount').textContent=q.posts.length+'件・'+(h&&h.posts?('投稿済み '+h.posts.length+'件'):'');
+  $('qnext').innerHTML=up.slice(0,12).map(p=>'<div class="post"><div class="meta"><span class="t">'+esc((p.publish_jst||'').slice(5))+'</span><span>'+esc(p.platform||'')+'</span><span>'+esc(p.handle||'')+'</span></div>'+(p.title?('<p class="ttl">'+esc(p.title)+'</p>'):'')+'</div>').join('')||'<div class="card">これからの予約はありません。</div>';
+}
+
+function tab(name){
+  ['now','money','posts'].forEach(t=>{document.getElementById('tab-'+t).classList.toggle('hide',t!==name)});
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===name)));
+  scrollTo({top:0,behavior:'instant'});
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+
+Promise.all([get('data.json'),get('company.json'),get('metrics.json'),get('queue.json'),get('history.json')]).then(([d,co,mt,q,h])=>{
+  $('fresh').textContent=(d&&d.updated_at)?(d.updated_at+' に読み直しました。1時間ごとに読み直しています。'):'読み直しました。';
+  renderNumbers(co,mt); renderFunnel(co); renderGaps(d); renderMissing(d,co); renderMoney(d,co,mt); renderPosts(q,h);
+  if(!d&&!co){$('fresh').textContent='いま、数字を読めませんでした。時間をおいて開き直してください。'}
+});
+</script></body></html>
