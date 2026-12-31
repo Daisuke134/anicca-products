@@ -33,6 +33,27 @@ jobs:
           import json, pathlib
           q = json.loads(pathlib.Path('ops/team/distribution/scheduled-queue.json').read_text())
           assert isinstance(q.get('posts'), list) and q['posts'], 'empty canonical queue'
+          # Media comes from the Postiz side as an upload map ({post_id -> media}). The public
+          # Postiz API exposes no media at all, so this file is the only supply.
+          mm = pathlib.Path('ops/team/distribution/media-map.json')
+          if mm.is_file():
+              raw = json.loads(mm.read_text())
+              table = raw.get('media') if isinstance(raw, dict) and 'media' in raw else raw
+              merged = 0
+              for p in q['posts']:
+                  v = table.get(p.get('post_id')) if isinstance(table, dict) else None
+                  if v is None: continue
+                  if isinstance(v, dict): urls = v.get('urls') or v.get('media_urls') or ([v['path']] if v.get('path') else [])
+                  elif isinstance(v, list): urls = [x.get('path') or x.get('url') if isinstance(x, dict) else x for x in v]
+                  else: urls = []
+                  urls = [u for u in urls if isinstance(u, str) and u.startswith('http')]
+                  if urls:
+                      p['media_urls'] = urls
+                      p['media_count'] = len(urls)
+                      merged += 1
+              print('media map merged into', merged, 'posts')
+          else:
+              print('no media-map.json yet; publishing without media')
           print('canonical', q.get('generated_at'), q.get('count'), len(q['posts']))
           pathlib.Path('/tmp/queue.json').write_text(json.dumps(q, ensure_ascii=False, indent=1))
           PY
