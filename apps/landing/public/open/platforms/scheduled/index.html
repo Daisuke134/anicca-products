@@ -115,17 +115,13 @@ function chips(){
   $('accts').innerHTML=[['all','すべて']].concat(accts.map(a=>[a,a])).map(([v,l])=>`<button type="button" data-a="${e(v)}" aria-pressed="${v===acct}">${e(l)}</button>`).join('');
   $('accts').querySelectorAll('button').forEach(b=>b.onclick=()=>{acct=b.dataset.a;chips();render(true)});
 }
-const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const get=(u,tmo=9000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),tmo);return fetch(u,{cache:'no-cache',signal:c.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(t))};
 const unpack=(d,fb)=>Array.isArray(d)?{posts:d,generated_at:null,note:null}:(d&&Array.isArray(d.posts)?d:(fb||{posts:[],generated_at:null,note:null}));
-Promise.all([get(LIVE_Q),get('queue.json'),get(LIVE_H),get('history.json')]).then(([lq,lqr,lh,lhr])=>{
-  const a=unpack(lq),b=unpack(lqr),c=unpack(lh),d=unpack(lhr);
-  Q=a.posts.length?a:b; H=c.posts.length?c:d;
-  Q.posts.sort((x,y)=>(x.publish_jst||'').localeCompare(y.publish_jst||''));
-  H.posts.sort((x,y)=>(y.publish_jst||'').localeCompare(x.publish_jst||''));
-  if(!Q.posts.length&&!H.posts.length){$('sum').innerHTML='<b>データを読めませんでした</b><p>時間をおいて開き直してください。</p>';return}
-  $('src').textContent=` 予約 ${Q.posts.length}件 / 履歴 ${H.posts.length}件`;
-  chips();render(true);
-});
+function applyQ(d){const x=unpack(d);if(!x.posts.length)return false;Q=x;Q.posts.sort((a,b)=>(a.publish_jst||'').localeCompare(b.publish_jst||''));return true}
+function applyH(d){const x=unpack(d);if(!x.posts.length)return false;H=x;H.posts.sort((a,b)=>(b.publish_jst||'').localeCompare(a.publish_jst||''));return true}
+function paint(){if(!Q.posts.length&&!H.posts.length){$('sum').innerHTML='<b>データを読めませんでした</b><p>時間をおいて開き直してください。</p>';return}$('src').textContent=` 予約 ${Q.posts.length}件 / 履歴 ${H.posts.length}件`;chips();render(true)}
+Promise.all([get('queue.json',8000),get('history.json',8000)]).then(([q,h])=>{applyQ(q);applyH(h);paint();
+  Promise.all([get(LIVE_Q,7000),get(LIVE_H,7000)]).then(([lq,lh])=>{const n=Q.posts.length+H.posts.length;applyQ(lq);applyH(lh);if(Q.posts.length+H.posts.length!==n)paint()})});
 $('more').onclick=()=>render(false);
 const setMode=m=>{mode=m;$('tab-future').setAttribute('aria-pressed',m==='future');$('tab-past').setAttribute('aria-pressed',m==='past');acct='all';chips();render(true)};
 $('tab-future').onclick=()=>setMode('future');
