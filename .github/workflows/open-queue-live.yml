@@ -1,0 +1,60 @@
+# Keeps the public reservation list on the canonical queue, ten minutes at a time.
+# The hourly open-data job already copies it; this one closes the gap so a change made in
+# anicca-ops shows on the page within minutes instead of up to an hour. It never invents
+# posts and never edits the canonical file: it only republishes what anicca-ops already holds.
+name: open-queue-live
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: open-queue-live
+jobs:
+  republish:
+    if: github.repository == 'Daisuke134/anicca-products'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Read the canonical queue (sparse, deploy key)
+        env: {OPS_KEY: "${{ secrets.ANICCA_OPS_DEPLOY_KEY }}"}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$OPS_KEY" > ~/.ssh/anicca_ops && chmod 600 ~/.ssh/anicca_ops
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/anicca_ops -o IdentitiesOnly=yes"
+          git clone -q --depth 1 --filter=blob:none --sparse git@github.com:Daisuke134/anicca-ops.git ops
+          git -C ops sparse-checkout set team/distribution
+          test -s ops/team/distribution/scheduled-queue.json
+          python3 - <<'PY'
+          import json, pathlib
+          q = json.loads(pathlib.Path('ops/team/distribution/scheduled-queue.json').read_text())
+          print('canonical', q.get('generated_at'), q.get('count'), len(q.get('posts', [])))
+          assert isinstance(q.get('posts'), list) and q['posts'], 'empty canonical queue'
+          pathlib.Path('/tmp/queue.json').write_text(json.dumps(q, ensure_ascii=False, indent=1))
+          PY
+      - name: Publish to the open-data branch when it differs
+        env:
+          GH_TOKEN: "${{ github.token }}"
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/queue.json?ref=open-data"
+          current=$(curl -s -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" "$api" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("generated_at",""))' || true)
+          want=$(python3 -c 'import json;print(json.load(open("/tmp/queue.json")).get("generated_at",""))')
+          if [ "$current" = "$want" ]; then echo "already current ($want)"; exit 0; fi
+          sha=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/queue.json?ref=open-data" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("sha",""))')
+          python3 - "$sha" <<'PY'
+          import base64, json, os, subprocess, sys
+          sha = sys.argv[1]
+          body = base64.b64encode(open('/tmp/queue.json','rb').read()).decode()
+          payload = {"message": "open-data: queue.json follows the canonical queue", "content": body, "branch": "open-data"}
+          if sha: payload["sha"] = sha
+          open('/tmp/payload.json','w').write(json.dumps(payload))
+          r = subprocess.run(['curl','-s','-X','PUT','-H','Authorization: Bearer '+os.environ['GH_TOKEN'],
+                              '-H','Accept: application/vnd.github+json',
+                              'https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/queue.json',
+                              '--data','@/tmp/payload.json'], capture_output=True, text=True)
+          out = json.loads(r.stdout)
+          print('published', (out.get('commit') or {}).get('sha','')[:12] or out.get('message'))
+          PY
