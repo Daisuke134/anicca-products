@@ -136,6 +136,25 @@ export default async function AffirmationNotificationsHowToPage() {
           </div>
         ))}
       </section>
+      {/* Buddhist free-first ladder (revenue loop 2027-01-01 01:54 JST):
+          widget how-to pages had no /sit, no paid rung, no image, no Buddhist frame. */}
+      <section style={{ maxWidth: "42rem", margin: "2rem auto 0", padding: "1.5rem 1rem", textAlign: "center", borderTop: "1px solid rgba(57,54,52,0.1)" }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/anicca-app-icon.png" alt="Anicca — Buddhist app for hard days" width={72} height={72} style={{ borderRadius: "18px" }} />
+        <h2>Anicca — Buddhist app for hard days</h2>
+        <p>
+          A reminder on your screen helps most when it points at the root: <em>dukkha</em> —
+          suffering that grows when we cling (<em>upādāna</em>) to what is already
+          changing (<em>anicca</em>): &ldquo;all conditioned things are impermanent&rdquo;
+          (Dhammapada 277). Start free, before paying anything:{' '}
+          <a href={'/sit/?lang=en&ct=widget_notifications'}>sit for one minute, free</a>
+          . Only if it helps, the{' '}
+          <a href="https://whop.com/checkout/plan_HHeYgZIoZLVWj/">full data + book bundle is $29</a>
+          . Everything we make:{' '}
+          <Link href="/products/">Anicca products</Link>
+          .
+        </p>
+      </section>
       <footer style={{ padding: "2rem 1rem", textAlign: "center" }}>
         <Link href="/lock-screen-affirmation-widget-iphone">
           How to put an affirmation on your iPhone Lock Screen →
