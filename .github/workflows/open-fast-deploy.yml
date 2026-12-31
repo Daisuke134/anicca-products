@@ -68,6 +68,17 @@ jobs:
           node scripts/inject-ga4.mjs out
           node scripts/inject-geo-home.mjs out
 
+      # The full build's `prebuild` generates netlify/functions/_lib/ai-monk-index/* (gitignored).
+      # The fast path skipped it and Netlify's bundler failed: "Could not resolve
+      # ./_lib/ai-monk-index/http.mjs" (run 52939778117, 2026-12-31).
+      - name: Stage the generated ai-monk-index function library
+        if: steps.base.outputs.skip == 'false'
+        working-directory: apps/landing
+        run: |
+          set -euo pipefail
+          node ../../packages/ai-monk-index/scripts/build.mjs --netlify
+          test -f netlify/functions/_lib/ai-monk-index/http.mjs
+
       # netlify-cli@17 (what npx pulled before) rejects --no-build with
       # "Error: unknown option '--no-build'" (run 52939541890, 2026-12-31).
       # Use the same locked CLI the full deploy uses (netlify-cli 27.14.2).
