@@ -103,6 +103,13 @@ jobs:
           npm ci --prefix scripts/netlify-cli
           test -x scripts/netlify-cli/node_modules/.bin/netlify
 
+      - name: Install the app dependencies the functions need
+        if: steps.base.outputs.skip == 'false'
+        working-directory: apps/landing
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund --prefer-offline
+
       - name: Deploy to Netlify
         if: steps.base.outputs.skip == 'false'
         working-directory: apps/landing
