@@ -1,0 +1,40 @@
+name: postiz-probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.error, urllib.parse, urllib.request
+          KEY=(os.environ.get('POSTIZ_API_KEY') or '').strip()
+          BASE='https://api.postiz.com/public/v1'
+          def call(path):
+              req=urllib.request.Request(BASE+path, headers={'Authorization':KEY,'User-Agent':'anicca-probe'})
+              try:
+                  with urllib.request.urlopen(req, timeout=25) as r:
+                      body=r.read().decode()
+                      return r.status, body[:400]
+              except urllib.error.HTTPError as e:
+                  return e.code, (e.read().decode()[:200] if e.fp else '')
+              except Exception as e:
+                  return 'ERR', str(e)[:120]
+          s,_=call('/posts?startDate=2026-12-30T00:00:00Z&endDate=2027-01-02T00:00:00Z')
+          print('list status', s)
+          import urllib.request as u
+          req=u.Request(BASE+'/posts?startDate=2026-12-30T00:00:00Z&endDate=2027-01-02T00:00:00Z', headers={'Authorization':KEY})
+          with u.urlopen(req, timeout=25) as r:
+              d=json.loads(r.read().decode())
+          posts=d.get('posts', d) if isinstance(d,dict) else d
+          pid=posts[0]['id']
+          print('probe post', pid, 'state', posts[0].get('state'))
+          for p in ('/posts/'+pid, '/posts/'+pid+'/media', '/media/'+pid, '/posts?postId='+pid):
+              st, body = call(p)
+              print(p, '->', st, body[:200].replace('\n',' '))
+          PY
