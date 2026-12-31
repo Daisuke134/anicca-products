@@ -14,6 +14,15 @@ header{background:var(--g);color:#fffaf0;padding:24px 0 26px}
 header h1{font-size:clamp(24px,4.6vw,34px);font-weight:900;margin:0;line-height:1.3}
 header p{margin:8px 0 0;font-size:16px;max-width:44em}
 header .fresh{color:#ffe2b0;font-size:14px;font-weight:700;margin-top:10px}
+.live{display:flex;align-items:center;gap:8px;color:#ffe2b0;font-size:13px;font-weight:700;margin:6px 0 0}
+.dot{width:9px;height:9px;border-radius:99px;background:#7fd6a4;box-shadow:0 0 0 0 rgba(127,214,164,.7);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,214,164,.7)}70%{box-shadow:0 0 0 12px rgba(127,214,164,0)}100%{box-shadow:0 0 0 0 rgba(127,214,164,0)}}
+.slotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
+.slot{border:1px solid var(--l);border-radius:14px;padding:8px;background:#fff;font-size:13px;line-height:1.35}
+.slot .st{font-weight:900;font-size:15px;color:var(--h)}
+.slot.done{background:#eef6ef;border-color:#cfe3d3}
+.slot.late{background:#fbeee9;border-color:#f0cfc4}
+.slot.next{outline:3px solid var(--o);outline-offset:1px}
 .hero{background:#f3ecd9;border-radius:0 0 22px 22px;padding:18px 0 6px}
 .hero h2{color:var(--h);font-size:clamp(22px,5vw,30px);font-weight:900;margin:0;line-height:1.35}
 .hero p{margin:10px 0 0;font-size:16px;color:var(--t)}
@@ -77,6 +86,7 @@ a{color:var(--g)}
 <h1>Anicca, in the open</h1>
 <p>仏教の会社です。苦しみを終わらせる途中を、数字も、お金も、予約も、そのまま出します。</p>
 <p class="fresh" id="fresh">読み直しています…</p>
+<p class="live"><span class="dot"></span><span id="live">いま読み直しています</span></p>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -181,6 +191,11 @@ a{color:var(--g)}
 </section>
 
 <section id="tab-spread" class="hide">
+<h2 class="s">今日の投入</h2>
+<p class="lead">今日の枠と、いまの状態。時刻が来たもの／これからのもの／遅れているものを、その場で色分けします。</p>
+<div class="grid" id="today"></div>
+<div class="slotgrid" id="slots"></div>
+
 <h2 class="s">予約投稿</h2>
 <p class="lead" id="qlead">これから出る投稿です。</p>
 <div id="qnext"></div>
@@ -325,6 +340,28 @@ function renderPosts(q,h){
   $('qnext').innerHTML=up.slice(0,12).map(p=>'<div class="post"><div class="meta"><span class="t">'+esc((p.publish_jst||'').slice(5))+'</span><span>'+esc(p.platform||'')+'</span><span>'+esc(p.handle||'')+'</span></div>'+(p.title?('<p class="ttl">'+esc(p.title)+'</p>'):'')+'</div>').join('')||'<div class="card">これからの予約はありません。</div>';
 }
 
+function renderToday(q){
+  const el=$('today'), sl=$('slots');
+  if(!el||!q||!q.posts){if(el) el.innerHTML='<div class="card">まだ読めていません。</div>';return}
+  const ms=js=>{const m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)$/.exec(js||'');return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-9,+m[5]):NaN};
+  const now=Date.now();
+  const jstToday=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+  const todays=q.posts.filter(p=>(p.publish_jst||'').slice(0,10)===jstToday);
+  const past=todays.filter(p=>ms(p.publish_jst)<=now);
+  const next=todays.filter(p=>ms(p.publish_jst)>now);
+  const upcomingAll=q.posts.filter(p=>ms(p.publish_jst)>now).sort((a,b)=>(a.publish_jst||'').localeCompare(b.publish_jst||''));
+  const nx=upcomingAll[0];
+  el.innerHTML=card('今日の枠',num(todays.length)+'件','時刻が来た '+past.length+' / これから '+next.length)
+    +card('次の投稿',nx?esc((nx.publish_jst||'').slice(11)):'—',nx?(esc(nx.handle||'')+' ・ '+esc(nx.platform||'')):'いまは予約なし')
+    +card('全予約',num(q.posts.length)+'件',esc(q.generated_at||''));
+  sl.innerHTML=todays.sort((a,b)=>(a.publish_jst||'').localeCompare(b.publish_jst||'')).map(p=>{
+    const t=ms(p.publish_jst), done=t<=now;
+    const isNext=nx&&p.post_id===nx.post_id;
+    const late=done&&(now-t)>3600000;
+    return '<div class="slot '+(late?'late':(done?'done':''))+(isNext?' next':'')+'"><div class="st">'+esc((p.publish_jst||'').slice(11))+'</div><div>'+esc(p.platform||'')+'</div><div style="color:var(--m)">'+esc(p.handle||'')+'</div></div>';
+  }).join('')||'<div class="card">今日の枠はありません。</div>';
+}
+
 function renderMore(co){
   let h='';
   if(co&&co.road){h+='<div class="road">'+(co.road||[]).map(([d,t,n])=>'<div class="r"><div class="d">'+esc(d)+'</div><div class="t2">'+esc(t)+'</div>'+(n?'<div class="n2">'+esc(n)+'</div>':'')+'</div>').join('')+'</div>';}
@@ -367,16 +404,19 @@ setInterval(async()=>{
     if(sig!==lastQ){lastQ=sig; if(q&&q.posts){try{renderPosts(q,window.__H)}catch(e){}}}
   }catch(e){}
 },60000);
+let tick=0;
+setInterval(()=>{tick+=60;const el=$('live');if(el)el.textContent='いまも見ています（開いてから '+Math.round(tick/60)+'分）';},60000);
+try{const q0=window.__Q; if(q0) renderToday(q0);}catch(e){}
 const urls={d:'data.json',co:'company.json',mt:'metrics.json',q:'platforms/scheduled/queue.json',h:'platforms/scheduled/history.json'};
 Promise.allSettled(Object.entries(urls).map(([k,u])=>get(u).then(v=>[k,v]))).then(rs=>{
   const o={}; rs.forEach(r=>{if(r.status==='fulfilled'&&r.value)o[r.value[0]]=r.value[1]});
-  const d=o.d,co=o.co,mt=o.mt,q=o.q,h=o.h; window.__H=h; lastQ=(q&&q.generated_at||'')+'|'+((q&&q.posts||[]).length);
+  const d=o.d,co=o.co,mt=o.mt,q=o.q,h=o.h; window.__H=h; window.__Q=q; lastQ=(q&&q.generated_at||'')+'|'+((q&&q.posts||[]).length);
   if(d&&d.updated_at){const t=Date.parse(String(d.updated_at).replace(' ','T').replace(' JST','+09:00'));const hrs=isNaN(t)?null:Math.round((Date.now()-t)/3600000);
     $('fresh').textContent=d.updated_at+' に読み直しました。'+(hrs!=null&&hrs>=3?('いまは更新が止まっています（'+hrs+'時間そのまま）。'):'1時間ごとに読み直しています。');}
   else{$('fresh').textContent='読み直しました。'}
   const safe=(fn,...a)=>{try{fn(...a)}catch(e){}};
   safe(renderNumbers,co,mt); safe(renderFunnel,co); safe(renderGaps,d); safe(renderMissing,d,co);
-  safe(renderApp,co); safe(renderWork,co); safe(renderFounder,co); safe(renderSimulacra); safe(renderRivals); safe(renderMoney,d,co,mt); safe(renderPosts,q,h); safe(renderMore,co);
+  safe(renderApp,co); safe(renderWork,co); safe(renderFounder,co); safe(renderSimulacra); safe(renderRivals); safe(renderToday,q); safe(renderMoney,d,co,mt); safe(renderPosts,q,h); safe(renderMore,co);
   if(!d&&!co){$('fresh').textContent='いま、数字を読めませんでした。時間をおいて開き直してください。'}
 });
 </script></body></html>
