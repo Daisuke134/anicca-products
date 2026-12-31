@@ -133,7 +133,9 @@ export default function HonneLandingEn() {
       <h2 id="honne-close">Have a message to think through?</h2><p>Take a second look with Honne, then choose a reply that sounds like you.</p><Download />
       <p className="honne-note">Three free analyses per day. Optional Premium. Requires iOS 18 or later.</p>
     </div></section>
-    <nav aria-label="Agent tools" className="honne-wrap" style={{padding:"0 16px 24px"}}><h2>Agent tools</h2><p>For video creators: <a href="https://capafy.ai/agent/8123079349">Hook Lab — Win the First 3 Seconds</a>. Every ebook and product for sale is on the <a href="/products/">products page</a>.</p></nav>
+    
     <footer className="honne-footer honne-wrap"><a href="/dais">More from Anicca</a><nav aria-label="Honne support"><a href="/honne/privacy">Privacy Policy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (EULA)</a><a href="/honne/support">Support</a><a href="/about">About Anicca</a><a href="/honne/ja" lang="ja">日本語</a></nav><p>Last updated <time dateTime="2026-11-29">November 29, 2026</time>.</p><p>© 2026 Anicca. All rights reserved.</p></footer>
-  </main>;
+  {/* Buddhist free-first ladder (revenue loop 2027-01-01 04:54 JST): app/product pages had no /sit, no paid rung. Capafy Hook Lab entry removed (off-mission, stopped 2026-12-30). */}
+<section style={{ maxWidth: "42rem", margin: "2rem auto 0", padding: "1.5rem 1rem", textAlign: "center", borderTop: "1px solid rgba(57,54,52,0.1)" }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/anicca-app-icon.png" alt="Anicca — Buddhist app for hard days" width={72} height={72} style={{ borderRadius: "18px" }} /><h2>Anicca — Buddhist app for hard days</h2><p>Suffering (<em>dukkha</em>) grows when we cling (<em>upādāna</em>) to what is already changing (<em>anicca</em>): &ldquo;all conditioned things are impermanent&rdquo; (Dhammapada 277). Start free, before paying anything: <a href="/sit/?lang=en&ct=app_honne">sit for one minute, free</a>. Only if it helps, the <a href="https://whop.com/checkout/plan_HHeYgZIoZLVWj/">full data + book bundle is $29</a>. Everything we make: <a href="/products/">Anicca products</a>.</p></section>
+</main>;
 }
