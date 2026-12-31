@@ -30,6 +30,11 @@ jobs:
         run: |
           python3 team/scripts/company_page.py refresh
           python3 team/scripts/company_page.py public "$RUNNER_TEMP/company.json"
+          # Canonical scheduled-post queue (anicca-ops). Every agent updates it by committing there;
+          # this workflow only republishes it to the open-data branch the page reads.
+          if [[ -s team/distribution/scheduled-queue.json ]]; then
+            cp team/distribution/scheduled-queue.json "$RUNNER_TEMP/queue.json"
+          fi
           cd team/scripts/open
           python3 - <<'PYTHON'
           import os
@@ -57,9 +62,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add company.json
+          if [[ -s "$RUNNER_TEMP/queue.json" ]]; then
+            cp "$RUNNER_TEMP/queue.json" .
+            git add queue.json
+          fi
           if [[ -s "$RUNNER_TEMP/team.json" ]]; then
             cp "$RUNNER_TEMP/team.json" .
             git add team.json
           fi
           git commit -qm "Update the open page data"
           git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" open-data
+
