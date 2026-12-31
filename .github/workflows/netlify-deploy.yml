@@ -316,6 +316,9 @@ jobs:
         with:
           name: site-out
           path: apps/landing/out
+          # .well-known and other dotfiles are part of the public site; without this the
+          # fast deploy publishes a site with those paths missing (ai.txt/security.txt 404).
+          include-hidden-files: true
           retention-days: 3
           compression-level: 0
 
