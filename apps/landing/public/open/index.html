@@ -415,10 +415,15 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 let tick=0;
 setInterval(()=>{tick+=30;const el=$('live');if(el)el.textContent='30秒ごとに自動で読み直しています（開いてから '+Math.round(tick/60)+'分）';},30000);
 try{const q0=window.__Q; if(q0) renderToday(q0);}catch(e){}
+const LIVE_D='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/data.json';
 const urls={d:'data.json',co:'company.json',mt:'metrics.json',q:LIVE_Q+'?ts='+Date.now(),h:'platforms/scheduled/history.json'};
 Promise.allSettled(Object.entries(urls).map(([k,u])=>get(u,9000,k==='q').then(v=>[k,v]))).then(rs=>{
   const o={}; rs.forEach(r=>{if(r.status==='fulfilled'&&r.value)o[r.value[0]]=r.value[1]});
-  const d=o.d,co=o.co,mt=o.mt,q=o.q,h=o.h; window.__H=h; window.__Q=q; lastQ=qsig(q);
+  let d=o.d,co=o.co,mt=o.mt,q=o.q,h=o.h; window.__H=h; window.__Q=q; lastQ=qsig(q);
+  // The page's own data.json only changes when a deploy lands; the open-data copy is written the
+  // moment it is built. Take whichever is newer so the numbers never sit a deploy behind.
+  const when=x=>{const t=Date.parse(String((x&&x.updated_at)||'').replace(' ','T').replace(' JST','+09:00'));return isNaN(t)?0:t};
+  get(LIVE_D,7000).then(fresh=>{ if(fresh&&when(fresh)>when(d)){ try{renderNumbers(co,mt);renderMoney(fresh,co,mt);renderGaps(fresh);renderMissing(fresh,co);$('fresh').textContent=fresh.updated_at+' に読み直しました。1時間ごとに読み直しています。';}catch(e){} } });
   if(d&&d.updated_at){const t=Date.parse(String(d.updated_at).replace(' ','T').replace(' JST','+09:00'));const hrs=isNaN(t)?null:Math.round((Date.now()-t)/3600000);
     $('fresh').textContent=d.updated_at+' に読み直しました。'+(hrs!=null&&hrs>=3?('いまは更新が止まっています（'+hrs+'時間そのまま）。'):'1時間ごとに読み直しています。');}
   else{$('fresh').textContent='読み直しました。'}
