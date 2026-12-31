@@ -56,8 +56,20 @@ jobs:
               i = ints.get(iid) or {}
               handle = i.get('profile') or i.get('name') or (p.get('integration') or {}).get('name') or ''
               plat = i.get('identifier') or i.get('providerIdentifier') or ''
-              media = p.get('media') or []
-              urls = [m.get('path') for m in media if isinstance(m, dict) and m.get('path')]
+              # Postiz puts media in more than one place depending on the post type; collect all of them.
+              urls = []
+              for m in (p.get('media') or p.get('image') or []):
+                  if isinstance(m, dict):
+                      u = m.get('path') or m.get('url') or m.get('src')
+                      if u: urls.append(u)
+                  elif isinstance(m, str) and m.startswith('http'):
+                      urls.append(m)
+              import re as _re
+              for u in _re.findall(r'(?:src|href)=["\']([^"\']+?)(?:\.mp4|\.jpg|\.jpeg|\.png|\.webp)[^"\']*["\']', p.get('content') or ''):
+                  if u.startswith('http') and u not in urls: urls.append(u)
+              if len(rows) < 2:
+                  print('DEBUG keys', sorted(p.keys()))
+                  print('DEBUG media field', type(p.get('media')).__name__, str(p.get('media'))[:200])
               rows.append({
                   'post_id': p.get('id'),
                   'handle': handle,
