@@ -37,13 +37,13 @@ jobs:
                   return json.loads(r.read().decode())
           now = dt.datetime.now(dt.timezone.utc)
           s = (now - dt.timedelta(days=1)).strftime('%Y-%m-%dT%H:%M:%SZ')
-          e = (now + dt.timedelta(days=21)).strftime('%Y-%m-%dT%H:%M:%SZ')
+          e = (now + dt.timedelta(days=11)).strftime('%Y-%m-%dT%H:%M:%SZ')
           ps = get('/posts?' + urllib.parse.urlencode({'startDate': s, 'endDate': e}))
           ps = ps.get('posts', ps) if isinstance(ps, dict) else ps
           ints = {i['id']: i for i in get('/integrations')}
           rows = []
           for p in ps or []:
-              if (p.get('state') or '').upper() == 'PUBLISHED':
+              if (p.get('state') or '').upper() in ('PUBLISHED', 'DRAFT', 'ERROR'):
                   continue
               when = p.get('publishDate') or ''
               if not when:
