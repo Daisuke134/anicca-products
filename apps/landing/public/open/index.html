@@ -210,7 +210,7 @@ const urls={d:'data.json',co:'company.json',mt:'metrics.json',q:'platforms/sched
 Promise.allSettled(Object.entries(urls).map(([k,u])=>get(u).then(v=>[k,v]))).then(rs=>{
   const o={}; rs.forEach(r=>{if(r.status==='fulfilled'&&r.value)o[r.value[0]]=r.value[1]});
   const d=o.d,co=o.co,mt=o.mt,q=o.q,h=o.h;
-  $('fresh').textContent=(d&&d.updated_at)?(d.updated_at+' に読み直しました。1時間ごとに読み直しています。'):'読み直しました。';
+  if(d&&d.updated_at){const t=Date.parse(String(d.updated_at).replace(' ','T').replace(' JST','+09:00'));const hrs=isNaN(t)?null:Math.round((Date.now()-t)/3600000);$('fresh').textContent=d.updated_at+' に読み直しました。'+(hrs!=null&&hrs>=3?('いまは更新が止まっています（'+hrs+'時間そのまま）。'):'1時間ごとに読み直しています。');}else{$('fresh').textContent='読み直しました。'}
   const safe=(fn,...a)=>{try{fn(...a)}catch(e){}};
   safe(renderNumbers,co,mt); safe(renderFunnel,co); safe(renderGaps,d); safe(renderMissing,d,co); safe(renderMoney,d,co,mt); safe(renderPosts,q,h);
   if(!d&&!co){$('fresh').textContent='いま、数字を読めませんでした。時間をおいて開き直してください。'}
