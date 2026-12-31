@@ -126,7 +126,7 @@ function renderNumbers(co,mt){
     const x=byName(n); if(!x) continue;
     const v=(x.now==null)?(x.text||'—'):num(x.now)+u;
     const goal=(x.goal==null)?'':(typeof x.goal==='number'?('目標 '+num(x.goal)+u):('目標 '+x.goal));
-    h+=card(esc(n),esc(v),esc(goal+(x.at?(' ・ '+x.at+' 時点':'')));
+    h+=card(esc(n),esc(v),esc(goal+(x.at?(' ・ '+x.at+' 時点'):'')));
   }
   if(mt&&mt.totals&&mt.totals.mrr_usd!=null&&!byName('MRR')) h+=card('MRR（アプリ）',usd(mt.totals.mrr_usd),'metrics.json '+(mt.updated_at||''));
   $('numbers').innerHTML=h||card('数字','読めませんでした','時間をおいて開き直してください');
