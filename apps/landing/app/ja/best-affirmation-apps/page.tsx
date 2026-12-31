@@ -161,12 +161,11 @@ export default function Page() {
           <p>{f[1]}</p>
         </div>
       ))}
-      <section style={s.card}>
-        <h2>無料のAniccaエージェントを試す</h2>
-        <p>動画を作る人へ: <a href="https://capafy.ai/agent/8123079349">Hook Lab</a>と<a href="/products/">Anicca製品一覧</a>をご覧ください。</p>
-      </section>
+      
       <p><a href={D.cta[1]}>{D.cta[0]}</a></p>
       <p style={s.small}><a href="/about">About Anicca →</a> · <a href="/best-affirmation-apps">English</a> · <a href="/es/best-affirmation-apps">Español</a></p>
-    </main>
+    {/* Buddhist free-first ladder (revenue loop 2027-01-01 04:54 JST): app/product pages had no /sit, no paid rung. Capafy Hook Lab entry removed (off-mission, stopped 2026-12-30). */}
+<section style={{ maxWidth: "42rem", margin: "2rem auto 0", padding: "1.5rem 1rem", textAlign: "center", borderTop: "1px solid rgba(57,54,52,0.1)" }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/anicca-app-icon.png" alt="Anicca — Buddhist app for hard days" width={72} height={72} style={{ borderRadius: "18px" }} /><h2>Anicca — Buddhist app for hard days</h2><p>苦しみ（<em>dukkha</em>）は、変わりゆくもの（<em>anicca</em>）への執着（<em>upādāna</em>）から生まれます。「諸行は無常である」（ダンマパダ277）。まず無料で：<a href="/sit/?lang=ja&ct=app_ja_best_affirmation_apps">1分だけ座る（無料）</a>。役に立ったら<a href="https://whop.com/checkout/plan_HHeYgZIoZLVWj/">データ＋書籍バンドル $29</a>。全製品は<a href="/products/">Anicca products</a>。</p></section>
+</main>
   );
 }
