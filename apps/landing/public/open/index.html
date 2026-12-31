@@ -50,7 +50,25 @@ nav button{flex:none;min-height:44px;padding:0 14px;margin-left:auto;border-radi
 <li>2026年12月売上$9.99／MRR $12.34（2026-12-31 07:22 JST実測）</li>
 <li>投稿予約QUEUE：今後1週間 262件（2026-12-31 12:44 JST Postiz実測）</li>
 <li>未検証：Mixpanelファネル（403継続）、LinkedIn計測</li></ul></section>
-<section id="schedule"><h2>投稿予約（1週間・実物）</h2><p>予約投稿は1か所だけです。アカウント別・日本時間・動画と画像そのものが見えます。</p><p><a href="/open/platforms/scheduled/" style="display:inline-block;padding:14px 22px;border-radius:14px;background:#111;color:#fff;font-weight:700;text-decoration:none">予約投稿を見る（実物）</a></p><p>勝者：IG @anicca.jp.videos「i want to be free」1.5K表示・いいね42／TikTok @anicca.jp 夕焼け口癖5選 75.5K・15.5K。弱い面はhuman founder UGC勝者型へ差し替え中。毎日、昨日伸びなかった型は翌日以降の予約から外して勝者型に差し替えます。IGは動画のみ。</p></section>
+<section id="schedule"><h2>投稿予約（1週間・実物）</h2><p id="sched-status">予約キューを読み込み中…</p><div id="sched"></div><script>
+fetch('https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/queue.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+ const posts=(d.posts||[]).slice().sort((a,b)=>a.publish_jst<b.publish_jst?-1:1);
+ document.getElementById('sched-status').textContent='予約'+posts.length+'件（'+d.generated_at+'実測）・アカウント別・日本時間。勝者：IG「i want to be free」1.5K表示／TikTok夕焼け口癖5選75.5K。毎日、伸びなかった型は翌日の予約から外して勝者型へ差し替えます。';
+ const groups={}; posts.forEach(p=>{const k=p.platform+' · '+(p.handle||p.channel_name);(groups[k]=groups[k]||[]).push(p)});
+ const esc=t=>String(t||'').replace(/<[^>]+>/g,' ').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ let h='';
+ Object.entries(groups).sort((a,b)=>b[1].length-a[1].length).forEach(([k,items])=>{
+  h+='<h3>'+esc(k)+'（'+items.length+'件）</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px">';
+  items.forEach(p=>{
+   let m=''; (p.media_urls||[]).slice(0,5).forEach(u=>{ m+=u.endsWith('.mp4')?'<video src="'+u+'" muted playsinline controls preload="metadata" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px"></video>':'<img src="'+u+'" loading="lazy" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px">';});
+   if(!m)m='<p>テキスト投稿</p>';
+   h+='<div style="border:1px solid var(--l);border-radius:14px;padding:10px">'+m+'<p><b>'+esc(p.publish_jst)+' JST</b></p><p>'+esc((p.caption||p.title||'').slice(0,180))+'</p></div>';
+  });
+  h+='</div>';
+ });
+ document.getElementById('sched').innerHTML=h;
+}).catch(e=>{document.getElementById('sched-status').textContent='予約キュー取得失敗';});
+</script></section>
 <section id="decisions"><h2>判断タップ</h2><p>私的LINE・柔術・Simulacraのみ。非プライベート連絡とBetter Buddhist連絡はここに入れず、許可なしに実行する。私的内容は公開ページに載せないため、カードは種別のみ表示し、詳細はチーム正本で共有する。</p>
 <div style="border:1px solid var(--l);border-radius:14px;padding:14px;margin:12px 0"><p><b>私的LINE返信</b></p><button onclick="this.parentElement.style.opacity=.4">投稿して</button> <button>直して</button> <button onclick="this.parentElement.style.opacity=.4">送らない</button></div><div style="border:1px solid var(--l);border-radius:14px;padding:14px;margin:12px 0"><p><b>柔術の連絡</b></p><button onclick="this.parentElement.style.opacity=.4">投稿して</button> <button>直して</button> <button onclick="this.parentElement.style.opacity=.4">送らない</button></div><div style="border:1px solid var(--l);border-radius:14px;padding:14px;margin:12px 0"><p><b>Simulacra宛て私的メール</b></p><button onclick="this.parentElement.style.opacity=.4">投稿して</button> <button>直して</button> <button onclick="this.parentElement.style.opacity=.4">送らない</button></div>
 </section>
