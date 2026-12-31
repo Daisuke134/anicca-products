@@ -22,10 +22,10 @@ on:
 # deploy overwrote a newer one (2026-10-17: 3d68714e published after b554257).
 concurrency:
   group: netlify-deploy-${{ github.ref }}
-  # A newer push cancels the run still building the older tree, so the newest commit starts at once
-  # instead of waiting behind it. Main is linear, so the cancelled run's changes are already in the
-  # newer tree; nothing is lost, and no older deploy can land after a newer one.
-  cancel-in-progress: true
+  # Do not cancel a running deploy: the data bot pushes open/*.json on a schedule and used to
+  # kill whatever build was in flight (2026-12-31: the page could not land for hours). Runs now
+  # queue in order instead, so the newest commit still deploys last.
+  cancel-in-progress: false
 
 jobs:
   deploy:
