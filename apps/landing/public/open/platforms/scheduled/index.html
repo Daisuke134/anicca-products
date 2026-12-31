@@ -39,6 +39,7 @@ h2{color:var(--h);font-size:20px;margin:26px 0 6px;font-weight:900}
 details summary{cursor:pointer;min-height:36px;line-height:36px;color:var(--g);font-weight:700;font-size:15px}
 details p{margin:0 0 6px;font-size:16px;white-space:pre-wrap}
 button.load{display:block;width:100%;min-height:48px;margin:22px 0 0;border-radius:99px;border:2px solid var(--g);background:none;color:var(--h);font:700 17px/46px "Zen Maru Gothic",sans-serif;cursor:pointer}
+#tabs{border-bottom:0}#tabs .in{display:flex;gap:8px;padding:10px 14px}#tabs button{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--l);background:none;color:var(--h);font:700 16px/40px "Zen Maru Gothic",sans-serif;cursor:pointer}#tabs button[aria-pressed=true]{background:#2f6b4c;color:#fffaf0;border-color:#2f6b4c}.mets{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--m);font-weight:700}.mets b{color:var(--h)}.go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--g)}
 footer{padding:26px 18px 40px;color:var(--m);font-size:15px}
 .q{color:var(--m);font-size:15px}
 @media(max-width:430px){.media img{height:112px}.media video{height:128px}}
@@ -48,6 +49,7 @@ footer{padding:26px 18px 40px;color:var(--m);font-size:15px}
 <p>これから出る投稿の全キューです。アカウント別・日本時間。画像とスライドはその場で見え、動画は押すと再生します。</p>
 <p class="q"><a href="/open/">← 会社の今へ</a> <span id="gen" style="color:#ffe2b0"></span></p>
 </div></header>
+<nav id="tabs"><div class="in"><button type="button" id="tab-future" aria-pressed="true">これから（予約）</button><button type="button" id="tab-past" aria-pressed="false">これまで（投稿済み）</button></div></nav>
 <nav><div class="in" id="accts"></div></nav>
 <main>
 <div class="sum" id="sum"><b>読み込み中</b><p>キューを取得しています。</p></div>
@@ -57,57 +59,75 @@ footer{padding:26px 18px 40px;color:var(--m);font-size:15px}
 <footer>出典: Postiz の予約キュー。時刻はすべて日本時間。投稿済みかどうかはPostiz側の実績で確認してください。<span id="src"></span></footer>
 <script>
 const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const LIVE='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/queue.json';
+const LIVE_Q='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/queue.json';
+const LIVE_H='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/history.json';
 const PLAT={tiktok:['tk','TikTok'],'instagram-standalone':['ig','Instagram'],youtube:['yt','YouTube'],x:['x','X'],linkedin:['li','LinkedIn'],'linkedin-page':['li','LinkedIn'],threads:['th','Threads']};
 const DAYS=['日','月','火','水','木','金','土'];
-let ALL=[],acct='all',shown=0,PAGE=40;
-const nowMs=Date.now();
-const ms=js=>{const m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)$/.exec(js);return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-9,+m[5]):NaN};
-const dayKey=js=>js.slice(0,10);
+let Q={posts:[],generated_at:null}, H={posts:[],generated_at:null,note:null}, mode='future', acct='all', shown=0;
+const PAGE=40;
+const ms=js=>{const m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)$/.exec(js||'');return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-9,+m[5]):NaN};
+const dayKey=js=>(js||'').slice(0,10);
 const dayLabel=k=>{const [y,m,d]=k.split('-').map(Number);const w=new Date(Date.UTC(y,m-1,d)).getUTCDay();return `${m}/${d}（${DAYS[w]}）`};
+const num=v=>v===null||v===undefined?'—':Number(v).toLocaleString('en');
 function media(p){
   const urls=(p.media_urls||[]).slice(0,4),rest=(p.media_urls||[]).length-urls.length;
+  if(!urls.length)return '';
   return `<div class="media">${urls.map(u=>u.endsWith('.mp4')
     ? `<video src="${e(u)}" controls preload="none" playsinline onerror="this.remove()"></video>`
     : `<img src="${e(u)}" loading="lazy" decoding="async" alt="" onerror="this.remove()">`).join('')}${rest>0?`<span class="more">+${rest}</span>`:''}</div>`;
 }
-function post(p,next){
+function postFuture(p,next){
   const [cls,name]=PLAT[p.platform]||['',''+(p.platform||'')];
-  const past=ms(p.publish_jst)<nowMs;
-  return `<article class="post"><div class="meta"><span class="time${past?' past':''}">${e(p.publish_jst.slice(11))}</span><span class="badge ${cls}">${e(name)}</span><span>${e(p.handle)}</span>${past?'<span class="badge">時刻経過</span>':(next?'<span class="badge next">次の投稿</span>':'')}</div>
+  const past=ms(p.publish_jst)<Date.now();
+  return `<article class="post"><div class="meta"><span class="time${past?' past':''}">${e((p.publish_jst||'').slice(11))}</span><span class="badge ${cls}">${e(name)}</span><span>${e(p.handle)}</span>${past?'<span class="badge">時刻経過</span>':(next?'<span class="badge next">次の投稿</span>':'')}</div>
   ${p.title?`<p class="ttl">${e(p.title)}</p>`:''}
-  ${(p.media_urls||[]).length?media(p):''}
+  ${media(p)}
   ${p.caption?`<details><summary>文面を読む</summary><p>${e(p.caption)}</p></details>`:''}</article>`;
 }
+function postPast(p){
+  const [cls,name]=PLAT[p.platform]||['',''+(p.platform||'')];
+  const th=p.thumbnail?`<img src="${e(p.thumbnail)}" loading="lazy" alt="" onerror="this.remove()">`:'';
+  return `<article class="post"><div class="meta"><span class="time">${e((p.publish_jst||'').slice(11))}</span><span class="badge ${cls}">${e(name)}</span><span>${e(p.handle)}</span>${p.kind?`<span class="badge">${e(p.kind)}</span>`:''}</div>
+  ${p.caption?`<p class="ttl">${e((p.caption||'').slice(0,90))}${(p.caption||'').length>90?'…':''}</p>`:''}
+  ${th?`<div class="media">${th}</div>`:media(p)}
+  <div class="mets"><span>表示 <b>${num(p.views)}</b></span><span>いいね <b>${num(p.likes)}</b></span><span>コメント <b>${num(p.comments)}</b></span><span>保存 <b>${num(p.saves)}</b></span></div>
+  ${p.url?`<a class="go" href="${e(p.url)}" target="_blank" rel="noopener">投稿を見る →</a>`:''}
+  ${p.caption?`<details><summary>文面を読む</summary><p>${e(p.caption)}</p></details>`:''}</article>`;
+}
+function rows(){const src=mode==='future'?Q.posts:H.posts;return src.filter(p=>acct==='all'||p.handle===acct)}
 function render(reset){
-  const rows=ALL.filter(p=>acct==='all'||p.handle===acct);
-  if(reset)shown=0;
-  const upto=Math.min(rows.length,shown+PAGE);
-  const slice=rows.slice(shown,upto);
-  let html='',cur='',nextId=(rows.find(p=>ms(p.publish_jst)>=nowMs)||{}).post_id;
-  for(const p of slice){const k=dayKey(p.publish_jst);if(k!==cur){html+=`<h2>${dayLabel(k)}</h2>`;cur=k}html+=post(p,p.post_id===nextId)}
+  const all=rows(); if(reset)shown=0;
+  const slice=all.slice(shown,shown+PAGE);
+  let html='',cur='',nextId=mode==='future'?(all.find(p=>ms(p.publish_jst)>=Date.now())||{}).post_id:null;
+  for(const p of slice){const k=dayKey(p.publish_jst);if(k!==cur){html+=`<h2>${dayLabel(k)}</h2>`;cur=k}
+    html+=mode==='future'?postFuture(p,p.post_id===nextId):postPast(p)}
   if(reset)$('list').innerHTML=html;else $('list').insertAdjacentHTML('beforeend',html);
-  shown=upto;
-  $('more').hidden=shown>=rows.length;
-  $('more').textContent=`もっと見る（残り${rows.length-shown}件）`;
-  $('sum').innerHTML=`<b>${rows.length}件</b><p>${acct==='all'?'24アカウント':e(acct)}・${rows.length?e(rows[0].publish_jst):'—'} 〜 ${rows.length?e(rows[rows.length-1].publish_jst):'—'}（日本時間）</p>`;
+  shown+=slice.length;
+  $('more').hidden=shown>=all.length;
+  $('more').textContent=`もっと見る（残り${all.length-shown}件）`;
+  const gen=mode==='future'?Q.generated_at:H.generated_at;
+  const note=mode==='past'&&H.note?`<p>${e(H.note)}</p>`:'';
+  $('sum').innerHTML=`<b>${all.length}件</b><p>${acct==='all'?new Set(all.map(p=>p.handle)).size+'アカウント':e(acct)}・${all.length?e(all[0].publish_jst)+' 〜 '+e(all[all.length-1].publish_jst):'—'}（日本時間）</p>${gen?`<p>${e(gen)} 時点のデータ</p>`:''}${note}`;
 }
 function chips(){
-  const accts=[...new Set(ALL.map(p=>p.handle))].sort();
+  const src=mode==='future'?Q.posts:H.posts;
+  const accts=[...new Set(src.map(p=>p.handle))].sort();
   $('accts').innerHTML=[['all','すべて']].concat(accts.map(a=>[a,a])).map(([v,l])=>`<button type="button" data-a="${e(v)}" aria-pressed="${v===acct}">${e(l)}</button>`).join('');
   $('accts').querySelectorAll('button').forEach(b=>b.onclick=()=>{acct=b.dataset.a;chips();render(true)});
 }
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
-const unpack=d=>Array.isArray(d)?{posts:d,generated_at:null}:(d&&Array.isArray(d.posts)?d:{posts:[],generated_at:null});
-Promise.all([get(LIVE),get('queue.json')]).then(([live,local])=>{
-  const a=unpack(live),b=unpack(local);
-  const d=(a.posts.length?a:b);
-  if(!d.posts.length){$('sum').innerHTML='<b>キューを読めませんでした</b><p>時間をおいて開き直してください。</p>';return}
-  if(d.generated_at)$('gen').textContent=`· ${d.generated_at} 時点のキュー`;
-  ALL=d.posts.slice().sort((a,b)=>a.publish_jst.localeCompare(b.publish_jst));
-  const acctCount=new Set(ALL.map(p=>p.handle)).size;
-  $('src').textContent=` 取得: ${ALL.length}件 / ${acctCount}アカウント`;
+const unpack=(d,fb)=>Array.isArray(d)?{posts:d,generated_at:null,note:null}:(d&&Array.isArray(d.posts)?d:(fb||{posts:[],generated_at:null,note:null}));
+Promise.all([get(LIVE_Q),get('queue.json'),get(LIVE_H),get('history.json')]).then(([lq,lqr,lh,lhr])=>{
+  const a=unpack(lq),b=unpack(lqr),c=unpack(lh),d=unpack(lhr);
+  Q=a.posts.length?a:b; H=c.posts.length?c:d;
+  Q.posts.sort((x,y)=>(x.publish_jst||'').localeCompare(y.publish_jst||''));
+  H.posts.sort((x,y)=>(y.publish_jst||'').localeCompare(x.publish_jst||''));
+  if(!Q.posts.length&&!H.posts.length){$('sum').innerHTML='<b>データを読めませんでした</b><p>時間をおいて開き直してください。</p>';return}
+  $('src').textContent=` 予約 ${Q.posts.length}件 / 履歴 ${H.posts.length}件`;
   chips();render(true);
 });
 $('more').onclick=()=>render(false);
+const setMode=m=>{mode=m;$('tab-future').setAttribute('aria-pressed',m==='future');$('tab-past').setAttribute('aria-pressed',m==='past');acct='all';chips();render(true)};
+$('tab-future').onclick=()=>setMode('future');
+$('tab-past').onclick=()=>setMode('past');
 </script></body></html>
