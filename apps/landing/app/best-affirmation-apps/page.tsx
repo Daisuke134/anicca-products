@@ -167,12 +167,11 @@ export default function Page() {
           <p>{f[1]}</p>
         </div>
       ))}
-      <section style={s.card}>
-        <h2>Try a free Anicca agent</h2>
-        <p>For video creators: <a href="https://capafy.ai/agent/8123079349">Hook Lab</a> and the full <a href="/products/">Anicca products list</a>.</p>
-      </section>
+      
       <p><a href={D.cta[1]}>{D.cta[0]}</a></p>
       <p style={s.small}><a href="/about">About Anicca →</a> · <a href="/es/best-affirmation-apps">Español</a> · <a href="/ja/best-affirmation-apps">日本語</a></p>
-    </main>
+    {/* Buddhist free-first ladder (revenue loop 2027-01-01 04:54 JST): app/product pages had no /sit, no paid rung. Capafy Hook Lab entry removed (off-mission, stopped 2026-12-30). */}
+<section style={{ maxWidth: "42rem", margin: "2rem auto 0", padding: "1.5rem 1rem", textAlign: "center" }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/buddhism/hard-day-practice.svg" alt="Anicca — Buddhist app for hard days" width={160} /><h2>Anicca — Buddhist app for hard days</h2><p>Suffering (<em>dukkha</em>) grows when we cling (<em>upādāna</em>) to what is already changing (<em>anicca</em>): &ldquo;all conditioned things are impermanent&rdquo; (Dhammapada 277). Start free, before paying anything: <a href="/sit/?lang=en&ct=app_best_affirmation_apps">sit for one minute, free</a>. Only if it helps, the <a href="https://whop.com/checkout/plan_HHeYgZIoZLVWj/">full data + book bundle is $29</a>. Everything we make: <a href="/products/">Anicca products</a>.</p></section>
+</main>
   );
 }
