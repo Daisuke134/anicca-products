@@ -103,11 +103,11 @@ export default function UseDetailPage({ params }: PageProps) {
           <CtaButton ct={`uses_${page.slug}`} />
         </section>
 
-        <section className="mt-10 rounded-[14px] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5">
+        <section className="mt-10 rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5">
           <h2 className="font-display text-xl">Honest limits</h2>
-          <p className="mt-2 text-[15px] leading-relaxed text-[hsl(var(--text-secondary))]">{page.limits}</p>
-          <p className="mt-2 text-[15px] leading-relaxed text-[hsl(var(--text-secondary))]">{ANICCA_FACTS.limits}</p>
-          <p className="mt-2 text-[15px] leading-relaxed text-[hsl(var(--text-secondary))]">
+          <p className="mt-2 text-base leading-relaxed text-[hsl(var(--text-secondary))]">{page.limits}</p>
+          <p className="mt-2 text-base leading-relaxed text-[hsl(var(--text-secondary))]">{ANICCA_FACTS.limits}</p>
+          <p className="mt-2 text-base leading-relaxed text-[hsl(var(--text-secondary))]">
             If you are in immediate danger, contact your local emergency services.
           </p>
         </section>
@@ -130,9 +130,9 @@ export default function UseDetailPage({ params }: PageProps) {
             Anicca: the iPhone app
           </Link>
         </p>
-        <section className="mt-10 rounded-[14px] border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5">
+        <section className="mt-10 rounded-2xl border border-[hsl(var(--border))] bg-[hsl(var(--card))] p-5">
           <h2 className="font-display text-xl">Start free: a Buddhist practice for hard days</h2>
-          <p className="mt-2 text-[15px] leading-relaxed">
+          <p className="mt-2 text-base leading-relaxed">
             Anicca — Buddhist app for hard days. Suffering (<em>dukkha</em>) grows from clinging (<em>upādāna</em>) to
             what is impermanent (<em>anicca</em>): &ldquo;all conditioned things are impermanent&rdquo; (Dhammapada
             277). Start small:{" "}
