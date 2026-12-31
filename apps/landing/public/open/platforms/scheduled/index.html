@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>予約投稿 — Anicca, in the open</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Aniccaの予約投稿の全キュー。アカウント別・日本時間つき。画像・スライド・動画はその場で再生できます。">
+<link rel="canonical" href="https://aniccaai.com/open/platforms/scheduled/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap">
+<style>
+:root{color-scheme:light dark;--p:light-dark(#fffaf0,#14201a);--t:light-dark(#1f212b,#f4efe3);--h:light-dark(#1b3b2b,#f6dfb0);--m:light-dark(#5f625a,#b9bfb3);--l:light-dark(#e4dccb,#354a3e);--w:light-dark(#fbeccf,#3a321e);--g:light-dark(#2f6b4c,#8accaa)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--p);color:var(--t);font:500 17px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+header{background:#2f6b4c;color:#fffaf0;padding:22px 18px 24px}
+header .in,main{max-width:1080px;margin:auto}
+h1{color:#fffaf0;font-size:clamp(26px,5vw,36px);font-weight:900;margin:0;line-height:1.3}
+header p{margin:8px 0 0;max-width:44em;font-size:16px}
+header a{color:#ffe2b0}
+nav{position:sticky;top:0;z-index:3;background:var(--p);border-bottom:1px solid var(--l)}
+nav .in{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;scrollbar-width:none}
+nav .in::-webkit-scrollbar{display:none}
+nav button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:2px solid var(--l);background:none;color:var(--h);font:700 15px/36px "Zen Maru Gothic",sans-serif;cursor:pointer}
+nav button[aria-pressed=true]{background:#2f6b4c;color:#fffaf0;border-color:#2f6b4c}
+main{padding:18px 18px 70px}
+.sum{background:var(--w);border-radius:18px;padding:14px 16px;margin-bottom:18px}
+.sum b{color:var(--h);font-size:22px}
+.sum p{margin:4px 0 0;font-size:15px}
+h2{color:var(--h);font-size:20px;margin:26px 0 6px;font-weight:900}
+.post{border-top:1px solid var(--l);padding:14px 0;display:grid;gap:8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;font-weight:700}
+.time{color:var(--h);font-weight:900;font-size:17px}
+.past{color:#b3452f}
+.badge{display:inline-block;padding:0 9px;border-radius:99px;background:var(--l);color:var(--h);font:700 13px/24px "Zen Maru Gothic",sans-serif}
+.badge.tk{background:#1f212b;color:#fff}.badge.ig{background:#b3452f;color:#fff}.badge.yt{background:#8f2a20;color:#fff}.badge.x{background:#1f212b;color:#fff}.badge.li{background:#1b5c8a;color:#fff}.badge.th{background:#3a3a3a;color:#fff}.badge.next{background:#e6a23c;color:#1f212b}
+.ttl{font-weight:700;color:var(--h);margin:0}
+.media{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.media img,.media video{height:132px;width:auto;border-radius:12px;background:var(--l);display:block}
+.media video{height:150px}
+.more{align-self:center;font-size:14px;color:var(--m);font-weight:700;white-space:nowrap}
+details summary{cursor:pointer;min-height:36px;line-height:36px;color:var(--g);font-weight:700;font-size:15px}
+details p{margin:0 0 6px;font-size:16px;white-space:pre-wrap}
+button.load{display:block;width:100%;min-height:48px;margin:22px 0 0;border-radius:99px;border:2px solid var(--g);background:none;color:var(--h);font:700 17px/46px "Zen Maru Gothic",sans-serif;cursor:pointer}
+footer{padding:26px 18px 40px;color:var(--m);font-size:15px}
+.q{color:var(--m);font-size:15px}
+@media(max-width:430px){.media img{height:112px}.media video{height:128px}}
+</style></head><body>
+<header><div class="in">
+<h1>予約投稿</h1>
+<p>これから出る投稿の全キューです。アカウント別・日本時間。画像とスライドはその場で見え、動画は押すと再生します。</p>
+<p class="q"><a href="/open/">← 会社の今へ</a> <span id="gen" style="color:#ffe2b0"></span></p>
+</div></header>
+<nav><div class="in" id="accts"></div></nav>
+<main>
+<div class="sum" id="sum"><b>読み込み中</b><p>キューを取得しています。</p></div>
+<div id="list"></div>
+<button class="load" id="more" hidden>もっと見る</button>
+</main>
+<footer>出典: Postiz の予約キュー。時刻はすべて日本時間。投稿済みかどうかはPostiz側の実績で確認してください。<span id="src"></span></footer>
+<script>
+const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LIVE='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/queue.json';
+const PLAT={tiktok:['tk','TikTok'],'instagram-standalone':['ig','Instagram'],youtube:['yt','YouTube'],x:['x','X'],linkedin:['li','LinkedIn'],'linkedin-page':['li','LinkedIn'],threads:['th','Threads']};
+const DAYS=['日','月','火','水','木','金','土'];
+let ALL=[],acct='all',shown=0,PAGE=40;
+const nowMs=Date.now();
+const ms=js=>{const m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)$/.exec(js);return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-9,+m[5]):NaN};
+const dayKey=js=>js.slice(0,10);
+const dayLabel=k=>{const [y,m,d]=k.split('-').map(Number);const w=new Date(Date.UTC(y,m-1,d)).getUTCDay();return `${m}/${d}（${DAYS[w]}）`};
+function media(p){
+  const urls=(p.media_urls||[]).slice(0,4),rest=(p.media_urls||[]).length-urls.length;
+  return `<div class="media">${urls.map(u=>u.endsWith('.mp4')
+    ? `<video src="${e(u)}" controls preload="none" playsinline onerror="this.remove()"></video>`
+    : `<img src="${e(u)}" loading="lazy" decoding="async" alt="" onerror="this.remove()">`).join('')}${rest>0?`<span class="more">+${rest}</span>`:''}</div>`;
+}
+function post(p,next){
+  const [cls,name]=PLAT[p.platform]||['',''+(p.platform||'')];
+  const past=ms(p.publish_jst)<nowMs;
+  return `<article class="post"><div class="meta"><span class="time${past?' past':''}">${e(p.publish_jst.slice(11))}</span><span class="badge ${cls}">${e(name)}</span><span>${e(p.handle)}</span>${past?'<span class="badge">時刻経過</span>':(next?'<span class="badge next">次の投稿</span>':'')}</div>
+  ${p.title?`<p class="ttl">${e(p.title)}</p>`:''}
+  ${(p.media_urls||[]).length?media(p):''}
+  ${p.caption?`<details><summary>文面を読む</summary><p>${e(p.caption)}</p></details>`:''}</article>`;
+}
+function render(reset){
+  const rows=ALL.filter(p=>acct==='all'||p.handle===acct);
+  if(reset)shown=0;
+  const upto=Math.min(rows.length,shown+PAGE);
+  const slice=rows.slice(shown,upto);
+  let html='',cur='',nextId=(rows.find(p=>ms(p.publish_jst)>=nowMs)||{}).post_id;
+  for(const p of slice){const k=dayKey(p.publish_jst);if(k!==cur){html+=`<h2>${dayLabel(k)}</h2>`;cur=k}html+=post(p,p.post_id===nextId)}
+  if(reset)$('list').innerHTML=html;else $('list').insertAdjacentHTML('beforeend',html);
+  shown=upto;
+  $('more').hidden=shown>=rows.length;
+  $('more').textContent=`もっと見る（残り${rows.length-shown}件）`;
+  $('sum').innerHTML=`<b>${rows.length}件</b><p>${acct==='all'?'24アカウント':e(acct)}・${rows.length?e(rows[0].publish_jst):'—'} 〜 ${rows.length?e(rows[rows.length-1].publish_jst):'—'}（日本時間）</p>`;
+}
+function chips(){
+  const accts=[...new Set(ALL.map(p=>p.handle))].sort();
+  $('accts').innerHTML=[['all','すべて']].concat(accts.map(a=>[a,a])).map(([v,l])=>`<button type="button" data-a="${e(v)}" aria-pressed="${v===acct}">${e(l)}</button>`).join('');
+  $('accts').querySelectorAll('button').forEach(b=>b.onclick=()=>{acct=b.dataset.a;chips();render(true)});
+}
+const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const unpack=d=>Array.isArray(d)?{posts:d,generated_at:null}:(d&&Array.isArray(d.posts)?d:{posts:[],generated_at:null});
+Promise.all([get(LIVE),get('queue.json')]).then(([live,local])=>{
+  const a=unpack(live),b=unpack(local);
+  const d=(a.posts.length?a:b);
+  if(!d.posts.length){$('sum').innerHTML='<b>キューを読めませんでした</b><p>時間をおいて開き直してください。</p>';return}
+  if(d.generated_at)$('gen').textContent=`· ${d.generated_at} 時点のキュー`;
+  ALL=d.posts.slice().sort((a,b)=>a.publish_jst.localeCompare(b.publish_jst));
+  const acctCount=new Set(ALL.map(p=>p.handle)).size;
+  $('src').textContent=` 取得: ${ALL.length}件 / ${acctCount}アカウント`;
+  chips();render(true);
+});
+$('more').onclick=()=>render(false);
+</script></body></html>
