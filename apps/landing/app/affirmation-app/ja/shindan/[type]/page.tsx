@@ -110,6 +110,32 @@ export default function KokoroTypePage({ params }: PageProps) {
         breadcrumbCurrent={t.name}
       >
         <KokoroTypeResult typeId={typeId} />
+
+        <section className="mt-12 rounded-[24px] border border-[#393634]/10 bg-[#fdfcfc] px-5 py-8">
+          {/* 仏教・無料先行ラダー（収益ループ 2026-12-31 22:54 JST）:
+              診断ページに /sit・有料段が無く、タイプ別8面は sitemap 外だった。 */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/anicca-app-icon.png" alt="アニッチャ — Anicca — Buddhist app for hard days" width={72} height={72} className="rounded-[18px]" />
+          <h2 className="mt-4 text-[20px] font-semibold tracking-tight">アニッチャ — Anicca — Buddhist app for hard days</h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-[#5c5956]">
+            この診断が名指す心のクセは dukkha（苦）です。変わり続けるもの（anicca・無常）に
+            執着（upādāna）するほど苦しみは増えます。「諸行は無常である」
+            （ダンマパダ277）。まず無料で、払う前にどうぞ：{' '}
+            <a href={`/sit/?lang=ja&ct=shindan_${typeId}`} className="underline underline-offset-2 hover:text-[#393634]">
+              1分だけ無料で座る
+            </a>
+            。効いたら、その先に{' '}
+            <a href="https://whop.com/checkout/plan_HHeYgZIoZLVWj/" className="underline underline-offset-2 hover:text-[#393634]">
+              データ＋電子書籍バンドル $29
+            </a>
+            。作っているもの全部は{' '}
+            <Link href="/products/" className="underline underline-offset-2 hover:text-[#393634]">
+              Anicca products
+            </Link>
+            。
+          </p>
+        </section>
+
         <section className="mt-10">
           <h2 className="text-[22px] font-semibold tracking-tight">
             {t.name}についての質問

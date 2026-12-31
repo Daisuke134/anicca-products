@@ -110,6 +110,33 @@ export default function MindHabitsTypePage({ params }: PageProps) {
         breadcrumbCurrent={t.name}
       >
         <KokoroTypeResultEn typeId={typeId} />
+
+        <section className="mt-12 rounded-[24px] border border-[#393634]/10 bg-[#fdfcfc] px-5 py-8">
+          {/* Buddhist free-first ladder (revenue loop 2026-12-31 22:54 JST):
+              quiz pages had no /sit and no paid rung beyond the guide. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/anicca-app-icon.png" alt="Anicca — Buddhist app for hard days" width={72} height={72} className="rounded-[18px]" />
+          <h2 className="mt-4 text-[20px] font-semibold tracking-tight">Anicca — Buddhist app for hard days</h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-[#5c5956]">
+            The pattern this quiz names is <em>dukkha</em> — suffering that grows when we
+            cling (<em>upādāna</em>) to what is already changing (<em>anicca</em>):
+            &ldquo;all conditioned things are impermanent&rdquo; (Dhammapada 277).
+            Start free, before paying anything:{' '}
+            <a href={`/sit/?lang=en&ct=quiz_${typeId}`} className="underline underline-offset-2 hover:text-[#393634]">
+              sit for one minute, free
+            </a>
+            . Only if it helps, the{' '}
+            <a href="https://whop.com/checkout/plan_HHeYgZIoZLVWj/" className="underline underline-offset-2 hover:text-[#393634]">
+              full data + book bundle is $29
+            </a>
+            . Everything we make:{' '}
+            <Link href="/products/" className="underline underline-offset-2 hover:text-[#393634]">
+              Anicca products
+            </Link>
+            .
+          </p>
+        </section>
+
         <section className="mt-10">
           <h2 className="text-[22px] font-semibold tracking-tight">
             Frequently asked questions
