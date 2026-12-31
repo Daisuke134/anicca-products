@@ -11,10 +11,10 @@ on:
       - 'packages/ai-monk-index/**'
       - 'netlify.toml'
       - '.github/workflows/netlify-deploy.yml'
-    # A change inside the static /open dashboard needs no Next build: open-fast-deploy
-    # overlays it on the last built site and deploys in about a minute.
-    paths-ignore:
-      - 'apps/landing/public/open/**'
+      # A change inside the static /open dashboard needs no Next build: open-fast-deploy
+      # overlays it on the last built site and deploys in about a minute. Negation keeps one
+      # paths list, because a workflow may not use paths and paths-ignore together.
+      - '!apps/landing/public/open/**'
   workflow_dispatch:
   schedule:
     # Snapshot pushes cluster near :12-:20 and :48-:50 UTC; collect between those observed bursts.
