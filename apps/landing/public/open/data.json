@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-31 21:23 JST",
+ "updated_at": "2026-12-31 22:16 JST",
  "month": "2026-12",
  "currency": "USD",
  "sources_line": "Stripe, RevenueCat, Capafy notices, Coconala, Base chain, receipts",
@@ -760,8 +760,8 @@
  },
  "coverage_note": "Status: 34 platforms, 68 social (summary), 6 apps+funnels (ASC 2026-12-30T22:10:45Z), rankings 2026-12-31, TikTok 2026-12-31, LinkedIn 2026-12-14, funnel n=12; Dec costs $936.41 partial.",
  "currency_note": "USD only. This file contains no non-USD currency amounts.",
- "coverage_status_1line": "Status: 2026-12-31 21:23 JST box refresh; MRR $12.34 verified from metrics 2026-12-22 21:26 JST; revenue/cost/GP and app/social sections carried from the last full build 2026-12-31 19:54 JST.",
- "daily_change_1line": "latest: box refresh 2026-12-31 21:23 JST — MRR re-verified $12.34; other sections from last full build 2026-12-31 19:54 JST.",
+ "coverage_status_1line": "Status: 2026-12-31 22:16 JST box refresh; MRR $12.34 verified from metrics 2026-12-22 21:26 JST; revenue/cost/GP and app/social sections carried from the last full build 2026-12-31 21:23 JST.",
+ "daily_change_1line": "latest: box refresh 2026-12-31 22:16 JST — MRR re-verified $12.34; other sections from last full build 2026-12-31 21:23 JST.",
  "daily_trend_note": "Yesterday to today: Rev $31.81 unchanged; costs $1,617.13, profit -$1,585.32; SEO 5/7; GEO 0; IG 2/3 x6, monk 1/3, app2 missing, Threads 77 unconfirmed, LinkedIn 2/3.",
  "apps_breakdown": [
   {
@@ -88424,8 +88424,8 @@
  },
  "store_funnel": {
   "version": 1,
-  "observed_at": "2026-12-31 21:23 JST",
-  "observed_at_iso": "2026-12-31T21:23:38.362102+09:00",
+  "observed_at": "2026-12-31 22:16 JST",
+  "observed_at_iso": "2026-12-31T22:16:10.586756+09:00",
   "dashboard": "https://aniccaai.com/open/",
   "sources": {
    "asc": "App Store Connect Analytics (Discovery and Downloads Standard) already on this dashboard; first-time downloads are Apple first-time units, not RevenueCat new customers.",
@@ -88481,7 +88481,7 @@
      "trial_starts_window": null,
      "revenue_window_usd": null,
      "transactions_window": null,
-     "refreshed_at": "2026-12-31 21:23 JST",
+     "refreshed_at": "2026-12-31 22:16 JST",
      "note": "Charts mark the current day incomplete; those points are excluded. A blank value means RevenueCat returned no complete point for that measure, or the app has no separate RevenueCat segment."
     },
     "coverage": {
@@ -88531,7 +88531,7 @@
      "trial_starts_window": 1.0,
      "revenue_window_usd": null,
      "transactions_window": null,
-     "refreshed_at": "2026-12-31 21:23 JST",
+     "refreshed_at": "2026-12-31 22:16 JST",
      "note": "Charts mark the current day incomplete; those points are excluded. A blank value means RevenueCat returned no complete point for that measure, or the app has no separate RevenueCat segment."
     },
     "coverage": {
@@ -88626,7 +88626,7 @@
      "trial_starts_window": null,
      "revenue_window_usd": null,
      "transactions_window": null,
-     "refreshed_at": "2026-12-31 21:23 JST",
+     "refreshed_at": "2026-12-31 22:16 JST",
      "note": "Charts mark the current day incomplete; those points are excluded. A blank value means RevenueCat returned no complete point for that measure, or the app has no separate RevenueCat segment."
     },
     "coverage": {
@@ -88735,11 +88735,11 @@
    "RevenueCat new customers are not installs and are not shown as the install step.",
    "Paid conversions in the last 28 days are not a single RevenueCat count here; 28-day proceeds are $0 on all six apps, and paid subscription counts are stock.",
    "Renewals are not a separate published number; churned actives and active subscriptions stand in for retention.",
-   "2026-12-31 21:23 JST: App Store impressions / page views / first-time downloads rebuilt from the 2026-12-23 to 2026-12-29 window. RevenueCat rows are unchanged from the 2026-11-11 13:53 JST build.",
-   "2026-12-31 21:23 JST: RevenueCat charts read from metrics.json (observed 2026-12-29T11:59:10Z, window 2026-11-30 to 2026-12-29 (daily))."
+   "2026-12-31 22:16 JST: App Store impressions / page views / first-time downloads rebuilt from the 2026-12-23 to 2026-12-29 window. RevenueCat rows are unchanged from the 2026-11-11 13:53 JST build.",
+   "2026-12-31 22:16 JST: RevenueCat charts read from metrics.json (observed 2026-12-29T11:59:10Z, window 2026-11-30 to 2026-12-29 (daily))."
   ],
   "revenuecat_carried_from": "2026-11-11 13:53 JST",
-  "revenuecat_refreshed_at": "2026-12-31 21:23 JST",
+  "revenuecat_refreshed_at": "2026-12-31 22:16 JST",
   "revenuecat_refreshed_apps": 3,
   "revenuecat_stale_apps": [
    "Dhamma Quotes",
@@ -89388,7 +89388,7 @@
  "source_month": "2026-11",
  "source_updated_at": "2026-12-22 21:26 JST",
  "box_refresh": {
-  "at": "2026-12-31 21:23 JST",
+  "at": "2026-12-31 22:16 JST",
   "by": "box refresh_open_data.py (T1211-1430-DASH-OPEN-REFRESH)",
   "runner": "box",
   "mrr_usd": 12.34,
@@ -89405,7 +89405,7 @@
    "social_summary",
    "store_funnel"
   ],
-  "note": "updated_at + MRR re-verified by the box runner; revenue/cost/GP and the app/social/winner sections are carried from the last full build (2026-12-31 19:54 JST) because their external builder is offline.",
+  "note": "updated_at + MRR re-verified by the box runner; revenue/cost/GP and the app/social/winner sections are carried from the last full build (2026-12-31 21:23 JST) because their external builder is offline.",
   "bank": {
    "jpy": 323315,
    "as_of": "2026-11-26 08:44 JST",
@@ -89432,12 +89432,12 @@
   "note": "Verified participant ratings unavailable."
  },
  "staleness": {
-  "generated_at": "2026-12-31 21:23 JST",
+  "generated_at": "2026-12-31 22:16 JST",
   "thresholds_hours": {
    "fresh": 24,
    "stale": 72
   },
-  "worst_age_hours": 1365.4,
+  "worst_age_hours": 1366.3,
   "stale_sections": [
    "product_analytics.anicca_ios.funnel",
    "rankings.seo.gsc",
@@ -89460,46 +89460,46 @@
    {
     "section": "app_store_analytics",
     "as_of": "2026-12-31T04:35:58.894Z",
-    "age_hours": 7.8,
+    "age_hours": 8.7,
     "status": "fresh"
    },
    {
     "section": "product_analytics.anicca_ios",
     "as_of": "2026-12-31T04:36:03.372Z",
-    "age_hours": 7.8,
+    "age_hours": 8.7,
     "status": "fresh"
    },
    {
     "section": "product_analytics.anicca_ios.funnel",
     "as_of": "2026-11-12",
-    "age_hours": 1197.4,
+    "age_hours": 1198.3,
     "status": "stale"
    },
    {
     "section": "rankings.seo",
     "as_of": "2026-12-31 19:57 JST",
-    "age_hours": 1.4,
+    "age_hours": 2.3,
     "status": "fresh"
    },
    {
     "section": "rankings.seo.gsc",
     "as_of": "2026-11-05",
-    "age_hours": 1365.4,
+    "age_hours": 1366.3,
     "status": "stale"
    },
    {
     "section": "store_funnel",
-    "as_of": "2026-12-31 21:23 JST",
+    "as_of": "2026-12-31 22:16 JST",
     "age_hours": 0.0,
     "status": "stale",
     "oldest_as_of": "2026-11-11 13:53 JST",
-    "oldest_age_hours": 1207.5,
+    "oldest_age_hours": 1208.4,
     "mixed": true
    },
    {
     "section": "one_flesh",
     "as_of": "2026-11-14 00:16 JST",
-    "age_hours": 1149.1,
+    "age_hours": 1150.0,
     "status": "stale"
    },
    {
@@ -89511,7 +89511,7 @@
    {
     "section": "suffering_reduction",
     "as_of": "2026-12-24 03:22 JST",
-    "age_hours": 186.0,
+    "age_hours": 186.9,
     "status": "stale"
    },
    {
@@ -89523,7 +89523,7 @@
    {
     "section": "summary.bank",
     "as_of": "2026-11-26 08:44 JST",
-    "age_hours": 852.7,
+    "age_hours": 853.5,
     "status": "stale"
    },
    {
