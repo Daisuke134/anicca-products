@@ -35,7 +35,10 @@ jobs:
           url=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=site-out&per_page=20" \
                 --jq '[.artifacts[] | select(.expired==false)] | sort_by(.created_at) | reverse | .[0].archive_download_url // empty')
           if [ -z "$url" ]; then
-            echo "no built-site artifact yet; the full deploy will publish this change"
+            # No built site to lay files on yet. The full deploy ignores open-only pushes, so
+            # start it explicitly: a change must never sit unpublished.
+            echo "no built-site artifact yet; starting the full deploy"
+            gh workflow run netlify-deploy.yml -R "$GITHUB_REPOSITORY" --ref main
             echo "skip=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
