@@ -328,10 +328,13 @@ function renderMoney(d,co,mt){
   const stale=mo&&mo!==nowMo;
   const lab=mo?(mo.slice(0,4)+'年'+Number(mo.slice(5,7))+'月'):'今月';
   const chip=stale?('<span class="chip">'+lab+'の数字・'+(Number(nowMo.slice(5,7)))+'月はまだ集計前</span>'):'';
-  p+=card(lab+'の売上（実額）',usd(rev),'入った額だけ。見込みは入れていません'+chip);
-  p+=card(lab+'の費用（通知で確認できた分）',usd(cost),'未測定の経路あり');
+  // A brand-new month has no measurements yet. Showing $0.00 would say "we earned nothing" and
+  // "we spent nothing" when the truth is "not counted yet". Say that instead.
+  const fresh0=(mo===nowMo)&&(!rev)&&(!cost);
+  p+=card(lab+'の売上（実額）',fresh0?'まだ集計前':usd(rev),(fresh0?'0ではなく、まだ数えていません':'入った額だけ。見込みは入れていません')+chip);
+  p+=card(lab+'の費用（確認できた分）',fresh0?'まだ集計前':usd(cost),fresh0?'0ではなく、まだ数えていません':'未測定の経路あり');
   if(mt&&mt.totals) p+=card('MRR（アプリ）',usd(mt.totals.mrr_usd),'metrics.json '+(mt.updated_at||''));
-  p+=card('差引（'+lab+'）',usd((rev==null||cost==null)?null:rev-cost),'売上 − 確認できた費用');
+  p+=card('差引（'+lab+'）',fresh0?'まだ集計前':usd((rev==null||cost==null)?null:rev-cost),'売上 − 確認できた費用');
   $('pl').innerHTML=p;
   const rows=((d&&d.monthly)||[]).slice().reverse();
   $('monthly').innerHTML=rows.map(m=>'<tr><td>'+esc(m.month)+'</td><td class="num">'+usd(m.revenue_usd)+'</td><td class="num">'+usd(m.cost_usd)+'</td><td class="num">'+usd(m.gross_profit_usd)+'</td></tr>').join('')||'<tr><td colspan="4">まだ読めていません</td></tr>';
