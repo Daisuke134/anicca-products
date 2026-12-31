@@ -99,7 +99,7 @@ a{color:var(--g)}
 <button type="button" data-tab="now" aria-pressed="true">今</button>
 <button type="button" data-tab="app" aria-pressed="false">アプリ</button>
 <button type="button" data-tab="work" aria-pressed="false">仕事</button>
-<button type="button" data-tab="spread" aria-pressed="false">広める</button>
+<button type="button" data-tab="spread" aria-pressed="false">予約</button><button type="button" data-tab="judge" aria-pressed="false">判断</button>
 <button type="button" data-tab="money" aria-pressed="false">お金</button>
 <button type="button" data-tab="more" aria-pressed="false">ほか</button>
 </div></nav>
@@ -145,9 +145,10 @@ a{color:var(--g)}
 <h2 class="s">予約投稿</h2>
 <p class="lead" id="qlead">これから出る投稿です。</p>
 <div id="qnext"></div>
-<a class="big-link" href="/open/platforms/scheduled/">予約投稿をすべて見る<span id="qcount"></span></a>
+<div id="qall"></div>
 </section>
 
+<section id="tab-judge" class="hide"><h2 class="s">ダイスケが判断するところ</h2><p class="lead">投稿して／直して／送らない を押すだけ。</p><div id="judge"></div></section>
 <section id="tab-money" class="hide">
 <h2 class="s">いまの現金</h2>
 <p class="lead">銀行の残高は、口座のAPIから読んだ実額だけを出します。</p>
@@ -281,9 +282,9 @@ function renderPosts(q,h){
   const ms=js=>{const m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)$/.exec(js||'');return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-9,+m[5]):NaN};
   const up=q.posts.filter(p=>ms(p.publish_jst)>=now).sort((a,b)=>(a.publish_jst||'').localeCompare(b.publish_jst||''));
   const gen=(q.generated_at||'');
-  $('qlead').textContent='これから出る投稿 '+q.posts.length+'件（'+gen+(/時点/.test(gen)?'':' 時点')+'）。近い順に12件。';
+  $('qlead').textContent='これから出る投稿 '+q.posts.length+'件（'+gen+(/時点/.test(gen)?'':' 時点')+'）。全部ここに表示。タップ不要。';
   $('qcount').textContent=q.posts.length+'件・'+(h&&h.posts?('投稿済み '+h.posts.length+'件'):'');
-  $('qnext').innerHTML=up.slice(0,12).map(p=>'<div class="post"><div class="meta"><span class="t">'+esc((p.publish_jst||'').slice(5))+'</span><span>'+esc(p.platform||'')+'</span><span>'+esc(p.handle||'')+'</span></div>'+(p.title?('<p class="ttl">'+esc(p.title)+'</p>'):'')+'</div>').join('')||'<div class="card">これからの予約はありません。</div>';
+  $('qnext').innerHTML=up.map(p=>{const m=(p.media_urls||[]).map(u=>u.endsWith('.mp4')?'<video src="'+esc(u)+'" controls playsinline style="width:140px;height:180px;object-fit:contain;background:#000;flex:0 0 auto"></video>':'<img src="'+esc(u)+'" style="width:140px;height:180px;object-fit:contain;background:#000;flex:0 0 auto">').join('');return '<div class="post"><div class="meta"><span class="t">'+esc((p.publish_jst||'').slice(5))+'</span><span>'+esc(p.platform||'')+'</span><span>'+esc(p.handle||'')+'</span><span>'+esc(p.origin||'')+'</span></div>'+(m?'<div style="display:flex;gap:6px;overflow-x:auto">'+m+'</div>':'')+(p.title?('<p class="ttl">'+esc(p.title)+'</p>'):'')+'<div><button>いい</button> <button>直して</button></div></div>'}).join('')||'<div class="card">これからの予約はありません。</div>';
 }
 
 function renderMore(co){
@@ -294,7 +295,7 @@ function renderMore(co){
 }
 
 function tab(name){
-  ['now','app','work','spread','money','more'].forEach(t=>{document.getElementById('tab-'+t).classList.toggle('hide',t!==name)});
+  ['now','app','work','spread','judge','money','more'].forEach(t=>{document.getElementById('tab-'+t).classList.toggle('hide',t!==name)});
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===name)));
   scrollTo({top:0,behavior:'instant'});
 }
@@ -309,7 +310,7 @@ setInterval(async()=>{
     const sig=(q&&q.generated_at||'')+'|'+((q&&q.posts||[]).length);
     if(sig!==lastQ){lastQ=sig; if(q&&q.posts){try{renderPosts(q,window.__H)}catch(e){}}}
   }catch(e){}
-},60000);
+},5000);
 const urls={d:'data.json',co:'company.json',mt:'metrics.json',q:'platforms/scheduled/queue.json',h:'platforms/scheduled/history.json'};
 Promise.allSettled(Object.entries(urls).map(([k,u])=>get(u).then(v=>[k,v]))).then(rs=>{
   const o={}; rs.forEach(r=>{if(r.status==='fulfilled'&&r.value)o[r.value[0]]=r.value[1]});
