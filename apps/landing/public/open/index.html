@@ -156,7 +156,7 @@ function renderGaps(d){
   const st=d&&d.staleness; if(!st){$('gaps').innerHTML='<div class="card">鮮度の記録が読めていません。</div>';return}
   const secs=(st.sections||[]).filter(s=>s.status&&s.status!=='fresh');
   let h='';
-  if(secs.length) secs.slice(0,6).forEach(s=>{h+=card(esc(s.section),esc(s.status==='stale'?'古い':'時刻なし'),esc(Math.round(s.age_hours)+'時間前'+(s.as_of?(' ・ '+String(s.as_of).slice(0,10)):'')))});
+  if(secs.length) secs.slice(0,6).forEach(s=>{h+=card(esc(s.section),esc(s.status==='stale'?'古い':'時刻なし'),esc((Math.round(s.age_hours||0)>=1?(Math.round(s.age_hours)+'時間前'):'')+(s.as_of?(' ・ '+String(s.as_of).slice(0,10)):'')))});
   $('gaps').innerHTML=h||card('大きな穴','いまは無し','全セクションが24時間以内です');
 }
 
@@ -193,7 +193,7 @@ function renderPosts(q,h){
   const now=Date.now();
   const ms=js=>{const m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)$/.exec(js||'');return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-9,+m[5]):NaN};
   const up=q.posts.filter(p=>ms(p.publish_jst)>=now).sort((a,b)=>(a.publish_jst||'').localeCompare(b.publish_jst||''));
-  $('qlead').textContent='これから出る投稿 '+q.posts.length+'件（'+(q.generated_at||'')+' 時点）。近い順に12件。';
+  const gen=(q.generated_at||'');$('qlead').textContent='これから出る投稿 '+q.posts.length+'件（'+gen+(/時点|時点（/.test(gen)?'':' 時点')+'）。近い順に12件。';
   $('qcount').textContent=q.posts.length+'件・'+(h&&h.posts?('投稿済み '+h.posts.length+'件'):'');
   $('qnext').innerHTML=up.slice(0,12).map(p=>'<div class="post"><div class="meta"><span class="t">'+esc((p.publish_jst||'').slice(5))+'</span><span>'+esc(p.platform||'')+'</span><span>'+esc(p.handle||'')+'</span></div>'+(p.title?('<p class="ttl">'+esc(p.title)+'</p>'):'')+'</div>').join('')||'<div class="card">これからの予約はありません。</div>';
 }
