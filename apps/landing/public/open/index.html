@@ -321,10 +321,17 @@ function renderMoney(d,co,mt){
   const kp=(d&&d.kpis)||[]; const rev=(kp.find(x=>x.key==='revm')||{}).usd;
   const cost=((d&&d.costs_month_total)||{}).usd;
   let p='';
-  p+=card('今月の売上（実額）',usd(rev),'入った額だけ。見込みは入れていません');
-  p+=card('今月の費用（通知で確認できた分）',usd(cost),'未測定の経路あり');
+  // Label the month the numbers actually belong to. On the first day of a new month the figures
+  // are still last month's, and saying "this month" would be wrong.
+  const mo=(d&&d.month)||'';
+  const nowMo=new Date(Date.now()+9*3600000).toISOString().slice(0,7);
+  const stale=mo&&mo!==nowMo;
+  const lab=mo?(mo.slice(0,4)+'年'+Number(mo.slice(5,7))+'月'):'今月';
+  const chip=stale?('<span class="chip">'+lab+'の数字・'+(Number(nowMo.slice(5,7)))+'月はまだ集計前</span>'):'';
+  p+=card(lab+'の売上（実額）',usd(rev),'入った額だけ。見込みは入れていません'+chip);
+  p+=card(lab+'の費用（通知で確認できた分）',usd(cost),'未測定の経路あり');
   if(mt&&mt.totals) p+=card('MRR（アプリ）',usd(mt.totals.mrr_usd),'metrics.json '+(mt.updated_at||''));
-  p+=card('差引（今月）',usd((rev==null||cost==null)?null:rev-cost),'売上 − 確認できた費用');
+  p+=card('差引（'+lab+'）',usd((rev==null||cost==null)?null:rev-cost),'売上 − 確認できた費用');
   $('pl').innerHTML=p;
   const rows=((d&&d.monthly)||[]).slice().reverse();
   $('monthly').innerHTML=rows.map(m=>'<tr><td>'+esc(m.month)+'</td><td class="num">'+usd(m.revenue_usd)+'</td><td class="num">'+usd(m.cost_usd)+'</td><td class="num">'+usd(m.gross_profit_usd)+'</td></tr>').join('')||'<tr><td colspan="4">まだ読めていません</td></tr>';
