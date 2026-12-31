@@ -183,11 +183,14 @@ jobs:
                   sys.exit(0)
 
               st, meta = call("GET", API + "?ref=open-data")
-              if st != 200:
+              if st == 404:
+                  sha = None          # not on the branch yet: create it
+              elif st == 200:
+                  sha = json.loads(meta).get("sha")
+              else:
                   print("cannot read open-data/queue.json: HTTP", st)
                   time.sleep(3)
                   continue
-              sha = json.loads(meta).get("sha")
               payload = {
                   "message": "open-data: queue from Postiz (%s)" % new_doc.get("generated_at"),
                   "content": base64.b64encode(NEW).decode(),

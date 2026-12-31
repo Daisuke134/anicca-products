@@ -61,10 +61,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir out && cp "$RUNNER_TEMP/company.json" out/ && cd out
+          # open-queue-live.yml writes queue.json on this branch every five minutes. This job
+          # publishes a fresh single-commit branch (force push), so carry that file over
+          # untouched - without this the push deletes queue.json from the branch (2026-12-31).
+          curl -sf -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/queue.json?ref=open-data" -o queue.json || rm -f queue.json
+          if [[ -s queue.json ]] && ! python3 -c "import json; json.load(open('queue.json'))" 2>/dev/null; then rm -f queue.json; fi
           git init -q -b open-data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add company.json
+          if [[ -s queue.json ]]; then git add queue.json; fi
           if [[ -s "$RUNNER_TEMP/history.json" ]]; then
             cp "$RUNNER_TEMP/history.json" .
             git add history.json
