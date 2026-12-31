@@ -68,6 +68,13 @@ jobs:
         run: |
           set -euo pipefail
           rsync -a apps/landing/public/open/ apps/landing/out/open/
+          # Hidden files are not in the older artifacts, so restore them from the repo: the site
+          # must never lose /.well-known because of the fast path.
+          for d in apps/landing/public/.[!.]*; do
+            [ -e "$d" ] || continue
+            cp -a "$d" apps/landing/out/
+          done
+          test -f apps/landing/out/.well-known/ai.txt
           # The gate every deploy is checked against: the tokens stylesheet must stay referenced.
           grep -q "anicca-web.tokens.css" apps/landing/out/open/index.html
           grep -q "anicca-web.tokens.css" apps/landing/public/open/index.html
