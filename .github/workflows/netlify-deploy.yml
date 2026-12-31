@@ -310,6 +310,15 @@ jobs:
       - name: Test publication ownership
         run: python3 -B -m unittest discover -s .github/scripts -p test_publish.py
 
+      - name: Keep the built site for the fast path
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-out
+          path: apps/landing/out
+          retention-days: 3
+          compression-level: 0
+
       - name: Deploy to Netlify
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
@@ -322,12 +331,3 @@ jobs:
             cd apps/landing
             ./scripts/netlify-cli/node_modules/.bin/netlify deploy --site "$NETLIFY_SITE_ID" --dir=out --functions=netlify/functions --no-build --message "Deploy from GHA preview - $GITHUB_SHA"
           fi
-
-      - name: Keep the built site for the fast path
-        if: github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v4
-        with:
-          name: site-out
-          path: apps/landing/out
-          retention-days: 3
-          compression-level: 0
