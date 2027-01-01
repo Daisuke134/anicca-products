@@ -485,12 +485,12 @@ function selectActivity(feeds){
     if(rows.length)activity={at,rows};
   }
 }
-const jst=at=>new Date(at+9*3600000).toISOString().slice(0,16).replace('T',' ')+' JST';
+const jst=(at,seconds=false)=>new Date(at+9*3600000).toISOString().slice(0,seconds?19:16).replace('T',' ')+' JST';
 const when=x=>Date.parse(String(x?.updated_at||'').replace(' ','T').replace(' JST','+09:00'))||0;
 let received,liveCurrent;
-function watchWindow(now){
-  const observed=timestamp(D?.who_observed_at),until=timestamp(D?.who_valid_until);
-  const valid=Number.isFinite(until)&&(D?.who_observed_at===undefined||(observed<=now&&observed<until));
+function watchWindow(now,feed=D){
+  const observed=timestamp(feed?.who_observed_at),until=timestamp(feed?.who_valid_until);
+  const valid=Number.isFinite(until)&&(feed?.who_observed_at===undefined||(observed<=now&&observed<until));
   return {observed,until,valid};
 }
 function drawTimes(now){
@@ -502,7 +502,7 @@ function drawTimes(now){
     if(hours)return t(hours+'時間前',hours+' hr ago');
     return mins?t(mins+'分前',mins+' min ago'):t('1分以内','under a minute ago');
   };
-  const stamp=at=>jst(at)+' ('+age(at)+')';
+  const stamp=(at,seconds)=>jst(at,seconds)+' ('+age(at)+')';
   const money=when(d);
   $('fresh').textContent=money?t('会計集計 ','Financial data ')+stamp(money)+
     (now-money>=3*3600000?t('・更新遅れ',' · Update delayed'):''):t('会計集計は未確認です。','Financial data unavailable.');
@@ -516,8 +516,8 @@ function drawTimes(now){
     t('担当と発言は未確認です。','Assignments and messages unavailable.');
   const {observed,until,valid}=watchWindow(now);
   const expired=valid&&until<=now;
-  const label=valid&&Number.isFinite(observed)?t('観測時刻 ','Observed ')+stamp(observed):t('観測時刻は未確認','Observation time unavailable');
-  $('who-at').textContent=label+(valid?(expired?t(' ・ 期限切れ ',' · Expired '):t(' ・ 有効期限 ',' · Valid until '))+jst(until):'')+
+  const label=valid&&Number.isFinite(observed)?t('観測時刻 ','Observed ')+stamp(observed,true):t('観測時刻は未確認','Observation time unavailable');
+  $('who-at').textContent=label+(valid?(expired?t(' ・ 期限切れ ',' · Expired '):t(' ・ 有効期限 ',' · Valid until '))+jst(until,true):'')+
     (!expired&&$('agents').hidden?t('。稼働状況は未確認です。','. Status unavailable.'):t('。成果や稼働記録による判定で、今の作業状況は示しません。','. Based on output or heartbeat records. Current work is unconfirmed.'));
 }
 function drawActivity(now){
@@ -738,7 +738,19 @@ function selectCompany(local,live){
   const replaces=(next,current)=>next&&(companyTime(next)>companyTime(current)||
     (next===live&&companyTime(next)===companyTime(current)));
   if(replaces(feeds[0],D)){
-    D={...feeds[0],en:{...feeds[1]?.en,...D?.en,...feeds[0].en}};
+    const next={...feeds[0],en:{...feeds[1]?.en,...D?.en,...feeds[0].en}};
+    // A new work snapshot can carry an older watch. Never mix rows and expiry.
+    const now=Date.now();
+    for(const prior of [D,feeds[1]]){
+      if(!prior||!next.who?.length)continue;
+      const held=watchWindow(now,prior),incoming=watchWindow(now,next);
+      if(held.valid&&incoming.valid&&held.observed>incoming.observed){
+        next.who=prior.who;
+        next.who_observed_at=prior.who_observed_at;
+        next.who_valid_until=prior.who_valid_until;
+      }
+    }
+    D=next;
   }
   const candidate=feeds.find(d=>Array.isArray(d.eval?.l)&&d.eval.l.length===3&&d.eval.l.every(r=>Array.isArray(r)&&r.length===3)&&[d.eval.h,...d.eval.l.flat()].every(s=>typeof s==='string'&&d.en?.[s]));
   if(replaces(candidate,guide))guide=candidate;

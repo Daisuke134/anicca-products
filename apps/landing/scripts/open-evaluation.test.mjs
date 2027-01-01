@@ -437,3 +437,32 @@ test('an older bundled copy shows its age in days instead of thousands of minute
   nodes.lang.onclick();
   assert.match(nodes.companyAt.textContent,/2日前/);
 });
+
+test('a newer work feed cannot rewind the watch or extend the selected expiry',async()=>{
+  const latest={...agents,at:'2026-12-27 08:20',who:[['Sample','s']],
+    who_observed_at:'2026-12-27T08:06:42+09:00',who_valid_until:'2026-12-27T09:01:42+09:00'};
+  const clock={now:Date.parse('2026-12-27T08:30:00+09:00')};
+  const live=structuredClone(latest);
+  const nodes=await render(live,clock);
+  live.who=[['Sample','a']];
+  live.who_observed_at='2026-12-27T08:06:01+09:00';
+  live.who_valid_until='2026-12-27T09:01:01+09:00';
+  for(const at of ['2026-12-27 08:20','2026-12-27 08:21']){
+    live.at=at;
+    await clock.refresh();
+    assert.ok(nodes.companyAt.textContent.includes(at));
+    assert.match(nodes.who.innerHTML,/Sample.*Stale/);
+    assert.match(nodes['who-at'].textContent,/08:06:42.*09:01:42/);
+  }
+  const first=await render(live,{now:clock.now,static:latest});
+  assert.match(first.who.innerHTML,/Sample.*Stale/);
+  live.who_observed_at=latest.who_observed_at;
+  await clock.refresh();
+  assert.match(nodes.who.innerHTML,/Sample.*Recent activity/);
+  assert.match(nodes['who-at'].textContent,/09:01:01/);
+  live.who=[];
+  live.who_observed_at='2026-12-27T08:06:01+09:00';
+  await clock.refresh();
+  assert.equal(nodes.agents.hidden,true);
+  assert.equal(nodes.who.innerHTML,'');
+});
