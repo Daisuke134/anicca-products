@@ -1,14 +1,25 @@
 {
+ "note": "delete old EXP-S01..S05 DRAFTs after re-create with fixed end card",
  "items": [
   {
-   "post_id": "cmy5vitbu0jtwmo072ztu7r8f",
-   "account": "anicca_buddha",
-   "why": "duplicate of cmy32rs5d (same topic, newer)"
+   "post_id": "cmycbqqag0g4as807x6kpul3a",
+   "account": "anicca.ios.jp"
   },
   {
-   "post_id": "cmy2vunkd0umop606peczmn92",
-   "account": "anicca_buddha",
-   "why": "third post in the same 1/1 08:10 slot"
+   "post_id": "cmycbqryi01cnqy07wlwxtf1c",
+   "account": "anicca.ios.jp"
+  },
+  {
+   "post_id": "cmycbqtld0g4ds807ifks07dc",
+   "account": "anicca.ios.jp"
+  },
+  {
+   "post_id": "cmycbqv840389ps070peunkaj",
+   "account": "anicca.ios.jp"
+  },
+  {
+   "post_id": "cmycbqwvt038aps07zj36hvtk",
+   "account": "anicca.ios.jp"
   }
  ]
 }
