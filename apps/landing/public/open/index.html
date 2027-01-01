@@ -124,6 +124,14 @@ a{color:var(--g)}
 <p class="lead">アプリとSNSの、いまの数。出どころと時刻を、それぞれに書いています。</p>
 <div class="grid" id="numbers"></div>
 
+<h2 class="s">X（@diceai0）</h2>
+<p class="lead" id="xlead">フォロワーと、直近7日のオリジナル投稿。</p>
+<div class="grid" id="xfollow"></div>
+<div id="xdaily"></div>
+<div id="xsplit"></div>
+<div id="xbest"></div>
+
+
 <h2 class="s">見た人が、払うまで</h2>
 <p class="lead">App Storeで見られてから、お金を払うまでの流れ。段の幅は同じではありません。数えている所がちがう段は、割合を出していません。</p>
 <div id="funnel"></div>
@@ -241,6 +249,36 @@ const num=v=>v==null?'—':Number(v).toLocaleString('ja-JP');
 const pct=(a,b)=>(!b||a==null)?null:Math.round(a/b*1000)/10;
 function card(k,v,n,cls){return '<div class="card '+(cls||'')+'"><div class="k">'+k+'</div><div class="v">'+v+'</div>'+(n?'<div class="n">'+n+'</div>':'')+'</div>'}
 const ST={done:'できた',now:'いま',free:'手あき',wait:'待ち'};
+
+
+function renderX(x){
+  const lead=$('xlead'), box=$('xfollow');
+  if(!lead||!box) return;
+  if(!x||!x.followers||!x.followers.diceai0){
+    lead.textContent='Xの数字はまだ読めていません。';
+    box.innerHTML='';
+    return;
+  }
+  const f=x.followers.diceai0, s=x.followers.selawmqt||{}, w=x.window_7d||{}, c=x.clicks||{};
+  const dlt=v=>v==null?'不明':((v>0?'+':'')+v);
+  lead.textContent='生成 '+esc(x.generated_at||'')+'。投稿ごとのインストールは不明です。';
+  box.innerHTML=[
+    card('@diceai0 フォロワー', num(f.current), esc(f.as_of||'')),
+    card('1日の増減', dlt(f.change_1d), '比較元 '+esc(((f.change_1d_from||{}).at)||'')+' '+num((f.change_1d_from||{}).followers)),
+    card('7日の増減', dlt(f.change_7d), '比較元 '+esc(((f.change_7d_from||{}).at)||'')+' '+num((f.change_7d_from||{}).followers)),
+    card('30日の増減', dlt(f.change_30d), '比較元 '+esc(((f.change_30d_from||{}).at)||'')+' '+num((f.change_30d_from||{}).followers)),
+    card('@selawmqt フォロワー', num(s.current), '7日 '+dlt(s.change_7d)),
+    card('7日のオリジナル', num(w.originals)+' 本', '表示中央値 '+num(w.median_views)+' ・ いいね中央値 '+num(w.median_likes)+' ・ 保存中央値 '+num(w.median_bookmarks)),
+    card('リンクの人クリック', num(c.human_clicks), 'プロフィール '+num(c.profile_human_from_x)+' ・ 計測 '+esc(c.generated||'')),
+    card('投稿ごとのインストール', '不明', 'クリックはインストールではない')
+  ].join('');
+  const days=w.originals_per_day||[];
+  $('xdaily').innerHTML=days.length?('<table><thead><tr><th>日</th><th class="num">オリジナル</th></tr></thead><tbody>'+days.map(r=>'<tr><td>'+esc(r.date)+'</td><td class="num">'+num(r.originals)+'</td></tr>').join('')+'</tbody></table>'):'';
+  const split=w.by_lang_media||[];
+  $('xsplit').innerHTML=split.length?('<table><thead><tr><th>言語/形式</th><th class="num">本数</th><th class="num">表示中央値</th><th class="num">いいね中央値</th><th class="num">保存中央値</th></tr></thead><tbody>'+split.map(r=>'<tr><td>'+esc(r.group)+'</td><td class="num">'+num(r.n)+'</td><td class="num">'+num(r.median_views)+'</td><td class="num">'+num(r.median_likes)+'</td><td class="num">'+num(r.median_bookmarks)+'</td></tr>').join('')+'</tbody></table>'):'';
+  const line=(label,p)=>'<p class="lead">'+label+' '+esc(p.posted_at_jst||'')+' '+esc(p.lang||'')+' '+esc(p.media||'')+' 表示 '+num(p.views)+' いいね '+num(p.likes)+' 保存 '+num(p.bookmarks)+' <a href="'+esc(p.url)+'">'+esc(p.text||p.id)+'</a></p>';
+  $('xbest').innerHTML=(w.best||[]).map(p=>line('伸びた',p)).join('')+(w.worst||[]).map(p=>line('伸びなかった',p)).join('');
+}
 
 function renderNumbers(co,mt){
   const byName=n=>((co&&co.numbers)||[]).find(x=>x.name&&x.name.indexOf(n)>=0);
@@ -473,7 +511,7 @@ Promise.allSettled(Object.entries(urls).map(([k,u])=>get(u,9000,k==='q').then(v=
     $('fresh').textContent=d.updated_at+' に読み直しました。'+(hrs!=null&&hrs>=3?('いまは更新が止まっています（'+hrs+'時間そのまま）。'):'1時間ごとに読み直しています。');}
   else{$('fresh').textContent='読み直しました。'}
   const safe=(fn,...a)=>{try{fn(...a)}catch(e){}};
-  safe(renderNumbers,co,mt); safe(renderFunnel,co); safe(renderGaps,d); safe(renderMissing,d,co);
+  safe(renderNumbers,co,mt); get('x-dashboard.json',9000).then(x=>safe(renderX,x)); safe(renderFunnel,co); safe(renderGaps,d); safe(renderMissing,d,co);
   safe(renderWins,null); get(LIVE_W,8000).then(w=>{try{renderWins(w)}catch(e){}});
   safe(renderApp,co); safe(renderWork,co); safe(renderFounder,co); safe(renderSimulacra); safe(renderRivals); safe(renderToday,q); safe(renderMoney,d,co,mt); safe(renderPosts,q,h); safe(renderMore,co);
   if(!d&&!co){$('fresh').textContent='いま、数字を読めませんでした。時間をおいて開き直してください。'}
