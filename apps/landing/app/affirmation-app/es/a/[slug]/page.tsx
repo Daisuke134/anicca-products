@@ -309,6 +309,30 @@ export default function EsAffirmationProblemPage({ params }: PageProps) {
             </p>
           </section>
 
+          <section style={{ textAlign: "center" }}>
+            {/* Buddhist free-first ladder (revenue loop 2027-01-01 10:54 JST):
+                the 49 ES guides had no /sit, no paid rung, no image, no Buddhist
+                core, while the EN/JA templates already carried this ladder. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/buddhism/hard-day-practice.svg" alt="Anicca — Buddhist app for hard days" width={160} />
+            <h2>Anicca — Buddhist app for hard days</h2>
+            <p>
+              El dolor de esta página es <em>dukkha</em>: el sufrimiento que crece
+              cuando nos aferramos (<em>upādāna</em>) a lo que ya está cambiando
+              (<em>anicca</em>): «todo lo condicionado es impermanente»
+              (Dhammapada 277). Empieza gratis, antes de pagar nada:{' '}
+              <a href={`/sit/?lang=es&ct=aff_es_${problem.slug}`}>
+                siéntate un minuto, gratis
+              </a>
+              . Solo si te ayuda, el{' '}
+              <a href="https://whop.com/checkout/plan_HHeYgZIoZLVWj/">
+                paquete completo de datos + libro cuesta $29
+              </a>
+              . Todo lo que hacemos:{' '}
+              <Link href="/products/">productos de Anicca</Link>.
+            </p>
+          </section>
+
           <p className="mt-8 text-[14px] leading-relaxed text-[#898783]">{problem.closing}</p>
 
           <p className="mt-6 space-x-4 text-[14px]">
