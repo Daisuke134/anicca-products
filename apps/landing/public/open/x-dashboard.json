@@ -1,31 +1,27 @@
 {
-  "generated_at": "2027-01-01 20:46 JST",
+  "generated_at": "2027-01-02 02:50 JST",
   "account": "diceai0",
   "followers": {
     "diceai0": {
       "handle": "diceai0",
-      "current": 1898,
-      "as_of": "2027-01-01 20:42 JST",
-      "change_1d": -4,
+      "current": 1896,
+      "as_of": "2027-01-02 02:50 JST",
+      "change_1d": -6,
       "change_1d_from": {
         "at": "2026-12-30 20:40 JST",
         "followers": 1902
       },
-      "change_7d": -2,
+      "change_7d": -4,
       "change_7d_from": {
         "at": "2026-12-25 20:42 JST",
         "followers": 1900
       },
-      "change_30d": 110,
+      "change_30d": 108,
       "change_30d_from": {
         "at": "2026-11-30 20:40 JST",
         "followers": 1788
       },
       "series_7d": [
-        {
-          "at": "2026-12-25 20:42",
-          "followers": 1900
-        },
         {
           "at": "2026-12-26 07:15",
           "followers": 1900
@@ -113,6 +109,10 @@
         {
           "at": "2027-01-01 20:42",
           "followers": 1898
+        },
+        {
+          "at": "2027-01-02 02:50",
+          "followers": 1896
         }
       ]
     },
@@ -192,10 +192,18 @@
     }
   },
   "window_7d": {
-    "from": "2026-12-25 20:46 JST",
-    "to": "2027-01-01 20:46 JST",
+    "from": "2026-12-26 02:50 JST",
+    "to": "2027-01-02 02:50 JST",
     "originals": 41,
     "originals_per_day": [
+      {
+        "date": "2027-01-02",
+        "originals": 1,
+        "JA": 0,
+        "EN": 1,
+        "other": 0,
+        "build_in_public": 0
+      },
       {
         "date": "2027-01-01",
         "originals": 3,
@@ -246,17 +254,9 @@
       },
       {
         "date": "2026-12-26",
-        "originals": 5,
+        "originals": 4,
         "JA": 2,
-        "EN": 3,
-        "other": 0,
-        "build_in_public": 0
-      },
-      {
-        "date": "2026-12-25",
-        "originals": 0,
-        "JA": 0,
-        "EN": 0,
+        "EN": 2,
         "other": 0,
         "build_in_public": 0
       }
@@ -275,8 +275,8 @@
       {
         "group": "EN/text",
         "n": 10,
-        "median_views": 62,
-        "median_likes": 0.5,
+        "median_views": 58.5,
+        "median_likes": 0,
         "median_bookmarks": 0
       },
       {
@@ -296,8 +296,8 @@
       {
         "group": "JA/text",
         "n": 16,
-        "median_views": 64,
-        "median_likes": 1,
+        "median_views": 65,
+        "median_likes": 1.5,
         "median_bookmarks": 0
       },
       {
@@ -338,34 +338,34 @@
         "text": "Most suffering starts the second we turn a passing thought into \"me.\" In the Dis"
       },
       {
-        "id": "2137506744297251048",
-        "url": "https://x.com/diceai0/status/2137506744297251048",
-        "posted_at_jst": "2026-12-28 20:11",
+        "id": "2138935453231595896",
+        "url": "https://x.com/diceai0/status/2138935453231595896",
+        "posted_at_jst": "2027-01-01 18:48",
         "lang": "JA",
-        "media": "image",
-        "format": "original+photo",
-        "views": 178,
-        "likes": 7,
+        "media": "text",
+        "format": "original+text",
+        "views": 224,
+        "likes": 2,
         "reposts": 0,
-        "bookmarks": 1,
-        "replies": 1,
-        "text": "眠れない夜に、考えごとが止まらないとき。 ヴィパッサナーの入口は、呼吸を変えることではありません。 いま出入りしている息に、気づいていることです。 大念処経（長"
+        "bookmarks": 0,
+        "replies": 0,
+        "text": "お正月の集まりから帰って、 あの一言だけが頭に残っていませんか。 楽しかった時間のほうがずっと長かったのに、 心は、その一言だけを何度も再生します。 法句経1は"
       }
     ],
     "worst": [
       {
-        "id": "2138963196002107780",
-        "url": "https://x.com/diceai0/status/2138963196002107780",
-        "posted_at_jst": "2027-01-01 20:39",
-        "lang": "JA",
+        "id": "2139055860970135683",
+        "url": "https://x.com/diceai0/status/2139055860970135683",
+        "posted_at_jst": "2027-01-02 02:47",
+        "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 7,
+        "views": 6,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
-        "text": "お正月休みが終わっていくのが、さみしい夜。 終わるから、さみしい。 でも、終わるからこそ、この数日が大切だった。 法句経277は説きます。 「すべてのつくられた"
+        "text": "Day one of the year, and your mind has already wandered more times than you can "
       },
       {
         "id": "2137964079885021581",
@@ -398,14 +398,32 @@
     ],
     "posts": [
       {
+        "id": "2139055860970135683",
+        "url": "https://x.com/diceai0/status/2139055860970135683",
+        "posted_at_jst": "2027-01-02 02:47",
+        "lang": "EN",
+        "media": "text",
+        "format": "original+text",
+        "views": 6,
+        "likes": 0,
+        "reposts": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "text": "Day one of the year, and your mind has already wandered more times than you can count. That is not failure. It is the starting point. \"The m",
+        "assets": [],
+        "asset_path": null,
+        "asset_status": "none",
+        "build_in_public": false
+      },
+      {
         "id": "2138963196002107780",
         "url": "https://x.com/diceai0/status/2138963196002107780",
         "posted_at_jst": "2027-01-01 20:39",
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 7,
-        "likes": 0,
+        "views": 161,
+        "likes": 2,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
@@ -422,7 +440,7 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 177,
+        "views": 224,
         "likes": 2,
         "reposts": 0,
         "bookmarks": 0,
@@ -1130,24 +1148,6 @@
         "asset_path": null,
         "asset_status": "none",
         "build_in_public": false
-      },
-      {
-        "id": "2136513817144135937",
-        "url": "https://x.com/diceai0/status/2136513817144135937",
-        "posted_at_jst": "2026-12-26 02:26",
-        "lang": "EN",
-        "media": "text",
-        "format": "original",
-        "views": 69,
-        "likes": 1,
-        "reposts": 0,
-        "bookmarks": 0,
-        "replies": 0,
-        "text": "What is one thing you could set down before sleep?",
-        "assets": [],
-        "asset_path": null,
-        "asset_status": "none",
-        "build_in_public": false
       }
     ],
     "languages": {
@@ -1155,10 +1155,10 @@
         "originals": 22,
         "share_pct": 53.7,
         "originals_per_day": 3.14,
-        "median_views": 65,
+        "median_views": 65.5,
         "median_likes": 1,
         "median_bookmarks": 0,
-        "total_views": 2037,
+        "total_views": 2238,
         "build_in_public": 0,
         "followers_gained": null
       },
@@ -1166,10 +1166,10 @@
         "originals": 19,
         "share_pct": 46.3,
         "originals_per_day": 2.71,
-        "median_views": 59,
+        "median_views": 58,
         "median_likes": 0,
         "median_bookmarks": 0,
-        "total_views": 1341,
+        "total_views": 1278,
         "build_in_public": 2,
         "followers_gained": null
       }
@@ -1208,6 +1208,10 @@
     ],
     "per_day": [
       {
+        "date": "2027-01-02",
+        "count": 0
+      },
+      {
         "date": "2027-01-01",
         "count": 0
       },
@@ -1233,10 +1237,6 @@
       },
       {
         "date": "2026-12-26",
-        "count": 0
-      },
-      {
-        "date": "2026-12-25",
         "count": 0
       }
     ],
