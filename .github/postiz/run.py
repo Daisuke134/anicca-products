@@ -315,7 +315,7 @@ def mode_probe():
             "id": v.get("id"), "name": v.get("name"), "profile": v.get("profile"),
             "providerIdentifier": v.get("providerIdentifier"),
             "disabled": v.get("disabled"), "refreshNeeded": v.get("refreshNeeded"),
-            "inBetweenSteps": v.get("inBetweenSteps"),
+            "inBetweenSteps": v.get("inBetweenSteps"), "reconnectSuggested": v.get("reconnectSuggested"),
             "customer": cust.get("name") if isinstance(cust, dict) else None,
             "keys": sorted(v.keys()),
         }
@@ -328,7 +328,7 @@ def mode_probe():
             "releaseURL": p.get("releaseURL"), "releaseId": p.get("releaseId"),
             "error": p.get("error"), "updatedAt": p.get("updatedAt"), "createdAt": p.get("createdAt"),
             "integration": (p.get("integration") or {}).get("id"),
-            "settings": p.get("settings"), "keys": sorted(p.keys()),
+            "settings": p.get("settings"), "keys": sorted(p.keys()), "creationMethod": p.get("creationMethod"), "note": p.get("note"), "group": p.get("group"),
             "content": (p.get("content") or "")[:60],
         })
     out = {"integrations": integ_safe, "posts": rows}
