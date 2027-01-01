@@ -96,7 +96,6 @@ def mode_canon():
         known = bool(urls) or p["id"] in cnt
         rows.append({
             "post_id": p["id"],
-            "integration_id": p["integration"]["id"],
             "handle": ig.get("profile") or ig.get("name", ""),
             "platform": p["integration"]["providerIdentifier"],
             "channel_name": ig.get("name", ""),
@@ -300,6 +299,44 @@ def mode_dedupe():
     print("dedupe summary:", json.dumps(results, ensure_ascii=False)[:400], flush=True)
 
 
+def mode_probe():
+    """Read-only diagnostic: whitelisted integration flags + raw-ish post fields.
+    Never dumps tokens or any credential-bearing field."""
+    integ = integrations()
+    posts = all_posts(days_back=2, days_fwd=2)
+    try:
+        ids = set(json.load(open(os.path.join(HERE, "probe_plan.json"), encoding="utf-8"))["ids"])
+    except Exception:
+        ids = set()
+    integ_safe = {}
+    for k, v in integ.items():
+        cust = v.get("customer") or {}
+        integ_safe[k] = {
+            "id": v.get("id"), "name": v.get("name"), "profile": v.get("profile"),
+            "providerIdentifier": v.get("providerIdentifier"),
+            "disabled": v.get("disabled"), "refreshNeeded": v.get("refreshNeeded"),
+            "inBetweenSteps": v.get("inBetweenSteps"),
+            "customer": cust.get("name") if isinstance(cust, dict) else None,
+            "keys": sorted(v.keys()),
+        }
+    rows = []
+    for p in posts:
+        if ids and p["id"] not in ids:
+            continue
+        rows.append({
+            "id": p.get("id"), "state": p.get("state"), "publishDate": p.get("publishDate"),
+            "releaseURL": p.get("releaseURL"), "releaseId": p.get("releaseId"),
+            "error": p.get("error"), "updatedAt": p.get("updatedAt"), "createdAt": p.get("createdAt"),
+            "integration": (p.get("integration") or {}).get("id"),
+            "settings": p.get("settings"), "keys": sorted(p.keys()),
+            "content": (p.get("content") or "")[:60],
+        })
+    out = {"integrations": integ_safe, "posts": rows}
+    with open(os.path.join(OUT, "probe.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    print("probe:", json.dumps(out, ensure_ascii=False)[:3000], flush=True)
+
+
 if __name__ == "__main__":
     print("mode", MODE, "dry_run", DRY, flush=True)
     if MODE == "canon":
@@ -312,5 +349,7 @@ if __name__ == "__main__":
         mode_promote()
     elif MODE == "dedupe":
         mode_dedupe()
+    elif MODE == "probe":
+        mode_probe()
     else:
         raise SystemExit(f"unknown mode {MODE}")
