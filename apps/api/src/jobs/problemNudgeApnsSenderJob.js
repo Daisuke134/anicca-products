@@ -9,7 +9,7 @@ import { appName } from '../modules/affirmations/affirmationsLoader.js';
 import ApnsClient, { ApnsError } from '../services/apns/apnsClient.js';
 import { captureEvent, notificationSentEvent } from '../services/analytics/posthogCapture.js';
 import { getEntitlementState } from '../services/subscriptionStore.js';
-import { getRawPushEnv, parsePushEnv } from '../utils/pushEnv.js';
+import { getRawPushEnv, parsePushEnv, MANAGER_GENERATED_PUSH_ENABLED } from '../utils/pushEnv.js';
 import {
   FINAL_NOTICE_BODY,
   FINAL_NOTICE_SCHEDULED_TIME,
@@ -24,10 +24,7 @@ import {
 
 const logger = baseLogger.withContext('AffirmationApnsSenderJob');
 
-// 2026-05-23: this sender now delivers daily AFFIRMATIONS (not problem nudges).
-// title = brand name (appName by lang), body = affirmation text, payload carries
-// quoteId so the app deep-links to the matching Feed card. Local notifications are
-// removed app-side, so this remote path is the single source of notifications.
+// The inactivity notice still uses the plan's local slots while ordinary pushes are on hold.
 const AFFIRMATION_SENTINEL = 'affirmation';
 const AFFIRMATION_FREE_SLOTS = ['09:00', '14:00', '20:00'];
 const AFFIRMATION_PRO_SLOTS = ['08:00', '12:30', '17:30', '21:30'];
@@ -392,6 +389,7 @@ export async function runProblemNudgeApnsSender(nowUtc = new Date(), { apnsClien
       finalNoticeAlreadySent,
     });
     if (inactivityAction === 'suppress') continue;
+    if (inactivityAction !== 'final_notice' && !MANAGER_GENERATED_PUSH_ENABLED) continue;
 
     let decisionRequest;
     let invalidated = false;
