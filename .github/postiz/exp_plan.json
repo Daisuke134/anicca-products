@@ -1,7 +1,7 @@
 {
- "integ": "cmn8ycvtn02djqx0ytuisn9mw",
- "channel": "anicca.ios.jp",
- "note": "IOS-1220 / IOS-2100: production winner-form posts for 2027-01-01 (no experiment label)",
+ "integ": "cmp9pedr700ttqh0yj8o57fog",
+ "channel": "anicca.ios",
+ "note": "IOS-0101 22:20/23:00 - end card fixed to Japanese (アプリストア) 2027-01-01 21:30",
  "settings": {
   "__type": "instagram-standalone",
   "post_type": "post",
@@ -9,16 +9,16 @@
  },
  "posts": [
   {
-   "id": "IOS-1220",
-   "slot": "2027-01-01 12:20",
-   "file": ".github/postiz/exp/IOS-1220.mp4",
-   "content": "人に会うのが億劫な日の、自分にかける言葉４つ。\n\n会いたくない日は会わなくていい。断る理由は短くていい。ひとりでいる時間を埋めなくていい。\n\nApp Storeで「アニッチャ」と検索。\n#アニッチャ #仏教 #マインドフルネス"
+   "id": "IOS-0101-2220",
+   "slot": "2027-01-01 22:20",
+   "file": ".github/postiz/exp/IOS-0101-2220.mp4",
+   "content": "夜更かしした日の言葉4つ。\n\n寝るのが遅れても、明日は来ます。スマホを手の届かない所に置いて、今日の分は今日で終わりにしてください。眠くなったら、そこで終えていい。\n\nApp Storeで「アニッチャ」と検索。\n#アニッチャ #仏教 #夜の習慣"
   },
   {
-   "id": "IOS-2100",
-   "slot": "2027-01-01 21:00",
-   "file": ".github/postiz/exp/IOS-2100.mp4",
-   "content": "夜、急に不安が来たときの言葉４つ。\n\n不安は危険の予報ではありません。今いる場所を目で確かめて、息を長く吐く。それだけで十分です。\n\nApp Storeで「アニッチャ」と検索。\n#アニッチャ #仏教 #夜の習慣"
+   "id": "IOS-0101-2300",
+   "slot": "2027-01-01 23:00",
+   "file": ".github/postiz/exp/IOS-0101-2300.mp4",
+   "content": "明日が少し不安な夜の言葉4つ。\n\n不安のほとんどは、まだ起きていません。明日やることをひとつだけ書いて、書いたら今日は考えない。眠ることも、準備のうちです。\n\nApp Storeで「アニッチャ」と検索。\n#アニッチャ #仏教 #マインドフルネス"
   }
  ]
 }
