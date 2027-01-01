@@ -81,7 +81,7 @@ td.num,th.num{text-align:right}
 footer{padding:26px 0 40px;color:var(--m);font-size:14px}
 .hide{display:none}
 a{color:var(--g)}
-#tab-work {overflow-wrap:anywhere}
+#tab-work,#wins {overflow-wrap:anywhere}
 #tab-work button {font:inherit;background:var(--color-accent);color:var(--color-on-accent);border:none;border-radius:var(--radius-full);padding:var(--spacing-2) var(--spacing-4);cursor:pointer}
 #tab-work b {margin-inline-end:var(--spacing-2)}
 #tab-work a {color:inherit}
@@ -227,7 +227,6 @@ a{color:var(--g)}
 <div class="slotgrid" id="slots"></div>
 
 <h2 class="s">投稿ごとの勝ち負け</h2>
-<p class="lead">出した投稿が、出てから同じくらいの時間でどうだったか。数字は Postiz の実績から、2時間ごとに取り直します。まだ取れていない投稿は「これから」と書きます。</p>
 <div id="wins"></div>
 
 <h2 class="s">予約投稿</h2>
@@ -511,34 +510,28 @@ function renderPosts(q,h){
   $('qnext').innerHTML=up.slice(0,12).map(p=>'<div class="post"><div class="meta"><span class="t">'+esc((p.publish_jst||'').slice(5))+'</span><span>'+esc(p.platform||'')+'</span><span>'+esc(p.handle||'')+'</span></div>'+(p.title?('<p class="ttl">'+esc(p.title)+'</p>'):'')+'</div>').join('')||'<div class="card">これからの予約はありません。</div>';
 }
 
-function renderWins(w){
-  const el=$('wins'); if(!el) return;
-  if(!w||!w.posts){el.innerHTML='<div class="card">まだ取れていません（次の取得を待っています）。</div>';return}
-  const rows=Object.entries(w.posts).map(([id,p])=>Object.assign({id},p));
-  const rate=(a,b)=>(a==null||!b)?null:Math.round(a/b*1000)/10;
-  rows.forEach(p=>{p.saveRate=rate(p.saves,p.views);p.likeRate=rate(p.likes,p.views);});
-  // Same age only. A win is not just views: it is views plus what people did with them.
-  const mature=rows.filter(p=>p.views!=null&&(p.age_hours||0)>=20);
-  const score=p=>((p.saveRate||0)*3+(p.likeRate||0)+(p.comments?(p.comments/Math.max(p.views,1))*300:0));
-  const ranked=mature.slice().sort((a,b)=>score(b)-score(a)||(b.views||0)-(a.views||0));
-  const early=rows.filter(p=>p.views==null||(p.age_hours||0)<20).sort((a,b)=>(a.publish_jst||'').localeCompare(b.publish_jst||''));
-  const fmt=v=>v==null?'—':Number(v).toLocaleString('ja-JP');
-  const pc=v=>v==null?'—':v+'%';
-  let h='';
-  if(ranked.length){
-    h+='<p class="lead">勝ち負けは「再生＋エンゲージ率（保存3点・いいね1点・コメント）」で、20時間以上たった投稿どうしを比べています。</p>';
-    h+='<p style="color:var(--m);font-size:12.5px;margin:-6px 0 12px">※ 重みは暫定（保存3・いいね1）。実験の合否は社内の実験ポリシー（1実験=1系統×1変数×5投稿、PROMOTEはベースラインの2倍以上・KILLは1.2倍以下）に従います。本人が重みを決めたら揃えます。</p>';
-    h+='<div class="grid">'+ranked.slice(0,6).map((p,i)=>card(
-      (i===0?'勝ち ':'')+esc((p.publish_jst||'').slice(5))+' '+esc(p.platform||''),
-      fmt(p.views)+' 回',
-      esc(p.handle||'')+' ・ 保存率 '+pc(p.saveRate)+' ・ いいね率 '+pc(p.likeRate)+' ・ '+Math.round(p.age_hours||0)+'時間経過'
-    )).join('')+'</div>';
+let postResults;
+function selectWins(local,live){
+  const count=n=>Number.isSafeInteger(n)&&n>=0;
+  for(const w of [local,live]){
+    const at=timestamp(String(w?.at).replace(' ','T')+':00+09:00');
+    if(!(at<=Date.now()) || at<postResults?.at || (at===postResults?.at&&w!==live))continue;
+    if(![w.posts,w.read,w.wins].every(count)||w.read>w.posts||w.wins>w.read||
+      !Array.isArray(w.top)||w.top.length>w.wins||!w.top.every(p=>p&&
+        [p.account,p.day,p.say].every(v=>typeof v==='string'&&!/https?:\/\//i.test(v))&&
+        [p.views,p.likes,p.comments,p.shares].every(n=>n==null||count(n))))continue;
+    postResults={at,w};
   }
-  if(early.length){
-    h+='<p class="lead" style="margin-top:14px">これから（まだ数字が出ていない／20時間たっていない）: '+early.slice(0,8).map(p=>esc((p.publish_jst||'').slice(5))+' '+esc(p.platform||'')).join('、')+'</p>';
-  }
-  h+='<p class="lead" style="margin-top:10px">出どころ: '+esc(w.source||'Postiz')+' ・ '+esc(w.generated_at||'')+'</p>';
-  el.innerHTML=h;
+}
+function renderWins(){
+  const el=$('wins'),w=postResults?.w;
+  if(!w){el.innerHTML='<div class="card">投稿結果は未確認です。</div>';return}
+  const metric=n=>n==null?'未確認':num(n);
+  const total=w.read?num(w.wins)+'本':'未確認';
+  el.innerHTML='<p class="lead">集計 '+esc(w.at)+' JST。対象 '+num(w.posts)+'本のうち、計測済み '+num(w.read)+'本。勝ち '+total+'。掲載例 '+w.top.length+'本。</p>'+
+    '<p class="q">そのアカウントの普段の2倍以上見られ、反応の割合も普段以上だった投稿を紹介します。未計測の投稿は判定に含めません。</p>'+
+    '<div class="grid">'+w.top.map(p=>card(esc(p.account)+' ・ '+esc(p.day),esc(p.say),
+      '再生 '+metric(p.views)+' ・ いいね '+metric(p.likes)+' ・ コメント '+metric(p.comments)+' ・ 共有 '+metric(p.shares))).join('')+'</div>';
 }
 
 function renderToday(q){
@@ -615,7 +608,6 @@ let tick=0;
 setInterval(()=>{tick+=30;if(tick%600===0&&document.visibilityState==='visible')refreshCompany();const el=$('live');if(el)el.textContent='予約は30秒ごと、仕事は10分ごとに再取得しています（開いてから '+Math.round(tick/60)+'分）';},30000);
 try{const q0=window.__Q; if(q0) renderToday(q0);}catch(e){}
 const LIVE_D='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/data.json';
-const LIVE_W='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/post-wins.json';
 const LIVE_COMPANY='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/company.json';
 function companyTime(x){
   const rows=(xs,valid)=>Array.isArray(xs)&&xs.every(valid);
@@ -628,6 +620,7 @@ function companyTime(x){
 }
 function selectCompany(local,live){
   selectActivity([live,local]);
+  selectWins(local?.wins,live?.wins);
   const feeds=[live,local].filter(companyTime).sort((a,b)=>companyTime(b)-companyTime(a));
   const replaces=(next,current)=>next&&(companyTime(next)>companyTime(current)||
     (next===live&&companyTime(next)===companyTime(current)));
@@ -642,7 +635,7 @@ function selectCompany(local,live){
 let d,mt;
 const safe=(fn,...a)=>{try{fn(...a)}catch(e){console.warn('Cannot render',fn.name)}};
 function renderCompany(co){
-  safe(renderNumbers,co,mt);safe(renderFunnel,co);safe(renderMissing,d,co);
+  safe(renderWins);safe(renderNumbers,co,mt);safe(renderFunnel,co);safe(renderMissing,d,co);
   safe(renderApp,co);safe(renderWork,co);safe(renderMoney,d,co,mt);safe(renderMore,co);
 }
 async function refreshCompany(){
@@ -665,7 +658,6 @@ Promise.allSettled(Object.entries(urls).map(([k,u])=>get(u,9000,k==='q').then(v=
     $('fresh').textContent=d.updated_at+' に読み直しました。'+(hrs!=null&&hrs>=3?('いまは更新が止まっています（'+hrs+'時間そのまま）。'):'1時間ごとに読み直しています。');}
   else{$('fresh').textContent='読み直しました。'}
   get('x-dashboard.json',9000).then(x=>safe(renderX,x)); safe(renderGaps,d);
-  safe(renderWins,null); get(LIVE_W,8000).then(w=>{try{renderWins(w)}catch(e){}});
   safe(renderFounder,co); safe(renderSimulacra); safe(renderRivals); safe(renderToday,q); safe(renderPosts,q,h);
   if(!d&&!co){$('fresh').textContent='いま、数字を読めませんでした。時間をおいて開き直してください。'}
 });
