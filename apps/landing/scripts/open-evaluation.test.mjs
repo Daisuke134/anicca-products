@@ -9,18 +9,28 @@ const fallback = JSON.parse(src('company.json'));
 
 async function render(live, clock = {}) {
   const nodes = {};
+  const timers = new Map();
   const addEventListener = (event, fn) => { clock[event] = fn; };
   const document = {
     documentElement: {}, querySelectorAll: () => [], addEventListener,
-    getElementById(id) { return nodes[id] ??= { scrollIntoView() {}, closest: () => null }; },
+    getElementById(id) { return nodes[id] ??= { classList:{toggle(){}}, scrollIntoView() {}, closest: () => null }; },
   };
-  vm.runInNewContext(html.split('<script>').find(s => s.includes('const LIVE=')).split('</script>')[0], {
-    document, navigator: {language:'en'}, location: {search:'', hash:'#evaluation'},
-    addEventListener, setInterval(fn) { clock.refresh = fn; },
+  const env = {
+    document, window:{}, navigator: {language:'en'}, location: {search:'', hash:'#evaluation'},
+    addEventListener, setInterval() {}, AbortController, scrollTo() {},
     Date: class extends Date { static now() { return clock.now ?? Date.now(); } },
-    setTimeout(fn, delay) { clock.timer = fn; clock.delay = delay; return 1; },
-    clearTimeout() { delete clock.timer; },
-    fetch: async url => ({ok:url === 'company.json' || !clock.offline, json: async () => structuredClone(url === 'company.json' ? clock.static ?? fallback : live)}),
+    setTimeout(fn, delay) { timers.set(fn,delay); return fn; },
+    clearTimeout(fn) { timers.delete(fn); },
+    fetch: async url => ({
+      ok: url === 'company.json' || (url.endsWith('/company.json') && !clock.offline),
+      json: async () => structuredClone(url === 'company.json' ? clock.static ?? fallback : live)
+    }),
+  };
+  vm.runInNewContext(html.split('<script>')[1].split('</script>')[0], env);
+  clock.refresh = env.refreshCompany;
+  Object.defineProperties(clock,{
+    timer:{get:()=>timers.keys().next().value},
+    delay:{get:()=>timers.values().next().value}
   });
   await new Promise(resolve => setImmediate(resolve));
   return nodes;
@@ -29,7 +39,7 @@ async function render(live, clock = {}) {
 test('the latest counts coexist with the bundled public evaluation until the feed catches up', async () => {
   const live = {...fallback, at:'2099-01-01', eval:undefined, en:{}};
   const nodes = await render(live);
-  assert.match(nodes.at.textContent, /2099/);
+  assert.match(nodes.companyAt.textContent, /2099/);
   assert.equal(nodes.evaluation.hidden, false);
   assert.match(html, /href="#evaluation"/);
   for (const row of fallback.eval.l) for (const text of row) assert.ok(nodes.methods.innerHTML.includes(fallback.en[text]));
@@ -52,6 +62,7 @@ test('unclaimed work and new states do not interrupt the rest of the dashboard',
   live.at = '2099-01-02';
   live.who = [];
   live.groups[0].l.push(['sample', [], 'free'], ['another', [], 'future']);
+  live.groups[0].all+=2;
   const nodes = await render(live);
   assert.match(nodes.jobs.innerHTML, />Open</);
   assert.match(nodes.jobs.innerHTML, />Unknown</);
@@ -80,13 +91,13 @@ test('activity follows its own observation across tied, older and malformed feed
   live.activity = sample(50,'Devin');
   await clock.refresh();
   assert.match(nodes['activity-list'].innerHTML, /Devin/);
-  assert.match(nodes.at.textContent, /2099-01-02/);
+  assert.match(nodes.companyAt.textContent, /2099-01-02/);
   live.at = '2099-01-03';
   for (const invalid of [sample(55,'Private'), {...sample(56,'F'),at:expiry}, undefined]) {
     live.activity = invalid;
     await clock.refresh();
     assert.match(nodes['activity-list'].innerHTML, /Devin/);
-    assert.match(nodes.at.textContent, /2099-01-03/);
+    assert.match(nodes.companyAt.textContent, /2099-01-03/);
   }
 });
 
@@ -144,7 +155,7 @@ test('an older fallback cannot replace a newer observation during refresh', asyn
   const nodes = await render(live, clock);
   clock.offline = true;
   await clock.refresh();
-  assert.match(nodes.at.textContent, /2099-01-02/);
+  assert.match(nodes.companyAt.textContent, /2099-01-02/);
   assert.equal(nodes.agents.hidden, false);
   clock.offline = false;
   live.who = [['Corrected','s']];
@@ -162,7 +173,7 @@ test('old feeds and invalid or expired observations never show current agents', 
     const nodes = await render(live, {now:Date.parse(expiry)});
     assert.equal(nodes.agents.hidden, true, String(until));
     assert.equal(nodes.who.innerHTML, '');
-    assert.ok(nodes.nums.innerHTML);
+    assert.ok(nodes.numbers.innerHTML);
   }
 });
 
@@ -182,4 +193,90 @@ test('the agent list expires in both languages on its timer and when the page re
     nodes.lang.onclick();
     assert.equal(nodes.agents.hidden, true);
   }
+});
+
+test('counts include aggregate-only groups and malformed rows do not replace a usable snapshot', async () => {
+  const live = structuredClone(fallback);
+  live.at='2099-01-01 01:00';
+  live.groups=[{h:'Aggregate only',done:3,all:4,l:[]}];
+  const clock={};
+  const nodes=await render(live,clock);
+  assert.match(nodes.bars.innerHTML,/75%/);
+  live.at='2099-01-02 01:00';
+  live.groups=[null];
+  await clock.refresh();
+  assert.match(nodes.companyAt.textContent,/2099-01-01/);
+  assert.match(nodes.bars.innerHTML,/75%/);
+});
+
+test('empty groups cannot replace a usable snapshot and missing inputs do not imply zero',async()=>{
+  const empty={at:'2099-01-01',groups:[],numbers:[]};
+  const nodes=await render(empty);
+  assert.ok(nodes.companyAt.textContent.includes(fallback.at));
+  const missing=await render(empty,{static:empty});
+  assert.match(missing.left.textContent,/unavailable/i);
+  assert.equal(missing['evaluation-link'].hidden,true);
+  missing.lang.onclick();
+  assert.match(missing.left.textContent,/未確認/);
+  assert.equal(missing.evaluation.hidden,true);
+  assert.equal(missing.goalh.hidden,true);
+});
+
+test('private groups never contribute individual rows or unclaimed counts',async()=>{
+  const live=structuredClone(fallback);
+  live.at='2099-01-01';
+  live.groups=['お金','法律'].map(h=>({h,done:0,all:1,l:[['hidden row',['person'],'free']]}));
+  const nodes=await render(live);
+  assert.match(nodes.left.innerHTML,/2 left.*0 listed tasks/);
+  assert.doesNotMatch(nodes.jobs.innerHTML,/hidden row|person/);
+  nodes.lang.onclick();
+  assert.doesNotMatch(nodes.jobs.innerHTML,/hidden row|person/);
+});
+
+test('partial updates keep published translations and never rewind the evaluation',async()=>{
+  const clock={},live=structuredClone(fallback);
+  live.at='2099-01-01';
+  live.en[live.eval.h]='Current evaluation';
+  const nodes=await render(live,clock);
+  assert.equal(nodes['method-title'].textContent,'Current evaluation');
+  live.at='2099-01-02';
+  live.eval=undefined;
+  live.en={};
+  await clock.refresh();
+  assert.match(nodes.bars.innerHTML,/>Grow the app</);
+  assert.equal(nodes['method-title'].textContent,'Current evaluation');
+  assert.equal(nodes['evaluation-link'].hidden,false);
+});
+
+test('a bundled snapshot with the same timestamp cannot undo a live correction on disconnect',async()=>{
+  const at='2026-12-27T08:01:01+09:00';
+  const clock={now:Date.parse(at),static:{...fallback,activity:{at,l:[['Devin','near',1]]}}};
+  const live={...structuredClone(fallback),activity:{at,l:[['Gemini','run',1]]}};
+  live.groups=[{h:'訂正',all:4,done:3,l:[]}];
+  live.en[live.eval.h]='Corrected method';
+  const nodes=await render(live,clock);
+  assert.match(nodes.left.innerHTML,/1 left/);
+  clock.offline=true;
+  await clock.refresh();
+  assert.match(nodes.left.innerHTML,/1 left/);
+  assert.equal(nodes['method-title'].textContent,'Corrected method');
+  assert.match(nodes['activity-list'].innerHTML,/Gemini/);
+});
+
+test('a contradictory work total cannot replace a complete observation',async()=>{
+  const live=structuredClone(fallback);
+  live.at='2099-01-01';
+  for(const done of [0,1]){
+    live.groups=[{h:'仕事',all:done,done,l:[['listed',[],'free']]}];
+    const nodes=await render(live);
+    assert.ok(nodes.companyAt.textContent.includes(fallback.at));
+  }
+});
+
+test('unavailable sources do not count as healthy syncs or absence of gaps',async()=>{
+  const nodes=await render(null,{static:{}});
+  assert.doesNotMatch(nodes.cash.innerHTML,/最新/);
+  assert.match(nodes.cash.innerHTML,/未確認/);
+  assert.match(nodes.missing.innerHTML,/未確認/);
+  assert.doesNotMatch(nodes.missing.innerHTML,/ありません/);
 });
