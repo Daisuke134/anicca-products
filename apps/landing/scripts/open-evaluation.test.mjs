@@ -319,3 +319,31 @@ test('post snapshots follow their own clock on refresh and preserve corrections 
   await clock.refresh();
   assert.match(nodes.wins.innerHTML,/12本/);
 });
+
+test('aggregate store events and active subscriptions never imply a matched-user conversion',async()=>{
+  const live={...fallback,at:'2099-01-01',numbers:[
+    {name:'アメリカのApp Storeで見られた回数（1週間）',now:283,unit:'回',at:'2026-12-31'},
+    {name:'App Storeで見られた回数（1週間）',now:541,unit:'回',at:'2026-12-31'},
+    {name:'はじめて入れた人（1週間）',now:6,unit:'回',at:'2026-12-31'},
+    {name:'お金を払っている人',now:4,unit:'件',at:'2026-12-29'}
+  ]};
+  const clock={}, nodes=await render(live,clock);
+  for (const panel of [nodes.funnel,nodes.numbers]){
+    assert.doesNotMatch(panel.innerHTML,/が進んだ|%|283回|6人|4人|払っている人|入れた人/);
+    assert.match(panel.innerHTML,/541回/);
+    assert.match(panel.innerHTML,/6回/);
+    assert.match(panel.innerHTML,/4件/);
+    assert.match(panel.innerHTML,/2026-12-31/);
+    assert.match(panel.innerHTML,/2026-12-29/);
+  }
+  live.numbers.splice(1,1);
+  live.numbers[1].now=0;
+  live.numbers[2].now=null;
+  live.numbers[2].at='2026-12-31';
+  await clock.refresh();
+  for (const panel of [nodes.funnel,nodes.numbers]){
+    assert.doesNotMatch(panel.innerHTML,/283回|0件|%|が進んだ/);
+    assert.match(panel.innerHTML,/0回/);
+    assert.match(panel.innerHTML,/未確認/);
+  }
+});

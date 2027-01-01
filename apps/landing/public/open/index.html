@@ -47,8 +47,6 @@ h2.s{color:var(--h);font-size:22px;font-weight:900;margin:30px 0 4px}
 .step{border-top:1px solid var(--l);padding:12px 0}
 .step .lbl{font-weight:700;color:var(--h)}
 .step .num{font-size:24px;font-weight:900;color:var(--h)}
-.arrow{color:var(--o);font-weight:900;font-size:14px;padding:6px 0 6px 2px}
-.arrow.bad{color:var(--r)}
 .bar{margin:12px 0}
 .bar .top{display:flex;justify-content:space-between;gap:8px;font-weight:700;color:var(--h);font-size:15px}
 .bar .track{height:14px;border-radius:99px;background:var(--l);margin-top:6px;overflow:hidden}
@@ -140,8 +138,8 @@ a{color:var(--g)}
 <div id="xbest"></div>
 
 
-<h2 class="s">見た人が、払うまで</h2>
-<p class="lead">App Storeで見られてから、お金を払うまでの流れ。段の幅は同じではありません。数えている所がちがう段は、割合を出していません。</p>
+<h2 class="s">App Store と有料契約</h2>
+<p class="lead">それぞれ別の集計です。アプリを入れた人のうち何人が有料契約したかは、この数字からは分かりません。</p>
 <div id="funnel"></div>
 
 <h2 class="s">いちばん、ぬけている所</h2>
@@ -267,7 +265,6 @@ const get=(u,t=(/data\.json|metrics\.json/.test(u)?30000:9000),ns=false)=>{const
 const usd=v=>v==null?'—':'$'+Number(v).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
 const jpy=v=>v==null?'—':'¥'+Number(v).toLocaleString('ja-JP');
 const num=v=>v==null?'—':Number(v).toLocaleString('ja-JP');
-const pct=(a,b)=>(!b||a==null)?null:Math.round(a/b*1000)/10;
 function card(k,v,n,cls){return '<div class="card '+(cls||'')+'"><div class="k">'+k+'</div><div class="v">'+v+'</div>'+(n?'<div class="n">'+n+'</div>':'')+'</div>'}
 const ST={done:'できた',now:'いま',free:'手あき',wait:'待ち'};
 
@@ -302,30 +299,27 @@ function renderX(x){
 }
 
 function renderNumbers(co,mt){
-  const byName=n=>((co&&co.numbers)||[]).find(x=>x.name&&x.name.indexOf(n)>=0);
-  const pick=['お金を払っている人','毎月の売上の目安（MRR、アプリ）','App Storeで見られた回数（1週間）','はじめて入れた人（1週間）'];
-  let h='';
-  pick.forEach(n=>{const x=byName(n); if(!x) return;
-    const u=x.unit||'';
-    const v=(x.now==null)?(x.text||'—'):num(x.now)+u;
-    const goal=(x.goal==null)?'':(typeof x.goal==='number'?('目標 '+num(x.goal)+u):('目標 '+x.goal));
-    h+=card(esc(n),esc(v),esc(goal+(x.at?(' ・ '+x.at+' 時点'):'')));});
-  if(mt&&mt.totals&&mt.totals.mrr_usd!=null&&!byName('MRR')) h+=card('MRR（アプリ）',usd(mt.totals.mrr_usd),'metrics.json '+(mt.updated_at||''));
+  const seen='App Storeで見られた回数（1週間）',inst='はじめて入れた人（1週間）';
+  const pay='お金を払っている人',mrr='毎月の売上の目安（MRR、アプリ）';
+  const metrics=new Map();
+  for(const name of [pay,mrr,seen,inst]){
+    const x=co?.numbers.find(row=>row.name===name);
+    if(!x)continue;
+    const label=name===pay&&x.unit==='件'?'有料契約':name===inst&&x.unit==='回'?'初回ダウンロード（1週間）':name;
+    const value=x.now==null?(x.text||'未確認'):num(x.now)+(x.unit||'');
+    const at=x.at?x.at+' 時点':'日時未確認';
+    const goal=x.goal==null?'':'目標 '+(typeof x.goal==='number'?num(x.goal)+(x.unit||''):x.goal)+' ・ ';
+    metrics.set(name,{label:esc(label),value:esc(value),at:esc(at),goal:esc(goal)});
+  }
+  let h=Array.from(metrics.values(),m=>card(m.label,m.value,m.goal+m.at)).join('');
+  if(mt?.totals?.mrr_usd!=null&&!metrics.has(mrr))h+=card('MRR（アプリ）',usd(mt.totals.mrr_usd),'metrics.json '+esc(mt.updated_at));
   $('numbers').innerHTML=h||card('数字','読めませんでした','時間をおいて開き直してください');
-}
 
-function renderFunnel(co){
-  const byName=n=>((co&&co.numbers)||[]).find(x=>x.name&&x.name.indexOf(n)>=0);
-  const seen=byName('App Storeで見られた回数'),inst=byName('はじめて入れた人'),pay=byName('お金を払っている人');
-  const steps=[];
-  if(seen) steps.push({l:'App Storeで見られた（1週間）',v:seen.now,u:'回'});
-  if(inst) steps.push({l:'はじめて入れた（1週間）',v:inst.now,u:'人'});
-  if(pay) steps.push({l:'いま、お金を払っている',v:pay.now,u:'人'});
-  if(steps.length<2){$('funnel').innerHTML='<div class="card">まだ読めていません。</div>';return}
-  let h='<div class="card">';
-  steps.forEach((s,i)=>{h+='<div class="step"><div class="lbl">'+esc(s.l)+'</div><div class="num">'+num(s.v)+esc(s.u)+'</div></div>';
-    if(i<steps.length-1){const p=pct(steps[i+1].v,s.v);h+='<div class="arrow'+(p!==null&&p<10?' bad':'')+'">↓ '+(p===null?'—':p+'%')+' が進んだ</div>';}});
-  $('funnel').innerHTML=h+'</div>';
+  // These totals have no cohort join, even when the reporting dates coincide.
+  const rows=[seen,inst,pay].map(name=>metrics.get(name)).filter(Boolean);
+  $('funnel').innerHTML='<div class="card">'+(rows.map(m=>
+    '<div class="step"><div class="lbl">'+m.label+'</div><div class="num">'+m.value+'</div><div class="n">'+m.at+'</div></div>'
+  ).join('')||'未確認')+'</div>';
 }
 
 function renderGaps(d){
@@ -635,7 +629,7 @@ function selectCompany(local,live){
 let d,mt;
 const safe=(fn,...a)=>{try{fn(...a)}catch(e){console.warn('Cannot render',fn.name)}};
 function renderCompany(co){
-  safe(renderWins);safe(renderNumbers,co,mt);safe(renderFunnel,co);safe(renderMissing,d,co);
+  safe(renderWins);safe(renderNumbers,co,mt);safe(renderMissing,d,co);
   safe(renderApp,co);safe(renderWork,co);safe(renderMoney,d,co,mt);safe(renderMore,co);
 }
 async function refreshCompany(){
