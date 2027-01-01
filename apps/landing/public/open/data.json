@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2027-01-01 22:10 JST",
+ "updated_at": "2027-01-01 22:19 JST",
  "month": "2027-01",
  "currency": "USD",
  "sources_line": "Stripe, RevenueCat, Capafy notices, Coconala, Base chain, receipts",
@@ -707,8 +707,8 @@
  },
  "coverage_note": "Status: 34 platforms, 68 social (summary), 6 apps+funnels (ASC 2026-12-31T21:41:15Z), rankings 2027-01-01, TikTok 2027-01-01, LinkedIn 2026-12-14, funnel n=12; Jan costs $0 partial.",
  "currency_note": "USD only. This file contains no non-USD currency amounts.",
- "coverage_status_1line": "Status: 2027-01-01 22:10 JST box refresh; MRR $12.34 verified from metrics 2026-12-22 21:26 JST; revenue/cost/GP and app/social sections carried from the last full build 2027-01-01 19:54 JST.",
- "daily_change_1line": "latest: box refresh 2027-01-01 22:10 JST — MRR re-verified $12.34; other sections from last full build 2027-01-01 19:54 JST.",
+ "coverage_status_1line": "Status: 2027-01-01 22:19 JST box refresh; MRR $12.34 verified from metrics 2026-12-22 21:26 JST; revenue/cost/GP and app/social sections carried from the last full build 2027-01-01 19:54 JST.",
+ "daily_change_1line": "latest: box refresh 2027-01-01 22:19 JST — MRR re-verified $12.34; other sections from last full build 2027-01-01 19:54 JST.",
  "daily_trend_note": "Yesterday to today: Rev $31.81 unchanged; costs $1,617.13, profit -$1,585.32; SEO 5/7; GEO 0; IG 2/3 x6, monk 1/3, app2 missing, Threads 77 unconfirmed, LinkedIn 2/3.",
  "apps_breakdown": [
   {
@@ -1067,31 +1067,31 @@
  },
  "app_store_analytics": {
   "source": "App Store Connect Analytics Reports",
-  "measured_at": "2027-01-01T11:16:40.683Z",
+  "measured_at": "2027-01-01T13:15:27.299Z",
   "period": {
-   "start_date": "2026-12-24",
-   "end_date": "2026-12-30",
-   "processing_date": "2026-12-31"
+   "start_date": "2026-12-25",
+   "end_date": "2026-12-31",
+   "processing_date": "2027-01-01"
   },
   "coverage": {
    "app_days_expected": 42,
-   "discovery_app_days": 42,
-   "download_app_days": 18
+   "discovery_app_days": 36,
+   "download_app_days": 19
   },
   "summary": {
    "discovery": {
-    "impressions": 1250,
+    "impressions": 1095,
     "unique_impressions": null,
-    "page_views": 161,
+    "page_views": 148,
     "unique_page_views": null,
-    "taps": 90,
+    "taps": 83,
     "unique_taps": null
    },
    "downloads": {
-    "events": 528,
+    "events": 450,
     "unique_events": null,
-    "first_time": 25,
-    "auto_update": 488,
+    "first_time": 24,
+    "auto_update": 411,
     "manual_update": 7,
     "redownload": 5,
     "restore": 3,
@@ -35425,9 +35425,9 @@
      },
      {
       "date": "2026-12-30",
-      "processing_date": "2026-12-31",
+      "processing_date": "2027-01-01",
       "discovery_processing_date": "2026-12-31",
-      "downloads_processing_date": "2026-12-31",
+      "downloads_processing_date": "2027-01-01",
       "discovery": {
        "impressions": 41,
        "unique_impressions": null,
@@ -35836,38 +35836,10 @@
          "App Version": "1.15.5",
          "Device": "iPhone",
          "Platform Version": "iOS 26.6",
-         "Source Type": "App Store search",
-         "Page Type": "Product page",
-         "Pre-Order": "",
-         "Territory": "IT",
-         "Counts": "2"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 26.5",
          "Source Type": "App referrer",
-         "Page Type": "Store sheet",
+         "Page Type": "No page",
          "Pre-Order": "",
          "Territory": "JP",
-         "Counts": "2"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 27.2",
-         "Source Type": "App Store search",
-         "Page Type": "Product page",
-         "Pre-Order": "",
-         "Territory": "PL",
          "Counts": "1"
         },
         {
@@ -35879,20 +35851,6 @@
          "Device": "iPhone",
          "Platform Version": "iOS 26.6",
          "Source Type": "App referrer",
-         "Page Type": "Store sheet",
-         "Pre-Order": "",
-         "Territory": "JP",
-         "Counts": "2"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 27.3",
-         "Source Type": "App referrer",
          "Page Type": "Product page",
          "Pre-Order": "",
          "Territory": "JP",
@@ -35904,9 +35862,9 @@
          "App Apple Identifier": "6755129214",
          "Download Type": "Auto-update",
          "App Version": "1.15.5",
-         "Device": "iPad",
-         "Platform Version": "iOS 16.6",
-         "Source Type": "App Store search",
+         "Device": "iPhone",
+         "Platform Version": "iOS 26.4",
+         "Source Type": "App referrer",
          "Page Type": "No page",
          "Pre-Order": "",
          "Territory": "JP",
@@ -35920,221 +35878,11 @@
          "App Version": "1.15.5",
          "Device": "iPhone",
          "Platform Version": "iOS 27.3",
-         "Source Type": "App Store search",
-         "Page Type": "No page",
-         "Pre-Order": "",
-         "Territory": "AU",
-         "Counts": "1"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 27.2",
-         "Source Type": "App Store search",
-         "Page Type": "Product page",
-         "Pre-Order": "",
-         "Territory": "IT",
-         "Counts": "1"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 27.0",
-         "Source Type": "App Store search",
-         "Page Type": "No page",
-         "Pre-Order": "",
-         "Territory": "JP",
-         "Counts": "2"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 27.2",
-         "Source Type": "App Store browse",
-         "Page Type": "Store sheet",
-         "Pre-Order": "",
-         "Territory": "JP",
-         "Counts": "2"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 26.6",
-         "Source Type": "App Store search",
+         "Source Type": "App referrer",
          "Page Type": "No page",
          "Pre-Order": "",
          "Territory": "GB",
          "Counts": "1"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 27.2",
-         "Source Type": "App referrer",
-         "Page Type": "Product page",
-         "Pre-Order": "",
-         "Territory": "JP",
-         "Counts": "1"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 26.5",
-         "Source Type": "App Store search",
-         "Page Type": "No page",
-         "Pre-Order": "",
-         "Territory": "JP",
-         "Counts": "2"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 26.6",
-         "Source Type": "App Store search",
-         "Page Type": "No page",
-         "Pre-Order": "",
-         "Territory": "US",
-         "Counts": "1"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 27.2",
-         "Source Type": "App referrer",
-         "Page Type": "No page",
-         "Pre-Order": "",
-         "Territory": "JP",
-         "Counts": "2"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 18.7",
-         "Source Type": "App referrer",
-         "Page Type": "Product page",
-         "Pre-Order": "",
-         "Territory": "JP",
-         "Counts": "1"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPad",
-         "Platform Version": "iOS 27.2",
-         "Source Type": "App referrer",
-         "Page Type": "Store sheet",
-         "Pre-Order": "",
-         "Territory": "JP",
-         "Counts": "2"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 27.4",
-         "Source Type": "App Store search",
-         "Page Type": "No page",
-         "Pre-Order": "",
-         "Territory": "JP",
-         "Counts": "1"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 27.2",
-         "Source Type": "App referrer",
-         "Page Type": "Store sheet",
-         "Pre-Order": "",
-         "Territory": "US",
-         "Counts": "1"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 26.2",
-         "Source Type": "App referrer",
-         "Page Type": "Store sheet",
-         "Pre-Order": "",
-         "Territory": "JP",
-         "Counts": "1"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 27.2",
-         "Source Type": "App referrer",
-         "Page Type": "Store sheet",
-         "Pre-Order": "",
-         "Territory": "JP",
-         "Counts": "15"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 27.2",
-         "Source Type": "App Store search",
-         "Page Type": "No page",
-         "Pre-Order": "",
-         "Territory": "US",
-         "Counts": "3"
         },
         {
          "Date": "2026-12-30",
@@ -36187,65 +35935,9 @@
          "Device": "iPhone",
          "Platform Version": "iOS 27.2",
          "Source Type": "App Store search",
-         "Page Type": "No page",
-         "Pre-Order": "",
-         "Territory": "JP",
-         "Counts": "14"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 27.3",
-         "Source Type": "App referrer",
-         "Page Type": "No page",
-         "Pre-Order": "",
-         "Territory": "GB",
-         "Counts": "1"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 26.4",
-         "Source Type": "App referrer",
-         "Page Type": "No page",
-         "Pre-Order": "",
-         "Territory": "JP",
-         "Counts": "1"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 26.6",
-         "Source Type": "App referrer",
-         "Page Type": "Store sheet",
-         "Pre-Order": "",
-         "Territory": "US",
-         "Counts": "1"
-        },
-        {
-         "Date": "2026-12-30",
-         "App Name": "Anicca – Buddhist Hard Days",
-         "App Apple Identifier": "6755129214",
-         "Download Type": "Auto-update",
-         "App Version": "1.15.5",
-         "Device": "iPhone",
-         "Platform Version": "iOS 26.6",
-         "Source Type": "App referrer",
          "Page Type": "Product page",
          "Pre-Order": "",
-         "Territory": "JP",
+         "Territory": "IT",
          "Counts": "1"
         },
         {
@@ -36255,12 +35947,12 @@
          "Download Type": "Auto-update",
          "App Version": "1.15.5",
          "Device": "iPhone",
-         "Platform Version": "iOS 26.6",
-         "Source Type": "App referrer",
+         "Platform Version": "iOS 27.0",
+         "Source Type": "App Store search",
          "Page Type": "No page",
          "Pre-Order": "",
          "Territory": "JP",
-         "Counts": "1"
+         "Counts": "2"
         },
         {
          "Date": "2026-12-30",
@@ -36285,35 +35977,533 @@
          "Device": "iPhone",
          "Platform Version": "iOS 27.2",
          "Source Type": "App referrer",
+         "Page Type": "Product page",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 18.7",
+         "Source Type": "App referrer",
+         "Page Type": "Product page",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.2",
+         "Source Type": "App referrer",
+         "Page Type": "No page",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "2"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 26.6",
+         "Source Type": "App Store search",
          "Page Type": "No page",
          "Pre-Order": "",
          "Territory": "US",
          "Counts": "1"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.2",
+         "Source Type": "App referrer",
+         "Page Type": "No page",
+         "Pre-Order": "",
+         "Territory": "US",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.2",
+         "Source Type": "App referrer",
+         "Page Type": "Store sheet",
+         "Pre-Order": "",
+         "Territory": "US",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 26.6",
+         "Source Type": "App referrer",
+         "Page Type": "Store sheet",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "2"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPad",
+         "Platform Version": "iOS 16.6",
+         "Source Type": "App Store search",
+         "Page Type": "No page",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.3",
+         "Source Type": "App referrer",
+         "Page Type": "Product page",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.3",
+         "Source Type": "App Store search",
+         "Page Type": "No page",
+         "Pre-Order": "",
+         "Territory": "AU",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 26.6",
+         "Source Type": "App Store search",
+         "Page Type": "Product page",
+         "Pre-Order": "",
+         "Territory": "IT",
+         "Counts": "2"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.2",
+         "Source Type": "App Store search",
+         "Page Type": "No page",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "14"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 26.5",
+         "Source Type": "App referrer",
+         "Page Type": "Store sheet",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "2"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.2",
+         "Source Type": "App Store search",
+         "Page Type": "Product page",
+         "Pre-Order": "",
+         "Territory": "PL",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.2",
+         "Source Type": "App Store browse",
+         "Page Type": "Store sheet",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "2"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 26.6",
+         "Source Type": "App referrer",
+         "Page Type": "Store sheet",
+         "Pre-Order": "",
+         "Territory": "US",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.2",
+         "Source Type": "App referrer",
+         "Page Type": "Store sheet",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "15"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 26.6",
+         "Source Type": "App Store search",
+         "Page Type": "No page",
+         "Pre-Order": "",
+         "Territory": "GB",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 26.2",
+         "Source Type": "App referrer",
+         "Page Type": "Store sheet",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 26.5",
+         "Source Type": "App Store search",
+         "Page Type": "No page",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "2"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPad",
+         "Platform Version": "iOS 27.2",
+         "Source Type": "App referrer",
+         "Page Type": "Store sheet",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "2"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.4",
+         "Source Type": "App Store search",
+         "Page Type": "No page",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-30",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.2",
+         "Source Type": "App Store search",
+         "Page Type": "No page",
+         "Pre-Order": "",
+         "Territory": "US",
+         "Counts": "3"
+        }
+       ]
+      }
+     },
+     {
+      "date": "2026-12-31",
+      "processing_date": "2027-01-01",
+      "discovery_processing_date": null,
+      "downloads_processing_date": "2027-01-01",
+      "discovery": null,
+      "downloads": {
+       "events": 15,
+       "unique_events": null,
+       "first_time": 1,
+       "auto_update": 13,
+       "manual_update": null,
+       "redownload": 1,
+       "restore": null,
+       "other": null
+      },
+      "source_rows": {
+       "discovery": [],
+       "downloads": [
+        {
+         "Date": "2026-12-31",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPad",
+         "Platform Version": "iOS 16.7",
+         "Source Type": "App Store search",
+         "Page Type": "No page",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "2"
+        },
+        {
+         "Date": "2026-12-31",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPad",
+         "Platform Version": "iOS 16.6",
+         "Source Type": "App Store search",
+         "Page Type": "No page",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-31",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 26.5",
+         "Source Type": "App referrer",
+         "Page Type": "No page",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-31",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.2",
+         "Source Type": "App referrer",
+         "Page Type": "Product page",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-31",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.2",
+         "Source Type": "App Store search",
+         "Page Type": "No page",
+         "Pre-Order": "",
+         "Territory": "CZ",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-31",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 26.5",
+         "Source Type": "App Store search",
+         "Page Type": "No page",
+         "Pre-Order": "",
+         "Territory": "US",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-31",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "First-time download",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 26.6",
+         "Source Type": "App Store search",
+         "Page Type": "Product page",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-31",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 26.6",
+         "Source Type": "App referrer",
+         "Page Type": "Store sheet",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "2"
+        },
+        {
+         "Date": "2026-12-31",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Redownload",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.3",
+         "Source Type": "App Store search",
+         "Page Type": "Product page",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-31",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 18.7",
+         "Source Type": "App referrer",
+         "Page Type": "No page",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-31",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.2",
+         "Source Type": "App Store search",
+         "Page Type": "Product page",
+         "Pre-Order": "",
+         "Territory": "US",
+         "Counts": "1"
+        },
+        {
+         "Date": "2026-12-31",
+         "App Name": "Anicca – Buddhist Hard Days",
+         "App Apple Identifier": "6755129214",
+         "Download Type": "Auto-update",
+         "App Version": "1.15.5",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.2",
+         "Source Type": "App Store search",
+         "Page Type": "No page",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "2"
         }
        ]
       }
      }
     ],
     "metrics": {
-     "impressions": 541,
+     "impressions": 469,
      "unique_impressions": null,
-     "page_views": 39,
+     "page_views": 33,
      "unique_page_views": null,
-     "taps": 27,
+     "taps": 24,
      "unique_taps": null
     },
     "download_metrics": {
-     "events": 471,
+     "events": 393,
      "unique_events": null,
      "first_time": 6,
-     "auto_update": 458,
+     "auto_update": 380,
      "manual_update": 3,
      "redownload": 3,
      "restore": 1,
      "other": null
     },
-    "download_events": 471,
-    "discovery_days": 7,
+    "download_events": 393,
+    "discovery_days": 6,
     "download_days": 7
    },
    {
@@ -52793,28 +52983,64 @@
        ],
        "downloads": []
       }
+     },
+     {
+      "date": "2026-12-31",
+      "processing_date": "2027-01-01",
+      "discovery_processing_date": null,
+      "downloads_processing_date": "2027-01-01",
+      "discovery": null,
+      "downloads": {
+       "events": 1,
+       "unique_events": null,
+       "first_time": 1,
+       "auto_update": null,
+       "manual_update": null,
+       "redownload": null,
+       "restore": null,
+       "other": null
+      },
+      "source_rows": {
+       "discovery": [],
+       "downloads": [
+        {
+         "Date": "2026-12-31",
+         "App Name": "Dhamma Quotes: Buddha Quotes",
+         "App Apple Identifier": "6757726663",
+         "Download Type": "First-time download",
+         "App Version": "1.2.2",
+         "Device": "iPhone",
+         "Platform Version": "iOS 26.2",
+         "Source Type": "App referrer",
+         "Page Type": "Product page",
+         "Pre-Order": "",
+         "Territory": "DK",
+         "Counts": "1"
+        }
+       ]
+      }
      }
     ],
     "metrics": {
-     "impressions": 171,
+     "impressions": 147,
      "unique_impressions": null,
      "page_views": 3,
      "unique_page_views": null,
-     "taps": 1,
+     "taps": null,
      "unique_taps": null
     },
     "download_metrics": {
-     "events": 3,
+     "events": 2,
      "unique_events": null,
      "first_time": 1,
-     "auto_update": 1,
+     "auto_update": null,
      "manual_update": null,
      "redownload": null,
      "restore": 1,
      "other": null
     },
-    "download_events": 3,
-    "discovery_days": 7,
+    "download_events": 2,
+    "discovery_days": 6,
     "download_days": 2
    },
    {
@@ -58992,10 +59218,22 @@
        ],
        "downloads": []
       }
+     },
+     {
+      "date": "2026-12-31",
+      "processing_date": null,
+      "discovery_processing_date": null,
+      "downloads_processing_date": null,
+      "discovery": null,
+      "downloads": null,
+      "source_rows": {
+       "discovery": [],
+       "downloads": []
+      }
      }
     ],
     "metrics": {
-     "impressions": 66,
+     "impressions": 60,
      "unique_impressions": null,
      "page_views": 7,
      "unique_page_views": null,
@@ -59013,7 +59251,7 @@
      "other": null
     },
     "download_events": 1,
-    "discovery_days": 7,
+    "discovery_days": 6,
     "download_days": 1
    },
    {
@@ -64049,14 +64287,26 @@
        ],
        "downloads": []
       }
+     },
+     {
+      "date": "2026-12-31",
+      "processing_date": null,
+      "discovery_processing_date": null,
+      "downloads_processing_date": null,
+      "discovery": null,
+      "downloads": null,
+      "source_rows": {
+       "discovery": [],
+       "downloads": []
+      }
      }
     ],
     "metrics": {
-     "impressions": 54,
+     "impressions": 33,
      "unique_impressions": null,
-     "page_views": 9,
+     "page_views": 5,
      "unique_page_views": null,
-     "taps": 2,
+     "taps": null,
      "unique_taps": null
     },
     "download_metrics": {
@@ -64070,7 +64320,7 @@
      "other": null
     },
     "download_events": null,
-    "discovery_days": 7,
+    "discovery_days": 6,
     "download_days": 0
    },
    {
@@ -80653,9 +80903,9 @@
      },
      {
       "date": "2026-12-30",
-      "processing_date": "2026-12-31",
+      "processing_date": "2027-01-01",
       "discovery_processing_date": "2026-12-31",
-      "downloads_processing_date": "2026-12-31",
+      "downloads_processing_date": "2027-01-01",
       "discovery": {
        "impressions": 46,
        "unique_impressions": null,
@@ -80974,28 +81224,64 @@
         }
        ]
       }
+     },
+     {
+      "date": "2026-12-31",
+      "processing_date": "2027-01-01",
+      "discovery_processing_date": null,
+      "downloads_processing_date": "2027-01-01",
+      "discovery": null,
+      "downloads": {
+       "events": 1,
+       "unique_events": null,
+       "first_time": null,
+       "auto_update": 1,
+       "manual_update": null,
+       "redownload": null,
+       "restore": null,
+       "other": null
+      },
+      "source_rows": {
+       "discovery": [],
+       "downloads": [
+        {
+         "Date": "2026-12-31",
+         "App Name": "Honne: Text Message Decoder",
+         "App Apple Identifier": "6759667221",
+         "Download Type": "Auto-update",
+         "App Version": "1.0.7",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.2",
+         "Source Type": "App Store search",
+         "Page Type": "No page",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "1"
+        }
+       ]
+      }
      }
     ],
     "metrics": {
-     "impressions": 198,
+     "impressions": 177,
      "unique_impressions": null,
-     "page_views": 7,
+     "page_views": 5,
      "unique_page_views": null,
-     "taps": 3,
+     "taps": 2,
      "unique_taps": null
     },
     "download_metrics": {
      "events": 3,
      "unique_events": null,
-     "first_time": 3,
-     "auto_update": null,
+     "first_time": 2,
+     "auto_update": 1,
      "manual_update": null,
      "redownload": null,
      "restore": null,
      "other": null
     },
     "download_events": 3,
-    "discovery_days": 7,
+    "discovery_days": 6,
     "download_days": 3
    },
    {
@@ -89644,9 +89930,9 @@
      },
      {
       "date": "2026-12-30",
-      "processing_date": "2026-12-31",
+      "processing_date": "2027-01-01",
       "discovery_processing_date": "2026-12-31",
-      "downloads_processing_date": "2026-12-31",
+      "downloads_processing_date": "2027-01-01",
       "discovery": {
        "impressions": 14,
        "unique_impressions": null,
@@ -89790,10 +90076,10 @@
          "Device": "iPhone",
          "Platform Version": "iOS 27.2",
          "Source Type": "App referrer",
-         "Page Type": "Store sheet",
+         "Page Type": "Product page",
          "Pre-Order": "",
          "Territory": "JP",
-         "Counts": "2"
+         "Counts": "6"
         },
         {
          "Date": "2026-12-30",
@@ -89804,10 +90090,10 @@
          "Device": "iPhone",
          "Platform Version": "iOS 27.2",
          "Source Type": "App referrer",
-         "Page Type": "Product page",
+         "Page Type": "Store sheet",
          "Pre-Order": "",
          "Territory": "JP",
-         "Counts": "6"
+         "Counts": "2"
         },
         {
          "Date": "2026-12-30",
@@ -89825,29 +90111,65 @@
         }
        ]
       }
+     },
+     {
+      "date": "2026-12-31",
+      "processing_date": "2027-01-01",
+      "discovery_processing_date": null,
+      "downloads_processing_date": "2027-01-01",
+      "discovery": null,
+      "downloads": {
+       "events": 1,
+       "unique_events": null,
+       "first_time": null,
+       "auto_update": 1,
+       "manual_update": null,
+       "redownload": null,
+       "restore": null,
+       "other": null
+      },
+      "source_rows": {
+       "discovery": [],
+       "downloads": [
+        {
+         "Date": "2026-12-31",
+         "App Name": "STUDIO CHERIE",
+         "App Apple Identifier": "6766485903",
+         "Download Type": "Auto-update",
+         "App Version": "1.0.14",
+         "Device": "iPhone",
+         "Platform Version": "iOS 27.2",
+         "Source Type": "App referrer",
+         "Page Type": "Store sheet",
+         "Pre-Order": "",
+         "Territory": "JP",
+         "Counts": "1"
+        }
+       ]
+      }
      }
     ],
     "metrics": {
-     "impressions": 220,
+     "impressions": 209,
      "unique_impressions": null,
-     "page_views": 96,
+     "page_views": 95,
      "unique_page_views": null,
      "taps": 57,
      "unique_taps": null
     },
     "download_metrics": {
-     "events": 50,
+     "events": 51,
      "unique_events": null,
      "first_time": 15,
-     "auto_update": 29,
+     "auto_update": 30,
      "manual_update": 4,
      "redownload": 2,
      "restore": null,
      "other": null
     },
-    "download_events": 50,
-    "discovery_days": 7,
-    "download_days": 5
+    "download_events": 51,
+    "discovery_days": 6,
+    "download_days": 6
    }
   ]
  },
@@ -89903,7 +90225,7 @@
   "anicca_ios": {
    "status": "ok",
    "source": "Mixpanel Raw Event Export API",
-   "observed_at": "2027-01-01T11:16:42.906Z",
+   "observed_at": "2027-01-01T13:15:31.994Z",
    "app_id": "ai.anicca.app.ios",
    "app_environment": "production",
    "data_from": "2026-12-24",
@@ -90271,8 +90593,8 @@
  },
  "store_funnel": {
   "version": 1,
-  "observed_at": "2027-01-01 22:10 JST",
-  "observed_at_iso": "2027-01-01T22:10:58.327985+09:00",
+  "observed_at": "2027-01-01 22:19 JST",
+  "observed_at_iso": "2027-01-01T22:19:20.521365+09:00",
   "dashboard": "https://aniccaai.com/open/",
   "sources": {
    "asc": "App Store Connect Analytics (Discovery and Downloads Standard) already on this dashboard; first-time downloads are Apple first-time units, not RevenueCat new customers.",
@@ -90281,8 +90603,8 @@
   },
   "windows": {
    "asc": {
-    "measured_at": "2027-01-01T11:16:40.683Z",
-    "period": "2026-12-24 to 2026-12-30",
+    "measured_at": "2027-01-01T13:15:27.299Z",
+    "period": "2026-12-25 to 2026-12-31",
     "note": "rebuilt from app_store_analytics in this refresh"
    },
    "revenuecat": {
@@ -90297,13 +90619,13 @@
     "revenuecat_project_id": "projbb7b9d1b",
     "asc": {
      "status": "measured",
-     "period": "2026-12-24 to 2026-12-30",
-     "impressions": 541,
-     "page_views": 39,
-     "taps": 27,
+     "period": "2026-12-25 to 2026-12-31",
+     "impressions": 469,
+     "page_views": 33,
+     "taps": 24,
      "first_time_downloads": 6,
-     "download_events": 471,
-     "discovery_days": 7,
+     "download_events": 393,
+     "discovery_days": 6,
      "download_days": 4,
      "note": "downloads cover 4 of 7 days; Apple had not processed the rest at read time"
     },
@@ -90328,7 +90650,7 @@
      "trial_starts_window": null,
      "revenue_window_usd": null,
      "transactions_window": null,
-     "refreshed_at": "2027-01-01 22:10 JST",
+     "refreshed_at": "2027-01-01 22:19 JST",
      "note": "Charts mark the current day incomplete; those points are excluded. A blank value means RevenueCat returned no complete point for that measure, or the app has no separate RevenueCat segment."
     },
     "coverage": {
@@ -90347,15 +90669,15 @@
     "revenuecat_project_id": "projcfa60dd8",
     "asc": {
      "status": "measured",
-     "period": "2026-12-24 to 2026-12-30",
-     "impressions": 198,
-     "page_views": 7,
-     "taps": 3,
-     "first_time_downloads": 3,
+     "period": "2026-12-25 to 2026-12-31",
+     "impressions": 177,
+     "page_views": 5,
+     "taps": 2,
+     "first_time_downloads": 2,
      "download_events": 3,
-     "discovery_days": 7,
-     "download_days": 3,
-     "note": "downloads cover 3 of 7 days; Apple had not processed the rest at read time"
+     "discovery_days": 6,
+     "download_days": 2,
+     "note": "downloads cover 2 of 7 days; Apple had not processed the rest at read time"
     },
     "revenuecat": {
      "status": "measured",
@@ -90378,7 +90700,7 @@
      "trial_starts_window": 1.0,
      "revenue_window_usd": null,
      "transactions_window": null,
-     "refreshed_at": "2027-01-01 22:10 JST",
+     "refreshed_at": "2027-01-01 22:19 JST",
      "note": "Charts mark the current day incomplete; those points are excluded. A blank value means RevenueCat returned no complete point for that measure, or the app has no separate RevenueCat segment."
     },
     "coverage": {
@@ -90397,13 +90719,13 @@
     "revenuecat_project_id": "proj86624956",
     "asc": {
      "status": "measured",
-     "period": "2026-12-24 to 2026-12-30",
-     "impressions": 171,
+     "period": "2026-12-25 to 2026-12-31",
+     "impressions": 147,
      "page_views": 3,
-     "taps": 1,
+     "taps": 0,
      "first_time_downloads": 1,
-     "download_events": 3,
-     "discovery_days": 7,
+     "download_events": 2,
+     "discovery_days": 6,
      "download_days": 1,
      "note": "downloads cover 1 of 7 days; Apple had not processed the rest at read time"
     },
@@ -90442,13 +90764,13 @@
     "revenuecat_project_id": "proj77301666",
     "asc": {
      "status": "measured",
-     "period": "2026-12-24 to 2026-12-30",
-     "impressions": 54,
-     "page_views": 9,
-     "taps": 2,
+     "period": "2026-12-25 to 2026-12-31",
+     "impressions": 33,
+     "page_views": 5,
+     "taps": 0,
      "first_time_downloads": 0,
      "download_events": 0,
-     "discovery_days": 7,
+     "discovery_days": 6,
      "download_days": 0,
      "note": "downloads cover 0 of 7 days; Apple had not processed the rest at read time"
     },
@@ -90473,7 +90795,7 @@
      "trial_starts_window": null,
      "revenue_window_usd": null,
      "transactions_window": null,
-     "refreshed_at": "2027-01-01 22:10 JST",
+     "refreshed_at": "2027-01-01 22:19 JST",
      "note": "Charts mark the current day incomplete; those points are excluded. A blank value means RevenueCat returned no complete point for that measure, or the app has no separate RevenueCat segment."
     },
     "coverage": {
@@ -90492,13 +90814,13 @@
     "revenuecat_project_id": "proj7aaf9429",
     "asc": {
      "status": "measured",
-     "period": "2026-12-24 to 2026-12-30",
-     "impressions": 66,
+     "period": "2026-12-25 to 2026-12-31",
+     "impressions": 60,
      "page_views": 7,
      "taps": 0,
      "first_time_downloads": 0,
      "download_events": 1,
-     "discovery_days": 7,
+     "discovery_days": 6,
      "download_days": 0,
      "note": "downloads cover 0 of 7 days; Apple had not processed the rest at read time"
     },
@@ -90537,13 +90859,13 @@
     "revenuecat_project_id": "projc98adb88",
     "asc": {
      "status": "measured",
-     "period": "2026-12-24 to 2026-12-30",
-     "impressions": 220,
-     "page_views": 96,
+     "period": "2026-12-25 to 2026-12-31",
+     "impressions": 209,
+     "page_views": 95,
      "taps": 57,
      "first_time_downloads": 15,
-     "download_events": 50,
-     "discovery_days": 7,
+     "download_events": 51,
+     "discovery_days": 6,
      "download_days": 4,
      "note": "downloads cover 4 of 7 days; Apple had not processed the rest at read time"
     },
@@ -90582,11 +90904,11 @@
    "RevenueCat new customers are not installs and are not shown as the install step.",
    "Paid conversions in the last 28 days are not a single RevenueCat count here; 28-day proceeds are $0 on all six apps, and paid subscription counts are stock.",
    "Renewals are not a separate published number; churned actives and active subscriptions stand in for retention.",
-   "2027-01-01 22:10 JST: App Store impressions / page views / first-time downloads rebuilt from the 2026-12-24 to 2026-12-30 window. RevenueCat rows are unchanged from the 2026-11-11 13:53 JST build.",
-   "2027-01-01 22:10 JST: RevenueCat charts read from metrics.json (observed 2026-12-29T11:59:10Z, window 2026-11-30 to 2026-12-29 (daily))."
+   "2027-01-01 22:19 JST: App Store impressions / page views / first-time downloads rebuilt from the 2026-12-25 to 2026-12-31 window. RevenueCat rows are unchanged from the 2026-11-11 13:53 JST build.",
+   "2027-01-01 22:19 JST: RevenueCat charts read from metrics.json (observed 2026-12-29T11:59:10Z, window 2026-11-30 to 2026-12-29 (daily))."
   ],
   "revenuecat_carried_from": "2026-11-11 13:53 JST",
-  "revenuecat_refreshed_at": "2027-01-01 22:10 JST",
+  "revenuecat_refreshed_at": "2027-01-01 22:19 JST",
   "revenuecat_refreshed_apps": 3,
   "revenuecat_stale_apps": [
    "Dhamma Quotes",
@@ -91235,9 +91557,9 @@
  "source_month": "2026-11",
  "source_updated_at": "2026-12-22 21:26 JST",
  "box_refresh": {
-  "at": "2027-01-01 22:10 JST",
-  "by": "ci (github actions) refresh_open_data.py (T1211-1430-DASH-OPEN-REFRESH)",
-  "runner": "ci (github actions)",
+  "at": "2027-01-01 22:19 JST",
+  "by": "box refresh_open_data.py (T1211-1430-DASH-OPEN-REFRESH)",
+  "runner": "box",
   "mrr_usd": 12.34,
   "mrr_source": "metrics.json 2026-12-22 21:26 JST mrr_breakdown",
   "preserved_rich_sections": [
@@ -91254,7 +91576,7 @@
   ],
   "full_build_at": "2027-01-01 19:54 JST",
   "full_build_by": "anicca-open-dashboard-loop scheduled frame",
-  "note": "updated_at + MRR re-verified by the ci (github actions) runner; revenue/cost/GP and the app/social/winner sections are carried from the last full build (2027-01-01 19:54 JST, anicca-open-dashboard-loop scheduled frame); this refresh does not rebuild them.",
+  "note": "updated_at + MRR re-verified by the box runner; revenue/cost/GP and the app/social/winner sections are carried from the last full build (2027-01-01 19:54 JST, anicca-open-dashboard-loop scheduled frame); this refresh does not rebuild them.",
   "bank": {
    "jpy": 323315,
    "as_of": "2026-11-26 08:44 JST",
@@ -91281,12 +91603,12 @@
   "note": "Verified participant ratings unavailable."
  },
  "staleness": {
-  "generated_at": "2027-01-01 22:10 JST",
+  "generated_at": "2027-01-01 22:19 JST",
   "thresholds_hours": {
    "fresh": 24,
    "stale": 72
   },
-  "worst_age_hours": 1390.2,
+  "worst_age_hours": 1390.3,
   "stale_sections": [
    "product_analytics.anicca_ios.funnel",
    "rankings.seo.gsc",
@@ -91308,47 +91630,47 @@
   "sections": [
    {
     "section": "app_store_analytics",
-    "as_of": "2027-01-01T11:16:40.683Z",
-    "age_hours": 1.9,
+    "as_of": "2027-01-01T13:15:27.299Z",
+    "age_hours": 0.1,
     "status": "fresh"
    },
    {
     "section": "product_analytics.anicca_ios",
-    "as_of": "2027-01-01T11:16:42.906Z",
-    "age_hours": 1.9,
+    "as_of": "2027-01-01T13:15:31.994Z",
+    "age_hours": 0.1,
     "status": "fresh"
    },
    {
     "section": "product_analytics.anicca_ios.funnel",
     "as_of": "2026-11-12",
-    "age_hours": 1222.2,
+    "age_hours": 1222.3,
     "status": "stale"
    },
    {
     "section": "rankings.seo",
     "as_of": "2027-01-01 17:02 JST",
-    "age_hours": 5.1,
+    "age_hours": 5.3,
     "status": "fresh"
    },
    {
     "section": "rankings.seo.gsc",
     "as_of": "2026-11-05",
-    "age_hours": 1390.2,
+    "age_hours": 1390.3,
     "status": "stale"
    },
    {
     "section": "store_funnel",
-    "as_of": "2027-01-01 22:10 JST",
+    "as_of": "2027-01-01 22:19 JST",
     "age_hours": 0.0,
     "status": "stale",
     "oldest_as_of": "2026-11-11 13:53 JST",
-    "oldest_age_hours": 1232.3,
+    "oldest_age_hours": 1232.4,
     "mixed": true
    },
    {
     "section": "one_flesh",
     "as_of": "2026-11-14 00:16 JST",
-    "age_hours": 1173.9,
+    "age_hours": 1174.1,
     "status": "stale"
    },
    {
@@ -91360,7 +91682,7 @@
    {
     "section": "suffering_reduction",
     "as_of": "2026-12-24 03:22 JST",
-    "age_hours": 210.8,
+    "age_hours": 211.0,
     "status": "stale"
    },
    {
@@ -91372,7 +91694,7 @@
    {
     "section": "summary.bank",
     "as_of": "2026-11-26 08:44 JST",
-    "age_hours": 877.4,
+    "age_hours": 877.6,
     "status": "stale"
    },
    {
@@ -91385,7 +91707,7 @@
  },
  "full_build_at": "2027-01-01 19:54 JST",
  "full_build_by": "anicca-open-dashboard-loop scheduled frame",
- "loop_late_hours": 2.3,
+ "loop_late_hours": 2.4,
  "loop_late": false,
  "social_summary": {
   "accounts": 68,
