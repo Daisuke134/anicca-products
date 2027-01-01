@@ -1,4 +1,6 @@
+import json
 import subprocess
+from datetime import datetime, timedelta, timezone
 import tempfile
 import textwrap
 import unittest
@@ -10,7 +12,7 @@ BOARD = ("team/TEAM-BOARD.md", "team/team-board.json")
 
 
 class WatchdogTest(unittest.TestCase):
-    def check_run(self, fail=None, race=False):
+    def check_run(self, fail=None, race=False, observation="recent"):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             remote, ops = root / "remote", root / "ops"
@@ -41,18 +43,34 @@ class WatchdogTest(unittest.TestCase):
                     "    (base / path).write_text('new')\n"
                     f"    if {paths == fail}: sys.exit(1)\n"
                 )
+            state = remote / "team/state/watch.json"
+            state.parent.mkdir(parents=True)
+            now = datetime.now(timezone(timedelta(hours=9)))
+            age = {"stale": 30, "future": -10}.get(observation, 26)
+            stamp = (now - timedelta(minutes=age)).strftime("%Y-%m-%d %H:%M:%S JST")
+            record = {"at": stamp, "status": {} if observation == "empty" else {"PRIVATE": "DEAD"}}
+            history = [] if observation == "unsupported" else [stamp]
+            if observation != "missing":
+                state.write_text(json.dumps({"agents": record, "ran_agents": history}))
             git("add", ".")
             git("commit", "-m", "seed")
             git("config", "receive.denyCurrentBranch", "updateInstead")
             git("clone", ".", str(ops))
-            for step in WORKFLOW.read_text().split("      - name: ")[-2:]:
-                if race and "working-directory: ops" in step:
+            steps = WORKFLOW.read_text().split("      - name: ")[2:]
+            for step in steps:
+                if step.startswith("Verify the committed observation") and observation == "local-only":
+                    state.unlink()
+                    git("commit", "-am", "remote observation no longer available")
+                if race and step.startswith("Commit report"):
                     (remote / BOARD[0]).write_text("concurrent")
                     git("commit", "-am", "concurrent")
                 shell = textwrap.dedent(step.split("run: |\n")[1])
                 result = subprocess.run(["bash", "-ec", shell], capture_output=True,
                                         cwd=ops if "working-directory: ops" in step else root)
-                self.assertEqual(result.returncode, 0, result.stderr)
+                if step == steps[-1] and observation != "recent":
+                    self.assertNotEqual(result.returncode, 0)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertNotIn(b"PRIVATE", result.stdout + result.stderr)
             self.assertEqual((ops / "calls").read_text().splitlines(), [
                 "ops/team/observability/scripts/check_all_loops.py --write --repair-board",
@@ -70,6 +88,11 @@ class WatchdogTest(unittest.TestCase):
 
     def test_refresh(self):
         self.check_run()
+
+    def test_missing_observation_fails_after_preserving_reports(self):
+        for case in ("missing", "empty", "unsupported", "stale", "future", "local-only"):
+            with self.subTest(case=case):
+                self.check_run(observation=case)
 
     def test_partial_write(self):
         for pair in (CAPACITY, BOARD):
