@@ -1,0 +1,347 @@
+{
+  "generated_at": "2027-01-01 14:10 JST",
+  "account": "diceai0",
+  "followers": {
+    "diceai0": {
+      "handle": "diceai0",
+      "current": 1898,
+      "as_of": "2027-01-01 14:10 JST",
+      "change_1d": -4,
+      "change_1d_from": {
+        "at": "2026-12-30 20:40 JST",
+        "followers": 1902
+      },
+      "change_7d": -6,
+      "change_7d_from": {
+        "at": "2026-12-25 07:14 JST",
+        "followers": 1904
+      },
+      "change_30d": 110,
+      "change_30d_from": {
+        "at": "2026-11-30 20:40 JST",
+        "followers": 1788
+      },
+      "series_7d": [
+        {
+          "at": "2026-12-25 19:16",
+          "followers": 1900
+        },
+        {
+          "at": "2026-12-25 20:42",
+          "followers": 1900
+        },
+        {
+          "at": "2026-12-26 07:15",
+          "followers": 1900
+        },
+        {
+          "at": "2026-12-26 19:16",
+          "followers": 1907
+        },
+        {
+          "at": "2026-12-26 20:42",
+          "followers": 1908
+        },
+        {
+          "at": "2026-12-27 07:17",
+          "followers": 1906
+        },
+        {
+          "at": "2026-12-27 19:20",
+          "followers": 1904
+        },
+        {
+          "at": "2026-12-27 20:47",
+          "followers": 1904
+        },
+        {
+          "at": "2026-12-28 07:15",
+          "followers": 1904
+        },
+        {
+          "at": "2026-12-28 12:20",
+          "followers": 1903
+        },
+        {
+          "at": "2026-12-28 19:25",
+          "followers": 1901
+        },
+        {
+          "at": "2026-12-28 20:47",
+          "followers": 1901
+        },
+        {
+          "at": "2026-12-29 07:22",
+          "followers": 1899
+        },
+        {
+          "at": "2026-12-29 19:24",
+          "followers": 1906
+        },
+        {
+          "at": "2026-12-29 20:40",
+          "followers": 1906
+        },
+        {
+          "at": "2026-12-30 07:20",
+          "followers": 1905
+        },
+        {
+          "at": "2026-12-30 19:24",
+          "followers": 1903
+        },
+        {
+          "at": "2026-12-30 20:40",
+          "followers": 1902
+        },
+        {
+          "at": "2027-01-01 14:10",
+          "followers": 1898
+        }
+      ]
+    },
+    "selawmqt": {
+      "handle": "selawmqt",
+      "current": 10,
+      "as_of": "2027-01-01 14:10 JST",
+      "change_1d": 0,
+      "change_1d_from": {
+        "at": "2026-12-30 20:40 JST",
+        "followers": 10
+      },
+      "change_7d": 0,
+      "change_7d_from": {
+        "at": "2026-12-24 20:36 JST",
+        "followers": 10
+      },
+      "change_30d": -2,
+      "change_30d_from": {
+        "at": "2026-11-30 20:40 JST",
+        "followers": 12
+      },
+      "series_7d": [
+        {
+          "at": "2026-12-25 20:42",
+          "followers": 10
+        },
+        {
+          "at": "2026-12-26 20:42",
+          "followers": 10
+        },
+        {
+          "at": "2026-12-27 20:47",
+          "followers": 10
+        },
+        {
+          "at": "2026-12-28 12:20",
+          "followers": 10
+        },
+        {
+          "at": "2026-12-28 20:47",
+          "followers": 10
+        },
+        {
+          "at": "2026-12-29 07:22",
+          "followers": 10
+        },
+        {
+          "at": "2026-12-29 20:40",
+          "followers": 10
+        },
+        {
+          "at": "2026-12-30 20:40",
+          "followers": 10
+        },
+        {
+          "at": "2027-01-01 14:10",
+          "followers": 10
+        }
+      ]
+    }
+  },
+  "window_7d": {
+    "from": "2026-12-25 14:10 JST",
+    "to": "2027-01-01 14:10 JST",
+    "originals": 39,
+    "originals_per_day": [
+      {
+        "date": "2026-12-25",
+        "originals": 1
+      },
+      {
+        "date": "2026-12-26",
+        "originals": 5
+      },
+      {
+        "date": "2026-12-27",
+        "originals": 4
+      },
+      {
+        "date": "2026-12-28",
+        "originals": 7
+      },
+      {
+        "date": "2026-12-29",
+        "originals": 12
+      },
+      {
+        "date": "2026-12-30",
+        "originals": 10
+      }
+    ],
+    "median_views": 65,
+    "median_likes": 1,
+    "median_bookmarks": 0,
+    "by_lang_media": [
+      {
+        "group": "EN/image",
+        "n": 8,
+        "median_views": 47,
+        "median_likes": 0,
+        "median_bookmarks": 0
+      },
+      {
+        "group": "EN/text",
+        "n": 10,
+        "median_views": 62,
+        "median_likes": 0.5,
+        "median_bookmarks": 0
+      },
+      {
+        "group": "EN/video",
+        "n": 1,
+        "median_views": 67,
+        "median_likes": 0,
+        "median_bookmarks": 0
+      },
+      {
+        "group": "JA/image",
+        "n": 4,
+        "median_views": 61.5,
+        "median_likes": 1,
+        "median_bookmarks": 0
+      },
+      {
+        "group": "JA/text",
+        "n": 14,
+        "median_views": 63.5,
+        "median_likes": 1.5,
+        "median_bookmarks": 0
+      },
+      {
+        "group": "JA/video",
+        "n": 2,
+        "median_views": 100.5,
+        "median_likes": 0,
+        "median_bookmarks": 0
+      }
+    ],
+    "best": [
+      {
+        "id": "2137797564657193076",
+        "url": "https://x.com/diceai0/status/2137797564657193076",
+        "posted_at_jst": "2026-12-29 15:27",
+        "lang": "JA",
+        "media": "text",
+        "format": "original+text",
+        "views": 345,
+        "likes": 7,
+        "reposts": 0,
+        "bookmarks": 0,
+        "replies": 2,
+        "text": "元気な日ほど、体のことは頭にありません。 風邪をひいて寝こんだ朝に、昨日まで歩けたことがありがたかった、と気づく。 家族といると一人になりたくなり、一人になると"
+      },
+      {
+        "id": "2136801576589111544",
+        "url": "https://x.com/diceai0/status/2136801576589111544",
+        "posted_at_jst": "2026-12-26 21:29",
+        "lang": "EN",
+        "media": "text",
+        "format": "original+text",
+        "views": 292,
+        "likes": 5,
+        "reposts": 0,
+        "bookmarks": 2,
+        "replies": 1,
+        "text": "Most suffering starts the second we turn a passing thought into \"me.\" In the Dis"
+      },
+      {
+        "id": "2136331572919914560",
+        "url": "https://x.com/diceai0/status/2136331572919914560",
+        "posted_at_jst": "2026-12-25 14:21",
+        "lang": "JA",
+        "media": "text",
+        "format": "original",
+        "views": 264,
+        "likes": 5,
+        "reposts": 0,
+        "bookmarks": 0,
+        "replies": 1,
+        "text": "このアカウントは、仏教の教えを通じて、毎日すこしずつ執着を手放すための場所です。 ヴィパッサナーでは、いま起きていることをありのまま見て、つかんでいるものをゆる"
+      }
+    ],
+    "worst": [
+      {
+        "id": "2137964079885021581",
+        "url": "https://x.com/diceai0/status/2137964079885021581",
+        "posted_at_jst": "2026-12-30 02:28",
+        "lang": "EN",
+        "media": "image",
+        "format": "original+photo",
+        "views": 27,
+        "likes": 1,
+        "reposts": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "text": "Right in the middle of a busy afternoon, stop and notice your breathing. \"Mindfu"
+      },
+      {
+        "id": "2138267701139079625",
+        "url": "https://x.com/diceai0/status/2138267701139079625",
+        "posted_at_jst": "2026-12-30 22:35",
+        "lang": "EN",
+        "media": "text",
+        "format": "original+text",
+        "views": 28,
+        "likes": 0,
+        "reposts": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "text": "Building Anicca in public 🪷 We just published a free piece: The Cup on the Table"
+      },
+      {
+        "id": "2137993579096338810",
+        "url": "https://x.com/diceai0/status/2137993579096338810",
+        "posted_at_jst": "2026-12-30 04:26",
+        "lang": "EN",
+        "media": "image",
+        "format": "original+photo",
+        "views": 30,
+        "likes": 0,
+        "reposts": 0,
+        "bookmarks": 0,
+        "replies": 1,
+        "text": "Does your body always obey you? The Buddha taught his students to look at it and"
+      }
+    ]
+  },
+  "clicks": {
+    "generated": "2026-12-30 20:45 JST",
+    "since_jst": "2026-12-23",
+    "human_clicks": 19,
+    "human_from_x": 19,
+    "profile_human_from_x": 5,
+    "installs": "unknown"
+  },
+  "installs": "unknown",
+  "interventions": {
+    "latest_daily_section": "2026-12-26 20:42 JST、X Operator",
+    "daily_sections": 5
+  },
+  "sources": [
+    "team/metrics/x-followers.csv",
+    "team/marketing/X-METRICS.csv",
+    "team/metrics/x-post-click-install/latest.json",
+    "team/growth/BUDDHIST-INTERVENTIONS.md"
+  ]
+}
