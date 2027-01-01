@@ -357,6 +357,38 @@ def mode_status():
     print("status summary:", json.dumps(results, ensure_ascii=False)[:600], flush=True)
 
 
+
+def mode_text():
+    """Create media-free (text-only) posts from text_plan.json: {integ, settings, posts:[{id, slot, content}]}.
+    For accounts whose registered form is text, where attaching media would break the form."""
+    plan = json.load(open(os.path.join(HERE, "text_plan.json"), encoding="utf-8"))
+    results = []
+    for item in plan["posts"]:
+        dt = datetime.datetime.strptime(item["slot"], "%Y-%m-%d %H:%M").replace(tzinfo=JST)
+        body = {
+            "type": "schedule",
+            "date": dt.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+            "shortLink": False,
+            "tags": [],
+            "posts": [{
+                "integration": {"id": plan["integ"]},
+                "value": [{"content": item["content"], "image": []}],
+                "settings": plan["settings"],
+            }],
+        }
+        if DRY:
+            print("WOULD POST", item["id"], item["slot"], flush=True)
+            results.append({"id": item["id"], "slot": item["slot"], "result": "would post"})
+            continue
+        st, res = api("/posts", method="POST", body=body)
+        print("TEXT", item["id"], item["slot"], st, str(res)[:200], flush=True)
+        results.append({"id": item["id"], "slot": item["slot"], "status": st, "resp": str(res)[:200]})
+        time.sleep(1)
+    with open(os.path.join(OUT, "text-result.json"), "w", encoding="utf-8") as f:
+        json.dump({"dry_run": DRY, "results": results}, f, ensure_ascii=False, indent=1)
+    print("text summary:", json.dumps(results, ensure_ascii=False)[:600], flush=True)
+
+
 if __name__ == "__main__":
     print("mode", MODE, "dry_run", DRY, flush=True)
     if MODE == "canon":
@@ -373,5 +405,7 @@ if __name__ == "__main__":
         mode_probe()
     elif MODE == "status":
         mode_status()
+    elif MODE == "text":
+        mode_text()
     else:
         raise SystemExit(f"unknown mode {MODE}")
