@@ -125,6 +125,7 @@ export default function LetterPage() {
           'A two-minute meditation in your inbox. 365 letters, one per day. Cancel any time.'
         }
         cta={
+          <div className="flex flex-col items-start gap-3">
           <button
             type="button"
             onClick={handleSubscribe}
@@ -133,6 +134,13 @@ export default function LetterPage() {
             {/* TODO(i18n): EN */}
             Start the daily letters
           </button>
+          <a href="/sit/?ct=seo_letter" className="text-sm underline text-[hsl(var(--text-secondary))]">
+            First, sit free for one minute — no app, no email
+          </a>
+          <p className="text-xs text-[hsl(var(--text-secondary))]">
+            &ldquo;All conditioned things are impermanent&rdquo; (anicca) — Dhammapada 277. Clinging (upadana) to what changes is dukkha; noticing it loosen is the practice. Anicca — Buddhist app for hard days.
+          </p>
+          </div>
         }
       />
 

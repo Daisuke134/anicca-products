@@ -133,6 +133,8 @@ export default function TegamiPage() {
             <p className="text-xs text-[hsl(var(--text-secondary))] -mt-1">最初の14日間は無料。開始にはお支払い方法の登録が必要です。トライアル終了まで課金されません。</p>
             <SubscribeButton label="手紙を受け取る →" />
             <p className="text-xs text-[hsl(var(--text-secondary))]">いつでも受信メールから解約可能 · 営業メールなし</p>
+            <a href="/sit/?lang=ja&ct=seo_tegami" className="text-sm underline text-[hsl(var(--text-secondary))]">まず無料で: 1分だけ座る（アプリ不要・メール不要）</a>
+            <p className="text-xs text-[hsl(var(--text-secondary))]">「すべての形成されたものは無常である」（anicca）— ダンマパダ277。変わるものへの執着（upadana）が dukkha であり、それが緩むのを見るのが実践です。Anicca — Buddhist app for hard days.</p>
           </div>
         }
       />
