@@ -280,3 +280,42 @@ test('unavailable sources do not count as healthy syncs or absence of gaps',asyn
   assert.match(nodes.missing.innerHTML,/未確認/);
   assert.doesNotMatch(nodes.missing.innerHTML,/ありません/);
 });
+
+const sampleWins = {
+  at:'2026-12-27 08:01',posts:8,read:6,wins:3,
+  top:[{account:'sample',day:'12/25',say:'A <b>title</b>',views:520,likes:0,comments:null,shares:3,
+    id:'private-id',url:'https://private.invalid',other:'private-extra'}]
+};
+
+test('the spread panel uses only published winners and separates measured wins from examples',async()=>{
+  const nodes=await render({...fallback,wins:sampleWins},{now:Date.parse(expiry)});
+  assert.doesNotMatch(html,/post-wins\.json|保存3点|20時間以上/);
+  const text=nodes.wins.innerHTML;
+  assert.match(text,/2026-12-27 08:01 JST.*8本.*6本.*3本.*1本/s);
+  assert.match(text,/sample.*12\/25.*A &lt;b&gt;title&lt;\/b&gt;.*520.*いいね 0.*コメント 未確認.*共有 3/s);
+  assert.doesNotMatch(text,/private|<a\b|負け[ 0-9]/);
+});
+
+test('missing or invalid post observations are unknown, a measured zero stays zero',async()=>{
+  for(const wins of [undefined, {...sampleWins,read:9}, {...sampleWins,top:null},
+    {...sampleWins,at:'2026-12-27 09:02'}, {...sampleWins,top:[null]}]){
+    const nodes=await render({...fallback,wins},{now:Date.parse(expiry)});
+    assert.match(nodes.wins.innerHTML,/未確認/);
+    assert.doesNotMatch(nodes.wins.innerHTML,/0本|sample/);
+  }
+  const nodes=await render({...fallback,wins:{...sampleWins,wins:0,top:[]}},{now:Date.parse(expiry)});
+  assert.match(nodes.wins.innerHTML,/勝ち.*0本/);
+});
+
+test('post snapshots follow their own clock on refresh and preserve corrections on disconnect',async()=>{
+  const clock={now:Date.parse(expiry),static:{...fallback,wins:sampleWins}};
+  const live={...fallback,at:'2099-01-01',wins:{...sampleWins,at:'2026-12-27 07:31'}};
+  const nodes=await render(live,clock);
+  assert.match(nodes.wins.innerHTML,/08:01/);
+  live.wins={...sampleWins,posts:12};
+  await clock.refresh();
+  assert.match(nodes.wins.innerHTML,/12本/);
+  clock.offline=true;
+  await clock.refresh();
+  assert.match(nodes.wins.innerHTML,/12本/);
+});
