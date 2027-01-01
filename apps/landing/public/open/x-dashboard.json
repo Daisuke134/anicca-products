@@ -1,22 +1,22 @@
 {
-  "generated_at": "2027-01-02 04:50 JST",
+  "generated_at": "2027-01-02 06:47 JST",
   "account": "diceai0",
   "followers": {
     "diceai0": {
       "handle": "diceai0",
-      "current": 1896,
-      "as_of": "2027-01-02 04:50 JST",
-      "change_1d": -6,
+      "current": 1895,
+      "as_of": "2027-01-02 06:47 JST",
+      "change_1d": -7,
       "change_1d_from": {
         "at": "2026-12-30 20:40 JST",
         "followers": 1902
       },
-      "change_7d": -4,
+      "change_7d": -5,
       "change_7d_from": {
         "at": "2026-12-25 20:42 JST",
         "followers": 1900
       },
-      "change_30d": 108,
+      "change_30d": 107,
       "change_30d_from": {
         "at": "2026-11-30 20:40 JST",
         "followers": 1788
@@ -117,6 +117,10 @@
         {
           "at": "2027-01-02 04:50",
           "followers": 1896
+        },
+        {
+          "at": "2027-01-02 06:47",
+          "followers": 1895
         }
       ]
     },
@@ -196,15 +200,15 @@
     }
   },
   "window_7d": {
-    "from": "2026-12-26 04:50 JST",
-    "to": "2027-01-02 04:50 JST",
-    "originals": 42,
+    "from": "2026-12-26 06:47 JST",
+    "to": "2027-01-02 06:47 JST",
+    "originals": 44,
     "originals_per_day": [
       {
         "date": "2027-01-02",
-        "originals": 2,
-        "JA": 0,
-        "EN": 2,
+        "originals": 4,
+        "JA": 1,
+        "EN": 3,
         "other": 0,
         "build_in_public": 0
       },
@@ -265,8 +269,8 @@
         "build_in_public": 0
       }
     ],
-    "median_views": 64,
-    "median_likes": 0.5,
+    "median_views": 62,
+    "median_likes": 0,
     "median_bookmarks": 0,
     "by_lang_media": [
       {
@@ -278,8 +282,8 @@
       },
       {
         "group": "EN/text",
-        "n": 11,
-        "median_views": 58,
+        "n": 12,
+        "median_views": 57,
         "median_likes": 0,
         "median_bookmarks": 0
       },
@@ -299,9 +303,9 @@
       },
       {
         "group": "JA/text",
-        "n": 16,
+        "n": 17,
         "median_views": 65,
-        "median_likes": 1.5,
+        "median_likes": 1,
         "median_bookmarks": 0
       },
       {
@@ -358,49 +362,85 @@
     ],
     "worst": [
       {
+        "id": "2139115396015763913",
+        "url": "https://x.com/diceai0/status/2139115396015763913",
+        "posted_at_jst": "2027-01-02 06:43",
+        "lang": "EN",
+        "media": "text",
+        "format": "original+text",
+        "views": 7,
+        "likes": 0,
+        "reposts": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "text": "You won the argument last night. So why is it still replaying at 3 a.m.? \"Victor"
+      },
+      {
+        "id": "2139114907127914892",
+        "url": "https://x.com/diceai0/status/2139114907127914892",
+        "posted_at_jst": "2027-01-02 06:41",
+        "lang": "JA",
+        "media": "text",
+        "format": "original+text",
+        "views": 15,
+        "likes": 0,
+        "reposts": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "text": "「なんで私ばっかり片付けてるんだろう。」 お正月二日目の朝、台所で そうつぶやきそうになる人へ。 法句経223は説きます。 「怒らないことによって怒りに勝ち、善"
+      },
+      {
         "id": "2139085623944167428",
         "url": "https://x.com/diceai0/status/2139085623944167428",
         "posted_at_jst": "2027-01-02 04:45",
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 4,
+        "views": 17,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 1,
         "text": "Most habit apps punish you for missing a day. Streak gone. Red badge. A little g"
-      },
+      }
+    ],
+    "posts": [
       {
-        "id": "2139055860970135683",
-        "url": "https://x.com/diceai0/status/2139055860970135683",
-        "posted_at_jst": "2027-01-02 02:47",
+        "id": "2139115396015763913",
+        "url": "https://x.com/diceai0/status/2139115396015763913",
+        "posted_at_jst": "2027-01-02 06:43",
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 18,
+        "views": 7,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
-        "text": "Day one of the year, and your mind has already wandered more times than you can "
+        "text": "You won the argument last night. So why is it still replaying at 3 a.m.? \"Victory breeds enmity; the defeated one sleeps in suffering. The p",
+        "assets": [],
+        "asset_path": null,
+        "asset_status": "none",
+        "build_in_public": false
       },
       {
-        "id": "2137964079885021581",
-        "url": "https://x.com/diceai0/status/2137964079885021581",
-        "posted_at_jst": "2026-12-30 02:28",
-        "lang": "EN",
-        "media": "image",
-        "format": "original+photo",
-        "views": 28,
-        "likes": 1,
+        "id": "2139114907127914892",
+        "url": "https://x.com/diceai0/status/2139114907127914892",
+        "posted_at_jst": "2027-01-02 06:41",
+        "lang": "JA",
+        "media": "text",
+        "format": "original+text",
+        "views": 15,
+        "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
-        "text": "Right in the middle of a busy afternoon, stop and notice your breathing. \"Mindfu"
-      }
-    ],
-    "posts": [
+        "text": "「なんで私ばっかり片付けてるんだろう。」 お正月二日目の朝、台所で そうつぶやきそうになる人へ。 法句経223は説きます。 「怒らないことによって怒りに勝ち、善によって不善に勝ち、布施によってもの惜しさに勝て。」（当訳・抜粋） 言い返す前に、お茶を一杯いれて、だれかに渡してみる。",
+        "assets": [],
+        "asset_path": null,
+        "asset_status": "none",
+        "build_in_public": false
+      },
       {
         "id": "2139085623944167428",
         "url": "https://x.com/diceai0/status/2139085623944167428",
@@ -408,7 +448,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 4,
+        "views": 17,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -426,7 +466,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 18,
+        "views": 23,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -444,7 +484,7 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 161,
+        "views": 164,
         "likes": 2,
         "reposts": 0,
         "bookmarks": 0,
@@ -1174,24 +1214,24 @@
     ],
     "languages": {
       "JA": {
-        "originals": 22,
-        "share_pct": 52.4,
-        "originals_per_day": 3.14,
-        "median_views": 65.5,
+        "originals": 23,
+        "share_pct": 52.3,
+        "originals_per_day": 3.29,
+        "median_views": 65,
         "median_likes": 1,
         "median_bookmarks": 0,
-        "total_views": 2238,
+        "total_views": 2256,
         "build_in_public": 0,
         "followers_gained": null
       },
       "EN": {
-        "originals": 20,
-        "share_pct": 47.6,
-        "originals_per_day": 2.86,
-        "median_views": 57,
+        "originals": 21,
+        "share_pct": 47.7,
+        "originals_per_day": 3.0,
+        "median_views": 56,
         "median_likes": 0,
         "median_bookmarks": 0,
-        "total_views": 1294,
+        "total_views": 1319,
         "build_in_public": 2,
         "followers_gained": null
       }
