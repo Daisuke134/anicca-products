@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#101418"/>
+<circle cx="600" cy="300" r="190" fill="none" stroke="#e8e3d8" stroke-width="26" stroke-linecap="round" stroke-dasharray="1050 145" transform="rotate(-38 600 300)"/>
+<circle cx="600" cy="300" r="120" fill="#1d2733"/>
+<ellipse cx="600" cy="330" rx="16" ry="42" fill="#f5c86b"/>
+<ellipse cx="600" cy="345" rx="8" ry="24" fill="#fff3d6"/>
+<g fill="#d98ca6">
+<path d="M600 470 C560 420 560 380 600 350 C640 380 640 420 600 470Z"/>
+<path d="M520 465 C500 415 515 380 555 365 C565 410 550 445 520 465Z" opacity="0.85"/>
+<path d="M680 465 C700 415 685 380 645 365 C635 410 650 445 680 465Z" opacity="0.85"/>
+<path d="M455 455 C450 410 475 385 510 380 C505 425 485 448 455 455Z" opacity="0.65"/>
+<path d="M745 455 C750 410 725 385 690 380 C695 425 715 448 745 455Z" opacity="0.65"/>
+</g>
+<text x="600" y="565" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#e8e3d8">Grief is love with nowhere to go — carry it gently</text>
+</svg>
