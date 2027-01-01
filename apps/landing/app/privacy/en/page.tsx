@@ -83,16 +83,19 @@ export default function PrivacyEN() {
 
       <h3 className="mt-6 text-lg font-semibold text-foreground">Check-ins in the elder’s room</h3>
       <p className="mt-3 text-muted-foreground">
-        In versions with check-ins, the elder may ask around day 7 and day 30 how heavily things weigh on you compared with your first day. You can skip the question. In regular releases and general TestFlight builds, the app handles the check-in on your device and sends neither the view nor your answer to Mixpanel.
+        In versions with check-ins, the elder may ask around day 7 and day 30 how heavily things weigh on you compared with your first day. You can skip the question. You get the same question and reply whatever you choose.
       </p>
       <p className="mt-3 text-muted-foreground">
-        Only in dedicated test builds, and only when we can verify your signed-in account and the test environment, can you choose before each question to share that you saw it. If verification fails, the check-in stays on your device. If you keep it on your device, the app sends neither the view nor your answer. You get the same question and reply either way.
+        Your answer leaves your device only if you tap “OK to send” after answering. If you skip, close the app or tap “Don’t send”, we send neither the view nor your answer. Versions without this button and general TestFlight builds send nothing about the check-in. We may also show the button in a dedicated test build.
       </p>
       <p className="mt-3 text-muted-foreground">
-        If you share the view, the app tells Mixpanel when the question appears, even if you skip it. This record includes the question ID, your user ID, session, app version, language and region.
+        If you tap “OK to send”, the app tells Mixpanel which question it was (day 7 or day 30), which of the four choices you picked and the time the question appeared. These records carry the same details as our other usage events, such as your user ID, session, app version, language and region. They do not repeat the concern you chose on your first day or include any free text, but they share a user ID with the setup answers described above.
       </p>
       <p className="mt-3 text-muted-foreground">
-        Sharing your answer is a separate choice. The answer sharing switch is off by default for every check-in. If you turn it on and answer, the app sends Mixpanel the question ID and a code for one of four choices, together with the same usage details. Check-in records exclude the name of your concern and any free text. We do not use your answer as proof that the app caused a change.
+        We count these answers to learn whether things are getting lighter for people and to improve the app. We do not use your answer as proof that the app caused a change.
+      </p>
+      <p className="mt-3 text-muted-foreground">
+        To take it back, choose “Take back the answer I sent” in the app menu, using the same account on the same device. The app marks your Mixpanel profile, and we leave the answer out of counts made after the mark arrives. This does not delete the record already sent. To request deletion, see section 11.
       </p>
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">4. Main Collection Methods</h2>
@@ -166,7 +169,7 @@ export default function PrivacyEN() {
 
       <h2 className="mt-10 text-xl font-semibold text-foreground">9. Retention Period and Deletion</h2>
       <ul className="mt-3 list-disc pl-6 text-foreground space-y-2">
-        <li>To avoid repeating a check-in, the app stores the milestone and display date on your device. If you choose “More”, the app offers support and records that date on your device whether or not you share. Clearing these records from your device does not delete records already sent to Mixpanel. To request deletion, see section 11.</li>
+        <li>To avoid repeating a check-in, the app stores the milestone and display date on your device. If you send an answer, it also stores the question number and the user ID it was sent under, so that you can take it back. If you choose “More”, the app offers support and records that date on your device whether or not you share. Clearing these records from your device does not delete records already sent to Mixpanel, and the menu can no longer take the answer back. To request deletion, see section 11.</li>
         <li>The app stores a guest identifier and recent chat history on your device. It can save your profile on our server under a coded identifier.</li>
         <li>To manage calls and usage limits, we record the consent status, notice version, update time, call ID and call status for your account. Withdrawing audio consent does not automatically delete these records.</li>
         <li>The app keeps pending research uploads separately for each account or guest on the device. Our server links received records to a coded identifier. Once a withdrawal is recorded, we exclude that identity’s records from research counts.</li>
