@@ -162,7 +162,7 @@ a{color:var(--g)}
 <button type="button" id="lang">English</button>
 <h2 class="s" data-en="Company progress">会社は、どこまで進んだ？</h2>
 <p class="lead" id="left"></p>
-<a href="#evaluation" id="evaluation-link" data-en="How we evaluate">評価方法へ</a>
+<a href="#evaluation" id="evaluation-link" hidden data-en="How we evaluate">評価方法へ</a>
 <div id="bars"></div>
 <div id="activity" hidden>
 <h2 class="s" data-en="Latest AI activity">AIの活動記録</h2>
@@ -437,17 +437,21 @@ function renderWork(co){
   $('lang').textContent=t('English','日本語');
   $('tab-work').lang=t('ja','en');
   document.querySelectorAll('#tab-work [data-en]').forEach(n=>n.textContent=t(n.dataset.ja,n.dataset.en));
-  $('bars').innerHTML=bars(co);
   drawAgents();
-  if(!co)return;
   $('evaluation').hidden=$('evaluation-link').hidden=!guide;
+  $('goalh').hidden=!co;
+  if(!co){
+    $('left').textContent=t('仕事の集計は未確認です。','Work counts unavailable.');
+    return;
+  }
+  $('bars').innerHTML=bars(co);
   if(guide){
     const local=s=>ja?s:guide.en[s];
     $('method-title').textContent=local(guide.eval.h);
     $('methods').innerHTML=guide.eval.l.map(([topic,method,limit])=>
       `<article class="card"><h3>${esc(local(topic))}</h3><p>${esc(local(method))}</p><p class="q">${esc(local(limit))}</p></article>`).join('');
   }
-  const shown=co.groups.filter(g=>g.l.length);
+  const shown=co.groups.filter(g=>g.l.length&&!['お金','法律'].includes(g.h));
   const unclaimed=shown.flatMap(g=>g.l).filter(x=>x[2]==='free').length;
   const all=co.groups.reduce((n,g)=>n+g.all,0);
   const done=co.groups.reduce((n,g)=>n+g.done,0);
@@ -611,7 +615,7 @@ const LIVE_W='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-
 const LIVE_COMPANY='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/company.json';
 function companyTime(x){
   const rows=(xs,valid)=>Array.isArray(xs)&&xs.every(valid);
-  if(!x || !rows(x.numbers,n=>n&&typeof n.name==='string') ||
+  if(!x?.groups?.length || !rows(x.numbers,n=>n&&typeof n.name==='string') ||
     !rows(x.groups,g=>g&&typeof g.h==='string'&&Number.isSafeInteger(g.all)&&
       Number.isSafeInteger(g.done)&&g.done>=0&&g.done<=g.all&&
       rows(g.l,r=>Array.isArray(r)&&Array.isArray(r[1]))))return 0;
@@ -621,9 +625,10 @@ function selectCompany(local,live){
   selectActivity([live,local]);
   const feeds=[live,local].filter(companyTime).sort((a,b)=>companyTime(b)-companyTime(a));
   if(feeds.length&&companyTime(feeds[0])>=companyTime(D)){
-    D=feeds[0];
-    guide=feeds.find(d=>Array.isArray(d.eval?.l)&&d.eval.l.length===3&&d.eval.l.every(r=>Array.isArray(r)&&r.length===3)&&[d.eval.h,...d.eval.l.flat()].every(s=>typeof s==='string'&&d.en?.[s]))||guide;
+    D={...feeds[0],en:{...feeds[1]?.en,...D?.en,...feeds[0].en}};
   }
+  const candidate=feeds.find(d=>Array.isArray(d.eval?.l)&&d.eval.l.length===3&&d.eval.l.every(r=>Array.isArray(r)&&r.length===3)&&[d.eval.h,...d.eval.l.flat()].every(s=>typeof s==='string'&&d.en?.[s]));
+  if(candidate&&companyTime(candidate)>=companyTime(guide))guide=candidate;
   $('companyAt').textContent=D?'計画と仕事の集計　'+D.at+' JST':'計画と仕事の集計時刻は未確認です';
   return D;
 }

@@ -207,3 +207,42 @@ test('counts include aggregate-only groups and malformed rows do not replace a u
   assert.match(nodes.companyAt.textContent,/2099-01-01/);
   assert.match(nodes.bars.innerHTML,/75%/);
 });
+
+test('empty groups cannot replace a usable snapshot and missing inputs do not imply zero',async()=>{
+  const empty={at:'2099-01-01',groups:[],numbers:[]};
+  const nodes=await render(empty);
+  assert.ok(nodes.companyAt.textContent.includes(fallback.at));
+  const missing=await render(empty,{static:empty});
+  assert.match(missing.left.textContent,/unavailable/i);
+  assert.equal(missing['evaluation-link'].hidden,true);
+  missing.lang.onclick();
+  assert.match(missing.left.textContent,/未確認/);
+  assert.equal(missing.evaluation.hidden,true);
+  assert.equal(missing.goalh.hidden,true);
+});
+
+test('private groups never contribute individual rows or unclaimed counts',async()=>{
+  const live=structuredClone(fallback);
+  live.at='2099-01-01';
+  live.groups=['お金','法律'].map(h=>({h,done:0,all:1,l:[['hidden row',['person'],'free']]}));
+  const nodes=await render(live);
+  assert.match(nodes.left.innerHTML,/2 left.*0 listed tasks/);
+  assert.doesNotMatch(nodes.jobs.innerHTML,/hidden row|person/);
+  nodes.lang.onclick();
+  assert.doesNotMatch(nodes.jobs.innerHTML,/hidden row|person/);
+});
+
+test('partial updates keep published translations and never rewind the evaluation',async()=>{
+  const clock={},live=structuredClone(fallback);
+  live.at='2099-01-01';
+  live.en[live.eval.h]='Current evaluation';
+  const nodes=await render(live,clock);
+  assert.equal(nodes['method-title'].textContent,'Current evaluation');
+  live.at='2099-01-02';
+  live.eval=undefined;
+  live.en={};
+  await clock.refresh();
+  assert.match(nodes.bars.innerHTML,/>Grow the app</);
+  assert.equal(nodes['method-title'].textContent,'Current evaluation');
+  assert.equal(nodes['evaluation-link'].hidden,false);
+});
