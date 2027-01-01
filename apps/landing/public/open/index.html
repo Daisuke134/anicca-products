@@ -86,7 +86,27 @@ a{color:var(--g)}
 #evaluation {scroll-margin-top:calc(2 * var(--spacing-10))}
 #jobs details {margin-block:var(--spacing-3)}
 #jobs summary {cursor:pointer}
-</style></head><body>
+</style><style id="x-dashboard-style">
+.x-top{padding-top:8px}.x-top[hidden]{display:none!important}#x-section h2{margin-top:8px}
+.xjump a{display:block;padding:10px 12px;border:1px solid currentColor;border-radius:10px;font-weight:700;text-decoration:none}
+#x-section{scroll-margin-top:12px;overflow-wrap:anywhere}
+#x-section h3{font-size:17px;margin:22px 0 8px}
+#x-section .xscroll{max-width:100%;overflow-x:auto}
+#x-section .xpost{border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:11px 12px;margin:8px 0;line-height:1.5}
+#x-section .xpost small{display:block;color:var(--m,inherit)}
+#x-section .xbip{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:0 7px;font-size:12px;font-weight:700;margin-left:4px}
+#x-section details{margin:12px 0}
+#x-section summary{cursor:pointer;font-weight:700;padding:6px 0}
+#x-section code{white-space:normal;overflow-wrap:anywhere;font-size:12px}
+@media(max-width:600px){
+#x-section .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#x-section .card{padding:9px;min-width:0}
+#x-section .card .v{font-size:22px}
+#x-section table{width:100%;font-size:12px;min-width:0}
+#x-section th,#x-section td{padding:6px 3px}
+}
+</style>
+</head><body>
 <header><div class="wrap">
 <h1>Anicca, in the open</h1>
 <p>仏教の会社です。苦しみを終わらせる途中を、数字も、お金も、予約も、そのまま出します。</p>
@@ -95,6 +115,45 @@ a{color:var(--g)}
 <p class="live"><span class="dot"></span><span id="live">いま読み直しています</span></p>
 </div></header>
 
+<nav><div class="wrap" id="tabs">
+<button type="button" data-tab="now" aria-pressed="true">今</button>
+<button type="button" data-tab="app" aria-pressed="false">アプリ</button>
+<button type="button" data-tab="work" aria-pressed="false">仕事</button>
+<button type="button" data-tab="founder" aria-pressed="false">成田さん</button>
+<button type="button" data-tab="simulacra" aria-pressed="false">シムラクラ</button>
+<button type="button" data-tab="rivals" aria-pressed="false">競合</button>
+<button type="button" data-tab="spread" aria-pressed="false">広める</button>
+<button type="button" data-tab="money" aria-pressed="false">お金</button>
+<button type="button" data-tab="more" aria-pressed="false">ほか</button>
+</div></nav>
+<div class="wrap x-top" id="xtop">
+<div id="x-section">
+<h2 class="s">X（@diceai0）</h2>
+<p class="lead" id="xlead">フォロワーと、直近7日のオリジナル投稿。</p>
+<div class="grid" id="xquick"></div>
+
+<h3 id="xposts-title">直近7日のオリジナル投稿</h3>
+<div id="xposts"></div>
+
+<h3>X記事</h3>
+<div id="xarticles"></div>
+
+<h3>日本語と英語（直近7日）</h3>
+<div id="xlanguages"></div>
+<div id="xdaily"></div>
+
+<h3 id="xbip-title">Build in Public</h3>
+<div id="xbip"></div>
+
+
+
+<details><summary>フォロワー・クリックの詳細</summary><div class="grid" id="xfollow"></div></details>
+<details><summary>言語・形式別の中央値</summary><div id="xsplit"></div></details>
+<details><summary>伸びた投稿・伸びなかった投稿</summary><div id="xbest"></div></details>
+</div>
+
+
+</div>
 <div class="hero" id="hero"><div class="wrap">
 <h2>この世から、<br>苦しみを終わらせる</h2>
 <p>苦しみのもとは、執着です。だから、執着そのものを終わらせます。人だけでなく、生きとし生けるもの、すべての。</p>
@@ -111,17 +170,7 @@ a{color:var(--g)}
 </g></svg>
 </div></div>
 
-<nav><div class="wrap" id="tabs">
-<button type="button" data-tab="now" aria-pressed="true">今</button>
-<button type="button" data-tab="app" aria-pressed="false">アプリ</button>
-<button type="button" data-tab="work" aria-pressed="false">仕事</button>
-<button type="button" data-tab="founder" aria-pressed="false">成田さん</button>
-<button type="button" data-tab="simulacra" aria-pressed="false">シムラクラ</button>
-<button type="button" data-tab="rivals" aria-pressed="false">競合</button>
-<button type="button" data-tab="spread" aria-pressed="false">広める</button>
-<button type="button" data-tab="money" aria-pressed="false">お金</button>
-<button type="button" data-tab="more" aria-pressed="false">ほか</button>
-</div></nav>
+
 
 <main><div class="wrap">
 
@@ -129,14 +178,6 @@ a{color:var(--g)}
 <h2 class="s">毎日の数字</h2>
 <p class="lead">アプリとSNSの、いまの数。出どころと時刻を、それぞれに書いています。</p>
 <div class="grid" id="numbers"></div>
-
-<h2 class="s">X（@diceai0）</h2>
-<p class="lead" id="xlead">フォロワーと、直近7日のオリジナル投稿。</p>
-<div class="grid" id="xfollow"></div>
-<div id="xdaily"></div>
-<div id="xsplit"></div>
-<div id="xbest"></div>
-
 
 <h2 class="s">App Store と有料契約</h2>
 <p class="lead">それぞれ別の集計です。アプリを入れた人のうち何人が有料契約したかは、この数字からは分かりません。</p>
@@ -279,7 +320,17 @@ function renderX(x){
   }
   const f=x.followers.diceai0, s=x.followers.selawmqt||{}, w=x.window_7d||{}, c=x.clicks||{};
   const dlt=v=>v==null?'不明':((v>0?'+':'')+v);
-  lead.textContent='生成 '+esc(x.generated_at||'')+'。投稿ごとのインストールは不明です。';
+  const safeUrl=u=>/^https:\/\//.test(String(u||''))?esc(u):'#';
+  const wrap=t=>t?'<div class="xscroll">'+t+'</div>':'';
+  lead.textContent='更新 '+esc(x.generated_at||'')+'。@diceai0 の各投稿のあとに更新します。投稿ごとのインストールは不明です。';
+  const jump=$('xjump-link');
+  if(jump) jump.textContent='X（@diceai0）フォロワー '+num(f.current)+' ・ 7日 '+dlt(f.change_7d)+' ・ 最新の投稿一覧へ';
+  $('xquick').innerHTML=[
+    card('@diceai0 フォロワー',num(f.current),'1日 '+dlt(f.change_1d)+' ・ 7日 '+dlt(f.change_7d)+' ・ 30日 '+dlt(f.change_30d)),
+    card('7日のオリジナル',num(w.originals)+' 本','表示中央値 '+num(w.median_views)),
+    card('Build in Public',num((x.build_in_public||{}).count)+' 本','直近7日'),
+    card('X記事',num((x.articles||{}).count)+' 本','次の予定 '+esc((x.articles||{}).next_scheduled_at||'不明'))
+  ].join('');
   box.innerHTML=[
     card('@diceai0 フォロワー', num(f.current), esc(f.as_of||'')),
     card('1日の増減', dlt(f.change_1d), '比較元 '+esc(((f.change_1d_from||{}).at)||'')+' '+num((f.change_1d_from||{}).followers)),
@@ -290,13 +341,45 @@ function renderX(x){
     card('リンクの人クリック', num(c.human_clicks), 'プロフィール '+num(c.profile_human_from_x)+' ・ 計測 '+esc(c.generated||'')),
     card('投稿ごとのインストール', '不明', 'クリックはインストールではない')
   ].join('');
+
+  const ar=x.articles||{}, ap=ar.published||[];
+  const article=a=>'<div class="xpost"><small>'+esc(a.published_at_jst||'')+' JST ・ '+esc(a.lang||'')+' ・ 表示 '+num(a.views)+'</small><a href="'+safeUrl(a.url)+'">'+esc(a.title)+'</a>'+(a.asset_path?'<small>素材: <code>'+esc(a.asset_path)+'</code></small>':'')+'</div>';
+  $('xarticles').innerHTML='<p class="lead">次の予定：'+esc(ar.next_scheduled_at||'不明')+'（'+esc(ar.schedule||'')+'の定期枠）。公開済み '+num(ar.count)+' 本。'+(ar.count?' 最後の公開：'+esc(ap[0].published_at_jst)+' JST。':'')+'</p>'+ap.slice(0,3).map(article).join('')+(ap.length>3?'<details><summary>過去のX記事をすべて見る（残り'+(ap.length-3)+'本）</summary>'+ap.slice(3).map(article).join('')+'</details>':'');
+
+  const langs=w.languages||{};
+  $('xlanguages').innerHTML=wrap('<table><thead><tr><th>言語</th><th class="num">投稿</th><th class="num">表示中央値</th><th class="num">いいね中央値</th><th class="num">保存中央値</th></tr></thead><tbody>'+['JA','EN'].filter(k=>langs[k]).map(k=>{const v=langs[k];return '<tr><td>'+(k==='JA'?'日本語':'英語')+'</td><td class="num">'+num(v.originals)+'</td><td class="num">'+num(v.median_views)+'</td><td class="num">'+num(v.median_likes)+'</td><td class="num">'+num(v.median_bookmarks)+'</td></tr>'}).join('')+'</tbody></table>')+'<p class="lead">'+esc(w.language_note||'')+'</p>';
   const days=w.originals_per_day||[];
-  $('xdaily').innerHTML=days.length?('<table><thead><tr><th>日</th><th class="num">オリジナル</th></tr></thead><tbody>'+days.map(r=>'<tr><td>'+esc(r.date)+'</td><td class="num">'+num(r.originals)+'</td></tr>').join('')+'</tbody></table>'):'';
+  $('xdaily').innerHTML=days.length?wrap('<table><thead><tr><th>日</th><th class="num">JA</th><th class="num">EN</th><th class="num">合計</th><th class="num">公開開発</th></tr></thead><tbody>'+days.map(r=>'<tr><td>'+esc(r.date.slice(5))+'</td><td class="num">'+num(r.JA)+'</td><td class="num">'+num(r.EN)+'</td><td class="num">'+num(r.originals)+'</td><td class="num">'+num(r.build_in_public)+'</td></tr>').join('')+'</tbody></table>'):'';
+
+  const post=p=>{
+    const assets=p.assets||[];
+    const asset=assets.length?assets.map(a=>'<a href="https://github.com/Daisuke134/anicca-ops/blob/main/'+encodeURI(a).replace(/"/g,'&quot;')+'"><code>'+esc(a)+'</code></a>').join('、 '):(p.asset_status==='not recorded'?'記録なし':'なし');
+    return '<div class="xpost"><small>'+esc(p.posted_at_jst||'')+' JST ・ '+esc(p.lang||'')+' ・ '+esc(p.format||p.media||'')+(p.build_in_public?'<span class="xbip">Build in Public</span>':'')+'</small><a href="'+safeUrl(p.url)+'">'+esc(p.text||p.id)+'</a><small>表示 '+num(p.views)+' ・ いいね '+num(p.likes)+' ・ リポスト '+num(p.reposts)+' ・ 保存 '+num(p.bookmarks)+'</small><small>素材: '+asset+'</small></div>';
+  };
+  const posts=w.posts||[];
+  const bip=posts.filter(p=>p.build_in_public);
+  $('xbip-title').textContent='Build in Public（直近7日 '+bip.length+' 本）';
+  $('xbip').innerHTML=(bip.length?bip.map(post).join(''):'<p class="lead">直近7日のBuild in Public投稿はありません。</p>')+'<p class="lead">日別：'+((x.build_in_public||{}).per_day||[]).map(d=>esc(d.date.slice(5))+' '+num(d.count)+'本').join(' ・ ')+'</p>';
+  $('xposts-title').textContent='直近7日のオリジナル投稿（'+posts.length+' 本、新しい順）';
+  $('xposts').innerHTML=posts.slice(0,5).map(post).join('')+(posts.length>5?'<details id="xposts-all"><summary>残り'+(posts.length-5)+'本をすべて表示</summary>'+posts.slice(5).map(post).join('')+'</details>':'');
+
   const split=w.by_lang_media||[];
-  $('xsplit').innerHTML=split.length?('<table><thead><tr><th>言語/形式</th><th class="num">本数</th><th class="num">表示中央値</th><th class="num">いいね中央値</th><th class="num">保存中央値</th></tr></thead><tbody>'+split.map(r=>'<tr><td>'+esc(r.group)+'</td><td class="num">'+num(r.n)+'</td><td class="num">'+num(r.median_views)+'</td><td class="num">'+num(r.median_likes)+'</td><td class="num">'+num(r.median_bookmarks)+'</td></tr>').join('')+'</tbody></table>'):'';
-  const line=(label,p)=>'<p class="lead">'+label+' '+esc(p.posted_at_jst||'')+' '+esc(p.lang||'')+' '+esc(p.media||'')+' 表示 '+num(p.views)+' いいね '+num(p.likes)+' 保存 '+num(p.bookmarks)+' <a href="'+esc(p.url)+'">'+esc(p.text||p.id)+'</a></p>';
+  $('xsplit').innerHTML=split.length?wrap('<table><thead><tr><th>言語/形式</th><th class="num">本数</th><th class="num">表示中央値</th><th class="num">いいね中央値</th><th class="num">保存中央値</th></tr></thead><tbody>'+split.map(r=>'<tr><td>'+esc(r.group)+'</td><td class="num">'+num(r.n)+'</td><td class="num">'+num(r.median_views)+'</td><td class="num">'+num(r.median_likes)+'</td><td class="num">'+num(r.median_bookmarks)+'</td></tr>').join('')+'</tbody></table>'):'';
+  const line=(label,p)=>'<p class="lead">'+label+' '+esc(p.posted_at_jst||'')+' '+esc(p.lang||'')+' '+esc(p.media||'')+' 表示 '+num(p.views)+' いいね '+num(p.likes)+' 保存 '+num(p.bookmarks)+' <a href="'+safeUrl(p.url)+'">'+esc(p.text||p.id)+'</a></p>';
   $('xbest').innerHTML=(w.best||[]).map(p=>line('伸びた',p)).join('')+(w.worst||[]).map(p=>line('伸びなかった',p)).join('');
 }
+
+
+(function(){
+  const loadX=()=>fetch('x-dashboard.json?ts='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(x=>{if(x)renderX(x)}).catch(()=>null);
+  loadX();
+  setInterval(loadX,5*60*1000);
+  const jump=document.getElementById('xtop');
+  document.querySelectorAll('#tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{
+    if(jump) jump.hidden=b.getAttribute('data-tab')!=='now';
+    if(b.getAttribute('data-tab')!=='now') return;
+  }));
+})();
 
 function mrrCard(mt){
   if(!mt?.totals)return '';
@@ -583,6 +666,7 @@ function renderRivals(){
   el.innerHTML='<ul class="plain">'+names.map(n=>'<li><span class="s">未測定</span><span>'+n+'</span></li>').join('')+'</ul><p class="lead" style="margin-top:10px">出どころ：リサーチレーンが追っている相手の一覧。数字はまだ一つも取れていないので、空けています。</p>';
 }
 function tab(name){
+  const xtop=document.getElementById('xtop'); if(xtop) xtop.hidden=name!=='now';
   const hero=$('hero'); if(hero) hero.classList.toggle('hide',name!=='now');
   ['now','app','work','founder','simulacra','rivals','spread','money','more'].forEach(t=>{document.getElementById('tab-'+t).classList.toggle('hide',t!==name)});
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===name)));
