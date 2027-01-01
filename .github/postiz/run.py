@@ -96,6 +96,7 @@ def mode_canon():
         known = bool(urls) or p["id"] in cnt
         rows.append({
             "post_id": p["id"],
+            "integration_id": p["integration"]["id"],
             "handle": ig.get("profile") or ig.get("name", ""),
             "platform": p["integration"]["providerIdentifier"],
             "channel_name": ig.get("name", ""),
