@@ -1,6 +1,9 @@
 // Shared environment parsing for APNs / push delivery.
 // We treat the Railway (or explicit) env key as a single source of truth.
 
+// manager-generated-v1 cannot verify the practice day, today's completion or a local bell.
+export const MANAGER_GENERATED_PUSH_ENABLED = false;
+
 export function getRawPushEnv() {
   return (
     process.env.PUSH_ENV ||

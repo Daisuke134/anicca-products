@@ -4,6 +4,7 @@ vi.mock('../../services/subscriptionStore.js', () => ({
   getEntitlementState: vi.fn(async () => ({ plan: 'pro', status: 'active', currentPeriodEnd: null })),
 }));
 
+import * as pushEnv from '../../utils/pushEnv.js';
 import { prismaMock } from '../../test/setup.js';
 
 import { isSlotDue, effectiveDeliveryDayLocal, ymdFromDateOnly, selectFreeDailySlots, runProblemNudgeApnsSender as runSender } from '../problemNudgeApnsSenderJob.js';
@@ -13,7 +14,13 @@ import { getEntitlementState } from '../../services/subscriptionStore.js';
 let PROFILE_ID;
 let sequence = 0;
 
+// Exercise the retained delivery contracts with the hold lifted in this fixture only.
 function runProblemNudgeApnsSender(now, options) {
+  vi.spyOn(pushEnv, 'MANAGER_GENERATED_PUSH_ENABLED', 'get').mockReturnValue(true);
+  return runAt(now, options);
+}
+
+function runAt(now, options) {
   vi.setSystemTime(now);
   return runSender(now, options);
 }
@@ -157,7 +164,7 @@ describe('runProblemNudgeApnsSender', () => {
 
   afterEach(() => {
     vi.useRealTimers();
-    fetchSpy.mockRestore();
+    vi.restoreAllMocks();
     restoreEnv();
   });
 
@@ -168,6 +175,26 @@ describe('runProblemNudgeApnsSender', () => {
   function posthogUrls() {
     return fetchUrls.filter(href => href.includes('posthog.com'));
   }
+
+  it.each([
+    ['free', 'ja', '11:00', 'true'],
+    ['pro', 'en', '12:30', 'false'],
+  ])('holds ordinary %s pushes before inference or dispatch (%s)', async (plan, language, utc, stop) => {
+    process.env.NUDGE_STOP_AFTER_7D_INACTIVE = stop;
+    getEntitlementState.mockResolvedValue({ plan });
+    prismaMock.userSetting.findUnique.mockResolvedValue({ notificationsEnabled: true, timezone: 'Asia/Tokyo', language });
+    decisionPatch = { chosen: { text: 'What is one thing within reach right now that feels slightly comforting?' } };
+    const apnsClient = acceptedClient();
+    const now = new Date(`2026-02-13T${utc}:00Z`);
+    const result = await runAt(now, { apnsClient });
+
+    expect(result).toMatchObject({ ok: true, queued: 0, sent: 0, failed: 0 });
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(prismaMock.nudgeDelivery.create).not.toHaveBeenCalled();
+    expect(prismaMock.nudgeDeliverySend.create).not.toHaveBeenCalled();
+    expect(apnsClient.sendAlert).not.toHaveBeenCalled();
+    expect(prismaMock.pushToken.updateMany).not.toHaveBeenCalled();
+  });
 
   it('shares a declined decision across overlapping ticks and devices', async () => {
     const now = new Date('2026-02-13T08:00:00Z');
@@ -316,11 +343,11 @@ describe('runProblemNudgeApnsSender', () => {
     const original = { notificationsEnabled: true, timezone: 'UTC', language: 'en' };
     prismaMock.userSetting.findUnique.mockResolvedValueOnce(original).mockResolvedValueOnce(original)
       .mockResolvedValue({ notificationsEnabled: true, timezone: 'Asia/Tokyo', language: 'ja' });
-    await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    await runAt(new Date('2026-02-13T08:00:00Z'), { apnsClient });
     expect(apnsClient.sendAlert).not.toHaveBeenCalled();
     expect([...deliveries.values()][0].status).toBe('queued');
-    await runProblemNudgeApnsSender(new Date('2026-02-13T08:30:00Z'), { apnsClient });
-    await runProblemNudgeApnsSender(new Date('2026-02-13T12:30:00Z'), { apnsClient });
+    await runAt(new Date('2026-02-13T08:30:00Z'), { apnsClient });
+    await runAt(new Date('2026-02-13T12:30:00Z'), { apnsClient });
     expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
     expect(deliveries.size).toBe(1);
     expect([...deliveries.values()][0]).toMatchObject({ status: 'sent', timezone: 'Asia/Tokyo', lang: 'ja' });
@@ -550,7 +577,7 @@ describe('runProblemNudgeApnsSender', () => {
       .mockResolvedValueOnce({ notificationsEnabled: true, timezone: 'UTC', language: 'en' })
       .mockResolvedValueOnce({ notificationsEnabled: false });
     const apnsClient = acceptedClient();
-    await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    await runAt(new Date('2026-02-13T08:00:00Z'), { apnsClient });
     expect(apnsClient.sendAlert).not.toHaveBeenCalled();
     expect(prismaMock.userSetting.findUnique).toHaveBeenCalledTimes(2);
     expect(prismaMock.nudgeDelivery.updateMany).not.toHaveBeenCalled();
@@ -783,7 +810,7 @@ describe('runProblemNudgeApnsSender', () => {
     });
     const apnsClient = acceptedClient();
 
-    const first = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00.000Z'), { apnsClient });
+    const first = await runAt(new Date('2026-02-13T08:00:00.000Z'), { apnsClient });
     expect(first).toMatchObject({ ok: true, sent: 1, failed: 0 });
     expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
     const sent = apnsClient.sendAlert.mock.calls[0][0];
@@ -800,8 +827,8 @@ describe('runProblemNudgeApnsSender', () => {
       }),
     }));
 
-    const again = await runProblemNudgeApnsSender(new Date('2026-02-13T12:30:00.000Z'), { apnsClient });
-    const nextDay = await runProblemNudgeApnsSender(new Date('2026-02-14T08:00:00.000Z'), { apnsClient });
+    const again = await runAt(new Date('2026-02-13T12:30:00.000Z'), { apnsClient });
+    const nextDay = await runAt(new Date('2026-02-14T08:00:00.000Z'), { apnsClient });
     expect(again).toMatchObject({ ok: true, sent: 0 });
     expect(nextDay).toMatchObject({ ok: true, sent: 0 });
     expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
@@ -850,9 +877,9 @@ describe('runProblemNudgeApnsSender', () => {
       return { ok: true, apnsId: 'apns-1' };
     });
 
-    const first = await runProblemNudgeApnsSender(new Date('2026-02-13T08:00:00Z'), { apnsClient });
+    const first = await runAt(new Date('2026-02-13T08:00:00Z'), { apnsClient });
     expect(first).toMatchObject({ sent: 1, failed: 0 });
-    const later = await runProblemNudgeApnsSender(new Date('2026-02-13T12:30:00Z'), { apnsClient });
+    const later = await runAt(new Date('2026-02-13T12:30:00Z'), { apnsClient });
     expect(later.sent).toBe(0);
     expect(apnsClient.sendAlert).toHaveBeenCalledTimes(1);
     expect([...deliveries.values()][0].status).toBe('sending');
