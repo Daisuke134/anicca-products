@@ -117,8 +117,6 @@ a{color:var(--g)}
 <button type="button" data-tab="now" aria-pressed="true">今</button>
 <button type="button" data-tab="app" aria-pressed="false">アプリ</button>
 <button type="button" data-tab="work" aria-pressed="false">仕事</button>
-<button type="button" data-tab="founder" aria-pressed="false">成田さん</button>
-<button type="button" data-tab="simulacra" aria-pressed="false">シムラクラ</button>
 <button type="button" data-tab="rivals" aria-pressed="false">競合</button>
 <button type="button" data-tab="spread" aria-pressed="false">広める</button>
 <button type="button" data-tab="money" aria-pressed="false">お金</button>
@@ -217,30 +215,6 @@ a{color:var(--g)}
 <div id="wire"></div>
 <h2 class="s" data-en="Work by area">分野別の仕事</h2>
 <div id="jobs"></div>
-</section>
-
-<section id="tab-founder" class="hide">
-<h2 class="s">成田さん</h2>
-<p class="lead">創業者に、いま何が集まっているか。決めることと、決めていないことを分けて出します。</p>
-<div id="founder"></div>
-<h2 class="s">まだ、数えられていない物</h2>
-<div class="missing"><ul>
-<li>創業者が1日に何件の判断をしたか：まだ数えていません。これから：判断の記録（棚の承認ログ）から日ごとに数える</li>
-<li>創業者が「聞かれた」回数：まだ数えていません。これから：チームのチャットで創業者宛ての質問を数える</li>
-<li>創業者の時間の配分：まだ数えていません。これから：予定表と作業ログを突き合わせる</li>
-</ul></div>
-</section>
-
-<section id="tab-simulacra" class="hide">
-<h2 class="s">シムラクラ</h2>
-<p class="lead">会社の外側のつながり（仕事の相手先）について、いま分かっていること。</p>
-<div id="simulacra"></div>
-<h2 class="s">まだ、数えられていない物</h2>
-<div class="missing"><p style="margin:0 0 6px"><b>この分野は、まだ数字がありません。0ではなく、不明として出します。</b></p><ul>
-<li>相手先との契約件数と金額：まだ数えていません。これから：契約と請求の記録から数える（個人情報は出さない）</li>
-<li>相手先ごとの仕事の進み具合：まだ数えていません。これから：案件ごとの状態を棚に載せる</li>
-<li>売上に占める相手先の割合：まだ数えていません。これから：月ごとの売上と案件を突き合わせる</li>
-</ul></div>
 </section>
 
 <section id="tab-rivals" class="hide">
@@ -675,28 +649,15 @@ function renderMore(co){
   if(co&&co.law){$('law').innerHTML='<ul class="plain">'+(co.law||[]).map(([t,st,n])=>'<li class="'+esc(st||'')+'"><span class="s">'+esc(ST[st]||st||'')+'</span><span>'+esc(t)+(n?'<span style="color:var(--m);font-size:13px"> ・ '+esc(n)+'</span>':'')+'</span></li>').join('')+'</ul>';}
 }
 
-function renderFounder(co){
-  const el=$('founder'); if(!el) return;
-  let h='<ul class="plain">';
-  h+='<li class="done"><span class="s">決めごと</span><span>契約とお金は、創業者が決めます（AIは用意まで）</span></li>';
-  h+='<li><span class="s">決めごと</span><span>個人事業主として動いています（法人はこれから作る予定）</span></li>';
-  h+='<li><span class="s">いま</span><span>「俺には聞くな、チームに聞け」＝判断をチームに移す途中</span></li>';
-  h+='</ul>';
-  el.innerHTML=h;
-}
-function renderSimulacra(){
-  const el=$('simulacra'); if(!el) return;
-  el.innerHTML='<ul class="plain"><li><span class="s">いま</span><span>仕事の相手先は、案件ごとに記録しています（金額と個人名は出しません）</span></li><li><span class="s">これから</span><span>相手先ごとの件数・金額・進み具合を、月ごとに出せるようにします</span></li></ul>';
-}
 function renderRivals(){
   const el=$('rivals'); if(!el) return;
-  const names=['Simile','Aaru','Artificial Societies','humans&'];
-  el.innerHTML='<ul class="plain">'+names.map(n=>'<li><span class="s">未測定</span><span>'+n+'</span></li>').join('')+'</ul><p class="lead" style="margin-top:10px">出どころ：リサーチレーンが追っている相手の一覧。数字はまだ一つも取れていないので、空けています。</p>';
+  const names=['Duolingo（毎日つづくアプリの手本）','Hallow（祈りのアプリ）','Bible / YouVersion','Calm','Headspace','Insight Timer'];
+  el.innerHTML='<ul class="plain">'+names.map(n=>'<li><span class="s">未測定</span><span>'+n+'</span></li>').join('')+'</ul><p class="lead" style="margin-top:10px">出どころ：会社が毎日見ている相手の一覧。この画面に出す数字は、まだつないでいません。</p>';
 }
 function tab(name){
   const xtop=document.getElementById('xtop'); if(xtop) xtop.hidden=name!=='now';
   const hero=$('hero'); if(hero) hero.classList.toggle('hide',name!=='now');
-  ['now','app','work','founder','simulacra','rivals','spread','money','more'].forEach(t=>{document.getElementById('tab-'+t).classList.toggle('hide',t!==name)});
+  ['now','app','work','rivals','spread','money','more'].forEach(t=>{document.getElementById('tab-'+t).classList.toggle('hide',t!==name)});
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===name)));
   scrollTo({top:0,behavior:'instant'});
 }
@@ -786,6 +747,6 @@ Promise.allSettled(Object.entries(urls).map(([k,u])=>get(u,9000,k==='q').then(v=
     }
   });
   get('x-dashboard.json',9000).then(x=>safe(renderX,x)); safe(renderGaps,d);
-  safe(renderFounder,co); safe(renderSimulacra); safe(renderRivals); safe(renderToday,q); safe(renderPosts,q,h);
+  safe(renderRivals); safe(renderToday,q); safe(renderPosts,q,h);
 });
 </script></body></html>
