@@ -309,7 +309,7 @@ export default function EsAffirmationProblemPage({ params }: PageProps) {
             </p>
           </section>
 
-          <section style={{ marginTop: "3rem", textAlign: "center" }}>
+          <section style={{ textAlign: "center" }}>
             {/* Buddhist free-first ladder (revenue loop 2027-01-01 10:54 JST):
                 the 49 ES guides had no /sit, no paid rung, no image, no Buddhist
                 core, while the EN/JA templates already carried this ladder. */}
