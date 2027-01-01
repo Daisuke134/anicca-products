@@ -279,3 +279,74 @@ test('unavailable or impossible attribution preserves total, list failure never 
   store.list = async () => { throw Error('list failed'); };
   assert.equal((await count()).ok, false);
 });
+
+const mailCount = async store => JSON.parse((await handle(
+  { httpMethod: 'GET', queryStringParameters: { action: 'count', by: 'email' } },
+  { getStore: () => store, connectLambda() {} },
+)).body);
+
+test('invalid reply addresses cannot reach storage or either notification', async () => {
+  let calls = 0;
+  const deps = { getStore() { calls++; throw Error(); }, connectLambda() {}, fetch() { calls++; } };
+  for (const email of ['x,y@example.com', 'name..two@example.com', 'x@-one.test', 'x\n@example.com',
+    'x@y.com\n', 'a\0b@example.com', 'X <a@b.test>', ['x@y.test'], { toString: 'not callable' }, 'a'.repeat(65) + '@example.com']) {
+    const res = await handle(post({ ...GOOD, email }), deps);
+    assert.equal(res.statusCode, 400);
+    assert.equal(JSON.parse(res.body).error, 'invalid_email');
+  }
+  assert.equal(calls, 0);
+  assert.equal(normalize({ ...GOOD, email: 'name+work@dept.example.org' }).ok, true);
+});
+
+test('saved requests remain successful on notification errors and only counts are public', async () => {
+  const store = memoryStore();
+  await store.setJSON('inquiries/ent-0000000000000000.json', {});
+  const env = { RESEND_API_KEY: 'test', RESEND_FROM_EMAIL: 'from@example.org', SLACK_BOT_TOKEN: '' };
+  let calls = 0;
+  for (const [status, failed] of [['sent', false], ['error', true], ['unknown', null], ['not_configured', true]]) {
+    const res = await withEnv({ ...env, RESEND_API_KEY: status === 'not_configured' ? '' : 'test' }, () =>
+      handle(post(GOOD), { getStore: () => store, connectLambda() {}, async fetch() {
+        calls++;
+        if (status === 'unknown') throw Error('lost response');
+        return { ok: status === 'sent' };
+      } }));
+    const data = JSON.parse(res.body);
+    assert.equal(res.statusCode, 200);
+    assert.equal(data.ok && data.stored, true);
+    assert.equal(data.email, status);
+    assert.equal(data.email_failed, failed);
+    assert.equal(data.email_recorded, true);
+  }
+  assert.equal(calls, 3);
+  store.get = store.getWithMetadata = () => assert.fail('must not read individual records');
+  assert.deepEqual(await mailCount(store), { ok: true, count: 5,
+    by_email: { sent: 1, error: 1, unknown: 1, not_configured: 1, unverified: 1, failed_24h: 2 } });
+});
+
+test('lost receipt write never rejects or replays a saved request', async () => {
+  const store = memoryStore();
+  const write = store.setJSON;
+  store.setJSON = async (key, row) => {
+    if (!key.startsWith('inquiries/')) throw Error('private message');
+    return write(key, row);
+  };
+  const res = await withEnv({ RESEND_API_KEY: '', SLACK_BOT_TOKEN: '' }, () => fixture(store).submit());
+  assert.equal(JSON.parse(res.body).stored, true);
+  assert.equal(JSON.parse(res.body).email_recorded, false);
+  assert.equal((await mailCount(store)).by_email.unverified, 1);
+});
+
+test('expired failures stay in totals, inconsistent or unavailable receipts are unmeasured', async () => {
+  const store = memoryStore();
+  const id = 'ent-0123456789abcdef.json';
+  await store.setJSON('inquiries/' + id, {});
+  await store.setJSON('mail/1700000000000/error/' + id, {});
+  const data = (await mailCount(store)).by_email;
+  assert.equal(data.error, 1);
+  assert.equal(data.failed_24h, 0);
+  await store.setJSON('mail/1700000000001/sent/' + id, {});
+  assert.deepEqual(await mailCount(store), { ok: true, count: 1, by_email: null });
+  const list = store.list;
+  store.list = opts => opts.prefix === 'mail/' ? Promise.reject(Error('private')) : list(opts);
+  assert.deepEqual(await mailCount(store), { ok: true, count: 1, by_email: null });
+});

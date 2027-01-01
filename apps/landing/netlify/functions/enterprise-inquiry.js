@@ -10,7 +10,7 @@
 //   3. posted to Slack as a short notice when SLACK_BOT_TOKEN is configured.
 // An inquiry records interest only. It does not place an order or authorize a live test.
 //
-// GET ?action=count counts saved keys. &by=origin adds anonymous totals only.
+// GET ?action=count counts saved keys. &by=origin or &by=email adds anonymous totals only.
 "use strict";
 
 const crypto = require("node:crypto");
@@ -20,7 +20,7 @@ const STORE_NAME = "enterprise-inquiries";
 const PREFIX = "inquiries/";
 const ORIGINS = "index/origins.json";
 const COMPANY_EMAIL = "anicca-agent@inkboxmail.com";
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EMAIL_RE = /^(?!\.)(?!.*\.\.)(?!.*\.@)[a-z0-9.!#$%&'*+/=?^_\x60{|}~-]{1,64}@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
 
 // Subjects must match SUBJECTS in anicca-ops team/scripts/company_inquiry_counts.py
 // (exact, case-insensitive) so a form inquiry is counted like an emailed one.
@@ -74,8 +74,8 @@ function normalize(input) {
   const offer = String(raw.offer || "").trim().toLowerCase();
   if (!Object.prototype.hasOwnProperty.call(OFFERS, offer)) return { ok: false, error: "invalid_offer" };
 
-  const email = clean(raw.email, 254).toLowerCase();
-  if (!EMAIL_RE.test(email)) return { ok: false, error: "invalid_email" };
+  const email = typeof raw.email === "string" ? raw.email.trim().toLowerCase() : "";
+  if (!email || email.length > 254 || /[\x00-\x1f\x7f]/.test(raw.email) || !EMAIL_RE.test(email)) return { ok: false, error: "invalid_email" };
 
   const question = clean(raw.question, 4000);
   if (question.length < 5) return { ok: false, error: "invalid_question" };
@@ -151,8 +151,9 @@ function originCounts(row) {
 }
 
 async function saveToBlobs(event, record, origin, deps) {
+  let store;
   try {
-    const store = openStore(event, deps);
+    store = openStore(event, deps);
     await store.setJSON(`${PREFIX}${record.intervention_id}.json`, record);
   } catch {
     return false;
@@ -170,18 +171,43 @@ async function saveToBlobs(event, record, origin, deps) {
       // Unattributed saves remain in the denominator.
     }
   }
-  return true;
+  return store;
+}
+
+// Join private keys only. Missing receipts include older saves and interrupted notifications.
+async function mailCounts(store, inquiries) {
+  const remaining = new Set(inquiries.map(row => row.key));
+  if (remaining.size !== inquiries.length) return null;
+  const counts = { sent: 0, error: 0, not_configured: 0, unknown: 0, failed_24h: 0 };
+  const { blobs } = await store.list({ prefix: "mail/" });
+  const now = Date.now();
+  for (const { key } of blobs) {
+    const match = /^mail\/(\d{13})\/(sent|error|not_configured|unknown)\/(ent-[a-f0-9]{16}\.json)$/.exec(key);
+    if (!match || !remaining.delete(PREFIX + match[3]) || Number(match[1]) > now) return null;
+    const [, timestamp, status] = match;
+    counts[status]++;
+    if ((status === "error" || status === "not_configured") && now - Number(timestamp) < 86400000) counts.failed_24h++;
+  }
+  return { ...counts, unverified: remaining.size };
 }
 
 async function countStored(event, deps) {
-  let store, count;
+  let store, count, inquiries;
   try {
     store = openStore(event, deps);
     const { blobs } = await store.list({ prefix: PREFIX });
     if (!Array.isArray(blobs)) return null;
     count = blobs.length;
+    inquiries = blobs;
   } catch {
     return null;
+  }
+  if (event.queryStringParameters.by === "email") {
+    try {
+      return { count, by_email: await mailCounts(store, inquiries) };
+    } catch {
+      return { count, by_email: null };
+    }
   }
   if (event.queryStringParameters.by !== "origin") return { count };
   try {
@@ -212,7 +238,7 @@ async function sendEmail(record, fetchImpl = fetch) {
     });
     return response.ok ? "sent" : "error";
   } catch {
-    return "error";
+    return "unknown"; // A lost response does not prove rejection. Never retry here.
   }
 }
 
@@ -264,11 +290,21 @@ async function handle(event, deps = {}) {
   if (!normalized.ok) return json(400, { ok: false, error: normalized.error });
   const record = normalized.record;
 
-  const stored = await saveToBlobs(event, record, input.inquiry_origin, deps);
-  if (!stored) return json(503, { ok: false, error: "store_unavailable" });
+  const store = await saveToBlobs(event, record, input.inquiry_origin, deps);
+  if (!store) return json(503, { ok: false, error: "store_unavailable" });
 
   const send = deps.fetch || fetch;
-  const [email, slack] = await Promise.all([sendEmail(record, send), notifySlack(record, send)]);
+  const slackResult = notifySlack(record, send);
+  const email = await sendEmail(record, send);
+  let email_recorded = false;
+  try {
+    const key = "mail/" + Date.now() + "/" + email + "/" + record.intervention_id + ".json";
+    const result = await store.setJSON(key, { email_status: email });
+    email_recorded = result?.modified === true;
+  } catch {
+    // The inquiry already exists. Never invite resubmission or send a second email.
+  }
+  const slack = await slackResult;
 
   return json(200, {
     ok: true,
@@ -276,6 +312,8 @@ async function handle(event, deps = {}) {
     subject: record.subject,
     stored: true,
     email,
+    email_failed: email === "unknown" ? null : email !== "sent",
+    email_recorded,
     slack,
   });
 }
