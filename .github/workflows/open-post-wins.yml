@@ -1,0 +1,132 @@
+# Per-post results: how each published post did, at the same age, so wins and losses are visible.
+# Postiz exposes per-post analytics at /analytics/post/{id}. The list endpoint carries no numbers,
+# so each post needs its own call: the job walks a rotating slice of recent posts, caches what it
+# already has, and republishes one small JSON file on the open-data branch the page reads.
+name: open-post-wins
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: open-post-wins
+jobs:
+  collect:
+    if: github.repository == 'Daisuke134/anicca-products'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Read Postiz per-post results
+        env:
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime as dt, json, os, subprocess, urllib.parse, urllib.request
+
+          KEY = (os.environ.get('POSTIZ_API_KEY') or '').strip()
+          if not KEY:
+              raise SystemExit('POSTIZ_API_KEY is not set')
+          BASE = 'https://api.postiz.com/public/v1'
+          GH = os.environ['GH_TOKEN']
+          REPO = os.environ['GITHUB_REPOSITORY']
+          OUT = '/tmp/post-wins.json'
+          MAX_CALLS = 45          # stay well inside the rate limit; the rest comes next run
+
+          def pz(path):
+              req = urllib.request.Request(BASE + path, headers={'Authorization': KEY, 'User-Agent': 'anicca-post-wins'})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return json.loads(r.read().decode())
+
+          def gh(path, data=None, method='GET', raw=False):
+              req = urllib.request.Request('https://api.github.com' + path, method=method,
+                                           headers={'Authorization': f'Bearer {GH}', 'Accept': 'application/vnd.github+json',
+                                                    'User-Agent': 'anicca-post-wins'})
+              body = None
+              if data is not None:
+                  body = json.dumps(data).encode(); req.add_header('Content-Type', 'application/json')
+              with urllib.request.urlopen(req, data=body, timeout=30) as r:
+                  return r.read().decode() if raw else json.loads(r.read().decode())
+
+          # What we already know, so a run only spends calls on posts that are new or still young.
+          known = {}
+          try:
+              old = json.loads(gh(f'/repos/{REPO}/contents/post-wins.json?ref=open-data', raw=True))
+              known = old.get('posts') or {}
+          except Exception:
+              pass
+
+          now = dt.datetime.now(dt.timezone.utc)
+          start = (now - dt.timedelta(days=10)).strftime('%Y-%m-%dT%H:%M:%SZ')
+          end = now.strftime('%Y-%m-%dT%H:%M:%SZ')
+          posts = pz('/posts?' + urllib.parse.urlencode({'startDate': start, 'endDate': end}))
+          posts = posts.get('posts', posts) if isinstance(posts, dict) else posts
+          ints = {i['id']: i for i in pz('/integrations')}
+
+          rows = {}
+          calls = 0
+          for p in posts or []:
+              if (p.get('state') or '').upper() != 'PUBLISHED':
+                  continue
+              pid = p.get('id')
+              when = p.get('publishDate') or ''
+              try:
+                  t = dt.datetime.fromisoformat(when.replace('Z', '+00:00'))
+              except Exception:
+                  continue
+              age_h = round((now - t).total_seconds() / 3600, 1)
+              prev = known.get(pid) or {}
+              # Numbers settle: refresh a post for its first three days, then stop spending calls on it.
+              if prev and age_h > 72 and prev.get('views') is not None:
+                  rows[pid] = prev
+                  continue
+              if calls >= MAX_CALLS:
+                  rows[pid] = prev or {'publish_jst': t.strftime('%Y-%m-%d %H:%M'), 'pending': True}
+                  continue
+              metrics = {}
+              try:
+                  for x in pz('/analytics/post/' + pid):
+                      points = x.get('data') or []
+                      if not points:
+                          continue
+                      label = (x.get('label') or '').lower()
+                      total = points[-1].get('total')
+                      metrics[label] = int(float(total)) if total is not None else None
+                  calls += 1
+              except Exception as e:
+                  metrics = {'error': '429' if '429' in str(e) else 'unavailable'}
+              i = ints.get((p.get('integration') or {}).get('id')) or {}
+              rows[pid] = {
+                  'publish_jst': t.astimezone(dt.timezone(dt.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M'),
+                  'age_hours': age_h,
+                  'handle': i.get('profile') or i.get('name') or '',
+                  'platform': i.get('identifier') or i.get('providerIdentifier') or '',
+                  'views': metrics.get('views', metrics.get('impressions')),
+                  'likes': metrics.get('likes'),
+                  'comments': metrics.get('comments'),
+                  'saves': metrics.get('saves', metrics.get('bookmarks')),
+                  'collected_at': now.astimezone(dt.timezone(dt.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M JST'),
+              }
+          payload = {
+              'generated_at': now.astimezone(dt.timezone(dt.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M JST'),
+              'source': 'Postiz /analytics/post (per post, same-age comparison)',
+              'calls_this_run': calls,
+              'count': len(rows),
+              'posts': rows,
+          }
+          json.dump(payload, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          print('collected', len(rows), 'posts with', calls, 'API calls')
+
+          import base64
+          body = base64.b64encode(open(OUT, 'rb').read()).decode()
+          try:
+              cur = gh(f'/repos/{REPO}/contents/post-wins.json?ref=open-data')
+              sha = cur.get('sha')
+          except Exception:
+              sha = None
+          data = {'message': 'open-data: per-post results', 'content': body, 'branch': 'open-data'}
+          if sha: data['sha'] = sha
+          gh(f'/repos/{REPO}/contents/post-wins.json', data, 'PUT')
+          print('published post-wins.json')
+          PY
