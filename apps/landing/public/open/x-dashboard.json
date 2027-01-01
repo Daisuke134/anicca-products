@@ -1,11 +1,11 @@
 {
-  "generated_at": "2027-01-02 02:50 JST",
+  "generated_at": "2027-01-02 04:50 JST",
   "account": "diceai0",
   "followers": {
     "diceai0": {
       "handle": "diceai0",
       "current": 1896,
-      "as_of": "2027-01-02 02:50 JST",
+      "as_of": "2027-01-02 04:50 JST",
       "change_1d": -6,
       "change_1d_from": {
         "at": "2026-12-30 20:40 JST",
@@ -113,6 +113,10 @@
         {
           "at": "2027-01-02 02:50",
           "followers": 1896
+        },
+        {
+          "at": "2027-01-02 04:50",
+          "followers": 1896
         }
       ]
     },
@@ -192,15 +196,15 @@
     }
   },
   "window_7d": {
-    "from": "2026-12-26 02:50 JST",
-    "to": "2027-01-02 02:50 JST",
-    "originals": 41,
+    "from": "2026-12-26 04:50 JST",
+    "to": "2027-01-02 04:50 JST",
+    "originals": 42,
     "originals_per_day": [
       {
         "date": "2027-01-02",
-        "originals": 1,
+        "originals": 2,
         "JA": 0,
-        "EN": 1,
+        "EN": 2,
         "other": 0,
         "build_in_public": 0
       },
@@ -261,8 +265,8 @@
         "build_in_public": 0
       }
     ],
-    "median_views": 65,
-    "median_likes": 1,
+    "median_views": 64,
+    "median_likes": 0.5,
     "median_bookmarks": 0,
     "by_lang_media": [
       {
@@ -274,8 +278,8 @@
       },
       {
         "group": "EN/text",
-        "n": 10,
-        "median_views": 58.5,
+        "n": 11,
+        "median_views": 58,
         "median_likes": 0,
         "median_bookmarks": 0
       },
@@ -354,13 +358,27 @@
     ],
     "worst": [
       {
+        "id": "2139085623944167428",
+        "url": "https://x.com/diceai0/status/2139085623944167428",
+        "posted_at_jst": "2027-01-02 04:45",
+        "lang": "EN",
+        "media": "text",
+        "format": "original+text",
+        "views": 4,
+        "likes": 0,
+        "reposts": 0,
+        "bookmarks": 0,
+        "replies": 1,
+        "text": "Most habit apps punish you for missing a day. Streak gone. Red badge. A little g"
+      },
+      {
         "id": "2139055860970135683",
         "url": "https://x.com/diceai0/status/2139055860970135683",
         "posted_at_jst": "2027-01-02 02:47",
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 6,
+        "views": 18,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -380,23 +398,27 @@
         "bookmarks": 0,
         "replies": 0,
         "text": "Right in the middle of a busy afternoon, stop and notice your breathing. \"Mindfu"
-      },
+      }
+    ],
+    "posts": [
       {
-        "id": "2137993579096338810",
-        "url": "https://x.com/diceai0/status/2137993579096338810",
-        "posted_at_jst": "2026-12-30 04:26",
+        "id": "2139085623944167428",
+        "url": "https://x.com/diceai0/status/2139085623944167428",
+        "posted_at_jst": "2027-01-02 04:45",
         "lang": "EN",
-        "media": "image",
-        "format": "original+photo",
-        "views": 32,
+        "media": "text",
+        "format": "original+text",
+        "views": 4,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 1,
-        "text": "Does your body always obey you? The Buddha taught his students to look at it and"
-      }
-    ],
-    "posts": [
+        "text": "Most habit apps punish you for missing a day. Streak gone. Red badge. A little guilt. The Buddha pointed somewhere else: \"The person whose w",
+        "assets": [],
+        "asset_path": null,
+        "asset_status": "none",
+        "build_in_public": false
+      },
       {
         "id": "2139055860970135683",
         "url": "https://x.com/diceai0/status/2139055860970135683",
@@ -404,7 +426,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 6,
+        "views": 18,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -1153,7 +1175,7 @@
     "languages": {
       "JA": {
         "originals": 22,
-        "share_pct": 53.7,
+        "share_pct": 52.4,
         "originals_per_day": 3.14,
         "median_views": 65.5,
         "median_likes": 1,
@@ -1163,13 +1185,13 @@
         "followers_gained": null
       },
       "EN": {
-        "originals": 19,
-        "share_pct": 46.3,
-        "originals_per_day": 2.71,
-        "median_views": 58,
+        "originals": 20,
+        "share_pct": 47.6,
+        "originals_per_day": 2.86,
+        "median_views": 57,
         "median_likes": 0,
         "median_bookmarks": 0,
-        "total_views": 1278,
+        "total_views": 1294,
         "build_in_public": 2,
         "followers_gained": null
       }
