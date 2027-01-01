@@ -9,18 +9,28 @@ const fallback = JSON.parse(src('company.json'));
 
 async function render(live, clock = {}) {
   const nodes = {};
+  const timers = new Map();
   const addEventListener = (event, fn) => { clock[event] = fn; };
   const document = {
     documentElement: {}, querySelectorAll: () => [], addEventListener,
-    getElementById(id) { return nodes[id] ??= { scrollIntoView() {}, closest: () => null }; },
+    getElementById(id) { return nodes[id] ??= { classList:{toggle(){}}, scrollIntoView() {}, closest: () => null }; },
   };
-  vm.runInNewContext(html.split('<script>').find(s => s.includes('const LIVE=')).split('</script>')[0], {
-    document, navigator: {language:'en'}, location: {search:'', hash:'#evaluation'},
-    addEventListener, setInterval(fn) { clock.refresh = fn; },
+  const env = {
+    document, window:{}, navigator: {language:'en'}, location: {search:'', hash:'#evaluation'},
+    addEventListener, setInterval() {}, AbortController, scrollTo() {},
     Date: class extends Date { static now() { return clock.now ?? Date.now(); } },
-    setTimeout(fn, delay) { clock.timer = fn; clock.delay = delay; return 1; },
-    clearTimeout() { delete clock.timer; },
-    fetch: async url => ({ok:url === 'company.json' || !clock.offline, json: async () => structuredClone(url === 'company.json' ? clock.static ?? fallback : live)}),
+    setTimeout(fn, delay) { timers.set(fn,delay); return fn; },
+    clearTimeout(fn) { timers.delete(fn); },
+    fetch: async url => ({
+      ok: url === 'company.json' || (url.endsWith('/company.json') && !clock.offline),
+      json: async () => structuredClone(url === 'company.json' ? clock.static ?? fallback : live)
+    }),
+  };
+  vm.runInNewContext(html.split('<script>')[1].split('</script>')[0], env);
+  clock.refresh = env.refreshCompany;
+  Object.defineProperties(clock,{
+    timer:{get:()=>timers.keys().next().value},
+    delay:{get:()=>timers.values().next().value}
   });
   await new Promise(resolve => setImmediate(resolve));
   return nodes;
@@ -29,7 +39,7 @@ async function render(live, clock = {}) {
 test('the latest counts coexist with the bundled public evaluation until the feed catches up', async () => {
   const live = {...fallback, at:'2099-01-01', eval:undefined, en:{}};
   const nodes = await render(live);
-  assert.match(nodes.at.textContent, /2099/);
+  assert.match(nodes.companyAt.textContent, /2099/);
   assert.equal(nodes.evaluation.hidden, false);
   assert.match(html, /href="#evaluation"/);
   for (const row of fallback.eval.l) for (const text of row) assert.ok(nodes.methods.innerHTML.includes(fallback.en[text]));
@@ -80,13 +90,13 @@ test('activity follows its own observation across tied, older and malformed feed
   live.activity = sample(50,'Devin');
   await clock.refresh();
   assert.match(nodes['activity-list'].innerHTML, /Devin/);
-  assert.match(nodes.at.textContent, /2099-01-02/);
+  assert.match(nodes.companyAt.textContent, /2099-01-02/);
   live.at = '2099-01-03';
   for (const invalid of [sample(55,'Private'), {...sample(56,'F'),at:expiry}, undefined]) {
     live.activity = invalid;
     await clock.refresh();
     assert.match(nodes['activity-list'].innerHTML, /Devin/);
-    assert.match(nodes.at.textContent, /2099-01-03/);
+    assert.match(nodes.companyAt.textContent, /2099-01-03/);
   }
 });
 
@@ -144,7 +154,7 @@ test('an older fallback cannot replace a newer observation during refresh', asyn
   const nodes = await render(live, clock);
   clock.offline = true;
   await clock.refresh();
-  assert.match(nodes.at.textContent, /2099-01-02/);
+  assert.match(nodes.companyAt.textContent, /2099-01-02/);
   assert.equal(nodes.agents.hidden, false);
   clock.offline = false;
   live.who = [['Corrected','s']];
@@ -162,7 +172,7 @@ test('old feeds and invalid or expired observations never show current agents', 
     const nodes = await render(live, {now:Date.parse(expiry)});
     assert.equal(nodes.agents.hidden, true, String(until));
     assert.equal(nodes.who.innerHTML, '');
-    assert.ok(nodes.nums.innerHTML);
+    assert.ok(nodes.numbers.innerHTML);
   }
 });
 
@@ -182,4 +192,18 @@ test('the agent list expires in both languages on its timer and when the page re
     nodes.lang.onclick();
     assert.equal(nodes.agents.hidden, true);
   }
+});
+
+test('counts include aggregate-only groups and malformed rows do not replace a usable snapshot', async () => {
+  const live = structuredClone(fallback);
+  live.at='2099-01-01 01:00';
+  live.groups=[{h:'Aggregate only',done:3,all:4,l:[]}];
+  const clock={};
+  const nodes=await render(live,clock);
+  assert.match(nodes.bars.innerHTML,/75%/);
+  live.at='2099-01-02 01:00';
+  live.groups=[null];
+  await clock.refresh();
+  assert.match(nodes.companyAt.textContent,/2099-01-01/);
+  assert.match(nodes.bars.innerHTML,/75%/);
 });

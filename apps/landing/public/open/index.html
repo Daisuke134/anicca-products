@@ -81,6 +81,13 @@ td.num,th.num{text-align:right}
 footer{padding:26px 0 40px;color:var(--m);font-size:14px}
 .hide{display:none}
 a{color:var(--g)}
+#tab-work {overflow-wrap:anywhere}
+#tab-work button {font:inherit;background:var(--color-accent);color:var(--color-on-accent);border:none;border-radius:var(--radius-full);padding:var(--spacing-2) var(--spacing-4);cursor:pointer}
+#tab-work b {margin-inline-end:var(--spacing-2)}
+#tab-work a {color:inherit}
+#evaluation {scroll-margin-top:calc(2 * var(--spacing-10))}
+#jobs details {margin-block:var(--spacing-3)}
+#jobs summary {cursor:pointer}
 </style></head><body>
 <header><div class="wrap">
 <h1>Anicca, in the open</h1>
@@ -152,15 +159,29 @@ a{color:var(--g)}
 </section>
 
 <section id="tab-work" class="hide">
-<h2 class="s">会社は、どこまで進んだ？</h2>
-<p class="lead">分野ごとに、決めた仕事のうち何件できたか。未測定の分野には点を加えません。</p>
+<button type="button" id="lang">English</button>
+<h2 class="s" data-en="Company progress">会社は、どこまで進んだ？</h2>
+<p class="lead" id="left"></p>
+<a href="#evaluation" id="evaluation-link" data-en="How we evaluate">評価方法へ</a>
 <div id="bars"></div>
+<div id="activity" hidden>
+<h2 class="s" data-en="Latest AI activity">AIの活動記録</h2>
+<p class="lead" id="activity-at"></p><ul class="grid" id="activity-list"></ul>
+</div>
+<div id="agents" hidden>
+<h2 class="s" data-en="Last reported status">最終確認時の状態</h2>
+<ul class="grid" id="who"></ul>
+</div>
 <h2 class="s" id="goalh">会社のしくみ</h2>
 <div id="goal"></div>
-<h2 class="s" id="evalh">何をどう確かめるか</h2>
-<div id="eval"></div>
-<h2 class="s">データの通り道</h2>
+<div id="evaluation" hidden>
+<h2 class="s" id="method-title"></h2>
+<div id="methods" class="grid"></div>
+</div>
+<h2 class="s" data-en="Data connections">データの通り道</h2>
 <div id="wire"></div>
+<h2 class="s" data-en="Work by area">分野別の仕事</h2>
+<div id="jobs"></div>
 </section>
 
 <section id="tab-founder" class="hide">
@@ -326,14 +347,14 @@ function renderMissing(d,co){
   $('missing').innerHTML=items.map(t=>'<li>'+t+'</li>').join('');
 }
 
-function bars(co,only){
+function bars(co){
   const gs=(co&&co.groups)||[];
   let h='';
   gs.forEach(g=>{
-    if(only&&g.h!==only) return;
-    const items=g.l||[]; const done=items.filter(x=>x[2]==='done').length; const all=items.length;
+
+    const items=g.l||[]; const done=g.done??items.filter(x=>x[2]==='done').length; const all=g.all??items.length;
     const p=all?Math.round(done/all*100):0;
-    h+='<div class="bar"><div class="top"><span>'+esc(g.h)+'</span><span>'+p+'%</span></div><div class="track"><div class="fill" style="width:'+p+'%"></div></div><div class="note">'+done+' / '+all+' 件できた</div></div>';
+    h+='<div class="bar"><div class="top"><span>'+esc(T(g.h))+'</span><span>'+(all?p+'%':'—')+'</span></div><div class="track"><div class="fill" style="width:'+p+'%"></div></div><div class="note">'+done+' / '+all+t(' 件できた',' done')+'</div></div>';
   });
   return h||'<div class="card">まだ読めていません。</div>';
 }
@@ -345,14 +366,101 @@ function renderApp(co){
   $('applist').innerHTML='<ul class="plain">'+items+'</ul>';
 }
 
-function renderWork(co){
-  $('bars').innerHTML=bars(co);
-  if(co&&co.goal){$('goalh').textContent=co.goal.name||'会社のしくみ';
-    $('goal').innerHTML='<ul class="plain">'+(co.goal.l||[]).map(([t,ok])=>'<li class="'+(ok?'done':'')+'"><span class="s">'+(ok?'できた':'これから')+'</span><span>'+esc(t)+'</span></li>').join('')+'</ul>';}
-  if(co&&co.eval){$('evalh').textContent=co.eval.h||'何をどう確かめるか';
-    $('eval').innerHTML=(co.eval.l||[]).map(([t,how,limit])=>'<div class="card" style="margin-bottom:10px"><div class="k">'+esc(t)+'</div><div style="margin-top:6px">'+esc(how)+'</div>'+(limit?'<div class="n">'+esc(limit)+'</div>':'')+'</div>').join('');}
-  if(co&&co.wire){$('wire').innerHTML='<ul class="plain">'+(co.wire||[]).map(([t,what,st])=>'<li class="'+esc(st||'')+'"><span class="s">'+esc(ST[st]||st||'')+'</span><span>'+esc(t)+'<span style="color:var(--m);font-size:13px"> ・ '+esc(what)+'</span></span></li>').join('')+'</ul>';}
+let D,guide,ja=location.search.includes('lang=ja')||(!location.search.includes('lang=en')&&/^ja/i.test(navigator.language));
+const T=x=>ja?x:(D.en?.[x]??x);
+const t=(a,b)=>ja?a:b;
+const L={a:['動いている','Working'],s:['少し止まっている','Quiet'],d:['止まっている','Stopped']};
+const S={now:['いま','Now'],wait:['待ち','Waiting'],next:['まだ','Not yet'],free:['空き','Open'],done:['済み','Done']};
+const row=([name,people,status])=>{
+  const label=Object.hasOwn(S,status)?S[status][ja?0:1]:t('未確認','Unknown');
+  const names=people.map(x=>esc(T(x))).join(t('、',', '));
+  return '<li><span class="s">'+label+'</span><span>'+esc(T(name))+(names?' · '+names:'')+'</span></li>';
+};
+document.querySelectorAll('#tab-work [data-en]').forEach(n=>n.dataset.ja=n.textContent);
+function timestamp(until){
+  const stamp=typeof until==='string' && until.match(/^(\d{4}-\d\d-\d\d)T(?:[01]\d|2[0-3]):\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/);
+  // Date.parse alone rolls dates like February 30 into March.
+  const valid=stamp && new Date(stamp[1]).getUTCDate()===Number(stamp[1].slice(-2));
+  return valid ? Date.parse(until) : NaN;
 }
+const aiNames=new Map([
+  ['Claude（クラウド）','Claude (cloud)'],['Claude（Mac mini）','Claude (Mac mini)'],['Codex','Codex'],
+  ['Codex（2人目）','Codex (2)'],['Codex（クラウド）','Codex (cloud)'],['Gemini','Gemini'],
+  ['Command Code','Command Code'],['OpenCode','OpenCode'],['Grok（参謀）','Grok (advisor)'],
+  ['Grok（X係）','Grok (X)'],['ChatGPT','ChatGPT'],['Devin','Devin'],['F','F']
+]);
+const activityLabels={run:['担当あり','Assigned'],near:['最近発言','Recent message'],quiet:['静か','Quiet'],none:['記録なし','No record']};
+let activity;
+function selectActivity(feeds){
+  const now=Date.now();
+  if(activity?.at>now)activity=undefined;
+  // Apply live corrections last when observation times tie.
+  for(const feed of [feeds[1],feeds[0]]){
+    const data=feed?.activity,at=timestamp(data?.at);
+    if(!(at<=now) || at<activity?.at || !Array.isArray(data.l))continue;
+    const rows=data.l.filter(r=>Array.isArray(r) && r.length===3 &&
+      aiNames.has(r[0]) && typeof r[1]==='string' && Object.hasOwn(activityLabels,r[1]) &&
+      (r[2]===null || (Number.isSafeInteger(r[2]) && r[2]>=0)));
+    if(rows.length)activity={at,rows};
+  }
+}
+function drawActivity(now){
+  const {at,rows}=activity?.at<=now ? activity : {rows:[]},left=at+3600000-now;
+  $('activity').hidden=!rows.length;
+  $('activity-list').innerHTML='';
+  $('activity-at').textContent='';
+  if(!rows.length)return Infinity;
+  const time=new Date(at+9*3600000).toISOString().slice(0,16).replace('T',' ');
+  $('activity-at').textContent=t(`観測時刻 ${time}（日本時間）。`,`Observed ${time} JST. `)+
+    (left>0?t('分数は観測時点での最終発言からの経過です。担当があっても稼働中とは限りません。','Minutes since the last message at observation. An assignment does not confirm the AI is running.'):
+      t('更新が遅れています。','Update delayed.'));
+  if(left<=0)return Infinity;
+  $('activity-list').innerHTML=rows.map(([name,state,minutes])=>
+    `<li class="card"><b>${t(name,aiNames.get(name))}</b>${activityLabels[state][ja?0:1]}${minutes===null?'':t(` · ${minutes}分`,` · ${minutes} min`)}</li>`).join('');
+  return left;
+}
+let agentTimer;
+function drawAgents(){
+  clearTimeout(agentTimer);
+  const now=Date.now(),remaining=timestamp(D?.who_valid_until)-now;
+  const who=remaining>0 && Array.isArray(D.who) ? D.who.filter(r=>Array.isArray(r)&&r.length===2&&typeof r[0]==="string"&&Object.hasOwn(L,r[1])) : [];
+  $('agents').hidden=!who.length;
+  $('who').innerHTML=who.map(([n,s])=>`<li class="card"><b>${esc(T(n))}</b>${L[s][ja?0:1]}</li>`).join('');
+  const next=Math.min(who.length?remaining:Infinity,drawActivity(now));
+  if(Number.isFinite(next))agentTimer=setTimeout(drawAgents,Math.min(next,2147483647));
+}
+addEventListener('pageshow',drawAgents);
+
+
+$('lang').onclick=()=>{ja=!ja;renderWork(D)};
+function renderWork(co){
+  $('lang').textContent=t('English','日本語');
+  $('tab-work').lang=t('ja','en');
+  document.querySelectorAll('#tab-work [data-en]').forEach(n=>n.textContent=t(n.dataset.ja,n.dataset.en));
+  $('bars').innerHTML=bars(co);
+  drawAgents();
+  if(!co)return;
+  $('evaluation').hidden=$('evaluation-link').hidden=!guide;
+  if(guide){
+    const local=s=>ja?s:guide.en[s];
+    $('method-title').textContent=local(guide.eval.h);
+    $('methods').innerHTML=guide.eval.l.map(([topic,method,limit])=>
+      `<article class="card"><h3>${esc(local(topic))}</h3><p>${esc(local(method))}</p><p class="q">${esc(local(limit))}</p></article>`).join('');
+  }
+  const shown=co.groups.filter(g=>g.l.length);
+  const unclaimed=shown.flatMap(g=>g.l).filter(x=>x[2]==='free').length;
+  const all=co.groups.reduce((n,g)=>n+g.all,0);
+  const done=co.groups.reduce((n,g)=>n+g.done,0);
+  $('left').innerHTML=t(`<b>残りは${all-done}個。</b>一覧で担当を募っている仕事は${unclaimed}個です。お金と法律の仕事は、数だけ出しています。`,`<b>${all-done} left.</b> ${unclaimed} listed tasks are open. For funding and legal work we show only the count.`);
+  $('jobs').innerHTML=shown.map((g,i)=>{const o=g.l.filter(x=>x[2]!='done'),d=g.l.filter(x=>x[2]=='done');return`<div id="g${i}"><h3>${esc(T(g.h))}</h3><ul class="plain">${o.map(row).join('')}</ul>${d.length?`<details><summary>${t(`終わった${d.length}個を見る`,`Show ${d.length} done`)}</summary><ul class="plain">${d.map(row).join('')}</ul></details>`:''}</div>`}).join('');
+  $('goalh').textContent=T(co.goal?.name||'会社のしくみ');
+  $('goal').innerHTML='<ul class="plain">'+(co.goal?.l||[]).map(([name,ok])=>row([name,[],ok?'done':'next'])).join('')+'</ul>';
+  $('wire').innerHTML='<ul class="plain">'+(co.wire||[]).map(([name,what,st])=>row([name,[what],st])).join('')+'</ul>';
+}
+function openEvaluation(){
+  if(location.hash==='#evaluation'){tab('work');$('evaluation').scrollIntoView()}
+}
+addEventListener('hashchange',openEvaluation);
 
 function renderMoney(d,co,mt){
   const s=(d&&d.summary)||{}; const b=s.bank||{};
@@ -494,35 +602,59 @@ async function pullQueue(){
   }catch(e){}
 }
 setInterval(()=>{if(document.visibilityState==='visible')pullQueue();},30000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullQueue();});
+document.addEventListener('visibilitychange',()=>{drawAgents();if(document.visibilityState==='visible')pullQueue();});
 let tick=0;
-setInterval(()=>{tick+=30;const el=$('live');if(el)el.textContent='30秒ごとに自動で読み直しています（開いてから '+Math.round(tick/60)+'分）';},30000);
+setInterval(()=>{tick+=30;if(tick%600===0&&document.visibilityState==='visible')refreshCompany();const el=$('live');if(el)el.textContent='予約は30秒ごと、仕事は10分ごとに再取得しています（開いてから '+Math.round(tick/60)+'分）';},30000);
 try{const q0=window.__Q; if(q0) renderToday(q0);}catch(e){}
 const LIVE_D='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/data.json';
 const LIVE_W='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/post-wins.json';
-function pickCompany(local,live){
+const LIVE_COMPANY='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/company.json';
+function companyTime(x){
   const rows=(xs,valid)=>Array.isArray(xs)&&xs.every(valid);
-  const time=x=>x&&rows(x.numbers,n=>n&&typeof n.name==='string')&&
-    rows(x.groups,g=>g&&typeof g.h==='string'&&rows(g.l,Array.isArray))&&
-    /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(x.at) ? Date.parse(x.at.replace(' ','T')+'+09:00')||0 : 0;
-  return time(live)>time(local)?live:local;
+  if(!x || !rows(x.numbers,n=>n&&typeof n.name==='string') ||
+    !rows(x.groups,g=>g&&typeof g.h==='string'&&Number.isSafeInteger(g.all)&&
+      Number.isSafeInteger(g.done)&&g.done>=0&&g.done<=g.all&&
+      rows(g.l,r=>Array.isArray(r)&&Array.isArray(r[1]))))return 0;
+  return timestamp(x.at?.length===10?x.at+'T00:00:00+09:00':String(x.at).replace(' ','T')+':00+09:00')||0;
 }
-const urls={liveCompany:'https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/company.json',d:'data.json',co:'company.json',mt:'metrics.json',q:LIVE_Q+'?ts='+Date.now(),h:'platforms/scheduled/history.json'};
+function selectCompany(local,live){
+  selectActivity([live,local]);
+  const feeds=[live,local].filter(companyTime).sort((a,b)=>companyTime(b)-companyTime(a));
+  if(feeds.length&&companyTime(feeds[0])>=companyTime(D)){
+    D=feeds[0];
+    guide=feeds.find(d=>Array.isArray(d.eval?.l)&&d.eval.l.length===3&&d.eval.l.every(r=>Array.isArray(r)&&r.length===3)&&[d.eval.h,...d.eval.l.flat()].every(s=>typeof s==='string'&&d.en?.[s]))||guide;
+  }
+  $('companyAt').textContent=D?'計画と仕事の集計　'+D.at+' JST':'計画と仕事の集計時刻は未確認です';
+  return D;
+}
+let d,mt;
+const safe=(fn,...a)=>{try{fn(...a)}catch(e){console.warn('Cannot render',fn.name)}};
+function renderCompany(co){
+  safe(renderNumbers,co,mt);safe(renderFunnel,co);safe(renderMissing,d,co);
+  safe(renderApp,co);safe(renderWork,co);safe(renderMoney,d,co,mt);safe(renderMore,co);
+}
+async function refreshCompany(){
+  const [local,live]=await Promise.all([get('company.json'),get(LIVE_COMPANY)]);
+  renderCompany(selectCompany(local,live));
+}
+const urls={liveCompany:LIVE_COMPANY,d:'data.json',co:'company.json',mt:'metrics.json',q:LIVE_Q+'?ts='+Date.now(),h:'platforms/scheduled/history.json'};
 Promise.allSettled(Object.entries(urls).map(([k,u])=>get(u,9000,k==='q').then(v=>[k,v]))).then(rs=>{
   const o={}; rs.forEach(r=>{if(r.status==='fulfilled'&&r.value)o[r.value[0]]=r.value[1]});
-  let d=o.d,co=pickCompany(o.co,o.liveCompany),mt=o.mt,q=o.q,h=o.h; window.__H=h; window.__Q=q; lastQ=qsig(q);
-  $('companyAt').textContent=co&&co.at?'計画と仕事の集計　'+co.at+' JST':'計画と仕事の集計時刻は未確認です';
+  d=o.d;mt=o.mt;
+  const co=selectCompany(o.co,o.liveCompany),q=o.q,h=o.h;
+  window.__H=h;window.__Q=q;lastQ=qsig(q);
+  renderCompany(co);
+  openEvaluation();
   // The page's own data.json only changes when a deploy lands; the open-data copy is written the
   // moment it is built. Take whichever is newer so the numbers never sit a deploy behind.
   const when=x=>{const t=Date.parse(String((x&&x.updated_at)||'').replace(' ','T').replace(' JST','+09:00'));return isNaN(t)?0:t};
-  get(LIVE_D,30000).then(fresh=>{ if(fresh&&when(fresh)>when(d)){ try{renderNumbers(co,mt);renderMoney(fresh,co,mt);renderGaps(fresh);renderMissing(fresh,co);$('fresh').textContent=fresh.updated_at+' に読み直しました。1時間ごとに読み直しています。';}catch(e){} } });
+  get(LIVE_D,30000).then(fresh=>{ if(fresh&&when(fresh)>when(d)){ try{d=fresh;renderMoney(d,D,mt);renderGaps(d);renderMissing(d,D);$('fresh').textContent=fresh.updated_at+' に読み直しました。1時間ごとに読み直しています。';}catch(e){} } });
   if(d&&d.updated_at){const t=Date.parse(String(d.updated_at).replace(' ','T').replace(' JST','+09:00'));const hrs=isNaN(t)?null:Math.round((Date.now()-t)/3600000);
     $('fresh').textContent=d.updated_at+' に読み直しました。'+(hrs!=null&&hrs>=3?('いまは更新が止まっています（'+hrs+'時間そのまま）。'):'1時間ごとに読み直しています。');}
   else{$('fresh').textContent='読み直しました。'}
-  const safe=(fn,...a)=>{try{fn(...a)}catch(e){}};
-  safe(renderNumbers,co,mt); get('x-dashboard.json',9000).then(x=>safe(renderX,x)); safe(renderFunnel,co); safe(renderGaps,d); safe(renderMissing,d,co);
+  get('x-dashboard.json',9000).then(x=>safe(renderX,x)); safe(renderGaps,d);
   safe(renderWins,null); get(LIVE_W,8000).then(w=>{try{renderWins(w)}catch(e){}});
-  safe(renderApp,co); safe(renderWork,co); safe(renderFounder,co); safe(renderSimulacra); safe(renderRivals); safe(renderToday,q); safe(renderMoney,d,co,mt); safe(renderPosts,q,h); safe(renderMore,co);
+  safe(renderFounder,co); safe(renderSimulacra); safe(renderRivals); safe(renderToday,q); safe(renderPosts,q,h);
   if(!d&&!co){$('fresh').textContent='いま、数字を読めませんでした。時間をおいて開き直してください。'}
 });
 </script></body></html>
