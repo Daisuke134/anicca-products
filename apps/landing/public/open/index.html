@@ -86,6 +86,7 @@ a{color:var(--g)}
 <h1>Anicca, in the open</h1>
 <p>仏教の会社です。苦しみを終わらせる途中を、数字も、お金も、予約も、そのまま出します。</p>
 <p class="fresh" id="fresh">読み直しています…</p>
+<p class="fresh" id="companyAt"></p>
 <p class="live"><span class="dot"></span><span id="live">いま読み直しています</span></p>
 </div></header>
 
@@ -499,10 +500,15 @@ setInterval(()=>{tick+=30;const el=$('live');if(el)el.textContent='30秒ごと�
 try{const q0=window.__Q; if(q0) renderToday(q0);}catch(e){}
 const LIVE_D='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/data.json';
 const LIVE_W='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/post-wins.json';
-const urls={d:'data.json',co:'company.json',mt:'metrics.json',q:LIVE_Q+'?ts='+Date.now(),h:'platforms/scheduled/history.json'};
+function pickCompany(local,live){
+  const time=x=>x&&Array.isArray(x.numbers)&&Array.isArray(x.groups)&&/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(x.at) ? Date.parse(x.at.replace(' ','T')+'+09:00')||0 : 0;
+  return time(live)>time(local)?live:local;
+}
+const urls={liveCompany:'https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/company.json',d:'data.json',co:'company.json',mt:'metrics.json',q:LIVE_Q+'?ts='+Date.now(),h:'platforms/scheduled/history.json'};
 Promise.allSettled(Object.entries(urls).map(([k,u])=>get(u,9000,k==='q').then(v=>[k,v]))).then(rs=>{
   const o={}; rs.forEach(r=>{if(r.status==='fulfilled'&&r.value)o[r.value[0]]=r.value[1]});
-  let d=o.d,co=o.co,mt=o.mt,q=o.q,h=o.h; window.__H=h; window.__Q=q; lastQ=qsig(q);
+  let d=o.d,co=pickCompany(o.co,o.liveCompany),mt=o.mt,q=o.q,h=o.h; window.__H=h; window.__Q=q; lastQ=qsig(q);
+  $('companyAt').textContent=co&&co.at?'計画と仕事の集計　'+co.at+' JST':'計画と仕事の集計時刻は未確認です';
   // The page's own data.json only changes when a deploy lands; the open-data copy is written the
   // moment it is built. Take whichever is newer so the numbers never sit a deploy behind.
   const when=x=>{const t=Date.parse(String((x&&x.updated_at)||'').replace(' ','T').replace(' JST','+09:00'));return isNaN(t)?0:t};
