@@ -1,20 +1,20 @@
 {
-  "generated_at": "2027-01-01 18:52 JST",
+  "generated_at": "2027-01-01 20:42 JST",
   "account": "diceai0",
   "followers": {
     "diceai0": {
       "handle": "diceai0",
       "current": 1898,
-      "as_of": "2027-01-01 18:52 JST",
+      "as_of": "2027-01-01 20:42 JST",
       "change_1d": -4,
       "change_1d_from": {
         "at": "2026-12-30 20:40 JST",
         "followers": 1902
       },
-      "change_7d": -6,
+      "change_7d": -2,
       "change_7d_from": {
-        "at": "2026-12-25 07:14 JST",
-        "followers": 1904
+        "at": "2026-12-25 20:42 JST",
+        "followers": 1900
       },
       "change_30d": 110,
       "change_30d_from": {
@@ -22,10 +22,6 @@
         "followers": 1788
       },
       "series_7d": [
-        {
-          "at": "2026-12-25 19:16",
-          "followers": 1900
-        },
         {
           "at": "2026-12-25 20:42",
           "followers": 1900
@@ -105,13 +101,21 @@
         {
           "at": "2027-01-01 18:52",
           "followers": 1898
+        },
+        {
+          "at": "2027-01-01 19:52",
+          "followers": 1900
+        },
+        {
+          "at": "2027-01-01 20:42",
+          "followers": 1898
         }
       ]
     },
     "selawmqt": {
       "handle": "selawmqt",
       "current": 10,
-      "as_of": "2027-01-01 18:52 JST",
+      "as_of": "2027-01-01 20:42 JST",
       "change_1d": 0,
       "change_1d_from": {
         "at": "2026-12-30 20:40 JST",
@@ -119,7 +123,7 @@
       },
       "change_7d": 0,
       "change_7d_from": {
-        "at": "2026-12-24 20:36 JST",
+        "at": "2026-12-25 20:42 JST",
         "followers": 10
       },
       "change_30d": -2,
@@ -167,19 +171,27 @@
         {
           "at": "2027-01-01 18:52",
           "followers": 10
+        },
+        {
+          "at": "2027-01-01 19:52",
+          "followers": 10
+        },
+        {
+          "at": "2027-01-01 20:42",
+          "followers": 10
         }
       ]
     }
   },
   "window_7d": {
-    "from": "2026-12-25 18:52 JST",
-    "to": "2027-01-01 18:52 JST",
-    "originals": 40,
+    "from": "2026-12-25 20:42 JST",
+    "to": "2027-01-01 20:42 JST",
+    "originals": 41,
     "originals_per_day": [
       {
         "date": "2027-01-01",
-        "originals": 2,
-        "JA": 2,
+        "originals": 3,
+        "JA": 3,
         "EN": 0,
         "other": 0,
         "build_in_public": 0
@@ -241,8 +253,8 @@
         "build_in_public": 0
       }
     ],
-    "median_views": 64,
-    "median_likes": 0.5,
+    "median_views": 65,
+    "median_likes": 1,
     "median_bookmarks": 0,
     "by_lang_media": [
       {
@@ -275,8 +287,8 @@
       },
       {
         "group": "JA/text",
-        "n": 15,
-        "median_views": 63,
+        "n": 16,
+        "median_views": 64,
         "median_likes": 1,
         "median_bookmarks": 0
       },
@@ -334,9 +346,9 @@
     ],
     "worst": [
       {
-        "id": "2138935453231595896",
-        "url": "https://x.com/diceai0/status/2138935453231595896",
-        "posted_at_jst": "2027-01-01 18:48",
+        "id": "2138963196002107780",
+        "url": "https://x.com/diceai0/status/2138963196002107780",
+        "posted_at_jst": "2027-01-01 20:39",
         "lang": "JA",
         "media": "text",
         "format": "original+text",
@@ -345,7 +357,7 @@
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
-        "text": "お正月の集まりから帰って、 あの一言だけが頭に残っていませんか。 楽しかった時間のほうがずっと長かったのに、 心は、その一言だけを何度も再生します。 法句経1は"
+        "text": "お正月休みが終わっていくのが、さみしい夜。 終わるから、さみしい。 でも、終わるからこそ、この数日が大切だった。 法句経277は説きます。 「すべてのつくられた"
       },
       {
         "id": "2137964079885021581",
@@ -378,14 +390,32 @@
     ],
     "posts": [
       {
+        "id": "2138963196002107780",
+        "url": "https://x.com/diceai0/status/2138963196002107780",
+        "posted_at_jst": "2027-01-01 20:39",
+        "lang": "JA",
+        "media": "text",
+        "format": "original+text",
+        "views": 7,
+        "likes": 0,
+        "reposts": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "text": "お正月休みが終わっていくのが、さみしい夜。 終わるから、さみしい。 でも、終わるからこそ、この数日が大切だった。 法句経277は説きます。 「すべてのつくられたものは無常である」。 このさみしさも、同じように過ぎていきます。",
+        "assets": [],
+        "asset_path": null,
+        "asset_status": "none",
+        "build_in_public": false
+      },
+      {
         "id": "2138935453231595896",
         "url": "https://x.com/diceai0/status/2138935453231595896",
         "posted_at_jst": "2027-01-01 18:48",
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 7,
-        "likes": 0,
+        "views": 177,
+        "likes": 2,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
@@ -402,7 +432,7 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 38,
+        "views": 43,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -420,7 +450,7 @@
         "lang": "EN",
         "media": "image",
         "format": "original+image",
-        "views": 39,
+        "views": 46,
         "likes": 3,
         "reposts": 0,
         "bookmarks": 0,
@@ -906,11 +936,9 @@
         "bookmarks": 0,
         "replies": 1,
         "text": "Do you keep replaying the same moment, the same words, the same mistake? The Pali suttas describe a way out in five plain steps. I wrote the",
-        "assets": [
-          "marketing/articles/2026-12-28-let-go-loop.md"
-        ],
-        "asset_path": "marketing/articles/2026-12-28-let-go-loop.md",
-        "asset_status": "recorded",
+        "assets": [],
+        "asset_path": null,
+        "asset_status": "none",
         "build_in_public": false
       },
       {
@@ -1114,24 +1142,24 @@
     ],
     "languages": {
       "JA": {
-        "originals": 21,
-        "share_pct": 52.5,
-        "originals_per_day": 3.0,
+        "originals": 22,
+        "share_pct": 53.7,
+        "originals_per_day": 3.14,
         "median_views": 65,
         "median_likes": 1,
         "median_bookmarks": 0,
-        "total_views": 1855,
+        "total_views": 2037,
         "build_in_public": 0,
         "followers_gained": null
       },
       "EN": {
         "originals": 19,
-        "share_pct": 47.5,
+        "share_pct": 46.3,
         "originals_per_day": 2.71,
         "median_views": 59,
         "median_likes": 0,
         "median_bookmarks": 0,
-        "total_views": 1332,
+        "total_views": 1339,
         "build_in_public": 2,
         "followers_gained": null
       }
@@ -1159,7 +1187,6 @@
     "marketing/POST-LOG.csv",
     "marketing/X-ACTIONS.md",
     "team/marketing/X-ACTIONS.md",
-    "marketing/articles",
     "team/marketing/articles"
   ],
   "build_in_public": {
@@ -1211,7 +1238,7 @@
         "title": "How to let go of a thought that keeps coming back",
         "published_at_jst": "2026-12-28 11:31",
         "url": "https://x.com/diceai0/article/2137375828077851105",
-        "asset_path": "marketing/articles/2026-12-28-let-go-loop.md",
+        "asset_path": null,
         "lang": "EN",
         "views": 65
       },
@@ -1220,26 +1247,26 @@
         "title": "購入ボタンを押した15人が、全員支払い前にやめた",
         "published_at_jst": "2026-12-14 11:10",
         "url": "https://x.com/diceai0/article/2132297265016418724",
-        "asset_path": "marketing/articles/2026-12-14-paywall-15-cancel.md",
+        "asset_path": null,
         "lang": "JA",
         "views": null
       },
       {
         "id": "2129763051016753370",
-        "title": "アプリの説明を1行変えたら、表示が412から587になった",
+        "title": "X Article 2026-12-07 11:20",
         "published_at_jst": "2026-12-07 11:20",
         "url": "https://x.com/diceai0/article/2129763051016753370",
-        "asset_path": "marketing/articles/2026-12-07-one-line.md",
+        "asset_path": null,
         "lang": "JA",
         "views": 109
       },
       {
         "id": "2128674483707764809",
-        "title": "作ったモデルを2つ公開して、2つとも単純な方法に負けた",
+        "title": "X Article 2026-12-04 11:15",
         "published_at_jst": "2026-12-04 11:15",
         "url": "https://x.com/diceai0/article/2128674483707764809",
-        "asset_path": "marketing/articles/2026-12-04-model-baseline.md",
-        "lang": "JA",
+        "asset_path": null,
+        "lang": "EN",
         "views": 110
       },
       {
@@ -1247,7 +1274,7 @@
         "title": "フォロワーは増えたのに、Xから確認できたインストールは0件だった",
         "published_at_jst": "2026-12-02 11:10",
         "url": "https://x.com/diceai0/article/2127948510515597635",
-        "asset_path": "marketing/articles/2026-12-02-dev-audience.md",
+        "asset_path": null,
         "lang": "JA",
         "views": 120
       },
@@ -1307,10 +1334,10 @@
       },
       {
         "id": "2117097517036798074",
-        "title": "I moved 3 jobs off my own computer today. One had been broken since yesterday (the real story)",
+        "title": "I moved 3 jobs off my own computer today...",
         "published_at_jst": "2026-11-02 12:32",
         "url": "https://x.com/diceai0/article/2117097517036798074",
-        "asset_path": "marketing/articles/2026-11-02-moved-3-jobs-off-my-computer.md",
+        "asset_path": null,
         "lang": "EN",
         "views": null
       },
@@ -1319,7 +1346,7 @@
         "title": "Y Combinator W27 に出した応募を全文公開する",
         "published_at_jst": "2026-11-01 18:05",
         "url": "https://x.com/diceai0/article/2116818950776308040",
-        "asset_path": "marketing/articles/2026-11-01-yc-w27-application.md",
+        "asset_path": null,
         "lang": "JA",
         "views": null
       },
