@@ -220,6 +220,85 @@ def mode_exp():
     print("exp summary:", json.dumps(results, ensure_ascii=False)[:400], flush=True)
 
 
+def mode_promote():
+    """Re-create media-free drafts as QUEUE posts at the given slots, then delete the drafts.
+
+    Postiz has no update/status endpoint, so promotion = create + delete. Only safe for posts
+    whose media we know is empty (text posts); media-bearing drafts must not go through here.
+    """
+    plan = json.load(open(os.path.join(HERE, "promote_plan.json"), encoding="utf-8"))
+    live = {p["id"]: p for p in all_posts(days_back=3)}
+    results = []
+    for item in plan["items"]:
+        src = live.get(item["draft_id"])
+        if not src:
+            results.append({"draft": item["draft_id"], "account": item["account"], "result": "missing"})
+            print("MISSING", item["draft_id"], flush=True)
+            continue
+        if src.get("state") != "DRAFT":
+            results.append({"draft": item["draft_id"], "account": item["account"], "result": f"skipped state={src.get('state')}"})
+            print("SKIP", item["draft_id"], src.get("state"), flush=True)
+            continue
+        dt = datetime.datetime.strptime(item["slot"], "%Y-%m-%d %H:%M").replace(tzinfo=JST)
+        body = {
+            "type": "schedule",
+            "date": dt.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+            "shortLink": False,
+            "tags": [],
+            "posts": [{
+                "integration": {"id": src["integration"]["id"]},
+                "value": [{"content": src.get("content") or "", "image": []}],
+                "settings": json.loads(src.get("settings") or "{}"),
+            }],
+        }
+        if DRY:
+            print("WOULD PROMOTE", item["account"], item["draft_id"], "->", item["slot"], flush=True)
+            results.append({"draft": item["draft_id"], "account": item["account"], "slot": item["slot"], "result": "would promote"})
+            continue
+        st, res = api("/posts", method="POST", body=body)
+        new_id = None
+        if isinstance(res, list) and res:
+            new_id = res[0].get("postId")
+        elif isinstance(res, dict):
+            new_id = res.get("id") or (res.get("posts") or [{}])[0].get("id")
+        print("PROMOTE", item["account"], item["draft_id"], "->", item["slot"], st, new_id, flush=True)
+        if st in (200, 201) and new_id:
+            dst, dres = api(f"/posts/{item['draft_id']}", method="DELETE")
+            print("  draft delete", dst, flush=True)
+            results.append({"draft": item["draft_id"], "account": item["account"], "slot": item["slot"],
+                            "new_id": new_id, "result": "promoted" if dst in (200, 201, 204) else f"promoted, draft delete {dst}"})
+        else:
+            results.append({"draft": item["draft_id"], "account": item["account"], "slot": item["slot"], "result": f"create failed {st} {str(res)[:120]}"})
+        time.sleep(1)
+    with open(os.path.join(OUT, "promote-result.json"), "w", encoding="utf-8") as f:
+        json.dump({"dry_run": DRY, "results": results}, f, ensure_ascii=False, indent=1)
+    print("promote summary:", json.dumps(results, ensure_ascii=False)[:600], flush=True)
+
+
+def mode_dedupe():
+    plan = json.load(open(os.path.join(HERE, "dedupe_plan.json"), encoding="utf-8"))
+    live = {p["id"]: p for p in all_posts(days_back=3)}
+    results = []
+    for item in plan["items"]:
+        pid = item["post_id"]
+        p = live.get(pid)
+        if not p:
+            results.append({"post_id": pid, "result": "missing"})
+            print("MISSING", pid, flush=True)
+            continue
+        if DRY:
+            print("WOULD DELETE", item.get("account"), pid, p.get("state"), flush=True)
+            results.append({"post_id": pid, "result": "would delete"})
+            continue
+        st, _ = api(f"/posts/{pid}", method="DELETE")
+        print("DELETE", item.get("account"), pid, p.get("state"), st, flush=True)
+        results.append({"post_id": pid, "result": "deleted" if st in (200, 201, 204) else f"error {st}"})
+        time.sleep(0.3)
+    with open(os.path.join(OUT, "dedupe-result.json"), "w", encoding="utf-8") as f:
+        json.dump({"dry_run": DRY, "results": results}, f, ensure_ascii=False, indent=1)
+    print("dedupe summary:", json.dumps(results, ensure_ascii=False)[:400], flush=True)
+
+
 if __name__ == "__main__":
     print("mode", MODE, "dry_run", DRY, flush=True)
     if MODE == "canon":
@@ -228,5 +307,9 @@ if __name__ == "__main__":
         mode_cleanup()
     elif MODE == "exp":
         mode_exp()
+    elif MODE == "promote":
+        mode_promote()
+    elif MODE == "dedupe":
+        mode_dedupe()
     else:
         raise SystemExit(f"unknown mode {MODE}")
