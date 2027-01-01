@@ -303,7 +303,7 @@ def mode_probe():
     """Read-only diagnostic: whitelisted integration flags + raw-ish post fields.
     Never dumps tokens or any credential-bearing field."""
     integ = integrations()
-    posts = all_posts(days_back=2, days_fwd=2)
+    posts = all_posts(days_back=2, days_fwd=20)
     try:
         ids = set(json.load(open(os.path.join(HERE, "probe_plan.json"), encoding="utf-8"))["ids"])
     except Exception:
@@ -329,7 +329,7 @@ def mode_probe():
             "error": p.get("error"), "updatedAt": p.get("updatedAt"), "createdAt": p.get("createdAt"),
             "integration": (p.get("integration") or {}).get("id"),
             "settings": p.get("settings"), "keys": sorted(p.keys()), "creationMethod": p.get("creationMethod"), "note": p.get("note"), "group": p.get("group"),
-            "content": (p.get("content") or "")[:60],
+            "content": p.get("content") or "",
         })
     out = {"integrations": integ_safe, "posts": rows}
     with open(os.path.join(OUT, "probe.json"), "w", encoding="utf-8") as f:
