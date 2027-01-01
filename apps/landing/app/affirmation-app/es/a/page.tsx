@@ -106,9 +106,10 @@ export default function EsAffirmationIndexPage() {
             Sobre Anicca (en inglés)
           </Link>
         </p>
-      </EsAffirmationSeoLayout>
-{/* Buddhist free-first ladder (revenue loop 2027-01-01 07:54 JST): affirmation-app hubs had no paid rung / no image / no Buddhist core. */}
+      {/* Buddhist free-first ladder (revenue loop 2027-01-01 07:54 JST): affirmation-app hubs had no paid rung / no image / no Buddhist core. */}
 <section style={{ maxWidth: "42rem", margin: "2rem auto 0", padding: "1.5rem 1rem", textAlign: "center" }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/buddhism/hard-day-practice.svg" alt="Anicca — Buddhist app for hard days" width={160} /><h2>Anicca — Buddhist app for hard days</h2><p>El sufrimiento (<em>dukkha</em>) nace del apego (<em>upādāna</em>) a lo que ya está cambiando (<em>anicca</em>): «todo lo condicionado es impermanente» (Dhammapada 277). Empieza gratis: <a href="/sit/?lang=es&ct=es_affirmation_app_a">siéntate un minuto, gratis</a>. Solo si te ayuda, el <a href="https://whop.com/checkout/plan_HHeYgZIoZLVWj/">paquete completo de datos + libro cuesta $29</a>. Todo lo que hacemos: <a href="/products/">productos de Anicca</a>.</p></section>
+      </EsAffirmationSeoLayout>
+
     </>
   );
 }
