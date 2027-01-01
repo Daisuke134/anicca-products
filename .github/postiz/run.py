@@ -337,6 +337,25 @@ def mode_probe():
     print("probe:", json.dumps(out, ensure_ascii=False)[:3000], flush=True)
 
 
+def mode_status():
+    """Flip post state via PUT /posts/{id}/status (draft <-> schedule).
+    Keeps date, content and media; no recreate, no create-quota use."""
+    plan = json.load(open(os.path.join(HERE, "status_plan.json"), encoding="utf-8"))
+    status = plan.get("status", "schedule")
+    results = []
+    for pid in plan["ids"]:
+        if DRY:
+            results.append({"post_id": pid, "result": "would set " + status})
+            continue
+        st, res = api(f"/posts/{pid}/status", method="PUT", body={"status": status})
+        print("STATUS", pid, status, st, str(res)[:160], flush=True)
+        results.append({"post_id": pid, "status": status, "http": st, "resp": str(res)[:160]})
+        time.sleep(0.3)
+    with open(os.path.join(OUT, "status-result.json"), "w", encoding="utf-8") as f:
+        json.dump({"dry_run": DRY, "status": status, "results": results}, f, ensure_ascii=False, indent=1)
+    print("status summary:", json.dumps(results, ensure_ascii=False)[:600], flush=True)
+
+
 if __name__ == "__main__":
     print("mode", MODE, "dry_run", DRY, flush=True)
     if MODE == "canon":
@@ -351,5 +370,7 @@ if __name__ == "__main__":
         mode_dedupe()
     elif MODE == "probe":
         mode_probe()
+    elif MODE == "status":
+        mode_status()
     else:
         raise SystemExit(f"unknown mode {MODE}")
