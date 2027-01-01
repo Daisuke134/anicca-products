@@ -341,7 +341,9 @@ function renderGaps(d){
 function renderMissing(d,co){
   const st=(d&&d.staleness)||{};
   const items=[];
-  (st.absent_sections||[]).forEach(s=>items.push(esc(s)+'：まだ一度も測れていません（0ではなく、不明）'));
+  if(!co?.numbers?.length)items.push('会社の数字は未確認です');
+  if(!Array.isArray(st.absent_sections))items.push('欠測の記録は未確認です');
+  else st.absent_sections.forEach(s=>items.push(esc(s)+'：まだ一度も測れていません（0ではなく、不明）'));
   ((co&&co.numbers)||[]).filter(n=>n.text&&/集計待ち|まだ数えて/.test(n.text)).forEach(n=>items.push(esc(n.name)+'：'+esc(n.text)));
   if(!items.length) items.push('いまは、不明として出している項目はありません');
   $('missing').innerHTML=items.map(t=>'<li>'+t+'</li>').join('');
@@ -397,7 +399,7 @@ function selectActivity(feeds){
   // Apply live corrections last when observation times tie.
   for(const feed of [feeds[1],feeds[0]]){
     const data=feed?.activity,at=timestamp(data?.at);
-    if(!(at<=now) || at<activity?.at || !Array.isArray(data.l))continue;
+    if(!(at<=now) || at<activity?.at || (at===activity?.at&&feed!==feeds[0]) || !Array.isArray(data.l))continue;
     const rows=data.l.filter(r=>Array.isArray(r) && r.length===3 &&
       aiNames.has(r[0]) && typeof r[1]==='string' && Object.hasOwn(activityLabels,r[1]) &&
       (r[2]===null || (Number.isSafeInteger(r[2]) && r[2]>=0)));
@@ -470,7 +472,9 @@ function renderMoney(d,co,mt){
   const s=(d&&d.summary)||{}; const b=s.bank||{};
   const ageDays=b.sync_as_of?Math.max(0,Math.round((Date.now()-Date.parse(String(b.sync_as_of).replace(' ','T').replace(' JST','+09:00')))/86400000)):null;
   let h='';
-  h+=card('現金（銀行の実額）',jpy(b.jpy),(b.sync_as_of?('同期 '+b.sync_as_of):'')+(ageDays!=null?(' ・ '+ageDays+'日前'):'')+'<span class="chip '+(b.sync_stale?'red':'ok')+'">'+(b.sync_stale?'再認証待ち':'最新')+'</span>'+(b.sync_note?('<br>'+esc(b.sync_note)):''),'big');
+  const synced=Number.isFinite(b.jpy)&&Number.isFinite(ageDays)&&b.sync_stale===false;
+  const status=b.sync_stale?'再認証待ち':synced?'最新':'同期未確認';
+  h+=card('現金（銀行の実額）',jpy(b.jpy),(Number.isFinite(ageDays)?('同期 '+esc(b.sync_as_of)+' ・ '+ageDays+'日前'):'')+'<span class="chip '+(synced?'ok':'red')+'">'+status+'</span>'+(b.sync_note?('<br>'+esc(b.sync_note)):''),'big');
   h+=card('純資産',jpy((s.net_worth||{}).jpy),(s.net_worth||{}).basis||'');
   $('cash').innerHTML=h;
   const kp=(d&&d.kpis)||[]; const rev=(kp.find(x=>x.key==='revm')||{}).usd;
@@ -618,17 +622,20 @@ function companyTime(x){
   if(!x?.groups?.length || !rows(x.numbers,n=>n&&typeof n.name==='string') ||
     !rows(x.groups,g=>g&&typeof g.h==='string'&&Number.isSafeInteger(g.all)&&
       Number.isSafeInteger(g.done)&&g.done>=0&&g.done<=g.all&&
-      rows(g.l,r=>Array.isArray(r)&&Array.isArray(r[1]))))return 0;
+      rows(g.l,r=>Array.isArray(r)&&Array.isArray(r[1]))&&g.l.length<=g.all&&
+      g.l.filter(r=>r[2]==='free').length<=g.all-g.done))return 0;
   return timestamp(x.at?.length===10?x.at+'T00:00:00+09:00':String(x.at).replace(' ','T')+':00+09:00')||0;
 }
 function selectCompany(local,live){
   selectActivity([live,local]);
   const feeds=[live,local].filter(companyTime).sort((a,b)=>companyTime(b)-companyTime(a));
-  if(feeds.length&&companyTime(feeds[0])>=companyTime(D)){
+  const replaces=(next,current)=>next&&(companyTime(next)>companyTime(current)||
+    (next===live&&companyTime(next)===companyTime(current)));
+  if(replaces(feeds[0],D)){
     D={...feeds[0],en:{...feeds[1]?.en,...D?.en,...feeds[0].en}};
   }
   const candidate=feeds.find(d=>Array.isArray(d.eval?.l)&&d.eval.l.length===3&&d.eval.l.every(r=>Array.isArray(r)&&r.length===3)&&[d.eval.h,...d.eval.l.flat()].every(s=>typeof s==='string'&&d.en?.[s]));
-  if(candidate&&companyTime(candidate)>=companyTime(guide))guide=candidate;
+  if(replaces(candidate,guide))guide=candidate;
   $('companyAt').textContent=D?'計画と仕事の集計　'+D.at+' JST':'計画と仕事の集計時刻は未確認です';
   return D;
 }

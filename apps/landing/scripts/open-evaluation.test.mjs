@@ -62,6 +62,7 @@ test('unclaimed work and new states do not interrupt the rest of the dashboard',
   live.at = '2099-01-02';
   live.who = [];
   live.groups[0].l.push(['sample', [], 'free'], ['another', [], 'future']);
+  live.groups[0].all+=2;
   const nodes = await render(live);
   assert.match(nodes.jobs.innerHTML, />Open</);
   assert.match(nodes.jobs.innerHTML, />Unknown</);
@@ -245,4 +246,37 @@ test('partial updates keep published translations and never rewind the evaluatio
   assert.match(nodes.bars.innerHTML,/>Grow the app</);
   assert.equal(nodes['method-title'].textContent,'Current evaluation');
   assert.equal(nodes['evaluation-link'].hidden,false);
+});
+
+test('a bundled snapshot with the same timestamp cannot undo a live correction on disconnect',async()=>{
+  const at='2026-12-27T08:01:01+09:00';
+  const clock={now:Date.parse(at),static:{...fallback,activity:{at,l:[['Devin','near',1]]}}};
+  const live={...structuredClone(fallback),activity:{at,l:[['Gemini','run',1]]}};
+  live.groups=[{h:'訂正',all:4,done:3,l:[]}];
+  live.en[live.eval.h]='Corrected method';
+  const nodes=await render(live,clock);
+  assert.match(nodes.left.innerHTML,/1 left/);
+  clock.offline=true;
+  await clock.refresh();
+  assert.match(nodes.left.innerHTML,/1 left/);
+  assert.equal(nodes['method-title'].textContent,'Corrected method');
+  assert.match(nodes['activity-list'].innerHTML,/Gemini/);
+});
+
+test('a contradictory work total cannot replace a complete observation',async()=>{
+  const live=structuredClone(fallback);
+  live.at='2099-01-01';
+  for(const done of [0,1]){
+    live.groups=[{h:'仕事',all:done,done,l:[['listed',[],'free']]}];
+    const nodes=await render(live);
+    assert.ok(nodes.companyAt.textContent.includes(fallback.at));
+  }
+});
+
+test('unavailable sources do not count as healthy syncs or absence of gaps',async()=>{
+  const nodes=await render(null,{static:{}});
+  assert.doesNotMatch(nodes.cash.innerHTML,/最新/);
+  assert.match(nodes.cash.innerHTML,/未確認/);
+  assert.match(nodes.missing.innerHTML,/未確認/);
+  assert.doesNotMatch(nodes.missing.innerHTML,/ありません/);
 });
