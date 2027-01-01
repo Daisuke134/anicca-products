@@ -298,6 +298,12 @@ function renderX(x){
   $('xbest').innerHTML=(w.best||[]).map(p=>line('伸びた',p)).join('')+(w.worst||[]).map(p=>line('伸びなかった',p)).join('');
 }
 
+function mrrCard(mt){
+  if(!mt?.totals)return '';
+  const value=mt.totals.mrr_usd;
+  return card('MRR（アプリ）',Number.isFinite(value)?usd(value):'未確認','metrics.json '+esc(mt.updated_at));
+}
+
 function renderNumbers(co,mt){
   const seen='App Storeで見られた回数（1週間）',inst='はじめて入れた人（1週間）';
   const pay='お金を払っている人',mrr='毎月の売上の目安（MRR、アプリ）';
@@ -306,13 +312,14 @@ function renderNumbers(co,mt){
     const x=co?.numbers.find(row=>row.name===name);
     if(!x)continue;
     const label=name===pay&&x.unit==='件'?'有料契約':name===inst&&x.unit==='回'?'初回ダウンロード（1週間）':name;
-    const value=x.now==null?(x.text||'未確認'):num(x.now)+(x.unit||'');
+    const note=typeof x.text==='string'?x.text.trim():'';
+    const value=Number.isFinite(x.now)?num(x.now)+(x.unit||''):(note||'未確認');
     const at=x.at?x.at+' 時点':'日時未確認';
     const goal=x.goal==null?'':'目標 '+(typeof x.goal==='number'?num(x.goal)+(x.unit||''):x.goal)+' ・ ';
     metrics.set(name,{label:esc(label),value:esc(value),at:esc(at),goal:esc(goal)});
   }
   let h=Array.from(metrics.values(),m=>card(m.label,m.value,m.goal+m.at)).join('');
-  if(mt?.totals?.mrr_usd!=null&&!metrics.has(mrr))h+=card('MRR（アプリ）',usd(mt.totals.mrr_usd),'metrics.json '+esc(mt.updated_at));
+  if(!metrics.has(mrr))h+=mrrCard(mt);
   $('numbers').innerHTML=h||card('数字','読めませんでした','時間をおいて開き直してください');
 
   // These totals have no cohort join, even when the reporting dates coincide.
@@ -485,7 +492,7 @@ function renderMoney(d,co,mt){
   const fresh0=(mo===nowMo)&&(!rev)&&(!cost);
   p+=card(lab+'の売上（実額）',fresh0?'まだ集計前':usd(rev),(fresh0?'0ではなく、まだ数えていません':'入った額だけ。見込みは入れていません')+chip);
   p+=card(lab+'の費用（確認できた分）',fresh0?'まだ集計前':usd(cost),fresh0?'0ではなく、まだ数えていません':'未測定の経路あり');
-  if(mt&&mt.totals) p+=card('MRR（アプリ）',usd(mt.totals.mrr_usd),'metrics.json '+(mt.updated_at||''));
+  p+=mrrCard(mt);
   p+=card('差引（'+lab+'）',fresh0?'まだ集計前':usd((rev==null||cost==null)?null:rev-cost),'売上 − 確認できた費用');
   $('pl').innerHTML=p;
   const rows=((d&&d.monthly)||[]).slice().reverse();

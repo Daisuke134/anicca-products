@@ -22,8 +22,8 @@ async function render(live, clock = {}) {
     setTimeout(fn, delay) { timers.set(fn,delay); return fn; },
     clearTimeout(fn) { timers.delete(fn); },
     fetch: async url => ({
-      ok: url === 'company.json' || (url.endsWith('/company.json') && !clock.offline),
-      json: async () => structuredClone(url === 'company.json' ? clock.static ?? fallback : live)
+      ok: (url === 'metrics.json' && !!clock.metrics) || url === 'company.json' || (url.endsWith('/company.json') && !clock.offline),
+      json: async () => structuredClone(url === 'metrics.json' ? clock.metrics : url === 'company.json' ? clock.static ?? fallback : live)
     }),
   };
   vm.runInNewContext(html.split('<script>')[1].split('</script>')[0], env);
@@ -345,5 +345,23 @@ test('aggregate store events and active subscriptions never imply a matched-user
     assert.doesNotMatch(panel.innerHTML,/283回|0件|%|が進んだ/);
     assert.match(panel.innerHTML,/0回/);
     assert.match(panel.innerHTML,/未確認/);
+  }
+});
+
+test('only finite measurements can show zero in app totals and MRR',async()=>{
+  for(const now of ['', '  ', false, '0', null, 0]){
+    const live={...fallback,numbers:[{name:'はじめて入れた人（1週間）',now,unit:'回',text:'  '}]};
+    const nodes=await render(live,{metrics:{totals:{mrr_usd:now}}});
+    for(const panel of [nodes.funnel,nodes.numbers]){
+      if(now===0)assert.match(panel.innerHTML,/0回/);
+      else{
+        assert.match(panel.innerHTML,/未確認/);
+        assert.doesNotMatch(panel.innerHTML,/0回|NaN/);
+      }
+    }
+    for(const panel of [nodes.numbers,nodes.pl]){
+      if(now===0)assert.match(panel.innerHTML,/\$0\.00/);
+      else assert.doesNotMatch(panel.innerHTML,/\$0\.00|NaN/);
+    }
   }
 });
