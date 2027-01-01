@@ -24,7 +24,23 @@ jobs:
           ssh-key: ${{ secrets.ANICCA_OPS_DEPLOY_KEY }}
           path: ops
           filter: blob:none
-          sparse-checkout: team
+          # Preserve the root files and team tree, except unused binary assets.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /team/
+            !/team/**/*.mp4
+            !/team/**/*.mov
+            !/team/**/*.png
+            !/team/**/*.jpg
+            !/team/**/*.jpeg
+            !/team/**/*.webp
+            !/team/**/*.wav
+            !/team/**/*.mp3
+            !/team/**/*.zip
+            !/team/**/*.tar
+            !/team/**/*.part[0-9][0-9]
       - name: Make the public copy (stops if anything private is in it)
         working-directory: ops
         run: |

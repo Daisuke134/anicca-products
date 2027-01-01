@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { stageLatestOpenData } from './stage-open-data.mjs';
 
 function fixture(t) {
@@ -300,6 +300,32 @@ test('the existing publication stages the training aggregate with the reviewed f
   assert.equal(files, '"$public/metrics.json" "$public/team/team.json" "$public/training-feed.json" "$public/surface-summary.json"');
   assert.match(workflow, /stage_open_feeds\.py \.\.\/metrics\.json "\$public"/);
   assert.doesNotMatch(workflow, /training-feed\.jsonl/);
+});
+
+test('hourly checkout keeps the company inputs, ledgers and history while skipping binary assets', t => {
+  const workflow = readFileSync(new URL('../../../.github/workflows/open-data.yml', import.meta.url), 'utf8');
+  assert.match(workflow, /^ +filter: blob:none$/m);
+  assert.ok(workflow.includes('sparse-checkout-cone-mode: false'));
+  const rules = workflow.match(/^ +sparse-checkout: \|\n((?: {12}.*\n)+)/m)[1].replace(/^ {12}/gm, '');
+  const { sourceDir: cwd, outputDir: HOME } = fixture(t);
+  const git = (args, input) => execFileSync('git', args, {
+    cwd, input, encoding: 'utf8', env: { PATH: process.env.PATH, HOME, GIT_CONFIG_NOSYSTEM: '1' },
+  });
+  const keep = ['README.md', 'team/scripts/company_page.py', 'team/scripts/open/stage_open_feeds.py',
+    'team/company/company.json', 'team/metrics/daily.csv', 'team/ledger.md',
+    'team/inbox/agent.md', 'team/events/day.jsonl', 'team/distribution/scheduled-history.json',
+    'team/new/input.mp4.json'];
+  const skip = ['outside/input.json', 'team/photo.png', 'team/assets/clip.mp4',
+    'team/a/b/clip.mov', 'team/a/b/raw.wav', 'team/archive.zip', 'team/archive.part01'];
+  git(['init', '-q']);
+  for (const file of [...keep, ...skip]) {
+    mkdirSync(dirname(join(cwd, file)), { recursive: true });
+    writeFileSync(join(cwd, file), 'fixture');
+  }
+  git(['add', '.']);
+  git(['sparse-checkout', 'set', '--no-cone', '--stdin'], rules);
+  assert.deepEqual(git(['ls-files', '-t']).trim().split('\n').filter(row => row.startsWith('H '))
+    .map(row => row.slice(2)), keep.sort());
 });
 
 // Exercise the workflow's real shell and Git against a disposable local remote only.
