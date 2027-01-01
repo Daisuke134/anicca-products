@@ -1,0 +1,54 @@
+name: Postiz queue ops
+
+# Queue work that needs the POSTIZ_API_KEY secret (canon refresh, gold-set cleanup).
+# Manual only: Actions -> Postiz queue ops -> Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "canon | cleanup"
+        required: true
+        default: "canon"
+      dry_run:
+        description: "true = list only, no deletes"
+        required: true
+        default: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: postiz-queue-ops
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run
+        env:
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+          MODE: ${{ inputs.mode }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          if [ -z "${POSTIZ_API_KEY:-}" ]; then echo "POSTIZ_API_KEY secret is empty"; exit 1; fi
+          python3 .github/postiz/run.py
+
+      - name: Commit outputs
+        env:
+          MODE: ${{ inputs.mode }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          git config user.name "postiz-queue-ops"
+          git config user.email "postiz-queue-ops@users.noreply.github.com"
+          git add -A .github/postiz/out || true
+          if git diff --cached --quiet; then
+            echo "no output changes"
+          else
+            git commit -m "postiz queue ops: mode=${MODE} dry=${DRY}"
+            git push
+          fi
