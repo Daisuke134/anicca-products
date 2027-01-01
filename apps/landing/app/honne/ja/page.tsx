@@ -198,7 +198,7 @@ export default function HonneLandingJa() {
         </Reveal>
       </Section>
       {/* Buddhist free-first ladder (revenue loop 2027-01-02 04:54 JST): /honne/ja had no /sit, no paid rung; Capafy Hook Lab nav removed (off-mission, stopped 2026-12-30), matching EN /honne. */}
-      <section style={{ maxWidth: "42rem", margin: "2rem auto 0", padding: "1.5rem 1rem", textAlign: "center" }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/buddhism/hard-day-practice.svg" alt="アニッチャ — つらい日のための仏教アプリ" width={160} /><h2>アニッチャ — つらい日のための仏教アプリ</h2><p>苦しみ（<em>dukkha</em>）は、すでに移り変わっているもの（<em>anicca</em>）に執着する（<em>upādāna</em>）ときに深まります。「一切の形成されたものは無常である」（ダンマパダ277）。お金を払う前に、まず無料で: <a href="/sit/?lang=ja&ct=app_honne_ja">1分だけ座る（無料・アプリ不要・メール不要）</a>。役に立ったときだけ、<a href="https://whop.com/checkout/plan_HHeYgZIoZLVWj/">データ＋電子書籍のバンドルは$29</a>です。販売中のものはすべて<a href="/products/">商品ページ</a>にあります。</p></section>
+      <section style={{ maxWidth: "42rem", margin: "2rem auto 0", padding: "1.5rem 1rem", textAlign: "center" }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/assets/buddhism/hard-day-practice.svg" alt="アニッチャ — つらい日のための仏教アプリ" width={160} /><h2>アニッチャ — つらい日のための仏教アプリ</h2><p>苦しみ（<em>dukkha</em>）は、すでに移り変わっているもの（<em>anicca</em>）に執着する（<em>upādāna</em>）ときに深まります。「一切の形成されたものは無常である」（ダンマパダ277）。お金を払う前に、まず無料で: <a href="/sit/?lang=ja&ct=app_honne_ja">1分だけ座る（無料・アプリ不要・メール不要）</a>。販売中のもの（$29のデータ＋電子書籍バンドル含む）はすべて<a href="/products/">商品ページ</a>にあります。</p></section>
       <footer className="border-t border-[hsl(var(--border))] px-4 py-8 text-sm text-[hsl(var(--text-secondary))]">
         <div className="mx-auto max-w-[1400px] space-y-2">
           <p>

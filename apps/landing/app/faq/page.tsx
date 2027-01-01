@@ -172,7 +172,7 @@ export default function FaqPage() {
             <img src="/assets/buddhism/hard-day-practice.svg" alt="Anicca — Buddhist app for hard days" width={160} className="mx-auto" />
             <h2 className="mt-4 text-2xl text-[hsl(var(--text-primary))]">Anicca — Buddhist app for hard days</h2>
             <p className="mx-auto mt-3 max-w-[42rem] text-base leading-relaxed text-[hsl(var(--text-secondary))]">
-              Suffering (<em>dukkha</em>) grows when we cling (<em>upādāna</em>) to what is already changing (<em>anicca</em>): &ldquo;all conditioned things are impermanent&rdquo; (Dhammapada 277). Start free, before paying anything: <a href="/sit/?lang=en&ct=faq" className="underline underline-offset-2">sit for one minute, free</a>. Only if it helps, the <a href="https://whop.com/checkout/plan_HHeYgZIoZLVWj/" className="underline underline-offset-2">full data + book bundle is $29</a>. Everything we make: <a href="/products/" className="underline underline-offset-2">Anicca products</a>.
+              Suffering (<em>dukkha</em>) grows when we cling (<em>upādāna</em>) to what is already changing (<em>anicca</em>): &ldquo;all conditioned things are impermanent&rdquo; (Dhammapada 277). Start free, before paying anything: <a href="/sit/?lang=en&ct=faq" className="underline underline-offset-2">sit for one minute, free</a>. Everything we make, including the $29 data + book bundle: <a href="/products/" className="underline underline-offset-2">Anicca products</a>.
             </p>
           </div>
           {/* About link (GEO brand_entity parity: the homepage and the
