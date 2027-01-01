@@ -1,25 +1,29 @@
 {
- "note": "delete old EXP-S01..S05 DRAFTs after re-create with fixed end card",
+ "note": "delete old threads @anicca.en drafts at the six slots replaced by text-only posts (main decision 21:54)",
  "items": [
   {
-   "post_id": "cmycbqqag0g4as807x6kpul3a",
-   "account": "anicca.ios.jp"
+   "post_id": "cmyblo3o900mmob07g7hmuz1s",
+   "account": "threads @anicca.en"
   },
   {
-   "post_id": "cmycbqryi01cnqy07wlwxtf1c",
-   "account": "anicca.ios.jp"
+   "post_id": "cmyblqds500p1ob07rvsw33ue",
+   "account": "threads @anicca.en"
   },
   {
-   "post_id": "cmycbqtld0g4ds807ifks07dc",
-   "account": "anicca.ios.jp"
+   "post_id": "cmybjm1es002ynr083iotczk6",
+   "account": "threads @anicca.en"
   },
   {
-   "post_id": "cmycbqv840389ps070peunkaj",
-   "account": "anicca.ios.jp"
+   "post_id": "cmybbpx12094yn508fnzuc4wi",
+   "account": "threads @anicca.en"
   },
   {
-   "post_id": "cmycbqwvt038aps07zj36hvtk",
-   "account": "anicca.ios.jp"
+   "post_id": "cmybbq0ht0147nl07bwzuit9k",
+   "account": "threads @anicca.en"
+  },
+  {
+   "post_id": "cmybjm4t7002tny07t44avwcy",
+   "account": "threads @anicca.en"
   }
  ]
 }
