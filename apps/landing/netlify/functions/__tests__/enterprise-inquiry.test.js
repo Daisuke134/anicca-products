@@ -350,3 +350,48 @@ test('expired failures stay in totals, inconsistent or unavailable receipts are 
   store.list = opts => opts.prefix === 'mail/' ? Promise.reject(Error('private')) : list(opts);
   assert.deepEqual(await mailCount(store), { ok: true, count: 1, by_email: null });
 });
+
+test('reply addresses accept a punycode top-level domain', () => {
+  assert.equal(normalize({ ...GOOD, email: 'user@example.xn--q9jyb4c' }).ok, true);
+});
+
+for (const stalled of ['origin', 'mail', 'slack', 'receipt']) {
+  test('a stalled ' + stalled + ' cannot hold a saved response past the shared deadline', async t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const store = memoryStore();
+    const wait = new Promise(() => {});
+    const write = store.setJSON;
+    let receipts = 0;
+    store.setJSON = async (key, ...args) => {
+      if (key.startsWith('mail/')) {
+        receipts++;
+        if (stalled === 'receipt') return wait;
+      }
+      if (key.startsWith('index/') && stalled === 'origin') return wait;
+      return write(key, ...args);
+    };
+    const sends = [];
+    const env = { RESEND_API_KEY: 'fixture', RESEND_FROM_EMAIL: 'from@example.org', SLACK_BOT_TOKEN: 'fixture' };
+    await withEnv(env, async () => {
+      const result = handle(post({ ...GOOD, inquiry_origin: 'gh_main' }), {
+        getStore: () => store, connectLambda() {},
+        async fetch(url) {
+          const channel = url.includes('resend.com') ? 'mail' : 'slack';
+          sends.push(channel);
+          return stalled === channel ? wait : { ok: true };
+        },
+      });
+      await new Promise(resolve => setImmediate(resolve));
+      t.mock.timers.tick(3000);
+      const res = await Promise.race([result, new Promise(resolve => setImmediate(() => resolve({})))]);
+      assert.equal(res.statusCode, 200);
+      const data = JSON.parse(res.body);
+      assert.equal(data.ok && data.stored, true);
+      assert.equal(data.email, stalled === 'mail' ? 'unknown' : 'sent');
+      assert.equal(data.email_recorded, !['mail', 'receipt'].includes(stalled));
+      assert.equal(data.slack, stalled === 'slack' ? 'unknown' : 'sent');
+      assert.deepEqual(sends.sort(), ['mail', 'slack']);
+      assert.equal(receipts, stalled === 'mail' ? 0 : 1);
+    });
+  });
+}

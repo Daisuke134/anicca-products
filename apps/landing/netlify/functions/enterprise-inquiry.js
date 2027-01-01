@@ -14,13 +14,14 @@
 "use strict";
 
 const crypto = require("node:crypto");
+const { domainToASCII } = require("node:url");
 const { openCounterStore, updateCounter, readLatest } = require("./_lib/site-hit-store");
 
 const STORE_NAME = "enterprise-inquiries";
 const PREFIX = "inquiries/";
 const ORIGINS = "index/origins.json";
 const COMPANY_EMAIL = "anicca-agent@inkboxmail.com";
-const EMAIL_RE = /^(?!\.)(?!.*\.\.)(?!.*\.@)[a-z0-9.!#$%&'*+/=?^_\x60{|}~-]{1,64}@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
+const EMAIL_RE = /^(?!\.)(?!.*\.\.)(?!.*\.@)[a-z0-9.!#$%&'*+/=?^_\x60{|}~-]{1,64}@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$/i;
 
 // Subjects must match SUBJECTS in anicca-ops team/scripts/company_inquiry_counts.py
 // (exact, case-insensitive) so a form inquiry is counted like an emailed one.
@@ -75,7 +76,8 @@ function normalize(input) {
   if (!Object.prototype.hasOwnProperty.call(OFFERS, offer)) return { ok: false, error: "invalid_offer" };
 
   const email = typeof raw.email === "string" ? raw.email.trim().toLowerCase() : "";
-  if (!email || email.length > 254 || /[\x00-\x1f\x7f]/.test(raw.email) || !EMAIL_RE.test(email)) return { ok: false, error: "invalid_email" };
+  if (!email || email.length > 254 || /[\x00-\x1f\x7f]/.test(raw.email) || !EMAIL_RE.test(email)
+      || !domainToASCII(email.split("@")[1])) return { ok: false, error: "invalid_email" };
 
   const question = clean(raw.question, 4000);
   if (question.length < 5) return { ok: false, error: "invalid_question" };
@@ -150,14 +152,17 @@ function originCounts(row) {
   return { gh_main, gh_bench, twin_enterprise };
 }
 
-async function saveToBlobs(event, record, origin, deps) {
-  let store;
+async function saveToBlobs(event, record, deps) {
   try {
-    store = openStore(event, deps);
+    const store = openStore(event, deps);
     await store.setJSON(`${PREFIX}${record.intervention_id}.json`, record);
+    return true;
   } catch {
     return false;
   }
+}
+
+async function recordOrigin(record, origin, deps) {
   // Never link a referral to an individual record or reject an already stored inquiry.
   if (!OFFERS[record.offer].source && ["gh_main", "gh_bench", "twin_enterprise"].includes(origin)) {
     try {
@@ -171,7 +176,6 @@ async function saveToBlobs(event, record, origin, deps) {
       // Unattributed saves remain in the denominator.
     }
   }
-  return store;
 }
 
 // Join private keys only. Missing receipts include older saves and interrupted notifications.
@@ -220,13 +224,13 @@ async function countStored(event, deps) {
   return { count, by_origin: null };
 }
 
-async function sendEmail(record, fetchImpl = fetch) {
+async function sendEmail(record, fetchImpl, signal) {
   const apiKey = process.env.RESEND_API_KEY;
   const from = String(process.env.RESEND_FROM_EMAIL || "").trim();
   if (!apiKey || !from) return "not_configured";
   try {
     const response = await fetchImpl("https://api.resend.com/emails", {
-      method: "POST",
+      method: "POST", signal,
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from,
@@ -242,7 +246,7 @@ async function sendEmail(record, fetchImpl = fetch) {
   }
 }
 
-async function notifySlack(record, fetchImpl = fetch) {
+async function notifySlack(record, fetchImpl, signal) {
   const token = process.env.SLACK_BOT_TOKEN;
   if (!token) return "not_configured";
   const channel = process.env.SLACK_CHANNEL_METRICS || "C091G3PKHL2";
@@ -257,13 +261,13 @@ async function notifySlack(record, fetchImpl = fetch) {
   ].join("\n");
   try {
     const response = await fetchImpl("https://slack.com/api/chat.postMessage", {
-      method: "POST",
+      method: "POST", signal,
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json; charset=utf-8" },
       body: JSON.stringify({ channel, text, mrkdwn: true }),
     });
     return response.ok ? "sent" : "error";
   } catch {
-    return "error";
+    return "unknown";
   }
 }
 
@@ -290,21 +294,31 @@ async function handle(event, deps = {}) {
   if (!normalized.ok) return json(400, { ok: false, error: normalized.error });
   const record = normalized.record;
 
-  const store = await saveToBlobs(event, record, input.inquiry_origin, deps);
-  if (!store) return json(503, { ok: false, error: "store_unavailable" });
+  if (!await saveToBlobs(event, record, deps)) return json(503, { ok: false, error: "store_unavailable" });
 
+  // A stored request is final. Bound all optional work together, even if an SDK ignores abort.
   const send = deps.fetch || fetch;
-  const slackResult = notifySlack(record, send);
-  const email = await sendEmail(record, send);
-  let email_recorded = false;
-  try {
+  const controller = new AbortController();
+  const { signal } = controller;
+  let email = "unknown", slack = "unknown", email_recorded = false;
+  async function notifyEmail() {
+    email = await sendEmail(record, send, signal);
+    if (signal.aborted) return;
     const key = "mail/" + Date.now() + "/" + email + "/" + record.intervention_id + ".json";
-    const result = await store.setJSON(key, { email_status: email });
+    const receipts = openCounterStore(deps.getStore || loadBlobs().getStore, STORE_NAME);
+    const result = await receipts.setJSON(key, { email_status: email }, { onlyIfNew: true });
     email_recorded = result?.modified === true;
-  } catch {
-    // The inquiry already exists. Never invite resubmission or send a second email.
   }
-  const slack = await slackResult;
+  let timer;
+  const deadline = new Promise(resolve => {
+    timer = setTimeout(() => { controller.abort(); resolve(); }, 3000);
+  });
+  await Promise.race([deadline, Promise.allSettled([
+    notifyEmail(),
+    notifySlack(record, send, signal).then(status => { slack = status; }),
+    recordOrigin(record, input.inquiry_origin, deps),
+  ])]);
+  clearTimeout(timer);
 
   return json(200, {
     ok: true,
