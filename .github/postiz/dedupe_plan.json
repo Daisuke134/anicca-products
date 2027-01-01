@@ -1,8 +1,28 @@
 {
- "note": "delete threads @anicca.en 1/1 08:00 draft (superseded, main decision 21:58)",
+ "note": "delete old threads @anicca.en slop drafts at the slots replaced by 1/4-1/6 text posts (main decision 22:00)",
  "items": [
   {
-   "post_id": "cmyc0mhkk09ltob07kd323otc",
+   "post_id": "cmybbq4450148nl07rootdc2i",
+   "account": "threads @anicca.en"
+  },
+  {
+   "post_id": "cmybbq7vf0149nl075ttq5h73",
+   "account": "threads @anicca.en"
+  },
+  {
+   "post_id": "cmybbqwyy03xopg07bszglrsp",
+   "account": "threads @anicca.en"
+  },
+  {
+   "post_id": "cmybbr0mx0957n50866yqk4ym",
+   "account": "threads @anicca.en"
+  },
+  {
+   "post_id": "cmybbr7n503xrpg07ixz55qv5",
+   "account": "threads @anicca.en"
+  },
+  {
+   "post_id": "cmybbraym014nnl07hih1ilj7",
    "account": "threads @anicca.en"
   }
  ]
