@@ -66,6 +66,7 @@ export default function AiMonkDatabasePage() {
         updatedAt={database.updated_at}
         profileImages={Object.fromEntries(profileImages.profiles.filter((profile) => profile.local_asset).map((profile) => [profile.account_id, profile.local_asset!]))}
       />
+      <section className="mx-auto max-w-[760px] px-5 py-10 text-center sm:px-8">{/* Buddhist free-first ladder (revenue loop 2027-01-02 07:54 JST): this page had no /sit free step. */}<img src="/assets/buddhism/hard-day-practice.svg" alt="Anicca — Buddhist app for hard days" width={160} className="mx-auto" /><h2 className="mt-4 text-2xl">Anicca — Buddhist app for hard days</h2><p className="mt-3 leading-7">Suffering (<em>dukkha</em>) grows when we cling (<em>upādāna</em>) to what is already changing (<em>anicca</em>): &ldquo;all conditioned things are impermanent&rdquo; (Dhammapada 277). Start free, before paying anything: <a href="/sit/?lang=en&ct=ai_monk_database" className="underline underline-offset-2">sit for one minute, free</a>. Everything we make, including the $29 data + book bundle: <a href="/products/" className="underline underline-offset-2">Anicca products</a>.</p></section>
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8"><MediaFooter /></div>
       <p className="mx-auto max-w-[1280px] px-5 pt-4 text-sm sm:px-8"><a href="/about" className="underline">About Anicca</a></p>
     </main>
