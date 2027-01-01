@@ -372,6 +372,7 @@ function renderWins(w){
   let h='';
   if(ranked.length){
     h+='<p class="lead">勝ち負けは「再生＋エンゲージ率（保存3点・いいね1点・コメント）」で、20時間以上たった投稿どうしを比べています。</p>';
+    h+='<p style="color:var(--m);font-size:12.5px;margin:-6px 0 12px">※ 重みは暫定（保存3・いいね1）。実験の合否は社内の実験ポリシー（1実験=1系統×1変数×5投稿、PROMOTEはベースラインの2倍以上・KILLは1.2倍以下）に従います。本人が重みを決めたら揃えます。</p>';
     h+='<div class="grid">'+ranked.slice(0,6).map((p,i)=>card(
       (i===0?'勝ち ':'')+esc((p.publish_jst||'').slice(5))+' '+esc(p.platform||''),
       fmt(p.views)+' 回',
