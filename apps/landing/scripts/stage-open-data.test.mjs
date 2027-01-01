@@ -1,3 +1,4 @@
+import { execFileSync, spawnSync } from 'node:child_process';
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -299,4 +300,69 @@ test('the existing publication stages the training aggregate with the reviewed f
   assert.equal(files, '"$public/metrics.json" "$public/team/team.json" "$public/training-feed.json" "$public/surface-summary.json"');
   assert.match(workflow, /stage_open_feeds\.py \.\.\/metrics\.json "\$public"/);
   assert.doesNotMatch(workflow, /training-feed\.jsonl/);
+});
+
+// Exercise the workflow's real shell and Git against a disposable local remote only.
+function publishSnapshot(t, fault = '') {
+  const { sourceDir: cwd, outputDir: runner } = fixture(t);
+  const remote = join(runner, 'remote.git');
+  const env = {
+    PATH: process.env.PATH, HOME: runner, RUNNER_TEMP: runner, GIT_CONFIG_NOSYSTEM: '1',
+    GIT_ALLOW_PROTOCOL: 'file', GITHUB_REPOSITORY: 'sample/app', GH_TOKEN: 'test',
+    GIT_AUTHOR_NAME:'test', GIT_AUTHOR_EMAIL:'test@example.invalid',
+    GIT_COMMITTER_NAME:'test', GIT_COMMITTER_EMAIL:'test@example.invalid',
+  };
+  const git=(...args)=>execFileSync('git',args,{cwd,env,encoding:'utf8'}).trim();
+  git('init','-q','-b','open-data');
+  for (const file of ['data.json','queue.json','other.json','team.json','history.json']) {
+    writeFileSync(join(cwd,file),'{"revision":1}');
+  }
+  git('add','.');
+  git('commit','-qm','initial');
+  git('clone','-q','--bare','.',remote);
+  const initial=git('rev-parse','HEAD');
+  writeFileSync(join(cwd,'queue.json'),'{"revision":2}');
+  git('commit','-qam','concurrent queue refresh');
+  git('push','-q',remote,'HEAD:refs/heads/concurrent');
+  const concurrent=git('rev-parse','HEAD');
+  git('config','--global','url.'+remote+'.insteadOf','https://github.com/sample/app.git');
+  for(const file of ['company.json','team.json','private.json'])writeFileSync(join(runner,file),'{"revision":3}');
+  const workflow=readFileSync(new URL('../../../.github/workflows/open-data.yml',import.meta.url),'utf8');
+  const program=workflow.split('- name: Put it on the open-data branch')[1].split('run: |')[1].replace(/^          /gm,'');
+  const result=spawnSync('bash',['-eo','pipefail','-c',`
+    git() {
+      if [[ "$1" == fetch && "$FAULT" == timeout ]]; then return 124; fi
+      if [[ "$1" == push && "$FAULT" == lost-response ]]; then
+        echo attempt
+        command git "$@" && return 124
+      fi
+      if [[ "$1" == push && "$FAULT" == race ]]; then
+        command git --git-dir="$REMOTE" update-ref refs/heads/open-data "$NEW"
+      fi
+      command git "$@"
+    }
+${program}`],{cwd,encoding:'utf8',env:{...env,FAULT:fault,REMOTE:remote,NEW:concurrent}});
+  const read=(...args)=>git('--git-dir='+remote,...args);
+  return {result,read,initial,concurrent};
+}
+
+test('hourly snapshot keeps every other public blob in one root commit and excludes unstaged files',t=>{
+  const {result,read}=publishSnapshot(t);
+  assert.equal(result.status,0,result.stderr);
+  assert.equal(read('rev-list','--count','open-data'),'1');
+  assert.equal(read('ls-tree','--name-only','open-data'),'company.json\ndata.json\nother.json\nqueue.json\nteam.json');
+  for(const file of ['data.json','other.json','queue.json','company.json','team.json']){
+    assert.equal(JSON.parse(read('show','open-data:'+file)).revision,['company.json','team.json'].includes(file)?3:1);
+  }
+});
+for(const fault of ['race','timeout'])test('hourly snapshot preserves remote on '+fault,t=>{
+  const {result,read,initial,concurrent}=publishSnapshot(t,fault);
+  assert.notEqual(result.status,0);
+  assert.equal(read('rev-parse','open-data'),fault==='race'?concurrent:initial);
+});
+test('a lost acknowledgement does not retry a completed publication',t=>{
+  const {result,read}=publishSnapshot(t,'lost-response');
+  assert.equal(result.status,124);
+  assert.equal(result.stdout.split('attempt').length,2);
+  assert.ok(result.stdout.includes('candidate='+read('rev-parse','open-data')));
 });
