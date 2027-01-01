@@ -3,6 +3,9 @@ name: loop-observability-watchdog
 # Every 30 minutes, check every company loop and write the report back to anicca-ops.
 # Refresh capacity and team views once per check. Publish only complete pairs,
 # keep concurrent board updates, and keep private output out of public logs.
+# After publishing reports, require the remote worker observation and its
+# matching history entry. Accept another worker's check if it was less than
+# 30 minutes old at start. Never re-run work or print private state here.
 on:
   schedule:
     - cron: "*/30 * * * *"
@@ -41,6 +44,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          date +%s > ops/.git/watch-started
           python3 ops/team/observability/scripts/check_all_loops.py --write --repair-board >/dev/null 2>&1
           cd ops
           if ! python3 team/scripts/worker_capacity.py --write >/dev/null 2>&1; then
@@ -84,3 +88,26 @@ jobs:
             sleep 4
           done
           exit 1
+
+      - name: Verify the committed observation
+        working-directory: ops
+        run: |
+          set -euo pipefail
+          exec >/dev/null 2>&1
+          git fetch -q origin main
+          python3 - <<'PY'
+          import json, subprocess, time
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          raw = subprocess.check_output(["git", "show", "FETCH_HEAD:team/state/watch.json"])
+          state = json.loads(raw)
+          row = state["agents"]
+          seen = datetime.strptime(row["at"], "%Y-%m-%d %H:%M:%S JST").replace(
+              tzinfo=timezone(timedelta(hours=9))).timestamp()
+          started = int(Path(".git/watch-started").read_text())
+          if not (started - 30 * 60 < seen <= time.time()
+                  and isinstance(row["status"], dict) and row["status"]
+                  and state["ran_agents"][-1] == row["at"]):
+              raise SystemExit(1)
+          PY
