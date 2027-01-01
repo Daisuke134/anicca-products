@@ -1,7 +1,7 @@
 {
  "integ": "cmy70ufgd009io107ke0y1cbq",
  "channel": "threads @anicca.en",
- "note": "Threads @anicca.en 18:30 slots 1/4-1/8, canonical form, 2027-01-01 22:04",
+ "note": "Threads @anicca.en 1/9-1/11 twelve posts, canonical form, 2027-01-01 22:46",
  "settings": {
   "__type": "threads",
   "post_type": "post",
@@ -9,29 +9,64 @@
  },
  "posts": [
   {
-   "id": "TH-20270104-1830",
-   "slot": "2027-01-04 18:30",
-   "content": "The workday ends before the mind does. Give yourself ten minutes where nothing is required of you.\n\nAnicca is an iPhone app. Search \"Anicca Buddhist\" on the App Store."
+   "id": "TH-20270109-0830",
+   "slot": "2027-01-09 08:30",
+   "content": "You will not know how this week goes. Prepare the first step and leave the rest open.\n\nAnicca is an iPhone app. Search \"Anicca Buddhist\" on the App Store."
   },
   {
-   "id": "TH-20270105-1830",
-   "slot": "2027-01-05 18:30",
-   "content": "Eat one meal today without a screen. You will taste more of it, and more of the day.\n\nAnicca is an iPhone app. Search \"Anicca Buddhist\" on the App Store."
+   "id": "TH-20270109-1330",
+   "slot": "2027-01-09 13:30",
+   "content": "Being interrupted is not the same as being derailed. Come back to the sentence you were in.\n\nAnicca is an iPhone app. Search \"Anicca Buddhist\" on the App Store."
   },
   {
-   "id": "TH-20270106-1830",
-   "slot": "2027-01-06 18:30",
-   "content": "If today was mostly other people's requests, the evening is yours to spend on something small you chose.\n\nAnicca is an iPhone app. Search \"Anicca Buddhist\" on the App Store."
+   "id": "TH-20270109-1830",
+   "slot": "2027-01-09 18:30",
+   "content": "Leave the day a little unfinished. The evening is not a deadline.\n\nAnicca is an iPhone app. Search \"Anicca Buddhist\" on the App Store."
   },
   {
-   "id": "TH-20270107-1830",
-   "slot": "2027-01-07 18:30",
-   "content": "Evening is a good time to stop reviewing the day. One thing went well. Start there.\n\nAnicca is an iPhone app. Search \"Anicca Buddhist\" on the App Store."
+   "id": "TH-20270109-2100",
+   "slot": "2027-01-09 21:00",
+   "content": "If the mind is loud tonight, let it be loud. You do not have to argue it into silence.\n\nAnicca is an iPhone app. Search \"Anicca Buddhist\" on the App Store."
   },
   {
-   "id": "TH-20270108-1830",
-   "slot": "2027-01-08 18:30",
-   "content": "The day does not have to be resolved before you rest. Leave one thing for tomorrow and eat something warm.\n\nAnicca is an iPhone app. Search \"Anicca Buddhist\" on the App Store."
+   "id": "TH-20270110-0830",
+   "slot": "2027-01-10 08:30",
+   "content": "Start with the body. Drink water, stand up, breathe once. The rest gets easier after that.\n\nAnicca is an iPhone app. Search \"Anicca Buddhist\" on the App Store."
+  },
+  {
+   "id": "TH-20270110-1330",
+   "slot": "2027-01-10 13:30",
+   "content": "Wanting something is not the problem. Holding on after it has already answered is.\n\nAnicca is an iPhone app. Search \"Anicca Buddhist\" on the App Store."
+  },
+  {
+   "id": "TH-20270110-1830",
+   "slot": "2027-01-10 18:30",
+   "content": "Someone will not approve of today. That was always going to be true. Continue anyway.\n\nAnicca is an iPhone app. Search \"Anicca Buddhist\" on the App Store."
+  },
+  {
+   "id": "TH-20270110-2100",
+   "slot": "2027-01-10 21:00",
+   "content": "Tonight, notice what you are afraid of losing. That fear is telling you what you love.\n\nAnicca is an iPhone app. Search \"Anicca Buddhist\" on the App Store."
+  },
+  {
+   "id": "TH-20270111-0830",
+   "slot": "2027-01-11 08:30",
+   "content": "Do the next small thing well. You are not required to do the whole thing today.\n\nAnicca is an iPhone app. Search \"Anicca Buddhist\" on the App Store."
+  },
+  {
+   "id": "TH-20270111-1330",
+   "slot": "2027-01-11 13:30",
+   "content": "You can be right and still be unkind. Decide which one matters more right now.\n\nAnicca is an iPhone app. Search \"Anicca Buddhist\" on the App Store."
+  },
+  {
+   "id": "TH-20270111-1830",
+   "slot": "2027-01-11 18:30",
+   "content": "One quiet hour is not wasted time. It is the part of the day that puts you back together.\n\nAnicca is an iPhone app. Search \"Anicca Buddhist\" on the App Store."
+  },
+  {
+   "id": "TH-20270111-2100",
+   "slot": "2027-01-11 21:00",
+   "content": "Let the day end without a summary. Not everything needs to be understood tonight.\n\nAnicca is an iPhone app. Search \"Anicca Buddhist\" on the App Store."
   }
  ]
 }
