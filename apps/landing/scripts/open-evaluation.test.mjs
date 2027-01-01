@@ -160,7 +160,7 @@ test('an older fallback cannot replace a newer observation during refresh', asyn
   clock.offline = false;
   live.who = [['Corrected','s']];
   await clock.refresh();
-  assert.match(nodes.who.innerHTML, /Corrected.*Quiet/);
+  assert.match(nodes.who.innerHTML, /Corrected.*Stale/);
   clock.now += 1000;
   clock.timer();
   assert.equal(nodes.agents.hidden, true);
@@ -182,9 +182,9 @@ test('the agent list expires in both languages on its timer and when the page re
     const clock = {now:Date.parse(expiry) - 1000};
     const nodes = await render({...agents, who_valid_until:expiry}, clock);
     assert.equal(nodes.agents.hidden, false);
-    assert.match(nodes.who.innerHTML, /Sample.*Working/);
+    assert.match(nodes.who.innerHTML, /Sample.*Recent activity/);
     nodes.lang.onclick();
-    assert.match(nodes.who.innerHTML, /動いている/);
+    assert.match(nodes.who.innerHTML, /最近の記録あり/);
     assert.equal(clock.delay, 1000);
     clock.now += event === 'timer' ? 1000 : 2000;
     clock[event]();
@@ -364,4 +364,76 @@ test('only finite measurements can show zero in app totals and MRR',async()=>{
       else assert.doesNotMatch(panel.innerHTML,/\$0\.00|NaN/);
     }
   }
+});
+
+test('observation, expiry and recorded speech stay distinct from when the browser read the feed',async()=>{
+  const clock={now:Date.parse('2026-12-27T08:30:00+09:00')};
+  const live={...agents, at:'2026-12-27 08:20', who_valid_until:expiry,
+    activity:{at:'2026-12-27T08:19:00+09:00',l:[['OpenCode','run',null]]}};
+  const nodes=await render(live,clock);
+  assert.match(nodes.companyAt.textContent,/08:20.*10 min/);
+  assert.match(nodes.live.textContent,/08:30/);
+  assert.match(nodes['activity-at'].textContent,/08:19.*11 min/);
+  assert.match(nodes['activity-list'].innerHTML,/Assigned.*message time unavailable/);
+  assert.match(nodes['who-at'].textContent,/time unavailable.*09:01/);
+  assert.doesNotMatch(nodes.who.innerHTML,/Working/);
+  live.who_observed_at='2026-12-27T08:06:00+09:00';
+  await clock.refresh();
+  assert.match(nodes['who-at'].textContent,/08:06.*24 min.*09:01/);
+  clock.offline=true;
+  clock.now+=60000;
+  await clock.refresh();
+  assert.match(nodes.live.textContent,/unavailable.*08:30/i);
+  assert.match(nodes.companyAt.textContent,/08:20.*11 min/);
+  nodes.lang.onclick();
+  assert.match(nodes['who-at'].textContent,/08:06.*25分.*09:01/);
+  assert.match(nodes['activity-list'].innerHTML,/担当あり.*発言時刻は未確認/);
+  clock.now=Date.parse(expiry);
+  clock.pageshow();
+  assert.equal(nodes.agents.hidden,true);
+  assert.match(nodes['who-at'].textContent,/期限切れ/);
+  nodes.lang.onclick();
+  assert.match(nodes['who-at'].textContent,/expired/i);
+});
+
+test('missing observations are explained without showing a healthy status',async()=>{
+  const nodes=await render(null,{static:{},offline:true});
+  assert.match(nodes.fresh.textContent,/unavailable/i);
+  assert.match(nodes.live.textContent,/unavailable/i);
+  assert.match(nodes['who-at'].textContent,/unavailable/i);
+  assert.match(nodes['activity-at'].textContent,/unavailable/i);
+  nodes.lang.onclick();
+  for(const id of ['fresh','live','who-at','activity-at'])assert.match(nodes[id].textContent,/未確認/);
+});
+
+test('an expired watch can still provide its time without public rows',async()=>{
+  const live={...agents,who:[],who_observed_at:'2026-12-27T08:06:00+09:00',who_valid_until:expiry};
+  const nodes=await render(live,{now:Date.parse(expiry)});
+  assert.match(nodes['who-at'].textContent,/08:06.*expired/i);
+  assert.equal(nodes.agents.hidden,true);
+});
+
+test('malformed or future watch dates do not authorize status rows',async()=>{
+  for(const who_observed_at of ['bad','2026-12-27T08:35:00+09:00']){
+    const nodes=await render({...agents,who_observed_at,who_valid_until:expiry},{now:Date.parse('2026-12-27T08:30:00+09:00')});
+    assert.equal(nodes.agents.hidden,true);
+    assert.match(nodes['who-at'].textContent,/unavailable/i);
+  }
+});
+
+test('watch classifications describe evidence rather than asserting an active process or a crash',async()=>{
+  const live={...agents,who_valid_until:expiry,who:[['A','a'],['B','s'],['C','d']]};
+  const nodes=await render(live,{now:Date.parse(expiry)-1});
+  assert.match(nodes.who.innerHTML,/Recent activity.*Stale.*No recent activity/);
+  nodes.lang.onclick();
+  assert.match(nodes.who.innerHTML,/最近の記録あり.*記録が古い.*最近の記録なし/);
+});
+
+test('an older bundled copy shows its age in days instead of thousands of minutes', async()=>{
+  const start=Date.parse(fallback.at.replace(' ','T')+':00+09:00');
+  const nodes=await render(null,{offline:true,now:start+48*3600000});
+  assert.match(nodes.companyAt.textContent,/2 days ago/);
+  assert.match(nodes.live.textContent,/bundled/);
+  nodes.lang.onclick();
+  assert.match(nodes.companyAt.textContent,/2日前/);
 });

@@ -15,8 +15,6 @@ header h1{font-size:clamp(24px,4.6vw,34px);font-weight:900;margin:0;line-height:
 header p{margin:8px 0 0;font-size:16px;max-width:44em}
 header .fresh{color:#ffe2b0;font-size:14px;font-weight:700;margin-top:10px}
 .live{display:flex;align-items:center;gap:8px;color:#ffe2b0;font-size:13px;font-weight:700;margin:6px 0 0}
-.dot{width:9px;height:9px;border-radius:99px;background:#7fd6a4;box-shadow:0 0 0 0 rgba(127,214,164,.7);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,214,164,.7)}70%{box-shadow:0 0 0 12px rgba(127,214,164,0)}100%{box-shadow:0 0 0 0 rgba(127,214,164,0)}}
 .slotgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
 .slot{border:1px solid var(--l);border-radius:14px;padding:8px;background:#fff;font-size:13px;line-height:1.35}
 .slot .st{font-weight:900;font-size:15px;color:var(--h)}
@@ -112,7 +110,7 @@ a{color:var(--g)}
 <p>仏教の会社です。苦しみを終わらせる途中を、数字も、お金も、予約も、そのまま出します。</p>
 <p class="fresh" id="fresh">読み直しています…</p>
 <p class="fresh" id="companyAt"></p>
-<p class="live"><span class="dot"></span><span id="live">いま読み直しています</span></p>
+<p class="live" id="live"></p>
 </div></header>
 
 <nav><div class="wrap" id="tabs">
@@ -203,14 +201,12 @@ a{color:var(--g)}
 <p class="lead" id="left"></p>
 <a href="#evaluation" id="evaluation-link" hidden data-en="How we evaluate">評価方法へ</a>
 <div id="bars"></div>
-<div id="activity" hidden>
-<h2 class="s" data-en="Latest AI activity">AIの活動記録</h2>
-<p class="lead" id="activity-at"></p><ul class="grid" id="activity-list"></ul>
-</div>
-<div id="agents" hidden>
-<h2 class="s" data-en="Last reported status">最終確認時の状態</h2>
-<ul class="grid" id="who"></ul>
-</div>
+<h2 class="s" data-en="Assignments and messages">担当と発言</h2>
+<p class="lead" id="activity-at"></p>
+<div id="activity" hidden><ul class="grid" id="activity-list"></ul></div>
+<h2 class="s" data-en="Last availability check">稼働の確認</h2>
+<p class="lead" id="who-at"></p>
+<div id="agents" hidden><ul class="grid" id="who"></ul></div>
 <h2 class="s" id="goalh">会社のしくみ</h2>
 <div id="goal"></div>
 <div id="evaluation" hidden>
@@ -454,7 +450,7 @@ function renderApp(co){
 let D,guide,ja=location.search.includes('lang=ja')||(!location.search.includes('lang=en')&&/^ja/i.test(navigator.language));
 const T=x=>ja?x:(D.en?.[x]??x);
 const t=(a,b)=>ja?a:b;
-const L={a:['動いている','Working'],s:['少し止まっている','Quiet'],d:['止まっている','Stopped']};
+const L={a:['最近の記録あり','Recent activity'],s:['記録が古い','Stale'],d:['最近の記録なし','No recent activity']};
 const S={now:['いま','Now'],wait:['待ち','Waiting'],next:['まだ','Not yet'],free:['空き','Open'],done:['済み','Done']};
 const row=([name,people,status])=>{
   const label=Object.hasOwn(S,status)?S[status][ja?0:1]:t('未確認','Unknown');
@@ -489,29 +485,61 @@ function selectActivity(feeds){
     if(rows.length)activity={at,rows};
   }
 }
+const jst=at=>new Date(at+9*3600000).toISOString().slice(0,16).replace('T',' ')+' JST';
+const when=x=>Date.parse(String(x?.updated_at||'').replace(' ','T').replace(' JST','+09:00'))||0;
+let received,liveCurrent;
+function watchWindow(now){
+  const observed=timestamp(D?.who_observed_at),until=timestamp(D?.who_valid_until);
+  const valid=Number.isFinite(until)&&(D?.who_observed_at===undefined||(observed<=now&&observed<until));
+  return {observed,until,valid};
+}
+function drawTimes(now){
+  const age=at=>{
+    const mins=Math.floor((now-at)/60000);
+    if(mins<0)return t('時刻を要確認','Check timestamp');
+    const days=Math.floor(mins/1440),hours=Math.floor(mins/60);
+    if(days)return t(days+'日前',days===1?'1 day ago':days+' days ago');
+    if(hours)return t(hours+'時間前',hours+' hr ago');
+    return mins?t(mins+'分前',mins+' min ago'):t('1分以内','under a minute ago');
+  };
+  const stamp=at=>jst(at)+' ('+age(at)+')';
+  const money=when(d);
+  $('fresh').textContent=money?t('会計集計 ','Financial data ')+stamp(money)+
+    (now-money>=3*3600000?t('・更新遅れ',' · Update delayed'):''):t('会計集計は未確認です。','Financial data unavailable.');
+  $('companyAt').textContent=D?t('計画と仕事の集計 ','Work snapshot ')+stamp(companyTime(D)):t('仕事の集計時刻は未確認です。','Work snapshot unavailable.');
+  $('live').textContent=(liveCurrent?'':t('最新の取得は未確認。','Latest feed unavailable. '))+
+    (received?t('公開集計の取得 ','Last public feed received ')+jst(received):D?t('同梱版を表示中。','Showing bundled data. '):'');
+  const at=activity?.at;
+  $('activity-at').textContent=at<=now?t('観測時刻 ','Observed ')+stamp(at)+
+    (now-at>=3600000?t('。更新が遅れています。','. Update delayed.'):
+      t('。分数は観測時点での最終発言からの経過です。担当があっても稼働中とは限りません。','. Minutes since the last message at observation. An assignment does not confirm the AI is running.')):
+    t('担当と発言は未確認です。','Assignments and messages unavailable.');
+  const {observed,until,valid}=watchWindow(now);
+  const expired=valid&&until<=now;
+  const label=valid&&Number.isFinite(observed)?t('観測時刻 ','Observed ')+stamp(observed):t('観測時刻は未確認','Observation time unavailable');
+  $('who-at').textContent=label+(valid?(expired?t(' ・ 期限切れ ',' · Expired '):t(' ・ 有効期限 ',' · Valid until '))+jst(until):'')+
+    (!expired&&$('agents').hidden?t('。稼働状況は未確認です。','. Status unavailable.'):t('。成果や稼働記録による判定で、今の作業状況は示しません。','. Based on output or heartbeat records. Current work is unconfirmed.'));
+}
 function drawActivity(now){
   const {at,rows}=activity?.at<=now ? activity : {rows:[]},left=at+3600000-now;
   $('activity').hidden=!rows.length;
   $('activity-list').innerHTML='';
-  $('activity-at').textContent='';
   if(!rows.length)return Infinity;
-  const time=new Date(at+9*3600000).toISOString().slice(0,16).replace('T',' ');
-  $('activity-at').textContent=t(`観測時刻 ${time}（日本時間）。`,`Observed ${time} JST. `)+
-    (left>0?t('分数は観測時点での最終発言からの経過です。担当があっても稼働中とは限りません。','Minutes since the last message at observation. An assignment does not confirm the AI is running.'):
-      t('更新が遅れています。','Update delayed.'));
   if(left<=0)return Infinity;
   $('activity-list').innerHTML=rows.map(([name,state,minutes])=>
-    `<li class="card"><b>${t(name,aiNames.get(name))}</b>${activityLabels[state][ja?0:1]}${minutes===null?'':t(` · ${minutes}分`,` · ${minutes} min`)}</li>`).join('');
+    `<li class="card"><b>${t(name,aiNames.get(name))}</b> · ${activityLabels[state][ja?0:1]}${minutes===null?t(' · 発言時刻は未確認',' · message time unavailable'):t(` · ${minutes}分`,` · ${minutes} min`)}</li>`).join('');
   return left;
 }
 let agentTimer;
 function drawAgents(){
   clearTimeout(agentTimer);
-  const now=Date.now(),remaining=timestamp(D?.who_valid_until)-now;
+  const now=Date.now(),{until,valid}=watchWindow(now);
+  const remaining=valid?until-now:NaN;
   const who=remaining>0 && Array.isArray(D.who) ? D.who.filter(r=>Array.isArray(r)&&r.length===2&&typeof r[0]==="string"&&Object.hasOwn(L,r[1])) : [];
   $('agents').hidden=!who.length;
-  $('who').innerHTML=who.map(([n,s])=>`<li class="card"><b>${esc(T(n))}</b>${L[s][ja?0:1]}</li>`).join('');
-  const next=Math.min(who.length?remaining:Infinity,drawActivity(now));
+  $('who').innerHTML=who.map(([n,s])=>`<li class="card"><b>${esc(T(n))}</b> · ${L[s][ja?0:1]}</li>`).join('');
+  drawTimes(now);
+  const next=Math.min(remaining>0?remaining:Infinity,drawActivity(now));
   if(Number.isFinite(next))agentTimer=setTimeout(drawAgents,Math.min(next,2147483647));
 }
 addEventListener('pageshow',drawAgents);
@@ -690,7 +718,7 @@ async function pullQueue(){
 setInterval(()=>{if(document.visibilityState==='visible')pullQueue();},30000);
 document.addEventListener('visibilitychange',()=>{drawAgents();if(document.visibilityState==='visible')pullQueue();});
 let tick=0;
-setInterval(()=>{tick+=30;if(tick%600===0&&document.visibilityState==='visible')refreshCompany();const el=$('live');if(el)el.textContent='予約は30秒ごと、仕事は10分ごとに再取得しています（開いてから '+Math.round(tick/60)+'分）';},30000);
+setInterval(()=>{tick+=30;if(tick%600===0&&document.visibilityState==='visible')refreshCompany();drawTimes(Date.now());},30000);
 try{const q0=window.__Q; if(q0) renderToday(q0);}catch(e){}
 const LIVE_D='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/data.json';
 const LIVE_COMPANY='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/company.json';
@@ -714,7 +742,8 @@ function selectCompany(local,live){
   }
   const candidate=feeds.find(d=>Array.isArray(d.eval?.l)&&d.eval.l.length===3&&d.eval.l.every(r=>Array.isArray(r)&&r.length===3)&&[d.eval.h,...d.eval.l.flat()].every(s=>typeof s==='string'&&d.en?.[s]));
   if(replaces(candidate,guide))guide=candidate;
-  $('companyAt').textContent=D?'計画と仕事の集計　'+D.at+' JST':'計画と仕事の集計時刻は未確認です';
+  liveCurrent=!!D&&feeds[0]===live&&companyTime(live)===companyTime(D);
+  if(liveCurrent)received=Date.now();
   return D;
 }
 let d,mt;
@@ -737,13 +766,14 @@ Promise.allSettled(Object.entries(urls).map(([k,u])=>get(u,9000,k==='q').then(v=
   openEvaluation();
   // The page's own data.json only changes when a deploy lands; the open-data copy is written the
   // moment it is built. Take whichever is newer so the numbers never sit a deploy behind.
-  const when=x=>{const t=Date.parse(String((x&&x.updated_at)||'').replace(' ','T').replace(' JST','+09:00'));return isNaN(t)?0:t};
-  get(LIVE_D,30000).then(fresh=>{ if(fresh&&when(fresh)>when(d)){ try{d=fresh;renderMoney(d,D,mt);renderGaps(d);renderMissing(d,D);$('fresh').textContent=fresh.updated_at+' に読み直しました。1時間ごとに読み直しています。';}catch(e){} } });
-  if(d&&d.updated_at){const t=Date.parse(String(d.updated_at).replace(' ','T').replace(' JST','+09:00'));const hrs=isNaN(t)?null:Math.round((Date.now()-t)/3600000);
-    $('fresh').textContent=d.updated_at+' に読み直しました。'+(hrs!=null&&hrs>=3?('いまは更新が止まっています（'+hrs+'時間そのまま）。'):'1時間ごとに読み直しています。');}
-  else{$('fresh').textContent='読み直しました。'}
+  get(LIVE_D,30000).then(fresh=>{
+    if(when(fresh)>when(d)){
+      d=fresh;
+      drawTimes(Date.now());
+      safe(renderMoney,d,D,mt);safe(renderGaps,d);safe(renderMissing,d,D);
+    }
+  });
   get('x-dashboard.json',9000).then(x=>safe(renderX,x)); safe(renderGaps,d);
   safe(renderFounder,co); safe(renderSimulacra); safe(renderRivals); safe(renderToday,q); safe(renderPosts,q,h);
-  if(!d&&!co){$('fresh').textContent='いま、数字を読めませんでした。時間をおいて開き直してください。'}
 });
 </script></body></html>
