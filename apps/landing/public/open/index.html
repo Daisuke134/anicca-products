@@ -234,7 +234,7 @@ a{color:var(--g)}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LIVE_Q='https://raw.githubusercontent.com/Daisuke134/anicca-products/open-data/queue.json';
-const get=(u,t=9000,ns=false)=>{const c=new AbortController(),h=setTimeout(()=>c.abort(),t);return fetch(u,{cache:ns?'no-store':'no-cache',signal:c.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(h))};
+const get=(u,t=(/data\.json|metrics\.json/.test(u)?30000:9000),ns=false)=>{const c=new AbortController(),h=setTimeout(()=>c.abort(),t);return fetch(u,{cache:ns?'no-store':'no-cache',signal:c.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(h))};
 const usd=v=>v==null?'—':'$'+Number(v).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
 const jpy=v=>v==null?'—':'¥'+Number(v).toLocaleString('ja-JP');
 const num=v=>v==null?'—':Number(v).toLocaleString('ja-JP');
@@ -461,7 +461,7 @@ Promise.allSettled(Object.entries(urls).map(([k,u])=>get(u,9000,k==='q').then(v=
   // The page's own data.json only changes when a deploy lands; the open-data copy is written the
   // moment it is built. Take whichever is newer so the numbers never sit a deploy behind.
   const when=x=>{const t=Date.parse(String((x&&x.updated_at)||'').replace(' ','T').replace(' JST','+09:00'));return isNaN(t)?0:t};
-  get(LIVE_D,7000).then(fresh=>{ if(fresh&&when(fresh)>when(d)){ try{renderNumbers(co,mt);renderMoney(fresh,co,mt);renderGaps(fresh);renderMissing(fresh,co);$('fresh').textContent=fresh.updated_at+' に読み直しました。1時間ごとに読み直しています。';}catch(e){} } });
+  get(LIVE_D,30000).then(fresh=>{ if(fresh&&when(fresh)>when(d)){ try{renderNumbers(co,mt);renderMoney(fresh,co,mt);renderGaps(fresh);renderMissing(fresh,co);$('fresh').textContent=fresh.updated_at+' に読み直しました。1時間ごとに読み直しています。';}catch(e){} } });
   if(d&&d.updated_at){const t=Date.parse(String(d.updated_at).replace(' ','T').replace(' JST','+09:00'));const hrs=isNaN(t)?null:Math.round((Date.now()-t)/3600000);
     $('fresh').textContent=d.updated_at+' に読み直しました。'+(hrs!=null&&hrs>=3?('いまは更新が止まっています（'+hrs+'時間そのまま）。'):'1時間ごとに読み直しています。');}
   else{$('fresh').textContent='読み直しました。'}
