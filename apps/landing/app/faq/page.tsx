@@ -149,13 +149,11 @@ export default function FaqPage() {
                 <p className="mt-2 text-lg text-[hsl(var(--text-primary))]">Anicca for iPhone</p>
               </a>
               <a
-                href="https://capafy.ai/publisher/Anicca"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/sit/?lang=en&ct=faq"
                 className="flex flex-col bg-[hsl(var(--bg))] px-5 py-5 transition-opacity hover:opacity-80"
               >
-                <p className="text-xs uppercase tracking-widest text-[hsl(var(--text-secondary))]">AI agents · Free to start</p>
-                <p className="mt-2 text-lg text-[hsl(var(--text-primary))]">Browse agents on Capafy</p>
+                <p className="text-xs uppercase tracking-widest text-[hsl(var(--text-secondary))]">Practice · Free, no app or email</p>
+                <p className="mt-2 text-lg text-[hsl(var(--text-primary))]">Sit for one minute</p>
               </a>
               <a
                 href="/products/"
@@ -165,6 +163,17 @@ export default function FaqPage() {
                 <p className="mt-2 text-lg text-[hsl(var(--text-primary))]">All products</p>
               </a>
             </div>
+          </div>
+          {/* Buddhist free-first ladder (revenue loop 2027-01-02 04:54 JST):
+              /faq had no /sit, no image, and a Capafy card (off-mission,
+              stopped 2026-12-30). Q&A copy above is untouched. */}
+          <div className="pt-10 text-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/buddhism/hard-day-practice.svg" alt="Anicca — Buddhist app for hard days" width={160} className="mx-auto" />
+            <h2 className="mt-4 text-2xl text-[hsl(var(--text-primary))]">Anicca — Buddhist app for hard days</h2>
+            <p className="mx-auto mt-3 max-w-[42rem] text-base leading-relaxed text-[hsl(var(--text-secondary))]">
+              Suffering (<em>dukkha</em>) grows when we cling (<em>upādāna</em>) to what is already changing (<em>anicca</em>): &ldquo;all conditioned things are impermanent&rdquo; (Dhammapada 277). Start free, before paying anything: <a href="/sit/?lang=en&ct=faq" className="underline underline-offset-2">sit for one minute, free</a>. Only if it helps, the <a href="https://whop.com/checkout/plan_HHeYgZIoZLVWj/" className="underline underline-offset-2">full data + book bundle is $29</a>. Everything we make: <a href="/products/" className="underline underline-offset-2">Anicca products</a>.
+            </p>
           </div>
           {/* About link (GEO brand_entity parity: the homepage and the
               guide/index pages link to /about; /faq never did). The
