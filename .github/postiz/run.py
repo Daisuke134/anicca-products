@@ -389,6 +389,28 @@ def mode_text():
     print("text summary:", json.dumps(results, ensure_ascii=False)[:600], flush=True)
 
 
+
+def mode_media():
+    """Read-only: dump the attachments (path, type) of the given post ids, so a human or agent can look at the actual media."""
+    plan = json.load(open(os.path.join(HERE, "media_plan.json"), encoding="utf-8"))
+    want = set(plan["ids"])
+    posts = {p["id"]: p for p in all_posts(days_back=2, days_fwd=30)}
+    out = []
+    for pid in plan["ids"]:
+        p = posts.get(pid)
+        if not p:
+            out.append({"id": pid, "result": "missing"})
+            continue
+        atts = p.get("attachments") or []
+        out.append({"id": pid, "state": p.get("state"), "publishDate": p.get("publishDate"),
+                    "integration": (p.get("integration") or {}).get("id"),
+                    "content": (p.get("content") or "")[:400],
+                    "attachments": [{"path": a.get("path"), "type": a.get("type")} for a in atts]})
+    with open(os.path.join(OUT, "media.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    print("media dump:", json.dumps(out, ensure_ascii=False)[:2000], flush=True)
+
+
 if __name__ == "__main__":
     print("mode", MODE, "dry_run", DRY, flush=True)
     if MODE == "canon":
@@ -407,5 +429,7 @@ if __name__ == "__main__":
         mode_status()
     elif MODE == "text":
         mode_text()
+    elif MODE == "media":
+        mode_media()
     else:
         raise SystemExit(f"unknown mode {MODE}")
