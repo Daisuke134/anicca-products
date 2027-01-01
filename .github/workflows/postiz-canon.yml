@@ -45,7 +45,7 @@ jobs:
           set -euo pipefail
           git config user.name "postiz-queue-ops"
           git config user.email "postiz-queue-ops@users.noreply.github.com"
-          git add -A .github/postiz/out || true
+          git add -f .github/postiz/out/scheduled-queue.json .github/postiz/out/cleanup-result.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "no output changes"
           else
