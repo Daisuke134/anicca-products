@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<rect width="1200" height="560" fill="#101418"/>
+<text x="40" y="55" font-family="Georgia,serif" font-size="32" fill="#e8e3d8">US App Store ratings counts — checked 1 January 2027 (log scale)</text>
+<text x="40" y="134" font-family="sans-serif" font-size="24" fill="#e8e3d8">Insight Timer</text><rect x="330" y="110" width="820" height="34" rx="6" fill="#7fb3a3"/><text x="1165" y="134" font-family="sans-serif" font-size="24" fill="#e8e3d8">451,310</text>
+<text x="40" y="198" font-family="sans-serif" font-size="24" fill="#e8e3d8">Happier Meditation</text><rect x="330" y="174" width="753" height="34" rx="6" fill="#7fb3a3"/><text x="1098" y="198" font-family="sans-serif" font-size="24" fill="#e8e3d8">143,020</text>
+<text x="40" y="262" font-family="sans-serif" font-size="24" fill="#e8e3d8">Waking Up</text><rect x="330" y="238" width="683" height="34" rx="6" fill="#7fb3a3"/><text x="1028" y="262" font-family="sans-serif" font-size="24" fill="#e8e3d8">42,829</text>
+<text x="40" y="326" font-family="sans-serif" font-size="24" fill="#e8e3d8">Buddhify</text><rect x="330" y="302" width="570" height="34" rx="6" fill="#7fb3a3"/><text x="915" y="326" font-family="sans-serif" font-size="24" fill="#e8e3d8">6,191</text>
+<text x="40" y="390" font-family="sans-serif" font-size="24" fill="#e8e3d8">Plum Village</text><rect x="330" y="366" width="544" height="34" rx="6" fill="#7fb3a3"/><text x="889" y="390" font-family="sans-serif" font-size="24" fill="#e8e3d8">4,016</text>
+<text x="40" y="454" font-family="sans-serif" font-size="24" fill="#e8e3d8">Anicca (ours)</text><rect x="330" y="430" width="60" height="34" rx="6" fill="#d98ca6"/><text x="405" y="454" font-family="sans-serif" font-size="24" fill="#e8e3d8">1</text>
+
+<text x="40" y="524" font-family="sans-serif" font-size="20" fill="#9fb0bd">Exact counts read live 1 Jan 2027. Log scale so a count of 1 stays visible. Scale is not quality.</text>
+</svg>
