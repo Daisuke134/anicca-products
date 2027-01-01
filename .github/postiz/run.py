@@ -156,11 +156,77 @@ def mode_cleanup():
         json.dump({"dry_run": DRY, "summary": summary, "results": results}, f, ensure_ascii=False, indent=1)
 
 
+
+
+def upload(path):
+    import uuid
+    boundary = "----wf" + uuid.uuid4().hex
+    fn = os.path.basename(path)
+    ctype = "image/jpeg" if fn.lower().endswith(".jpg") else "video/mp4"
+    body = b"".join([
+        f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="{fn}"\r\nContent-Type: {ctype}\r\n\r\n'.encode(),
+        open(path, "rb").read(),
+        f'\r\n--{boundary}\r\nContent-Disposition: form-data; name="adjust"\r\n\r\nfalse\r\n--{boundary}--\r\n'.encode(),
+    ])
+    for attempt in range(3):
+        req = urllib.request.Request(BASE + "/upload", data=body, method="POST",
+                                     headers={"Authorization": KEY,
+                                              "Content-Type": f"multipart/form-data; boundary={boundary}"})
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                return json.loads(r.read().decode() or "{}")
+        except urllib.error.HTTPError as e:
+            print("upload error", e.code, e.read().decode()[:200], flush=True)
+            time.sleep(5)
+    raise SystemExit("upload failed: " + path)
+
+
+def mode_exp():
+    plan = json.load(open(os.path.join(HERE, "exp_plan.json"), encoding="utf-8"))
+    results = []
+    for item in plan["posts"]:
+        path = os.path.join(os.path.dirname(HERE), "..", item["file"])
+        path = os.path.normpath(os.path.join(HERE, "..", "..", item["file"]))
+        if not os.path.exists(path):
+            print("missing file", path, flush=True)
+            results.append({"id": item["id"], "result": "missing file"})
+            continue
+        up = upload(path)
+        if not up.get("id"):
+            results.append({"id": item["id"], "result": f"upload failed {str(up)[:120]}"})
+            continue
+        dt = datetime.datetime.strptime(item["slot"], "%Y-%m-%d %H:%M").replace(tzinfo=JST)
+        body = {
+            "type": "schedule",
+            "date": dt.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+            "shortLink": False,
+            "tags": [],
+            "posts": [{
+                "integration": {"id": plan["integ"]},
+                "value": [{"content": item["content"], "image": [{"id": up["id"], "path": up["path"]}]}],
+                "settings": plan["settings"],
+            }],
+        }
+        if DRY:
+            print("WOULD POST", item["id"], item["slot"], up.get("path"), flush=True)
+            results.append({"id": item["id"], "slot": item["slot"], "result": "would post", "media": up.get("path")})
+            continue
+        st, res = api("/posts", method="POST", body=body)
+        print("POST", item["id"], item["slot"], st, str(res)[:200], flush=True)
+        results.append({"id": item["id"], "slot": item["slot"], "status": st, "resp": str(res)[:200], "media": up.get("path")})
+        time.sleep(1)
+    with open(os.path.join(OUT, "exp-result.json"), "w", encoding="utf-8") as f:
+        json.dump({"dry_run": DRY, "results": results}, f, ensure_ascii=False, indent=1)
+    print("exp summary:", json.dumps(results, ensure_ascii=False)[:400], flush=True)
+
+
 if __name__ == "__main__":
     print("mode", MODE, "dry_run", DRY, flush=True)
     if MODE == "canon":
         mode_canon()
     elif MODE == "cleanup":
         mode_cleanup()
+    elif MODE == "exp":
+        mode_exp()
     else:
         raise SystemExit(f"unknown mode {MODE}")
