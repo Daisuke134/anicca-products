@@ -87,6 +87,17 @@ export default function Page({ params }: { params: { slug: string } }) {
 
         {g.blocks.map((b, i) => <Block key={i} b={b} />)}
 
+        <section className="mt-12 border-t border-[hsl(var(--border))] pt-8">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/assets/buddhism/hard-day-practice.svg" alt="Anicca — Buddhist app for hard days" width={160} />
+          <h2 className="mt-4 text-2xl font-semibold text-[hsl(var(--text-primary))]">Anicca — Buddhist app for hard days</h2>
+          <p className="mt-3 text-sm leading-7 text-[hsl(var(--text-secondary))]">
+            遅れへの焦りも、苦しみ（<em>dukkha</em>）です。変わりゆくもの（<em>anicca</em>）への執着（<em>upādāna</em>）がそれを強めます。「諸行は無常である」（ダンマパダ277）。まず無料で：
+            <a href={`/sit/?lang=ja&ct=lm_guide_${g.slug.replace(/-/g, '_')}`} className="underline underline-offset-4">1分だけ座る（無料・アプリ不要・メール不要）</a>
+            。役に立ったら、全製品は<a href="/products/" className="underline underline-offset-4">Anicca products</a>にあります。
+          </p>
+        </section>
+
         <aside className="mt-12 rounded-card border border-[hsl(var(--gold)/0.5)] bg-[hsl(var(--gold)/0.06)] p-7">
           <p className="text-lg font-semibold text-[hsl(var(--text-primary))]">次の予定に、いつ出ればいいかを。</p>
           <p className="mt-3 text-sm leading-7 text-[hsl(var(--text-secondary))]">
