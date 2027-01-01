@@ -360,20 +360,26 @@ function renderWins(w){
   const el=$('wins'); if(!el) return;
   if(!w||!w.posts){el.innerHTML='<div class="card">まだ取れていません（次の取得を待っています）。</div>';return}
   const rows=Object.entries(w.posts).map(([id,p])=>Object.assign({id},p));
-  // Compare like with like: 24時間たった投稿どうしで並べる。
-  const done=rows.filter(p=>p.views!=null && (p.age_hours||0)>=20).sort((a,b)=>(b.views||0)-(a.views||0));
-  const early=rows.filter(p=>p.views==null || (p.age_hours||0)<20).sort((a,b)=>(a.publish_jst||'').localeCompare(b.publish_jst||''));
+  const rate=(a,b)=>(a==null||!b)?null:Math.round(a/b*1000)/10;
+  rows.forEach(p=>{p.saveRate=rate(p.saves,p.views);p.likeRate=rate(p.likes,p.views);});
+  // Same age only. A win is not just views: it is views plus what people did with them.
+  const mature=rows.filter(p=>p.views!=null&&(p.age_hours||0)>=20);
+  const score=p=>((p.saveRate||0)*3+(p.likeRate||0)+(p.comments?(p.comments/Math.max(p.views,1))*300:0));
+  const ranked=mature.slice().sort((a,b)=>score(b)-score(a)||(b.views||0)-(a.views||0));
+  const early=rows.filter(p=>p.views==null||(p.age_hours||0)<20).sort((a,b)=>(a.publish_jst||'').localeCompare(b.publish_jst||''));
   const fmt=v=>v==null?'—':Number(v).toLocaleString('ja-JP');
+  const pc=v=>v==null?'—':v+'%';
   let h='';
-  if(done.length){
-    h+='<div class="grid">'+done.slice(0,6).map((p,i)=>card(
+  if(ranked.length){
+    h+='<p class="lead">勝ち負けは「再生＋エンゲージ率（保存3点・いいね1点・コメント）」で、20時間以上たった投稿どうしを比べています。</p>';
+    h+='<div class="grid">'+ranked.slice(0,6).map((p,i)=>card(
       (i===0?'勝ち ':'')+esc((p.publish_jst||'').slice(5))+' '+esc(p.platform||''),
       fmt(p.views)+' 回',
-      esc(p.handle||'')+' ・ いいね '+fmt(p.likes)+' ・ 保存 '+fmt(p.saves)+' ・ '+Math.round(p.age_hours||0)+'時間経過'
+      esc(p.handle||'')+' ・ 保存率 '+pc(p.saveRate)+' ・ いいね率 '+pc(p.likeRate)+' ・ '+Math.round(p.age_hours||0)+'時間経過'
     )).join('')+'</div>';
   }
   if(early.length){
-    h+='<p class="lead" style="margin-top:14px">これから（まだ数字が出ていない／24時間たっていない）: '+early.slice(0,8).map(p=>esc((p.publish_jst||'').slice(5))+' '+esc(p.platform||'')).join('、')+'</p>';
+    h+='<p class="lead" style="margin-top:14px">これから（まだ数字が出ていない／20時間たっていない）: '+early.slice(0,8).map(p=>esc((p.publish_jst||'').slice(5))+' '+esc(p.platform||'')).join('、')+'</p>';
   }
   h+='<p class="lead" style="margin-top:10px">出どころ: '+esc(w.source||'Postiz')+' ・ '+esc(w.generated_at||'')+'</p>';
   el.innerHTML=h;
