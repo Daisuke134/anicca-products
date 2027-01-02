@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {publicDashboard} from './stage-open-data.mjs';
-import {lstatSync, readdirSync, readFileSync, rmdirSync, unlinkSync, writeFileSync} from 'node:fs';
+import {existsSync, lstatSync, readdirSync, readFileSync, rmdirSync, unlinkSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
@@ -19,6 +19,34 @@ export function checkScore(data) {
   keys(data, 'generated_at overall');
   date(data.generated_at);
   assert(Number.isFinite(data.overall) && data.overall >= 0 && data.overall <= 100);
+}
+
+const scoreGroups = new Set([
+  'ios_growth:dau_unflagged:people', 'ios_growth:d1_return_pct:percent',
+  'election:turnout_pct:percent', 'comedy:judge_score:points', 'ios_revenue:paid:subscriptions',
+  ...'app_opened onboarding_started onboarding_completed onboarding_paywall_arrived paywall_shown purchase_started purchase_result trial_started'
+    .split(' ').map(metric => 'ios_funnel:' + metric + ':events')
+]);
+
+export function checkSimulations(data) {
+  keys(data, 'version as_of preregistered paired retrospective simulated groups');
+  assert.equal(data.version, 2);
+  date(data.as_of);
+  const day = data.as_of.slice(0,10);
+  assert(new Date(day).toISOString().startsWith(day) && Number(data.as_of.slice(11,13)) < 24);
+  for (const n of [data.preregistered, data.paired, data.retrospective, data.simulated]) count(n);
+  assert(data.paired <= data.preregistered && Array.isArray(data.groups));
+  const remaining = new Set(scoreGroups);
+  let total = 0;
+  for (const g of data.groups) {
+    keys(g, 'system metric unit n mae baseline_mae');
+    const parts = [g.system,g.metric,g.unit];
+    assert(parts.every(x => typeof x === 'string') && remaining.delete(parts.join(':')));
+    count(g.n);
+    assert(g.n > 0 && [g.mae,g.baseline_mae].every(x => Number.isFinite(x) && x >= 0));
+    total += g.n;
+  }
+  assert.equal(total, data.retrospective);
 }
 
 export function checkSurfaceSummary(data) {
@@ -143,6 +171,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const path = name => join(process.argv[2],name);
   const read = name => JSON.parse(readFileSync(path(name),'utf8'));
   checkSurfaceSummary(read('surface-summary.json'));
+  if (existsSync(path('company.json'))) {
+    const company = read('company.json');
+    if (Object.hasOwn(company, 'simulations')) checkSimulations(company.simulations);
+  }
   const quotaTarget = path(quotaName);
   const quotaFile = graphFile(quotaTarget);
   const rawQuota = readFileSync(quotaFile, 'utf8');
