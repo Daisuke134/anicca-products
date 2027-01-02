@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anicca Twin Town — デジタルツイン・ゲーム</title>
+<meta name="description" content="Generative Agents型デジタルツイン最小実演。主人公Diceに設定を与えると、招待が住民同士の会話で広がり、当日カフェに集まる。">
+<style>
+:root{--bg:#0f1420;--card:#1a2233;--ink:#f2f0e9;--mut:#9fb0c3;--acc:#ffb454;--ok:#57d9a3;--line:#2b3850}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif}
+header{padding:20px 22px 6px}h1{margin:0;font-size:26px}.sub{color:var(--mut);margin:6px 0 0;max-width:900px;line-height:1.6}
+main{display:grid;grid-template-columns:minmax(320px,1.5fr) minmax(300px,1fr);gap:16px;padding:16px 22px 28px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+canvas{width:100%;height:auto;background:#16202f;border-radius:12px;display:block}
+button{background:var(--acc);border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:15px}
+button.ghost{background:#26334a;color:var(--ink)}select,input{background:#0f1624;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.kpi{background:#111a29;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.kpi b{font-size:22px;display:block}.kpi span{color:var(--mut);font-size:12px}
+#log{height:300px;overflow:auto;font-size:13px;line-height:1.65;padding-right:4px}
+#log div{border-bottom:1px solid #22304a;padding:5px 0}.t{color:var(--acc);font-variant-numeric:tabular-nums}
+small{color:var(--mut);line-height:1.6;display:block}h2{margin:2px 0 8px;font-size:18px}
+#agent{white-space:pre-wrap;font-size:13px;line-height:1.65;background:#111a29;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:120px}
+a{color:var(--acc)}
+</style></head><body>
+<header><h1>🏘️ Anicca Twin Town</h1>
+<p class="sub">デジタルツインをゲームとして見る最小実演。主人公 <b>Dice</b> に「土曜17時にカフェで瞑想パーティーを開きたい」とだけ設定すると、招待は住民同士の会話で広がり、当日みんながカフェに集まる。Generative Agents（Interactive Simulacra）の memory / reflection / plan を25人の住民で再現し、既存の twin_presim 型「予測を事前登録→実測diff」まで接続した。</p></header>
+<main>
+<section class="card">
+<div class="row">
+<button id="play">▶ 再生</button><button id="step" class="ghost">1時間すすめる</button><button id="reset" class="ghost">リセット</button>
+<label>種 <select id="seed"><option value="party">瞑想パーティー</option><option value="sit">朝の座禅会</option><option value="app">アプリ試用会</option></select></label>
+<label>速度 <select id="speed"><option value="900">ゆっくり</option><option value="450" selected>ふつう</option><option value="150">はやい</option></select></label>
+</div>
+<canvas id="town" width="760" height="520"></canvas>
+<div class="kpis">
+<div class="kpi"><b id="kTime">金 09:00</b><span>シミュレーション時刻</span></div>
+<div class="kpi"><b id="kAware">1/25</b><span>招待を知っている</span></div>
+<div class="kpi"><b id="kPlan">1</b><span>参加を計画</span></div>
+<div class="kpi"><b id="kDensity">0.00</b><span>会話ネットワーク密度</span></div>
+</div>
+<small>住民をクリックすると、その人の memory stream（記憶）・reflection（内省）・plan（計画）が右に出る。黄色=Dice（主人公）、緑=招待を知っている、灰=まだ知らない。</small>
+</section>
+<aside>
+<section class="card"><h2>予測 → 実測 diff（twin_presim接続）</h2>
+<div id="pred"></div>
+<small>実行前に「参加者は何人か」を事前登録し、終了後に実測との差を出す。これが投稿・介入でも使う予測→実行→diff学習の最小形。</small></section>
+<section class="card" style="margin-top:16px"><h2>住民の頭の中</h2><div id="agent">住民をクリックしてね。</div></section>
+<section class="card" style="margin-top:16px"><h2>出来事ログ</h2><div id="log"></div></section>
+</aside></main>
+<script>
+"use strict";
+// ---- pure simulation core (also runnable under Node for verification) ----
+const NAMES=["Dice","Chie","Rie","Iria","Mika","Ken","Sora","Yui","Ren","Aoi","Haru","Nana","Kaito","Mei","Sho","Rin","Daichi","Hana","Yuto","Saki","Leo","Mio","Taku","Aya","Noa"];
+const PLACES={home:{x:110,y:110,label:"家"},cafe:{x:560,y:150,label:"カフェ"},park:{x:380,y:330,label:"公園"},dojo:{x:140,y:400,label:"道場"},shop:{x:620,y:400,label:"店"}};
+const SEEDS={party:{what:"瞑想パーティー",where:"cafe",day:"土",hour:17},sit:{what:"朝の座禅会",where:"park",day:"土",hour:7},app:{what:"アニッチャ試用会",where:"cafe",day:"土",hour:15}};
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function makeTown(seedKey,seedNum){
+  const r=rng(seedNum||42),seed=SEEDS[seedKey||"party"];
+  const agents=NAMES.map((name,i)=>({id:i,name,x:60+r()*640,y:60+r()*400,place:["home","park","shop","dojo"][i%4],
+    aware:i===0,plan:i===0,attended:false,social:0.28+r()*0.45,kind:0.3+r()*0.7,
+    memory:i===0?[`金09:00 ${seed.day}曜${seed.hour}時に${PLACES[seed.where].label}で${seed.what}を開きたい`]:[],
+    reflection:"",friends:new Set()}));
+  // social graph: ring + random ties
+  agents.forEach((a,i)=>{a.friends.add((i+1)%25);a.friends.add((i+24)%25);a.friends.add(Math.floor(r()*25))});
+  return {agents,seed,seedKey:seedKey||"party",hour:9,day:0,edges:new Set(),log:[],done:false,r};
+}
+const DAYS=["金","土"];
+function fmt(t){return `${DAYS[t.day]} ${String(t.hour).padStart(2,"0")}:00`}
+function stepTown(t){
+  if(t.done)return t;
+  const ev=[];const {seed}=t;
+  // movement toward daily places; on event hour, planners go to venue
+  const isEvent=(t.day===1&&t.hour===seed.hour);
+  t.agents.forEach(a=>{
+    const dest=isEvent&&a.plan?PLACES[seed.where]:PLACES[a.place];
+    a.x+=(dest.x-a.x)*0.45+(t.r()-0.5)*36;a.y+=(dest.y-a.y)*0.45+(t.r()-0.5)*36;
+    if(isEvent&&a.plan&&!a.attended){a.attended=true;a.memory.push(`${fmt(t)} ${PLACES[seed.where].label}に到着。${seed.what}に参加した`);ev.push(`🎉 ${a.name} が${PLACES[seed.where].label}に到着`)}
+  });
+  if(isEvent){t.done=true;ev.push(`— ${seed.what} 当日。参加 ${t.agents.filter(a=>a.attended).length}/25人 —`);t.log.push(...ev.map(e=>[fmt(t),e]));return t}
+  // conversations: each aware agent may tell a friend (invitation spreads by talk, not broadcast)
+  t.agents.filter(a=>a.aware).forEach(a=>{
+    if(t.r()>a.social)return;
+    const f=[...a.friends];const b=t.agents[f[Math.floor(t.r()*f.length)]];
+    if(!b||b.id===a.id)return;
+    t.edges.add([Math.min(a.id,b.id),Math.max(a.id,b.id)].join("-"));
+    if(!b.aware){
+      b.aware=true;b.memory.push(`${fmt(t)} ${a.name}から聞いた: ${seed.day}曜${seed.hour}時に${PLACES[seed.where].label}で${seed.what}がある`);
+      b.reflection=b.kind>0.55?`${seed.what}は自分にも良さそうだ`:`忙しいけど、${a.name}が誘ってくれた`;
+      b.plan=t.r()<b.kind*0.7; if(b.plan)b.memory.push(`${fmt(t)} 計画: ${seed.day}曜${seed.hour}時に${PLACES[seed.where].label}へ行く`);
+      ev.push(`💬 ${a.name} → ${b.name}「${seed.day}曜${seed.hour}時、${PLACES[seed.where].label}で${seed.what}だよ」${b.plan?"（参加を計画）":"（まだ未定）"}`);
+    }else if(!b.plan&&t.r()<0.15){b.plan=true;b.memory.push(`${fmt(t)} ${a.name}にもう一度誘われて参加を決めた`);ev.push(`🤝 ${b.name} が参加を決めた（${a.name}の再招待）`)}
+  });
+  t.log.push(...ev.map(e=>[fmt(t),e]));
+  t.hour++;if(t.hour>21){t.hour=7;t.day++}
+  if(t.day>1){t.done=true}
+  return t;
+}
+function runTown(seedKey,seedNum){const t=makeTown(seedKey,seedNum);let guard=0;while(!t.done&&guard++<80)stepTown(t);
+  const aware=t.agents.filter(a=>a.aware).length,attended=t.agents.filter(a=>a.attended).length;
+  return {aware,attended,density:+(t.edges.size/(25*24/2)).toFixed(3),log:t.log,agents:t.agents}}
+if(typeof module!=="undefined"&&module.exports){module.exports={makeTown,stepTown,runTown,SEEDS,PLACES}}
+// ---- browser UI ----
+if(typeof document!=="undefined"){
+  let town=makeTown("party",42),timer=null,prediction=null;
+  const $=id=>document.getElementById(id),cv=$("town"),ctx=cv.getContext("2d");
+  function predict(){const s=SEEDS[$("seed").value];prediction=Math.round(25*0.32);
+    $("pred").innerHTML=`事前登録した予測: <b>${s.what}の参加者は ${prediction}人</b>（Smallville実測 13/25が知り5人参加=20%を基準に、仏教イベント補正）<br>実測: <b id="actual">実行中…</b>`}
+  function draw(){
+    ctx.clearRect(0,0,760,520);
+    Object.values(PLACES).forEach(p=>{ctx.fillStyle="#22334d";ctx.beginPath();ctx.roundRect(p.x-62,p.y-40,124,80,14);ctx.fill();
+      ctx.fillStyle="#cfe0f2";ctx.font="bold 15px system-ui";ctx.textAlign="center";ctx.fillText(p.label,p.x,p.y-46)});
+    ctx.strokeStyle="rgba(120,160,210,.25)";town.edges.forEach(e=>{const[a,b]=e.split("-").map(Number);
+      ctx.beginPath();ctx.moveTo(town.agents[a].x,town.agents[a].y);ctx.lineTo(town.agents[b].x,town.agents[b].y);ctx.stroke()});
+    town.agents.forEach(a=>{ctx.beginPath();ctx.arc(a.x,a.y,a.id===0?13:10,0,7);
+      ctx.fillStyle=a.id===0?"#ffb454":a.attended?"#57d9a3":a.aware?"#7fd08a":"#8a97a8";ctx.fill();
+      ctx.fillStyle="#0f1420";ctx.font="bold 10px system-ui";ctx.textAlign="center";ctx.fillText(a.name[0],a.x,a.y+3);
+      ctx.fillStyle="#dbe6f2";ctx.font="10px system-ui";ctx.fillText(a.name,a.x,a.y+24)});
+    $("kTime").textContent=fmt(town);
+    $("kAware").textContent=town.agents.filter(a=>a.aware).length+"/25";
+    $("kPlan").textContent=town.agents.filter(a=>a.plan).length;
+    $("kDensity").textContent=(town.edges.size/300).toFixed(2);
+    $("log").innerHTML=town.log.slice(-80).map(([t,e])=>`<div><span class="t">${t}</span> ${e}</div>`).join("");
+    $("log").scrollTop=1e9;
+    if(town.done){const act=town.agents.filter(a=>a.attended).length;
+      const el=$("actual");if(el)el.textContent=`${act}人（diff ${act-prediction>=0?"+":""}${act-prediction}人）— この差が次の予測を直す学習信号`;
+      stop()}
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null;$("play").textContent="▶ 再生"}}
+  function reset(){stop();town=makeTown($("seed").value,42);predict();draw();
+    $("agent").textContent="住民をクリックしてね。"}
+  $("play").onclick=()=>{if(timer)return stop();$("play").textContent="⏸ 停止";
+    timer=setInterval(()=>{stepTown(town);draw()},+$("speed").value)};
+  $("step").onclick=()=>{stepTown(town);draw()};
+  $("reset").onclick=reset;$("seed").onchange=reset;
+  cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*760/r.width,y=(e.clientY-r.top)*520/r.height;
+    const a=town.agents.reduce((best,a)=>Math.hypot(a.x-x,a.y-y)<Math.hypot(best.x-x,best.y-y)?a:best);
+    $("agent").textContent=`${a.name}${a.id===0?"（主人公）":""}\n知っている: ${a.aware?"はい":"いいえ"} / 参加計画: ${a.plan?"はい":"いいえ"} / 参加: ${a.attended?"した":"まだ"}\n\nmemory stream:\n${a.memory.join("\n")||"（まだ何も）"}\n\nreflection: ${a.reflection||"（まだ）"}`};
+  reset();
+}
+</script></body></html>
