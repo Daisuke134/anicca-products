@@ -1,22 +1,22 @@
 {
-  "generated_at": "2027-01-02 06:47 JST",
+  "generated_at": "2027-01-02 12:52 JST",
   "account": "diceai0",
   "followers": {
     "diceai0": {
       "handle": "diceai0",
-      "current": 1895,
-      "as_of": "2027-01-02 06:47 JST",
-      "change_1d": -7,
+      "current": 1894,
+      "as_of": "2027-01-02 07:00 JST",
+      "change_1d": -8,
       "change_1d_from": {
         "at": "2026-12-30 20:40 JST",
         "followers": 1902
       },
-      "change_7d": -5,
+      "change_7d": -6,
       "change_7d_from": {
         "at": "2026-12-25 20:42 JST",
         "followers": 1900
       },
-      "change_30d": 107,
+      "change_30d": 106,
       "change_30d_from": {
         "at": "2026-11-30 20:40 JST",
         "followers": 1788
@@ -119,8 +119,12 @@
           "followers": 1896
         },
         {
-          "at": "2027-01-02 06:47",
+          "at": "2027-01-02 06:50",
           "followers": 1895
+        },
+        {
+          "at": "2027-01-02 07:00",
+          "followers": 1894
         }
       ]
     },
@@ -200,9 +204,9 @@
     }
   },
   "window_7d": {
-    "from": "2026-12-26 06:47 JST",
-    "to": "2027-01-02 06:47 JST",
-    "originals": 44,
+    "from": "2026-12-26 12:52 JST",
+    "to": "2027-01-02 12:52 JST",
+    "originals": 43,
     "originals_per_day": [
       {
         "date": "2027-01-02",
@@ -262,14 +266,14 @@
       },
       {
         "date": "2026-12-26",
-        "originals": 4,
-        "JA": 2,
+        "originals": 3,
+        "JA": 1,
         "EN": 2,
         "other": 0,
         "build_in_public": 0
       }
     ],
-    "median_views": 62,
+    "median_views": 61,
     "median_likes": 0,
     "median_bookmarks": 0,
     "by_lang_media": [
@@ -303,8 +307,8 @@
       },
       {
         "group": "JA/text",
-        "n": 17,
-        "median_views": 65,
+        "n": 16,
+        "median_views": 64,
         "median_likes": 1,
         "median_bookmarks": 0
       },
@@ -1024,11 +1028,9 @@
         "bookmarks": 0,
         "replies": 1,
         "text": "Do you keep replaying the same moment, the same words, the same mistake? The Pali suttas describe a way out in five plain steps. I wrote the",
-        "assets": [
-          "marketing/articles/2026-12-28-let-go-loop.md"
-        ],
-        "asset_path": "marketing/articles/2026-12-28-let-go-loop.md",
-        "asset_status": "recorded",
+        "assets": [],
+        "asset_path": null,
+        "asset_status": "none",
         "build_in_public": false
       },
       {
@@ -1192,41 +1194,23 @@
         "asset_path": null,
         "asset_status": "none",
         "build_in_public": false
-      },
-      {
-        "id": "2136635069553164399",
-        "url": "https://x.com/diceai0/status/2136635069553164399",
-        "posted_at_jst": "2026-12-26 10:27",
-        "lang": "JA",
-        "media": "text",
-        "format": "original",
-        "views": 168,
-        "likes": 2,
-        "reposts": 0,
-        "bookmarks": 0,
-        "replies": 1,
-        "text": "朝、昨日言われた一言をまた思い返していませんか。 アチャン・チャー師の言葉です。 「すでに通り過ぎた障りを、思い返すな。まだ出くわしていないものを、思い煩うな。いまここにとどまれ。」（ばいたらよう（貝多羅葉）訳） 今日の小さな実践。思い返しが始まったら、足の裏が床についている感覚",
-        "assets": [],
-        "asset_path": null,
-        "asset_status": "none",
-        "build_in_public": false
       }
     ],
     "languages": {
       "JA": {
-        "originals": 23,
-        "share_pct": 52.3,
-        "originals_per_day": 3.29,
+        "originals": 22,
+        "share_pct": 51.2,
+        "originals_per_day": 3.14,
         "median_views": 65,
         "median_likes": 1,
         "median_bookmarks": 0,
-        "total_views": 2256,
+        "total_views": 2088,
         "build_in_public": 0,
         "followers_gained": null
       },
       "EN": {
         "originals": 21,
-        "share_pct": 47.7,
+        "share_pct": 48.8,
         "originals_per_day": 3.0,
         "median_views": 56,
         "median_likes": 0,
@@ -1259,7 +1243,6 @@
     "marketing/POST-LOG.csv",
     "marketing/X-ACTIONS.md",
     "team/marketing/X-ACTIONS.md",
-    "marketing/articles",
     "team/marketing/articles"
   ],
   "build_in_public": {
@@ -1311,7 +1294,7 @@
         "title": "How to let go of a thought that keeps coming back",
         "published_at_jst": "2026-12-28 11:31",
         "url": "https://x.com/diceai0/article/2137375828077851105",
-        "asset_path": "marketing/articles/2026-12-28-let-go-loop.md",
+        "asset_path": null,
         "lang": "EN",
         "views": 65
       },
@@ -1320,26 +1303,26 @@
         "title": "購入ボタンを押した15人が、全員支払い前にやめた",
         "published_at_jst": "2026-12-14 11:10",
         "url": "https://x.com/diceai0/article/2132297265016418724",
-        "asset_path": "marketing/articles/2026-12-14-paywall-15-cancel.md",
+        "asset_path": null,
         "lang": "JA",
         "views": null
       },
       {
         "id": "2129763051016753370",
-        "title": "アプリの説明を1行変えたら、表示が412から587になった",
+        "title": "X Article 2026-12-07 11:20",
         "published_at_jst": "2026-12-07 11:20",
         "url": "https://x.com/diceai0/article/2129763051016753370",
-        "asset_path": "marketing/articles/2026-12-07-one-line.md",
+        "asset_path": null,
         "lang": "JA",
         "views": 109
       },
       {
         "id": "2128674483707764809",
-        "title": "作ったモデルを2つ公開して、2つとも単純な方法に負けた",
+        "title": "X Article 2026-12-04 11:15",
         "published_at_jst": "2026-12-04 11:15",
         "url": "https://x.com/diceai0/article/2128674483707764809",
-        "asset_path": "marketing/articles/2026-12-04-model-baseline.md",
-        "lang": "JA",
+        "asset_path": null,
+        "lang": "EN",
         "views": 110
       },
       {
@@ -1347,7 +1330,7 @@
         "title": "フォロワーは増えたのに、Xから確認できたインストールは0件だった",
         "published_at_jst": "2026-12-02 11:10",
         "url": "https://x.com/diceai0/article/2127948510515597635",
-        "asset_path": "marketing/articles/2026-12-02-dev-audience.md",
+        "asset_path": null,
         "lang": "JA",
         "views": 120
       },
@@ -1407,10 +1390,10 @@
       },
       {
         "id": "2117097517036798074",
-        "title": "I moved 3 jobs off my own computer today. One had been broken since yesterday (the real story)",
+        "title": "I moved 3 jobs off my own computer today...",
         "published_at_jst": "2026-11-02 12:32",
         "url": "https://x.com/diceai0/article/2117097517036798074",
-        "asset_path": "marketing/articles/2026-11-02-moved-3-jobs-off-my-computer.md",
+        "asset_path": null,
         "lang": "EN",
         "views": null
       },
@@ -1419,7 +1402,7 @@
         "title": "Y Combinator W27 に出した応募を全文公開する",
         "published_at_jst": "2026-11-01 18:05",
         "url": "https://x.com/diceai0/article/2116818950776308040",
-        "asset_path": "marketing/articles/2026-11-01-yc-w27-application.md",
+        "asset_path": null,
         "lang": "JA",
         "views": null
       },
