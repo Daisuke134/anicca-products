@@ -88,13 +88,6 @@ a{color:var(--g)}
 #jobs details {margin-block:var(--spacing-3)}
 #jobs summary {cursor:pointer}
 
-.jcard{border:1px solid var(--color-border);border-radius:var(--radius-container);padding:var(--spacing-4);background:var(--color-background-card);touch-action:pan-y;user-select:none}
-.jcard .ctx{color:var(--color-text-secondary);font-size:var(--text-body-size)}
-.jcard .draft{white-space:pre-wrap;background:var(--color-background-muted);border-radius:var(--radius-element);padding:var(--spacing-3);margin:var(--spacing-3) 0}
-.jbtns{display:flex;gap:var(--spacing-2);margin-top:var(--spacing-3)}
-.jbtns button{flex:1;padding:var(--spacing-3) var(--spacing-1);border-radius:var(--radius-element);border:1px solid var(--color-border);font-size:var(--text-body-size);font-weight:700;cursor:pointer;background:transparent;color:var(--color-text-primary)}
-.jbtns .send{background:var(--color-success);color:var(--color-on-success)}
-.jbtns .no{background:var(--color-error);color:var(--color-on-error)}
 .acct{margin:var(--spacing-4) 0}.acct h3{margin:0 0 var(--spacing-2)}
 .media-row{display:flex;gap:var(--spacing-2);overflow-x:auto;padding:var(--spacing-1) 0}
 .media-row img,.media-row video{height:160px;border-radius:var(--radius-element);flex:0 0 auto;background:var(--color-overlay)}
@@ -219,10 +212,8 @@ a{color:var(--g)}
 
 
 <section id="tab-judge" class="hide">
-<h2 class="s">判断</h2>
-<p class="lead">右へスワイプ／「送って」で送信承認、左／「送らない」で却下、「直して」で修正依頼。1枚ずつ、数秒で決められます。</p>
-<div id="judge-deck"><div class="card">読み込んでいます…</div></div>
-<p class="lead" id="judge-at"></p>
+<h2 class="s">判断待ち</h2>
+<p class="card" id="judge-at">件数は未確認です。</p>
 </section>
 
 <section id="tab-queue" class="hide">
@@ -900,36 +891,15 @@ Promise.allSettled(Object.entries(urls).map(([k,u])=>get(u,9000,k==='q').then(v=
   safe(renderRivals); safe(renderToday,q); safe(renderPosts,q,h);
 });
 
-// 判断デッキ: Tinder型（右=送って/左=送らない/ボタン併設）。型の出典は decisions.json の _source。
-let judgeCards=[],judgeIdx=0;const judgeDone=JSON.parse(localStorage.getItem('open-judge-done')||'{}');
-function renderJudge(){
-  const el=$('judge-deck');if(!el)return;
-  while(judgeIdx<judgeCards.length&&judgeDone[judgeCards[judgeIdx].id])judgeIdx++;
-  const c=judgeCards[judgeIdx];
-  if(!c){el.innerHTML='<div class="card">判断待ちはありません。全部決め終わりました。</div>';return}
-  el.innerHTML='<div class="jcard" id="jcard"><div class="ctx">'+esc(c.category||'')+' ・ '+esc(c.to||'')+' ・ '+(judgeIdx+1)+' / '+judgeCards.length+'</div>'
-   +'<p>'+esc(c.context||'')+'</p>'+(c.incoming?'<p class="ctx">来ている内容: '+esc(c.incoming)+'</p>':'')
-   +'<div class="draft">'+esc(c.draft||'')+'</div>'
-   +(c.recommend?'<p class="ctx">推奨: '+esc(c.recommend)+'</p>':'')
-   +'<div class="jbtns"><button type="button" class="no" onclick="judgeAct(\'no\')">送らない</button>'
-   +'<button type="button" onclick="judgeAct(\'fix\')">直して</button>'
-   +'<button type="button" class="send" onclick="judgeAct(\'send\')">送って</button></div></div>';
-  const cardEl=$('jcard');let sx=null;
-  cardEl.addEventListener('pointerdown',e=>{sx=e.clientX});
-  cardEl.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;
-    if(dx>80)judgeAct('send');else if(dx<-80)judgeAct('no')});
-}
-function judgeAct(act){
-  const c=judgeCards[judgeIdx];if(!c)return;
-  judgeDone[c.id]={act:act,at:new Date().toISOString()};
-  localStorage.setItem('open-judge-done',JSON.stringify(judgeDone));
-  // 判断はこの端末に記録され、チームが decisions.json を更新して送信を実行する。
-  judgeIdx++;renderJudge();
-}
+// Only show the aggregate. A stale export containing individual records is never rendered.
 get('decisions.json',9000,true).then(d=>{
-  judgeCards=(d&&d.cards)||[];
-  const at=$('judge-at');if(at)at.textContent=d?('判断カード '+judgeCards.length+'件（'+(d.updated_at||'')+' 時点）。判断の記録はこの端末に残り、送信はチームが実行します。'):'判断カードを読めていません。';
-  renderJudge();
+  const el=$('judge-at');
+  if(!el || !d || Object.keys(d).length!==2 || !Number.isSafeInteger(d.pending_count) || d.pending_count<0 ||
+     typeof d.updated_at!=='string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?Z$/.test(d.updated_at) ||
+     !Number.isFinite(Date.parse(d.updated_at)) ||
+     new Date(d.updated_at).toISOString()!==d.updated_at.replace(/(\d\d:\d\d:\d\d)Z$/,'$1.000Z')) return;
+  const when=new Date(d.updated_at).toLocaleString(ja?'ja-JP':'en-US',{timeZone:'Asia/Tokyo'});
+  el.textContent=t('判断待ち '+d.pending_count+' 件（'+when+' 日本時間）',d.pending_count+' pending · '+when+' JST');
 });
 get('track.json',9000,true).then(t=>{
   const el=$('track');if(!el||!t)return;

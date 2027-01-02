@@ -1,4 +1,4 @@
-import { writeFileSync, copyFileSync, existsSync, readFileSync, readdirSync, mkdirSync } from 'node:fs';
+import { lstatSync, writeFileSync, copyFileSync, existsSync, readFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { validateOpenData } from './check-open-data.mjs';
@@ -53,6 +53,24 @@ function getSnapshotTimestamp(name) {
   return Date.parse(`${year}-${month}-${day}T${hourMinute.slice(0, 2)}:${hourMinute.slice(2)}:00+09:00`);
 }
 
+// Treat this file as untrusted, including stale /open exports. Do not log its contents.
+export function checkDecisionFile(root) {
+  try {
+    const file = join(root,'decisions.json');
+    if (!lstatSync(file).isFile()) throw new Error();
+    const raw = readFileSync(file,'utf8');
+    const data = JSON.parse(raw);
+    const {updated_at: at, pending_count: count} = data;
+    if (Object.keys(data).length !== 2 || !Object.hasOwn(data,'updated_at') || !Object.hasOwn(data,'pending_count') ||
+        !Number.isSafeInteger(count) || count < 0 || typeof at !== 'string' ||
+        !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?Z$/.test(at) ||
+        new Date(at).toISOString() !== at.replace(/(\d\d:\d\d:\d\d)Z$/,'$1.000Z') ||
+        raw.replace(/\s/g,'') !== JSON.stringify(data)) throw new Error();
+  } catch {
+    throw new Error('Invalid public decision count');
+  }
+}
+
 export function stageLatestOpenData({ sourceDir, outputDir }) {
   const outputPath = join(outputDir, 'data.json');
   const snapshots = readdirSync(sourceDir)
@@ -87,6 +105,8 @@ export function stageLatestOpenData({ sourceDir, outputDir }) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  checkDecisionFile(resolve('public/open'));
+  checkDecisionFile(resolve('out/open'));
   const result = stageLatestOpenData({
     sourceDir: resolve('public/open'),
     outputDir: resolve('out/open'),

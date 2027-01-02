@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {publicDashboard} from './stage-open-data.mjs';
+import {checkDecisionFile, publicDashboard} from './stage-open-data.mjs';
 import {existsSync, lstatSync, readdirSync, readFileSync, rmdirSync, unlinkSync, writeFileSync} from 'node:fs';
 import {basename, dirname, join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -168,6 +168,7 @@ function emitAggregate(target, file, bytes) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  checkDecisionFile(process.argv[2]);
   const path = name => join(process.argv[2],name);
   const read = name => JSON.parse(readFileSync(path(name),'utf8'));
   checkSurfaceSummary(read('surface-summary.json'));
