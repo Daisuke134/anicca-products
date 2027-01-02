@@ -91838,7 +91838,7 @@
  "store_funnel": {
   "version": 1,
   "observed_at": "2027-01-02 17:20 JST",
-  "observed_at_iso": "2027-01-02T17:20:21.858370+09:00",
+  "observed_at_iso": "2027-01-02T17:20:41.768691+09:00",
   "dashboard": "https://aniccaai.com/open/",
   "sources": {
    "asc": "App Store Connect Analytics (Discovery and Downloads Standard) already on this dashboard; first-time downloads are Apple first-time units, not RevenueCat new customers.",
