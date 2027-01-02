@@ -43,7 +43,7 @@ export default function BusinessHub({ params }: { params: { business: string } }
           { "@type": "ListItem", position: 3, name: hub.label, item: url },
         ],
       }} />
-      <MediaNav/><div className="media-wrap"><header className="media-hero"><h1>{hub.label}</h1><p>{hub.intro}</p>{hub.product && <Link className="media-button" href={hub.product.href}>{hub.product.label}</Link>}</header>{params.business === "research" && <p><Link href="/blog/manager">Manager research</Link> — papers, hypotheses, experiments and measured results from the existing research collection.</p>}<ArticleList posts={posts}/><MediaFooter/></div>
+      <MediaNav/><div className="media-wrap"><header className="media-hero"><h1>{hub.label}</h1><p>{hub.intro}</p>{hub.product && <Link className="media-button" href={hub.product.href}>{hub.product.label}</Link>}</header>{params.business === "research" && <p><Link href="/blog/manager">Manager research</Link> — papers, hypotheses, experiments and measured results from the existing research collection.</p>}<section><img src="/assets/buddhism/hard-day-practice.svg" alt="A quiet one-minute Buddhist practice for a hard day" width={640} height={360} /><h2>Anicca — Buddhist app for hard days</h2><p>Hard days are dukkha: clinging (upādāna) to what is anicca, impermanent, and cannot be held. &ldquo;All conditioned things are impermanent&rdquo; (Dhammapada 277). Start free, before paying anything: <Link href={`/sit/?lang=en&ct=blog_c_${params.business}`}>sit for one minute, free</Link>. Everything we make, including the paid bundle, is at <Link href="/products/">/products/</Link>.</p></section><ArticleList posts={posts}/><MediaFooter/></div>
     </main>
   );
 }
