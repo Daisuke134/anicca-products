@@ -1,20 +1,20 @@
 {
-  "generated_at": "2027-01-02 18:59 JST",
+  "generated_at": "2027-01-02 20:39 JST",
   "account": "diceai0",
   "followers": {
     "diceai0": {
       "handle": "diceai0",
       "current": 1891,
-      "as_of": "2027-01-02 18:59 JST",
+      "as_of": "2027-01-02 20:39 JST",
       "change_1d": -7,
       "change_1d_from": {
-        "at": "2027-01-01 18:52 JST",
+        "at": "2027-01-01 20:38 JST",
         "followers": 1898
       },
-      "change_7d": -9,
+      "change_7d": -16,
       "change_7d_from": {
-        "at": "2026-12-26 07:15 JST",
-        "followers": 1900
+        "at": "2026-12-26 19:16 JST",
+        "followers": 1907
       },
       "change_30d": 103,
       "change_30d_from": {
@@ -22,10 +22,6 @@
         "followers": 1788
       },
       "series_7d": [
-        {
-          "at": "2026-12-26 19:16",
-          "followers": 1907
-        },
         {
           "at": "2026-12-26 20:42",
           "followers": 1908
@@ -133,16 +129,20 @@
         {
           "at": "2027-01-02 18:59",
           "followers": 1891
+        },
+        {
+          "at": "2027-01-02 20:39",
+          "followers": 1891
         }
       ]
     },
     "selawmqt": {
       "handle": "selawmqt",
       "current": 10,
-      "as_of": "2027-01-01 20:42 JST",
+      "as_of": "2027-01-02 20:39 JST",
       "change_1d": 0,
       "change_1d_from": {
-        "at": "2026-12-30 20:40 JST",
+        "at": "2027-01-01 20:38 JST",
         "followers": 10
       },
       "change_7d": 0,
@@ -156,10 +156,6 @@
         "followers": 12
       },
       "series_7d": [
-        {
-          "at": "2026-12-25 20:42",
-          "followers": 10
-        },
         {
           "at": "2026-12-26 20:42",
           "followers": 10
@@ -207,13 +203,17 @@
         {
           "at": "2027-01-01 20:42",
           "followers": 10
+        },
+        {
+          "at": "2027-01-02 20:39",
+          "followers": 10
         }
       ]
     }
   },
   "window_7d": {
-    "from": "2026-12-26 18:59 JST",
-    "to": "2027-01-02 18:59 JST",
+    "from": "2026-12-26 20:39 JST",
+    "to": "2027-01-02 20:39 JST",
     "originals": 44,
     "originals_per_day": [
       {
@@ -281,7 +281,7 @@
         "build_in_public": 0
       }
     ],
-    "median_views": 57,
+    "median_views": 58.5,
     "median_likes": 0,
     "median_bookmarks": 0,
     "by_lang_media": [
@@ -316,7 +316,7 @@
       {
         "group": "JA/text",
         "n": 18,
-        "median_views": 58.5,
+        "median_views": 62,
         "median_likes": 1,
         "median_bookmarks": 0
       },
@@ -374,34 +374,6 @@
     ],
     "worst": [
       {
-        "id": "2139299408160096745",
-        "url": "https://x.com/diceai0/status/2139299408160096745",
-        "posted_at_jst": "2027-01-02 18:54",
-        "lang": "JA",
-        "media": "text",
-        "format": "original+text",
-        "views": 5,
-        "likes": 0,
-        "reposts": 0,
-        "bookmarks": 0,
-        "replies": 0,
-        "text": "仕事が立て込んでいるときには 休みが欲しいと思う。 休みが続くと 働ける毎日が どれほどありがたかったかに気づく。 部屋が静かなときには 外のにぎやかさが恋しく"
-      },
-      {
-        "id": "2139251489646444894",
-        "url": "https://x.com/diceai0/status/2139251489646444894",
-        "posted_at_jst": "2027-01-02 15:44",
-        "lang": "JA",
-        "media": "text",
-        "format": "original+text",
-        "views": 28,
-        "likes": 0,
-        "reposts": 0,
-        "bookmarks": 1,
-        "replies": 1,
-        "text": "アニッチャを作って64日目。 今日は、ページの有料の案内より前に、無料で1分坐る案内を置きました。 カーラーマ経（増支部3.65）に「自分で知ったなら」とありま"
-      },
-      {
         "id": "2137964079885021581",
         "url": "https://x.com/diceai0/status/2137964079885021581",
         "posted_at_jst": "2026-12-30 02:28",
@@ -414,6 +386,34 @@
         "bookmarks": 0,
         "replies": 0,
         "text": "Right in the middle of a busy afternoon, stop and notice your breathing. \"Mindfu"
+      },
+      {
+        "id": "2137993579096338810",
+        "url": "https://x.com/diceai0/status/2137993579096338810",
+        "posted_at_jst": "2026-12-30 04:26",
+        "lang": "EN",
+        "media": "image",
+        "format": "original+photo",
+        "views": 32,
+        "likes": 0,
+        "reposts": 0,
+        "bookmarks": 0,
+        "replies": 1,
+        "text": "Does your body always obey you? The Buddha taught his students to look at it and"
+      },
+      {
+        "id": "2138267701139079625",
+        "url": "https://x.com/diceai0/status/2138267701139079625",
+        "posted_at_jst": "2026-12-30 22:35",
+        "lang": "EN",
+        "media": "text",
+        "format": "original+text",
+        "views": 32,
+        "likes": 0,
+        "reposts": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "text": "Building Anicca in public 🪷 We just published a free piece: The Cup on the Table"
       }
     ],
     "posts": [
@@ -424,8 +424,8 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 5,
-        "likes": 0,
+        "views": 77,
+        "likes": 1,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
@@ -458,7 +458,7 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 28,
+        "views": 33,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 1,
@@ -498,7 +498,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 39,
+        "views": 42,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -538,7 +538,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 39,
+        "views": 41,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -558,7 +558,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 53,
+        "views": 54,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -578,7 +578,7 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 176,
+        "views": 179,
         "likes": 2,
         "reposts": 0,
         "bookmarks": 0,
@@ -1331,10 +1331,10 @@
         "originals": 24,
         "share_pct": 54.5,
         "originals_per_day": 3.43,
-        "median_views": 62,
+        "median_views": 64,
         "median_likes": 1,
         "median_bookmarks": 0,
-        "total_views": 2094,
+        "total_views": 2174,
         "build_in_public": 1,
         "followers_gained": null
       },
@@ -1342,10 +1342,10 @@
         "originals": 20,
         "share_pct": 45.5,
         "originals_per_day": 2.86,
-        "median_views": 54.5,
+        "median_views": 55,
         "median_likes": 0,
         "median_bookmarks": 0,
-        "total_views": 1323,
+        "total_views": 1329,
         "build_in_public": 2,
         "followers_gained": null
       }
@@ -1594,8 +1594,8 @@
         "url": "https://x.com/diceai0/status/2139299408160096745",
         "posted_at_jst": "2027-01-02 18:54",
         "text": "仕事が立て込んでいるときには　休みが欲しいと思う。\n\n休みが続くと　働ける毎日が\nどれほどありがたかったかに気づく。\n\n部屋が静かなときには\n外のにぎやかさが恋しくなる。\n\n人の声に囲まれると\nひとりで座れる時間がほしくなる。\n\n人は　まだ手にしていないものには敏感なのに",
-        "views": 5,
-        "likes": 0,
+        "views": 77,
+        "likes": 1,
         "bookmarks": 0,
         "reposts": 0,
         "replies": 0,
