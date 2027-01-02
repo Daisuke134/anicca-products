@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-28 00:00 JST",
- "updated_at_iso": "2026-12-28T00:00:00+09:00",
+ "updated_at": "2026-12-31 00:00 JST",
+ "updated_at_iso": "2026-12-31T00:00:00+09:00",
  "totals": {
-  "training_rows": 93,
-  "live_rows": 92,
-  "measured_reactions": 92,
+  "training_rows": 100,
+  "live_rows": 99,
+  "measured_reactions": 99,
   "platforms_tracked": 10,
   "platforms_with_live_closed_loop": 3
  },
@@ -75,9 +75,9 @@
   {
    "platform": "jigokuhen-jp",
    "name": "Jigokuhen (大喜利地獄変)",
-   "live_interventions_logged": 18,
-   "measured_reactions": 18,
-   "total_training_rows": 18
+   "live_interventions_logged": 25,
+   "measured_reactions": 25,
+   "total_training_rows": 25
   }
  ]
 }
