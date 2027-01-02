@@ -1,0 +1,15 @@
+{
+ "updated_at": "2027-01-02T17:19:00+09:00",
+ "pass": false,
+ "comments_24h": 220,
+ "distinct_speakers": 13,
+ "ask_better_count": 2,
+ "stopped_queue": 0,
+ "fails": {
+  "stalled_agents": 3,
+  "production_fail_streak": 10,
+  "loop_empty_summary_pct": 52.0,
+  "repeat_findings": 4
+ },
+ "source": "https://github.com/Daisuke134/anicca-ops/blob/main/team/REVIEW360.md"
+}
