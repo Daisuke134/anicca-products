@@ -42,6 +42,7 @@ export default function ModelComparisonBody({ lang }: { lang: 'en' | 'ja' }) {
         <VicensTransfer lang={lang} />
         <EmailComparison lang={lang} />
         <OpinionComparison lang={lang} />
+        <section className="mt-10"><img src="/assets/buddhism/hard-day-practice.svg" alt={ja ? 'つらい日のための、静かな1分間の仏教的実践' : 'A quiet one-minute Buddhist practice for a hard day'} width={640} height={360} /><h2 className="text-2xl font-extrabold">{ja ? 'アニッチャ — つらい日のための仏教アプリ' : 'Anicca — Buddhist app for hard days'}</h2><p className="mt-3 leading-relaxed">{ja ? <>つらい日は dukkha（苦）です。anicca（無常）で掴み続けられないものへの upādāna（執着）が苦しみを生みます。「諸行は無常である」（ダンマパダ277）。お金を払う前に、まず無料で：<a href="/sit/?lang=ja&ct=research_model_comparison_ja">1分間、無料で座る</a>。有料バンドルを含む全製品は <a href="/products/">/products/</a> にあります。</> : <>Hard days are dukkha: clinging (upādāna) to what is anicca, impermanent, and cannot be held. &ldquo;All conditioned things are impermanent&rdquo; (Dhammapada 277). Start free, before paying anything: <a href="/sit/?lang=en&ct=research_model_comparison">sit for one minute, free</a>. Everything we make, including the paid bundle, is at <a href="/products/">/products/</a>.</>}</p></section>
       </article>
     </main>
   );

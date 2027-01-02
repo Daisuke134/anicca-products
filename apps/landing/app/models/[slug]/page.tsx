@@ -80,6 +80,7 @@ export default function ModelDetailPage({ params }: PageProps) {
             { href: "/affirmation-app", label: "Anicca: the iPhone app" },
           ]}
         />
+        <section className="mt-10"><img src="/assets/buddhism/hard-day-practice.svg" alt="A quiet one-minute Buddhist practice for a hard day" width={640} height={360} /><h2 className="font-display text-2xl">Anicca — Buddhist app for hard days</h2><p className="mt-3 leading-relaxed">Hard days are dukkha: clinging (upādāna) to what is anicca, impermanent, and cannot be held. &ldquo;All conditioned things are impermanent&rdquo; (Dhammapada 277). Start free, before paying anything: <a href={`/sit/?lang=en&ct=models_${page.slug}_sit`}>sit for one minute, free</a>. Everything we make, including the paid bundle, is at <a href="/products/">/products/</a>.</p></section>
         <CheckedLine checked={page.checked} />
       </AeoMain>
     </>
