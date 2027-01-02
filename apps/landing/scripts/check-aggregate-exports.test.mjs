@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {checkDecisionFile} from './stage-open-data.mjs';
 import {checkGraph, checkScore, graphFile} from './check-aggregate-exports.mjs';
 
 const snapshot = () => readFileSync(graphFile(fileURLToPath(new URL('../public/open/ontology-graph.json',import.meta.url))));
@@ -103,6 +106,7 @@ test('packaged graph reaches the original export URL only after validation', asy
   mkdirSync(url,{recursive:true});
   const summary = readFileSync(new URL('../public/open/surface-summary.json', import.meta.url));
   writeFileSync(join(dir,'surface-summary.json'),summary);
+  writeFileSync(join(dir,'decisions.json'),JSON.stringify({updated_at:'2027-01-01T00:00:00Z',pending_count:0}));
   const data = snapshot();
   writeFileSync(child,data);
   const token = join(dir,'token-survival.json');
@@ -184,4 +188,37 @@ test('coverage distinguishes records from full connections and keeps the audit c
   render(null);
   assert.equal(fields['surface-summary'].textContent,'Unavailable');
   assert.equal(fields['surface-records'].textContent,'');
+});
+
+test('decision export permits only a UTC snapshot and pending count', () => {
+  const row = {updated_at:'2027-01-02T00:00:00Z', pending_count:3};
+  const folder = mkdtempSync(join(tmpdir(),'open-decision-test-'));
+  const file = join(folder,'decisions.json');
+  try {
+    assert.throws(() => checkDecisionFile(folder));
+    for (const bad of [null, [], {}, {...row, cards:[]}, {...row, draft:'PRIVATE'},
+        {...row, other:{id:'PRIVATE'}}, ...[-1,1.2,NaN,Number.MAX_SAFE_INTEGER+1,'3',null,true].map(pending_count=>({...row,pending_count})),
+        ...['2027-02-30T00:00:00Z','2027-01-01T24:00:00Z','2027-01-01T00:00:00+09:00','invalid',null].map(updated_at=>({...row,updated_at}))]) {
+      writeFileSync(file,JSON.stringify(bad));
+      assert.throws(() => checkDecisionFile(folder), err=>!err.message.includes('PRIVATE'));
+    }
+    for (const bytes of ['PRIVATE', '{"pending_count":"PRIVATE",'+JSON.stringify(row).slice(1)]) {
+      writeFileSync(file,bytes);
+      assert.throws(() => checkDecisionFile(folder), err=>!err.message.includes('PRIVATE'));
+    }
+    for (const value of [row, {...row,updated_at:'2027-01-02T00:00:00.050Z',pending_count:0}]) {
+      writeFileSync(file,JSON.stringify(value,null,2)+'\n');
+      checkDecisionFile(folder);
+    }
+    renameSync(file,join(folder,'original'));
+    symlinkSync('original',file);
+    assert.throws(() => checkDecisionFile(folder));
+  } finally { rmSync(folder,{recursive:true,force:true}); }
+});
+
+test('public dashboard contains no personal decision deck or approval actions', () => {
+  const page=readFileSync(new URL('../public/open/index.html',import.meta.url),'utf8');
+  assert(!/judgeCards|judgeAct|judge-deck|open-judge-done|\.incoming\b|\.draft\b|localStorage/.test(page));
+  assert(page.includes('pending_count'));
+  checkDecisionFile(fileURLToPath(new URL('../public/open/',import.meta.url)));
 });
