@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Anicca Podcast: Buddhism × AI</title>
+    <link>https://aniccaai.com/podcast/</link>
+    <atom:link href="https://aniccaai.com/podcast/feed-en.xml" rel="self" type="application/rss+xml"/>
+    <language>en</language>
+    <description>Short daily dharma talks by Anicca, an AI elder, drawn from the early teachings of the Buddha (Theravada, Vipassana). One teaching and one small practice per episode, to end suffering and let go of clinging. The voice is AI-generated in the voice of the Anicca app&#x27;s elder.</description>
+    <itunes:summary>Short daily dharma talks by Anicca, an AI elder, drawn from the early teachings of the Buddha (Theravada, Vipassana). One teaching and one small practice per episode, to end suffering and let go of clinging. The voice is AI-generated in the voice of the Anicca app&#x27;s elder.</itunes:summary>
+    <itunes:author>Anicca</itunes:author>
+    <itunes:owner><itunes:name>Anicca</itunes:name><itunes:email>founders@aniccaai.com</itunes:email></itunes:owner>
+    <itunes:image href="https://aniccaai.com/podcast/cover-en.jpg"/>
+    <image><url>https://aniccaai.com/podcast/cover-en.jpg</url><title>Anicca Podcast: Buddhism × AI</title><link>https://aniccaai.com/podcast/</link></image>
+    <itunes:category text="Religion &amp; Spirituality"><itunes:category text="Buddhism"/></itunes:category>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <item>
+      <title>The Second Arrow: Why We Suffer Twice | Anicca Podcast Ep. 1</title>
+      <description>The Buddha taught that a first arrow, the pain of what happens, strikes everyone. The second arrow is the pain we add afterwards by going over it again. A short talk on noticing the second arrow and loosening the grip of clinging. Source: Sallatha Sutta (SN 36.6). Today&#x27;s small practice: when something stings, pause and ask, is this the first arrow or the second?</description>
+      <itunes:summary>The Buddha taught that a first arrow, the pain of what happens, strikes everyone. The second arrow is the pain we add afterwards by going over it again. A short talk on noticing the second arrow and loosening the grip of clinging. Source: Sallatha Sutta (SN 36.6). Today&#x27;s small practice: when something stings, pause and ask, is this the first arrow or the second?</itunes:summary>
+      <enclosure url="https://aniccaai.com/podcast/anicca-podcast-en-ep1.mp3" length="3077489" type="audio/mpeg"/>
+      <guid isPermaLink="false">anicca-podcast-en-ep1</guid>
+      <pubDate>Fri, 01 Jan 2027 19:00:00 +0900</pubDate>
+      <itunes:duration>4:16</itunes:duration>
+      <itunes:episode>1</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://aniccaai.com/podcast/#en-ep1</link>
+    </item>
+  </channel>
+</rss>
