@@ -1,0 +1,24 @@
+{
+  "updated_at": "2027-01-02 17:15 JST",
+  "_source": "判断場所は/openのみ（2026-12-31本人訂正）。Space/Mission Trackerは廃止。型: Tinder式スワイプ（右=送って/左=送らない/ボタン併設、出典 https://webdevpuneet.com/ui-snippets/swipe-cards/ ）。カード必須: 相手・文脈・来ている内容・ドラフト全文・推奨・カテゴリ。判断が出たらチームが送信し benchmark-log へ記録する。",
+  "cards": [
+    {
+      "id": "id44",
+      "category": "line-family",
+      "to": "母Chie（LINE個別）",
+      "context": "2027-01-02 10:07 JST、母から起床確認の連絡。",
+      "incoming": "大祐、10じだけど",
+      "draft": "ごめん、起きた！ありがとう😊",
+      "recommend": "送って。短く感謝を返すのが推奨。"
+    },
+    {
+      "id": "mother-oshare-20270102",
+      "category": "line-family",
+      "to": "母Chie（LINE個別）",
+      "context": "2027-01-02 12:07 JST、母が @anicca.en のリール（コーヒーの渦＋this feeling is also just passing through）を共有して感想をくれた。",
+      "incoming": "オシャレだね、 https://www.instagram.com/reel/DhrLrSRObH6/",
+      "draft": "ありがと。コーヒーの渦と文字だけの感じ、静かでオシャレだね。",
+      "recommend": "送って。アドバイス・感想には適用して報告までが原則。"
+    }
+  ]
+}
