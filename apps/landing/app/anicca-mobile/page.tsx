@@ -26,7 +26,7 @@ const FAQS = [
   {
     question: 'Where can I download Anicca, and what does it need?',
     answer:
-      'Anicca is free to download on the App Store - search "Anicca: Nudges & Streaks" - and needs iOS 16.6 or later. The direct App Store link is apps.apple.com/us/app/anicca-nudges-streaks/id6755129214.',
+      'Start free: sit for one minute at aniccaai.com/sit/?ct=anicca_mobile — no card, no account. If it helps, Anicca is free to download on the App Store (search "Anicca: Nudges & Streaks", iOS 16.6 or later); everything we make is at aniccaai.com/products/.',
   },
 ] as const;
 
@@ -360,6 +360,14 @@ export default function Page() {
             <p className="mt-2">{f.answer}</p>
           </div>
         ))}
+      </section>
+
+      <section className="mb-12">
+        <h2 className="mb-4 text-2xl font-semibold">Try Anicca — Buddhist app for hard days</h2>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/assets/buddhism/hard-day-practice.svg" alt="Anicca — Buddhist app for hard days" width={160} />
+        <p className="mt-4 mb-4">Suffering (<em>dukkha</em>) comes from clinging (<em>upādāna</em>) to what is already changing (<em>anicca</em>): &quot;all conditioned things are impermanent&quot; (Dhammapada 277). Start free — sit for one minute, no card, no account. Only if it helps, see <Link href="/products/" className="underline">everything Anicca makes</Link>.</p>
+        <Link href="/sit/?ct=anicca_mobile" className="inline-block rounded-md bg-stone-900 px-6 py-3 font-medium text-white hover:bg-stone-700">Sit for one minute, free</Link>
       </section>
 
       <footer className="mt-16 border-t border-border pt-8 text-sm text-muted-foreground">

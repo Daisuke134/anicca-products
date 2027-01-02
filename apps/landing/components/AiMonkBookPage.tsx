@@ -126,6 +126,12 @@ export default function AiMonkBookPage({ book }: { book: Book }) {
         <h2 className="font-serif text-4xl">{text.faqHeading}</h2>
         <div className="mt-8 grid gap-8 sm:grid-cols-2">{text.faqs.map(([q, a]) => <div key={q}><h3 className="font-serif text-2xl">{q}</h3><p className="mt-3 text-sm leading-7 text-[#64705f]">{a}</p></div>)}</div>
       </section>
+      <section className="rounded-3xl bg-[#e7eadc] p-8 sm:p-10">
+        <h2 className="font-serif text-3xl">{japanese ? 'アニッチャ — つらい日のための仏教アプリ' : 'Anicca — Buddhist app for hard days'}</h2>
+        <img src="/assets/buddhism/hard-day-practice.svg" alt={japanese ? 'アニッチャ — つらい日のための仏教アプリ' : 'Anicca — Buddhist app for hard days'} width={160} className="mt-4" />
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-[#64705f]">{japanese ? '苦しみ（dukkha）は、すでに変わり続けているもの（anicca）への執着（upādāna）から生まれます。「すべての条件づけられたものは無常である」（ダンマパダ277）。まず無料で1分座ってみてください。カードもアカウントも不要です。役に立ったら、' : 'Suffering (dukkha) comes from clinging (upādāna) to what is already changing (anicca): "all conditioned things are impermanent" (Dhammapada 277). Start free — sit for one minute, no card, no account. Only if it helps, see '}<Link href="/products/" className="underline underline-offset-4">{japanese ? 'アニッチャの全プロダクト' : 'everything Anicca makes'}</Link>{japanese ? 'をご覧ください。' : '.'}</p>
+        <Link href={japanese ? '/sit/?ct=art_of_ai_monks_ja' : '/sit/?ct=art_of_ai_monks_en'} className="mt-5 inline-block rounded-md bg-[#28352b] px-6 py-3 font-medium text-white">{japanese ? '無料で1分座る' : 'Sit for one minute, free'}</Link>
+      </section>
       <footer className="flex flex-wrap justify-between gap-4 py-10 text-xs leading-6 text-[#78806e]"><span>{text.rights}</span><Link href="/tokushoho" className="underline underline-offset-4">{text.seller}</Link></footer>
     </div>
   </main>;
