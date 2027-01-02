@@ -297,6 +297,16 @@ Pay per call with x402: no account or API key. An unpaid GET returns HTTP 402 wi
 - [Self Blame](https://aniccaai.com/affirmation-app/en/quiz/self-blame)
 - [Self Esteem](https://aniccaai.com/affirmation-app/en/quiz/self-esteem)
 
+## Affirmation quizzes (Japanese)
+- [燃え尽き手前タイプ｜心のクセ診断](https://aniccaai.com/affirmation-app/ja/shindan/burnout)
+- [となりの芝生タイプ｜心のクセ診断](https://aniccaai.com/affirmation-app/ja/shindan/comparison)
+- [つながり渇望タイプ｜心のクセ診断](https://aniccaai.com/affirmation-app/ja/shindan/heartbreak)
+- [先回り心配タイプ｜心のクセ診断](https://aniccaai.com/affirmation-app/ja/shindan/money-worry)
+- [エンジン低速タイプ｜心のクセ診断](https://aniccaai.com/affirmation-app/ja/shindan/morning)
+- [夜ぐるぐるタイプ｜心のクセ診断](https://aniccaai.com/affirmation-app/ja/shindan/night-anxiety)
+- [ひとり反省会タイプ｜心のクセ診断](https://aniccaai.com/affirmation-app/ja/shindan/self-blame)
+- [がんばり証明タイプ｜心のクセ診断](https://aniccaai.com/affirmation-app/ja/shindan/self-esteem)
+
 ## Guides (Japanese, full list)
 - [Ja](https://aniccaai.com/affirmation-app/ja)
 - [Athletes](https://aniccaai.com/affirmation-app/ja/a/athletes)
