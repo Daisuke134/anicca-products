@@ -84,6 +84,14 @@ a{color:var(--g)}
 #evaluation {scroll-margin-top:calc(2 * var(--spacing-10))}
 #jobs details {margin-block:var(--spacing-3)}
 #jobs summary {cursor:pointer}
+
+.jcard{border:1px solid var(--l);border-radius:16px;padding:16px;background:var(--c,#fff);touch-action:pan-y;user-select:none}
+.jcard .ctx{color:var(--m);font-size:13px}.jcard .draft{white-space:pre-wrap;background:rgba(128,128,128,.08);border-radius:10px;padding:12px;margin:10px 0}
+.jbtns{display:flex;gap:8px;margin-top:12px}.jbtns button{flex:1;padding:14px 6px;border-radius:12px;border:1px solid var(--l);font-size:16px;font-weight:700;cursor:pointer;background:transparent}
+.jbtns .send{background:#2f6b4c;color:#fff}.jbtns .no{background:#8c3b2e;color:#fff}
+.acct{margin:18px 0}.acct h3{margin:0 0 8px}.media-row{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.media-row img,.media-row video{height:160px;border-radius:10px;flex:0 0 auto;background:#000}
+.post{border:1px solid var(--l);border-radius:12px;padding:10px;margin:8px 0}
 </style><style id="x-dashboard-style">
 .x-top{padding-top:8px}.x-top[hidden]{display:none!important}#x-section h2{margin-top:8px}
 .xjump a{display:block;padding:10px 12px;border:1px solid currentColor;border-radius:10px;font-weight:700;text-decoration:none}
@@ -123,6 +131,8 @@ a{color:var(--g)}
 
 <nav><div class="wrap" id="tabs">
 <button type="button" data-tab="now" aria-pressed="true">今</button>
+<button type="button" data-tab="judge" aria-pressed="false">判断</button>
+<button type="button" data-tab="queue" aria-pressed="false">予約</button>
 <button type="button" data-tab="app" aria-pressed="false">アプリ</button>
 <button type="button" data-tab="work" aria-pressed="false">仕事</button>
 <button type="button" data-tab="rivals" aria-pressed="false">競合</button>
@@ -183,6 +193,7 @@ a{color:var(--g)}
 <main><div class="wrap">
 
 <section id="tab-now">
+<h2 class="s">実績（1枚）</h2><div class="grid" id="track"></div><p class="lead" id="track-at"></p>
 <h2 class="s">毎日の数字</h2>
 <p class="lead">アプリとSNSの、いまの数。出どころと時刻を、それぞれに書いています。</p>
 <div class="grid" id="numbers"></div>
@@ -197,6 +208,21 @@ a{color:var(--g)}
 
 <h2 class="s">まだ、数えられていない物</h2>
 <div class="missing"><p style="margin:0 0 6px"><b>分からない物を、0とは書きません。</b>いつ、どうやって数えるかを書きます。</p><ul id="missing"></ul></div>
+</section>
+
+
+<section id="tab-judge" class="hide">
+<h2 class="s">判断</h2>
+<p class="lead">右へスワイプ／「送って」で送信承認、左／「送らない」で却下、「直して」で修正依頼。1枚ずつ、数秒で決められます。</p>
+<div id="judge-deck"><div class="card">読み込んでいます…</div></div>
+<p class="lead" id="judge-at"></p>
+</section>
+
+<section id="tab-queue" class="hide">
+<h2 class="s">予約（今後1週間・アカウント別）</h2>
+<p class="lead" id="qlead2">これから出る投稿です。過去の枠は出しません。</p>
+<div id="accounts"></div>
+<div id="qall"></div>
 </section>
 
 <section id="tab-app" class="hide">
@@ -253,7 +279,7 @@ a{color:var(--g)}
 <h2 class="s">予約投稿</h2>
 <p class="lead" id="qlead">これから出る投稿です。</p>
 <div id="qnext"></div>
-<a class="big-link" href="/open/platforms/scheduled/">予約投稿をすべて見る<span id="qcount"></span></a>
+<button type="button" class="big-link" onclick="tab('queue')">予約投稿をすべて見る<span id="qcount"></span></button>
 </section>
 
 <section id="tab-money" class="hide">
@@ -611,14 +637,24 @@ function renderMoney(d,co,mt){
 
 function renderPosts(q,h){
   if(!q||!q.posts){$('qnext').innerHTML='<div class="card">予約を読めていません。</div>';return}
-  const now=Date.now();
+  const now=Date.now(), week=now+7*86400000;
   const ms=js=>{const m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)$/.exec(js||'');return m?Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-9,+m[5]):NaN};
-  const up=q.posts.filter(p=>ms(p.publish_jst)>=now).sort((a,b)=>(a.publish_jst||'').localeCompare(b.publish_jst||''));
+  const up=q.posts.filter(p=>{const t=ms(p.publish_jst);return t>=now&&t<=week}).sort((a,b)=>(a.publish_jst||'').localeCompare(b.publish_jst||''));
   const gen=(q.generated_at||'');
-  const qn=typeof q.count==='number'?q.count:q.posts.length;
-  $('qlead').textContent='これから出る投稿 '+qn+'件（'+gen+(/時点/.test(gen)?'':' 時点')+'）。近い順に12件。';
-  $('qcount').textContent=qn+'件・'+(h&&h.posts?('投稿済み '+h.posts.length+'件'):'');
-  $('qnext').innerHTML=up.slice(0,12).map(p=>'<div class="post"><div class="meta"><span class="t">'+esc((p.publish_jst||'').slice(5))+'</span><span>'+esc(p.platform||'')+'</span><span>'+esc(p.handle||'')+'</span></div>'+(p.title?('<p class="ttl">'+esc(p.title)+'</p>'):'')+'</div>').join('')||'<div class="card">これからの予約はありません。</div>';
+  $('qlead').textContent='今後1週間 '+up.length+'件（'+gen+' 時点）。近い順。';
+  const ql2=$('qlead2'); if(ql2) ql2.textContent='今後1週間 '+up.length+'件（'+gen+' 時点）。アカウント別、スクロールだけで全部見えます。過去の枠は出しません。';
+  $('qcount').textContent=up.length+'件';
+  const media=p=>{const u=(p.media_urls||[]).slice(0,6);if(!u.length)return'';
+    return '<div class="media-row">'+u.map(x=>/\.mp4(\?|$)/i.test(x)?'<video src="'+esc(x)+'" controls preload="metadata" playsinline></video>':'<img src="'+esc(x)+'" loading="lazy" alt="">').join('')+'</div>'};
+  const post=p=>'<div class="post"><div class="meta"><span class="t">'+esc((p.publish_jst||'').slice(5))+'</span> <span>'+esc(p.platform||'')+'</span> <span>'+esc(p.handle||'')+'</span>'+(p.origin?' <span>'+esc(p.origin)+'</span>':'')+'</div>'+media(p)+'<p class="ttl">'+esc((p.caption||p.title||'').slice(0,280))+'</p></div>';
+  $('qnext').innerHTML=up.slice(0,12).map(post).join('')||'<div class="card">これからの予約はありません。</div>';
+  const groups={}; up.forEach(p=>{const k=(p.platform||'')+' / '+(p.handle||'');(groups[k]=groups[k]||[]).push(p)});
+  const keys=Object.keys(groups).sort();
+  const acc=$('accounts');
+  if(acc) acc.innerHTML='<h3>全アカウント（今後1週間）</h3><table><thead><tr><th>アカウント</th><th class="num">予約</th><th>次</th></tr></thead><tbody>'+
+    keys.map(k=>'<tr><td>'+esc(k)+'</td><td class="num">'+groups[k].length+'</td><td>'+esc((groups[k][0].publish_jst||'').slice(5))+'</td></tr>').join('')+'</tbody></table>';
+  const qa=$('qall');
+  if(qa) qa.innerHTML=keys.map(k=>'<div class="acct"><h3>'+esc(k)+'（'+groups[k].length+'件）</h3>'+groups[k].map(post).join('')+'</div>').join('')||'<div class="card">これからの予約はありません。</div>';
 }
 
 let postResults;
@@ -682,7 +718,7 @@ function renderRivals(){
 function tab(name){
   const xtop=document.getElementById('xtop'); if(xtop) xtop.hidden=name!=='now';
   const hero=$('hero'); if(hero) hero.classList.toggle('hide',name!=='now');
-  ['now','app','work','rivals','spread','money','more'].forEach(t=>{document.getElementById('tab-'+t).classList.toggle('hide',t!==name)});
+  ['now','judge','queue','app','work','rivals','spread','money','more'].forEach(t=>{document.getElementById('tab-'+t).classList.toggle('hide',t!==name)});
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===name)));
   scrollTo({top:0,behavior:'instant'});
 }
@@ -773,5 +809,42 @@ Promise.allSettled(Object.entries(urls).map(([k,u])=>get(u,9000,k==='q').then(v=
   });
   get('x-dashboard.json',9000).then(x=>safe(renderX,x)); safe(renderGaps,d);
   safe(renderRivals); safe(renderToday,q); safe(renderPosts,q,h);
+});
+
+// 判断デッキ: Tinder型（右=送って/左=送らない/ボタン併設）。型の出典は decisions.json の _source。
+let judgeCards=[],judgeIdx=0;const judgeDone=JSON.parse(localStorage.getItem('open-judge-done')||'{}');
+function renderJudge(){
+  const el=$('judge-deck');if(!el)return;
+  while(judgeIdx<judgeCards.length&&judgeDone[judgeCards[judgeIdx].id])judgeIdx++;
+  const c=judgeCards[judgeIdx];
+  if(!c){el.innerHTML='<div class="card">判断待ちはありません。全部決め終わりました。</div>';return}
+  el.innerHTML='<div class="jcard" id="jcard"><div class="ctx">'+esc(c.category||'')+' ・ '+esc(c.to||'')+' ・ '+(judgeIdx+1)+' / '+judgeCards.length+'</div>'
+   +'<p>'+esc(c.context||'')+'</p>'+(c.incoming?'<p class="ctx">来ている内容: '+esc(c.incoming)+'</p>':'')
+   +'<div class="draft">'+esc(c.draft||'')+'</div>'
+   +(c.recommend?'<p class="ctx">推奨: '+esc(c.recommend)+'</p>':'')
+   +'<div class="jbtns"><button type="button" class="no" onclick="judgeAct(\'no\')">送らない</button>'
+   +'<button type="button" onclick="judgeAct(\'fix\')">直して</button>'
+   +'<button type="button" class="send" onclick="judgeAct(\'send\')">送って</button></div></div>';
+  const cardEl=$('jcard');let sx=null;
+  cardEl.addEventListener('pointerdown',e=>{sx=e.clientX});
+  cardEl.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;
+    if(dx>80)judgeAct('send');else if(dx<-80)judgeAct('no')});
+}
+function judgeAct(act){
+  const c=judgeCards[judgeIdx];if(!c)return;
+  judgeDone[c.id]={act:act,at:new Date().toISOString()};
+  localStorage.setItem('open-judge-done',JSON.stringify(judgeDone));
+  // 判断はこの端末に記録され、チームが decisions.json を更新して送信を実行する。
+  judgeIdx++;renderJudge();
+}
+get('decisions.json',9000,true).then(d=>{
+  judgeCards=(d&&d.cards)||[];
+  const at=$('judge-at');if(at)at.textContent=d?('判断カード '+judgeCards.length+'件（'+(d.updated_at||'')+' 時点）。判断の記録はこの端末に残り、送信はチームが実行します。'):'判断カードを読めていません。';
+  renderJudge();
+});
+get('track.json',9000,true).then(t=>{
+  const el=$('track');if(!el||!t)return;
+  el.innerHTML=(t.items||[]).map(i=>card(esc(i.k),esc(i.v),esc(i.n||''))).join('');
+  const at=$('track-at');if(at)at.textContent='実測のみ。'+(t.updated_at||'')+' 時点。黒字化はまだです。';
 });
 </script></body></html>
