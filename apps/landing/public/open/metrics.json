@@ -129368,10 +129368,10 @@
  "post_metrics": {
   "source": "Postiz /analytics/post",
   "status": "partial",
-  "observed_at": "2027-01-02T22:31:00.987160+09:00",
+  "observed_at": "2027-01-03T05:00:03.403172+09:00",
   "query_window": {
-   "from": "2026-12-23T13:31:00Z",
-   "to": "2027-01-01T13:31:00Z"
+   "from": "2026-12-23T20:00:03Z",
+   "to": "2027-01-01T20:00:03Z"
   },
   "scope": "Sample of published posts from the Postiz query window, capped at the 5 most recent posts per connected account and excluding posts newer than 24 hours. Sample sums are not account-wide totals.",
   "coverage": {
@@ -129380,8 +129380,8 @@
    "fresh_numeric_posts": 131
   },
   "observed_at_range": {
-   "from": "2027-01-02T22:31:00.987160+09:00",
-   "to": "2027-01-02T22:31:00.987160+09:00"
+   "from": "2027-01-03T05:00:03.403172+09:00",
+   "to": "2027-01-03T05:00:03.403172+09:00"
   },
   "platforms": [
    {
@@ -129392,8 +129392,8 @@
      "to": "2026-12-31T23:00:00.000Z"
     },
     "observed_at": {
-     "from": "2027-01-02T22:31:00.987160+09:00",
-     "to": "2027-01-02T22:31:00.987160+09:00"
+     "from": "2027-01-03T05:00:03.403172+09:00",
+     "to": "2027-01-03T05:00:03.403172+09:00"
     },
     "metrics": {
      "views": {
@@ -129458,16 +129458,16 @@
     "platform": "Threads",
     "sampled_posts": 5,
     "published_at": {
-     "from": "2026-12-30T17:23:56.000Z",
-     "to": "2026-12-31T17:05:33.000Z"
+     "from": "2026-12-30T23:00:00.000Z",
+     "to": "2027-01-01T17:05:00.000Z"
     },
     "observed_at": {
-     "from": "2027-01-02T22:31:00.987160+09:00",
-     "to": "2027-01-02T22:31:00.987160+09:00"
+     "from": "2027-01-03T05:00:03.403172+09:00",
+     "to": "2027-01-03T05:00:03.403172+09:00"
     },
     "metrics": {
      "views": {
-      "sample_sum": 12,
+      "sample_sum": 10,
       "posts_with_value": 5,
       "posts_missing_value": 0,
       "period_from": "2027-01-02",
@@ -129501,7 +129501,7 @@
       "eligible_posts": 5,
       "metrics": {
        "views": {
-        "sample_sum": 12,
+        "sample_sum": 10,
         "posts_with_value": 5,
         "posts_missing_value": 0
        },
@@ -129528,37 +129528,37 @@
     "platform": "TikTok",
     "sampled_posts": 55,
     "published_at": {
-     "from": "2026-12-29T00:50:00.000Z",
-     "to": "2027-01-01T13:00:00.000Z"
+     "from": "2026-12-29T02:30:00.000Z",
+     "to": "2027-01-01T15:46:00.000Z"
     },
     "observed_at": {
-     "from": "2027-01-02T22:31:00.987160+09:00",
-     "to": "2027-01-02T22:31:00.987160+09:00"
+     "from": "2027-01-03T05:00:03.403172+09:00",
+     "to": "2027-01-03T05:00:03.403172+09:00"
     },
     "metrics": {
      "views": {
-      "sample_sum": 27157,
+      "sample_sum": 27535,
       "posts_with_value": 48,
       "posts_missing_value": 7,
       "period_from": "2027-01-02",
       "period_to": "2027-01-02"
      },
      "likes": {
-      "sample_sum": 500,
+      "sample_sum": 474,
       "posts_with_value": 48,
       "posts_missing_value": 7,
       "period_from": "2027-01-02",
       "period_to": "2027-01-02"
      },
      "replies": {
-      "sample_sum": 2,
+      "sample_sum": 1,
       "posts_with_value": 48,
       "posts_missing_value": 7,
       "period_from": "2027-01-02",
       "period_to": "2027-01-02"
      },
      "reposts": {
-      "sample_sum": 1,
+      "sample_sum": 2,
       "posts_with_value": 48,
       "posts_missing_value": 7,
       "period_from": "2027-01-02",
@@ -129571,22 +129571,22 @@
       "eligible_posts": 55,
       "metrics": {
        "views": {
-        "sample_sum": 27157,
+        "sample_sum": 27535,
         "posts_with_value": 48,
         "posts_missing_value": 7
        },
        "likes": {
-        "sample_sum": 500,
+        "sample_sum": 474,
         "posts_with_value": 48,
         "posts_missing_value": 7
        },
        "replies": {
-        "sample_sum": 2,
+        "sample_sum": 1,
         "posts_with_value": 48,
         "posts_missing_value": 7
        },
        "reposts": {
-        "sample_sum": 1,
+        "sample_sum": 2,
         "posts_with_value": 48,
         "posts_missing_value": 7
        }
@@ -129599,22 +129599,22 @@
     "sampled_posts": 19,
     "published_at": {
      "from": "2026-12-30T10:16:00.000Z",
-     "to": "2027-01-01T13:20:00.000Z"
+     "to": "2027-01-01T17:00:00.000Z"
     },
     "observed_at": {
-     "from": "2027-01-02T22:31:00.987160+09:00",
-     "to": "2027-01-02T22:31:00.987160+09:00"
+     "from": "2027-01-03T05:00:03.403172+09:00",
+     "to": "2027-01-03T05:00:03.403172+09:00"
     },
     "metrics": {
      "views": {
-      "sample_sum": 96,
+      "sample_sum": 98,
       "posts_with_value": 17,
       "posts_missing_value": 2,
       "period_from": "2027-01-01",
       "period_to": "2027-01-02"
      },
      "likes": {
-      "sample_sum": 3,
+      "sample_sum": 4,
       "posts_with_value": 17,
       "posts_missing_value": 2,
       "period_from": "2027-01-01",
@@ -129667,12 +129667,12 @@
       "eligible_posts": 19,
       "metrics": {
        "views": {
-        "sample_sum": 15,
+        "sample_sum": 17,
         "posts_with_value": 15,
         "posts_missing_value": 4
        },
        "likes": {
-        "sample_sum": 0,
+        "sample_sum": 1,
         "posts_with_value": 15,
         "posts_missing_value": 4
        },
@@ -129698,8 +129698,8 @@
      "to": "2026-12-30T12:30:00.000Z"
     },
     "observed_at": {
-     "from": "2027-01-02T22:31:00.987160+09:00",
-     "to": "2027-01-02T22:31:00.987160+09:00"
+     "from": "2027-01-03T05:00:03.403172+09:00",
+     "to": "2027-01-03T05:00:03.403172+09:00"
     },
     "metrics": {
      "views": {
@@ -129768,8 +129768,8 @@
      "to": "2027-01-01T11:30:00.000Z"
     },
     "observed_at": {
-     "from": "2027-01-02T22:31:00.987160+09:00",
-     "to": "2027-01-02T22:31:00.987160+09:00"
+     "from": "2027-01-03T05:00:03.403172+09:00",
+     "to": "2027-01-03T05:00:03.403172+09:00"
     },
     "metrics": {
      "views": {
@@ -129811,8 +129811,8 @@
      "to": "2027-01-01T13:10:00.000Z"
     },
     "observed_at": {
-     "from": "2027-01-02T22:31:00.987160+09:00",
-     "to": "2027-01-02T22:31:00.987160+09:00"
+     "from": "2027-01-03T05:00:03.403172+09:00",
+     "to": "2027-01-03T05:00:03.403172+09:00"
     },
     "metrics": {
      "views": {
