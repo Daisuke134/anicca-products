@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     q: 'How do I try Anicca?',
-    a: 'iOS app on the App Store, $9.99/month or $49.99/year via RevenueCat. The first 14 days are free.',
+    a: 'Start free: sit for one minute at aniccaai.com/sit/?ct=seo_buddhist_ai_agent — no card, no account. If it helps, the iOS app and everything else we make are at aniccaai.com/products/.',
   },
 ]
 
@@ -104,8 +104,8 @@ export default function BuddhistAIAgentPage() {
         <section className="mb-12">
           <h2 className="mb-3 text-2xl font-semibold">What ships today</h2>
           <p className="text-stone-700">
-            iOS app on the App Store. RevenueCat subscriptions ($9.99/mo, $49.99/yr).
-            14-day free trial. Backed by OpenClaw - Anicca&apos;s runtime - running 200+
+            iOS app on the App Store, and a free one-minute sit on the web that
+            needs no card and no account. Backed by OpenClaw - Anicca&apos;s runtime - running 200+
             live cron jobs autonomously: content factory, life-manager nudges, business ops,
             CFO daily, and a mobileapp-builder factory that has shipped six other production
             iOS apps. The same machinery now drives Anicca itself.
@@ -113,16 +113,22 @@ export default function BuddhistAIAgentPage() {
         </section>
 
         <section className="mb-12">
-          <h2 className="mb-3 text-2xl font-semibold">Try Anicca</h2>
+          <h2 className="mb-3 text-2xl font-semibold">Try Anicca — Buddhist app for hard days</h2>
           <div className="rounded-lg border border-stone-200 bg-stone-50 p-6">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/buddhism/hard-day-practice.svg" alt="Anicca — Buddhist app for hard days" width={160} />
             <p className="mb-4 text-stone-700">
-              The first 14 days are free. After that, $9.99/month or $49.99/year on iOS.
+              Suffering (<em>dukkha</em>) comes from clinging (<em>upādāna</em>) to
+              what is already changing (<em>anicca</em>): &quot;all conditioned things
+              are impermanent&quot; (Dhammapada 277). Start free — sit for one
+              minute, no card, no account. Only if it helps, see{' '}
+              <Link href="/products/" className="underline">everything Anicca makes</Link>.
             </p>
             <Link
-              href="https://aniccaai.com?utm_source=seo&utm_medium=organic&utm_campaign=buddhist-ai-agent"
+              href="/sit/?ct=seo_buddhist_ai_agent"
               className="inline-block rounded-md bg-stone-900 px-6 py-3 font-medium text-white hover:bg-stone-700"
             >
-              Open Anicca
+              Sit for one minute, free
             </Link>
           </div>
         </section>
