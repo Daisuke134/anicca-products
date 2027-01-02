@@ -1,31 +1,27 @@
 {
-  "generated_at": "2027-01-02 12:52 JST",
+  "generated_at": "2027-01-02 12:53 JST",
   "account": "diceai0",
   "followers": {
     "diceai0": {
       "handle": "diceai0",
-      "current": 1894,
-      "as_of": "2027-01-02 07:00 JST",
-      "change_1d": -8,
+      "current": 1893,
+      "as_of": "2027-01-02 12:53 JST",
+      "change_1d": -9,
       "change_1d_from": {
         "at": "2026-12-30 20:40 JST",
         "followers": 1902
       },
-      "change_7d": -6,
+      "change_7d": -7,
       "change_7d_from": {
-        "at": "2026-12-25 20:42 JST",
+        "at": "2026-12-26 07:15 JST",
         "followers": 1900
       },
-      "change_30d": 106,
+      "change_30d": 105,
       "change_30d_from": {
         "at": "2026-11-30 20:40 JST",
         "followers": 1788
       },
       "series_7d": [
-        {
-          "at": "2026-12-26 07:15",
-          "followers": 1900
-        },
         {
           "at": "2026-12-26 19:16",
           "followers": 1907
@@ -125,6 +121,10 @@
         {
           "at": "2027-01-02 07:00",
           "followers": 1894
+        },
+        {
+          "at": "2027-01-02 12:53",
+          "followers": 1893
         }
       ]
     },
@@ -204,14 +204,14 @@
     }
   },
   "window_7d": {
-    "from": "2026-12-26 12:52 JST",
-    "to": "2027-01-02 12:52 JST",
-    "originals": 43,
+    "from": "2026-12-26 12:53 JST",
+    "to": "2027-01-02 12:53 JST",
+    "originals": 44,
     "originals_per_day": [
       {
         "date": "2027-01-02",
-        "originals": 4,
-        "JA": 1,
+        "originals": 5,
+        "JA": 2,
         "EN": 3,
         "other": 0,
         "build_in_public": 0
@@ -273,7 +273,7 @@
         "build_in_public": 0
       }
     ],
-    "median_views": 61,
+    "median_views": 60,
     "median_likes": 0,
     "median_bookmarks": 0,
     "by_lang_media": [
@@ -307,8 +307,8 @@
       },
       {
         "group": "JA/text",
-        "n": 16,
-        "median_views": 64,
+        "n": 17,
+        "median_views": 63,
         "median_likes": 1,
         "median_bookmarks": 0
       },
@@ -366,32 +366,18 @@
     ],
     "worst": [
       {
-        "id": "2139115396015763913",
-        "url": "https://x.com/diceai0/status/2139115396015763913",
-        "posted_at_jst": "2027-01-02 06:43",
-        "lang": "EN",
-        "media": "text",
-        "format": "original+text",
-        "views": 7,
-        "likes": 0,
-        "reposts": 0,
-        "bookmarks": 0,
-        "replies": 0,
-        "text": "You won the argument last night. So why is it still replaying at 3 a.m.? \"Victor"
-      },
-      {
-        "id": "2139114907127914892",
-        "url": "https://x.com/diceai0/status/2139114907127914892",
-        "posted_at_jst": "2027-01-02 06:41",
+        "id": "2139207279316517054",
+        "url": "https://x.com/diceai0/status/2139207279316517054",
+        "posted_at_jst": "2027-01-02 12:48",
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 15,
-        "likes": 0,
+        "views": 5,
+        "likes": 1,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
-        "text": "「なんで私ばっかり片付けてるんだろう。」 お正月二日目の朝、台所で そうつぶやきそうになる人へ。 法句経223は説きます。 「怒らないことによって怒りに勝ち、善"
+        "text": "初詣の行列で、 前に割り込んだ人のことを お参りのあいだも考えすぎていた。 そんな三が日の一コマに、法句経50。 「他人がしたこと、しなかったことではなく、 自"
       },
       {
         "id": "2139085623944167428",
@@ -406,9 +392,41 @@
         "bookmarks": 0,
         "replies": 1,
         "text": "Most habit apps punish you for missing a day. Streak gone. Red badge. A little g"
+      },
+      {
+        "id": "2139055860970135683",
+        "url": "https://x.com/diceai0/status/2139055860970135683",
+        "posted_at_jst": "2027-01-02 02:47",
+        "lang": "EN",
+        "media": "text",
+        "format": "original+text",
+        "views": 23,
+        "likes": 0,
+        "reposts": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "text": "Day one of the year, and your mind has already wandered more times than you can "
       }
     ],
     "posts": [
+      {
+        "id": "2139207279316517054",
+        "url": "https://x.com/diceai0/status/2139207279316517054",
+        "posted_at_jst": "2027-01-02 12:48",
+        "lang": "JA",
+        "media": "text",
+        "format": "original+text",
+        "views": 5,
+        "likes": 1,
+        "reposts": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "text": "初詣の行列で、 前に割り込んだ人のことを お参りのあいだも考えすぎていた。 そんな三が日の一コマに、法句経50。 「他人がしたこと、しなかったことではなく、 自分がしたこと、しなかったことを見よ。」 （パーリ語からの当訳） 割り込んだ人の一年は、その人のもの。",
+        "assets": [],
+        "asset_path": null,
+        "asset_status": "none",
+        "build_in_public": false
+      },
       {
         "id": "2139115396015763913",
         "url": "https://x.com/diceai0/status/2139115396015763913",
@@ -416,7 +434,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 7,
+        "views": 26,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -434,7 +452,7 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 15,
+        "views": 43,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -1198,24 +1216,24 @@
     ],
     "languages": {
       "JA": {
-        "originals": 22,
-        "share_pct": 51.2,
-        "originals_per_day": 3.14,
+        "originals": 23,
+        "share_pct": 52.3,
+        "originals_per_day": 3.29,
         "median_views": 65,
         "median_likes": 1,
         "median_bookmarks": 0,
-        "total_views": 2088,
+        "total_views": 2121,
         "build_in_public": 0,
         "followers_gained": null
       },
       "EN": {
         "originals": 21,
-        "share_pct": 48.8,
+        "share_pct": 47.7,
         "originals_per_day": 3.0,
         "median_views": 56,
         "median_likes": 0,
         "median_bookmarks": 0,
-        "total_views": 1319,
+        "total_views": 1338,
         "build_in_public": 2,
         "followers_gained": null
       }
