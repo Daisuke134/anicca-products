@@ -244,6 +244,7 @@ a{color:var(--g)}
 <h2 class="s" id="goalh">会社のしくみ</h2>
 <div id="goal"></div>
 <div id="evaluation" hidden>
+<div id="tiktok-200" hidden></div>
 <div id="simulations" hidden></div>
 <h2 class="s" id="method-title"></h2>
 <div id="methods" class="grid"></div>
@@ -599,6 +600,36 @@ addEventListener('pageshow',drawAgents);
 
 
 $('lang').onclick=()=>{ja=!ja;renderWork(D)};
+function tiktokSummary(data){
+  if(!data||Object.keys(data).length!==11)return '';
+  const {as_of,registered,scored,reached,expected}=data;
+  const at=timestamp(as_of);
+  if(!Number.isFinite(at)||at>Date.now()||as_of.length!==20||!as_of.endsWith('Z')||
+    ![registered,scored,reached].every(Number.isSafeInteger)||registered<scored||scored<1||reached<0||reached>scored||
+    !Number.isFinite(expected)||expected<0||expected>scored)return '';
+  const decimal=x=>x>0&&x<0.001?'&lt;0.001':num(x);
+  let rows='';
+  for(const [key,label] of [['candidate',t('候補','Candidate')],['previous',t('従来','Previous')],['baseline',t('単純基準','Baseline')]]){
+    const mae=data[key+'_mae'],brier=data[key+'_brier'];
+    if(!Number.isFinite(mae)||!Number.isFinite(brier)||brier<0||brier>mae||mae>1)return '';
+    rows+='<tr><th scope="row">'+label+'</th><td class="num">'+decimal(mae)+'</td><td class="num">'+decimal(brier)+'</td></tr>';
+  }
+  const bar=(label,n)=>'<div class="bar"><div class="top"><span>'+label+'</span><span>'+decimal(n)+t('件','')+
+    '</span></div><div class="track" aria-hidden="true"><div class="fill" style="width:'+n/scored*100+'%"></div></div></div>';
+  const gap=decimal(Math.abs(reached-expected)),missing=num(registered-scored);
+  return '<h2 class="s">'+t('TikTokで200再生に届いた投稿は？','How many TikTok posts reached 200 views?')+'</h2>'+
+    '<p class="lead">'+t('予約時刻から48時間以降に確認 · ','Checked at least 48 hours after the scheduled time · ')+jst(at,true)+'</p>'+
+    '<div class="card">'+t('登録'+num(registered)+'件中'+num(scored)+'件を採点。未採点'+missing+'件は除外しました。',
+      'Scored '+num(scored)+' of '+num(registered)+' posts. Excluded '+missing+' unscored.')+
+    bar(t('候補の予測','Candidate forecast'),expected)+bar(t('実際に到達','Observed'),reached)+
+    '<b>'+t('差は'+gap+'件です。','Absolute gap of '+gap+' posts.')+'</b></div>'+
+    '<h3>'+t('投稿ごとの到達確率の誤差','Probability errors per post')+'</h3>'+
+    '<p class="lead">'+t('絶対誤差の平均（MAE）と二乗誤差の平均（Brier）は小さいほど正確です。',
+      'MAE averages absolute errors. Brier averages squared errors. Lower is better.')+'</p>'+
+    '<table><thead><tr><th>'+t('予測','Forecast')+'</th><th class="num">MAE</th><th class="num">Brier</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<p class="lead">'+t('SNSの照合数とは別集計です。','These posts are counted separately from social matches.')+'</p>';
+}
+
 function simulationSummary(data){
   const count=n=>Number.isSafeInteger(n)&&n>=0;
   if(!data||data.version!==2||Object.keys(data).length!==7||!Number.isFinite(timestamp(data.as_of))||
@@ -653,10 +684,13 @@ function renderWork(co){
   $('tab-work').lang=t('ja','en');
   document.querySelectorAll('#tab-work [data-en]').forEach(n=>n.textContent=t(n.dataset.ja,n.dataset.en));
   drawAgents();
+  const posts=tiktokSummary(co?.tiktok_200);
+  $('tiktok-200').hidden=!posts;
+  $('tiktok-200').innerHTML=posts;
   const scores=simulationSummary(co?.simulations);
   $('simulations').hidden=!scores;
   $('simulations').innerHTML=scores;
-  $('evaluation').hidden=$('evaluation-link').hidden=!guide&&!scores;
+  $('evaluation').hidden=$('evaluation-link').hidden=!guide&&!scores&&!posts;
   $('goalh').hidden=!co;
   if(!co){
     $('left').textContent=t('仕事の集計は未確認です。','Work counts unavailable.');

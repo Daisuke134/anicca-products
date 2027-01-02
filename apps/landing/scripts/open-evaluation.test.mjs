@@ -576,3 +576,49 @@ test('every approved metric has a translated label and a matching public unit',a
   assert.equal(nodes.simulations.innerHTML.match(/予測誤差 2/g).length,13);
   assert.doesNotMatch(nodes.simulations.innerHTML,/undefined|NaN|ios_funnel/);
 });
+
+const forecast = {
+  as_of:'2026-12-31T17:01:02Z', registered:14, scored:10, reached:7, expected:3.125,
+  baseline_mae:0.51, baseline_brier:0.32, previous_mae:0.6, previous_brier:0.4,
+  candidate_mae:0.45, candidate_brier:0.28
+};
+
+test('TikTok compares the same scored posts, separate from social matches, in both languages',async()=>{
+  const live={...fallback,at:'2099-01-01',tiktok_200:forecast};
+  const clock={};
+  const nodes=await render(live,clock);
+  const panel=nodes['tiktok-200'];
+  assert.equal(panel.hidden,false);
+  for(const text of ['2027-01-01 02:01:02 JST','200 views','48 hours','scheduled','10 of 14','4 unscored',
+    '3.125','7','3.875','Lower is better','0.51','0.32','0.6','0.4','0.45','0.28'])
+    assert.ok(panel.innerHTML.includes(text),text);
+  nodes.lang.onclick();
+  for(const text of ['200再生','予約','48時間','14件中10件','未採点4件','3.875件','小さいほど','候補','従来','単純基準'])
+    assert.ok(panel.innerHTML.includes(text),text);
+  live.tiktok_200={...forecast,reached:0,expected:0,candidate_mae:0,candidate_brier:0};
+  await clock.refresh();
+  assert.match(panel.innerHTML,/差は0件/);
+});
+
+test('export and display reject invalid TikTok reports without hiding other scores',async()=>{
+  const {checkTiktok200}=await import('./check-aggregate-exports.mjs');
+  checkTiktok200(forecast);
+  const live={...fallback,at:'2099-01-01',tiktok_200:forecast,simulations:sampleScores};
+  const clock={};
+  const nodes=await render(live,clock);
+  for(const patch of [{note:'private'},{as_of:'2999-01-01T00:00:00Z'},{as_of:'2026-02-29T00:00:00Z'},{as_of:'2026-01-01T24:00:00Z'},
+    {as_of:'2026-01-01T05:00:00+00:00'},{as_of:'2026-01-01T05:00:00.000Z'},{registered:9},{registered:14.1},
+    {scored:0},{scored:8.1},{reached:-1},{reached:11},{reached:2.1},{expected:null},{expected:11},{expected:-1},
+    {previous_brier:-1},{candidate_mae:Infinity},{baseline_mae:1.1},{candidate_brier:0.46}]){
+    live.tiktok_200={...forecast,...patch};
+    assert.throws(()=>checkTiktok200(live.tiktok_200));
+    await clock.refresh();
+    assert.equal(nodes['tiktok-200'].innerHTML,'');
+    assert.equal(nodes['tiktok-200'].hidden,true);
+    assert.equal(nodes.simulations.hidden,false);
+    assert.ok(nodes.methods.innerHTML);
+  }
+  delete live.tiktok_200;
+  await clock.refresh();
+  assert.equal(nodes['tiktok-200'].hidden,true);
+});
