@@ -30,6 +30,7 @@ jobs:
             /*
             !/*/
             /team/
+            /tools/society-sim/run1_results.json
             !/team/**/*.mp4
             !/team/**/*.mov
             !/team/**/*.png
@@ -44,6 +45,14 @@ jobs:
       - name: Make the public copy (stops if anything private is in it)
         working-directory: ops
         run: |
+          summary=team/unified-twin/summary.json
+          if [[ -f "$summary" ]]; then
+            rm -- "$summary"
+            if ! python3 team/scripts/unified_twin_check.py --write >/dev/null 2>&1 || [[ ! -s "$summary" ]]; then
+              rm -f -- "$summary"
+              echo "::warning::Unified twin refresh failed or produced no summary. Publishing company data without simulations."
+            fi
+          fi
           python3 team/scripts/company_page.py refresh
           python3 team/scripts/company_page.py public "$RUNNER_TEMP/company.json"
           # The scheduled-post queue (open-data/queue.json) is owned by open-queue-live.yml:

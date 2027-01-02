@@ -511,3 +511,68 @@ test('a newer work feed cannot rewind the watch or extend the selected expiry',a
   assert.equal(nodes.agents.hidden,true);
   assert.equal(nodes.who.innerHTML,'');
 });
+
+const sampleScores = {
+  version:2, as_of:'2027-01-02T09:30:00Z', preregistered:1200, paired:21, simulated:70,
+  retrospective:5, groups:[
+    {system:'ios_growth',metric:'d1_return_pct',unit:'percent',n:3,mae:0,baseline_mae:3.25},
+    {system:'comedy',metric:'judge_score',unit:'points',n:2,mae:1.5,baseline_mae:1},
+  ]
+};
+
+test('anonymous scores separate historical errors, matched posts and simulations in both languages',async()=>{
+  const nodes=await render({...fallback,at:'2099-01-01',simulations:sampleScores});
+  const scores=nodes.simulations;
+  assert.equal(scores.hidden,false);
+  for(const text of ['2027-01-02 18:30 JST','1,200','21','70','5','0 pp','3.25 pp','1.5 points','Lower is better','past years'])
+    assert.ok(scores.innerHTML.includes(text),text);
+  nodes.lang.onclick();
+  for(const text of ['事前登録','照合','模擬','過去','施策の効果','0ポイント','3.25ポイント','1.5点','翌日再訪率'])
+    assert.ok(scores.innerHTML.includes(text),text);
+  assert.ok(nodes.methods.innerHTML);
+});
+
+test('export and browser reject malformed or identifying aggregates without losing the guide',async()=>{
+  const {checkSimulations}=await import('./check-aggregate-exports.mjs');
+  checkSimulations(sampleScores);
+  const live={...fallback,at:'2099-01-01'};
+  const clock={};
+  const nodes=await render(live,clock);
+  assert.equal(nodes.simulations.hidden,true);
+  live.simulations={...sampleScores,retrospective:0,groups:[]};
+  checkSimulations(live.simulations);
+  await clock.refresh();
+  assert.equal(nodes.simulations.hidden,false);
+  for(const patch of [{version:1},{as_of:'2027-02-30T01:02:03Z'},{paired:1201},{preregistered:0.5},
+    {simulated:-1},{retrospective:6},{note:'private'},{groups:null},
+    {groups:[sampleScores.groups[0],sampleScores.groups[0]],retrospective:6},
+    ...[{system:'private'},{metric:'private'},{unit:'events'},{metric:['d1_return_pct']},
+      {mae:null},{baseline_mae:-1},{mae:Infinity},{email:'private'},{n:0}].map(change=>({
+        groups:[{...sampleScores.groups[0],...change}],retrospective:change.n??3
+      }))]){
+    live.simulations={...sampleScores,...patch};
+    assert.throws(()=>checkSimulations(live.simulations));
+    await clock.refresh();
+    assert.equal(nodes.simulations.hidden,true);
+    assert.equal(nodes.simulations.innerHTML,'');
+    assert.ok(nodes.methods.innerHTML);
+  }
+});
+
+test('every approved metric has a translated label and a matching public unit',async()=>{
+  const {checkSimulations}=await import('./check-aggregate-exports.mjs');
+  const groups=[...sampleScores.groups,
+    {system:'ios_growth',metric:'dau_unflagged',unit:'people'},
+    {system:'election',metric:'turnout_pct',unit:'percent'},
+    {system:'ios_revenue',metric:'paid',unit:'subscriptions'},
+    ...'app_opened onboarding_started onboarding_completed onboarding_paywall_arrived paywall_shown purchase_started purchase_result trial_started'
+      .split(' ').map(metric=>({system:'ios_funnel',metric,unit:'events'}))
+  ].map(g=>({...g,n:1,mae:2,baseline_mae:1}));
+  const simulations={...sampleScores,groups,retrospective:groups.length};
+  checkSimulations(simulations);
+  const nodes=await render({...fallback,at:'2099-01-01',simulations});
+  assert.equal(nodes.simulations.innerHTML.match(/Forecast error 2 /g).length,13);
+  nodes.lang.onclick();
+  assert.equal(nodes.simulations.innerHTML.match(/予測誤差 2/g).length,13);
+  assert.doesNotMatch(nodes.simulations.innerHTML,/undefined|NaN|ios_funnel/);
+});

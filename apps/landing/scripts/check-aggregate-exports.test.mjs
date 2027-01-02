@@ -139,6 +139,12 @@ test('packaged graph reaches the original export URL only after validation', asy
   run('--emit-graph');
   writeFileSync(join(dir,'company-score.json'), JSON.stringify({generated_at:quota.updated_at_iso, overall:0}));
   run('');
+  const company=join(dir,'company.json');
+  writeFileSync(company,JSON.stringify({groups:[]}));
+  run('');
+  writeFileSync(company,JSON.stringify({simulations:{version:2,private:'discard'}}));
+  assert.throws(()=>run(''));
+  unlinkSync(company);
   writeFileSync(token,JSON.stringify({...quota,activity_count:null}));
   assert.throws(() => run(''));
 });

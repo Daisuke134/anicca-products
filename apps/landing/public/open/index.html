@@ -82,6 +82,9 @@ a{color:var(--g)}
 #tab-work b {margin-inline-end:var(--spacing-2)}
 #tab-work a {color:inherit}
 #evaluation {scroll-margin-top:calc(2 * var(--spacing-10))}
+#simulations .scores{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+#simulations .scores .v{font-size:var(--text-heading-3-size)}
+@media(max-width:700px){#simulations .counts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #jobs details {margin-block:var(--spacing-3)}
 #jobs summary {cursor:pointer}
 
@@ -250,6 +253,7 @@ a{color:var(--g)}
 <h2 class="s" id="goalh">会社のしくみ</h2>
 <div id="goal"></div>
 <div id="evaluation" hidden>
+<div id="simulations" hidden></div>
 <h2 class="s" id="method-title"></h2>
 <div id="methods" class="grid"></div>
 </div>
@@ -604,12 +608,64 @@ addEventListener('pageshow',drawAgents);
 
 
 $('lang').onclick=()=>{ja=!ja;renderWork(D)};
+function simulationSummary(data){
+  const count=n=>Number.isSafeInteger(n)&&n>=0;
+  if(!data||data.version!==2||Object.keys(data).length!==7||!Number.isFinite(timestamp(data.as_of))||
+    ![data.preregistered,data.paired,data.retrospective,data.simulated].every(count)||
+    data.paired>data.preregistered||!Array.isArray(data.groups))return '';
+  const labels=new Map([
+    ['ios_growth:dau_unflagged:people',t('iOS 日次利用者（テスト印なし）','iOS daily users without test flags')],
+    ['ios_growth:d1_return_pct:percent',t('iOS 翌日再訪率','iOS day-one return rate')],
+    ['election:turnout_pct:percent',t('選挙の投票率','Election turnout')],
+    ['comedy:judge_score:points',t('お笑いの審査点','Comedy judging scores')],
+    ['ios_revenue:paid:subscriptions',t('iOS 有料購読','iOS paid subscriptions')],
+    ['ios_funnel:app_opened:events',t('iOS 起動','iOS app opens')],
+    ['ios_funnel:onboarding_started:events',t('iOS 初期案内の開始','iOS onboarding starts')],
+    ['ios_funnel:onboarding_completed:events',t('iOS 初期案内の完了','iOS onboarding completions')],
+    ['ios_funnel:onboarding_paywall_arrived:events',t('iOS 初期案内から料金画面に到達','iOS paywall arrivals during onboarding')],
+    ['ios_funnel:paywall_shown:events',t('iOS 料金画面の表示','iOS paywall views')],
+    ['ios_funnel:purchase_started:events',t('iOS 購入手続きの開始','iOS purchase starts')],
+    ['ios_funnel:purchase_result:events',t('iOS 購入結果の記録','iOS purchase result events')],
+    ['ios_funnel:trial_started:events',t('iOS 試用開始','iOS trial starts')]
+  ]);
+  const units={people:t('人',' people'),percent:t('ポイント',' pp'),points:t('点',' points'),
+    events:t('回',' events'),subscriptions:t('件',' subscriptions')};
+  let total=0,rows='';
+  for(const g of data.groups){
+    if(!g||Object.keys(g).length!==6||![g.system,g.metric,g.unit].every(x=>typeof x==='string')||
+      !count(g.n)||!g.n||![g.mae,g.baseline_mae].every(x=>Number.isFinite(x)&&x>=0))return '';
+    const key=[g.system,g.metric,g.unit].join(':'),label=labels.get(key);
+    if(!labels.delete(key))return '';
+    total+=g.n;
+    const error=x=>{
+      const unit=!ja&&x===1?({people:' person',points:' point',events:' event',subscriptions:' subscription'}[g.unit]||units[g.unit]):units[g.unit];
+      return (x>0&&x<0.001?'&lt;0.001':num(x))+unit;
+    };
+    const reference=g.system==='comedy'?t('過去の年の平均を使った誤差','Error using the mean across past years'):t('単純基準の誤差','Baseline error');
+    rows+=card(label+' · '+t('対象 '+num(g.n)+'件','n = '+num(g.n)),t('予測誤差 ','Forecast error ')+error(g.mae),reference+' '+error(g.baseline_mae));
+  }
+  if(total!==data.retrospective)return '';
+  return '<h2 class="s">'+t('予測はどれくらい当たった？','How close were the forecasts?')+'</h2>'+
+    '<p class="lead">'+t('集計時点 ','As of ')+jst(timestamp(data.as_of))+'</p>'+
+    '<div class="grid counts">'+card(t('SNSの事前登録','Social forecasts registered'),num(data.preregistered))+
+    card(t('SNSの結果照合','Social results matched'),num(data.paired))+
+    card(t('過去の検証対象','Historical cases'),num(total))+
+    card(t('模擬結果','Simulations'),num(data.simulated))+'</div>'+
+    '<p>'+t('照合数や過去の採点から、施策の効果は判断できません。模擬結果は実測に含めていません。','Matches and historical scores do not establish the effect of a change. Simulations are counted separately.')+'</p>'+
+    (rows?'<h3>'+t('過去の検証での平均絶対誤差','Mean absolute error on historical data')+'</h3>'+
+    '<p class="lead">'+t('予測と直前値などの単純基準を比べます。誤差が小さいほど正確です。','Compare forecasts with a simple benchmark such as the previous value. Lower is better. Rates use percentage points (pp).')+'</p>'+
+    '<div class="grid scores">'+rows+'</div>':'');
+}
+
 function renderWork(co){
   $('lang').textContent=t('English','日本語');
   $('tab-work').lang=t('ja','en');
   document.querySelectorAll('#tab-work [data-en]').forEach(n=>n.textContent=t(n.dataset.ja,n.dataset.en));
   drawAgents();
-  $('evaluation').hidden=$('evaluation-link').hidden=!guide;
+  const scores=simulationSummary(co?.simulations);
+  $('simulations').hidden=!scores;
+  $('simulations').innerHTML=scores;
+  $('evaluation').hidden=$('evaluation-link').hidden=!guide&&!scores;
   $('goalh').hidden=!co;
   if(!co){
     $('left').textContent=t('仕事の集計は未確認です。','Work counts unavailable.');
