@@ -16,7 +16,7 @@ async function render(live, clock = {}) {
     getElementById(id) { return nodes[id] ??= { classList:{toggle(){}}, scrollIntoView() {}, closest: () => null }; },
   };
   const env = {
-    document, window:{}, navigator: {language:'en'}, location: {search:'', hash:'#evaluation'},
+    document, window:{}, localStorage:{getItem:()=>null}, navigator: {language:'en'}, location: {search:'', hash:'#evaluation'},
     addEventListener, setInterval() {}, AbortController, scrollTo() {},
     Date: class extends Date { static now() { return clock.now ?? Date.now(); } },
     setTimeout(fn, delay) { timers.set(fn,delay); return fn; },
@@ -318,6 +318,51 @@ test('post snapshots follow their own clock on refresh and preserve corrections 
   clock.offline=true;
   await clock.refresh();
   assert.match(nodes.wins.innerHTML,/12本/);
+});
+
+const dau='1日にアプリを開いた人（テスト印ありを除く）';
+const d1='はじめての次の日も、また来た人（テスト印ありを含む）';
+test('iOS counts preserve denominators, exclusions and their own UTC read day across refreshes',async()=>{
+  const day='2026-12-29', clock={now:Date.parse(day+'T12:00Z')};
+  const live={...fallback,at:'2026-12-29 18:00',numbers:[
+    {name:dau,unit:'ID',now:0,at:day},{name:d1,text:'9人中2人（5日分）',at:day}]};
+  const nodes=await render(live,clock);
+  assert.match(nodes.numbers.innerHTML,/DAU.*0 ID.*テスト印ありを除く/);
+  assert.match(nodes.numbers.innerHTML,/D1.*2 \/ 9 ID.*5日分.*テスト印ありを含む/);
+  assert.match(nodes.numbers.innerHTML,/読取日 2026-12-29 UTC/);
+  assert.doesNotMatch(nodes.funnel.innerHTML,/DAU|D1/);
+  clock.now+=86400000;
+  clock.visibilitychange();
+  assert.match(nodes.numbers.innerHTML,/過去の記録/);
+  live.at='2026-12-30 12:00';
+  live.numbers[0]={name:dau,unit:'ID',now:777,at:'2026-12-28'};
+  live.numbers[1]={name:d1,text:'対象者なし',at:'2026-12-30'};
+  await clock.refresh();
+  assert.doesNotMatch(nodes.numbers.innerHTML,/777/);
+  assert.match(nodes.numbers.innerHTML,/対象者なし/);
+});
+
+test('iOS rejects invalid counts, unverified days and arbitrary text',async()=>{
+  const clock={now:Date.parse('2026-12-30T12:00Z'),static:null};
+  for(const at of ['2026-12-30','2026-12-31','2026-11-31',null]){
+    const bad=at==='2026-12-30';
+    const live={...fallback,at:'2026-12-30 17:00',numbers:[
+      {name:dau,now:bad?-1:777,unit:'ID',at},
+      {name:d1,text:bad?'2人中3人（8日分）':'9人中1人（5日分）',at}]};
+    const nodes=await render(live,{...clock});
+    assert.match(nodes.numbers.innerHTML,/DAU.*未確認.*D1.*未確認/);
+    assert.doesNotMatch(nodes.numbers.innerHTML,/777|1 \/ 9|3 \/ 2|-1 ID/);
+  }
+});
+
+test('D1 shows a measured zero, pending data and missing days without inventing coverage',async()=>{
+  const at='2026-12-30';
+  for(const [text,expected] of [['7人中0人',/0 \/ 7 ID/],['集計待ち',/集計待ち/],['private',/未確認/]]){
+    const nodes=await render({...fallback,at,numbers:[{name:d1,at,text}]},{now:Date.parse(at+'T12:00Z')});
+    assert.match(nodes.numbers.innerHTML,expected);
+    assert.doesNotMatch(nodes.numbers.innerHTML,/28日分|private/);
+  }
+  assert.doesNotMatch(html,/全セクションが24時間以内/);
 });
 
 test('aggregate store events and active subscriptions never imply a matched-user conversion',async()=>{
