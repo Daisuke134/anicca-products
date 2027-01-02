@@ -199,7 +199,7 @@ a{color:var(--g)}
 <section id="tab-now">
 <h2 class="s">実績（1枚）</h2><div class="grid" id="track"></div><p class="lead" id="track-at"></p>
 <h2 class="s">毎日の数字</h2>
-<p class="lead">アプリとSNSの、いまの数。出どころと時刻を、それぞれに書いています。</p>
+<p class="lead">iOSの利用と再訪はMixpanelの公開集計です。日付は米国太平洋時間で区切ります。読取日は集計の対象日と異なります。</p>
 <div class="grid" id="numbers"></div>
 
 <h2 class="s">App Store と有料契約</h2>
@@ -412,6 +412,34 @@ function mrrCard(mt){
   return card('MRR（アプリ）',Number.isFinite(value)?usd(value):'未確認','metrics.json '+esc(mt.updated_at));
 }
 
+const iosDays=new Map();
+let iosDisplayDay;
+function iosCards(co,now){
+  iosDisplayDay=new Date(now).toISOString().slice(0,10);
+  function metric(name,label,definition,format){
+    const row=co?.numbers.find(x=>x.name===name);
+    if(!row || typeof row.at!=='string' || !(timestamp(row.at+'T00:00:00Z')<=now))return card(label,'未確認',definition);
+    const data=format(row);
+    if(!data)return card(label,'未確認',definition);
+    if(row.at>=(iosDays.get(name)?.at??''))iosDays.set(name,{at:row.at,coverage:'',...data});
+    const item=iosDays.get(name);
+    const day=item.at<iosDisplayDay?'過去の記録 ・ ':'';
+    return card(label,item.value,item.coverage+definition+'<br>'+day+'読取日 '+item.at+' UTC');
+  }
+  return metric('1日にアプリを開いた人（テスト印ありを除く）','iOSの利用（DAU）',
+    '起動または画面表示。テスト印ありを除く。',x=>
+      x.unit==='ID' && Number.isSafeInteger(x.now) && x.now>=0 ? {value:num(x.now)+' ID'} : null)
+    +metric('はじめての次の日も、また来た人（テスト印ありを含む）','翌日再訪（D1）',
+      '初回観測の翌日に戻ったIDの割合。テスト印ありを含む。',x=>{
+        if(['対象者なし','集計待ち'].includes(x.text))return {value:x.text};
+        const m=typeof x.text==='string' && x.text.match(/^(\d+)人中(\d+)人(?:（(\d+)日分）)?$/);
+        if(!m)return null;
+        const base=Number(m[1]),back=Number(m[2]),days=Number(m[3]);
+        if(![base,back].every(Number.isSafeInteger)||base<1||back>base||(m[3]&&(days<1||days>28)))return null;
+        return {value:num(back)+' / '+num(base)+' ID',coverage:days?days+'日分。':'集計日数は未確認。'};
+      });
+}
+
 function renderNumbers(co,mt){
   const seen='App Storeで見られた回数（1週間）',inst='はじめて入れた人（1週間）';
   const pay='お金を払っている人',mrr='毎月の売上の目安（MRR、アプリ）';
@@ -428,7 +456,7 @@ function renderNumbers(co,mt){
   }
   let h=Array.from(metrics.values(),m=>card(m.label,m.value,m.goal+m.at)).join('');
   if(!metrics.has(mrr))h+=mrrCard(mt);
-  $('numbers').innerHTML=h||card('数字','読めませんでした','時間をおいて開き直してください');
+  $('numbers').innerHTML=iosCards(co,Date.now())+h;
 
   // These totals have no cohort join, even when the reporting dates coincide.
   const rows=[seen,inst,pay].map(name=>metrics.get(name)).filter(Boolean);
@@ -443,7 +471,7 @@ function renderGaps(d){
   let h='';
   secs.slice(0,6).forEach(s=>{const age=Math.round(s.age_hours||0);
     h+=card(esc(s.section),esc(s.status==='stale'?'古い':(s.status==='absent'?'未測定':(s.status==='derived'?'派生':'時刻なし'))),esc((age>=1?(age+'時間前'):'')+(s.as_of?(' ・ '+String(s.as_of).slice(0,10)):'')))});
-  $('gaps').innerHTML=h||card('大きな穴','いまは無し','全セクションが24時間以内です');
+  $('gaps').innerHTML=h||card('鮮度の記録','遅れの記載なし','iOSの利用と再訪は各カードの読取日をご確認ください。');
 }
 
 function renderMissing(d,co){
@@ -523,6 +551,7 @@ function watchWindow(now,feed=D){
   return {observed,until,valid};
 }
 function drawTimes(now){
+  if(D&&iosDisplayDay!==new Date(now).toISOString().slice(0,10))renderNumbers(D,mt);
   const age=at=>{
     const mins=Math.floor((now-at)/60000);
     if(mins<0)return t('時刻を要確認','Check timestamp');
