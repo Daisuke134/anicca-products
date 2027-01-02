@@ -1,1 +1,9 @@
-{"status":"draft","ids":["cmye7rw5w000enu07o4v6bui4"],"note":"freeze enforcement #3: @aniccakk studio connection (cmq3u37gi005iqp0y90a2w92n) 1/3 17:30 QUEUE returned to DRAFT per standing freeze instruction (main 2027-01-02 17:59 JST)"}
+{
+ "status": "draft",
+ "ids": [
+  "cmyeo1kib01pkmq08jhbkxp11",
+  "cmyeo2oc201q1mq08z1m1imha",
+  "cmyeo3vke02aro507y1lja9g6"
+ ],
+ "note": "2027-01-03 02:09 JST main判断: daisuke-narita(個人)宛の未検証いい主張3件をDRAFT復帰。会社アカウントとは別扱い"
+}
