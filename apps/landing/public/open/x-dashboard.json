@@ -1,22 +1,22 @@
 {
-  "generated_at": "2027-01-02 12:53 JST",
+  "generated_at": "2027-01-02 15:50 JST",
   "account": "diceai0",
   "followers": {
     "diceai0": {
       "handle": "diceai0",
-      "current": 1893,
-      "as_of": "2027-01-02 12:53 JST",
-      "change_1d": -9,
+      "current": 1892,
+      "as_of": "2027-01-02 15:50 JST",
+      "change_1d": -6,
       "change_1d_from": {
-        "at": "2026-12-30 20:40 JST",
-        "followers": 1902
+        "at": "2027-01-01 14:10 JST",
+        "followers": 1898
       },
-      "change_7d": -7,
+      "change_7d": -8,
       "change_7d_from": {
         "at": "2026-12-26 07:15 JST",
         "followers": 1900
       },
-      "change_30d": 105,
+      "change_30d": 104,
       "change_30d_from": {
         "at": "2026-11-30 20:40 JST",
         "followers": 1788
@@ -125,6 +125,10 @@
         {
           "at": "2027-01-02 12:53",
           "followers": 1893
+        },
+        {
+          "at": "2027-01-02 15:50",
+          "followers": 1892
         }
       ]
     },
@@ -204,9 +208,9 @@
     }
   },
   "window_7d": {
-    "from": "2026-12-26 12:53 JST",
-    "to": "2027-01-02 12:53 JST",
-    "originals": 44,
+    "from": "2026-12-26 15:50 JST",
+    "to": "2027-01-02 15:50 JST",
+    "originals": 43,
     "originals_per_day": [
       {
         "date": "2027-01-02",
@@ -214,7 +218,7 @@
         "JA": 2,
         "EN": 3,
         "other": 0,
-        "build_in_public": 0
+        "build_in_public": 1
       },
       {
         "date": "2027-01-01",
@@ -266,21 +270,21 @@
       },
       {
         "date": "2026-12-26",
-        "originals": 3,
-        "JA": 1,
+        "originals": 2,
+        "JA": 0,
         "EN": 2,
         "other": 0,
         "build_in_public": 0
       }
     ],
-    "median_views": 60,
+    "median_views": 59,
     "median_likes": 0,
     "median_bookmarks": 0,
     "by_lang_media": [
       {
         "group": "EN/image",
         "n": 8,
-        "median_views": 47,
+        "median_views": 48.5,
         "median_likes": 0,
         "median_bookmarks": 0
       },
@@ -307,8 +311,8 @@
       },
       {
         "group": "JA/text",
-        "n": 17,
-        "median_views": 63,
+        "n": 16,
+        "median_views": 62,
         "median_likes": 1,
         "median_bookmarks": 0
       },
@@ -356,7 +360,7 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 224,
+        "views": 227,
         "likes": 2,
         "reposts": 0,
         "bookmarks": 0,
@@ -366,46 +370,46 @@
     ],
     "worst": [
       {
-        "id": "2139207279316517054",
-        "url": "https://x.com/diceai0/status/2139207279316517054",
-        "posted_at_jst": "2027-01-02 12:48",
-        "lang": "JA",
-        "media": "text",
-        "format": "original+text",
-        "views": 5,
+        "id": "2137964079885021581",
+        "url": "https://x.com/diceai0/status/2137964079885021581",
+        "posted_at_jst": "2026-12-30 02:28",
+        "lang": "EN",
+        "media": "image",
+        "format": "original+photo",
+        "views": 28,
         "likes": 1,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
-        "text": "初詣の行列で、 前に割り込んだ人のことを お参りのあいだも考えすぎていた。 そんな三が日の一コマに、法句経50。 「他人がしたこと、しなかったことではなく、 自"
+        "text": "Right in the middle of a busy afternoon, stop and notice your breathing. \"Mindfu"
       },
       {
-        "id": "2139085623944167428",
-        "url": "https://x.com/diceai0/status/2139085623944167428",
-        "posted_at_jst": "2027-01-02 04:45",
+        "id": "2137993579096338810",
+        "url": "https://x.com/diceai0/status/2137993579096338810",
+        "posted_at_jst": "2026-12-30 04:26",
         "lang": "EN",
-        "media": "text",
-        "format": "original+text",
-        "views": 17,
+        "media": "image",
+        "format": "original+photo",
+        "views": 32,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 1,
-        "text": "Most habit apps punish you for missing a day. Streak gone. Red badge. A little g"
+        "text": "Does your body always obey you? The Buddha taught his students to look at it and"
       },
       {
-        "id": "2139055860970135683",
-        "url": "https://x.com/diceai0/status/2139055860970135683",
-        "posted_at_jst": "2027-01-02 02:47",
+        "id": "2138267701139079625",
+        "url": "https://x.com/diceai0/status/2138267701139079625",
+        "posted_at_jst": "2026-12-30 22:35",
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 23,
+        "views": 32,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
-        "text": "Day one of the year, and your mind has already wandered more times than you can "
+        "text": "Building Anicca in public 🪷 We just published a free piece: The Cup on the Table"
       }
     ],
     "posts": [
@@ -416,16 +420,16 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 5,
+        "views": 40,
         "likes": 1,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
-        "text": "初詣の行列で、 前に割り込んだ人のことを お参りのあいだも考えすぎていた。 そんな三が日の一コマに、法句経50。 「他人がしたこと、しなかったことではなく、 自分がしたこと、しなかったことを見よ。」 （パーリ語からの当訳） 割り込んだ人の一年は、その人のもの。",
+        "text": "初詣の行列で、 前に割り込んだ人のことを お参りのあいだも考えすぎていた。 そんな三が日の一コマに、法句経50。 「他人がしたこと、しなかったことではなく、 自分がしたこと、しなかったことを見よ。」 （パーリ語からの当訳） 割り込んだ人の一年は、その人のもの。 手を合わせた自分の",
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": true
       },
       {
         "id": "2139115396015763913",
@@ -434,7 +438,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 26,
+        "views": 32,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -452,7 +456,7 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 43,
+        "views": 51,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -470,7 +474,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 17,
+        "views": 34,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -488,7 +492,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 23,
+        "views": 45,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -506,7 +510,7 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 164,
+        "views": 176,
         "likes": 2,
         "reposts": 0,
         "bookmarks": 0,
@@ -524,7 +528,7 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 224,
+        "views": 227,
         "likes": 2,
         "reposts": 0,
         "bookmarks": 0,
@@ -542,7 +546,7 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 43,
+        "views": 53,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -560,7 +564,7 @@
         "lang": "EN",
         "media": "image",
         "format": "original+image",
-        "views": 46,
+        "views": 49,
         "likes": 3,
         "reposts": 0,
         "bookmarks": 0,
@@ -1046,9 +1050,11 @@
         "bookmarks": 0,
         "replies": 1,
         "text": "Do you keep replaying the same moment, the same words, the same mistake? The Pali suttas describe a way out in five plain steps. I wrote the",
-        "assets": [],
-        "asset_path": null,
-        "asset_status": "none",
+        "assets": [
+          "marketing/articles/2026-12-28-let-go-loop.md"
+        ],
+        "asset_path": "marketing/articles/2026-12-28-let-go-loop.md",
+        "asset_status": "recorded",
         "build_in_public": false
       },
       {
@@ -1194,46 +1200,28 @@
         "asset_path": null,
         "asset_status": "none",
         "build_in_public": false
-      },
-      {
-        "id": "2136696034822615275",
-        "url": "https://x.com/diceai0/status/2136696034822615275",
-        "posted_at_jst": "2026-12-26 14:30",
-        "lang": "JA",
-        "media": "text",
-        "format": "original",
-        "views": 142,
-        "likes": 3,
-        "reposts": 0,
-        "bookmarks": 0,
-        "replies": 1,
-        "text": "SNSを見て、自分だけ遅れている気がしたことはありませんか。 アチャン・チャー師の言葉です。 「比べるな。彼と我とを分けるな。自分の見（けん）を捨てて、自分自身を見つめよ。」（ばいたらよう（貝多羅葉）訳） 今日の小さな実践。比べる気持ちに気づいたら、心の中で「比べている」と一度だ",
-        "assets": [],
-        "asset_path": null,
-        "asset_status": "none",
-        "build_in_public": false
       }
     ],
     "languages": {
       "JA": {
-        "originals": 23,
-        "share_pct": 52.3,
-        "originals_per_day": 3.29,
-        "median_views": 65,
+        "originals": 22,
+        "share_pct": 51.2,
+        "originals_per_day": 3.14,
+        "median_views": 64,
         "median_likes": 1,
         "median_bookmarks": 0,
-        "total_views": 2121,
-        "build_in_public": 0,
+        "total_views": 2047,
+        "build_in_public": 1,
         "followers_gained": null
       },
       "EN": {
         "originals": 21,
-        "share_pct": 47.7,
+        "share_pct": 48.8,
         "originals_per_day": 3.0,
         "median_views": 56,
         "median_likes": 0,
         "median_bookmarks": 0,
-        "total_views": 1338,
+        "total_views": 1386,
         "build_in_public": 2,
         "followers_gained": null
       }
@@ -1261,18 +1249,20 @@
     "marketing/POST-LOG.csv",
     "marketing/X-ACTIONS.md",
     "team/marketing/X-ACTIONS.md",
+    "marketing/articles",
     "team/marketing/articles"
   ],
   "build_in_public": {
-    "count": 2,
+    "count": 3,
     "post_ids": [
+      "2139207279316517054",
       "2138267701139079625",
       "2138217737948127651"
     ],
     "per_day": [
       {
         "date": "2027-01-02",
-        "count": 0
+        "count": 1
       },
       {
         "date": "2027-01-01",
@@ -1312,7 +1302,7 @@
         "title": "How to let go of a thought that keeps coming back",
         "published_at_jst": "2026-12-28 11:31",
         "url": "https://x.com/diceai0/article/2137375828077851105",
-        "asset_path": null,
+        "asset_path": "marketing/articles/2026-12-28-let-go-loop.md",
         "lang": "EN",
         "views": 65
       },
@@ -1321,26 +1311,26 @@
         "title": "購入ボタンを押した15人が、全員支払い前にやめた",
         "published_at_jst": "2026-12-14 11:10",
         "url": "https://x.com/diceai0/article/2132297265016418724",
-        "asset_path": null,
+        "asset_path": "marketing/articles/2026-12-14-paywall-15-cancel.md",
         "lang": "JA",
         "views": null
       },
       {
         "id": "2129763051016753370",
-        "title": "X Article 2026-12-07 11:20",
+        "title": "アプリの説明を1行変えたら、表示が412から587になった",
         "published_at_jst": "2026-12-07 11:20",
         "url": "https://x.com/diceai0/article/2129763051016753370",
-        "asset_path": null,
+        "asset_path": "marketing/articles/2026-12-07-one-line.md",
         "lang": "JA",
         "views": 109
       },
       {
         "id": "2128674483707764809",
-        "title": "X Article 2026-12-04 11:15",
+        "title": "作ったモデルを2つ公開して、2つとも単純な方法に負けた",
         "published_at_jst": "2026-12-04 11:15",
         "url": "https://x.com/diceai0/article/2128674483707764809",
-        "asset_path": null,
-        "lang": "EN",
+        "asset_path": "marketing/articles/2026-12-04-model-baseline.md",
+        "lang": "JA",
         "views": 110
       },
       {
@@ -1348,7 +1338,7 @@
         "title": "フォロワーは増えたのに、Xから確認できたインストールは0件だった",
         "published_at_jst": "2026-12-02 11:10",
         "url": "https://x.com/diceai0/article/2127948510515597635",
-        "asset_path": null,
+        "asset_path": "marketing/articles/2026-12-02-dev-audience.md",
         "lang": "JA",
         "views": 120
       },
@@ -1408,10 +1398,10 @@
       },
       {
         "id": "2117097517036798074",
-        "title": "I moved 3 jobs off my own computer today...",
+        "title": "I moved 3 jobs off my own computer today. One had been broken since yesterday (the real story)",
         "published_at_jst": "2026-11-02 12:32",
         "url": "https://x.com/diceai0/article/2117097517036798074",
-        "asset_path": null,
+        "asset_path": "marketing/articles/2026-11-02-moved-3-jobs-off-my-computer.md",
         "lang": "EN",
         "views": null
       },
@@ -1420,7 +1410,7 @@
         "title": "Y Combinator W27 に出した応募を全文公開する",
         "published_at_jst": "2026-11-01 18:05",
         "url": "https://x.com/diceai0/article/2116818950776308040",
-        "asset_path": null,
+        "asset_path": "marketing/articles/2026-11-01-yc-w27-application.md",
         "lang": "JA",
         "views": null
       },
