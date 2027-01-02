@@ -49,3 +49,5 @@ open-data.yml は社内の team を取得するとき、集計に使わない動
 仕事タブの評価欄は、採用した company.json に任意の simulations があるときだけ、観測時刻、SNSの事前登録と照合、過去データの採点、模擬結果を日英で表示する。照合数は精度や施策の効果を表さない。過去の検証は指標別に対象数と予測・単純基準の平均絶対誤差を並べ、小さいほどよいと明記する。割合の誤差はパーセントポイント。模擬結果を人の実測に含めない。
 
 公開前と表示時の両方で version=2、as_of（時差付きISO日時）、非負整数の preregistered・paired・retrospective・simulated、配列 groups のみを受け付ける。paired は preregistered 以下。各行は system・metric・unit の許可した組と、正整数 n、有限かつ非負の mae・baseline_mae のみ。組は重複させず n 合計は retrospective に一致させる。欠測の指標は行を作らず、数値0は表示する。不正な集計は公開検査で拒否し、読み込み時は評価の集計欄だけを隠す。既存の評価説明は保持する。
+
+既存の open-data は社内リポジトリの一時コピーに team/unified-twin/summary.json がある場合だけ、会社集計の更新前に unified_twin_check.py --write を実行する。社会実験の入力は tools/society-sim/run1_results.json だけを追加取得する。前回の要約は計算前に一時コピーから除き、計算失敗・出力なしのときは書きかけの要約も除いて警告し、ほかの会社情報の公開を続ける。社内台帳は公開ブランチへコピーしない。

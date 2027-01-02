@@ -314,8 +314,8 @@ test('hourly checkout keeps the company inputs, ledgers and history while skippi
   const keep = ['README.md', 'team/scripts/company_page.py', 'team/scripts/open/stage_open_feeds.py',
     'team/company/company.json', 'team/metrics/daily.csv', 'team/ledger.md',
     'team/inbox/agent.md', 'team/events/day.jsonl', 'team/distribution/scheduled-history.json',
-    'team/new/input.mp4.json'];
-  const skip = ['outside/input.json', 'team/photo.png', 'team/assets/clip.mp4',
+    'team/new/input.mp4.json', 'tools/society-sim/run1_results.json', 'team/unified-twin/summary.json'];
+  const skip = ['tools/society-sim/other.json', 'outside/input.json', 'team/photo.png', 'team/assets/clip.mp4',
     'team/a/b/clip.mov', 'team/a/b/raw.wav', 'team/archive.zip', 'team/archive.part01'];
   git(['init', '-q']);
   for (const file of [...keep, ...skip]) {
@@ -326,6 +326,37 @@ test('hourly checkout keeps the company inputs, ledgers and history while skippi
   git(['sparse-checkout', 'set', '--no-cone', '--stdin'], rules);
   assert.deepEqual(git(['ls-files', '-t']).trim().split('\n').filter(row => row.startsWith('H '))
     .map(row => row.slice(2)), keep.sort());
+});
+
+test('company refresh only receives a newly generated v2 summary', t => {
+  const workflow=readFileSync(new URL('../../../.github/workflows/open-data.yml',import.meta.url),'utf8');
+  const program=workflow.split('- name: Make the public copy')[1].split('run: |')[1]
+    .split('python3 team/scripts/company_page.py public')[0].replace(/^          /gm,'');
+  for(const mode of ['legacy','success','partial','no-output']){
+    const {sourceDir:cwd}=fixture(t);
+    mkdirSync(join(cwd,'team/scripts'),{recursive:true});
+    mkdirSync(join(cwd,'team/unified-twin'));
+    if(mode!=='legacy')writeFileSync(join(cwd,'team/unified-twin/summary.json'),'old');
+    writeFileSync(join(cwd,'team/scripts/unified_twin_check.py'),`
+from pathlib import Path
+import sys
+p=Path('team/unified-twin/summary.json')
+Path('ran').touch()
+assert not p.exists() and sys.argv[1:]==['--write']
+if '${mode}'!='no-output': p.write_text('fresh')
+if '${mode}'=='partial': sys.exit(1)
+`);
+    writeFileSync(join(cwd,'team/scripts/company_page.py'),`
+from pathlib import Path
+import sys
+assert sys.argv[1:]==['refresh']
+p=Path('team/unified-twin/summary.json')
+print(Path('ran').exists(),p.read_text() if p.exists() else 'absent')
+`);
+    const out=execFileSync('bash',['-eo','pipefail','-c',program],{cwd,encoding:'utf8'});
+    assert.equal(out.trim().split('\n').at(-1),mode==='legacy'?'False absent':mode==='success'?'True fresh':'True absent');
+    assert.equal(out.includes('::warning'),['partial','no-output'].includes(mode));
+  }
 });
 
 // Exercise the workflow's real shell and Git against a disposable local remote only.
