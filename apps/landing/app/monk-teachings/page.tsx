@@ -23,7 +23,7 @@ export default function MonkTeachingsPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/assets/buddhism/hard-day-practice.svg" alt="Anicca — Buddhist app for hard days" width={160} />
         <p className="mt-4">Suffering (<em>dukkha</em>) comes from clinging (<em>upādāna</em>) to what is already changing (<em>anicca</em>): &quot;all conditioned things are impermanent&quot; (Dhammapada 277). Start free — sit for one minute, no card, no account. Only if it helps, see <Link className="underline" href="/products/">everything Anicca makes</Link>.</p>
-        <p className="mt-4"><Link className="inline-block rounded-md bg-stone-900 px-6 py-3 font-medium text-white hover:bg-stone-700" href="/sit/?ct=monk_teachings">Sit for one minute, free</Link></p>
+        <p className="mt-4"><Link className="inline-block rounded-md px-6 py-3 font-medium" style={{ background: "var(--color-background-inverted)", color: "var(--color-on-dark)" }} href="/sit/?ct=monk_teachings">Sit for one minute, free</Link></p>
         <p className="mt-8"><Link className="underline" href="/monk-teachings/privacy">Privacy</Link> · <Link className="underline" href="/monk-teachings/terms">Terms</Link> · <Link className="underline" href="/monk-teachings/support">Support</Link> · <a className="underline" href="https://github.com/Daisuke134/anicca/tree/main/apps/monk-mcp">Source</a></p>
       </article>
       <div className="mx-auto max-w-[1160px] px-5 pb-10 sm:px-8"><MediaFooter /></div>

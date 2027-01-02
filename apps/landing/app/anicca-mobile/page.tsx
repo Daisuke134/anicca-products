@@ -367,7 +367,7 @@ export default function Page() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/assets/buddhism/hard-day-practice.svg" alt="Anicca — Buddhist app for hard days" width={160} />
         <p className="mt-4 mb-4">Suffering (<em>dukkha</em>) comes from clinging (<em>upādāna</em>) to what is already changing (<em>anicca</em>): &quot;all conditioned things are impermanent&quot; (Dhammapada 277). Start free — sit for one minute, no card, no account. Only if it helps, see <Link href="/products/" className="underline">everything Anicca makes</Link>.</p>
-        <Link href="/sit/?ct=anicca_mobile" className="inline-block rounded-md bg-stone-900 px-6 py-3 font-medium text-white hover:bg-stone-700">Sit for one minute, free</Link>
+        <Link href="/sit/?ct=anicca_mobile" className="inline-block rounded-md px-6 py-3 font-medium" style={{ background: "var(--color-background-inverted)", color: "var(--color-on-dark)" }}>Sit for one minute, free</Link>
       </section>
 
       <footer className="mt-16 border-t border-border pt-8 text-sm text-muted-foreground">
