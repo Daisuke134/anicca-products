@@ -28,6 +28,20 @@ const scoreGroups = new Set([
     .split(' ').map(metric => 'ios_funnel:' + metric + ':events')
 ]);
 
+export function checkTiktok200(data) {
+  assert(data && Object.keys(data).length === 11);
+  const {as_of, registered, scored, reached, expected} = data;
+  date(as_of);
+  assert(as_of.length === 20 && Date.parse(as_of) <= Date.now() && new Date(as_of).toISOString() === as_of.replace(/Z$/, '.000Z'));
+  for (const n of [registered, scored, reached]) count(n);
+  assert(registered >= scored && scored > 0 && reached <= scored);
+  assert(Number.isFinite(expected) && expected >= 0 && expected <= scored);
+  for (const model of ['baseline', 'previous', 'candidate']) {
+    const mae = data[model + '_mae'], brier = data[model + '_brier'];
+    assert(Number.isFinite(mae) && Number.isFinite(brier) && 0 <= brier && brier <= mae && mae <= 1);
+  }
+}
+
 export function checkSimulations(data) {
   keys(data, 'version as_of preregistered paired retrospective simulated groups');
   assert.equal(data.version, 2);
@@ -174,6 +188,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   checkSurfaceSummary(read('surface-summary.json'));
   if (existsSync(path('company.json'))) {
     const company = read('company.json');
+    if (Object.hasOwn(company, 'tiktok_200')) checkTiktok200(company.tiktok_200);
     if (Object.hasOwn(company, 'simulations')) checkSimulations(company.simulations);
   }
   const quotaTarget = path(quotaName);

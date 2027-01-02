@@ -50,6 +50,10 @@ open-data.yml は社内の team を取得するとき、集計に使わない動
 
 公開前と表示時の両方で version=2、as_of（時差付きISO日時）、非負整数の preregistered・paired・retrospective・simulated、配列 groups のみを受け付ける。paired は preregistered 以下。各行は system・metric・unit の許可した組と、正整数 n、有限かつ非負の mae・baseline_mae のみ。組は重複させず n 合計は retrospective に一致させる。欠測の指標は行を作らず、数値0は表示する。不正な集計は公開検査で拒否し、読み込み時は評価の集計欄だけを隠す。既存の評価説明は保持する。
 
+同じ評価欄の冒頭に、選択した company.json の任意の `tiktok_200` を独立して表示する。予約時刻から48時間以降に200再生以上となる投稿数を比べる。候補の予測確率の合計と実際に到達した数、差は同じ採点対象で示す。登録数から採点数を引いた未採点分は0再生に置き換えず、SNSの照合数と合算しない。単純基準・従来・候補の投稿ごとの確率誤差をMAE（絶対誤差の平均）とBrier（二乗誤差の平均）で比較する。小さいほどよい。採用や因果効果の判定には使わない。
+
+公開検査と画面は次の11項目だけを許す。`as_of` は未来でない実在するUTC日時（YYYY-MM-DDTHH:mm:ssZ、画面は日本時間）、整数 `registered >= scored >= 1`、整数 `0 <= reached <= scored`、有限数 `0 <= expected <= scored`。各方式 `baseline`・`previous`・`candidate` の `_mae` と `_brier` は有限数で 0 ≤ Brier ≤ MAE ≤ 1。不正値・余分な項目は公開検査で拒否し、表示時はこの欄だけを隠す。従来の simulations がなくても表示する。
+
 既存の open-data は社内リポジトリの一時コピーに team/unified-twin/summary.json がある場合だけ、会社集計の更新前に unified_twin_check.py --write を実行する。社会実験の入力は tools/society-sim/run1_results.json だけを追加取得する。前回の要約は計算前に一時コピーから除き、計算失敗・出力なしのときは書きかけの要約も除いて警告し、ほかの会社情報の公開を続ける。社内台帳は公開ブランチへコピーしない。
 
 ## 公開する判断待ち件数

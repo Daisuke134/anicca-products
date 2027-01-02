@@ -148,6 +148,8 @@ test('packaged graph reaches the original export URL only after validation', asy
   run('');
   writeFileSync(company,JSON.stringify({simulations:{version:2,private:'discard'}}));
   assert.throws(()=>run(''));
+  writeFileSync(company,JSON.stringify({tiktok_200:{private:'discard'}}));
+  assert.throws(()=>run(''));
   unlinkSync(company);
   writeFileSync(token,JSON.stringify({...quota,activity_count:null}));
   assert.throws(() => run(''));
