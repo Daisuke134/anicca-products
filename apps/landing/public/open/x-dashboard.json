@@ -1,22 +1,22 @@
 {
-  "generated_at": "2027-01-02 16:51 JST",
+  "generated_at": "2027-01-02 18:59 JST",
   "account": "diceai0",
   "followers": {
     "diceai0": {
       "handle": "diceai0",
-      "current": 1892,
-      "as_of": "2027-01-02 15:50 JST",
-      "change_1d": -6,
+      "current": 1891,
+      "as_of": "2027-01-02 18:59 JST",
+      "change_1d": -7,
       "change_1d_from": {
-        "at": "2027-01-01 14:10 JST",
+        "at": "2027-01-01 18:52 JST",
         "followers": 1898
       },
-      "change_7d": -8,
+      "change_7d": -9,
       "change_7d_from": {
         "at": "2026-12-26 07:15 JST",
         "followers": 1900
       },
-      "change_30d": 104,
+      "change_30d": 103,
       "change_30d_from": {
         "at": "2026-11-30 20:40 JST",
         "followers": 1788
@@ -129,6 +129,10 @@
         {
           "at": "2027-01-02 15:50",
           "followers": 1892
+        },
+        {
+          "at": "2027-01-02 18:59",
+          "followers": 1891
         }
       ]
     },
@@ -208,14 +212,14 @@
     }
   },
   "window_7d": {
-    "from": "2026-12-26 16:51 JST",
-    "to": "2027-01-02 16:51 JST",
-    "originals": 43,
+    "from": "2026-12-26 18:59 JST",
+    "to": "2027-01-02 18:59 JST",
+    "originals": 44,
     "originals_per_day": [
       {
         "date": "2027-01-02",
-        "originals": 5,
-        "JA": 2,
+        "originals": 7,
+        "JA": 4,
         "EN": 3,
         "other": 0,
         "build_in_public": 1
@@ -270,14 +274,14 @@
       },
       {
         "date": "2026-12-26",
-        "originals": 2,
+        "originals": 1,
         "JA": 0,
-        "EN": 2,
+        "EN": 1,
         "other": 0,
         "build_in_public": 0
       }
     ],
-    "median_views": 59,
+    "median_views": 57,
     "median_likes": 0,
     "median_bookmarks": 0,
     "by_lang_media": [
@@ -290,8 +294,8 @@
       },
       {
         "group": "EN/text",
-        "n": 12,
-        "median_views": 57,
+        "n": 11,
+        "median_views": 56,
         "median_likes": 0,
         "median_bookmarks": 0
       },
@@ -311,8 +315,8 @@
       },
       {
         "group": "JA/text",
-        "n": 16,
-        "median_views": 62,
+        "n": 18,
+        "median_views": 58.5,
         "median_likes": 1,
         "median_bookmarks": 0
       },
@@ -370,6 +374,34 @@
     ],
     "worst": [
       {
+        "id": "2139299408160096745",
+        "url": "https://x.com/diceai0/status/2139299408160096745",
+        "posted_at_jst": "2027-01-02 18:54",
+        "lang": "JA",
+        "media": "text",
+        "format": "original+text",
+        "views": 5,
+        "likes": 0,
+        "reposts": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "text": "仕事が立て込んでいるときには 休みが欲しいと思う。 休みが続くと 働ける毎日が どれほどありがたかったかに気づく。 部屋が静かなときには 外のにぎやかさが恋しく"
+      },
+      {
+        "id": "2139251489646444894",
+        "url": "https://x.com/diceai0/status/2139251489646444894",
+        "posted_at_jst": "2027-01-02 15:44",
+        "lang": "JA",
+        "media": "text",
+        "format": "original+text",
+        "views": 28,
+        "likes": 0,
+        "reposts": 0,
+        "bookmarks": 1,
+        "replies": 1,
+        "text": "アニッチャを作って64日目。 今日は、ページの有料の案内より前に、無料で1分坐る案内を置きました。 カーラーマ経（増支部3.65）に「自分で知ったなら」とありま"
+      },
+      {
         "id": "2137964079885021581",
         "url": "https://x.com/diceai0/status/2137964079885021581",
         "posted_at_jst": "2026-12-30 02:28",
@@ -382,37 +414,63 @@
         "bookmarks": 0,
         "replies": 0,
         "text": "Right in the middle of a busy afternoon, stop and notice your breathing. \"Mindfu"
-      },
+      }
+    ],
+    "posts": [
       {
-        "id": "2137993579096338810",
-        "url": "https://x.com/diceai0/status/2137993579096338810",
-        "posted_at_jst": "2026-12-30 04:26",
-        "lang": "EN",
-        "media": "image",
-        "format": "original+photo",
-        "views": 32,
-        "likes": 0,
-        "reposts": 0,
-        "bookmarks": 0,
-        "replies": 1,
-        "text": "Does your body always obey you? The Buddha taught his students to look at it and"
-      },
-      {
-        "id": "2138267701139079625",
-        "url": "https://x.com/diceai0/status/2138267701139079625",
-        "posted_at_jst": "2026-12-30 22:35",
-        "lang": "EN",
+        "id": "2139299408160096745",
+        "url": "https://x.com/diceai0/status/2139299408160096745",
+        "posted_at_jst": "2027-01-02 18:54",
+        "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 32,
+        "views": 5,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
-        "text": "Building Anicca in public 🪷 We just published a free piece: The Cup on the Table"
-      }
-    ],
-    "posts": [
+        "text": "仕事が立て込んでいるときには 休みが欲しいと思う。 休みが続くと 働ける毎日が どれほどありがたかったかに気づく。 部屋が静かなときには 外のにぎやかさが恋しくなる。 人の声に囲まれると ひとりで座れる時間がほしくなる。 人は まだ手にしていないものには敏感なのに",
+        "assets": [],
+        "asset_path": null,
+        "asset_status": "none",
+        "build_in_public": false,
+        "copies": [
+          {
+            "handle": "@IObousan",
+            "url": "https://x.com/IObousan/status/2136069379964191217",
+            "id": "2136069379964191217",
+            "likes": 4415,
+            "bookmarks": 1016,
+            "views": 155232,
+            "text": "健康なときには　お金が欲しいと思う。\n\n病気になると　健康であったことが\nどれほど幸せだったかに気づく。\n\n家族と暮らしているときには\n一人になりたいと思う。\n\nいざ一人になると\n誰かがいる生活のありがたさに気づく。\n\n人間は　持っていないものの価値には敏感なのに\n持っているものの価値には\n鈍感になってしまうものです。\n\n仏教では「諸行無常」と説きます。\n\n今あるものが　いつまでも同じように\n存在してくれるわけではありません。\n\nだからこそ　失ってから感謝するのではなく\nあるうちに感謝することが大切なのです。\n\n何気ない家族との会話。温かい食事。\n自由に歩ける身体。安心して眠れる場所。\n今日も無事に帰ってきてくれた大切な人。\n\nそんな日常が、いつか振り返ったとき\n人生で一番幸せだった\n時間になるのかもしれません。\n\n幸せになるために頑張ることも大切です。\n\nけれど　すでに幸せであることに\n気づく時間も大切にしてください。\n\n人生には　手に入れることで得られる幸せと\n気づくことで得られる幸せがあります。\n\n後者を忘れてしまうと　どれだけ手に入れても\n満たされません。\n\n失ってから宝物だったと気づくのではなく\n宝物を持っている今を\n幸せに生きたいものですね。",
+            "media_url": null,
+            "media_type": null
+          }
+        ],
+        "full_text": "仕事が立て込んでいるときには　休みが欲しいと思う。\n\n休みが続くと　働ける毎日が\nどれほどありがたかったかに気づく。\n\n部屋が静かなときには\n外のにぎやかさが恋しくなる。\n\n人の声に囲まれると\nひとりで座れる時間がほしくなる。\n\n人は　まだ手にしていないものには敏感なのに",
+        "copy_visual_url": null,
+        "structure_copied": "日常の対比を2組（仕事と休み／静けさと人の声）→「人は、まだ手にしていないものには敏感で、いま手元にあるものには気づきにくい」→ 教えを一つ（諸行無常、法句経277の当訳）→ 身近な日常を5つ並べる → 「手に入れることで満ちる幸せ」と「気づくことで満ちる幸せ」を対比 → やさしい言い切りで締める。段落の数と改行の位置、長さをコピー元に合わせた。"
+      },
+      {
+        "id": "2139251489646444894",
+        "url": "https://x.com/diceai0/status/2139251489646444894",
+        "posted_at_jst": "2027-01-02 15:44",
+        "lang": "JA",
+        "media": "text",
+        "format": "original+text",
+        "views": 28,
+        "likes": 0,
+        "reposts": 0,
+        "bookmarks": 1,
+        "replies": 1,
+        "text": "アニッチャを作って64日目。 今日は、ページの有料の案内より前に、無料で1分坐る案内を置きました。 カーラーマ経（増支部3.65）に「自分で知ったなら」とあります。 信じる前に、まず自分で坐って確かめてほしい。 しんどい日の1分でも十分です。 お金の話は、そのあとでいい。",
+        "assets": [],
+        "asset_path": null,
+        "asset_status": "none",
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "アニッチャを作って64日目。\n\n今日は、ページの有料の案内より前に、無料で1分坐る案内を置きました。\n\nカーラーマ経（増支部3.65）に「自分で知ったなら」とあります。\n\n信じる前に、まず自分で坐って確かめてほしい。\nしんどい日の1分でも十分です。\nお金の話は、そのあとでいい。"
+      },
       {
         "id": "2139207279316517054",
         "url": "https://x.com/diceai0/status/2139207279316517054",
@@ -420,18 +478,18 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 40,
+        "views": 49,
         "likes": 1,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
-        "text": "初詣の行列で、 前に割り込んだ人のことを お参りのあいだも考えすぎていた。 そんな三が日の一コマに、法句経50。 「他人がしたこと、しなかったことではなく、 自分がしたこと、しなかったことを見よ。」 （パーリ語からの当訳） 割り込んだ人の一年は、その人のもの。 手を合わせた自分の",
+        "text": "初詣の行列で、 前に割り込んだ人のことを お参りのあいだも考えすぎていた。 そんな三が日の一コマに、法句経50。 「他人がしたこと、しなかったことではなく、 自分がしたこと、しなかったことを見よ。」 （パーリ語からの当訳） 割り込んだ人の一年は、その人のもの。",
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
         "build_in_public": true,
         "copies": null,
-        "full_text": "初詣の行列で、\n前に割り込んだ人のことを\nお参りのあいだも考えすぎていた。\n\nそんな三が日の一コマに、法句経50。\n\n「他人がしたこと、しなかったことではなく、\n自分がしたこと、しなかったことを見よ。」\n（パーリ語からの当訳）\n\n割り込んだ人の一年は、その人のもの。\n手を合わせた自分の一年は、自分のもの。\n心を戻す場所は、いつも自分の足もとです。"
+        "full_text": "初詣の行列で、\n前に割り込んだ人のことを\nお参りのあいだも考えすぎていた。\n\nそんな三が日の一コマに、法句経50。\n\n「他人がしたこと、しなかったことではなく、\n自分がしたこと、しなかったことを見よ。」\n（パーリ語からの当訳）\n\n割り込んだ人の一年は、その人のもの。"
       },
       {
         "id": "2139115396015763913",
@@ -440,7 +498,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 32,
+        "views": 39,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -451,7 +509,7 @@
         "asset_status": "none",
         "build_in_public": false,
         "copies": null,
-        "full_text": "You won the argument last night.\nSo why is it still replaying at 3 a.m.?\n\n\"Victory breeds enmity; the defeated one sleeps in suffering. The peaceful one sleeps happily, having left victory and defeat behind.\"\nDhammapada 201 (our translation)\n\nWhat would it cost you to let the last word go?"
+        "full_text": "You won the argument last night.\nSo why is it still replaying at 3 a.m.?\n\n\"Victory breeds enmity; the defeated one sleeps in suffering. The peaceful one sleeps happily, having left victory and defeat behind.\"\nDhammapada 201 (our translation)\n\nWhat would it cost you to let the"
       },
       {
         "id": "2139114907127914892",
@@ -460,7 +518,7 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 51,
+        "views": 56,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -471,7 +529,7 @@
         "asset_status": "none",
         "build_in_public": false,
         "copies": null,
-        "full_text": "「なんで私ばっかり片付けてるんだろう。」\n\nお正月二日目の朝、台所で\nそうつぶやきそうになる人へ。\n\n法句経223は説きます。\n「怒らないことによって怒りに勝ち、善によって不善に勝ち、布施によってもの惜しさに勝て。」（当訳・抜粋）\n\n言い返す前に、お茶を一杯いれて、だれかに渡してみる。\nそれも、小さな布施です。\n\n今朝、だれに一杯いれますか？"
+        "full_text": "「なんで私ばっかり片付けてるんだろう。」\n\nお正月二日目の朝、台所で\nそうつぶやきそうになる人へ。\n\n法句経223は説きます。\n「怒らないことによって怒りに勝ち、善によって不善に勝ち、布施によってもの惜しさに勝て。」（当訳・抜粋）\n\n言い返す前に、お茶を一杯いれて、だれかに渡してみる。"
       },
       {
         "id": "2139085623944167428",
@@ -480,7 +538,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 34,
+        "views": 39,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -491,7 +549,7 @@
         "asset_status": "none",
         "build_in_public": false,
         "copies": null,
-        "full_text": "Most habit apps punish you for missing a day. Streak gone. Red badge. A little guilt.\n\nThe Buddha pointed somewhere else:\n\n\"The person whose wrong deed is covered by a good deed lights up this world, like the moon freed from a cloud.\"\nDhammapada 173 (our translation)\n\nWhat counts is the next good act, not the missed one.\n\nSo Achan, the AI elder in our app, never scolds. Drift away for a while, and he checks in gently, and less often the longer you are gone.\n\nWhat brings you back after a missed day?"
+        "full_text": "Most habit apps punish you for missing a day. Streak gone. Red badge. A little guilt.\n\nThe Buddha pointed somewhere else:\n\n\"The person whose wrong deed is covered by a good deed lights up this world, like the moon freed from a cloud.\"\nDhammapada 173 (our translation)\n\nWhat counts"
       },
       {
         "id": "2139055860970135683",
@@ -500,7 +558,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 45,
+        "views": 53,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -511,7 +569,7 @@
         "asset_status": "none",
         "build_in_public": false,
         "copies": null,
-        "full_text": "Day one of the year, and your mind has already wandered more times than you can count.\n\nThat is not failure. It is the starting point.\n\n\"The mind is hard to restrain, light, and lands wherever it wishes. Training the mind is good; a trained mind brings happiness.\"\n\nDhammapada 35 (our translation)\n\nWhat brings yours back: the breath, a sound, or your feet?"
+        "full_text": "Day one of the year, and your mind has already wandered more times than you can count.\n\nThat is not failure. It is the starting point.\n\n\"The mind is hard to restrain, light, and lands wherever it wishes. Training the mind is good; a trained mind brings happiness.\"\n\nDhammapada 35"
       },
       {
         "id": "2138963196002107780",
@@ -1266,48 +1324,28 @@
         "build_in_public": false,
         "copies": null,
         "full_text": "Most suffering starts the second we turn a passing thought into \"me.\"\n\nIn the Discourse on the Characteristic of Not-Self (SN 22.59), the Buddha points directly at form, feeling, perception, choices, and consciousness: \"This is not mine, this I am not, this is not my self\" (our"
-      },
-      {
-        "id": "2136755840627458205",
-        "url": "https://x.com/diceai0/status/2136755840627458205",
-        "posted_at_jst": "2026-12-26 18:27",
-        "lang": "EN",
-        "media": "text",
-        "format": "original",
-        "views": 83,
-        "likes": 1,
-        "reposts": 0,
-        "bookmarks": 0,
-        "replies": 1,
-        "text": "When the mind keeps running to what is next, come back to one breath. In the Great Discourse on the Foundations of Mindfulness, the practice",
-        "assets": [],
-        "asset_path": null,
-        "asset_status": "none",
-        "build_in_public": false,
-        "copies": null,
-        "full_text": "When the mind keeps running to what is next, come back to one breath.\n\nIn the Great Discourse on the Foundations of Mindfulness, the practice begins simply: mindful, one breathes in; mindful, one breathes out (DN 22, also MN 118; our translation from the Pali).\n\nThe lesson is not to empty the mind. It is to know what is happening while it happens. A long breath is known as long. A short breath is known as short. When attention wanders, you notice that too, and return without scolding yourself.\n\nPractice for today: before you open your phone or start a task, feel three breaths from beginning to end. If the mind leaves, note \"wandering\" and come back to the next breath."
       }
     ],
     "languages": {
       "JA": {
-        "originals": 22,
-        "share_pct": 51.2,
-        "originals_per_day": 3.14,
-        "median_views": 64,
+        "originals": 24,
+        "share_pct": 54.5,
+        "originals_per_day": 3.43,
+        "median_views": 62,
         "median_likes": 1,
         "median_bookmarks": 0,
-        "total_views": 2047,
+        "total_views": 2094,
         "build_in_public": 1,
         "followers_gained": null
       },
       "EN": {
-        "originals": 21,
-        "share_pct": 48.8,
-        "originals_per_day": 3.0,
-        "median_views": 56,
+        "originals": 20,
+        "share_pct": 45.5,
+        "originals_per_day": 2.86,
+        "median_views": 54.5,
         "median_likes": 0,
         "median_bookmarks": 0,
-        "total_views": 1386,
+        "total_views": 1323,
         "build_in_public": 2,
         "followers_gained": null
       }
@@ -1520,7 +1558,8 @@
       "title": "SCHEDULED COPY 1",
       "slot": "2027-01-02 18:20 JST",
       "lang": "JA",
-      "status": "scheduled",
+      "status": "posted",
+      "posted_url": "https://x.com/diceai0/status/2139299408160096745",
       "visual_path": null,
       "visual_url": null,
       "visual_note": "none（コピー元が文字だけの長文なので、同じく文字だけ）",
@@ -1550,7 +1589,18 @@
         "media_url": null,
         "media_type": null
       },
-      "posted": null
+      "posted": {
+        "id": "2139299408160096745",
+        "url": "https://x.com/diceai0/status/2139299408160096745",
+        "posted_at_jst": "2027-01-02 18:54",
+        "text": "仕事が立て込んでいるときには　休みが欲しいと思う。\n\n休みが続くと　働ける毎日が\nどれほどありがたかったかに気づく。\n\n部屋が静かなときには\n外のにぎやかさが恋しくなる。\n\n人の声に囲まれると\nひとりで座れる時間がほしくなる。\n\n人は　まだ手にしていないものには敏感なのに",
+        "views": 5,
+        "likes": 0,
+        "bookmarks": 0,
+        "reposts": 0,
+        "replies": 0,
+        "visual_url": null
+      }
     },
     {
       "title": "SCHEDULED COPY 2",
