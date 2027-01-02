@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>アニッチャ ポッドキャスト｜仏教 × AI</title>
+    <link>https://aniccaai.com/podcast/</link>
+    <atom:link href="https://aniccaai.com/podcast/feed-ja.xml" rel="self" type="application/rss+xml"/>
+    <language>ja</language>
+    <description>AIの長老アニッチャが、テーラワーダ・ヴィパッサナーの古い仏の教えを、毎日の暮らしの言葉で話す短い説法。1話に教えを1つ、小さな実践を1つ。苦しみを終わらせ、執着を手放すために。声はアニッチャのアプリと同じ長老の声をAIで生成しています。</description>
+    <itunes:summary>AIの長老アニッチャが、テーラワーダ・ヴィパッサナーの古い仏の教えを、毎日の暮らしの言葉で話す短い説法。1話に教えを1つ、小さな実践を1つ。苦しみを終わらせ、執着を手放すために。声はアニッチャのアプリと同じ長老の声をAIで生成しています。</itunes:summary>
+    <itunes:author>アニッチャ</itunes:author>
+    <itunes:owner><itunes:name>Anicca</itunes:name><itunes:email>founders@aniccaai.com</itunes:email></itunes:owner>
+    <itunes:image href="https://aniccaai.com/podcast/cover-ja.jpg"/>
+    <image><url>https://aniccaai.com/podcast/cover-ja.jpg</url><title>アニッチャ ポッドキャスト｜仏教 × AI</title><link>https://aniccaai.com/podcast/</link></image>
+    <itunes:category text="Religion &amp; Spirituality"><itunes:category text="Buddhism"/></itunes:category>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    <item>
+      <title>二本目の矢 ― なぜ私たちは二度苦しむのか｜アニッチャ ポッドキャスト 第1話</title>
+      <description>一本目の矢は、起きてしまったことの痛みで、だれにでも当たります。二本目の矢は、そのあとでくよくよ悩むことで、自分に放ってしまう心の痛みです。二本目に気づき、執着の握る手をゆるめるための短い説法。出典：相応部 36.6 矢の経。今日の小さな実践：何かがちくっとしたら、立ち止まって「これは一本目の矢かな、二本目の矢かな」と聞いてみる。</description>
+      <itunes:summary>一本目の矢は、起きてしまったことの痛みで、だれにでも当たります。二本目の矢は、そのあとでくよくよ悩むことで、自分に放ってしまう心の痛みです。二本目に気づき、執着の握る手をゆるめるための短い説法。出典：相応部 36.6 矢の経。今日の小さな実践：何かがちくっとしたら、立ち止まって「これは一本目の矢かな、二本目の矢かな」と聞いてみる。</itunes:summary>
+      <enclosure url="https://aniccaai.com/podcast/anicca-podcast-ja-ep1.mp3" length="3831116" type="audio/mpeg"/>
+      <guid isPermaLink="false">anicca-podcast-ja-ep1</guid>
+      <pubDate>Fri, 01 Jan 2027 19:00:00 +0900</pubDate>
+      <itunes:duration>5:19</itunes:duration>
+      <itunes:episode>1</itunes:episode>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://aniccaai.com/podcast/#ja-ep1</link>
+    </item>
+  </channel>
+</rss>
