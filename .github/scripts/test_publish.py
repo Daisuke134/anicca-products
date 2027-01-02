@@ -5,6 +5,7 @@ import sys
 import unittest
 from io import BytesIO
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 import publish as p
 
@@ -244,6 +245,8 @@ class OpenDeployment(unittest.TestCase):
         self.assertIn("python3 .github/scripts/open_base.py", workflow)
         self.assertIn("python3 .github/scripts/publish.py", workflow)
         self.assertNotIn("--prod --message", workflow)
+        self.assertNotIn("rsync -a apps/landing/public/open/", workflow)
+        self.assertIn("node-version: '22'", workflow)
         self.assertIn("gh workflow run netlify-deploy.yml", workflow)
         self.assertIn("github.ref == 'refs/heads/main'", workflow)
 
@@ -253,6 +256,7 @@ class OpenDeployment(unittest.TestCase):
                         head_branch="main", head_repository={"full_name": self.repo},
                         event="push", path=".github/workflows/netlify-deploy.yml", run_attempt=1)
         self.diff = dict(base_commit={"sha": "a" * 40}, behind_by=0, status="ahead",
+                         total_commits=1, commits=[dict(sha="b" * 40)],
                          files=[dict(filename="apps/landing/public/open/index.html", status="modified")])
         self.artifact = dict(id=70, name="site-out", expired=False,
                              workflow_run=dict(id=40, head_sha="a" * 40, head_branch="main"))
@@ -268,7 +272,7 @@ class OpenDeployment(unittest.TestCase):
 
     def test_select_from_one_successful_main_deploy(self):
         selected, paths = self.select()
-        self.assertEqual(selected, 70)
+        self.assertEqual(selected, (70, ["index.html"]))
         self.assertIn("netlify-deploy.yml/runs?branch=main&status=success", paths[0])
         self.assertIn("compare/" + "a" * 40 + "..." + "b" * 40, paths[1])
         self.assertIn("/actions/runs/40/artifacts", paths[2])
@@ -292,3 +296,88 @@ class OpenDeployment(unittest.TestCase):
                        dict(files=[{**f, "status": "removed"}]), dict(files=[{**f, "status": "renamed"}])]:
             with self.subTest(change=str(change)[:60]):
                 self.assertIsNone(self.select(diff={**self.diff, **change})[0])
+
+    def test_generated_or_ambiguous_inputs_require_full_export(self):
+        for name in ("data.json", "capafy.json", "token-survival.json/index.json",
+                     "ontology-graph.json/index.html", "../index.html", "/index.html",
+                     "team//index.html", ".hidden/page.html", "file.html\n", "bad\\path.js"):
+            change = dict(filename="apps/landing/public/open/" + name, status="added")
+            with self.subTest(name=name):
+                self.assertIsNone(self.select(diff={**self.diff, "files": self.diff["files"] + [change]})[0])
+        for change in (dict(files=[]), dict(total_commits=2), dict(commits=[dict(sha="c" * 40)])):
+            with self.subTest(change=change):
+                self.assertIsNone(self.select(diff={**self.diff, **change})[0])
+
+    def test_overlay_preserves_full_build_outputs_and_unchanged_files(self):
+        import open_base
+        with TemporaryDirectory() as tmp:
+            src, dst = Path(tmp).resolve() / "public/open", Path(tmp).resolve() / "out/open"
+            src.mkdir(parents=True)
+            dst.mkdir(parents=True)
+            for name in ("token-survival.json", "ontology-graph.json"):
+                (src / name).mkdir()
+                (src / name / "index.json").write_text("source")
+            for name in ("data.json", "capafy.json", "unchanged.html"):
+                (src / name).write_text("stale")
+            kept = ("token-survival.json", "ontology-graph.json", "data.json", "capafy.json", "unchanged.html")
+            for name in kept:
+                (dst / name).write_text("built")
+            (src / "index.html").write_text("new")
+            (dst / "index.html").write_text("old")
+            (src / "team").mkdir()
+            (src / "team/new.js").write_text("added")
+            change = dict(filename="apps/landing/public/open/team/new.js", status="added")
+            selected, _ = self.select(diff={**self.diff, "files": self.diff["files"] + [change]})
+            self.assertEqual(selected, (70, ["index.html", "team/new.js"]))
+            open_base.overlay(src, dst, selected[1])
+            self.assertEqual((dst / "index.html").read_text(), "new")
+            self.assertEqual((dst / "team/new.js").read_text(), "added")
+            for name in kept:
+                self.assertEqual((dst / name).read_text(), "built")
+
+    def test_overlay_rejects_missing_inputs_and_symlinks_before_copy(self):
+        import open_base
+        with TemporaryDirectory() as tmp:
+            src, dst = Path(tmp).resolve() / "src", Path(tmp).resolve() / "dst"
+            src.mkdir()
+            dst.mkdir()
+            (src / "index.html").write_text("new")
+            (dst / "index.html").write_text("old")
+            (src / "linked.html").symlink_to(src / "index.html")
+            (src / "team").mkdir()
+            (src / "team/index.html").write_text("new")
+            (dst / "team").symlink_to(src / "team")
+            for name in ("missing.html", "linked.html", "team/index.html"):
+                with self.subTest(name=name), self.assertRaises(ValueError):
+                    open_base.overlay(src, dst, ["index.html", name])
+                self.assertEqual((dst / "index.html").read_text(), "old")
+
+    def test_prepare_requires_main_and_full_export_files(self):
+        import open_base
+        from zipfile import ZipFile
+
+        def download(args, *, stdout, check):
+            self.assertEqual(args[-1], f"repos/{self.repo}/actions/artifacts/70/zip")
+            with ZipFile(stdout, "w") as archive:
+                for name in files:
+                    archive.writestr(name, "built")
+
+        files = [".well-known/ai.txt", "open/index.html", "open/token-survival.json",
+                 "open/ontology-graph.json", "open/data.json", "open/capafy.json"]
+        env = dict(GITHUB_REF="refs/heads/other", GITHUB_REPOSITORY=self.repo, GITHUB_SHA="b" * 40)
+        with patch.dict(os.environ, env), patch.object(open_base, "select", return_value=(70, ["index.html"])) as select, \
+                patch.object(open_base.subprocess, "run", side_effect=download):
+            self.assertFalse(open_base.prepare())
+            select.assert_not_called()
+            os.environ["GITHUB_REF"] = "refs/heads/main"
+            for complete in (True, False):
+                with TemporaryDirectory() as tmp:
+                    root = Path(tmp).resolve()
+                    (root / "public/open").mkdir(parents=True)
+                    (root / "public/open/index.html").write_text("new")
+                    if not complete:
+                        files.remove("open/token-survival.json")
+                    self.assertEqual(open_base.prepare(root), complete)
+                    if complete:
+                        self.assertEqual((root / "out/open/index.html").read_text(), "new")
+                        self.assertEqual((root / "out/open/token-survival.json").read_text(), "built")
