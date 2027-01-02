@@ -23,6 +23,7 @@ export function checkScore(data) {
 
 const scoreGroups = new Set([
   'ios_growth:dau_unflagged:people', 'ios_growth:d1_return_pct:percent',
+  'ios_growth:practice_days_7d_median:days',
   'election:turnout_pct:percent', 'comedy:judge_score:points', 'ios_revenue:paid:subscriptions',
   ...'app_opened onboarding_started onboarding_completed onboarding_paywall_arrived paywall_shown purchase_started purchase_result trial_started'
     .split(' ').map(metric => 'ios_funnel:' + metric + ':events')
@@ -46,6 +47,7 @@ export function checkSimulations(data) {
   keys(data, 'version as_of preregistered paired retrospective simulated groups');
   assert.equal(data.version, 2);
   date(data.as_of);
+  assert(Date.parse(data.as_of) <= Date.now());
   const day = data.as_of.slice(0,10);
   assert(new Date(day).toISOString().startsWith(day) && Number(data.as_of.slice(11,13)) < 24);
   for (const n of [data.preregistered, data.paired, data.retrospective, data.simulated]) count(n);
@@ -58,6 +60,7 @@ export function checkSimulations(data) {
     assert(parts.every(x => typeof x === 'string') && remaining.delete(parts.join(':')));
     count(g.n);
     assert(g.n > 0 && [g.mae,g.baseline_mae].every(x => Number.isFinite(x) && x >= 0));
+    if (g.unit === 'days') assert(g.mae <= 6 && g.baseline_mae <= 6);
     total += g.n;
   }
   assert.equal(total, data.retrospective);

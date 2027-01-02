@@ -631,13 +631,15 @@ function tiktokSummary(data){
 }
 
 function simulationSummary(data){
+  const at=timestamp(data?.as_of);
   const count=n=>Number.isSafeInteger(n)&&n>=0;
-  if(!data||data.version!==2||Object.keys(data).length!==7||!Number.isFinite(timestamp(data.as_of))||
+  if(!data||data.version!==2||Object.keys(data).length!==7||!Number.isFinite(at)||at>Date.now()||
     ![data.preregistered,data.paired,data.retrospective,data.simulated].every(count)||
     data.paired>data.preregistered||!Array.isArray(data.groups))return '';
   const labels=new Map([
     ['ios_growth:dau_unflagged:people',t('iOS 日次利用者（テスト印なし）','iOS daily users without test flags')],
     ['ios_growth:d1_return_pct:percent',t('iOS 翌日再訪率','iOS day-one return rate')],
+    ['ios_growth:practice_days_7d_median:days',t('iOS 直近7日間の実践日数の中央値','iOS · Median practice days in the past week')],
     ['election:turnout_pct:percent',t('選挙の投票率','Election turnout')],
     ['comedy:judge_score:points',t('お笑いの審査点','Comedy judging scores')],
     ['ios_revenue:paid:subscriptions',t('iOS 有料購読','iOS paid subscriptions')],
@@ -650,9 +652,9 @@ function simulationSummary(data){
     ['ios_funnel:purchase_result:events',t('iOS 購入結果の記録','iOS purchase result events')],
     ['ios_funnel:trial_started:events',t('iOS 試用開始','iOS trial starts')]
   ]);
-  const units={people:t('人',' people'),percent:t('ポイント',' pp'),points:t('点',' points'),
+  const units={days:t('日',' days'),people:t('人',' people'),percent:t('ポイント',' pp'),points:t('点',' points'),
     events:t('回',' events'),subscriptions:t('件',' subscriptions')};
-  let total=0,rows='';
+  let total=0,rows='',practiceNote='';
   for(const g of data.groups){
     if(!g||Object.keys(g).length!==6||![g.system,g.metric,g.unit].every(x=>typeof x==='string')||
       !count(g.n)||!g.n||![g.mae,g.baseline_mae].every(x=>Number.isFinite(x)&&x>=0))return '';
@@ -660,15 +662,24 @@ function simulationSummary(data){
     if(!labels.delete(key))return '';
     total+=g.n;
     const error=x=>{
-      const unit=!ja&&x===1?({people:' person',points:' point',events:' event',subscriptions:' subscription'}[g.unit]||units[g.unit]):units[g.unit];
+      const unit=!ja&&x===1?({days:' day',people:' person',points:' point',events:' event',subscriptions:' subscription'}[g.unit]||units[g.unit]):units[g.unit];
       return (x>0&&x<0.001?'&lt;0.001':num(x))+unit;
     };
-    const reference=g.system==='comedy'?t('過去の年の平均を使った誤差','Error using the mean across past years'):t('単純基準の誤差','Baseline error');
-    rows+=card(label+' · '+t('対象 '+num(g.n)+'件','n = '+num(g.n)),t('予測誤差 ','Forecast error ')+error(g.mae),reference+' '+error(g.baseline_mae));
+    let sample=t('対象 '+num(g.n)+'件','n = '+num(g.n));
+    let reference=g.system==='comedy'?t('過去の年の平均を使った誤差','Error using the mean across past years'):t('単純基準の誤差','Baseline error');
+    if(g.unit==='days'){
+      if(g.mae>6||g.baseline_mae>6)return '';
+      sample=t('採点 '+num(g.n)+'日（PT）',num(g.n)+(g.n===1?' PT date scored':' PT dates scored'));
+      reference=t('前日の実測を使った誤差','Error using the previous day’s value');
+      practiceNote='<p class="lead">'+t(
+        '実践日数はiOS本番の全バージョンで、直近7日間に対象の実践を記録したIDごとに同じ日を1回と数えます。太平洋時間（PT）で対象が2 ID以上の日だけ、前日までの値から中央値を予測して事後検証します。対象は日によって変わり、連日の集計期間は6日重なります。個人の改善や因果関係は判断できません。',
+        'Across all production iOS versions, we count distinct practice days per ID with at least one qualifying record in the past 7 days. We backtest the median for Pacific Time (PT) dates with at least two such IDs, using only earlier values. IDs can change daily and consecutive windows overlap by 6 days. This cannot establish individual improvement or causality.')+'</p>';
+    }
+    rows+=card(label+' · '+sample,t('予測誤差 ','Forecast error ')+error(g.mae),reference+' '+error(g.baseline_mae));
   }
   if(total!==data.retrospective)return '';
   return '<h2 class="s">'+t('予測はどれくらい当たった？','How close were the forecasts?')+'</h2>'+
-    '<p class="lead">'+t('集計時点 ','As of ')+jst(timestamp(data.as_of))+'</p>'+
+    '<p class="lead">'+t('集計時点 ','As of ')+jst(at)+'</p>'+
     '<div class="grid counts">'+card(t('SNSの事前登録','Social forecasts registered'),num(data.preregistered))+
     card(t('SNSの結果照合','Social results matched'),num(data.paired))+
     card(t('過去の検証対象','Historical cases'),num(total))+
@@ -676,7 +687,7 @@ function simulationSummary(data){
     '<p>'+t('照合数や過去の採点から、施策の効果は判断できません。模擬結果は実測に含めていません。','Matches and historical scores do not establish the effect of a change. Simulations are counted separately.')+'</p>'+
     (rows?'<h3>'+t('過去の検証での平均絶対誤差','Mean absolute error on historical data')+'</h3>'+
     '<p class="lead">'+t('予測と直前値などの単純基準を比べます。誤差が小さいほど正確です。','Compare forecasts with a simple benchmark such as the previous value. Lower is better. Rates use percentage points (pp).')+'</p>'+
-    '<div class="grid scores">'+rows+'</div>':'');
+    '<div class="grid scores">'+rows+'</div>'+practiceNote:'');
 }
 
 function renderWork(co){
