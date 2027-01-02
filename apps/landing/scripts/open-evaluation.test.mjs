@@ -559,6 +559,27 @@ test('export and browser reject malformed or identifying aggregates without losi
   }
 });
 
+test('practice backtest compares the same scored PT dates and rejects out-of-range or private data',async()=>{
+  const {checkSimulations}=await import('./check-aggregate-exports.mjs');
+  const practice={system:'ios_growth',metric:'practice_days_7d_median',unit:'days',n:4,mae:0.25,baseline_mae:1};
+  const simulations={...sampleScores,groups:[...sampleScores.groups,practice],retrospective:9};
+  checkSimulations(simulations);
+  const nodes=await render({...fallback,at:'2099-01-01',simulations});
+  for(const text of ['Median practice days','4 PT dates scored','0.25 days','Error using the previous day’s value','1 day','6 days','3.25 pp'])
+    assert.ok(nodes.simulations.innerHTML.includes(text),text);
+  nodes.lang.onclick();
+  for(const text of ['実践日数の中央値','採点 4日（PT）','0.25日','前日の実測を使った誤差 1日','6日重な','個人の改善'])
+    assert.ok(nodes.simulations.innerHTML.includes(text),text);
+  for(const patch of [{as_of:'2999-01-01T00:00:00Z'},...[{unit:'events'},{system:'ios_funnel'},{mae:6.01},{baseline_mae:7},{id:'private'}]
+    .map(change=>({groups:[...sampleScores.groups,{...practice,...change}]}))]){
+    const invalid={...simulations,...patch};
+    assert.throws(()=>checkSimulations(invalid));
+    const bad=await render({...fallback,at:'2099-01-01',simulations:invalid});
+    assert.equal(bad.simulations.hidden,true);
+    assert.ok(bad.methods.innerHTML);
+  }
+});
+
 test('every approved metric has a translated label and a matching public unit',async()=>{
   const {checkSimulations}=await import('./check-aggregate-exports.mjs');
   const groups=[...sampleScores.groups,
