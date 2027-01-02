@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2027-01-02 17:20 JST",
+ "updated_at": "2027-01-02 17:21 JST",
  "month": "2027-01",
  "currency": "USD",
  "sources_line": "Stripe, RevenueCat, Capafy notices, Coconala, Base chain, receipts",
@@ -25,14 +25,14 @@
    "key": "revm",
    "label": "Revenue this month",
    "usd": 0,
-   "source": "January measured paid revenue $0 to date (Gmail sales-notice sweep to 2027-01-02 13:56 JST; no Jan sales notices). Other routes unmeasured.",
+   "source": "January measured paid revenue $0 to date (Gmail sales-notice sweep to 2027-01-02 16:56 JST; no Jan sales notices). Other routes unmeasured.",
    "pct": null
   },
   {
    "key": "cost",
    "label": "Observed payment notices (current month)",
    "usd": 0,
-   "source": "January company-confirmed costs $0 to date (Gmail MUFG/Stripe/receipt sweep to 2027-01-02 13:56 JST; no Jan notices). Partial: other routes unmeasured.",
+   "source": "January company-confirmed costs $0 to date (Gmail MUFG/Stripe/receipt sweep to 2027-01-02 16:56 JST; no Jan notices). Partial: other routes unmeasured.",
    "pct": null
   },
   {
@@ -133,7 +133,7 @@
   {
    "item": "January measured costs to date",
    "usd": 0,
-   "source": "No Jan company cost notices in Gmail sweep to 2027-01-02 13:56 JST (partial; other routes unmeasured)"
+   "source": "No Jan company cost notices in Gmail sweep to 2027-01-02 16:56 JST (partial; other routes unmeasured)"
   }
  ],
  "costs_month_total": {
@@ -241,7 +241,7 @@
     "all_time": 162.69,
     "pending": 0,
     "status": "booked",
-    "note": "Status: SUNSET 2026-11-10: display only. Jan sales $0; Dec sales $9.99; payout confirmed $23.20 pending $0 (held). 13:54 JST.",
+    "note": "Status: SUNSET 2026-11-10: display only. Jan sales $0; Dec sales $9.99; payout confirmed $23.20 pending $0 (held). 16:54 JST.",
     "net_sales_usd": 120.58,
     "paid_out_usd": 0,
     "dashboard_7d_usd": 39.96,
@@ -707,8 +707,8 @@
  },
  "coverage_note": "Status: 34 platforms, 68 social (summary), 6 apps+funnels (ASC 2027-01-01T21:29:27Z), rankings 2027-01-02, TikTok 2027-01-02, LinkedIn 2026-12-14, funnel n=12; Jan costs $0 partial.",
  "currency_note": "USD only. This file contains no non-USD currency amounts.",
- "coverage_status_1line": "Status: 2027-01-02 17:20 JST box refresh; MRR $12.34 verified from metrics 2026-12-22 21:26 JST; revenue/cost/GP and app/social sections carried from the last full build 2027-01-02 13:54 JST.",
- "daily_change_1line": "latest: box refresh 2027-01-02 17:20 JST — MRR re-verified $12.34; other sections from last full build 2027-01-02 13:54 JST.",
+ "coverage_status_1line": "Status: 2027-01-02 17:21 JST box refresh; MRR $12.34 verified from metrics 2026-12-22 21:26 JST; revenue/cost/GP and app/social sections carried from the last full build 2027-01-02 16:54 JST.",
+ "daily_change_1line": "latest: box refresh 2027-01-02 17:21 JST — MRR re-verified $12.34; other sections from last full build 2027-01-02 16:54 JST.",
  "daily_trend_note": "Yesterday to today: Rev $31.81 unchanged; costs $1,617.13, profit -$1,585.32; SEO 5/7; GEO 0; IG 2/3 x6, monk 1/3, app2 missing, Threads 77 unconfirmed, LinkedIn 2/3.",
  "apps_breakdown": [
   {
@@ -719,7 +719,7 @@
    "units": 6,
    "proceeds_usd": 0,
    "period": "2026-12-25 to 2026-12-31 (ASC last 7d)",
-   "note": "Status: ASC last7d imp 502, units 6, Proceeds $0; ASC 28d units 17; active paid subs 4 (ASC 2026-12-04). RevenueCat registrations include server-registered rows. 13:54 JST."
+   "note": "Status: ASC last7d imp 502, units 6, Proceeds $0; ASC 28d units 17; active paid subs 4 (ASC 2026-12-04). RevenueCat registrations include server-registered rows. 16:54 JST."
   },
   {
    "app": "Honne (iOS)",
@@ -729,7 +729,7 @@
    "units": 2,
    "proceeds_usd": 0,
    "period": "2026-12-25 to 2026-12-31 (ASC last 7d)",
-   "note": "Status: ASC last7d imp 215, units 2, Proceeds $0; ASC 28d units 16; active paid subs 2 (ASC 2026-12-04). 13:54 JST."
+   "note": "Status: ASC last7d imp 215, units 2, Proceeds $0; ASC 28d units 16; active paid subs 2 (ASC 2026-12-04). 16:54 JST."
   },
   {
    "app": "Dhamma Quotes (iOS)",
@@ -739,7 +739,7 @@
    "units": 1,
    "proceeds_usd": 0,
    "period": "2026-12-25 to 2026-12-31 (ASC last 7d)",
-   "note": "Status: ASC last7d imp 170, units 1, Proceeds $0; ASC 28d units 10; No subscription-state rows. 13:54 JST."
+   "note": "Status: ASC last7d imp 170, units 1, Proceeds $0; ASC 28d units 10; No subscription-state rows. 16:54 JST."
   },
   {
    "app": "For Better Sleep - Sleep Reset (iOS)",
@@ -749,7 +749,7 @@
    "units": 0,
    "proceeds_usd": 0,
    "period": "2026-12-25 to 2026-12-31 (ASC last 7d)",
-   "note": "Status: ASC last7d imp 39, units 0, Proceeds $0; ASC 28d units 1; active paid subs 0 (ASC 2026-12-04). 13:54 JST."
+   "note": "Status: ASC last7d imp 39, units 0, Proceeds $0; ASC 28d units 1; active paid subs 0 (ASC 2026-12-04). 16:54 JST."
   },
   {
    "app": "Thankful - Gratitude Journal (iOS)",
@@ -759,7 +759,7 @@
    "units": 0,
    "proceeds_usd": 0,
    "period": "2026-12-25 to 2026-12-31 (ASC last 7d)",
-   "note": "Status: ASC last7d imp 67, units 0, Proceeds $0; ASC 28d units 1; No subscription-state rows. 13:54 JST."
+   "note": "Status: ASC last7d imp 67, units 0, Proceeds $0; ASC 28d units 1; No subscription-state rows. 16:54 JST."
   },
   {
    "app": "STUDIO CHERIE (iOS)",
@@ -769,7 +769,7 @@
    "units": 15,
    "proceeds_usd": 0,
    "period": "2026-12-25 to 2026-12-31 (ASC last 7d)",
-   "note": "Status: ASC last7d imp 226, units 15, Proceeds $0; ASC 28d units 16; No subscription-state rows. 13:54 JST."
+   "note": "Status: ASC last7d imp 226, units 15, Proceeds $0; ASC 28d units 16; No subscription-state rows. 16:54 JST."
   }
  ],
  "self_vs_winner": [
@@ -815,13 +815,13 @@
   "impressions": 1219,
   "units": 24,
   "proceeds_usd": 0,
-  "note": "Status: 6-app total impressions 1219, units 24 (ASC first downloads only), Proceeds $0 (apps-metrics-latest 2027-01-01T21:29:27Z). 13:54 JST."
+  "note": "Status: 6-app total impressions 1219, units 24 (ASC first downloads only), Proceeds $0 (apps-metrics-latest 2027-01-01T21:29:27Z). 16:54 JST."
  },
  "rankings": {
   "note": "Measured ranks only. out = not in the measured result set.",
   "seo": {
    "engine": "Google (search snapshot)",
-   "measured_at": "2027-01-02 11:00 JST",
+   "measured_at": "2027-01-02 13:59 JST",
    "anicca_in_top": 1,
    "queries_total": 7,
    "rows": [
@@ -839,7 +839,7 @@
     },
     {
      "query": "affirmation app",
-     "anicca": 4,
+     "anicca": 5,
      "winner": "thevisionboard.app",
      "winner_position": "out"
     },
@@ -886,7 +886,7 @@
   },
   "aso": {
    "source": "iTunes Search API, top 200 per keyword",
-   "measured_at": "2027-01-02 13:55 JST",
+   "measured_at": "2027-01-02 16:55 JST",
    "us": [
     {
      "keyword": "affirmation",
@@ -974,7 +974,7 @@
     },
     {
      "keyword": "buddhist quotes",
-     "anicca": 60,
+     "anicca": 65,
      "winner_position": "out",
      "top1": "Buddha Quotes: Buddhist Wisdom"
     }
@@ -1001,14 +1001,14 @@
     {
      "keyword": "ポジティブ",
      "anicca": "out",
-     "winner_position": 22,
+     "winner_position": 20,
      "top1": "ポジティブ変換 - AIで自己肯定感アップを習慣に"
     },
     {
      "keyword": "感謝",
      "anicca": "out",
-     "winner_position": 19,
-     "top1": "AI日記・ジャーナリング・メンタルケア - Daybloom"
+     "winner_position": 15,
+     "top1": "神棚アプリ - 感謝日記・引き寄せ・お祓い・願いが叶う習慣"
     },
     {
      "keyword": "モチベーション",
@@ -1024,7 +1024,7 @@
     },
     {
      "keyword": "仏教",
-     "anicca": 34,
+     "anicca": 33,
      "winner_position": "out",
      "top1": "ぶっかつ - 仏教で心を整える仏活アプリ"
     },
@@ -1038,7 +1038,7 @@
      "keyword": "ヴィパッサナー",
      "anicca": 9,
      "winner_position": "out",
-     "top1": "MindTime: 瞑想タイマー"
+     "top1": "ミッター・タイマー：瞑想タイマー"
     },
     {
      "keyword": "仏教 名言",
@@ -1056,18 +1056,18 @@
    "winner": "I am (id 874656917)"
   },
   "geo": {
-   "source": "Pollinations keyless-llm-api (gpt-oss-20b), 8 prompts, 8 answered; complete batch 2027-01-02 10:57 JST",
-   "measured_at": "2027-01-02 10:57 JST",
+   "source": "Pollinations keyless-llm-api (gpt-oss-20b), 8 prompts, 8 answered; complete batch 2027-01-02 13:57 JST",
+   "measured_at": "2027-01-02 13:57 JST",
    "recommended": 0,
    "recommended_of": 8,
    "cited": 0,
    "cited_of": 8,
-   "winners": "anicca 0 mentioned, 0 cited; ThinkUp first 0/8 (); en06 Mantra first; en01, en02, en03, en04, en05, jp01, jp02 no brands"
+   "winners": "anicca 0 mentioned, 0 cited; ThinkUp first 0/8 (); en01 Motion first; en02, en03, en04, en05, en06, jp01, jp02 no brands"
   }
  },
  "app_store_analytics": {
   "source": "App Store Connect Analytics Reports",
-  "measured_at": "2027-01-02T07:23:48.669Z",
+  "measured_at": "2027-01-02T07:10:45.253Z",
   "period": {
    "start_date": "2026-12-25",
    "end_date": "2026-12-31",
@@ -91491,7 +91491,7 @@
   "anicca_ios": {
    "status": "ok",
    "source": "Mixpanel Raw Event Export API",
-   "observed_at": "2027-01-02T07:23:50.791Z",
+   "observed_at": "2027-01-02T07:10:47.288Z",
    "app_id": "ai.anicca.app.ios",
    "app_environment": "production",
    "data_from": "2026-12-25",
@@ -91700,83 +91700,83 @@
       "distinct_users": 12,
       "exit_rate_pct": null,
       "label": "Install / first open (app_opened)",
-      "pct_of_first_open": 100,
+      "pct_of_first_open": 100.0,
       "status": "measured",
       "step_id": "first_open",
       "note": "Mixpanel first-open cohort = 100 (normalized). App Store Connect first-time downloads are a separate system (1 in this window) and are not the cohort base."
      },
      {
-      "continuation_rate_pct": 100,
+      "continuation_rate_pct": 100.0,
       "distinct_users": 12,
-      "exit_rate_pct": 0,
+      "exit_rate_pct": 0.0,
       "label": "Onboarding start (onboarding_started)",
-      "pct_of_first_open": 100,
+      "pct_of_first_open": 100.0,
       "status": "measured",
       "step_id": "onboarding_started"
      },
      {
-      "continuation_rate_pct": 100,
+      "continuation_rate_pct": 100.0,
       "distinct_users": 12,
-      "exit_rate_pct": 0,
+      "exit_rate_pct": 0.0,
       "label": "Goal (screen: onboarding.goal)",
-      "pct_of_first_open": 100,
+      "pct_of_first_open": 100.0,
       "status": "measured",
       "step_id": "goal"
      },
      {
-      "continuation_rate_pct": 100,
+      "continuation_rate_pct": 100.0,
       "distinct_users": 12,
-      "exit_rate_pct": 0,
+      "exit_rate_pct": 0.0,
       "label": "Plan reveal / first affirmation (screen: onboarding.plan_reveal in builds 816-818, onboarding.first_affirmation in builds 820-822; same step, screen_id renamed between builds)",
-      "pct_of_first_open": 100,
+      "pct_of_first_open": 100.0,
       "status": "measured",
       "step_id": "plan_reveal",
       "note": "Both build generations merged under the fixed counting: 12/12. The old section's 17-user figure for this step was a single-generation instrumentation gap, not exits."
      },
      {
-      "continuation_rate_pct": 100,
+      "continuation_rate_pct": 100.0,
       "distinct_users": 12,
-      "exit_rate_pct": 0,
+      "exit_rate_pct": 0.0,
       "label": "Notification times / reminder schedule (screens: onboarding.nudge_times + onboarding.reminder_schedule)",
-      "pct_of_first_open": 100,
+      "pct_of_first_open": 100.0,
       "status": "measured",
       "step_id": "nudge_times",
       "note": "Union of both build generations' screens for the same step."
      },
      {
-      "continuation_rate_pct": 100,
+      "continuation_rate_pct": 100.0,
       "distinct_users": 12,
-      "exit_rate_pct": 0,
+      "exit_rate_pct": 0.0,
       "label": "Notifications screen (screen: onboarding.notifications)",
-      "pct_of_first_open": 100,
+      "pct_of_first_open": 100.0,
       "status": "measured",
       "step_id": "screen_notifications"
      },
      {
-      "continuation_rate_pct": 100,
+      "continuation_rate_pct": 100.0,
       "distinct_users": 12,
-      "exit_rate_pct": 0,
+      "exit_rate_pct": 0.0,
       "label": "Notification permission (notification_permission_result)",
-      "pct_of_first_open": 100,
+      "pct_of_first_open": 100.0,
       "status": "measured",
       "step_id": "notification_permission",
       "note": "Reached the permission step: 12. First result per user: allowed 2 (16.7% of cohort), denied 9, skipped 1. The pre-fix 8.0% allowed figure used the contaminated n=25 cohort and is retired."
      },
      {
-      "continuation_rate_pct": 100,
+      "continuation_rate_pct": 100.0,
       "distinct_users": 12,
-      "exit_rate_pct": 0,
+      "exit_rate_pct": 0.0,
       "label": "Onboarding completed (onboarding_completed)",
-      "pct_of_first_open": 100,
+      "pct_of_first_open": 100.0,
       "status": "measured",
       "step_id": "onboarding_completed"
      },
      {
-      "continuation_rate_pct": 100,
+      "continuation_rate_pct": 100.0,
       "distinct_users": 12,
-      "exit_rate_pct": 0,
+      "exit_rate_pct": 0.0,
       "label": "First affirmation viewed (first value experience)",
-      "pct_of_first_open": 100,
+      "pct_of_first_open": 100.0,
       "status": "measured",
       "step_id": "first_affirmation_viewed"
      },
@@ -91790,9 +91790,9 @@
       "step_id": "paywall_view"
      },
      {
-      "continuation_rate_pct": 10,
+      "continuation_rate_pct": 10.0,
       "distinct_users": 1,
-      "exit_rate_pct": 90,
+      "exit_rate_pct": 90.0,
       "label": "Purchase start (purchase_started)",
       "pct_of_first_open": 8.3,
       "status": "measured",
@@ -91800,11 +91800,11 @@
       "note": "Continuation/exit computed against the paywall step (1 of 10)."
      },
      {
-      "continuation_rate_pct": 0,
+      "continuation_rate_pct": 0.0,
       "distinct_users": 0,
-      "exit_rate_pct": 100,
+      "exit_rate_pct": 100.0,
       "label": "Purchase completed / new paid subscriptions (window)",
-      "pct_of_first_open": 0,
+      "pct_of_first_open": 0.0,
       "status": "measured",
       "step_id": "purchase_completed",
       "note": "0 confirmed by App Store Connect + RevenueCat. The 98 client purchase_completed events in Mixpanel carry no app/environment properties (legacy/test rows) and are excluded under the fixed counting definition (funnel_eval F5 reads purchase_result result=success only)."
@@ -91814,7 +91814,7 @@
       "distinct_users": 0,
       "exit_rate_pct": null,
       "label": "Trial starts (window)",
-      "pct_of_first_open": 0,
+      "pct_of_first_open": 0.0,
       "status": "measured",
       "step_id": "trial_starts",
       "note": "RevenueCat: 0 trial starts in the window."
@@ -91824,7 +91824,7 @@
       "distinct_users": 0,
       "exit_rate_pct": null,
       "label": "Review prompt shown (rating_store_review_requested)",
-      "pct_of_first_open": 0,
+      "pct_of_first_open": 0.0,
       "status": "measured",
       "step_id": "review_prompt_shown",
       "note": "Measured zero: no rating prompt event fired anywhere in the 2026-11-04..2026-11-11 export (all apps, all environments). The prompt sits after the value experience by design (ReviewPromptPolicy), parallel to the paywall rather than nested under the purchase steps; listed last for that reason."
@@ -91837,8 +91837,8 @@
  },
  "store_funnel": {
   "version": 1,
-  "observed_at": "2027-01-02 17:20 JST",
-  "observed_at_iso": "2027-01-02T17:20:41.768691+09:00",
+  "observed_at": "2027-01-02 17:21 JST",
+  "observed_at_iso": "2027-01-02T17:21:10.405488+09:00",
   "dashboard": "https://aniccaai.com/open/",
   "sources": {
    "asc": "App Store Connect Analytics (Discovery and Downloads Standard) already on this dashboard; first-time downloads are Apple first-time units, not RevenueCat new customers.",
@@ -91847,7 +91847,7 @@
   },
   "windows": {
    "asc": {
-    "measured_at": "2027-01-02T07:23:48.669Z",
+    "measured_at": "2027-01-02T07:10:45.253Z",
     "period": "2026-12-25 to 2026-12-31",
     "note": "rebuilt from app_store_analytics in this refresh"
    },
@@ -91894,7 +91894,7 @@
      "trial_starts_window": null,
      "revenue_window_usd": null,
      "transactions_window": null,
-     "refreshed_at": "2027-01-02 17:20 JST",
+     "refreshed_at": "2027-01-02 17:21 JST",
      "note": "Charts mark the current day incomplete; those points are excluded. A blank value means RevenueCat returned no complete point for that measure, or the app has no separate RevenueCat segment."
     },
     "coverage": {
@@ -91944,7 +91944,7 @@
      "trial_starts_window": 1.0,
      "revenue_window_usd": null,
      "transactions_window": null,
-     "refreshed_at": "2027-01-02 17:20 JST",
+     "refreshed_at": "2027-01-02 17:21 JST",
      "note": "Charts mark the current day incomplete; those points are excluded. A blank value means RevenueCat returned no complete point for that measure, or the app has no separate RevenueCat segment."
     },
     "coverage": {
@@ -92039,7 +92039,7 @@
      "trial_starts_window": null,
      "revenue_window_usd": null,
      "transactions_window": null,
-     "refreshed_at": "2027-01-02 17:20 JST",
+     "refreshed_at": "2027-01-02 17:21 JST",
      "note": "Charts mark the current day incomplete; those points are excluded. A blank value means RevenueCat returned no complete point for that measure, or the app has no separate RevenueCat segment."
     },
     "coverage": {
@@ -92148,11 +92148,11 @@
    "RevenueCat new customers are not installs and are not shown as the install step.",
    "Paid conversions in the last 28 days are not a single RevenueCat count here; 28-day proceeds are $0 on all six apps, and paid subscription counts are stock.",
    "Renewals are not a separate published number; churned actives and active subscriptions stand in for retention.",
-   "2027-01-02 17:20 JST: App Store impressions / page views / first-time downloads rebuilt from the 2026-12-25 to 2026-12-31 window. RevenueCat rows are unchanged from the 2026-11-11 13:53 JST build.",
-   "2027-01-02 17:20 JST: RevenueCat charts read from metrics.json (observed 2026-12-29T11:59:10Z, window 2026-11-30 to 2026-12-29 (daily))."
+   "2027-01-02 17:21 JST: App Store impressions / page views / first-time downloads rebuilt from the 2026-12-25 to 2026-12-31 window. RevenueCat rows are unchanged from the 2026-11-11 13:53 JST build.",
+   "2027-01-02 17:21 JST: RevenueCat charts read from metrics.json (observed 2026-12-29T11:59:10Z, window 2026-11-30 to 2026-12-29 (daily))."
   ],
   "revenuecat_carried_from": "2026-11-11 13:53 JST",
-  "revenuecat_refreshed_at": "2027-01-02 17:20 JST",
+  "revenuecat_refreshed_at": "2027-01-02 17:21 JST",
   "revenuecat_refreshed_apps": 3,
   "revenuecat_stale_apps": [
    "Dhamma Quotes",
@@ -92205,7 +92205,7 @@
       "window": "2026-11-04 to 2026-11-10",
       "status": "measured",
       "value": 334,
-      "pct_of_impressions": 100
+      "pct_of_impressions": 100.0
      },
      {
       "step_id": "page_views",
@@ -92233,7 +92233,7 @@
       "window": "2026-11-04 to 2026-11-10",
       "status": "measured",
       "value": 12,
-      "pct_of_first_open": 100,
+      "pct_of_first_open": 100.0,
       "note": "Distinct physical-device users whose first production app_opened fell in the window (steps counted through 2026-11-11). A different count from store downloads: it includes TestFlight/reinstall/earlier-install users. Virtual devices (iPhone99,x) and simulator excluded."
      },
      {
@@ -92243,7 +92243,7 @@
       "window": "2026-11-04 to 2026-11-10",
       "status": "measured",
       "value": 12,
-      "pct_of_first_open": 100
+      "pct_of_first_open": 100.0
      },
      {
       "step_id": "screen_goal",
@@ -92252,7 +92252,7 @@
       "window": "2026-11-04 to 2026-11-10",
       "status": "measured",
       "value": 12,
-      "pct_of_first_open": 100
+      "pct_of_first_open": 100.0
      },
      {
       "step_id": "screen_plan_step",
@@ -92261,7 +92261,7 @@
       "window": "2026-11-04 to 2026-11-10",
       "status": "measured",
       "value": 12,
-      "pct_of_first_open": 100
+      "pct_of_first_open": 100.0
      },
      {
       "step_id": "screen_reminder_step",
@@ -92270,7 +92270,7 @@
       "window": "2026-11-04 to 2026-11-10",
       "status": "measured",
       "value": 12,
-      "pct_of_first_open": 100
+      "pct_of_first_open": 100.0
      },
      {
       "step_id": "screen_notifications",
@@ -92279,7 +92279,7 @@
       "window": "2026-11-04 to 2026-11-10",
       "status": "measured",
       "value": 12,
-      "pct_of_first_open": 100
+      "pct_of_first_open": 100.0
      },
      {
       "step_id": "notification_allowed",
@@ -92298,7 +92298,7 @@
       "window": "2026-11-04 to 2026-11-10",
       "status": "measured",
       "value": 12,
-      "pct_of_first_open": 100
+      "pct_of_first_open": 100.0
      },
      {
       "step_id": "review_prompt_shown",
@@ -92384,7 +92384,7 @@
       "window": "2026-11-04 to 2026-11-10",
       "status": "measured",
       "value": 147,
-      "pct_of_impressions": 100
+      "pct_of_impressions": 100.0
      },
      {
       "step_id": "page_views",
@@ -92402,7 +92402,7 @@
       "window": "2026-11-04 to 2026-11-10",
       "status": "measured",
       "value": 0,
-      "pct_of_impressions": 0
+      "pct_of_impressions": 0.0
      },
      {
       "step_id": "first_open",
@@ -92451,7 +92451,7 @@
       "window": "2026-11-04 to 2026-11-10",
       "status": "measured",
       "value": 210,
-      "pct_of_impressions": 100
+      "pct_of_impressions": 100.0
      },
      {
       "step_id": "page_views",
@@ -92518,7 +92518,7 @@
       "window": "2026-11-04 to 2026-11-10",
       "status": "measured",
       "value": 112,
-      "pct_of_impressions": 100
+      "pct_of_impressions": 100.0
      },
      {
       "step_id": "page_views",
@@ -92527,7 +92527,7 @@
       "window": "2026-11-04 to 2026-11-10",
       "status": "measured",
       "value": 0,
-      "pct_of_impressions": 0
+      "pct_of_impressions": 0.0
      },
      {
       "step_id": "downloads",
@@ -92536,7 +92536,7 @@
       "window": "2026-11-04 to 2026-11-10",
       "status": "measured",
       "value": 0,
-      "pct_of_impressions": 0
+      "pct_of_impressions": 0.0
      },
      {
       "step_id": "first_open",
@@ -92585,7 +92585,7 @@
       "window": "2026-11-04 to 2026-11-10",
       "status": "measured",
       "value": 111,
-      "pct_of_impressions": 100
+      "pct_of_impressions": 100.0
      },
      {
       "step_id": "page_views",
@@ -92603,7 +92603,7 @@
       "window": "2026-11-04 to 2026-11-10",
       "status": "measured",
       "value": 0,
-      "pct_of_impressions": 0
+      "pct_of_impressions": 0.0
      },
      {
       "step_id": "first_open",
@@ -92652,7 +92652,7 @@
       "window": "2026-11-04 to 2026-11-10",
       "status": "measured",
       "value": 108,
-      "pct_of_impressions": 100
+      "pct_of_impressions": 100.0
      },
      {
       "step_id": "page_views",
@@ -92801,7 +92801,7 @@
  "source_month": "2026-11",
  "source_updated_at": "2026-12-22 21:26 JST",
  "box_refresh": {
-  "at": "2027-01-02 17:20 JST",
+  "at": "2027-01-02 17:21 JST",
   "by": "box refresh_open_data.py (T1211-1430-DASH-OPEN-REFRESH)",
   "runner": "box",
   "mrr_usd": 12.34,
@@ -92818,9 +92818,9 @@
    "social_summary",
    "store_funnel"
   ],
-  "full_build_at": "2027-01-02 13:54 JST",
+  "full_build_at": "2027-01-02 16:54 JST",
   "full_build_by": "anicca-open-dashboard-loop scheduled frame",
-  "note": "updated_at + MRR re-verified by the box runner; revenue/cost/GP and the app/social/winner sections are carried from the last full build (2027-01-02 13:54 JST, anicca-open-dashboard-loop scheduled frame); this refresh does not rebuild them.",
+  "note": "updated_at + MRR re-verified by the box runner; revenue/cost/GP and the app/social/winner sections are carried from the last full build (2027-01-02 16:54 JST, anicca-open-dashboard-loop scheduled frame); this refresh does not rebuild them.",
   "bank": {
    "jpy": 323315,
    "as_of": "2026-11-26 08:44 JST",
@@ -92847,12 +92847,12 @@
   "note": "Verified participant ratings unavailable."
  },
  "staleness": {
-  "generated_at": "2027-01-02 17:20 JST",
+  "generated_at": "2027-01-02 17:21 JST",
   "thresholds_hours": {
    "fresh": 24,
    "stale": 72
   },
-  "worst_age_hours": 1409.3,
+  "worst_age_hours": 1409.4,
   "stale_sections": [
    "product_analytics.anicca_ios.funnel",
    "rankings.seo.gsc",
@@ -92874,37 +92874,37 @@
   "sections": [
    {
     "section": "app_store_analytics",
-    "as_of": "2027-01-02T07:23:48.669Z",
-    "age_hours": 0.9,
+    "as_of": "2027-01-02T07:10:45.253Z",
+    "age_hours": 1.2,
     "status": "fresh"
    },
    {
     "section": "product_analytics.anicca_ios",
-    "as_of": "2027-01-02T07:23:50.791Z",
-    "age_hours": 0.9,
+    "as_of": "2027-01-02T07:10:47.288Z",
+    "age_hours": 1.2,
     "status": "fresh"
    },
    {
     "section": "product_analytics.anicca_ios.funnel",
     "as_of": "2026-11-12",
-    "age_hours": 1241.3,
+    "age_hours": 1241.4,
     "status": "stale"
    },
    {
     "section": "rankings.seo",
-    "as_of": "2027-01-02 11:00 JST",
-    "age_hours": 6.3,
+    "as_of": "2027-01-02 13:59 JST",
+    "age_hours": 3.4,
     "status": "fresh"
    },
    {
     "section": "rankings.seo.gsc",
     "as_of": "2026-11-05",
-    "age_hours": 1409.3,
+    "age_hours": 1409.4,
     "status": "stale"
    },
    {
     "section": "store_funnel",
-    "as_of": "2027-01-02 17:20 JST",
+    "as_of": "2027-01-02 17:21 JST",
     "age_hours": 0.0,
     "status": "stale",
     "oldest_as_of": "2026-11-11 13:53 JST",
@@ -92949,12 +92949,12 @@
    }
   ]
  },
- "full_build_at": "2027-01-02 13:54 JST",
+ "full_build_at": "2027-01-02 16:54 JST",
  "full_build_by": "anicca-open-dashboard-loop scheduled frame",
- "loop_late_hours": 3.4,
+ "loop_late_hours": 0.5,
  "loop_late": false,
  "verification": {
-  "at": "2027-01-02 17:20 JST",
+  "at": "2027-01-02 17:21 JST",
   "ok": true,
   "problems": [],
   "checked": [
