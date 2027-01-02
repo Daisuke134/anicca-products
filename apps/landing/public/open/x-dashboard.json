@@ -1,22 +1,22 @@
 {
-  "generated_at": "2027-01-02 20:51 JST",
+  "generated_at": "2027-01-03 04:49 JST",
   "account": "diceai0",
   "followers": {
     "diceai0": {
       "handle": "diceai0",
-      "current": 1891,
-      "as_of": "2027-01-02 20:51 JST",
+      "current": 1889,
+      "as_of": "2027-01-03 04:49 JST",
       "change_1d": -7,
       "change_1d_from": {
-        "at": "2027-01-01 20:42 JST",
-        "followers": 1898
+        "at": "2027-01-02 02:50 JST",
+        "followers": 1896
       },
-      "change_7d": -17,
+      "change_7d": -19,
       "change_7d_from": {
         "at": "2026-12-26 20:42 JST",
         "followers": 1908
       },
-      "change_30d": 103,
+      "change_30d": 101,
       "change_30d_from": {
         "at": "2026-11-30 20:40 JST",
         "followers": 1788
@@ -133,6 +133,10 @@
         {
           "at": "2027-01-02 20:51",
           "followers": 1891
+        },
+        {
+          "at": "2027-01-03 04:49",
+          "followers": 1889
         }
       ]
     },
@@ -212,10 +216,18 @@
     }
   },
   "window_7d": {
-    "from": "2026-12-26 20:51 JST",
-    "to": "2027-01-02 20:51 JST",
-    "originals": 45,
+    "from": "2026-12-27 04:49 JST",
+    "to": "2027-01-03 04:49 JST",
+    "originals": 42,
     "originals_per_day": [
+      {
+        "date": "2027-01-03",
+        "originals": 0,
+        "JA": 0,
+        "EN": 0,
+        "other": 0,
+        "build_in_public": 0
+      },
       {
         "date": "2027-01-02",
         "originals": 8,
@@ -266,22 +278,14 @@
       },
       {
         "date": "2026-12-27",
-        "originals": 4,
+        "originals": 2,
         "JA": 1,
-        "EN": 3,
-        "other": 0,
-        "build_in_public": 0
-      },
-      {
-        "date": "2026-12-26",
-        "originals": 1,
-        "JA": 0,
         "EN": 1,
         "other": 0,
         "build_in_public": 0
       }
     ],
-    "median_views": 58,
+    "median_views": 58.5,
     "median_likes": 0,
     "median_bookmarks": 0,
     "by_lang_media": [
@@ -294,8 +298,8 @@
       },
       {
         "group": "EN/text",
-        "n": 12,
-        "median_views": 55,
+        "n": 9,
+        "median_views": 52,
         "median_likes": 0,
         "median_bookmarks": 0
       },
@@ -344,20 +348,6 @@
         "text": "元気な日ほど、体のことは頭にありません。 風邪をひいて寝こんだ朝に、昨日まで歩けたことがありがたかった、と気づく。 家族といると一人になりたくなり、一人になると"
       },
       {
-        "id": "2136801576589111544",
-        "url": "https://x.com/diceai0/status/2136801576589111544",
-        "posted_at_jst": "2026-12-26 21:29",
-        "lang": "EN",
-        "media": "text",
-        "format": "original+text",
-        "views": 292,
-        "likes": 5,
-        "reposts": 0,
-        "bookmarks": 2,
-        "replies": 1,
-        "text": "Most suffering starts the second we turn a passing thought into \"me.\" In the Dis"
-      },
-      {
         "id": "2138935453231595896",
         "url": "https://x.com/diceai0/status/2138935453231595896",
         "posted_at_jst": "2027-01-01 18:48",
@@ -370,6 +360,20 @@
         "bookmarks": 0,
         "replies": 0,
         "text": "お正月の集まりから帰って、 あの一言だけが頭に残っていませんか。 楽しかった時間のほうがずっと長かったのに、 心は、その一言だけを何度も再生します。 法句経1は"
+      },
+      {
+        "id": "2138963196002107780",
+        "url": "https://x.com/diceai0/status/2138963196002107780",
+        "posted_at_jst": "2027-01-01 20:39",
+        "lang": "JA",
+        "media": "text",
+        "format": "original+text",
+        "views": 179,
+        "likes": 2,
+        "reposts": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "text": "お正月休みが終わっていくのが、さみしい夜。 終わるから、さみしい。 でも、終わるからこそ、この数日が大切だった。 法句経277は説きます。 「すべてのつくられた"
       }
     ],
     "worst": [
@@ -380,7 +384,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 4,
+        "views": 24,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -424,7 +428,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 4,
+        "views": 24,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -480,8 +484,8 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 122,
-        "likes": 1,
+        "views": 169,
+        "likes": 2,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
@@ -514,8 +518,8 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 33,
-        "likes": 0,
+        "views": 46,
+        "likes": 1,
         "reposts": 0,
         "bookmarks": 1,
         "replies": 1,
@@ -534,7 +538,7 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 49,
+        "views": 58,
         "likes": 1,
         "reposts": 0,
         "bookmarks": 0,
@@ -554,7 +558,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 42,
+        "views": 51,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -574,18 +578,18 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 56,
+        "views": 59,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
-        "text": "「なんで私ばっかり片付けてるんだろう。」 お正月二日目の朝、台所で そうつぶやきそうになる人へ。 法句経223は説きます。 「怒らないことによって怒りに勝ち、善によって不善に勝ち、布施によってもの惜しさに勝て。」（当訳・抜粋） 言い返す前に、お茶を一杯いれて、だれかに渡してみる。",
+        "text": "「なんで私ばっかり片付けてるんだろう。」 お正月二日目の朝、台所で そうつぶやきそうになる人へ。 法��経223は説きます。 「怒らないことによって怒りに勝ち、善によって不善に勝ち、布施によってもの惜しさに勝て。」（当訳・抜粋） 言い返す前に、お茶を一杯いれて、だれかに渡してみる",
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
         "build_in_public": false,
         "copies": null,
-        "full_text": "「なんで私ばっかり片付けてるんだろう。」\n\nお正月二日目の朝、台所で\nそうつぶやきそうになる人へ。\n\n法句経223は説きます。\n「怒らないことによって怒りに勝ち、善によって不善に勝ち、布施によってもの惜しさに勝て。」（当訳・抜粋）\n\n言い返す前に、お茶を一杯いれて、だれかに渡してみる。\nそれも、小さな布施です。\n\n今朝、だれに一杯いれますか？"
+        "full_text": "「なんで私ばっかり片付けてるんだろう。」\n\nお正月二日目の朝、台所で\nそうつぶやきそうになる人へ。\n\n法��経223は説きます。\n「怒らないことによって怒りに勝ち、善によって不善に勝ち、布施によってもの惜しさに勝て。」（当訳・抜粋）\n\n言い返す前に、お茶を一杯いれて、だれかに渡してみる。\nそれも、小さな布施です。\n\n今朝、だれに一杯いれますか？"
       },
       {
         "id": "2139085623944167428",
@@ -594,7 +598,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 41,
+        "views": 45,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -614,7 +618,7 @@
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 54,
+        "views": 55,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
@@ -1320,88 +1324,28 @@
         "build_in_public": false,
         "copies": null,
         "full_text": "A restless mind is not a failed meditation. It is something to know.\n\nIn the Discourse on the Foundations of Mindfulness, the Buddha calls the four foundations of mindfulness the one way for purifying beings, for overcoming sorrow and lamentation, and for ending pain and grief"
-      },
-      {
-        "id": "2136893295464784107",
-        "url": "https://x.com/diceai0/status/2136893295464784107",
-        "posted_at_jst": "2026-12-27 03:33",
-        "lang": "EN",
-        "media": "text",
-        "format": "original+text",
-        "views": 59,
-        "likes": 0,
-        "reposts": 0,
-        "bookmarks": 0,
-        "replies": 1,
-        "text": "The sharpest pain in a bad mood is the quiet belief that it will stay like this. In Dhammapada 277, the Buddha points straight at the exit: ",
-        "assets": [],
-        "asset_path": null,
-        "asset_status": "none",
-        "build_in_public": false,
-        "copies": null,
-        "full_text": "The sharpest pain in a bad mood is the quiet belief that it will stay like this.\n\nIn Dhammapada 277, the Buddha points straight at the exit: \"All conditioned things are impermanent.\" When one sees this with wisdom, one turns away from suffering. This is the path to purity (our"
-      },
-      {
-        "id": "2136847452778971142",
-        "url": "https://x.com/diceai0/status/2136847452778971142",
-        "posted_at_jst": "2026-12-27 00:31",
-        "lang": "EN",
-        "media": "text",
-        "format": "original+text",
-        "views": 56,
-        "likes": 0,
-        "reposts": 0,
-        "bookmarks": 0,
-        "replies": 1,
-        "text": "Letting go in Buddhism is not forcing yourself to feel nothing. It is seeing an urge clearly and choosing not to obey it. In the Dhammacakka",
-        "assets": [],
-        "asset_path": null,
-        "asset_status": "none",
-        "build_in_public": false,
-        "copies": null,
-        "full_text": "Letting go in Buddhism is not forcing yourself to feel nothing. It is seeing an urge clearly and choosing not to obey it.\n\nIn the Dhammacakkappavattana Sutta, the ending of suffering is described as the fading away of craving: giving it up, relinquishing it, releasing it, not"
-      },
-      {
-        "id": "2136801576589111544",
-        "url": "https://x.com/diceai0/status/2136801576589111544",
-        "posted_at_jst": "2026-12-26 21:29",
-        "lang": "EN",
-        "media": "text",
-        "format": "original+text",
-        "views": 292,
-        "likes": 5,
-        "reposts": 0,
-        "bookmarks": 2,
-        "replies": 1,
-        "text": "Most suffering starts the second we turn a passing thought into \"me.\" In the Discourse on the Characteristic of Not-Self (SN 22.59), the Bud",
-        "assets": [],
-        "asset_path": null,
-        "asset_status": "none",
-        "build_in_public": false,
-        "copies": null,
-        "full_text": "Most suffering starts the second we turn a passing thought into \"me.\"\n\nIn the Discourse on the Characteristic of Not-Self (SN 22.59), the Buddha points directly at form, feeling, perception, choices, and consciousness: \"This is not mine, this I am not, this is not my self\" (our"
       }
     ],
     "languages": {
       "JA": {
         "originals": 24,
-        "share_pct": 53.3,
+        "share_pct": 57.1,
         "originals_per_day": 3.43,
         "median_views": 64,
         "median_likes": 1,
         "median_bookmarks": 0,
-        "total_views": 2219,
+        "total_views": 2291,
         "build_in_public": 1,
         "followers_gained": null
       },
       "EN": {
-        "originals": 21,
-        "share_pct": 46.7,
-        "originals_per_day": 3.0,
-        "median_views": 54,
+        "originals": 18,
+        "share_pct": 42.9,
+        "originals_per_day": 2.57,
+        "median_views": 51.5,
         "median_likes": 0,
         "median_bookmarks": 0,
-        "total_views": 1333,
+        "total_views": 960,
         "build_in_public": 2,
         "followers_gained": null
       }
@@ -1441,6 +1385,10 @@
     ],
     "per_day": [
       {
+        "date": "2027-01-03",
+        "count": 0
+      },
+      {
         "date": "2027-01-02",
         "count": 1
       },
@@ -1466,10 +1414,6 @@
       },
       {
         "date": "2026-12-27",
-        "count": 0
-      },
-      {
-        "date": "2026-12-26",
         "count": 0
       }
     ],
@@ -1650,8 +1594,8 @@
         "url": "https://x.com/diceai0/status/2139299408160096745",
         "posted_at_jst": "2027-01-02 18:54",
         "text": "仕事が立て込んでいるときには　休みが欲しいと思う。\n\n休みが続くと　働ける毎日が\nどれほどありがたかったかに気づく。\n\n部屋が静かなときには\n外のにぎやかさが恋しくなる。\n\n人の声に囲まれると\nひとりで座れる時間がほしくなる。\n\n人は　まだ手にしていないものには敏感なのに\nいま手元にあるものには\n気づきにくくなってしまうものです。\n\n法句経277には「すべてのつくられたものは無常である」とあります。\n（パーリ語原文からの当訳）\n\nいま目の前にあるものが　いつまでも同じ姿で\nそばにいてくれるとは限りません。\n\nだからこそ　なくしてから惜しむのではなく\nあるうちに味わうことが大切なのです。\n\n朝いちばんの湯気。窓から入る光。\n自分で歩いて行ける道。夜に横になれる布団。\n今日も変わらず動いているこの身体。\n\nそんな何でもない一日が、あとで振り返ったとき\nいちばん満ちていた\n時間だったとわかるのかもしれません。\n\nほしいものを追いかけて頑張ることも大切です。\n\nけれど　もう手元にあるものに\n目を向ける時間も大切にしてください。\n\n暮らしには　手に入れることで満ちる幸せと\n気づくことで満ちる幸せがあります。\n\nあとのほうを忘れると　どれだけ手に入れても\n心は足りないままです。\n\nなくしてから大切だったと知るのではなく\n大切なものがある今を\nていねいに生きたいものですね。",
-        "views": 122,
-        "likes": 1,
+        "views": 169,
+        "likes": 2,
         "bookmarks": 0,
         "reposts": 0,
         "replies": 0,
@@ -1720,7 +1664,7 @@
         "url": "https://x.com/diceai0/status/2139327907872882900",
         "posted_at_jst": "2027-01-02 20:48",
         "text": "\"The mind is hard to restrain, light, and lands wherever it wishes. Training the mind is good; a trained mind brings happiness.\"\n\nDhammapada 35\n\nJanuary is still the middle of winter. You do not have to become someone new today. Warm your hands, sit for one quiet minute, and let this day be enough.",
-        "views": 4,
+        "views": 24,
         "likes": 0,
         "bookmarks": 0,
         "reposts": 0,
