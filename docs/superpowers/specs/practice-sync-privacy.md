@@ -8,4 +8,8 @@
 - 集計の末日は指定日、指定がなければ最新の記録日。その日を含む7日間とその前の7日間を比べる。
 - [日英の既存提案](https://github.com/Daisuke134/anicca-products/pull/1503)に沿い、[初回の紹介元質問](https://github.com/Daisuke134/anicca/blob/ab53369535/apps/mobile/anicca-ios/aniccaios/V13/Elder/ElderFirstMinuteView.swift)と[通知の受信・開封計測](https://github.com/Daisuke134/anicca/blob/ab53369535/apps/mobile/anicca-ios/aniccaios/Notifications/NotificationEngagementTracker.swift)および[識別子の統合](https://github.com/Daisuke134/anicca/blob/ab53369535/apps/mobile/anicca-ios/aniccaios/Notifications/PostHogIdentity.swift)を説明する。現行の依存にないSuperwallは外す。[1.12.9の記録](https://github.com/Daisuke134/anicca/blob/main/docs/app-store/1.12.9-privacy.md)が確認したSingular SDKの削除に限って記載し、事業者間の転送については断定しない。[iOS申告修正](https://github.com/Daisuke134/anicca/pull/10614)と先行PR本体は変更しない。
 
+- [日次計画の送信](https://github.com/Daisuke134/anicca/blob/57154a3822eb1629a50406f9250865c039331cf6/apps/mobile/anicca-ios/aniccaios/V13/Elder/ElderRecord.swift#L196-L247)は利用分析、実践同期、学習とは別。初期設定で有効。「今はしない」で新規依頼を止め、自動時刻の保存では拒否を解除しない。鐘のくじは「まかせる」を押した場合のみ。手動時刻を全員の停止手段として案内しない。
+- 対応版の計画では今日がつらい日か、当日までの7日間の気づき・善行・瞑想分数・五戒の合計と各実践の連続日数を扱う。五戒の日別と合計は全問回答日の守れた数、連続は全問を守れた日。本人用の同期集計は回答数と守れた数を分け、利用分析では五戒を終えたときの守れた数と紹介元の回答またはスキップを説明する。
+- [計画の生成](https://github.com/Daisuke134/anicca/blob/57154a3822eb1629a50406f9250865c039331cf6/models/manager/product/elder_plan.py)では、当方のサーバーからOpenRouter経由でAnthropicへ渡す。時差、本人の識別子、戒ごとの回答をモデルに渡さない。週の法話の条件とは区別する。
+
 両言語の説明を `node --test apps/landing/test/practice-privacy.test.mjs` で検査する。
