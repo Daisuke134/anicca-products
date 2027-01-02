@@ -1,20 +1,20 @@
 {
-  "generated_at": "2027-01-02 20:39 JST",
+  "generated_at": "2027-01-02 20:51 JST",
   "account": "diceai0",
   "followers": {
     "diceai0": {
       "handle": "diceai0",
       "current": 1891,
-      "as_of": "2027-01-02 20:39 JST",
+      "as_of": "2027-01-02 20:51 JST",
       "change_1d": -7,
       "change_1d_from": {
-        "at": "2027-01-01 20:38 JST",
+        "at": "2027-01-01 20:42 JST",
         "followers": 1898
       },
-      "change_7d": -16,
+      "change_7d": -17,
       "change_7d_from": {
-        "at": "2026-12-26 19:16 JST",
-        "followers": 1907
+        "at": "2026-12-26 20:42 JST",
+        "followers": 1908
       },
       "change_30d": 103,
       "change_30d_from": {
@@ -22,10 +22,6 @@
         "followers": 1788
       },
       "series_7d": [
-        {
-          "at": "2026-12-26 20:42",
-          "followers": 1908
-        },
         {
           "at": "2026-12-27 07:17",
           "followers": 1906
@@ -133,6 +129,10 @@
         {
           "at": "2027-01-02 20:39",
           "followers": 1891
+        },
+        {
+          "at": "2027-01-02 20:51",
+          "followers": 1891
         }
       ]
     },
@@ -212,15 +212,15 @@
     }
   },
   "window_7d": {
-    "from": "2026-12-26 20:39 JST",
-    "to": "2027-01-02 20:39 JST",
-    "originals": 44,
+    "from": "2026-12-26 20:51 JST",
+    "to": "2027-01-02 20:51 JST",
+    "originals": 45,
     "originals_per_day": [
       {
         "date": "2027-01-02",
-        "originals": 7,
+        "originals": 8,
         "JA": 4,
-        "EN": 3,
+        "EN": 4,
         "other": 0,
         "build_in_public": 1
       },
@@ -281,7 +281,7 @@
         "build_in_public": 0
       }
     ],
-    "median_views": 58.5,
+    "median_views": 58,
     "median_likes": 0,
     "median_bookmarks": 0,
     "by_lang_media": [
@@ -294,8 +294,8 @@
       },
       {
         "group": "EN/text",
-        "n": 11,
-        "median_views": 56,
+        "n": 12,
+        "median_views": 55,
         "median_likes": 0,
         "median_bookmarks": 0
       },
@@ -374,6 +374,20 @@
     ],
     "worst": [
       {
+        "id": "2139327907872882900",
+        "url": "https://x.com/diceai0/status/2139327907872882900",
+        "posted_at_jst": "2027-01-02 20:48",
+        "lang": "EN",
+        "media": "text",
+        "format": "original+text",
+        "views": 4,
+        "likes": 0,
+        "reposts": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "text": "\"The mind is hard to restrain, light, and lands wherever it wishes. Training the"
+      },
+      {
         "id": "2137964079885021581",
         "url": "https://x.com/diceai0/status/2137964079885021581",
         "posted_at_jst": "2026-12-30 02:28",
@@ -400,23 +414,65 @@
         "bookmarks": 0,
         "replies": 1,
         "text": "Does your body always obey you? The Buddha taught his students to look at it and"
-      },
+      }
+    ],
+    "posts": [
       {
-        "id": "2138267701139079625",
-        "url": "https://x.com/diceai0/status/2138267701139079625",
-        "posted_at_jst": "2026-12-30 22:35",
+        "id": "2139327907872882900",
+        "url": "https://x.com/diceai0/status/2139327907872882900",
+        "posted_at_jst": "2027-01-02 20:48",
         "lang": "EN",
         "media": "text",
         "format": "original+text",
-        "views": 32,
+        "views": 4,
         "likes": 0,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
-        "text": "Building Anicca in public 🪷 We just published a free piece: The Cup on the Table"
-      }
-    ],
-    "posts": [
+        "text": "\"The mind is hard to restrain, light, and lands wherever it wishes. Training the mind is good; a trained mind brings happiness.\" Dhammapada ",
+        "assets": [],
+        "asset_path": null,
+        "asset_status": "none",
+        "build_in_public": false,
+        "copies": [
+          {
+            "handle": "@tinybuddha",
+            "url": "https://x.com/tinybuddha/status/2139070418178764821",
+            "id": "2139070418178764821",
+            "likes": 704,
+            "bookmarks": 62,
+            "views": 13413,
+            "text": "\"January is not a starting line. It's the middle of winter. Eat something warm, read a book, and don't let them convince you that you need to optimize your existence.”  ~Unknown",
+            "media_url": "https://pbs.twimg.com/media/Ha-BNc0XEAATFoU.jpg",
+            "media_type": "photo"
+          },
+          {
+            "handle": "@thestillpoint_",
+            "url": "https://x.com/thestillpoint_/status/2138334301632483821",
+            "id": "2138334301632483821",
+            "likes": 278,
+            "bookmarks": 49,
+            "views": 4020,
+            "text": "“This Body is not other than Emptiness and Emptiness is not other than this Body.”\n\n    — Heart Sutra",
+            "media_url": "https://pbs.twimg.com/media/HaidXZBW8AAOJDo.jpg",
+            "media_type": "photo"
+          },
+          {
+            "handle": "@DalaiLama",
+            "url": "https://x.com/DalaiLama/status/2138930731179012122",
+            "id": "2138930731179012122",
+            "likes": 2896,
+            "bookmarks": 202,
+            "views": 209752,
+            "text": "The Simple Key to Happiness - His Holiness the Dalai Lama reminds us that everyone, everywhere, longs for a happy life. Its real foundation, he explains, is warm-heartedness, which brings friendship and smiles. Video originally recorded on September 21, 2019.",
+            "media_url": "https://pbs.twimg.com/amplify_video_thumb/2138586329265119232/img/VzHadiKPsxECd3fQ.jpg",
+            "media_type": "video"
+          }
+        ],
+        "full_text": "\"The mind is hard to restrain, light, and lands wherever it wishes. Training the mind is good; a trained mind brings happiness.\"\n\nDhammapada 35\n\nJanuary is still the middle of winter. You do not have to become someone new today. Warm your hands, sit for one quiet minute, and let this day be enough.",
+        "copy_visual_url": "x-assets/2027-01-02/en-dhp35-quote-card.png",
+        "structure_copied": "@thestillpoint_ の形で、引用符に入れた経典の一句 → 空行 → 出典を独立した1行（ダッシュなし）に置く。@tinybuddha の形で、同じ言葉を正方形の引用カードと本文の両方に載せ、1月の季節に合わせた「そのままでいい」という許しの一言で締める。@DalaiLama のように、ビジュアルを主役にして本文は短い一段落にする。"
+      },
       {
         "id": "2139299408160096745",
         "url": "https://x.com/diceai0/status/2139299408160096745",
@@ -424,12 +480,12 @@
         "lang": "JA",
         "media": "text",
         "format": "original+text",
-        "views": 77,
+        "views": 122,
         "likes": 1,
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
-        "text": "仕事が立て込んでいるときには 休みが欲しいと思う。 休みが続くと 働ける毎日が どれほどありがたかったかに気づく。 部屋が静かなときには 外のにぎやかさが恋しくなる。 人の声に囲まれると ひとりで座れる時間がほしくなる。 人は まだ手にしていないものには敏感なのに",
+        "text": "仕事が立て込んでいるときには 休みが欲しいと思う。 休みが続くと 働ける毎日が どれほどありがたかったかに気づく。 部屋が静かなときには 外のにぎやかさが恋しくなる。 人の声に囲まれると ひとりで座れる時間がほしくなる。 人は まだ手にしていないものには敏感なのに いま手元にある",
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
@@ -447,7 +503,7 @@
             "media_type": null
           }
         ],
-        "full_text": "仕事が立て込んでいるときには　休みが欲しいと思う。\n\n休みが続くと　働ける毎日が\nどれほどありがたかったかに気づく。\n\n部屋が静かなときには\n外のにぎやかさが恋しくなる。\n\n人の声に囲まれると\nひとりで座れる時間がほしくなる。\n\n人は　まだ手にしていないものには敏感なのに",
+        "full_text": "仕事が立て込んでいるときには　休みが欲しいと思う。\n\n休みが続くと　働ける毎日が\nどれほどありがたかったかに気づく。\n\n部屋が静かなときには\n外のにぎやかさが恋しくなる。\n\n人の声に囲まれると\nひとりで座れる時間がほしくなる。\n\n人は　まだ手にしていないものには敏感なのに\nいま手元にあるものには\n気づきにくくなってしまうものです。\n\n法句経277には「すべてのつくられたものは無常である」とあります。\n（パーリ語原文からの当訳）\n\nいま目の前にあるものが　いつまでも同じ姿で\nそばにいてくれるとは限りません。\n\nだからこそ　なくしてから惜しむのではなく\nあるうちに味わうことが大切なのです。\n\n朝いちばんの湯気。窓から入る光。\n自分で歩いて行ける道。夜に横になれる布団。\n今日も変わらず動いているこの身体。\n\nそんな何でもない一日が、あとで振り返ったとき\nいちばん満ちていた\n時間だったとわかるのかもしれません。\n\nほしいものを追いかけて頑張ることも大切です。\n\nけれど　もう手元にあるものに\n目を向ける時間も大切にしてください。\n\n暮らしには　手に入れることで満ちる幸せと\n気づくことで満ちる幸せがあります。\n\nあとのほうを忘れると　どれだけ手に入れても\n心は足りないままです。\n\nなくしてから大切だったと知るのではなく\n大切なものがある今を\nていねいに生きたいものですね。",
         "copy_visual_url": null,
         "structure_copied": "日常の対比を2組（仕事と休み／静けさと人の声）→「人は、まだ手にしていないものには敏感で、いま手元にあるものには気づきにくい」→ 教えを一つ（諸行無常、法句経277の当訳）→ 身近な日常を5つ並べる → 「手に入れることで満ちる幸せ」と「気づくことで満ちる幸せ」を対比 → やさしい言い切りで締める。段落の数と改行の位置、長さをコピー元に合わせた。"
       },
@@ -483,13 +539,13 @@
         "reposts": 0,
         "bookmarks": 0,
         "replies": 0,
-        "text": "初詣の行列で、 前に割り込んだ人のことを お参りのあいだも考えすぎていた。 そんな三が日の一コマに、法句経50。 「他人がしたこと、しなかったことではなく、 自分がしたこと、しなかったことを見よ。」 （パーリ語からの当訳） 割り込んだ人の一年は、その人のもの。",
+        "text": "初詣の行列で、 前に割り込んだ人のことを お参りのあいだも考えすぎていた。 そんな三が日の一コマに、法句経50。 「他人がしたこと、しなかったことではなく、 自分がしたこと、しなかったことを見よ。」 （パーリ語からの当訳） 割り込んだ人の一年は、その人のもの。 手を合わせた自分の",
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
         "build_in_public": true,
         "copies": null,
-        "full_text": "初詣の行列で、\n前に割り込んだ人のことを\nお参りのあいだも考えすぎていた。\n\nそんな三が日の一コマに、法句経50。\n\n「他人がしたこと、しなかったことではなく、\n自分がしたこと、しなかったことを見よ。」\n（パーリ語からの当訳）\n\n割り込んだ人の一年は、その人のもの。"
+        "full_text": "初詣の行列で、\n前に割り込んだ人のことを\nお参りのあいだも考えすぎていた。\n\nそんな三が日の一コマに、法句経50。\n\n「他人がしたこと、しなかったことではなく、\n自分がしたこと、しなかったことを見よ。」\n（パーリ語からの当訳）\n\n割り込んだ人の一年は、その人のもの。\n手を合わせた自分の一年は、自分のもの。\n心を戻す場所は、いつも自分の足もとです。"
       },
       {
         "id": "2139115396015763913",
@@ -509,7 +565,7 @@
         "asset_status": "none",
         "build_in_public": false,
         "copies": null,
-        "full_text": "You won the argument last night.\nSo why is it still replaying at 3 a.m.?\n\n\"Victory breeds enmity; the defeated one sleeps in suffering. The peaceful one sleeps happily, having left victory and defeat behind.\"\nDhammapada 201 (our translation)\n\nWhat would it cost you to let the"
+        "full_text": "You won the argument last night.\nSo why is it still replaying at 3 a.m.?\n\n\"Victory breeds enmity; the defeated one sleeps in suffering. The peaceful one sleeps happily, having left victory and defeat behind.\"\nDhammapada 201 (our translation)\n\nWhat would it cost you to let the last word go?"
       },
       {
         "id": "2139114907127914892",
@@ -529,7 +585,7 @@
         "asset_status": "none",
         "build_in_public": false,
         "copies": null,
-        "full_text": "「なんで私ばっかり片付けてるんだろう。」\n\nお正月二日目の朝、台所で\nそうつぶやきそうになる人へ。\n\n法句経223は説きます。\n「怒らないことによって怒りに勝ち、善によって不善に勝ち、布施によってもの惜しさに勝て。」（当訳・抜粋）\n\n言い返す前に、お茶を一杯いれて、だれかに渡してみる。"
+        "full_text": "「なんで私ばっかり片付けてるんだろう。」\n\nお正月二日目の朝、台所で\nそうつぶやきそうになる人へ。\n\n法句経223は説きます。\n「怒らないことによって怒りに勝ち、善によって不善に勝ち、布施によってもの惜しさに勝て。」（当訳・抜粋）\n\n言い返す前に、お茶を一杯いれて、だれかに渡してみる。\nそれも、小さな布施です。\n\n今朝、だれに一杯いれますか？"
       },
       {
         "id": "2139085623944167428",
@@ -549,7 +605,7 @@
         "asset_status": "none",
         "build_in_public": false,
         "copies": null,
-        "full_text": "Most habit apps punish you for missing a day. Streak gone. Red badge. A little guilt.\n\nThe Buddha pointed somewhere else:\n\n\"The person whose wrong deed is covered by a good deed lights up this world, like the moon freed from a cloud.\"\nDhammapada 173 (our translation)\n\nWhat counts"
+        "full_text": "Most habit apps punish you for missing a day. Streak gone. Red badge. A little guilt.\n\nThe Buddha pointed somewhere else:\n\n\"The person whose wrong deed is covered by a good deed lights up this world, like the moon freed from a cloud.\"\nDhammapada 173 (our translation)\n\nWhat counts is the next good act, not the missed one.\n\nSo Achan, the AI elder in our app, never scolds. Drift away for a while, and he checks in gently, and less often the longer you are gone.\n\nWhat brings you back after a missed day?"
       },
       {
         "id": "2139055860970135683",
@@ -569,7 +625,7 @@
         "asset_status": "none",
         "build_in_public": false,
         "copies": null,
-        "full_text": "Day one of the year, and your mind has already wandered more times than you can count.\n\nThat is not failure. It is the starting point.\n\n\"The mind is hard to restrain, light, and lands wherever it wishes. Training the mind is good; a trained mind brings happiness.\"\n\nDhammapada 35"
+        "full_text": "Day one of the year, and your mind has already wandered more times than you can count.\n\nThat is not failure. It is the starting point.\n\n\"The mind is hard to restrain, light, and lands wherever it wishes. Training the mind is good; a trained mind brings happiness.\"\n\nDhammapada 35 (our translation)\n\nWhat brings yours back: the breath, a sound, or your feet?"
       },
       {
         "id": "2138963196002107780",
@@ -1329,23 +1385,23 @@
     "languages": {
       "JA": {
         "originals": 24,
-        "share_pct": 54.5,
+        "share_pct": 53.3,
         "originals_per_day": 3.43,
         "median_views": 64,
         "median_likes": 1,
         "median_bookmarks": 0,
-        "total_views": 2174,
+        "total_views": 2219,
         "build_in_public": 1,
         "followers_gained": null
       },
       "EN": {
-        "originals": 20,
-        "share_pct": 45.5,
-        "originals_per_day": 2.86,
-        "median_views": 55,
+        "originals": 21,
+        "share_pct": 46.7,
+        "originals_per_day": 3.0,
+        "median_views": 54,
         "median_likes": 0,
         "median_bookmarks": 0,
-        "total_views": 1329,
+        "total_views": 1333,
         "build_in_public": 2,
         "followers_gained": null
       }
@@ -1353,17 +1409,17 @@
     "language_note": "言語別のフォロワー増加数は計測していません（不明）。投稿数と表示数で比較しています。"
   },
   "clicks": {
-    "generated": "2027-01-01 20:45 JST",
-    "since_jst": "2026-12-25",
-    "human_clicks": 15,
-    "human_from_x": 15,
+    "generated": "2027-01-02 20:45 JST",
+    "since_jst": "2026-12-26",
+    "human_clicks": 14,
+    "human_from_x": 14,
     "profile_human_from_x": 6,
     "installs": "unknown"
   },
   "installs": "unknown",
   "interventions": {
-    "latest_daily_section": "2027-01-01 20:38 JST、X Operator",
-    "daily_sections": 6
+    "latest_daily_section": "2027-01-02 20:5x JST、X Operator",
+    "daily_sections": 7
   },
   "sources": [
     "team/metrics/x-followers.csv",
@@ -1593,8 +1649,8 @@
         "id": "2139299408160096745",
         "url": "https://x.com/diceai0/status/2139299408160096745",
         "posted_at_jst": "2027-01-02 18:54",
-        "text": "仕事が立て込んでいるときには　休みが欲しいと思う。\n\n休みが続くと　働ける毎日が\nどれほどありがたかったかに気づく。\n\n部屋が静かなときには\n外のにぎやかさが恋しくなる。\n\n人の声に囲まれると\nひとりで座れる時間がほしくなる。\n\n人は　まだ手にしていないものには敏感なのに",
-        "views": 77,
+        "text": "仕事が立て込んでいるときには　休みが欲しいと思う。\n\n休みが続くと　働ける毎日が\nどれほどありがたかったかに気づく。\n\n部屋が静かなときには\n外のにぎやかさが恋しくなる。\n\n人の声に囲まれると\nひとりで座れる時間がほしくなる。\n\n人は　まだ手にしていないものには敏感なのに\nいま手元にあるものには\n気づきにくくなってしまうものです。\n\n法句経277には「すべてのつくられたものは無常である」とあります。\n（パーリ語原文からの当訳）\n\nいま目の前にあるものが　いつまでも同じ姿で\nそばにいてくれるとは限りません。\n\nだからこそ　なくしてから惜しむのではなく\nあるうちに味わうことが大切なのです。\n\n朝いちばんの湯気。窓から入る光。\n自分で歩いて行ける道。夜に横になれる布団。\n今日も変わらず動いているこの身体。\n\nそんな何でもない一日が、あとで振り返ったとき\nいちばん満ちていた\n時間だったとわかるのかもしれません。\n\nほしいものを追いかけて頑張ることも大切です。\n\nけれど　もう手元にあるものに\n目を向ける時間も大切にしてください。\n\n暮らしには　手に入れることで満ちる幸せと\n気づくことで満ちる幸せがあります。\n\nあとのほうを忘れると　どれだけ手に入れても\n心は足りないままです。\n\nなくしてから大切だったと知るのではなく\n大切なものがある今を\nていねいに生きたいものですね。",
+        "views": 122,
         "likes": 1,
         "bookmarks": 0,
         "reposts": 0,
@@ -1606,7 +1662,8 @@
       "title": "SCHEDULED COPY 2",
       "slot": "2027-01-02 20:20 JST",
       "lang": "EN",
-      "status": "scheduled",
+      "status": "posted",
+      "posted_url": "https://x.com/diceai0/status/2139327907872882900",
       "visual_path": "marketing/x-assets/2027-01-02/en-dhp35-quote-card.png",
       "visual_url": "x-assets/2027-01-02/en-dhp35-quote-card.png",
       "visual_note": "marketing/x-assets/2027-01-02/en-dhp35-quote-card.png（正方形の引用カード。本文と同じ言葉と「Dhammapada 35」。落ち着いた生成りの地に明朝体、マスコットなし。公開用の写し: https://aniccaai.com/open/x-assets/2027-01-02/en-dhp35-quote-card.png）",
@@ -1658,7 +1715,18 @@
         "media_url": "https://pbs.twimg.com/media/Ha-BNc0XEAATFoU.jpg",
         "media_type": "photo"
       },
-      "posted": null
+      "posted": {
+        "id": "2139327907872882900",
+        "url": "https://x.com/diceai0/status/2139327907872882900",
+        "posted_at_jst": "2027-01-02 20:48",
+        "text": "\"The mind is hard to restrain, light, and lands wherever it wishes. Training the mind is good; a trained mind brings happiness.\"\n\nDhammapada 35\n\nJanuary is still the middle of winter. You do not have to become someone new today. Warm your hands, sit for one quiet minute, and let this day be enough.",
+        "views": 4,
+        "likes": 0,
+        "bookmarks": 0,
+        "reposts": 0,
+        "replies": 0,
+        "visual_url": "x-assets/2027-01-02/en-dhp35-quote-card.png"
+      }
     }
   ],
   "copies_note": "scheduled は marketing/X-QUEUE-diceai0.md の SCHEDULED COPIES 節から読む。投稿済みのコピー元は POST-LOG / X-ACTIONS の Copies: 行から読む。"
