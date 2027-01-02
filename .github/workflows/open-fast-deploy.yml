@@ -1,7 +1,4 @@
-# Publishes a change to the static /open dashboard in about a minute instead of a full build.
-# The Next.js export is not rebuilt: the last built site is fetched from the previous deploy's
-# artifact, the changed files under apps/landing/public/open are laid over out/open, and the
-# result is deployed to Netlify directly. Anything else still goes through netlify-deploy.
+# Overlay static /open changes on a verified main deployment, or request a full export.
 name: open-fast-deploy
 on:
   push:
@@ -20,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.repository == 'Daisuke134/anicca-products'
+    if: github.repository == 'Daisuke134/anicca-products' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
@@ -30,25 +27,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Take the last built site
+      - name: Take the last verified full deployment
         id: base
         run: |
           set -euo pipefail
-          url=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=site-out&per_page=20" \
-                --jq '[.artifacts[] | select(.expired==false)] | sort_by(.created_at) | reverse | .[0].archive_download_url // empty' || true)
-          if [ -z "$url" ]; then
-            # No built site to lay files on yet. The full deploy ignores open-only pushes, so
-            # start it explicitly: a change must never sit unpublished.
-            echo "no built-site artifact yet; starting the full deploy"
-            gh workflow run netlify-deploy.yml -R "$GITHUB_REPOSITORY" --ref main
+          if id=$(python3 .github/scripts/open_base.py) && [[ "$id" =~ ^[0-9]+$ ]] &&
+             gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > /tmp/site.zip &&
+             unzip -q /tmp/site.zip -d apps/landing/out &&
+             test -d apps/landing/out/open; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "No usable published base. Requesting the full main deployment."
             echo "skip=true" >> "$GITHUB_OUTPUT"
-            exit 0
+            gh workflow run netlify-deploy.yml -R "$GITHUB_REPOSITORY" --ref main
           fi
-          gh api "$url" > /tmp/site.zip || { echo "artifact download failed"; echo "skip=true" >> "$GITHUB_OUTPUT"; gh workflow run netlify-deploy.yml -R "$GITHUB_REPOSITORY" --ref main || true; exit 0; }
-          mkdir -p apps/landing/out
-          unzip -q /tmp/site.zip -d apps/landing/out
-          test -d apps/landing/out/open
-          echo "skip=false" >> "$GITHUB_OUTPUT"
 
       # Netlify bundles netlify/functions against apps/landing/node_modules; without them
       # the deploy fails: "Cannot find module 'stripe'" in alarm-webhook.js (run 52939984288).
@@ -87,6 +79,7 @@ jobs:
           set -euo pipefail
           node scripts/inject-ga4.mjs out
           node scripts/inject-geo-home.mjs out
+          node scripts/check-aggregate-exports.mjs out/open
 
       # The full build's `prebuild` generates netlify/functions/_lib/ai-monk-index/* (gitignored).
       # The fast path skipped it and Netlify's bundler failed: "Could not resolve
@@ -110,18 +103,6 @@ jobs:
           npm ci --prefix scripts/netlify-cli
           test -x scripts/netlify-cli/node_modules/.bin/netlify
 
-      - name: Install the app dependencies the functions need
+      - name: Verify and publish through the production checks
         if: steps.base.outputs.skip == 'false'
-        working-directory: apps/landing
-        run: |
-          set -euo pipefail
-          npm ci --no-audit --no-fund --prefer-offline
-
-      - name: Deploy to Netlify
-        if: steps.base.outputs.skip == 'false'
-        working-directory: apps/landing
-        run: |
-          set -euo pipefail
-          ./scripts/netlify-cli/node_modules/.bin/netlify deploy \
-            --site "$NETLIFY_SITE_ID" --dir=out --functions=netlify/functions \
-            --no-build --prod --message "open fast deploy - $GITHUB_SHA"
+        run: python3 .github/scripts/publish.py

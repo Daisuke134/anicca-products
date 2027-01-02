@@ -235,3 +235,60 @@ class Ownership(unittest.TestCase):
             current["locked"] = invalid
             with self.assertRaises(RuntimeError):
                 self.client.current()
+
+
+class OpenDeployment(unittest.TestCase):
+    def test_fast_path_uses_verified_base_and_the_production_publisher(self):
+        workflow = (p.ROOT / ".github/workflows/open-fast-deploy.yml").read_text()
+        self.assertNotIn("actions/artifacts?name=site-out", workflow)
+        self.assertIn("python3 .github/scripts/open_base.py", workflow)
+        self.assertIn("python3 .github/scripts/publish.py", workflow)
+        self.assertNotIn("--prod --message", workflow)
+        self.assertIn("gh workflow run netlify-deploy.yml", workflow)
+        self.assertIn("github.ref == 'refs/heads/main'", workflow)
+
+    def setUp(self):
+        self.repo = "Daisuke134/anicca-products"
+        self.run = dict(id=40, status="completed", conclusion="success", head_sha="a" * 40,
+                        head_branch="main", head_repository={"full_name": self.repo},
+                        event="push", path=".github/workflows/netlify-deploy.yml", run_attempt=1)
+        self.diff = dict(base_commit={"sha": "a" * 40}, behind_by=0, status="ahead",
+                         files=[dict(filename="apps/landing/public/open/index.html", status="modified")])
+        self.artifact = dict(id=70, name="site-out", expired=False,
+                             workflow_run=dict(id=40, head_sha="a" * 40, head_branch="main"))
+
+    def select(self, *, run=None, diff=None, artifact=None):
+        import open_base
+        replies = [{"workflow_runs": [self.run if run is None else run]},
+                   self.diff if diff is None else diff,
+                   {"artifacts": [self.artifact if artifact is None else artifact]}]
+        with patch.object(open_base, "get", side_effect=replies) as get:
+            result = open_base.select(self.repo, "b" * 40)
+        return result, [args[0][0] for args in get.call_args_list]
+
+    def test_select_from_one_successful_main_deploy(self):
+        selected, paths = self.select()
+        self.assertEqual(selected, 70)
+        self.assertIn("netlify-deploy.yml/runs?branch=main&status=success", paths[0])
+        self.assertIn("compare/" + "a" * 40 + "..." + "b" * 40, paths[1])
+        self.assertIn("/actions/runs/40/artifacts", paths[2])
+
+    def test_wrong_publication_or_ambiguous_input_never_selects_a_base(self):
+        for change in [dict(conclusion="failure"), dict(event="pull_request"), dict(head_branch="dev"),
+                       dict(run_attempt=2), dict(head_repository={"full_name": "other/fork"}),
+                       dict(path=".github/workflows/other.yml"), dict(status="in_progress")]:
+            with self.subTest(run=change):
+                self.assertIsNone(self.select(run={**self.run, **change})[0])
+        original = self.artifact["workflow_run"]
+        for change in [dict(expired=True), dict(name="other"), dict(workflow_run={**original, "id": 41}),
+                       dict(workflow_run={**original, "head_sha": "c" * 40})]:
+            with self.subTest(artifact=change):
+                self.assertIsNone(self.select(artifact={**self.artifact, **change})[0])
+
+    def test_non_open_change_deletion_and_incomplete_comparisons_require_full_export(self):
+        f = self.diff["files"][0]
+        for change in [dict(behind_by=1), dict(status="diverged"), dict(files=self.diff["files"] * 300),
+                       dict(files=[{**f, "filename": "apps/landing/public/opening.html"}]),
+                       dict(files=[{**f, "status": "removed"}]), dict(files=[{**f, "status": "renamed"}])]:
+            with self.subTest(change=str(change)[:60]):
+                self.assertIsNone(self.select(diff={**self.diff, **change})[0])
