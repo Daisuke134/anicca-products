@@ -41,7 +41,7 @@ const PRIVACY_PAGE_LD = {
   '@type': 'WebPage',
   name: 'Privacy Policy | Anicca',
   url: 'https://aniccaai.com/privacy/en',
-  dateModified: '2026-12-29',
+  dateModified: '2027-01-02',
 };
 
 export default function PrivacyEN() {
@@ -70,7 +70,7 @@ export default function PrivacyEN() {
         <li>Messages you send, recent conversation and replies in AI chat in earlier versions.</li>
         <li>When you set up or update your personal profile (your “twin”), it may include your answers about sleep, mornings, mood, support, routines and personality, and goals you enter in an interview.</li>
         <li>App usage/analytics events (e.g., onboarding progress, paywall events, notification interactions)</li>
-        <li>From version 1.13.0, we use everyone’s practice types and answers to the elder’s prompts during setup and later (such as what is on your mind, your meditation experience and where you spend your days) to improve the app. For the five precepts, these analytics include only how many you marked as kept, without individual answers.</li>
+        <li>From version 1.13.0, we use everyone’s practice types and answers to the elder’s prompts during setup and later (such as what is on your mind, your meditation experience and where you spend your days) to improve the app. From version 1.15.5, if you are installing the app for the first time, we ask how you heard about Anicca and send the answer you select to Mixpanel. For the five precepts, these analytics include only how many you marked as kept, without individual answers.</li>
         <li>Even in version 1.15.5, the app sends Mixpanel the exercise type, duration and your responses to cues. For exercises where you tap along to sounds, this includes the time in milliseconds between each cue and tap, and missed cues. These analytics are separate from practice sync below.</li>
         <li>From version 1.15.21: only if you turn on “One breath before you meet someone” in the menu and allow access to your iPhone calendar, the app reads, on your device, when events start, whether other people are attending and whether you declined, and reminds you five minutes before. It does not use event names, places or the names of other people. Event details are neither stored nor sent off your device. The weekdays and hours you mark as “Not this time” stay on your device. You can turn this off in the menu at any time.</li>
         <li>From version 1.15.21: when you tap Send on the feedback page, your rating, the topics you chose, your note, your language and the app version are sent to our server, and the people who make the app read them by email. No name or account ID is attached to the note.</li>
@@ -103,7 +103,7 @@ export default function PrivacyEN() {
       <p className="mt-3 text-muted-foreground">Version 1.15.5 does not have practice sync. In versions with “Save practice records to server”, introduced in 1.15.31, the setting is on by default. You can change it in the app menu.</p>
       <p className="mt-3 text-muted-foreground">While it is on, we save your existing practice journal and new records in our Railway PostgreSQL database under your Anicca account or guest ID. Records include meditation time, your answer for each precept, counts of good deeds and moments of awareness, nightly reviews, local date, time of entry, language and region, app version, build and distribution channel. We mark entries where only the date is known, such as past journal entries. This sync excludes chats and free text.</p>
       <p className="mt-3 text-muted-foreground">In versions that also sync timed sessions, we save the type, start time and duration of each new meditation or exercise, whether you completed or interrupted it, and the number of cues. For up to the first 200 cues per session, we record response times in milliseconds relative to the cue, including early taps, and mark missed cues.</p>
-      <p className="mt-3 text-muted-foreground">Our server prepares a personal summary for your authenticated account or guest ID. It separates journal entries from timed sessions and includes totals for the last seven days and the previous seven, consecutive days of completed meditation and responses by exercise over 14 days. Editing your journal does not add sessions. We exclude early taps and missed cues from the average response time.</p>
+      <p className="mt-3 text-muted-foreground">Our server prepares a personal summary for your authenticated account or guest ID. It separates journal entries from timed sessions. The summary ends on the requested date or, if none is specified, the date of your most recent record. It includes totals for the seven days ending on that date and the previous seven, consecutive days of completed meditation and responses by exercise over 14 days. Editing your journal does not add sessions. We exclude early taps and missed cues from the average response time.</p>
       <p className="mt-3 text-muted-foreground">“Allow use for model training” is off by default. Your personal summary works without this permission. Only records sent as eligible while your separate permission is active can be used for training. Training data includes the number of precepts answered and kept, excluding individual answers. Once our server receives your withdrawal, we exclude your past records from future training too.</p>
       <p className="mt-3 text-muted-foreground">Turning off storage or deleting your account deletes your practice records from our server. When you turn off storage, we keep the revoked consent ID to prevent uploads under that permission. While offline, your device queues records and deletion requests. Turning off storage clears unsent records. Pending requests are sent when you reconnect. Turning off storage leaves on-device totals and product analytics, including exercise responses, in place and does not change your research consent.</p>
 
@@ -132,9 +132,9 @@ export default function PrivacyEN() {
       <ul className="mt-3 list-disc pl-6 text-foreground space-y-2">
         <li>Apple (App Store billing, Sign in with Apple, SKAdNetwork attribution, and related platform services)</li>
         <li>RevenueCat (subscription/entitlement management)</li>
-        <li>Superwall (paywall presentation and related analytics)</li>
+        <li>PostHog measures notification receipt while the app is in the foreground and records notification opens. To match sends with opens, we may link two identifiers in PostHog, the previous ID used in the app and your server profile ID.</li>
         <li>Mixpanel (product analytics)</li>
-        <li>Singular (mobile measurement/attribution)</li>
+        <li>Singular (mobile measurement and attribution in earlier versions. We removed the Singular SDK from the app in version 1.12.9.)</li>
         <li>Railway / hosting providers (API hosting and operational logs)</li>
         <li>AI providers for the elder’s daily plan, from version 1.15.0: OpenRouter, which passes the request to Anthropic. They receive the items listed for the daily plan in section 3 except your time zone, without your name, account or device identifier.</li>
         <li>For weekly teachings, we skip new AI requests if the configured endpoint or model differs from the one we specify. OpenRouter passes only your selected concern, language and the seven days of records described in section 3 to Anthropic. Neither provider receives dates, your UTC offset, whether the day is hard, your name, account or device identifiers, individual precept answers, diary entries or free text from you.</li>
