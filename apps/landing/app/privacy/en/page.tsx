@@ -41,7 +41,7 @@ const PRIVACY_PAGE_LD = {
   '@type': 'WebPage',
   name: 'Privacy Policy | Anicca',
   url: 'https://aniccaai.com/privacy/en',
-  dateModified: '2026-12-29',
+  dateModified: '2027-01-02',
 };
 
 export default function PrivacyEN() {
@@ -70,7 +70,7 @@ export default function PrivacyEN() {
         <li>Messages you send, recent conversation and replies in AI chat in earlier versions.</li>
         <li>When you set up or update your personal profile (your “twin”), it may include your answers about sleep, mornings, mood, support, routines and personality, and goals you enter in an interview.</li>
         <li>App usage/analytics events (e.g., onboarding progress, paywall events, notification interactions)</li>
-        <li>From version 1.13.0: the practices you do, the choices you tap in response to the elder’s questions during setup and other routine prompts (such as what is on your mind, your meditation experience and where you spend your days) and how many of the five precepts you marked as kept. We do not send which precept you found hard. This is collected for everyone and used to improve the app.</li>
+        <li>From version 1.13.0: the practices you do, the choices you tap in response to the elder’s questions during setup and other routine prompts (such as what is on your mind, your meditation experience, where you spend your days, and from version 1.15.5 how you heard about Anicca) and how many of the five precepts you marked as kept. We do not send which precept you found hard. This is collected for everyone and used to improve the app.</li>
         <li>From version 1.15.21: only if you turn on “One breath before you meet someone” in the menu and allow access to your iPhone calendar, the app reads, on your device, when events start, whether other people are attending and whether you declined, and reminds you five minutes before. It does not use event names, places or the names of other people. Event details are neither stored nor sent off your device. The weekdays and hours you mark as “Not this time” stay on your device. You can turn this off in the menu at any time.</li>
         <li>From version 1.15.21: when you tap Send on the feedback page, your rating, the topics you chose, your note, your language and the app version are sent to our server, and the people who make the app read them by email. No name or account ID is attached to the note.</li>
         <li>From version 1.15.0: if you let the elder choose the bell times and tap “I leave it to you” after reading about the draw, a random draw may let up to one bell a day rest. For each bell we record a random number for the draw, whether it was set to ring, the chance it had, the kind of bell, the message number, the planned time and the reason for that time, and whether you practised within two hours. We compare the bells that rang with those that rested to learn whether the bells help, and to improve the app. No bell rests on a day you say is hard. To stop the draw, choose the times yourself in the app menu.</li>
@@ -126,9 +126,9 @@ export default function PrivacyEN() {
       <ul className="mt-3 list-disc pl-6 text-foreground space-y-2">
         <li>Apple (App Store billing, Sign in with Apple, SKAdNetwork attribution, and related platform services)</li>
         <li>RevenueCat (subscription/entitlement management)</li>
-        <li>Superwall (paywall presentation and related analytics)</li>
         <li>Mixpanel (product analytics)</li>
-        <li>Singular (mobile measurement/attribution)</li>
+        <li>PostHog (notification delivery and open measurement, and identity merging for those notification events)</li>
+        <li>Singular (mobile measurement/attribution in earlier versions before 1.12.9; removed from version 1.12.9)</li>
         <li>Railway / hosting providers (API hosting and operational logs)</li>
         <li>AI providers for the elder’s daily plan, from version 1.15.0: OpenRouter, which passes the request to Anthropic. They receive the items listed for the daily plan in section 3 except your time zone, without your name, account or device identifier.</li>
         <li>For weekly teachings, we skip new AI requests if the configured endpoint or model differs from the one we specify. OpenRouter passes only your selected concern, language and the seven days of records described in section 3 to Anthropic. Neither provider receives dates, your UTC offset, whether the day is hard, your name, account or device identifiers, individual precept answers, diary entries or free text from you.</li>
