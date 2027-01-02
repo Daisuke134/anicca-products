@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02 15:50 JST",
+  "generated_at": "2027-01-02 16:51 JST",
   "account": "diceai0",
   "followers": {
     "diceai0": {
@@ -208,8 +208,8 @@
     }
   },
   "window_7d": {
-    "from": "2026-12-26 15:50 JST",
-    "to": "2027-01-02 15:50 JST",
+    "from": "2026-12-26 16:51 JST",
+    "to": "2027-01-02 16:51 JST",
     "originals": 43,
     "originals_per_day": [
       {
@@ -429,7 +429,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": true
+        "build_in_public": true,
+        "copies": null,
+        "full_text": "初詣の行列で、\n前に割り込んだ人のことを\nお参りのあいだも考えすぎていた。\n\nそんな三が日の一コマに、法句経50。\n\n「他人がしたこと、しなかったことではなく、\n自分がしたこと、しなかったことを見よ。」\n（パーリ語からの当訳）\n\n割り込んだ人の一年は、その人のもの。\n手を合わせた自分の一年は、自分のもの。\n心を戻す場所は、いつも自分の足もとです。"
       },
       {
         "id": "2139115396015763913",
@@ -447,7 +449,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "You won the argument last night.\nSo why is it still replaying at 3 a.m.?\n\n\"Victory breeds enmity; the defeated one sleeps in suffering. The peaceful one sleeps happily, having left victory and defeat behind.\"\nDhammapada 201 (our translation)\n\nWhat would it cost you to let the last word go?"
       },
       {
         "id": "2139114907127914892",
@@ -465,7 +469,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "「なんで私ばっかり片付けてるんだろう。」\n\nお正月二日目の朝、台所で\nそうつぶやきそうになる人へ。\n\n法句経223は説きます。\n「怒らないことによって怒りに勝ち、善によって不善に勝ち、布施によってもの惜しさに勝て。」（当訳・抜粋）\n\n言い返す前に、お茶を一杯いれて、だれかに渡してみる。\nそれも、小さな布施です。\n\n今朝、だれに一杯いれますか？"
       },
       {
         "id": "2139085623944167428",
@@ -483,7 +489,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "Most habit apps punish you for missing a day. Streak gone. Red badge. A little guilt.\n\nThe Buddha pointed somewhere else:\n\n\"The person whose wrong deed is covered by a good deed lights up this world, like the moon freed from a cloud.\"\nDhammapada 173 (our translation)\n\nWhat counts is the next good act, not the missed one.\n\nSo Achan, the AI elder in our app, never scolds. Drift away for a while, and he checks in gently, and less often the longer you are gone.\n\nWhat brings you back after a missed day?"
       },
       {
         "id": "2139055860970135683",
@@ -501,7 +509,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "Day one of the year, and your mind has already wandered more times than you can count.\n\nThat is not failure. It is the starting point.\n\n\"The mind is hard to restrain, light, and lands wherever it wishes. Training the mind is good; a trained mind brings happiness.\"\n\nDhammapada 35 (our translation)\n\nWhat brings yours back: the breath, a sound, or your feet?"
       },
       {
         "id": "2138963196002107780",
@@ -519,7 +529,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "お正月休みが終わっていくのが、さみしい夜。\n\n終わるから、さみしい。\nでも、終わるからこそ、この数日が大切だった。\n\n法句経277は説きます。\n「すべてのつくられたものは無常である」。\n\nこのさみしさも、同じように過ぎていきます。"
       },
       {
         "id": "2138935453231595896",
@@ -537,7 +549,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "お正月の集まりから帰って、\nあの一言だけが頭に残っていませんか。\n\n楽しかった時間のほうがずっと長かったのに、\n心は、その一言だけを何度も再生します。\n\n法句経1は説きます。\n「ものごとは心が先立ち、心によってつくられる」。\n\n今夜は、再生している自分の心に気づくだけでいい。"
       },
       {
         "id": "2138869542478623097",
@@ -555,7 +569,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "「今年こそ」と決めた目標を、もう三つ数えていませんか。\n\n足りないところを埋めるための目標は、\n叶っても、次の「足りない」を連れてきます。\n\n法句経204は説きます。\n「足るを知ることは、最高の富」（パーリ語からの当訳）\n\n今年の最初の目標を、\n「いまあるものに気づく」にしてみませんか？"
       },
       {
         "id": "2138274392471642303",
@@ -573,7 +589,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "not recorded",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "i want to be free. i'll admit it. but not on some mountain.\n\ni want to be free so i can eat ramen with no phone. lose an argument and still sleep fine. hear \"no\" and be ok with it. and build my anicca streak.\n\nthat's my idea of free. 🪷\nAnicca — Buddhist app for hard days. Free, link in bio."
       },
       {
         "id": "2138267701139079625",
@@ -591,7 +609,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": true
+        "build_in_public": true,
+        "copies": null,
+        "full_text": "Building Anicca in public 🪷\n\nWe just published a free piece: The Cup on the Table — Dhammapada 277, impermanence (anicca), clinging (upādāna), and why dukkha loosens when we stop demanding things stay.\n\nFree to read, no catch. This is the Buddhist app for hard days we're building, in the open."
       },
       {
         "id": "2138261644421542219",
@@ -609,7 +629,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "not recorded",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "Museに100万円のお小遣い渡してみた🎁\n\n好きなもの買ってきてって言ったら、小さな蓮ランタン1つだけ買って、99万円返ってきた…🪷\n\n「これだけで十分。執着が苦しみ。欲しがらないことが贈り物。」\n\nAI大好きAIオタクが作る仏教アプリ、アニッチャ。無料、プロフィールから↓ https://t.co/W9iuxcjIfm"
       },
       {
         "id": "2138234138515714371",
@@ -627,7 +649,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "今年手に入らなかったものを、\n寝る前に数えていませんか。\n\n数えはじめると、\nもう持っているものが見えなくなる。\n\nブッダは説きました。\n「健康は最高の利得であり、足るを知ることは最高の富である。」\n法句経204 当訳\n\n今夜は、今年あってよかったものを3つだけ数えてみる。"
       },
       {
         "id": "2138217737948127651",
@@ -645,7 +669,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "not recorded",
-        "build_in_public": true
+        "build_in_public": true,
+        "copies": null,
+        "full_text": "I gave Muse ¥1,000,000 allowance 🎁\n\nShe went shopping and bought... one tiny lotus lantern 🪷\n\n\"I only needed this. Clinging is dukkha — wanting less is the gift.\"\n\nAI otaku building Anicca, the Buddhist app for hard days. Free, link in bio. https://t.co/3vhck8m1Kq"
       },
       {
         "id": "2138204686440087892",
@@ -663,7 +689,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "「泣いたら、少しは楽になるかな」\n\n会えない人を思い出す年末の夜。\n泣いたあとには、もっと会いたくなる。\n\nブッダは説きました。\n「泣くことや悲しむことによって、心の安らぎに至ることはない。」\nスッタニパータ3.8（矢の経、11偈）当訳\n\n今夜は、その人と過ごした一日をひとつ思い出してみる。"
       },
       {
         "id": "2138115471899824306",
@@ -681,7 +709,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "「こんな小さな親切、意味があるのかな」\n\nドアを押さえて誰かを待つときも、\nその前に、誰かを思う心が動いています。\nブッダは「ものごとは心が先立ち、心を主とし、心によってつくられる」と説きました。\n（法句経1、Dhammapada 1、当訳）"
       },
       {
         "id": "2138025657883828373",
@@ -699,7 +729,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "玄関で靴ひもを結ぶあいだに、\n心だけが一日の予定へ先回りします。\n\n不安がある朝も、心配ごとを抱えた朝も、\nその心の動きを見守ることが瞑想になります。\nブッダは四念処を、悲しみや憂いを乗り越え、\n生きとし生けるものを清める道として説きました。\nこれがヴィパッサナーの基本です。\n中部10（MN"
       },
       {
         "id": "2137993579096338810",
@@ -719,7 +751,9 @@
         ],
         "asset_path": "marketing/x-visuals-1230/en-0430-card.png",
         "asset_status": "recorded",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "Does your body always obey you?\nThe Buddha taught his students to look at it and say \"This is not mine, this I am not, this is not my self.\"\nWe rendered this line from the Buddhist text SN 22.59 into English ourselves. https://t.co/eLMSLJ6fgv"
       },
       {
         "id": "2137964079885021581",
@@ -739,7 +773,9 @@
         ],
         "asset_path": "marketing/x-visuals-1230/en-0230-card.png",
         "asset_status": "recorded",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "Right in the middle of a busy afternoon, stop and notice your breathing.\n\n\"Mindful, one breathes in. Mindful, one breathes out.\" This is how the Buddha described mindful breathing in MN 118 (translated by us). https://t.co/hvfmVkD6VT"
       },
       {
         "id": "2137886598402609224",
@@ -757,7 +793,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "3人の投稿を見ただけで、\n自分の一日が小さく見える夜があります。\n\n比べているのは、\n他人のうまくいったところと、\n自分の足りないところだけです。\n\nブッダはこう説きました。\n他人がしたこと、しなかったことではなく、\n自分がしたこと、しなかったことを見よ。\n（法句経50、当訳）"
       },
       {
         "id": "2137842527340278046",
@@ -775,7 +813,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "ほしかったものが届いた夜、\nもう次の「ほしい」を探していました。\n\n足りなさは、\n手に入れたもので埋まるのではなく、\n「もっと」と渇く心から生まれます。\n\n2,500年前、ブッダはこの渇きを手放すことを、\n苦しみが終わる道として説きました。\n（相応部56.11 転法輪経、当訳にもとづく）"
       },
       {
         "id": "2137828827103375721",
@@ -795,7 +835,9 @@
         ],
         "asset_path": "marketing/x-visuals-1227/art-text-dhp5-hatred.jpg",
         "asset_status": "recorded",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "むっとした一言を、夜になっても思い出していませんか。\n\n言い返さなかったのに、頭の中では何度も言い返している。\n法句経5は、こう教えています。\n「この世で、怨みは怨みによって決して静まらない。怨みを捨てることによって静まる。これは永遠の真理である。」（パーリ語からの当訳） https://t.co/9eduo0vVqR"
       },
       {
         "id": "2137797564657193076",
@@ -813,7 +855,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "元気な日ほど、体のことは頭にありません。\n\n風邪をひいて寝こんだ朝に、昨日まで歩けたことがありがたかった、と気づく。\n家族といると一人になりたくなり、一人になると誰かの声が恋しくなる。\n\nブッダは、つくられたものは変わっていく、と説きました。\n法句経277「すべてのつくられたものは無常である」と智慧によって見るとき、苦しみに厭離する。これが清らかさへの道である。（パーリ語からの当訳）\n\nなくなる前に、いま手元にあるものを一度ながめてみる。\n今夜のあたたかいごはんも、その一つかもしれません。"
       },
       {
         "id": "2137738291445199121",
@@ -831,7 +875,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "「いい人になろう」と思っても\n何から始めればいいのか、分かりにくいものです。\n\nブッダの教えは、三行にまとまっています。\n\n「すべての悪をなさず、善を行い、自分の心を清めること。これが諸仏の教えである。」\n（法句経183、パーリ語原文からの当訳）\n\n日本では「七仏通戒偈」と呼ばれてきた偈です。\n\n① 悪をなさない\nまずは五戒。たとえば、傷つけない、盗らない、嘘をつかない。\n\n② 善を行う\n小さくていい。席をゆずる、ありがとうを言う。\n\n③ 心を清める\n一日数分でも、座って呼吸を見る。\n\nやめること、やること、見ること。\nこの順番なら、今日からでも始められます。"
       },
       {
         "id": "2137731319149027651",
@@ -849,7 +895,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "Make Something Buddhists Want."
       },
       {
         "id": "2137722824114794857",
@@ -867,7 +915,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "not recorded",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "Want to sit with me for just one minute?\nhttps://t.co/SzSTdOTfSH https://t.co/ylCB299Lt2"
       },
       {
         "id": "2137708081614082366",
@@ -885,7 +935,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "信じていいのは、誰の言葉でしょうか。\n\nカーラーマ経（増支部3.65）で、村の人たちはブッダに相談しました。来る先生はみな自分の説をほめ、ほかの説をけなす。誰が正しいのか分からない、と。\n\nブッダは、次のことだけを理由にしないように、と答えました。\n\n1. 言い伝え\n2. 先生から先生への伝承\n3. うわさ\n4. 経典に書いてあること\n5. 理屈\n6. 推論\n7. 見た目からの推し量り\n8. 気に入った考え\n9. 話し手が有能そうに見えること\n10. 「この人は自分たちの先生だから」\n\nそのうえで、確かめ方を示します。それが不善で、賢い人に非難され、実際に行うと害と苦しみにつながると自分で知ったなら、捨てなさい（パーリ語原文からの当訳）。\n\n「何も信じるな」ではありません。「生きてみて、自分と人に何が起きるかを見なさい」という教えです。\n\n今日、ひとつの習慣について、害につながるか、楽につながるか、だけを見てみてください。"
       },
       {
         "id": "2137677762584522960",
@@ -905,7 +957,9 @@
         ],
         "asset_path": "marketing/x-visuals-1228/loop-craving-exit-en.png",
         "asset_status": "recorded",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "You read one message, and an hour later you are still answering it in your head.\n\nLook at the loop in the image. Contact comes first: a message, a sound, a look. Then a feeling, pleasant or unpleasant. Then craving, wanting more of it or wanting it gone. Then clinging, when the mind keeps holding the story.\n\nThe exit is not at the message. It is at the craving.\n\nThe first discourse, SN 56.11, describes the end of suffering as \"the remainderless fading away and cessation of that same craving, giving it up, relinquishing it, releasing it, not holding on to it\" (our translation from the Pali).\n\nNext time a message stays in your head:\n1. Notice the pull to answer it again.\n2. Do not feed it with one more replay.\n3. Feel the breath and watch the pull fade."
       },
       {
         "id": "2137647297697603637",
@@ -923,7 +977,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "not recorded",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "言い返したくなった、その一瞬に。\n\n法句経の第1偈は、こう始まります。\n「ものごとは心が先立ち、心を主とし、心によってつくられる。」（法句経1、パーリ語原文からの当訳）\n\n言葉より先に、心が動いています。\nだから、口を開く前の一瞬が、いちばん変えやすい場所です。\n\nいまのやり方\n① 言い返したくなったら、胸やお腹の熱さに気づく\n② 心の中で「怒りがある」と名前をつける\n③ ひと呼吸してから、言うかどうかを決める\n\n言わずに済んだ一言も、立派な善行です。"
       },
       {
         "id": "2137616504296448473",
@@ -943,7 +999,9 @@
         ],
         "asset_path": "marketing/x-visuals-1228/grid-four-foundations-en.png",
         "asset_status": "recorded",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "What are the four foundations of mindfulness? https://t.co/TdpVya4pbf"
       },
       {
         "id": "2137577214451274172",
@@ -961,7 +1019,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "舞台の袖で、うまくいくはずの形をつかんでいると、最初の一言で固まります。\n\nぼくは東京の舞台で、記者としてお笑いをしています。うまくいかなかった回のあと、頭の中でその場面を何度もやり直していました。考えすぎるほど、次に立つときも同じ固さが残りました。\n\n転法輪経（相応部56.11）は、苦しみが終わるところを、渇愛を手放すこととして説きます。\n「その同じ渇愛を、残りなく離れ滅すること、捨てること、手放すこと、解き放つこと、執着しないこと。」（パーリ語原文からの当訳）\n\n舞台でも、座って呼吸を見ているときでも、「こうあるべきだった」というつかみが先に来ます。気づいたら、場面をやり直すのを一度やめて、足の裏が床に触れている感覚を見ます。\n\nぼくは dice です。"
       },
       {
         "id": "2137546013552599055",
@@ -979,7 +1039,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "not recorded",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "かわいいマスコットが五戒を守れたかのチェックを毎晩してくれます！\nストリークをsnsでシェアできます https://t.co/3xe9wUfAGk"
       },
       {
         "id": "2137541287439950007",
@@ -999,7 +1061,9 @@
         ],
         "asset_path": "marketing/x-visuals-1228/compare-two-arrows-ja.png",
         "asset_status": "recorded",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "つらいことがあった日、苦しいのは出来事そのものだけでしょうか。\n\n最初に来るのは、痛みです。体が痛い。予定がくずれた。だれかに一言を言われた。\n\nそのあとで、心が足すものがあります。「なぜ自分だけ」と考える。こうあるべきだった、と握る。同じ場面を何度も思い返す。\n\n相応部22.59（無我相経）は、身体や感受について、「これは私のものではない。これは私ではない。これは私の我ではない」と、ありのままに見るよう説きます（パーリ語原文からの当訳）。\n\n今夜、ひとつだけ分けてみてください。\n最初に起きたことを、一言で書く。\nそのあと自分が足した考えを、もう一行書く。\n二行目を、消さずに眺める。\n\n足した考えは、眺めると少しゆるみます。"
       },
       {
         "id": "2137506744297251048",
@@ -1017,7 +1081,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "not recorded",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "眠れない夜に、考えごとが止まらないとき。\n\nヴィパッサナーの入口は、呼吸を変えることではありません。\nいま出入りしている息に、気づいていることです。\n\n大念処経（長部22）には、こう説かれています。\n「その人は、念じながら息を吸い、念じながら息を吐く。」（パーリ語原文からの当訳）\n\n今夜のやり方\n① 横になったまま、楽な姿勢で目を閉じる\n② 吸う息を「吸っている」、吐く息を「吐いている」と知る\n③ 考えが浮かんだら、追い払わず「考えている」と気づいて、次の息に戻る\n\n5分で十分です。うまくできるかより、戻ってきた回数を数えないことが大事です。"
       },
       {
         "id": "2137405350105985476",
@@ -1035,7 +1101,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "not recorded",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "The Buddha summed up his whole path in 3 lines.\n\nNot doing any evil.\nUndertaking the wholesome.\nPurifying one's own mind.\n\nDhammapada 183 (our translation from the Pali)\n\nMost of us spend years trying to fix the world before we spend 5 minutes watching our own mind. https://t.co/UKnebLHGmw"
       },
       {
         "id": "2137375828077851105",
@@ -1055,7 +1123,9 @@
         ],
         "asset_path": "marketing/articles/2026-12-28-let-go-loop.md",
         "asset_status": "recorded",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "Do you keep replaying the same moment, the same words, the same mistake?\n\nThe Pali suttas describe a way out in five plain steps. I wrote them down with the exact verses and a 5 minute practice for tonight. https://t.co/EstWHjORL3"
       },
       {
         "id": "2137313833588810030",
@@ -1073,7 +1143,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "For years, when my mind locked onto one thought, I tried to beat it by force. The harder I fought it, the tighter it held.\n\nWhat helped was not winning that fight. It was sitting still and watching what came up. In high school I sat for one hour every day, with no app and no one"
       },
       {
         "id": "2137208529870110964",
@@ -1091,7 +1163,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "not recorded",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "A heavy feeling hurts. Calling it \"who I am\" makes it hurt twice.\n\nIn the Discourse on the Characteristic of Not-Self (SN 22.59), the Buddha asks us to see the body, and then feeling, perception, choices, and consciousness, as they really are: \"This is not mine, this I am not, https://t.co/kmBItnUmNU"
       },
       {
         "id": "2137162481474719947",
@@ -1109,7 +1183,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "誰かへの怒りが残るとき、相手を思い返すほど、怒りはまた強くなります。\n\n法句経5（第1章・双品）には、こうあります。\n「この世で、怨みは怨みによって決して静まらない。怨みを捨てることによって静まる。これは永遠の真理である。」（パーリ語原文からの当訳）"
       },
       {
         "id": "2136939674866258199",
@@ -1127,7 +1203,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "A restless mind is not a failed meditation. It is something to know.\n\nIn the Discourse on the Foundations of Mindfulness, the Buddha calls the four foundations of mindfulness the one way for purifying beings, for overcoming sorrow and lamentation, and for ending pain and grief"
       },
       {
         "id": "2136893295464784107",
@@ -1145,7 +1223,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "The sharpest pain in a bad mood is the quiet belief that it will stay like this.\n\nIn Dhammapada 277, the Buddha points straight at the exit: \"All conditioned things are impermanent.\" When one sees this with wisdom, one turns away from suffering. This is the path to purity (our"
       },
       {
         "id": "2136847452778971142",
@@ -1163,7 +1243,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "Letting go in Buddhism is not forcing yourself to feel nothing. It is seeing an urge clearly and choosing not to obey it.\n\nIn the Dhammacakkappavattana Sutta, the ending of suffering is described as the fading away of craving: giving it up, relinquishing it, releasing it, not"
       },
       {
         "id": "2136801576589111544",
@@ -1181,7 +1263,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "Most suffering starts the second we turn a passing thought into \"me.\"\n\nIn the Discourse on the Characteristic of Not-Self (SN 22.59), the Buddha points directly at form, feeling, perception, choices, and consciousness: \"This is not mine, this I am not, this is not my self\" (our"
       },
       {
         "id": "2136755840627458205",
@@ -1199,7 +1283,9 @@
         "assets": [],
         "asset_path": null,
         "asset_status": "none",
-        "build_in_public": false
+        "build_in_public": false,
+        "copies": null,
+        "full_text": "When the mind keeps running to what is next, come back to one breath.\n\nIn the Great Discourse on the Foundations of Mindfulness, the practice begins simply: mindful, one breathes in; mindful, one breathes out (DN 22, also MN 118; our translation from the Pali).\n\nThe lesson is not to empty the mind. It is to know what is happening while it happens. A long breath is known as long. A short breath is known as short. When attention wanders, you notice that too, and return without scolding yourself.\n\nPractice for today: before you open your phone or start a task, feel three breaths from beginning to end. If the mind leaves, note \"wandering\" and come back to the next breath."
       }
     ],
     "languages": {
@@ -1428,5 +1514,102 @@
     "schedule": "月・水・金 11:00 JST",
     "next_scheduled_at": "2027-01-04 11:00 JST",
     "note": "公開記録があるX記事のみ。次の日時は定期枠で、記事の予約済みを意味しません。"
-  }
+  },
+  "scheduled": [
+    {
+      "title": "SCHEDULED COPY 1",
+      "slot": "2027-01-02 18:20 JST",
+      "lang": "JA",
+      "status": "scheduled",
+      "visual_path": null,
+      "visual_url": null,
+      "visual_note": "none（コピー元が文字だけの長文なので、同じく文字だけ）",
+      "structure_copied": "日常の対比を2組（仕事と休み／静けさと人の声）→「人は、まだ手にしていないものには敏感で、いま手元にあるものには気づきにくい」→ 教えを一つ（諸行無常、法句経277の当訳）→ 身近な日常を5つ並べる → 「手に入れることで満ちる幸せ」と「気づくことで満ちる幸せ」を対比 → やさしい言い切りで締める。段落の数と改行の位置、長さをコピー元に合わせた。",
+      "text": "仕事が立て込んでいるときには　休みが欲しいと思う。\n\n休みが続くと　働ける毎日が\nどれほどありがたかったかに気づく。\n\n部屋が静かなときには\n外のにぎやかさが恋しくなる。\n\n人の声に囲まれると\nひとりで座れる時間がほしくなる。\n\n人は　まだ手にしていないものには敏感なのに\nいま手元にあるものには\n気づきにくくなってしまうものです。\n\n法句経277には「すべてのつくられたものは無常である」とあります。\n（パーリ語原文からの当訳）\n\nいま目の前にあるものが　いつまでも同じ姿で\nそばにいてくれるとは限りません。\n\nだからこそ　なくしてから惜しむのではなく\nあるうちに味わうことが大切なのです。\n\n朝いちばんの湯気。窓から入る光。\n自分で歩いて行ける道。夜に横になれる布団。\n今日も変わらず動いているこの身体。\n\nそんな何でもない一日が、あとで振り返ったとき\nいちばん満ちていた\n時間だったとわかるのかもしれません。\n\nほしいものを追いかけて頑張ることも大切です。\n\nけれど　もう手元にあるものに\n目を向ける時間も大切にしてください。\n\n暮らしには　手に入れることで満ちる幸せと\n気づくことで満ちる幸せがあります。\n\nあとのほうを忘れると　どれだけ手に入れても\n心は足りないままです。\n\nなくしてから大切だったと知るのではなく\n大切なものがある今を\nていねいに生きたいものですね。",
+      "sources": [
+        {
+          "handle": "@IObousan",
+          "url": "https://x.com/IObousan/status/2136069379964191217",
+          "id": "2136069379964191217",
+          "likes": 4415,
+          "bookmarks": 1016,
+          "views": 155232,
+          "text": "健康なときには　お金が欲しいと思う。\n\n病気になると　健康であったことが\nどれほど幸せだったかに気づく。\n\n家族と暮らしているときには\n一人になりたいと思う。\n\nいざ一人になると\n誰かがいる生活のありがたさに気づく。\n\n人間は　持っていないものの価値には敏感なのに\n持っているものの価値には\n鈍感になってしまうものです。\n\n仏教では「諸行無常」と説きます。\n\n今あるものが　いつまでも同じように\n存在してくれるわけではありません。\n\nだからこそ　失ってから感謝するのではなく\nあるうちに感謝することが大切なのです。\n\n何気ない家族との会話。温かい食事。\n自由に歩ける身体。安心して眠れる場所。\n今日も無事に帰ってきてくれた大切な人。\n\nそんな日常が、いつか振り返ったとき\n人生で一番幸せだった\n時間になるのかもしれません。\n\n幸せになるために頑張ることも大切です。\n\nけれど　すでに幸せであることに\n気づく時間も大切にしてください。\n\n人生には　手に入れることで得られる幸せと\n気づくことで得られる幸せがあります。\n\n後者を忘れてしまうと　どれだけ手に入れても\n満たされません。\n\n失ってから宝物だったと気づくのではなく\n宝物を持っている今を\n幸せに生きたいものですね。",
+          "media_url": null,
+          "media_type": null
+        }
+      ],
+      "source": {
+        "handle": "@IObousan",
+        "url": "https://x.com/IObousan/status/2136069379964191217",
+        "id": "2136069379964191217",
+        "likes": 4415,
+        "bookmarks": 1016,
+        "views": 155232,
+        "text": "健康なときには　お金が欲しいと思う。\n\n病気になると　健康であったことが\nどれほど幸せだったかに気づく。\n\n家族と暮らしているときには\n一人になりたいと思う。\n\nいざ一人になると\n誰かがいる生活のありがたさに気づく。\n\n人間は　持っていないものの価値には敏感なのに\n持っているものの価値には\n鈍感になってしまうものです。\n\n仏教では「諸行無常」と説きます。\n\n今あるものが　いつまでも同じように\n存在してくれるわけではありません。\n\nだからこそ　失ってから感謝するのではなく\nあるうちに感謝することが大切なのです。\n\n何気ない家族との会話。温かい食事。\n自由に歩ける身体。安心して眠れる場所。\n今日も無事に帰ってきてくれた大切な人。\n\nそんな日常が、いつか振り返ったとき\n人生で一番幸せだった\n時間になるのかもしれません。\n\n幸せになるために頑張ることも大切です。\n\nけれど　すでに幸せであることに\n気づく時間も大切にしてください。\n\n人生には　手に入れることで得られる幸せと\n気づくことで得られる幸せがあります。\n\n後者を忘れてしまうと　どれだけ手に入れても\n満たされません。\n\n失ってから宝物だったと気づくのではなく\n宝物を持っている今を\n幸せに生きたいものですね。",
+        "media_url": null,
+        "media_type": null
+      },
+      "posted": null
+    },
+    {
+      "title": "SCHEDULED COPY 2",
+      "slot": "2027-01-02 20:20 JST",
+      "lang": "EN",
+      "status": "scheduled",
+      "visual_path": "marketing/x-assets/2027-01-02/en-dhp35-quote-card.png",
+      "visual_url": "x-assets/2027-01-02/en-dhp35-quote-card.png",
+      "visual_note": "marketing/x-assets/2027-01-02/en-dhp35-quote-card.png（正方形の引用カード。本文と同じ言葉と「Dhammapada 35」。落ち着いた生成りの地に明朝体、マスコットなし。公開用の写し: https://aniccaai.com/open/x-assets/2027-01-02/en-dhp35-quote-card.png）",
+      "structure_copied": "@thestillpoint_ の形で、引用符に入れた経典の一句 → 空行 → 出典を独立した1行（ダッシュなし）に置く。@tinybuddha の形で、同じ言葉を正方形の引用カードと本文の両方に載せ、1月の季節に合わせた「そのままでいい」という許しの一言で締める。@DalaiLama のように、ビジュアルを主役にして本文は短い一段落にする。",
+      "text": "\"The mind is hard to restrain, light, and lands wherever it wishes. Training the mind is good; a trained mind brings happiness.\"\n\nDhammapada 35\n\nJanuary is still the middle of winter. You do not have to become someone new today. Warm your hands, sit for one quiet minute, and let this day be enough.",
+      "sources": [
+        {
+          "handle": "@tinybuddha",
+          "url": "https://x.com/tinybuddha/status/2139070418178764821",
+          "id": "2139070418178764821",
+          "likes": 704,
+          "bookmarks": 62,
+          "views": 13413,
+          "text": "\"January is not a starting line. It's the middle of winter. Eat something warm, read a book, and don't let them convince you that you need to optimize your existence.”  ~Unknown",
+          "media_url": "https://pbs.twimg.com/media/Ha-BNc0XEAATFoU.jpg",
+          "media_type": "photo"
+        },
+        {
+          "handle": "@thestillpoint_",
+          "url": "https://x.com/thestillpoint_/status/2138334301632483821",
+          "id": "2138334301632483821",
+          "likes": 278,
+          "bookmarks": 49,
+          "views": 4020,
+          "text": "“This Body is not other than Emptiness and Emptiness is not other than this Body.”\n\n    — Heart Sutra",
+          "media_url": "https://pbs.twimg.com/media/HaidXZBW8AAOJDo.jpg",
+          "media_type": "photo"
+        },
+        {
+          "handle": "@DalaiLama",
+          "url": "https://x.com/DalaiLama/status/2138930731179012122",
+          "id": "2138930731179012122",
+          "likes": 2896,
+          "bookmarks": 202,
+          "views": 209752,
+          "text": "The Simple Key to Happiness - His Holiness the Dalai Lama reminds us that everyone, everywhere, longs for a happy life. Its real foundation, he explains, is warm-heartedness, which brings friendship and smiles. Video originally recorded on September 21, 2019.",
+          "media_url": "https://pbs.twimg.com/amplify_video_thumb/2138586329265119232/img/VzHadiKPsxECd3fQ.jpg",
+          "media_type": "video"
+        }
+      ],
+      "source": {
+        "handle": "@tinybuddha",
+        "url": "https://x.com/tinybuddha/status/2139070418178764821",
+        "id": "2139070418178764821",
+        "likes": 704,
+        "bookmarks": 62,
+        "views": 13413,
+        "text": "\"January is not a starting line. It's the middle of winter. Eat something warm, read a book, and don't let them convince you that you need to optimize your existence.”  ~Unknown",
+        "media_url": "https://pbs.twimg.com/media/Ha-BNc0XEAATFoU.jpg",
+        "media_type": "photo"
+      },
+      "posted": null
+    }
+  ],
+  "copies_note": "scheduled は marketing/X-QUEUE-diceai0.md の SCHEDULED COPIES 節から読む。投稿済みのコピー元は POST-LOG / X-ACTIONS の Copies: 行から読む。"
 }
