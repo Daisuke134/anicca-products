@@ -85,13 +85,17 @@ a{color:var(--g)}
 #jobs details {margin-block:var(--spacing-3)}
 #jobs summary {cursor:pointer}
 
-.jcard{border:1px solid var(--l);border-radius:16px;padding:16px;background:var(--c,#fff);touch-action:pan-y;user-select:none}
-.jcard .ctx{color:var(--m);font-size:13px}.jcard .draft{white-space:pre-wrap;background:rgba(128,128,128,.08);border-radius:10px;padding:12px;margin:10px 0}
-.jbtns{display:flex;gap:8px;margin-top:12px}.jbtns button{flex:1;padding:14px 6px;border-radius:12px;border:1px solid var(--l);font-size:16px;font-weight:700;cursor:pointer;background:transparent}
-.jbtns .send{background:#2f6b4c;color:#fff}.jbtns .no{background:#8c3b2e;color:#fff}
-.acct{margin:18px 0}.acct h3{margin:0 0 8px}.media-row{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
-.media-row img,.media-row video{height:160px;border-radius:10px;flex:0 0 auto;background:#000}
-.post{border:1px solid var(--l);border-radius:12px;padding:10px;margin:8px 0}
+.jcard{border:1px solid var(--color-border);border-radius:var(--radius-container);padding:var(--spacing-4);background:var(--color-background-card);touch-action:pan-y;user-select:none}
+.jcard .ctx{color:var(--color-text-secondary);font-size:var(--text-body-size)}
+.jcard .draft{white-space:pre-wrap;background:var(--color-background-muted);border-radius:var(--radius-element);padding:var(--spacing-3);margin:var(--spacing-3) 0}
+.jbtns{display:flex;gap:var(--spacing-2);margin-top:var(--spacing-3)}
+.jbtns button{flex:1;padding:var(--spacing-3) var(--spacing-1);border-radius:var(--radius-element);border:1px solid var(--color-border);font-size:var(--text-body-size);font-weight:700;cursor:pointer;background:transparent;color:var(--color-text-primary)}
+.jbtns .send{background:var(--color-success);color:var(--color-on-success)}
+.jbtns .no{background:var(--color-error);color:var(--color-on-error)}
+.acct{margin:var(--spacing-4) 0}.acct h3{margin:0 0 var(--spacing-2)}
+.media-row{display:flex;gap:var(--spacing-2);overflow-x:auto;padding:var(--spacing-1) 0}
+.media-row img,.media-row video{height:160px;border-radius:var(--radius-element);flex:0 0 auto;background:var(--color-overlay)}
+.post{border:1px solid var(--color-border);border-radius:var(--radius-element);padding:var(--spacing-3);margin:var(--spacing-2) 0}
 </style><style id="x-dashboard-style">
 .x-top{padding-top:8px}.x-top[hidden]{display:none!important}#x-section h2{margin-top:8px}
 .xjump a{display:block;padding:10px 12px;border:1px solid currentColor;border-radius:10px;font-weight:700;text-decoration:none}
